@@ -146,7 +146,7 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
 DELETE FROM `creature_display_preset` WHERE `entry` IN (161725, 161726, 161728, 161784, 161785, 161916, 162879, 162880, 162881, 162931);
 INSERT INTO `creature_display_preset` (`entry`, `display_id`, `race`, `gender`, `class`, `skin`, `face`, `hair`, `haircolor`, `facialhair`, `guild_id`, `item_head`, `item_shoulders`, `item_body`, `item_chest`, `item_waist`, `item_legs`, `item_feet`, `item_wrists`, `item_hands`, `item_back`, `item_tabard`) VALUES
 (161725, 55, 4, 0, 1, 1, 1, 0, 5, 1, 0, 0, 0, 7083, 9411, 2163, 5297, 2162, 0, 577, 0, 0),
-(161726, 55, 4, 0, 1, 38, 1, 4, 18, 5, 0, 145528, 9414, 0, 12893, 2493, 6467, 680, 18866, 0, 0, 0),
+(161726, 55, 4, 0, 1, 38, 1, 4, 6, 5, 0, 145528, 67771, 148152, 24316, 26631, 26635, 155798, 18866, 156968, 0, 0),
 (161728, 55, 4, 0, 1, 39, 5, 4, 18, 0, 0, 145528, 63026, 0, 9670, 0, 0, 0, 0, 0, 0, 0),
 (161784, 56, 4, 1, 1, 35, 1, 1, 16, 0, 0, 145528, 38634, 0, 38629, 41250, 7926, 155984, 5533, 38631, 0, 0),
 (161785, 55, 4, 0, 1, 38, 1, 11, 21, 0, 0, 145528, 11079, 0, 9797, 1232, 7926, 4155, 5533, 0, 0, 0),
@@ -181,3 +181,10 @@ INSERT INTO `creature_display_preset` (`entry`, `display_id`, `race`, `gender`, 
 DELETE FROM `creature_template_model` WHERE `CreatureID` = 161848;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`) VALUES
 (161848, 0, 56, 1, 1);
+
+DELETE FROM `creature_equip_template` WHERE `CreatureID` = 161726;
+INSERT INTO `creature_equip_template` (`CreatureID`, `ID`, `ItemID1`, `ItemID2`, `ItemID3`) VALUES
+(161726, 1, 2912, 2912, 0);
+DELETE FROM `creature_template_addon` WHERE `entry` = 161726;
+INSERT INTO `creature_template_addon` (`entry`, `path_id`, `mount`, `bytes1`, `bytes2`, `emote`, `visibilityDistanceType`, `auras`) VALUES
+(161726, 0, 0, 0, 1, 333, 0, '');
