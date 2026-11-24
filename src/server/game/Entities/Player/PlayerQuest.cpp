@@ -2454,6 +2454,7 @@ void Player::KilledPlayerCreditForQuest(uint16 count, Quest const* quest)
 void Player::KillCreditGO(uint32 entry, ObjectGuid guid)
 {
     uint16 addCastCount = 1;
+    bool objectiveCompleted = false;
     for (uint8 i = 0; i < MAX_QUEST_LOG_SIZE; ++i)
     {
         uint32 questid = GetQuestSlotQuestId(i);
@@ -2494,6 +2495,9 @@ void Player::KillCreditGO(uint32 entry, ObjectGuid guid)
                         SendQuestUpdateAddCreatureOrGo(qInfo, guid, j, curCastCount, addCastCount);
                     }
 
+                    if (curCastCount < reqCastCount && q_status.CreatureOrGOCount[j] >= reqCastCount)
+                        objectiveCompleted = true;
+
                     if (CanCompleteQuest(questid))
                         CompleteQuest(questid);
                     else
@@ -2505,6 +2509,9 @@ void Player::KillCreditGO(uint32 entry, ObjectGuid guid)
             }
         }
     }
+
+    if (objectiveCompleted)
+        UpdateForQuestWorldObjects();
 }
 
 void Player::TalkedToCreature(uint32 entry, ObjectGuid guid)
