@@ -39,7 +39,7 @@ INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`,
 -- Looks rebuilt from footage and screenshots (zone looks.json; Duskveil's glaive and Eldrin's pole are guesses).
 DELETE FROM `creature_display_preset` WHERE (`entry`, `display_id`) IN ((256300, 56), (256301, 56), (254996, 56), (256288, 56), (256298, 56), (255171, 56), (255426, 56), (749267, 55));
 INSERT INTO `creature_display_preset` (`entry`, `display_id`, `race`, `gender`, `class`, `skin`, `face`, `hair`, `haircolor`, `facialhair`, `guild_id`, `item_head`, `item_shoulders`, `item_body`, `item_chest`, `item_waist`, `item_legs`, `item_feet`, `item_wrists`, `item_hands`, `item_back`, `item_tabard`) VALUES
-(256300, 56, 4, 1, 1, 16, 0, 0, 4, 0, 0, 0, 146027, 0, 3511, 0, 152489, 154679, 0, 157131, 0, 0),
+(256300, 56, 4, 1, 1, 16, 0, 0, 23, 0, 0, 0, 146027, 0, 3511, 0, 152489, 154679, 0, 157131, 0, 0),
 (256301, 56, 4, 1, 1, 15, 0, 3, 18, 0, 0, 145102, 0, 49652, 0, 0, 152489, 154679, 0, 157131, 0, 0),
 (254996, 56, 4, 1, 1, 31, 0, 3, 18, 0, 0, 145102, 146027, 0, 3511, 0, 152489, 154679, 0, 157131, 0, 0),
 (256288, 56, 4, 1, 1, 16, 0, 0, 4, 0, 0, 145102, 146027, 0, 3511, 0, 152489, 154679, 0, 157131, 0, 0),
@@ -64,7 +64,7 @@ INSERT INTO `creature_questitem` (`CreatureEntry`, `Idx`, `ItemId`, `VerifiedBui
 -- Spawns: SuperTrack points where they exist; Melynna and Fadrieth from frames. Orientations need an in-game check.
 DELETE FROM `creature` WHERE `guid` BETWEEN 12140000 AND 12140099;
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`, `CreateObject`, `Comment`) VALUES
-(12140000, 256300, 1, 0, 0, 1, 1, 0, 6397.7, 398.9, 12.886, 3.927, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Melynna: 2:56:26 frame, tent behind, fountain to her right; faces the camera'),
+(12140000, 256300, 1, 0, 0, 1, 1, 0, 6398.94, 393.205, 12.881, 6.2799, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Melynna: 2:56:26 frame, tent behind, fountain to her right; faces the camera'),
 (12140001, 256301, 1, 0, 0, 1, 1, 0, 7336.16, -747.132, 17.048, 3.142, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Cylaeth: SuperTrack 21307; lies wounded'),
 (12140002, 254996, 1, 0, 0, 1, 1, 0, 7334.66, -747.132, 17.048, 0, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Fadrieth: kneels 1.5 yd beside Cylaeth (SS 004258)'),
 (12140003, 256288, 1, 0, 0, 1, 1, 1, 6301.43, 500.129, 59.14, 0.144, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Duskveil: SuperTrack 21308'),
