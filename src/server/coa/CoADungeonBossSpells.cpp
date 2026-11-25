@@ -600,9 +600,9 @@ class spell_coa_summon_hearty_heart : public SpellScript
     }
 };
 
-class spell_coa_petrifying_gaze : public SpellScript
+class spell_coa_cone_locked_at_cast_start : public SpellScript
 {
-    PrepareSpellScript(spell_coa_petrifying_gaze);
+    PrepareSpellScript(spell_coa_cone_locked_at_cast_start);
 
     float _facing = 0.0f;
     bool _locked = false;
@@ -637,15 +637,16 @@ class spell_coa_petrifying_gaze : public SpellScript
 
     void Register() override
     {
-        OnCheckCast += SpellCheckCastFn(spell_coa_petrifying_gaze::LockFacing);
-        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_coa_petrifying_gaze::FilterCone, EFFECT_0,
-            TARGET_UNIT_CONE_ENEMY_24);
+        OnCheckCast += SpellCheckCastFn(spell_coa_cone_locked_at_cast_start::LockFacing);
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_coa_cone_locked_at_cast_start::FilterCone,
+            EFFECT_ALL, TARGET_UNIT_CONE_ENEMY_24);
     }
 };
 
 void AddSC_CoADungeonBossSpells()
 {
-    RegisterSpellScript(spell_coa_petrifying_gaze);
+    RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_petrifying_gaze");
+    RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_elydna_wind");
     RegisterSpellScript(spell_coa_summon_hearty_heart);
     RegisterSpellScript(spell_coa_massive_fire_nova);
     RegisterSpellScript(spell_coa_torrent_spin);
