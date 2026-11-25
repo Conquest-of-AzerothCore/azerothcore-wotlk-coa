@@ -10803,6 +10803,13 @@ public:
                     spellInfo->AttributesEx4 |= SPELL_ATTR4_ONLY_FLYING_AREAS;
                     break;
                 case 256476:
+                {
+                    constexpr uint32 FifteenYardRange = 11;
+                    spellInfo->AttributesEx5 |= SPELL_ATTR5_AI_DOESNT_FACE_TARGET;
+                    spellInfo->RangeEntry = sSpellRangeStore.LookupEntry(FifteenYardRange);
+                    spellInfo->Effects[EFFECT_1].RadiusEntry = spellInfo->Effects[EFFECT_0].RadiusEntry;
+                    break;
+                }
                 case 256779:
                     spellInfo->AttributesEx5 |= SPELL_ATTR5_AI_DOESNT_FACE_TARGET;
                     break;

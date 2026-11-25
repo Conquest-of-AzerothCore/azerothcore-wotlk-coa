@@ -1,7 +1,7 @@
 -- Elydna Wingstroke's communion as on CoA live (fGNEWbBTCIk 00:23:00-00:24:16, notes.md): she is absent until the
 -- flesh is offered, then the Offering Bowl summons her at the top of the west ramp into the Great Nest; she walks
--- down to her post, turns hostile and casts Wind, which keeps the cone she faced when its 2 s cast began so it can be
--- dodged. Tornado rows and summons are unchanged.
+-- down to her post, turns hostile and casts Wind: a 60 degree, 15 yd cone that keeps the facing its 2 s cast
+-- began with, so it can be dodged. Tornado rows and summons are unchanged.
 DELETE FROM `creature` WHERE `guid` = 9007084 AND `id` = 161784;
 
 DELETE FROM `smart_scripts` WHERE `entryorguid` = 2300513 AND `source_type` = 1;
@@ -49,3 +49,7 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 DELETE FROM `spell_script_names` WHERE `spell_id` = 256476 AND `ScriptName` = 'spell_coa_elydna_wind';
 INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
 (256476, 'spell_coa_elydna_wind');
+
+DELETE FROM `spell_cone` WHERE `ID` = 256476;
+INSERT INTO `spell_cone` (`ID`, `ConeDegrees`) VALUES
+(256476, 60);

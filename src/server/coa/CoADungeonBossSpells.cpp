@@ -626,7 +626,8 @@ class spell_coa_cone_locked_at_cast_start : public SpellScript
         if (!_locked || !caster)
             return;
 
-        float const halfAngle = float(M_PI) * 24.0f / 360.0f;
+        SpellCone const* cone = sSpellMgr->GetSpellCone(GetSpellInfo()->Id);
+        float const halfAngle = float(M_PI) * (cone ? float(cone->cone_degrees) : 24.0f) / 360.0f;
         float const facing = _facing;
         targets.remove_if([caster, facing, halfAngle](WorldObject* target)
         {
