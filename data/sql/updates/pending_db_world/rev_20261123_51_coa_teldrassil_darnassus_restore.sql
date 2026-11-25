@@ -177,7 +177,7 @@ INSERT INTO `creature_equip_template` (`CreatureID`, `ID`, `ItemID1`, `ItemID2`,
 
 DELETE FROM `creature_display_preset` WHERE `entry` = 161848;
 INSERT INTO `creature_display_preset` (`entry`, `display_id`, `race`, `gender`, `class`, `skin`, `face`, `hair`, `haircolor`, `facialhair`, `guild_id`, `item_head`, `item_shoulders`, `item_body`, `item_chest`, `item_waist`, `item_legs`, `item_feet`, `item_wrists`, `item_hands`, `item_back`, `item_tabard`) VALUES
-(161848, 56, 4, 1, 1, 36, 1, 6, 3, 0, 0, 145528, 2963, 0, 36065, 13289, 13316, 30745, 0, 36060, 0, 0);
+(161848, 56, 4, 1, 1, 36, 1, 6, 3, 0, 0, 145528, 8314, 0, 36065, 11271, 32562, 17833, 0, 36060, 0, 0);
 DELETE FROM `creature_template_model` WHERE `CreatureID` = 161848;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`) VALUES
 (161848, 0, 56, 1, 1);
