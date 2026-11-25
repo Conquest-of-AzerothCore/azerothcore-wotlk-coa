@@ -614,6 +614,8 @@ class spell_coa_cone_locked_at_cast_start : public SpellScript
             {
                 _facing = caster->GetOrientation();
                 _locked = true;
+                if (Creature* creature = caster->ToCreature())
+                    creature->FocusTarget(GetSpell(), creature);
             }
         return SPELL_CAST_OK;
     }
