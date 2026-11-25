@@ -1,5 +1,5 @@
 -- Amanda the Reaver (50295), Shadowglen trainer: a night elf woman with the look, blade and facing set in game with
--- World Edit (her earlier human look was a stand-in)
+-- World Edit, with her blade sheathed (her earlier human look was a stand-in)
 UPDATE `creature` SET `orientation` = 4.6019 WHERE `guid` = 9004100 AND `id` = 50295;
 
 DELETE FROM `creature_template_model` WHERE `CreatureID` = 50295;
@@ -13,3 +13,7 @@ INSERT INTO `creature_display_preset` (`entry`, `display_id`, `race`, `gender`, 
 DELETE FROM `creature_equip_template` WHERE `CreatureID` = 50295;
 INSERT INTO `creature_equip_template` (`CreatureID`, `ID`, `ItemID1`, `ItemID2`, `ItemID3`) VALUES
 (50295, 1, 212994, 0, 0);
+
+DELETE FROM `creature_addon` WHERE `guid` = 9004100;
+INSERT INTO `creature_addon` (`guid`, `path_id`, `mount`, `bytes1`, `bytes2`, `emote`, `visibilityDistanceType`, `auras`) VALUES
+(9004100, 0, 0, 0, 0, 0, 0, '');
