@@ -29,7 +29,7 @@ INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`,
 (256298, 0, 56, 1, 1, 0),
 (255171, 0, 56, 1, 1, 0),
 (255426, 0, 56, 1, 1, 0),
-(749267, 0, 55, 1, 1, 0),
+(749267, 0, 56, 1, 1, 0),
 (255161, 0, 89531, 1, 1, 0),
 (255159, 0, 16975, 1, 1, 0),
 (255160, 0, 31898, 1, 1, 0),
@@ -37,7 +37,7 @@ INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`,
 (255364, 0, 11686, 1, 1, 0);
 
 -- Looks rebuilt from footage and screenshots (zone looks.json; Duskveil's glaive and Eldrin's pole are guesses).
-DELETE FROM `creature_display_preset` WHERE (`entry`, `display_id`) IN ((256300, 56), (256301, 56), (254996, 56), (256288, 56), (256298, 56), (255171, 56), (255426, 56), (749267, 55));
+DELETE FROM `creature_display_preset` WHERE (`entry`, `display_id`) IN ((256300, 56), (256301, 56), (254996, 56), (256288, 56), (256298, 56), (255171, 56), (255426, 56), (749267, 55), (749267, 56));
 INSERT INTO `creature_display_preset` (`entry`, `display_id`, `race`, `gender`, `class`, `skin`, `face`, `hair`, `haircolor`, `facialhair`, `guild_id`, `item_head`, `item_shoulders`, `item_body`, `item_chest`, `item_waist`, `item_legs`, `item_feet`, `item_wrists`, `item_hands`, `item_back`, `item_tabard`) VALUES
 (256300, 56, 4, 1, 1, 16, 0, 0, 23, 0, 0, 0, 146027, 0, 3511, 0, 152489, 154679, 0, 157131, 0, 0),
 (256301, 56, 4, 1, 1, 15, 0, 3, 18, 0, 0, 145102, 0, 49652, 0, 0, 152489, 154679, 0, 157131, 0, 0),
@@ -46,7 +46,7 @@ INSERT INTO `creature_display_preset` (`entry`, `display_id`, `race`, `gender`, 
 (256298, 56, 4, 1, 1, 15, 0, 0, 24, 0, 0, 0, 0, 147062, 0, 165901, 25741, 0, 140539, 0, 0, 0),
 (255171, 56, 4, 1, 1, 16, 0, 11, 1, 0, 0, 0, 0, 0, 13157, 0, 0, 0, 0, 0, 0, 0),
 (255426, 56, 4, 1, 1, 31, 0, 1, 8, 0, 0, 0, 0, 0, 9683, 0, 0, 0, 0, 0, 0, 0),
-(749267, 55, 4, 0, 1, 3, 0, 4, 4, 3, 0, 12928, 0, 0, 6839, 6840, 6841, 6842, 0, 0, 0, 0);
+(749267, 56, 4, 1, 1, 3, 0, 4, 4, 3, 0, 12928, 0, 0, 6839, 6840, 6841, 6842, 0, 0, 0, 0);
 
 DELETE FROM `creature_equip_template` WHERE `CreatureID` IN (256288, 749267);
 INSERT INTO `creature_equip_template` (`CreatureID`, `ID`, `ItemID1`, `ItemID2`, `ItemID3`, `VerifiedBuild`) VALUES
