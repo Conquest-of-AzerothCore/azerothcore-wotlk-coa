@@ -8,7 +8,7 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (2300513, 1, 0, 1, 64, 0, 100, 0, 1, 0, 0, 0, 0, 0, 33, 161798, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Offering Bowl - On Use - Quest Credit Sanctified flesh offered'),
 (2300513, 1, 1, 2, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 64, 1, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Offering Bowl - Linked - Store the offering player'),
 (2300513, 1, 2, 3, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 105, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Offering Bowl - Linked - Not selectable while Elydna is out'),
-(2300513, 1, 3, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 12, 161784, 6, 300000, 0, 0, 0, 8, 0, 0, 0, 0, 10814, 473.5, 1394.5, 4.8, 'Offering Bowl - Linked - Summon Elydna Wingstroke at the top of the west ramp (corpse stays 300 s, Corpse.Decay.ELITE)'),
+(2300513, 1, 3, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 12, 161784, 6, 300000, 0, 0, 0, 8, 0, 0, 0, 0, 10807.977, 468.281, 1392.027, 5.6108, 'Offering Bowl - Linked - Summon Elydna Wingstroke on the west ramp (placed in game) (corpse stays 300 s, Corpse.Decay.ELITE)'),
 (2300513, 1, 4, 0, 17, 0, 100, 0, 161784, 0, 0, 0, 0, 0, 100, 1, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Offering Bowl - On Elydna Summoned - Send her the offering player'),
 (2300513, 1, 5, 0, 82, 0, 100, 0, 161784, 0, 0, 0, 0, 0, 106, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Offering Bowl - On Elydna Died - Selectable again'),
 (2300513, 1, 6, 0, 35, 0, 100, 0, 161784, 0, 0, 0, 0, 0, 106, 16, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Offering Bowl - On Elydna Despawned - Selectable again');
