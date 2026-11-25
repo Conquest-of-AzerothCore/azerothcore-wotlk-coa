@@ -1,6 +1,6 @@
 -- Vulture Eggs (162925): tiny, untargetable eggs in batches of 2-3 at four nest spots around Theren-Dion (placed from
--- the user's in-game positions). Walking onto one tramples it: the trampler gets the quest credit, a Frenzied Vulture
--- (sometimes two) attacks them, and the egg breaks and respawns after 90 s.
+-- the user's in-game positions). Walking onto one tramples it: the trampler gets the quest credit and the egg breaks
+-- and respawns after 90 s. The earlier vulture summon was inferred, not seen on CoA, and is gone.
 UPDATE `creature_template` SET `unit_flags` = 33554434 WHERE `entry` = 162925;
 UPDATE `creature_template_model` SET `DisplayScale` = 0.2 WHERE `CreatureID` = 162925 AND `CreatureDisplayID` = 10056;
 
@@ -30,7 +30,5 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
     `target_y`, `target_z`, `target_o`, `comment`) VALUES
 (162925, 0, 0, 0, 25, 0, 100, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Vulture Egg - On Reset - Set Passive'),
 (162925, 0, 1, 0, 25, 0, 100, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Vulture Egg - On Reset - Stop Auto Attack'),
-(162925, 0, 2, 0, 10, 0, 50, 0, 2, 1, 0, 0, 1, 0, 12, 162874, 4, 60000, 1, 0, 0, 202, 3, 1, 1, 0, 0, 0, 0, 0, 'Vulture Egg - Player Tramples It - 50% a second Frenzied Vulture to attack the trampler'),
-(162925, 0, 3, 4, 10, 0, 100, 0, 2, 1, 0, 0, 1, 0, 33, 162925, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Vulture Egg - Player Tramples It - Quest Credit Vulture Egg destroyed'),
-(162925, 0, 4, 5, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 12, 162874, 4, 60000, 1, 0, 0, 202, 3, 1, 1, 0, 0, 0, 0, 0, 'Vulture Egg - Linked - Summon a Frenzied Vulture beside the egg to attack the trampler'),
-(162925, 0, 5, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Vulture Egg - Linked - Break');
+(162925, 0, 2, 3, 10, 0, 100, 0, 2, 1, 0, 0, 1, 0, 33, 162925, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Vulture Egg - Player Tramples It - Quest Credit Vulture Egg destroyed'),
+(162925, 0, 3, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Vulture Egg - Linked - Break');
