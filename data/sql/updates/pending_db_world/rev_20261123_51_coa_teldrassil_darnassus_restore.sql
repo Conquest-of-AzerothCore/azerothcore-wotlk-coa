@@ -140,7 +140,7 @@ DELETE FROM `creature` WHERE `guid` BETWEEN 9007700 AND 9007702;
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`, `CreateObject`, `Comment`) VALUES
 (9007700, 764700, 1, 0, 0, 1, 1, 0, 9435, 850, 1251.06, 3.5, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', NULL, 0, 'CoA Elara Swiftfeather: minimap fit of AscenSS 072326-234109 and 070226-004623, Lake Al''Ameth'),
 (9007701, 764581, 1, 0, 0, 1, 1, 0, 9437.5, 848.5, 1250.59, 3.5, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', NULL, 0, 'CoA Frayfeather Hippogryph: lying behind Elara, AscenSS 072326-234107'),
-(9007702, 161785, 1, 0, 0, 1, 1, 0, 10712.821, 442.243, 1410.704, 0.2686, 300, 0, 0, 1, 0, 2, 0, 0, 0, '', NULL, 0, 'CoA Carrion Disciple: starts beside Sheelem at the Moonlit Ossuary (fGNEWbBTCIk 00:15:30) and walks path 90077020');
+(9007702, 161785, 1, 0, 0, 1, 1, 1, 10712.821, 442.243, 1410.704, 0.2686, 300, 0, 0, 1, 0, 2, 0, 0, 0, '', NULL, 0, 'CoA Carrion Disciple: starts beside Sheelem at the Moonlit Ossuary (fGNEWbBTCIk 00:15:30) and walks path 90077020');
 
 -- Looks: preset rebuilds from CoA live, beta and Reborn frames (build/looks.json); realm displays are not in the client.
 DELETE FROM `creature_display_preset` WHERE `entry` IN (161725, 161726, 161728, 161784, 161785, 161916, 162879, 162880, 162881, 162931);
