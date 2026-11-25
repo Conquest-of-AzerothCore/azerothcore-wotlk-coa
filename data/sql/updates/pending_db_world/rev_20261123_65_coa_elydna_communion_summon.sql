@@ -44,9 +44,11 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (161784, 0, 25, 26, 6, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - On Death - Say line 5'),
 (161784, 0, 26, 27, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 41, 0, 0, 0, 0, 0, 0, 204, 161905, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Despawn her MoonFire Zones'),
 (161784, 0, 27, 28, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 41, 0, 0, 0, 0, 0, 0, 204, 161907, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Despawn her tornadoes'),
-(161784, 0, 28, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 45, 2, 1, 0, 0, 0, 0, 19, 161727, 100, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Tell Lady Aegya the communion is over'),
+(161784, 0, 28, 31, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 45, 2, 1, 0, 0, 0, 0, 19, 161727, 100, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Tell Lady Aegya the communion is over'),
 (161784, 0, 29, 30, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 3, 0, 137311, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Turn into a vulture (fGNEWbBTCIk 00:24:05)'),
-(161784, 0, 30, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 227, 150, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Vulture at 150% size');
+(161784, 0, 30, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 227, 150, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Vulture at 150% size'),
+(161784, 0, 31, 32, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Fall back into her night elf form on death'),
+(161784, 0, 32, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 227, 100, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Back to normal size');
 
 DELETE FROM `spell_script_names` WHERE `spell_id` = 256476 AND `ScriptName` = 'spell_coa_elydna_wind';
 INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
