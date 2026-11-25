@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "CreatureAI.h"
 #include "GameObject.h"
+#include "GameTime.h"
 #include "Map.h"
 #include "MotionMaster.h"
 #include "ObjectAccessor.h"
@@ -9,7 +10,6 @@
 #include "ScriptedCreature.h"
 #include "ScriptedGossip.h"
 #include "SmartAI.h"
-#include "SpellAuras.h"
 #include "SpellScript.h"
 #include "TemporarySummon.h"
 #include "WorldPacket.h"
@@ -259,10 +259,9 @@ constexpr uint32 GossipMenuSentinelDuel = 932010;
 constexpr uint32 GossipOptionChallenge = 0;
 constexpr uint32 NpcSentinelDefeated = 162924;
 constexpr uint32 GameObjectDuelFlag = 21680;
-constexpr uint32 SpellBestedDarnassus = 64805;
 constexpr uint32 FactionHostileDuel = 14;
 constexpr uint32 DuelCountdownMs = 3000;
-constexpr int32 BestedDurationMs = 60000;
+constexpr Milliseconds DuelRestDuration = 60s;
 constexpr uint32 FlagLifetimeSeconds = 300;
 constexpr float YieldHealthPct = 1.0f;
 
@@ -299,11 +298,8 @@ struct npc_coa_theren_dion_sentinel : public ScriptedAI
         if (_state != DuelState::Yielded)
             return;
 
-        if (Aura* bested = me->AddAura(SpellBestedDarnassus, me))
-        {
-            bested->SetMaxDuration(BestedDurationMs);
-            bested->SetDuration(BestedDurationMs);
-        }
+        me->RemoveNpcFlag(UNIT_NPC_FLAG_GOSSIP);
+        _restUntil = GameTime::GetGameTimeMS() + DuelRestDuration;
         _challenger.Clear();
         _state = DuelState::Idle;
     }
@@ -314,7 +310,7 @@ struct npc_coa_theren_dion_sentinel : public ScriptedAI
             return;
 
         CloseGossipMenuFor(player);
-        if (_state != DuelState::Idle || me->IsInCombat() || me->HasAura(SpellBestedDarnassus))
+        if (_state != DuelState::Idle || me->IsInCombat() || IsResting())
             return;
 
         _challenger = player->GetGUID();
@@ -350,6 +346,12 @@ struct npc_coa_theren_dion_sentinel : public ScriptedAI
 
     void UpdateAI(uint32 diff) override
     {
+        if (_restUntil != 0ms && !IsResting())
+        {
+            _restUntil = 0ms;
+            me->SetNpcFlag(UNIT_NPC_FLAG_GOSSIP);
+        }
+
         _events.Update(diff);
         if (_events.ExecuteEvent() == EVENT_DUEL_BEGINS)
             BeginDuel();
@@ -359,6 +361,11 @@ struct npc_coa_theren_dion_sentinel : public ScriptedAI
     }
 
 private:
+    bool IsResting() const
+    {
+        return GameTime::GetGameTimeMS() < _restUntil;
+    }
+
     void DropFlag(Player* player)
     {
         float x = (me->GetPositionX() + player->GetPositionX()) / 2.0f;
@@ -409,6 +416,7 @@ private:
     ObjectGuid _challenger;
     ObjectGuid _flag;
     DuelState _state = DuelState::Idle;
+    Milliseconds _restUntil = 0ms;
 };
 }
 
