@@ -1,6 +1,6 @@
 -- Elydna Wingstroke's communion as on CoA live (fGNEWbBTCIk 00:23:00-00:24:16, notes.md): she is absent until the
 -- flesh is offered, then the Offering Bowl summons her at the top of the west ramp into the Great Nest; she walks
--- down to her post, turns hostile and casts Wind: a 60 degree, 15 yd cone that keeps the facing its 2 s cast
+-- down to her post, turns hostile and casts Wind: a 60 degree, 20 yd cone that keeps the facing its 2 s cast
 -- began with, so it can be dodged. Tornado rows and summons are unchanged.
 DELETE FROM `creature` WHERE `guid` = 9007084 AND `id` = 161784;
 
@@ -31,7 +31,7 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (161784, 0, 12, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 12, 1, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Linked - Attack the offering player'),
 (161784, 0, 13, 0, 1, 4, 100, 0, 10000, 10000, 10000, 10000, 0, 0, 24, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - Out of Combat 10 s after turning hostile (the offering player is gone) - Evade'),
 (161784, 0, 14, 0, 0, 0, 100, 0, 2000, 3000, 10000, 14000, 0, 0, 11, 256721, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - In Combat - Cast Moonfire on the victim'),
-(161784, 0, 15, 0, 0, 0, 100, 0, 6000, 8000, 12000, 16000, 0, 0, 11, 256476, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - In Combat - Cast Wind (2 s, frontal knock-back) at the victim'),
+(161784, 0, 15, 0, 9, 0, 100, 0, 6000, 8000, 12000, 16000, 0, 20, 11, 256476, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - In Combat with the victim within 20 yd - Cast Wind (2 s cone from her facing, no target)'),
 (161784, 0, 16, 0, 0, 0, 100, 0, 12000, 14000, 18000, 24000, 0, 0, 12, 161905, 3, 5000, 0, 0, 0, 5, 40, 1, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - In Combat - Summon a MoonFire Zone under a random player'),
 (161784, 0, 17, 0, 0, 0, 100, 1, 10000, 10000, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - In Combat 10 s, once - Say line 2'),
 (161784, 0, 18, 0, 0, 0, 100, 1, 20000, 20000, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Elydna Wingstroke - In Combat 20 s, once - Say line 3'),

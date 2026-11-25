@@ -10804,10 +10804,12 @@ public:
                     break;
                 case 256476:
                 {
-                    constexpr uint32 FifteenYardRange = 11;
+                    constexpr uint32 TwentyYardRange = 3;
+                    constexpr uint32 TwentyYardRadius = 9;
                     spellInfo->AttributesEx5 |= SPELL_ATTR5_AI_DOESNT_FACE_TARGET;
-                    spellInfo->RangeEntry = sSpellRangeStore.LookupEntry(FifteenYardRange);
-                    spellInfo->Effects[EFFECT_1].RadiusEntry = spellInfo->Effects[EFFECT_0].RadiusEntry;
+                    spellInfo->RangeEntry = sSpellRangeStore.LookupEntry(TwentyYardRange);
+                    spellInfo->Effects[EFFECT_0].RadiusEntry = sSpellRadiusStore.LookupEntry(TwentyYardRadius);
+                    spellInfo->Effects[EFFECT_1].RadiusEntry = sSpellRadiusStore.LookupEntry(TwentyYardRadius);
                     break;
                 }
                 case 256779:
