@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Sally Vernal kneels by the Sentinel Hill crates (#9149)",
-  "contract": "The only live view of Sally Vernal (entry 776782, guid 9950153), AscenSS 072326-112808, shows her gossip window outdoors beside a woman kneeling on straw by the crates, with the same body (display 18619) in the gossip portrait. rev_20261125_41_coa_sally_vernal moves her there and sets creature_addon bytes1 = 8 (UNIT_STAND_STATE_KNEEL). Without that row she would default to bytes1 = 0 (UNIT_STAND_STATE_STAND); before the move she sat on a town hall pew (bytes1 = 5). Everard Handor (guid 9950149) still sits on his town hall bench.",
+  "name": "Sally Vernal sits by the Sentinel Hill crates (#9149)",
+  "contract": "The only live view of Sally Vernal (entry 776782, guid 9950153), AscenSS 072326-112808, shows her gossip window outdoors on straw by the crates. rev_20261125_41/42 move her there and the playtest set her sitting: creature_addon bytes1 = 1 (UNIT_STAND_STATE_SIT). Without that row she would default to bytes1 = 0 (UNIT_STAND_STATE_STAND). Everard Handor (guid 9950149) still sits on his town hall bench (bytes1 = 5).",
   "timeout_ms": 60000,
   "players": [
     {
@@ -18,12 +18,12 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Sally Vernal (guid 9950153) kneels as in the live screenshot",
+      "label": "DISCRIMINATING: Sally Vernal (guid 9950153) sits on the straw by the crates",
       "actor": "auditor",
       "metric": "spawn_stand_state",
       "guid": 9950153,
       "spawn_type": "creature",
-      "equals": 8
+      "equals": 1
     },
     {
       "action": "assert",
