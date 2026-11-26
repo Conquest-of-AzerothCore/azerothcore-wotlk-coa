@@ -5,10 +5,12 @@
 #include "Log.h"
 #include "Map.h"
 #include "MapMgr.h"
+#include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuras.h"
+#include "SpellScript.h"
 #include "Vehicle.h"
 #include "WaypointMgr.h"
 #include <algorithm>
@@ -145,9 +147,209 @@ public:
 };
 }
 
+namespace
+{
+constexpr uint32 SPELL_LEAVE_FERRY = 355658;
+constexpr uint32 SPELL_VEHICLE_PARACHUTE = 45472;
+constexpr int8 FERRY_RIDER_SEAT = 0;
+constexpr uint32 DATA_FERRY_MOORED = 1;
+constexpr float FERRY_BOARDING_RANGE = 30.0f;
+constexpr float FERRY_LANDING_RANGE = 40.0f;
+constexpr Milliseconds FERRY_CAST_OFF_DELAY = 1s;
+constexpr Milliseconds FERRY_DESPAWN_DELAY = 2s;
+constexpr Seconds FERRY_RESPAWN_DELAY = 10s;
+
+struct FerryCrossing
+{
+    uint32 Boat;
+    uint32 Path;
+    float LandingX;
+    float LandingY;
+    float LandingZ;
+};
+
+constexpr std::array<FerryCrossing, 2> ThelsamarFerryCrossings = { {
+    { 255397, 25539700, -5461.0f, -3694.5f, 300.311f },
+    { 255398, 25539800, -5171.0f, -3166.0f, 303.296f }
+} };
+
+FerryCrossing const* FindFerryCrossing(uint32 boatEntry)
+{
+    auto crossing = std::find_if(ThelsamarFerryCrossings.begin(), ThelsamarFerryCrossings.end(),
+        [boatEntry](FerryCrossing const& candidate) { return candidate.Boat == boatEntry; });
+    return crossing != ThelsamarFerryCrossings.end() ? &*crossing : nullptr;
+}
+
+enum class FerryState
+{
+    Moored,
+    Sailing,
+    Finished
+};
+
+struct npc_coa_thelsamar_ferry : public VehicleAI
+{
+    explicit npc_coa_thelsamar_ferry(Creature* creature) : VehicleAI(creature),
+        _crossing(FindFerryCrossing(creature->GetEntry())) { }
+
+    void Reset() override
+    {
+        if (_state == FerryState::Sailing)
+            return;
+
+        _state = FerryState::Moored;
+        _rider.Clear();
+        scheduler.CancelAll();
+        me->setActive(false);
+    }
+
+    void UpdateAI(uint32 diff) override
+    {
+        VehicleAI::UpdateAI(diff);
+        scheduler.Update(diff);
+    }
+
+    uint32 GetData(uint32 type) const override
+    {
+        if (type != DATA_FERRY_MOORED || _state != FerryState::Moored || !me->IsAlive())
+            return 0;
+
+        Vehicle const* kit = me->GetVehicleKit();
+        return kit && kit->HasEmptySeat(FERRY_RIDER_SEAT) ? 1 : 0;
+    }
+
+    void PassengerBoarded(Unit* passenger, int8 seatId, bool apply) override
+    {
+        if (!_crossing)
+            return;
+
+        if (!apply)
+        {
+            passenger->RemoveAurasDueToSpell(SPELL_VEHICLE_PARACHUTE);
+            if (_state == FerryState::Sailing && passenger->GetGUID() == _rider)
+                scheduler.Schedule(0ms, [this](TaskContext) { EndIfRiderLeft(); });
+            return;
+        }
+
+        if (_state != FerryState::Moored || seatId != FERRY_RIDER_SEAT)
+            return;
+
+        _state = FerryState::Sailing;
+        _rider = passenger->GetGUID();
+        me->setActive(true);
+        scheduler.Schedule(FERRY_CAST_OFF_DELAY, [this](TaskContext) { CastOff(); });
+    }
+
+    void WaypointPathEnded(uint32, uint32 pathId) override
+    {
+        if (!_crossing || pathId != _crossing->Path || _state != FerryState::Sailing)
+            return;
+
+        _state = FerryState::Finished;
+        if (Player* rider = SeatedRider())
+        {
+            rider->ExitVehicle();
+            rider->CastSpell(rider, SPELL_LEAVE_FERRY, true);
+        }
+        Despawn();
+    }
+
+private:
+    Player* SeatedRider() const
+    {
+        Player* rider = ObjectAccessor::GetPlayer(*me, _rider);
+        return rider && rider->GetVehicleBase() == me ? rider : nullptr;
+    }
+
+    void CastOff()
+    {
+        if (_state == FerryState::Sailing)
+            me->GetMotionMaster()->MoveWaypoint(_crossing->Path, false);
+    }
+
+    void EndIfRiderLeft()
+    {
+        if (_state != FerryState::Sailing || SeatedRider())
+            return;
+
+        _state = FerryState::Finished;
+        me->GetMotionMaster()->Clear();
+        me->StopMoving();
+        Despawn();
+    }
+
+    void Despawn()
+    {
+        me->DespawnOrUnsummon(FERRY_DESPAWN_DELAY, FERRY_RESPAWN_DELAY);
+    }
+
+    FerryCrossing const* _crossing;
+    FerryState _state = FerryState::Moored;
+    ObjectGuid _rider;
+};
+
+class spell_coa_ride_ferry : public SpellScript
+{
+    PrepareSpellScript(spell_coa_ride_ferry);
+
+    void SelectMooredBoat(WorldObject*& target)
+    {
+        Unit* rider = GetCaster();
+        Creature* boat = target ? target->ToCreature() : nullptr;
+        if (!rider || !boat || !CanBoard(rider, boat))
+            target = nullptr;
+    }
+
+    static bool CanBoard(Unit const* rider, Creature const* boat)
+    {
+        return rider->IsPlayer() && !rider->IsInCombat() && !rider->GetVehicle() && !rider->IsInFlight() &&
+            FindFerryCrossing(boat->GetEntry()) && rider->IsWithinDist(boat, FERRY_BOARDING_RANGE) &&
+            boat->IsAIEnabled && boat->AI()->GetData(DATA_FERRY_MOORED);
+    }
+
+    void Register() override
+    {
+        OnObjectTargetSelect += SpellObjectTargetSelectFn(spell_coa_ride_ferry::SelectMooredBoat, EFFECT_0,
+            TARGET_UNIT_NEARBY_ENTRY);
+    }
+};
+
+class spell_coa_leave_ferry : public SpellScript
+{
+    PrepareSpellScript(spell_coa_leave_ferry);
+
+    void SelectNearestLanding(SpellDestination& dest)
+    {
+        Unit* rider = GetCaster();
+        if (!rider)
+            return;
+
+        auto nearest = std::min_element(ThelsamarFerryCrossings.begin(), ThelsamarFerryCrossings.end(),
+            [rider](FerryCrossing const& a, FerryCrossing const& b)
+            {
+                return rider->GetExactDist2dSq(a.LandingX, a.LandingY) <
+                    rider->GetExactDist2dSq(b.LandingX, b.LandingY);
+            });
+        if (rider->GetExactDist2d(nearest->LandingX, nearest->LandingY) > FERRY_LANDING_RANGE)
+            return;
+
+        dest.Relocate({ nearest->LandingX, nearest->LandingY, nearest->LandingZ, rider->GetOrientation() });
+    }
+
+    void Register() override
+    {
+        OnDestinationTargetSelect += SpellDestinationTargetSelectFn(spell_coa_leave_ferry::SelectNearestLanding,
+            EFFECT_0, TARGET_DEST_DB);
+    }
+};
+}
+
 void AddSC_AscensionCaravanCarts()
 {
     new CaravanCartGrids();
     new CaravanCartPassengerSave();
     RegisterCreatureAI(npc_coa_caravan_cart);
+    RegisterCreatureAI(npc_coa_thelsamar_ferry);
+    RegisterSpellScript(spell_coa_ride_ferry);
+    RegisterSpellScript(spell_coa_leave_ferry);
 }
