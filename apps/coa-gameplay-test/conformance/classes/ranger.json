@@ -4787,6 +4787,140 @@
         5000,
         10000
       ]
+    },
+    {
+      "spell": 803115,
+      "name": "Snatch (disarm lasts 4 s)",
+      "kind": "cast_applies_aura",
+      "variant": "armed",
+      "label_suffix": "armed",
+      "quote": "Snatch an enemy's melee weapons, disarming them for $d.",
+      "expected_ms": 4000,
+      "applied_aura": 803123,
+      "target": "dummy",
+      "cast_spell": 803115,
+      "cast_target": "dummy",
+      "dummy_entry": 38,
+      "observe_source": "803115 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 803123 (Snatch, Effect[1] aura 254 SPELL_AURA_MOD_DISARM_OFFHAND, Effect[2] aura 67 SPELL_AURA_MOD_DISARM, Mechanic disarm), TARGET_UNIT_TARGET_ENEMY; $d = 4000 (803115 DurationIndex 35, Spell.dbc), and ApplyAscensionRangerTalentContracts (AscensionRangerTalents.cpp:575-577) gives 803123 the DurationEntry of 803115. SpellInfo::CheckTarget refuses an unarmed target with SPELL_FAILED_TARGET_NO_WEAPONS (124), so the dummy is creature entry 38, whose creature_equip_template row (38, 1, 1896, 0, 0, 18019; data/sql/base/db_world/creature_equip_template.sql:42) holds item 1896 in the main-hand slot; the default entry 36 has no row and never receives the disarm (tool lane run 20261127-172233 read 803123 absent after a cast on entry 36, run 20261127-173612 read 4000 ms on entry 38). The readback reads the aura duration right after a real cast and the expiry pair reads it present just before 4 s and absent just after. Reference search 2026-11-27: coa-history 803115: 3 player casts, 2 minion casts, 1 SPELL_MISSED in 2 logs, no aura event of 803123 recorded (a disarm of a monster leaves no player-visible aura line), so the log gives no duration."
+    },
+    {
+      "spell": 803113,
+      "name": "Trueshot Lodge Training (off-hand swing)",
+      "kind": "hit_ratio",
+      "variant": "offhand_swing",
+      "label_suffix": "offhand_swing",
+      "quote": "Increases your off-hand weapon damage by $s1%.",
+      "expected": 1.25,
+      "swing_hand": 1,
+      "metric": "melee_damage_total",
+      "control": {},
+      "treatment": {
+        "learn": [
+          803113
+        ]
+      },
+      "critical": false,
+      "off_hand_item": 2534,
+      "trials": 30,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "$s1 = 25 (803113 Effect[0] aura 122 SPELL_AURA_MOD_OFFHAND_DAMAGE_PCT, EffectBasePoints 24 + 1, read from Spell.dbc): the off-hand damage multiplier grows a plain off-hand white swing by 1.25, as Slice & Dice 704361 (Felsworn off-hand swing, the same shape). Applied hits: the caster auto attacks the dummy for one off-hand swing interval per trial and the plain (not critical, not glancing) off-hand hits are read, without the passive (control) and with 803113 learned (treatment). Weapons: the class file maps 803113 to the Polearm set (spell_weapon_sets, for its polearm bleed clause), but an entry with swing_hand 1 and off_hand_item 2534 arms the default Daggers set (one_hand_main falls back from the 2H Polearm set), so the off-hand is a dagger 2534 as the reference character carries it (Ranger ADR 0002; tool lane run 20261127-174743 read +24.86% against 25 and +50.05% against 50). Attack power fixture 20000 in both arms. Reference search 2026-11-27: coa-history spell 803113: 0 events in 186 logs (a passive leaves no event; positive control 803115 has events); nothing else found."
+    },
+    {
+      "spell": 803855,
+      "name": "Trueshot Lodge Training (off-hand swing)",
+      "kind": "hit_ratio",
+      "variant": "offhand_swing",
+      "label_suffix": "offhand_swing",
+      "quote": "Increases your off-hand weapon damage by $s1%.",
+      "expected": 1.5,
+      "swing_hand": 1,
+      "metric": "melee_damage_total",
+      "control": {},
+      "treatment": {
+        "learn": [
+          803855
+        ]
+      },
+      "critical": false,
+      "off_hand_item": 2534,
+      "trials": 30,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "$s1 = 50 (803855 Effect[0] aura 122 SPELL_AURA_MOD_OFFHAND_DAMAGE_PCT, EffectBasePoints 49 + 1, read from Spell.dbc): the off-hand damage multiplier grows a plain off-hand white swing by 1.5, as Slice & Dice 704361 (Felsworn off-hand swing, the same shape). Applied hits: the caster auto attacks the dummy for one off-hand swing interval per trial and the plain (not critical, not glancing) off-hand hits are read, without the passive (control) and with 803855 learned (treatment). Weapons: the class file maps 803855 to the Polearm set (spell_weapon_sets, for its polearm bleed clause), but an entry with swing_hand 1 and off_hand_item 2534 arms the default Daggers set (one_hand_main falls back from the 2H Polearm set), so the off-hand is a dagger 2534 as the reference character carries it (Ranger ADR 0002; tool lane run 20261127-174743 read +24.86% against 25 and +50.05% against 50). Attack power fixture 20000 in both arms. Reference search 2026-11-27: coa-history spell 803855: 0 events in 186 logs (a passive leaves no event; positive control 803115 has events); nothing else found."
+    },
+    {
+      "spell": 573056,
+      "name": "Dragonhawk Tamer (Dragonhawk lasts 15 s)",
+      "kind": "summon_lifetime",
+      "variant": "at_cast",
+      "label_suffix": "at_cast",
+      "quote": "to assist you in combat for $573058d.",
+      "talent": 573056,
+      "trigger_spell": 800086,
+      "stop_ms": 400,
+      "entry": 52393,
+      "expected_ms": 15000,
+      "spawn_window": [
+        1,
+        300
+      ],
+      "end_window": [
+        14000,
+        16000
+      ],
+      "spawn_at_cast": true,
+      "observe_source": "573056 is the talent whose Horn use summons a Dragonhawk (creature 52393 NPC_DRAGONHAWK, AscensionRangerTalents.cpp:64) for $573058d = 15000 ms (573058 DurationIndex, Spell.dbc). The trigger is Horn of War 800086 cast at the dummy, its aura removed after 400 ms so one Dragonhawk is summoned; the talent's roll is forced by the harness mutant. The summon lands inside the cast, so spawn_at_cast reads the owned count right before the treatment cast (0) and opens the spawn polls with it (ADR 1339): tool lane run 20261127-180446 read the spawn in (0, 8] ms and the end in (14974, 15008] ms. The control (Horn cast before the talent is learned) reads no Dragonhawk. Reference search 2026-11-27: coa-history spell 573056: 0 events in 186 logs (a passive leaves no event; positive control 803115 has events); nothing else found."
+    },
+    {
+      "spell": 520753,
+      "name": "Guise",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Usable while stealthed.",
+      "state_aura": 801345,
+      "control_spell": 706399,
+      "kept": true,
+      "observe_source": "Spell::prepare removes the AURA_INTERRUPT_FLAG_CAST auras of a spell that lacks SPELL_ATTR1_ALLOW_WHILE_STEALTHED (\"Does not break stealth\"); Elude 801345 (Effect[0] aura 16 stealth, form 30, AuraInterruptFlags 146439 = 0x23c07, which carries the cast flag) is such an aura. Guise 520753 carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED in AttributesEx (Spell.dbc), the control Battle Screech 706399 (AttributesEx 0) does not. The caster sets Elude on itself, casts Battle Screech 706399 on itself (goes through, Elude gone), sets Elude again after the global cooldown and casts 520753 on itself: it must go through and leave Elude present. Reading the clause as the spell keeping the state it is used in is the attribute's meaning, not a refusal (ADR 1337; the mentor rules on the reading). Reference search 2026-11-27: coa-history spell 520753: 0 events in 186 logs (positive control 520578 Adrenaline Rush has 202 casts); Guise also carries Stances 536870912 (form 30, Elude), so it is cast from Elude. The exploratory tool run 20261127-175527 showed Quick Shot 572732 (no attribute) ends Elude while Guise, Adrenaline Rush and Falcon Scout keep it."
+    },
+    {
+      "spell": 520578,
+      "name": "Adrenaline Rush",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Usable while stealthed.",
+      "state_aura": 801345,
+      "control_spell": 706399,
+      "kept": true,
+      "observe_source": "Spell::prepare removes the AURA_INTERRUPT_FLAG_CAST auras of a spell that lacks SPELL_ATTR1_ALLOW_WHILE_STEALTHED (\"Does not break stealth\"); Elude 801345 (Effect[0] aura 16 stealth, form 30, AuraInterruptFlags 146439 = 0x23c07, which carries the cast flag) is such an aura. Adrenaline Rush 520578 carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED in AttributesEx (Spell.dbc), the control Battle Screech 706399 (AttributesEx 0) does not. The caster sets Elude on itself, casts Battle Screech 706399 on itself (goes through, Elude gone), sets Elude again after the global cooldown and casts 520578 on itself: it must go through and leave Elude present. Reading the clause as the spell keeping the state it is used in is the attribute's meaning, not a refusal (ADR 1337; the mentor rules on the reading). Reference search 2026-11-27: coa-history spell 520578: 202 casts and 202 auras in 36 logs, which cannot show whether stealth held; nothing else found. The exploratory tool run 20261127-175527 showed Quick Shot 572732 (no attribute) ends Elude while Guise, Adrenaline Rush and Falcon Scout keep it."
+    },
+    {
+      "spell": 561395,
+      "name": "Falcon Scout",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Usable while in Elude.",
+      "state_aura": 801345,
+      "control_spell": 706399,
+      "kept": true,
+      "observe_source": "Spell::prepare removes the AURA_INTERRUPT_FLAG_CAST auras of a spell that lacks SPELL_ATTR1_ALLOW_WHILE_STEALTHED (\"Does not break stealth\"); Elude 801345 (Effect[0] aura 16 stealth, form 30, AuraInterruptFlags 146439 = 0x23c07, which carries the cast flag) is such an aura. Falcon Scout 561395 carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED in AttributesEx (Spell.dbc), the control Battle Screech 706399 (AttributesEx 0) does not. The caster sets Elude on itself, casts Battle Screech 706399 on itself (goes through, Elude gone), sets Elude again after the global cooldown and casts 561395 on itself: it must go through and leave Elude present. Reading the clause as the spell keeping the state it is used in is the attribute's meaning, not a refusal (ADR 1337; the mentor rules on the reading). Reference search 2026-11-27: coa-history spell 561395: 5 casts and 5 summons in 4 logs, which cannot show whether Elude held; nothing else found. The exploratory tool run 20261127-175527 showed Quick Shot 572732 (no attribute) ends Elude while Guise, Adrenaline Rush and Falcon Scout keep it."
+    },
+    {
+      "spell": 705094,
+      "name": "Defense of the Ancients (stack cap with Blood-Cursed Armor 685028)",
+      "kind": "group_stack_cap",
+      "variant": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 685028,
+      "partner_effect": 0,
+      "metric": "armor",
+      "relation": "additive",
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "observe_source": "data/sql/updates/pending_db_world/rev_1789953857480777600.sql:4-20 spell_group 2000200 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, the raid armor group) lists Defense of the Ancients 705094 and Blood-Cursed Armor 685028, both passive Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID with aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (armor), BasePoints 389 + 1 with 25 per level (EffectRealPointsPerLevel, 1140 at the reference level 60, read at the class level since ADR 1336). The caster's armor is read baseline, after learning 705094 alone (+1140) and after also learning 685028: the combined reading stays at +1140, not +2280 (relation additive, tolerance 1). Tool lane run 20261127-175023 read 276, 1416, 1416. Control for 705094 landing: the ally_armor entry (+1140 alone)."
     }
   ],
   "player_observations": [],
