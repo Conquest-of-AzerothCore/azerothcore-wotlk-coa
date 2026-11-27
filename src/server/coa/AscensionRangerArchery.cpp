@@ -37,6 +37,7 @@ enum RangerArcherySpells : uint32
     SPELL_HAWKEYE = 800358,
     SPELL_HAWKEYE_ARROW = 801192,
     SPELL_HUNTING_QUIVER = 800262,
+    SPELL_SKIRMISHERS_QUIVER = 801069,
     SPELL_STUDDED_ARROWS_RANK_1 = 300706,
     SPELL_STUDDED_ARROWS_RANK_2 = 301359
 };
@@ -386,6 +387,18 @@ void ApplyHuntingQuiverCreatureCriticalChance(SpellInfo* info)
         LOG_ERROR("coa", "Skipped unexpected Hunting Quiver record {}", info->Id);
 }
 
+void ApplySkirmishersQuiverCriticalDamageSchools(SpellInfo* info)
+{
+    if (info->Id != SPELL_SKIRMISHERS_QUIVER)
+        return;
+    SpellEffectInfo& critical = info->Effects[EFFECT_1];
+    if (IsRangerSpell(info) && critical.IsAura(SPELL_AURA_MOD_CRIT_DAMAGE_BONUS) &&
+        critical.MiscValue == SPELL_SCHOOL_MASK_NATURE)
+        critical.MiscValue = SPELL_SCHOOL_MASK_ALL;
+    else
+        LOG_ERROR("coa", "Skipped unexpected Skirmisher's Quiver record {}", info->Id);
+}
+
 void ApplyStuddedArrowsDamageModifier(SpellInfo* info)
 {
     if (info->Id != SPELL_STUDDED_ARROWS_RANK_1 && info->Id != SPELL_STUDDED_ARROWS_RANK_2)
@@ -427,6 +440,7 @@ public:
         ApplyBrutalShotAttributes(info);
         ApplySkirmishCriticalStrikeScope(info);
         ApplyHuntingQuiverCreatureCriticalChance(info);
+        ApplySkirmishersQuiverCriticalDamageSchools(info);
         ApplyStuddedArrowsDamageModifier(info);
         ApplyQuickShotRange(info);
     }
