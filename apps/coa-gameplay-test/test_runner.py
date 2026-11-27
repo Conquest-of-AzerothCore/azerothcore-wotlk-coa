@@ -1582,7 +1582,7 @@ class RunnerTests(unittest.TestCase):
             scenario['steps'].append({'action': 'snapshot', 'actor': 'caster', 'metric': metric,
                                       'spell': 116, 'target': 'target', 'periodic': True, 'save_as': 'tick'})
             self.assertIs(run.validate(scenario), scenario)
-            for change in ({'periodic': 1}, {'metric': 'spell_log_count'}):
+            for change in ({'periodic': 1}, {'metric': 'spell_heal_absorb_total'}):
                 invalid = copy.deepcopy(scenario)
                 invalid['steps'][-1].update(change)
                 with self.assertRaises(ValueError):
