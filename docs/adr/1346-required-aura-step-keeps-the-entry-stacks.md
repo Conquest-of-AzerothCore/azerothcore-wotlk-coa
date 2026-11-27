@@ -1,8 +1,9 @@
-# 1346. The required-aura step of a metric_delta cast keeps the stack count the entry sets
+# 1346. The required-aura step of a metric_delta, hit_ratio and crit_rate cast keeps the stack count the entry sets
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-27
-- Rulings: Ranger fix lane sixth pass (claims 369, 226 and 22); extends ADR 1138 (`required_aura_stacks`)
+- Rulings: Ranger fix lane sixth pass (claims 369, 226 and 22); Ranger fix lane seventh pass (claim 395);
+  extends ADR 1138 (`required_aura_stacks`)
 
 ## Context
 
@@ -19,8 +20,12 @@ Advantage whatever the entry set, and the server behaved as the tooltip says (fi
   CasterAuraSpell on the caster to a positive stack count since the last `cast` step, the automatic step sets that
   count instead of one. A removal (0 stacks), another spell, another unit or a count set before an earlier cast does not
   count.
-- Only the `metric_delta` cast (`cast_steps` of `metric_delta_scenario`) passes its steps. Every other caller keeps one
-  stack. `required_aura_stacks` (ADR 1138) still overrides the count afterwards.
+- The `metric_delta` cast (`cast_steps` of `metric_delta_scenario`) passes its steps. So does the observed cast of each
+  `hit_ratio` trial and each `crit_rate` trial (`hit_ratio_cast(..., preceding=steps)`, for a caster other than the
+  reference caster the window is not read): the arm auras of the trial are set just before it, so a treatment arm that
+  sets Advantage 804329 to two stacks casts Woodland Arrow 806448 with two (claim 395; the control arm still gets one).
+  Every other caller (warmups, arm casts, swing entries, the other kinds) keeps one stack.
+  `required_aura_stacks` (ADR 1138) still overrides the count afterwards.
 - No new field and no contract text: an entry that states a stack count gets it, as it already read.
 
 ## Consequences
@@ -34,3 +39,12 @@ Advantage whatever the entry set, and the server behaved as the tooltip says (fi
   prove re-reads it.
 - Tests: `test_required_aura_kept_stacks.py` (the window rules, the phase and after counts reaching the cast, the
   unchanged one-stack shape, and a mutant that restores the one-stack reset and fails the stack check).
+- Held entry 221 (Woodland Arrow `advantage_damage`, two stacks against none): the treatment arm's cast now carries two
+  stacks, the stated x1.6 (+30% per stack). Tests: `HitRatioKeepsArmStacksTests` (two and three stacks reach the cast,
+  an arm without the caster aura keeps one, a one-stack reset mutant fails).
+- Ranger generation (class 21, every spell, 789 scenarios) is byte-identical before and after: no committed entry
+  changes. The held Woodland Arrow entry, put into the class file for one prove (806448, two runs, restored after),
+  read the treatment arm at two stacks against the control's one: per-hit ratio 1.2284 and 1.2229 over 148 trials per
+  arm, against (1 + 2 x 0.3) / (1 + 0.3) = 1.2308 for +30% per stack, so +29.7% and +29.0% per stack. The entry's
+  stated x1.6 compares two stacks with none, which the required-aura step cannot give (the control casts with one
+  stack): the entry's expectation is for its author to restate (two stacks against one: x1.2308).
