@@ -32,14 +32,26 @@
   {
     "spell": 92116,
     "clause": "Your Wild Strike now generates 1 additional Advantage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92116 behaviour_metric_delta wild_strike"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 2
   },
   {
     "spell": 92116,
     "clause": "Removes the minimum range of your ranged abilities.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92116 behaviour_metric_delta min_range"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 3
   },
   {
     "spell": 92117,
@@ -94,17 +106,30 @@
     "spell": 300700,
     "clause": "Increases the range of your ranged abilities and Auto Shot by $s1 yds.",
     "labels": [
-      "300700 effect_value e0 #0"
+      "300700 effect_value e0 #0",
+      "300700 behaviour_metric_delta range_extended",
+      "300700 behaviour_metric_delta range_capped",
+      "300700 behaviour_metric_delta auto_shot_extended",
+      "300700 behaviour_metric_delta auto_shot_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 9
   },
   {
     "spell": 300706,
     "clause": "Increases the ranged weapon damage dealt by Quick Shot by $s1%.",
     "labels": [
-      "300706 effect_value e0 #0"
+      "300706 effect_value e0 #0",
+      "300706 behaviour_hit_ratio quick_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 10
   },
   {
     "spell": 300897,
@@ -123,33 +148,56 @@
     "spell": 301066,
     "clause": "Increases your ranged haste by $s1% of your Agility.",
     "labels": [
-      "301066 effect_value e0 #0"
+      "301066 effect_value e0 #0",
+      "301066 behaviour_metric_delta haste_base",
+      "301066 behaviour_metric_delta haste_agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 12
   },
   {
     "spell": 301146,
     "clause": "Increases your attack power and Agility by $s1%.",
     "labels": [
-      "301146 effect_value e0 #0"
+      "301146 effect_value e0 #0",
+      "301146 behaviour_metric_delta attack_power",
+      "301146 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 13
   },
   {
     "spell": 301248,
     "clause": "Increases your attack power and Agility by $s1%.",
     "labels": [
-      "301248 effect_value e0 #0"
+      "301248 effect_value e0 #0",
+      "301248 behaviour_metric_delta attack_power",
+      "301248 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 14
   },
   {
     "spell": 301249,
     "clause": "Damage dealt by Auto Shot now restores $561183s1 Focus.",
     "labels": [
-      "301249 effect_value 561183e0 #0"
+      "301249 effect_value 561183e0 #0",
+      "301249 behaviour_metric_delta auto_shot_focus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 15
   },
   {
     "spell": 301359,
@@ -220,8 +268,14 @@
   {
     "spell": 572732,
     "clause": "Generates 1 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572732 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 24
   },
   {
     "spell": 572732,
@@ -278,8 +332,14 @@
   {
     "spell": 500103,
     "clause": "Only 1 Quiver may be active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500103 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 32
   },
   {
     "spell": 500103,
@@ -429,9 +489,14 @@
     "spell": 520574,
     "clause": "Increases your critical strike chance by $s1%",
     "labels": [
-      "520574 effect_value e0 #0"
+      "520574 effect_value e0 #0",
+      "520574 behaviour_metric_delta melee_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 48
   },
   {
     "spell": 520574,
@@ -640,9 +705,14 @@
     "spell": 520879,
     "clause": "Increases your critical strike chance by $s1%",
     "labels": [
-      "520879 effect_value e0 #0"
+      "520879 effect_value e0 #0",
+      "520879 behaviour_metric_delta melee_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 70
   },
   {
     "spell": 520879,
@@ -701,9 +771,14 @@
     "clause": "Increase the friendly target's armor by ${$m1+0}",
     "labels": [
       "523493 effect_value e0 #0",
-      "523493 aura_amount e0 #0"
+      "523493 aura_amount e0 #0",
+      "523493 behaviour_metric_delta armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 78
   },
   {
     "spell": 523493,
@@ -711,9 +786,20 @@
     "labels": [
       "523493 effect_value e1 #1",
       "523493 aura_amount e1 #1",
-      "523493 aura_duration_ms #2"
+      "523493 aura_duration_ms #2",
+      "523493 behaviour_metric_delta stat_0",
+      "523493 behaviour_metric_delta stat_1",
+      "523493 behaviour_metric_delta stat_2",
+      "523493 behaviour_metric_delta stat_3",
+      "523493 behaviour_metric_delta stat_4",
+      "523493 behaviour_cast_applies_aura duration",
+      "523493 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 79
   },
   {
     "spell": 523493,
@@ -728,9 +814,14 @@
     "clause": "Increases nearby party and raid member's armor by ${$m1+0}",
     "labels": [
       "523513 effect_value e0 #0",
-      "523513 aura_amount e0 #0"
+      "523513 aura_amount e0 #0",
+      "523513 behaviour_metric_delta armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 81
   },
   {
     "spell": 523513,
@@ -738,9 +829,20 @@
     "labels": [
       "523513 effect_value e1 #1",
       "523513 aura_amount e1 #1",
-      "523513 aura_duration_ms #2"
+      "523513 aura_duration_ms #2",
+      "523513 behaviour_metric_delta stat_0",
+      "523513 behaviour_metric_delta stat_1",
+      "523513 behaviour_metric_delta stat_2",
+      "523513 behaviour_metric_delta stat_3",
+      "523513 behaviour_metric_delta stat_4",
+      "523513 behaviour_cast_applies_aura duration",
+      "523513 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 82
   },
   {
     "spell": 524600,
@@ -864,9 +966,14 @@
     "spell": 525048,
     "clause": "Increases the damage of Deadshot by $s1%.",
     "labels": [
-      "525048 effect_value e0 #0"
+      "525048 effect_value e0 #0",
+      "525048 behaviour_hit_ratio deadshot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 96
   },
   {
     "spell": 532261,
@@ -986,23 +1093,40 @@
     "spell": 560531,
     "clause": "Increases party and raid member's melee and ranged attack power by $s1%.",
     "labels": [
-      "560531 effect_value e0 #0"
+      "560531 effect_value e0 #0",
+      "560531 behaviour_party_stat_ratio party_ap",
+      "560531 behaviour_party_stat_ratio party_rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 111
   },
   {
     "spell": 560531,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560531 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 112
   },
   {
     "spell": 560531,
     "clause": "In addition, increases your damage dealt by $s3%.",
     "labels": [
-      "560531 effect_value e2 #1"
+      "560531 effect_value e2 #1",
+      "560531 behaviour_hit_ratio quick_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 113
   },
   {
     "spell": 560688,
@@ -1153,17 +1277,30 @@
     "spell": 561110,
     "clause": "Reduces the cooldown of Cutthroat by $/1000;s2 sec,",
     "labels": [
-      "561110 effect_value e1 #0"
+      "561110 effect_value e1 #0",
+      "561110 cost_gate 800359 cutthroat without",
+      "561110 cost_gate 800359 cutthroat with",
+      "561110 cost_gate 800359 cutthroat beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 130
   },
   {
     "spell": 561110,
     "clause": "but reduces the range of Cutthroat by $s3 yds.",
     "labels": [
-      "561110 effect_value e2 #1"
+      "561110 effect_value e2 #1",
+      "561110 behaviour_metric_delta range_reduced",
+      "561110 behaviour_metric_delta range_kept"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 131
   },
   {
     "spell": 561315,
@@ -1261,9 +1398,15 @@
     "spell": 572178,
     "clause": "Duration increased by $/1000;801700s3 sec per stack of Advantage.",
     "labels": [
-      "572178 effect_value 801700e2 #2"
+      "572178 effect_value 801700e2 #2",
+      "572178 behaviour_cast_applies_aura stack_duration",
+      "572178 behaviour_expiry stack_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 143
   },
   {
     "spell": 572372,
@@ -1503,9 +1646,15 @@
     "spell": 680276,
     "clause": "Duration increased by $/1000;804329s2 sec for each stack of Advantage.",
     "labels": [
-      "680276 effect_value 804329e1 #5"
+      "680276 effect_value 804329e1 #5",
+      "680276 behaviour_cast_applies_aura stack_duration",
+      "680276 behaviour_expiry stack_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 169
   },
   {
     "spell": 680276,
@@ -1543,9 +1692,14 @@
     "clause": "Your next Precision Shot now deals $s2% increased damage for $d,",
     "labels": [
       "680469 effect_value 680471e1 #1",
-      "680469 spell_duration 680471 #2"
+      "680469 spell_duration 680471 #2",
+      "680471 behaviour_hit_ratio precision_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 174
   },
   {
     "spell": 680469,
@@ -1631,25 +1785,41 @@
     "spell": 704312,
     "clause": "Increases the damage of Skullpiercer and Precision Shot by $s1%.",
     "labels": [
-      "704312 effect_value e0 #0"
+      "704312 effect_value e0 #0",
+      "704312 behaviour_hit_ratio skullpiercer",
+      "704312 behaviour_hit_ratio precision_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 184
   },
   {
     "spell": 704317,
     "clause": "Increases your Agility by $s2%",
     "labels": [
-      "704317 effect_value e1 #0"
+      "704317 effect_value e1 #0",
+      "704317 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-09",
+    "claim_index": 185
   },
   {
     "spell": 704317,
     "clause": "and reduces the duration of movement slowing effects on you by $s1%.",
     "labels": [
-      "704317 effect_value e0 #1"
+      "704317 effect_value e0 #1",
+      "704317 behaviour_duration_ratio"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-09",
+    "claim_index": 186
   },
   {
     "spell": 704320,
@@ -1722,17 +1892,28 @@
     "spell": 705032,
     "clause": "Increases your critical strike chance by $s1%",
     "labels": [
-      "705032 effect_value e0 #0"
+      "705032 effect_value e0 #0",
+      "705032 behaviour_metric_delta melee_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 194
   },
   {
     "spell": 705032,
     "clause": "and your hit chance by $s2%.",
     "labels": [
-      "705032 effect_value e1 #1"
+      "705032 effect_value e1 #1",
+      "705032 behaviour_metric_delta melee_hit",
+      "705032 behaviour_metric_delta spell_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 195
   },
   {
     "spell": 705033,
@@ -1886,9 +2067,15 @@
     "spell": 705061,
     "clause": "Increases the attack power scaling of Skullpiercer and Serrated Shot by $s1%.",
     "labels": [
-      "705061 effect_value e0 #0"
+      "705061 effect_value e0 #0",
+      "705061 behaviour_hit_ratio skullpiercer",
+      "705061 behaviour_hit_ratio serrated_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 214
   },
   {
     "spell": 705067,
@@ -2111,9 +2298,16 @@
     "spell": 706284,
     "clause": "Your Adrenaline Rush now incurs a $s1% reduced cooldown when used while Elude is active.",
     "labels": [
-      "706284 effect_value e0 #0"
+      "706284 effect_value e0 #0",
+      "706284 cost_gate 520578 adrenaline_rush without",
+      "706284 cost_gate 520578 adrenaline_rush with",
+      "706284 cost_gate 520578 adrenaline_rush beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 239
   },
   {
     "spell": 706483,
@@ -2143,9 +2337,14 @@
     "spell": 707319,
     "clause": "Casting Instinct now also restores $s1 extra Focus",
     "labels": [
-      "707319 effect_value e0 #0"
+      "707319 effect_value e0 #0",
+      "707319 behaviour_metric_delta focus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 242
   },
   {
     "spell": 707319,
@@ -2159,17 +2358,29 @@
     "spell": 707319,
     "clause": "In addition, Instinct now grants you an additional $s2% of your Agility as melee attack power.",
     "labels": [
-      "707319 effect_value e1 #2"
+      "707319 effect_value e1 #2",
+      "707319 behaviour_metric_delta attack_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 244
   },
   {
     "spell": 707380,
     "clause": "Reduces the cooldown of Crippling Shot by $/1000;s1 sec.",
     "labels": [
-      "707380 effect_value e0 #0"
+      "707380 effect_value e0 #0",
+      "707380 cost_gate 804725 crippling_shot without",
+      "707380 cost_gate 804725 crippling_shot with",
+      "707380 cost_gate 804725 crippling_shot beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 245
   },
   {
     "spell": 707417,
@@ -2260,17 +2471,28 @@
     "spell": 707849,
     "clause": "Increases your critical strike chance by $s1%",
     "labels": [
-      "707849 effect_value e0 #0"
+      "707849 effect_value e0 #0",
+      "707849 behaviour_metric_delta melee_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 255
   },
   {
     "spell": 707849,
     "clause": "and your hit chance by $s2%.",
     "labels": [
-      "707849 effect_value e1 #1"
+      "707849 effect_value e1 #1",
+      "707849 behaviour_metric_delta melee_hit",
+      "707849 behaviour_metric_delta spell_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 256
   },
   {
     "spell": 707850,
@@ -2284,9 +2506,15 @@
     "spell": 707884,
     "clause": "Increases the attack power scaling of Skullpiercer and Serrated Shot by $s1%.",
     "labels": [
-      "707884 effect_value e0 #0"
+      "707884 effect_value e0 #0",
+      "707884 behaviour_hit_ratio skullpiercer",
+      "707884 behaviour_hit_ratio serrated_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 258
   },
   {
     "spell": 707885,
@@ -2300,9 +2528,14 @@
     "spell": 707888,
     "clause": "Increases the damage of Serrated Shot by $s1%.",
     "labels": [
-      "707888 effect_value e0 #0"
+      "707888 effect_value e0 #0",
+      "707888 behaviour_hit_ratio serrated_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 260
   },
   {
     "spell": 712477,
@@ -2352,17 +2585,27 @@
   {
     "spell": 501732,
     "clause": "Generates $?s500024[2][1] Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "501732 behaviour_metric_delta advantage_condition"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 266
   },
   {
     "spell": 501732,
     "clause": "Strike an enemy wildly for $s1% Weapon Damage plus ${$m3+0}.",
     "labels": [
       "501732 effect_value e0 #0",
-      "501732 effect_value e2 #1"
+      "501732 effect_value e2 #1",
+      "501732 hit_mean"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "claim_index": 267,
+    "source": "c0b compare verdict 501732 hit_mean ok (P/c0b/compare/verdicts.json), no new run"
   },
   {
     "spell": 501732,
@@ -2514,8 +2757,14 @@
   {
     "spell": 800093,
     "clause": "Generates 1 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800093 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-08",
+    "claim_index": 283
   },
   {
     "spell": 800093,
@@ -2529,9 +2778,15 @@
     "spell": 800093,
     "clause": "and marking them for $800095d.",
     "labels": [
-      "800093 spell_duration 800095 #1"
+      "800093 spell_duration 800095 #1",
+      "800093 behaviour_cast_applies_aura mark",
+      "800093 behaviour_expiry mark"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-08",
+    "claim_index": 285
   },
   {
     "spell": 800093,
@@ -2598,8 +2853,14 @@
   {
     "spell": 800260,
     "clause": "Only 1 Quiver may be active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800260 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 294
   },
   {
     "spell": 800260,
@@ -2669,9 +2930,16 @@
     "clause": "Increases your damage against Beasts and Dragonkin by $s1%",
     "labels": [
       "800262 effect_value e0 #0",
-      "800262 aura_amount e0 #0"
+      "800262 aura_amount e0 #0",
+      "800262 behaviour_hit_ratio beast_damage",
+      "800262 behaviour_hit_ratio dragonkin_damage",
+      "800262 behaviour_hit_ratio humanoid_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 300
   },
   {
     "spell": 800262,
@@ -2685,8 +2953,14 @@
   {
     "spell": 800262,
     "clause": "Only 1 Quiver may be active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800262 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 302
   },
   {
     "spell": 800262,
@@ -2808,8 +3082,14 @@
   {
     "spell": 801069,
     "clause": "Only 1 Quiver may be active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801069 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 318
   },
   {
     "spell": 801069,
@@ -2852,23 +3132,40 @@
     "clause": "$?s524864[][Reducing your movement speed by $524886s3% while stealthed.] Lasts $d.",
     "labels": [
       "801345 effect_value 524886e2 #0",
-      "801345 effect_value #1"
+      "801345 effect_value #1",
+      "801345 behaviour_metric_delta speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 324
   },
   {
     "spell": 801345,
     "clause": "Cannot be used while in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801345 cast_condition blocked",
+      "801345 cast_condition allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 325
   },
   {
     "spell": 801434,
     "clause": "Your instinct kicks in, instantly restoring $s1 Focus",
     "labels": [
-      "801434 effect_value e0 #0"
+      "801434 effect_value e0 #0",
+      "801434 behaviour_metric_delta focus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 326
   },
   {
     "spell": 801434,
@@ -2876,9 +3173,14 @@
     "labels": [
       "801434 effect_value e1 #1",
       "801434 aura_amount e1 #1",
-      "801434 aura_duration_ms #2"
+      "801434 aura_duration_ms #2",
+      "801434 behaviour_metric_delta attack_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 327
   },
   {
     "spell": 801434,
@@ -2916,9 +3218,15 @@
     "spell": 801438,
     "clause": "Increases the critical strike chance of Wild Strike and Assault by $s1%.",
     "labels": [
-      "801438 effect_value e0 #0"
+      "801438 effect_value e0 #0",
+      "801438 behaviour_metric_delta wild_strike_crit",
+      "801438 behaviour_metric_delta assault_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 333
   },
   {
     "spell": 801468,
@@ -2966,26 +3274,44 @@
     "clause": "Increases your critical strike chance by $s2%",
     "labels": [
       "802039 effect_value e1 #0",
-      "802039 aura_amount e1 #0"
+      "802039 aura_amount e1 #0",
+      "802039 behaviour_metric_delta melee_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 339
   },
   {
     "spell": 802039,
     "clause": "and reduces your Focus costs by $s3%.",
     "labels": [
       "802039 effect_value e2 #1",
-      "802039 aura_amount e2 #1"
+      "802039 aura_amount e2 #1",
+      "802039 cost_gate 547205 hunting_shot without",
+      "802039 cost_gate 547205 hunting_shot with",
+      "802039 cost_gate 547205 hunting_shot beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 340
   },
   {
     "spell": 802039,
     "clause": "Lasts $/1000;804329s2 sec for each stack of Advantage.",
     "labels": [
-      "802039 effect_value 804329e1 #2"
+      "802039 effect_value 804329e1 #2",
+      "802039 behaviour_cast_applies_aura stack_duration",
+      "802039 behaviour_expiry stack_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 341
   },
   {
     "spell": 802839,
@@ -3018,8 +3344,14 @@
   {
     "spell": 803104,
     "clause": "Generates 2 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803104 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 345
   },
   {
     "spell": 803104,
@@ -3033,9 +3365,13 @@
     "spell": 803104,
     "clause": "each dealing $803105s1% Weapon Damage.",
     "labels": [
-      "803104 effect_value 803105e0 #1"
+      "803104 effect_value 803105e0 #1",
+      "803104 hit_mean"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "claim_index": 347,
+    "source": "c0b compare verdict 803104 hit_mean ok (P/c0b/compare/verdicts.json), no new run"
   },
   {
     "spell": 803104,
@@ -3161,9 +3497,14 @@
     "spell": 803871,
     "clause": "Increases the effectiveness of Instinct by $s1%.",
     "labels": [
-      "803871 effect_value e0 #0"
+      "803871 effect_value e0 #0",
+      "803871 behaviour_metric_delta attack_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 363
   },
   {
     "spell": 503453,
@@ -3259,8 +3600,14 @@
   {
     "spell": 582530,
     "clause": "Generates 2 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "582530 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 375
   },
   {
     "spell": 582530,
@@ -3445,17 +3792,28 @@
     "spell": 806957,
     "clause": "Periodic damage dealt now generates $525081s1 Focus.",
     "labels": [
-      "806957 effect_value 525081e0 #0"
+      "806957 effect_value 525081e0 #0",
+      "806957 behaviour_metric_delta tick_focus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-08",
+    "claim_index": 396
   },
   {
     "spell": 806957,
     "clause": "In addition, the range of your Bushwhack is increased by $s2 yds.",
     "labels": [
-      "806957 effect_value e1 #1"
+      "806957 effect_value e1 #1",
+      "806957 behaviour_metric_delta range_extended",
+      "806957 behaviour_metric_delta range_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-08",
+    "claim_index": 397
   },
   {
     "spell": 806973,
@@ -3522,15 +3880,34 @@
     "spell": 807206,
     "clause": "Reduces the Focus cost of Flank, Blackjack, and Wild Strike by $s1%.",
     "labels": [
-      "807206 effect_value e0 #0"
+      "807206 effect_value e0 #0",
+      "807206 cost_gate 501732 wild_strike without",
+      "807206 cost_gate 501732 wild_strike with",
+      "807206 cost_gate 501732 wild_strike beyond",
+      "807206 cost_gate 582530 flank without",
+      "807206 cost_gate 582530 flank with",
+      "807206 cost_gate 582530 flank beyond",
+      "807206 cost_gate 520568 blackjack without",
+      "807206 cost_gate 520568 blackjack with",
+      "807206 cost_gate 520568 blackjack beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 406
   },
   {
     "spell": 807330,
     "clause": "Generates 1 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807330 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 407
   },
   {
     "spell": 807330,
@@ -3593,8 +3970,14 @@
   {
     "spell": 807820,
     "clause": "Generates 1 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807820 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 415
   },
   {
     "spell": 807820,
