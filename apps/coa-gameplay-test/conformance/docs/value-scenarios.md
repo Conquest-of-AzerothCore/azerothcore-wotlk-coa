@@ -28,7 +28,8 @@ other steps leave of the harness's 10000-step limit (`MAX_SCENARIO_STEPS`, `run.
 simulated clock; the harness runs one step per world update); otherwise the effect is read once and its verdict is
 `measured`. Templar: 51 rolled tokens, 2 to 1716 reads (Vindication 501589 102, Reckoning 572741 366).
 
-When the rolled token carries a power term (`$AP`, `$RAP`, `$SP`, `$sp<school>`) and the effect owner has a
+When a rolled token, or a fixed one (`DieSides` 0 or 1, the single read of an `effect_value`; Ranger Viper's Bite
+803106 in 803104's tooltip), carries a power term (`$AP`, `$RAP`, `$SP`, `$sp<school>`) and the effect owner has a
 `spell_bonus_data` row with terms (its own row, or for a rank without one the row of the first rank of its
 `SpellRank.dbc` chain, as `SpellMgr::GetSpellBonusData` resolves it; ADR 0688), the reads are modelled before the
 judgement (ADR 0679): a direct damage effect

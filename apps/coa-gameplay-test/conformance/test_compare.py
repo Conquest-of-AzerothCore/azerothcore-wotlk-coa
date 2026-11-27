@@ -444,6 +444,38 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(verdict.status, NOT_MEASURED)
         self.assertIn('rev_x.sql: REPLACE', verdict.explanation)
 
+    def fixed_bonus_verdict(self, row, read=600.0, effect=2):
+        text = '${$m1+0+$AP*.25}'
+        label = '1001 effect_value e0 #0'
+        reader = BonusTooltips(lambda caster, forced: [Displayed(text, 600 + caster.ap * 0.25, 0, 'flat')],
+                               {(RANK, 0): (599, 1)},
+                               {(RANK, 'Effect[0]'): effect, (RANK, 'SchoolMask'): 1, (RANK, 'SpellLevel'): 0,
+                                (RANK, 'MaxLevel'): 80, (RANK, 'DmgClass'): 2})
+        item = expectation(label, 'effect_value', text, 'read flat', 0)
+        with mock.patch('compare.bonus_table', return_value=BonusTable({RANK: row} if row else {})):
+            verdict = self.value_run([item], [text], [assert_step(label, str(read))], reader)[label]
+        self.fresh()
+        return verdict
+
+    def test_a_fixed_read_plus_the_bonus_data_terms_is_ok(self):
+        verdict = self.fixed_bonus_verdict(BonusRow(RANK, 0.0, 0.0, 0.25, 0.0, 'rev_fixed.sql'))
+        self.assertEqual(verdict.status, 'ok')
+        self.assertEqual(verdict.measured, 600.0)
+        self.assertIn('spell_bonus_data 1001 (rev_fixed.sql)', verdict.explanation)
+        self.assertEqual(verdict.detail['bonus_data']['ap_term'], 78.0)
+
+    def test_a_fixed_read_without_a_row_or_with_a_lowered_read_alerts(self):
+        row = BonusRow(RANK, 0.0, 0.0, 0.25, 0.0, 'rev_fixed.sql')
+        self.assertEqual(self.fixed_bonus_verdict(None).status, 'alert')
+        self.assertEqual(self.fixed_bonus_verdict(BonusRow(RANK, 0.0, 0.0, 0.0, 0.0, 'mutant.sql')).status, 'alert')
+        self.assertEqual(self.fixed_bonus_verdict(row, read=590.0).status, 'tolerated')
+        self.assertEqual(self.fixed_bonus_verdict(row, read=520.0).status, 'alert')
+
+    def test_a_fixed_read_with_a_row_on_a_heal_effect_is_not_measured(self):
+        verdict = self.fixed_bonus_verdict(BonusRow(RANK, 0.0, 0.0, 0.25, 0.0, 'rev_fixed.sql'), effect=10)
+        self.assertEqual(verdict.status, NOT_MEASURED)
+        self.assertIn('not a direct damage effect', verdict.explanation)
+
     def test_reads_of_a_rolled_effect_follow_the_hit_mean_rule(self):
         values, needed = rolled_reads_needed()
         self.assertEqual(needed, math.ceil((2.576 * pstdev(values) / (0.01 * fmean(values))) ** 2))
