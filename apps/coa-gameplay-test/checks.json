@@ -713,6 +713,13 @@
       "args": [
         "flank"
       ]
+    },
+    {
+      "script": "check_ranger_falconstrike_ranged_weapon.py",
+      "scenarios": [
+        "ranger-falconstrike-ranged-weapon-arms"
+      ],
+      "args": []
     }
   ]
 }
