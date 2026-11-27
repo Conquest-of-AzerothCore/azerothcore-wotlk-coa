@@ -9785,6 +9785,513 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "$a1 = 40 yd (706399 Effect[0] and Effect[1] RadiusIndex 23 = 40 yd, TARGET_UNIT_CASTER_AREA_RAID). A grouped ally at 38 yd (inside 40 yd, dz 0) receives 706399; ally2 at 45 yd (outside 40 + 2.66 leeway = 42.66 yd) does not. Same shape as Red Thirst 520493 radius."
+    },
+    {
+      "spell": 572113,
+      "name": "Precision Shot (the cast is accepted in Elude)",
+      "kind": "metric_delta",
+      "variant": "usable_in_elude",
+      "label_suffix": "usable_in_elude",
+      "quote": "Usable while in Elude.",
+      "trigger_spell": 572113,
+      "target": "dummy",
+      "after_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572113
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3000,
+      "expire_ms": 3000,
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "observe_source": "Owner ruling Q-rg-4 positive_only (2026-11-27): a \"Usable while in Elude/stealthed\" clause is proven when the cast succeeds in Elude. Precision Shot 572113 is cast at the dummy: the refusal reason read (cast_failure) is 0, cast accepted, in the before phase (no Elude, the control that the fixture casts the spell at all) and 0 in the after phase, where Elude 801345 is set on the caster by a set_aura fixture before the cast (Elude is a stance, form 30, Spell.dbc Effect[1] aura 16; the clause is the positive reading of the owner ruling, no refusing path exists, Q-rg-4). The dummy stands 15 yd away: Precision Shot RangeIndex 94 has a minimum range of 8 yd (SPELL_FAILED_TOO_CLOSE 128 at 10 yd in prove-01). wait_ms and expire_ms 3000: the before-phase cast has a cast time (CastingTimeIndex 22) and the after-phase cast read SPELL_FAILED_SPELL_IN_PROGRESS (105) after 500 ms in prove-02."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (the cast is accepted in Elude)",
+      "kind": "metric_delta",
+      "variant": "usable_in_elude",
+      "label_suffix": "usable_in_elude",
+      "quote": "Usable while in Elude.",
+      "trigger_spell": 557325,
+      "target": "dummy",
+      "after_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 557325
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "dummy_distance": 10,
+      "observe_source": "Owner ruling Q-rg-4 positive_only (2026-11-27): a \"Usable while in Elude/stealthed\" clause is proven when the cast succeeds in Elude. Outmaneuver 557325 is cast at the dummy: the refusal reason read (cast_failure) is 0, cast accepted, in the before phase (no Elude, the control that the fixture casts the spell at all) and 0 in the after phase, where Elude 801345 is set on the caster by a set_aura fixture before the cast (Elude is a stance, form 30, Spell.dbc Effect[1] aura 16; the clause is the positive reading of the owner ruling, no refusing path exists, Q-rg-4)."
+    },
+    {
+      "spell": 680276,
+      "name": "Dirty Blades (the cast is accepted in Elude)",
+      "kind": "metric_delta",
+      "variant": "usable_in_elude",
+      "label_suffix": "usable_in_elude",
+      "quote": "Usable while in Elude.",
+      "trigger_spell": 680276,
+      "target": "caster",
+      "after_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 680276
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 100,
+      "observe_source": "Owner ruling Q-rg-4 positive_only (2026-11-27): a \"Usable while in Elude/stealthed\" clause is proven when the cast succeeds in Elude. Dirty Blades 680276 is cast at the caster: the refusal reason read (cast_failure) is 0, cast accepted, in the before phase (no Elude, the control that the fixture casts the spell at all) and 0 in the after phase, where Elude 801345 is set on the caster by a set_aura fixture before the cast (Elude is a stance, form 30, Spell.dbc Effect[1] aura 16; the clause is the positive reading of the owner ruling, no refusing path exists, Q-rg-4)."
+    },
+    {
+      "spell": 801434,
+      "name": "Instinct (the cast is accepted in Elude)",
+      "kind": "metric_delta",
+      "variant": "usable_in_elude",
+      "label_suffix": "usable_in_elude",
+      "quote": "Usable while stealthed.",
+      "trigger_spell": 801434,
+      "target": "caster",
+      "after_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801434
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner ruling Q-rg-4 positive_only (2026-11-27): a \"Usable while in Elude/stealthed\" clause is proven when the cast succeeds in Elude. Instinct 801434 is cast at the caster: the refusal reason read (cast_failure) is 0, cast accepted, in the before phase (no Elude, the control that the fixture casts the spell at all) and 0 in the after phase, where Elude 801345 is set on the caster by a set_aura fixture before the cast (Elude is a stance, form 30, Spell.dbc Effect[1] aura 16; the clause is the positive reading of the owner ruling, no refusing path exists, Q-rg-4)."
+    },
+    {
+      "spell": 801435,
+      "name": "Knockout (the cast is accepted in Elude)",
+      "kind": "metric_delta",
+      "variant": "usable_in_elude",
+      "label_suffix": "usable_in_elude",
+      "quote": "Usable while in Elude.",
+      "trigger_spell": 801435,
+      "target": "dummy",
+      "after_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801435
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "observe_source": "Owner ruling Q-rg-4 positive_only (2026-11-27): a \"Usable while in Elude/stealthed\" clause is proven when the cast succeeds in Elude. Knockout 801435 is cast at the dummy: the refusal reason read (cast_failure) is 0, cast accepted, in the before phase (no Elude, the control that the fixture casts the spell at all) and 0 in the after phase, where Elude 801345 is set on the caster by a set_aura fixture before the cast (Elude is a stance, form 30, Spell.dbc Effect[1] aura 16; the clause is the positive reading of the owner ruling, no refusing path exists, Q-rg-4)."
+    },
+    {
+      "spell": 705055,
+      "name": "Lethal Wounds (Viper's Bite strikes every 250 ms)",
+      "kind": "hit_period",
+      "variant": "viper_period_control",
+      "label_suffix": "viper_period_control",
+      "quote": "Increases the tick rate of your periodic damage effects by",
+      "trigger_spell": 803104,
+      "hit_spell": 803105,
+      "expected_ms": 250,
+      "window": [
+        100,
+        1100
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 1,
+      "observe_source": "Owner ruling Q-rg-6 viper_no (2026-11-27): Viper's Bite is not a periodic damage effect for Lethal Wounds. Viper's Bite 803104 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 250 ms, 4 strikes of 803105 over DurationIndex 36 (1000 ms), melee range; 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -20% does not reach it. The strikes of 803105 on the dummy are polled with game-time stamps: control without 705055 (no talent)."
+    },
+    {
+      "spell": 705055,
+      "name": "Lethal Wounds (Viper's Bite strikes every 250 ms, the talent known)",
+      "kind": "hit_period",
+      "variant": "viper_period_kept",
+      "label_suffix": "viper_period_kept",
+      "quote": "Increases the tick rate of your periodic damage effects by",
+      "trigger_spell": 803104,
+      "hit_spell": 803105,
+      "expected_ms": 250,
+      "window": [
+        100,
+        1100
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 1,
+      "learn": [
+        705055
+      ],
+      "observe_source": "Owner ruling Q-rg-6 viper_no (2026-11-27): Viper's Bite is not a periodic damage effect for Lethal Wounds. Viper's Bite 803104 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 250 ms, 4 strikes of 803105 over DurationIndex 36 (1000 ms), melee range; 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -20% does not reach it. The strikes of 803105 on the dummy are polled with game-time stamps: with 705055 learned the period stays 250 ms (the ruling), 200 ms would be the periodic reading."
+    },
+    {
+      "spell": 573060,
+      "name": "Falconstrike (the level 60 rank 806443 generates 1 Advantage)",
+      "kind": "metric_delta",
+      "variant": "advantage_rank60",
+      "label_suffix": "advantage_rank60",
+      "quote": "Using a Horn instantly transforms Quick Shot into Falconstrike.",
+      "trigger_spell": 806443,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "gate_spell": 573060,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          573338,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "The quote is the pulled-in tooltip text of 573060 that the generator can match; the claim is \"Generates 2 Advantage\" (the text of the level 11 rank 806345, pulled into 573060). Owner ruling Q-rg-2 keep_one (2026-11-27): the table AscensionCustomResourceData.h:233-234 gives Advantage 804329 two stacks to the level 11 rank 806345 and one stack to ranks 806437-806443; the rank a player holds at level 60 is 806443, whose own text reads \"Generates 1 stack of Advantage.\" The Advantage stacks on the caster read 0 before (no cast, the control) and 1 after one real Falconstrike 806443 with the talent 573060 learned and its ready aura 573338 set on the caster (the entry falcon_lasts casts it the same way). The rank 806345 is not held at level 60 (prove-04 read 0 charge on a direct cast), so its 2 stacks are not measured."
+    },
+    {
+      "spell": 807820,
+      "name": "Dust Toss (Dazed 1604 lasts 3 s on a target in melee reach)",
+      "kind": "cast_applies_aura",
+      "variant": "daze",
+      "label_suffix": "daze",
+      "quote": "and dazing them for $d.",
+      "expected_ms": 3000,
+      "applied_aura": 1604,
+      "target": "dummy",
+      "cast_spell": 807820,
+      "cast_target": "dummy",
+      "caster_auras": [
+        801345
+      ],
+      "dummy_distance": 3,
+      "read_after_ms": 200,
+      "observe_source": "Owner ruling Q-r7-3 melee (2026-11-27) and mentor M-r7-4: the Dazed 1604 applied by Effect[1] 178 lasts 3000 ms (BasePoints 2999; live Dazed 2.93-3.15 s), the $d = 4000 ms of 807820 is its hit-chance aura 333. Elude 801345 (form 30, Stances 536870912) is a caster precondition fixture. Dummy 3 yd away: Dazed read right after the cast and its expiry pair around 3 s. The displayed 4 sec differs from the ruling (client text item)."
+    },
+    {
+      "spell": 807820,
+      "name": "Dust Toss (Dazed applies to a target in melee reach)",
+      "kind": "metric_delta",
+      "variant": "daze_melee",
+      "label_suffix": "daze_melee",
+      "quote": "and dazing them for $d.",
+      "trigger_spell": 807820,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 1604
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner ruling Q-r7-3 melee (2026-11-27): Dazed 1604 (RangeIndex 2, 5 yd melee) is cast as a triggered spell by effect 178 and is range-checked (Spell.cpp:6263-6267). The positive control of daze_ranged: with the dummy 3 yd away Dazed is absent before the cast and present 500 ms after one real Dust Toss."
+    },
+    {
+      "spell": 807820,
+      "name": "Dust Toss (Dazed does not apply beyond melee reach)",
+      "kind": "metric_delta",
+      "variant": "daze_ranged",
+      "label_suffix": "daze_ranged",
+      "quote": "and dazing them for $d.",
+      "trigger_spell": 807820,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 1604
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner ruling Q-r7-3 melee (2026-11-27): Dust Toss (RangeIndex 11, 15 yd) lands at 10 yd (the hit-chance debuff is applied) but the triggered Dazed 1604 (RangeIndex 2, 5 yd) is range-checked and never applies; daze_melee at 3 yd is the positive control that the same cast dazes in reach. Dazed reads 0 before and 0 after one real cast. No void_on_cast_failure: the triggered Dazed cast is refused with SPELL_FAILED_DONT_REPORT (27) at this distance (prove-01), which is the behaviour under test; landed_ranged reads that Dust Toss itself landed."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 705087,
+      "name": "Pilfering (Dirty Blades damage share 70 -> 80 percent)",
+      "variant": "damage_share",
+      "label_suffix": "damage_share",
+      "quote": "Adds $s1% to the damage dealt by",
+      "gate_spell": 705087,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680276,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520571,
+        "target": "dummy"
+      },
+      "same_arm_ratio": {
+        "metric": "melee_damage_total",
+        "fields": {},
+        "ratio": 0.8,
+        "tolerance": 0.01,
+        "least": 100,
+        "source": "Owner ruling Q-rg-12 keep_points (2026-11-27): Pilfering adds 10 points to the 70% share of Dirty Blades 680276 (SPELLMOD_EFFECT1 fixed +10, 705087 Effect[0]), so 80% of the auto attack damage; +10% relative would read 0.77"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "player_attack_power": 10000,
+      "observe_source": "Owner ruling Q-rg-12 keep_points (2026-11-27). Pilfering 705087 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) +10 on Dirty Blades 680276 (70 -> 80 percent). Dirty Blades is set on the caster at the start of both phases (precondition; the amount is computed at application, so after the learn it carries the modifier). The 520571 damage over the melee damage of the 2 swing intervals after the learn reads the share 0.80 (the +10% relative reading would be 0.77); attack power +10000 is a precondition fixture so that the per-hit truncation stays under 0.2%."
+    },
+    {
+      "spell": 570015,
+      "name": "Woodland Adept (net movement speed 1.00: the Elude penalty applies with the bonus)",
+      "kind": "metric_delta",
+      "variant": "net_speed",
+      "label_suffix": "net_speed",
+      "quote": "increases your movement speed by $570017s1%",
+      "trigger_spell": 570015,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0.001,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner ruling Q-rg-16 intended (2026-11-27): Woodland Adept 570015 applies the +25% speed aura 570017 and Elude 801345, whose own penalty Elude SLS2 524886 (-20%, SPELL_RANGER_ELUDE_SPEED_PENALTY, AscensionClassMechanics.cpp:161) applies with it: net 1.25 x 0.8 = 1.00. The run speed rate reads 1 before the cast (no cast, the control) and 1.00 after one real cast, within 0.001 (a cancelled penalty would read 1.25)."
+    },
+    {
+      "spell": 807820,
+      "name": "Dust Toss (the hit-chance aura lands at 10 yd while Dazed does not)",
+      "kind": "metric_delta",
+      "variant": "landed_ranged",
+      "label_suffix": "landed_ranged",
+      "quote": "and dazing them for $d.",
+      "trigger_spell": 807820,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 807820
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Owner ruling Q-r7-3 melee (2026-11-27): the control of daze_ranged. Dust Toss 807820 Effect[0] aura 333 (hit chance, 4 s) is on the dummy 500 ms after one real cast at 10 yd (0 before, no cast), so the cast landed and only the range-checked Dazed 1604 is missing."
+    },
+    {
+      "spell": 705050,
+      "name": "Serrations (+5% damage to Skullpiercer against a target poisoned by a real Poison Quiver)",
+      "kind": "hit_ratio",
+      "variant": "poisoned_skullpiercer",
+      "label_suffix": "poisoned_skullpiercer",
+      "quote": "Increases your damage against bleeding or",
+      "effect": 0,
+      "expected": 1.05,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {},
+      "treatment": {
+        "learn": [
+          705050
+        ]
+      },
+      "warmup": [
+        800260,
+        572113
+      ],
+      "warmup_power": 100,
+      "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 705050 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 705050 learned: At the start of both arms the caster casts Poison Quiver 800260 and one Precision Shot 572113 at the dummy (warmup): HandleRangerQuiverHit (AscensionClassMechanics.cpp:923-942) puts the real poison 500104 (Dispel 4, 15 s) on the dummy, refreshed by every later hit. Expected mean ratio 1.05."
+    },
+    {
+      "spell": 707850,
+      "name": "Serrations (+10% damage to Skullpiercer against a target poisoned by a real Poison Quiver)",
+      "kind": "hit_ratio",
+      "variant": "poisoned_skullpiercer",
+      "label_suffix": "poisoned_skullpiercer",
+      "quote": "Increases your damage against bleeding or",
+      "effect": 0,
+      "expected": 1.1,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {},
+      "treatment": {
+        "learn": [
+          707850
+        ]
+      },
+      "warmup": [
+        800260,
+        572113
+      ],
+      "warmup_power": 100,
+      "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 707850 learned: At the start of both arms the caster casts Poison Quiver 800260 and one Precision Shot 572113 at the dummy (warmup): HandleRangerQuiverHit (AscensionClassMechanics.cpp:923-942) puts the real poison 500104 (Dispel 4, 15 s) on the dummy, refreshed by every later hit. Expected mean ratio 1.1."
+    },
+    {
+      "spell": 705050,
+      "name": "Serrations (5% rank: no bonus to Skullpiercer on a target with no poison, control)",
+      "kind": "hit_ratio",
+      "variant": "unpoisoned_skullpiercer",
+      "label_suffix": "unpoisoned_skullpiercer",
+      "quote": "Increases your damage against bleeding or",
+      "effect": 0,
+      "expected": 1.0,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {},
+      "treatment": {
+        "learn": [
+          705050
+        ]
+      },
+      "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 705050 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 705050 learned: no poison on the dummy: expected mean ratio 1.0, so the bonus of the poisoned entry comes from the Poisoned state."
+    },
+    {
+      "spell": 707850,
+      "name": "Serrations (10% rank: no bonus to Skullpiercer on a target with no poison, control)",
+      "kind": "hit_ratio",
+      "variant": "unpoisoned_skullpiercer",
+      "label_suffix": "unpoisoned_skullpiercer",
+      "quote": "Increases your damage against bleeding or",
+      "effect": 0,
+      "expected": 1.0,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {},
+      "treatment": {
+        "learn": [
+          707850
+        ]
+      },
+      "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 707850 learned: no poison on the dummy: expected mean ratio 1.0, so the bonus of the poisoned entry comes from the Poisoned state."
     }
   ],
   "player_observations": [],
