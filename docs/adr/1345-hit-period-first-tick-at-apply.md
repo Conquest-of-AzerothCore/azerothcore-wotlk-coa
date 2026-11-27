@@ -17,6 +17,8 @@ race. `read_at_cast` expects the first tick between the start stamp and the firs
   hit. The period bracket then takes the start stamp as the lower anchor of the first tick, so its high bound is
   (last poll - start) / (hits - 1). A first read of two or more hits alerts and fewer than three hits stay
   `unmeasured`. The scenario steps are unchanged; the contract names the option.
+- The option is refused when the hit spell's `AttributesEx5` lacks 0x200 (`SPELL_ATTR5_EXTRA_INITIAL_PERIOD`), read
+  from the DBC records, so it cannot excuse a spell that does not tick at the apply.
 - The judge change lives in the shared `cast_period` verdict behind a model flag only `hit_period` sets.
 
 ## Consequences
