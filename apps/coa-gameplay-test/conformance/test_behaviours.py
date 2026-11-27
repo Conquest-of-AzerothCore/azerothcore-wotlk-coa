@@ -14359,5 +14359,48 @@ class GroupStackCapPerLevelTests(unittest.TestCase):
         self.assertNotIn('EffectRealPointsPerLevel', scenario['contract'])
 
 
+GUISE = 520753
+ELUDE = 801345
+BATTLE_SCREECH = 706399
+HORN_OF_WAR = 800086
+
+
+def guise_kept_entry(**changes) -> dict:
+    return {'spell': GUISE, 'name': 'Guise', 'kind': 'cast_state', 'quote': 'Usable while stealthed.',
+            'state_aura': ELUDE, 'control_spell': BATTLE_SCREECH, 'kept': True, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class CastStateKeptTests(unittest.TestCase):
+    def test_the_kept_form_casts_the_control_then_the_spell_under_the_own_state(self):
+        scenario, expectations = behaviour_scenario(CLASS_FILE, guise_kept_entry())
+        run.validate(scenario)
+        self.assertNotIn('creatures', scenario)
+        self.assertEqual([(expectation.label, expectation.displayed) for expectation in expectations],
+                         [(f'{GUISE} cast_state control', '0'), (f'{GUISE} cast_state control_state', '0'),
+                          (f'{GUISE} cast_state allowed', '0'), (f'{GUISE} cast_state kept', '1')])
+        states = [step for step in scenario['steps'] if step.get('spell') == ELUDE and step['action'] == 'set_aura']
+        self.assertEqual(states, [{'action': 'set_aura', 'actor': 'caster', 'spell': ELUDE, 'stacks': 1}] * 2)
+        casts = [step['spell'] for step in scenario['steps'] if step['action'] == 'cast']
+        self.assertEqual(casts, [BATTLE_SCREECH, GUISE])
+
+    def test_a_control_that_keeps_stealth_or_a_mixed_form_is_refused(self):
+        for changes in ({'control_spell': HORN_OF_WAR}, {'blocked_result': 34}, {'kept': False}, {'kept': 1}):
+            with self.subTest(changes=changes):
+                with self.assertRaises(ValueError):
+                    behaviour_scenario(CLASS_FILE, guise_kept_entry(**changes))
+
+    def test_a_state_the_spell_breaks_or_the_control_keeps_alerts(self):
+        _, expectations = behaviour_scenario(CLASS_FILE, guise_kept_entry())
+        right = {f'{GUISE} cast_state control': 0.0, f'{GUISE} cast_state control_state': 0.0,
+                 f'{GUISE} cast_state allowed': 0.0, f'{GUISE} cast_state kept': 1.0}
+        for label, wrong in ((f'{GUISE} cast_state kept', 0.0), (f'{GUISE} cast_state control_state', 1.0)):
+            with self.subTest(label=label):
+                for values, status in ((right, 'ok'), ({**right, label: wrong}, 'alert')):
+                    expectation = next(expectation for expectation in expectations if expectation.label == label)
+                    verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+                    self.assertEqual(verdict.status, status)
+
+
 if __name__ == '__main__':
     unittest.main()

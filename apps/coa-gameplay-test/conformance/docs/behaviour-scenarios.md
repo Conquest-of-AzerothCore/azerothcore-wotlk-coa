@@ -778,6 +778,15 @@ without the allowing attribute: must be refused with `blocked_result`), reads `a
 comes first because the spell under test may remove the state it is allowed in. The three readings are judged by
 `compare.behaviour_cast_gate_verdict` (exact).
 
+`kept: true` (in place of `blocked_result`, ADR 1337) is the form for a state the caster's own casts end rather than
+refuse, such as stealth: `Spell::prepare` removes the `AURA_INTERRUPT_FLAG_CAST` auras for a spell without
+`SPELL_ATTR1_ALLOW_WHILE_STEALTHED` ("Does not break stealth"). The caster sets `state_aura` on itself, casts
+`control_spell` on itself (`<spell> cast_state control` 0, `control_state` 0: the state is gone), sets the state
+again after the global cooldown and casts `spell` on itself (`allowed` 0, `kept` 1). A control spell with the
+attribute is refused at generation. Reading "Usable while stealthed" as "does not break stealth" is the attribute's
+meaning, not a refusal; a hostile cast leaves this form out (Ranger Precision Shot 572113 has the attribute and still
+ends Elude 801345 when it hits).
+
 ### Mount-block scenarios (`behaviour_cast_condition`, `kind: "mount_block"`, ADR 0202)
 
 "preventing them from mounting" states that a unit holding `spell` cannot mount. `mount_block_scenario` teleports the
