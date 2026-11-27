@@ -252,9 +252,7 @@
     "claims": [
       {
         "claim": "and haste by ${$m2}%",
-        "labels": [
-          "300695 behaviour_metric_delta haste"
-        ]
+        "labels": []
       },
       {
         "claim": "for $d",
@@ -4203,9 +4201,7 @@
     "claims": [
       {
         "claim": "and haste by ${$m2}%",
-        "labels": [
-          "706201 behaviour_metric_delta haste"
-        ]
+        "labels": []
       },
       {
         "claim": "for $d",
@@ -4628,7 +4624,8 @@
       {
         "claim": "If Earthen Avatar is already active triggering this effect will instead extend the duration by 5 sec.",
         "labels": [
-          "707616 behaviour_metric_delta extend_5s"
+          "707616 behaviour_metric_delta extend_5s",
+          "707616 behaviour_metric_delta extend_5s_control"
         ]
       }
     ]
