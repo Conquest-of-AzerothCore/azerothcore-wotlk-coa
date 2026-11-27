@@ -3107,6 +3107,7 @@ class CastAppliesAuraSpec:
     caster_auras: tuple[int, ...] = ()
     dummy_distance: float | None = None
     read_after_ms: int | None = None
+    dummy_entry: int | None = None
 
 
 @dataclass(frozen=True)
@@ -3149,6 +3150,18 @@ def cast_applies_aura_distance(records: Records, spec: CastAppliesAuraSpec) -> f
                            (spec.cast_spell or spec.spell) if cast_at_dummy else None)
 
 
+def cast_applies_aura_creature(class_file: dict, spec: CastAppliesAuraSpec, distance: float) -> dict:
+    creature = creature_fixture(class_file, distance)
+    return creature if spec.dummy_entry is None else {**creature, 'entry': spec.dummy_entry}
+
+
+def cast_applies_aura_entry_text(spec: CastAppliesAuraSpec) -> str:
+    if spec.dummy_entry is None:
+        return ''
+    return (f' The dummy is creature entry {spec.dummy_entry} instead of entry {DUMMY_ENTRY}, so that its own '
+            f'creature template state (its equipment, for a disarm) is what {spec.applied_aura} acts on.')
+
+
 def cast_applies_aura_label(spec: CastAppliesAuraSpec, moment: str) -> str:
     return f'{spec.spell} {spec.applied_aura} aura_duration_ms cast_applies_aura {moment}'
 
@@ -3182,8 +3195,8 @@ def cast_applies_aura_scenario(class_file: dict, spec: CastAppliesAuraSpec) -> t
         'steps': steps}
     if TARGET in (spec.target, spec.cast_target):
         distance = cast_applies_aura_distance(records, spec)
-        scenario['creatures'] = [creature_fixture(class_file, distance)]
-        scenario['contract'] += dummy_placement_text(distance)
+        scenario['creatures'] = [cast_applies_aura_creature(class_file, spec, distance)]
+        scenario['contract'] += dummy_placement_text(distance) + cast_applies_aura_entry_text(spec)
     label = f'{spec.spell} behaviour_cast_applies_aura' + (f' {spec.label_suffix}' if spec.label_suffix else '')
     if spec.read_after_ms is not None and cast_time_ms:
         scenario['contract'] += (f' The cast of {spec.cast_spell or spec.spell} takes {cast_time_ms} ms and '
@@ -3236,6 +3249,18 @@ def cast_applies_aura_player(class_file: dict, spec: CastAppliesAuraSpec) -> dic
     return {**player, FORCE_CRIT_RATINGS[spec.force_crit]: FORCED_CRIT_RATING} if spec.force_crit else player
 
 
+def cast_applies_aura_dummy_entry(entry: dict) -> int | None:
+    raw = entry.get('dummy_entry')
+    if raw is None:
+        return None
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw <= 0:
+        raise ValueError(f'{entry["spell"]} cast_applies_aura dummy_entry {raw!r} is not a creature entry above 0')
+    if TARGET not in (entry.get('target', CASTER), entry.get('cast_target')):
+        raise ValueError(f'{entry["spell"]} cast_applies_aura dummy_entry {raw} needs the {TARGET} as target or '
+                         f'cast_target')
+    return raw
+
+
 def cast_applies_aura_spec(entry: dict) -> CastAppliesAuraSpec:
     control = entry.get('control')
     force_crit = entry.get('force_crit')
@@ -3256,7 +3281,7 @@ def cast_applies_aura_spec(entry: dict) -> CastAppliesAuraSpec:
                                tuple(control.get('clear_auras', ())) if control else (),
                                entry.get('label_suffix', ''), extra, entry.get('cast_target_health_pct'), force_crit,
                                tuple(int(aura) for aura in entry.get('caster_auras', ())), entry.get('dummy_distance'),
-                               cast_applies_aura_read_after(entry))
+                               cast_applies_aura_read_after(entry), cast_applies_aura_dummy_entry(entry))
 
 
 DEBT_ASSERT_TIMEOUT_MS = 2000
@@ -4005,16 +4030,28 @@ GROUP_STACK_CAP_MECHANISM_PHRASES = {
 }
 
 
+def group_stack_cap_level_text(records: Records, spec: GroupStackCapSpec, level: int) -> str:
+    scaled = [f'{spell} effect {effect}' for spell, effect in (
+        (spec.value_spell or spec.spell, spec.effect), (spec.partner, spec.partner_effect),
+        *(((spec.spell, spec.personal_effect),) if spec.personal_effect is not None else ()))
+        if records.per_level(spell, effect)]
+    if not scaled:
+        return ''
+    return (f' The EffectRealPointsPerLevel term of {", ".join(scaled)} is resolved at the reference level {level}, '
+            f'counted from the spell\'s BaseLevel.')
+
+
 def group_stack_cap_scenario(class_file: dict, spec: GroupStackCapSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'group_stack_cap', spec.quote, 1.0)
     if spec.swing_ms and (spec.marker_spell is None or spec.metric != SWING_INTERVAL_METRIC
                           or spec.fields.get('since_spell') != spec.marker_spell):
         raise ValueError(f'{spec.spell} group_stack_cap swings read {SWING_INTERVAL_METRIC} since its marker_spell')
-    own_pct = records.single_value(spec.value_spell or spec.spell, spec.effect)
-    partner_pct = records.single_value(spec.partner, spec.partner_effect)
-    personal_pct = records.single_value(spec.spell, spec.personal_effect) if spec.personal_effect is not None \
-        else 0.0
+    level = class_file['level']
+    own_pct = records.single_value(spec.value_spell or spec.spell, spec.effect, level)
+    partner_pct = records.single_value(spec.partner, spec.partner_effect, level)
+    personal_pct = records.single_value(spec.spell, spec.personal_effect, level) \
+        if spec.personal_effect is not None else 0.0
     baseline_label = group_stack_cap_label(spec, 'baseline')
     own_label = group_stack_cap_label(spec, 'own')
     combined_label = group_stack_cap_label(spec, 'combined')
@@ -4052,6 +4089,7 @@ def group_stack_cap_scenario(class_file: dict, spec: GroupStackCapSpec) -> tuple
                     f'in full.',
         'players': [player_fixture(class_file)],
         'steps': steps}
+    scenario['contract'] += group_stack_cap_level_text(records, spec, level)
     if spec.fields.get('target') == TARGET or spec.swing_ms:
         scenario['creatures'] = [creature_fixture(class_file)]
     if spec.swing_ms:
@@ -5474,7 +5512,11 @@ class CastStateSpec:
     quote: str
     state_aura: int
     control_spell: int
-    blocked_result: int
+    blocked_result: int | None
+    kept: bool = False
+
+
+ALLOW_WHILE_STEALTHED_ATTRIBUTE_EX = 0x20
 
 
 def cast_state_label(spell: int, moment: str) -> str:
@@ -5488,9 +5530,47 @@ def self_cast_attempt(spell: int, facts, label: str) -> list[dict]:
                measurement(label, CASTER, 'cast_failure', spell=spell)])
 
 
+def cast_state_kept_scenario(class_file: dict, spec: CastStateSpec, records: Records,
+                              entry) -> tuple[dict, list[Expectation]]:
+    if records.field('Spell', spec.control_spell, 'AttributesEx') & ALLOW_WHILE_STEALTHED_ATTRIBUTE_EX:
+        raise ValueError(f'{spec.spell} cast_state kept control {spec.control_spell} carries '
+                         f'SPELL_ATTR1_ALLOW_WHILE_STEALTHED, so its cast cannot remove {spec.state_aura}')
+    labels = {moment: cast_state_label(spec.spell, moment)
+              for moment in ('control', 'control_state', 'allowed', 'kept')}
+    state = {'action': 'set_aura', 'actor': CASTER, 'spell': spec.state_aura, 'stacks': 1}
+    steps = (base_steps(class_file)
+             + [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell},
+                {'action': 'learn', 'actor': CASTER, 'spell': spec.control_spell}, state]
+             + self_cast_attempt(spec.control_spell, facts_of(records, spec.control_spell), labels['control'])
+             + [measurement(labels['control_state'], CASTER, 'aura', spell=spec.state_aura),
+                {'action': 'wait', 'label': f'{spec.spell} cast_state global cooldown', 'ms': CAST_STATE_GCD_MS},
+                state]
+             + self_cast_attempt(spec.spell, facts_of(records, spec.spell), labels['allowed'])
+             + [measurement(labels['kept'], CASTER, 'aura', spell=spec.state_aura)])
+    scenario = {
+        'schema': 1,
+        'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cast state kept',
+        'contract': f'The caster holds its own {spec.state_aura}; the control spell {spec.control_spell}, without '
+                    f'SPELL_ATTR1_ALLOW_WHILE_STEALTHED, is cast on the caster and must go through '
+                    f'({NO_CAST_FAILURE}) and remove {spec.state_aura} (Spell::prepare removes the '
+                    f'AURA_INTERRUPT_FLAG_CAST auras of a spell that breaks stealth); {spec.state_aura} is set '
+                    f'again, then {spec.spell} is cast on the caster and must go through and leave {spec.state_aura} '
+                    f'present, proving the "{spec.quote}" clause as a cast that keeps the state.',
+        'players': [player_fixture(class_file)],
+        'steps': steps}
+    model = {'kind': 'cast_state', 'quote': entry.quote, 'kept': True}
+    rule = prose_rule(entry.quote, spec.spell)
+    expected = {'control': (spec.control_spell, NO_CAST_FAILURE), 'control_state': (spec.state_aura, STATE_ABSENT),
+                'allowed': (spec.spell, NO_CAST_FAILURE), 'kept': (spec.state_aura, STATE_PRESENT)}
+    return scenario, [Expectation(labels[moment], BEHAVIOUR_CAST_CONDITION, spec.spell, rank, None, str(value),
+                                  rule, dict(model)) for moment, (rank, value) in expected.items()]
+
+
 def cast_state_scenario(class_file: dict, spec: CastStateSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'cast_state', spec.quote, NO_CAST_FAILURE)
+    if spec.kept:
+        return cast_state_kept_scenario(class_file, spec, records, entry)
     control_label = cast_state_label(spec.spell, 'control')
     state_label = cast_state_label(spec.spell, 'state')
     allowed_label = cast_state_label(spec.spell, 'allowed')
@@ -5524,9 +5604,16 @@ def cast_state_scenario(class_file: dict, spec: CastStateSpec) -> tuple[dict, li
     return scenario, expectations
 
 
+CAST_STATE_GCD_MS = 1600
+
+
 def cast_state_spec(entry: dict) -> CastStateSpec:
+    kept = entry.get('kept', False)
+    if not isinstance(kept, bool) or kept == ('blocked_result' in entry):
+        raise ValueError(f'{entry["spell"]} cast_state takes a blocked_result for a refused control, or kept: true '
+                         f'for a control that removes the state, never both')
     return CastStateSpec(entry['spell'], entry['name'], entry['quote'], entry['state_aura'], entry['control_spell'],
-                         entry['blocked_result'])
+                         entry.get('blocked_result'), kept)
 
 
 SPELL_FAILED_CASTER_AURASTATE = 22

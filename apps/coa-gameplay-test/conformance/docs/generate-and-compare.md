@@ -291,7 +291,10 @@ without that tooling it cannot run as documented. Run the generated scenarios tw
    [Stated claims](clause-ledger.md#stated-claims)), kept when every label is `ok`, `tolerated` or `closed` in every
    run, each
    with `evidence` (`behaviour` only when [clause coverage](clause-ledger.md#two-proof-statuses) gives it in every
-   run, else `data`) and the server `Spell.dbc` sha256. Without `--clauses` the fragment is empty.
+   run, else `data`) and the server `Spell.dbc` sha256. Without `--clauses` the fragment is empty. A row with
+   `promise_of` is judged with its source clause's words even when the source's own labels do not run here: the
+   source joins the judged list as a `no_claim` entry before the rows, so it gets no row of its own, and the row
+   keeps `promise_of` in the fragment (ADR 1335). The ledger's promise sources are checked when the rows are built.
 5. Writes `DIR/summary.json`: `sizing` (the pilot's trials and per-label records, null without a pilot, see
    below); per run the `coa-verify`
    command, status, stage seconds (`gameplay_seconds`), scenarios with and without a result (`missing_results`

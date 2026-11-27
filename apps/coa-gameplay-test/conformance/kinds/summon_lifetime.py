@@ -36,6 +36,7 @@ class SummonLifetimeSpec:
     baseline_count: int = 0
     baseline_ms: int | None = None
     roll_source: str = ''
+    spawn_at_cast: bool = False
 
 
 def summon_lifetime_mark(spec: SummonLifetimeSpec, phase: str, mark: str) -> str:
@@ -92,7 +93,7 @@ def summon_lifetime_scenario(class_file: dict, spec: SummonLifetimeSpec) -> tupl
                             **count)]
 
     def pre_cast_steps() -> list[dict]:
-        if not spec.baseline_count:
+        if not (spec.baseline_count or spec.spawn_at_cast):
             return []
         return [measurement(summon_lifetime_mark(spec, 'treatment', 'pre count'), CASTER, 'owned_creature_count',
                             **count)]
@@ -125,11 +126,11 @@ def summon_lifetime_scenario(class_file: dict, spec: SummonLifetimeSpec) -> tupl
                      f'{SUMMON_LIFETIME_POLL_MS} ms in {spec.spawn_window} and {spec.end_window} ms after the cast, '
                      f'the trigger aura removed at {spec.stop_ms} ms so one creature is summoned; its lifetime, '
                      f'bracketed by the polls, must be {spec.expected_ms} ms within the G-19 band.'
-                     + baseline_contract(spec)),
+                     + baseline_contract(spec) + spawn_at_cast_contract(spec)),
         'players': [player_fixture(class_file)],
         'creatures': [creature_fixture(class_file)],
         'steps': steps}
-    if spec.baseline_count:
+    if spec.baseline_count or spec.spawn_at_cast:
         polls['spawn'] = [[summon_lifetime_mark(spec, 'treatment', 'start'),
                            summon_lifetime_mark(spec, 'treatment', 'pre count')], *polls['spawn']]
     model = {'kind': 'summon_lifetime', 'metric': 'owned_creature_count', 'quote': entry.quote,
@@ -162,6 +163,21 @@ def baseline_contract(spec: SummonLifetimeSpec) -> str:
                f'parts that roll no summon are left out of the pool.' if spec.roll_source else ''))
 
 
+def spawn_at_cast_contract(spec: SummonLifetimeSpec) -> str:
+    if not spec.spawn_at_cast or spec.baseline_count:
+        return ''
+    return (f' The creature may appear at the cast instant: the count is read right before the treatment cast (must '
+            f'be 0) and that read, stamped with the cast start, opens the spawn polls, so the spawn edge lies in '
+            f'(cast start, first poll].')
+
+
+def spawn_at_cast_of(entry: dict) -> bool:
+    value = entry.get('spawn_at_cast', False)
+    if type(value) is not bool:
+        raise ValueError(f"{entry['spell']} summon_lifetime spawn_at_cast is true or false, not {value!r}")
+    return value
+
+
 def summon_lifetime_spec(entry: dict) -> SummonLifetimeSpec:
     return SummonLifetimeSpec(entry['spell'], entry['name'], entry['quote'], int(entry['talent']),
                               int(entry['trigger_spell']), int(entry['stop_ms']), int(entry['entry']),
@@ -169,7 +185,7 @@ def summon_lifetime_spec(entry: dict) -> SummonLifetimeSpec:
                               tuple(int(value) for value in entry['end_window']), entry.get('cast_power'),
                               entry.get('label_suffix', ''), int(entry.get('baseline_count', 0)),
                               None if entry.get('baseline_ms') is None else int(entry['baseline_ms']),
-                              str(entry.get('roll_source', '')))
+                              str(entry.get('roll_source', '')), spawn_at_cast_of(entry))
 
 
 def summon_lifetime_edge(run: Run, polls: list, start: float, rising: bool,
