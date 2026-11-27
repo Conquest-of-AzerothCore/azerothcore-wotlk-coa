@@ -9582,66 +9582,6 @@
       "observe_source": "806973 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Marked for Death 806974 (DurationIndex 28 = 5000 ms, Effect[0] aura 275 SPELL_AURA_MOD_IGNORE_SHAPESHIFT on the Elude abilities) on a critical direct hit (spell_proc 806973 ProcFlags 69972, HitMask 2) of a target below 35% health (conditions row CONDITION_HP_PCT, rev_20260921_40_ranger_dead_procs.sql:1234-1300); the record's own ProcChance 100 is used (the tooltip states no chance). The caster wears the Daggers set (the class default). One forced ranged critical Quick Shot 572732 at the dummy 10 yd away held at [34, 30]% health in the two phases (the dummy is set at the start of each phase): the aura 806974 reads 1 on the caster 2500 ms after it, against 0 without the passive (control, same cast)."
     },
     {
-      "spell": 707319,
-      "name": "Instinctual Combatant (the first Skullpiercer after Instinct is critical)",
-      "kind": "crit_rate",
-      "variant": "skullpiercer_first",
-      "label_suffix": "skullpiercer_first",
-      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
-      "expected": 100,
-      "observe_spell": 501721,
-      "control": {
-        "casts": [
-          801434
-        ]
-      },
-      "treatment": {
-        "learn": [
-          707319
-        ],
-        "casts": [
-          801434
-        ]
-      },
-      "trials": 160,
-      "cast_power": 100,
-      "dummy_distance": 10,
-      "treatment_share": 100,
-      "observe_source": "707319 Effect[2] aura 42 PROC_TRIGGER_SPELL triggers Instinctual Combatant 520572 (DurationIndex 18 = 20000 ms, ProcCharges 3 set by ApplyRangerInstinctualCombatantContract, AscensionClassMechanics.cpp:675-700; Effect[1] aura 107 SPELLMOD_CRITICAL_CHANCE +100 on Skullpiercer (SpellFamilyFlags[1] 134217728) and Assault (32768)) when Instinct 801434 is cast. Every trial casts Instinct, then the listed Skullpiercers, then counts the observed cast: the first Skullpiercer after Instinct is critical. The reference character has no natural ranged critical chance, so the control arm (the same casts without 707319) reads the natural share."
-    },
-    {
-      "spell": 707319,
-      "name": "Instinctual Combatant (the third Skullpiercer after Instinct is critical)",
-      "kind": "crit_rate",
-      "variant": "skullpiercer_third",
-      "label_suffix": "skullpiercer_third",
-      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
-      "expected": 100,
-      "observe_spell": 501721,
-      "control": {
-        "casts": [
-          801434,
-          501721,
-          501721
-        ]
-      },
-      "treatment": {
-        "learn": [
-          707319
-        ],
-        "casts": [
-          801434,
-          501721,
-          501721
-        ]
-      },
-      "trials": 160,
-      "cast_power": 100,
-      "dummy_distance": 10,
-      "treatment_share": 100,
-      "observe_source": "707319 Effect[2] aura 42 PROC_TRIGGER_SPELL triggers Instinctual Combatant 520572 (DurationIndex 18 = 20000 ms, ProcCharges 3 set by ApplyRangerInstinctualCombatantContract, AscensionClassMechanics.cpp:675-700; Effect[1] aura 107 SPELLMOD_CRITICAL_CHANCE +100 on Skullpiercer (SpellFamilyFlags[1] 134217728) and Assault (32768)) when Instinct 801434 is cast. Every trial casts Instinct, then the listed Skullpiercers, then counts the observed cast: the third Skullpiercer after Instinct is critical. The reference character has no natural ranged critical chance, so the control arm (the same casts without 707319) reads the natural share."
-    },
-    {
       "spell": 560698,
       "name": "Elven Enchantments (five stacks: an Incendiary Shot completes by 1.5 s)",
       "kind": "metric_delta",
