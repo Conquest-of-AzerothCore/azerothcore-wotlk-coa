@@ -24,3 +24,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0015](0015-snatch-disarm-lasts-three-seconds.md) | Snatch's disarm lasts 3 seconds | accepted |
 | [0016](0016-neurotoxin-silence-keeps-the-spent-advantage.md) | Neurotoxin Arrow's silence keeps the Advantage the arrow spent | accepted |
 | [0017](0017-elven-enchantments-exact-searing-quiver-percent.md) | Elven Enchantments raises Searing Quiver's percent by exactly 25% | accepted |
+| [0018](0018-marked-for-death-needs-a-target-below-35-percent.md) | Marked for Death needs a target below 35% health | accepted |
