@@ -171,16 +171,23 @@
       {
         "claim": "Raise the earth in a line in front of you with molten fury, dealing ${$m1+0+$AP*.22+$STA*.5} Physical damage",
         "labels": [
-          "300693 effect_value e0 #0"
+          "300693 behaviour_metric_delta damage_base",
+          "300693 behaviour_metric_delta damage_ap",
+          "300693 behaviour_metric_delta damage_sta",
+          "300693 behaviour_metric_delta cone_line"
         ]
       },
       {
         "claim": "and granting you Thane's Rage",
-        "labels": []
+        "labels": [
+          "300693 behaviour_metric_delta grants_thanes_rage"
+        ]
       },
       {
         "claim": "and Aftershock.",
-        "labels": []
+        "labels": [
+          "300693 behaviour_metric_delta grants_aftershock"
+        ]
       }
     ]
   },
@@ -188,7 +195,8 @@
     "spell": 300693,
     "clause": "Increases your attack power by $804124s2% of your Stamina",
     "labels": [
-      "300693 effect_value 804124e1 #1"
+      "300693 behaviour_metric_delta thanes_rage_ap_base",
+      "300693 behaviour_metric_delta thanes_rage_ap_sta"
     ],
     "kind": "claim"
   },
@@ -200,12 +208,15 @@
       {
         "claim": "for $804124d",
         "labels": [
-          "300693 spell_duration 804124 #2"
+          "300693 behaviour_metric_delta thanes_rage_duration"
         ]
       },
       {
         "claim": "and your Stamina by 10% of your Strength",
-        "labels": []
+        "labels": [
+          "300693 behaviour_metric_delta thanes_rage_sta_base",
+          "300693 behaviour_metric_delta thanes_rage_sta_str"
+        ]
       }
     ]
   },
@@ -217,12 +228,16 @@
       {
         "claim": "within $301086d",
         "labels": [
-          "300693 spell_duration 301086 #3"
+          "300693 behaviour_metric_delta aftershock_duration"
         ]
       },
       {
         "claim": "Your next Geode Barrage or Earthquake is now instant cast",
-        "labels": []
+        "labels": [
+          "300693 behaviour_metric_delta aftershock_instant_geode",
+          "300693 behaviour_metric_delta aftershock_instant_earthquake",
+          "300693 behaviour_metric_delta aftershock_instant_consumed"
+        ]
       }
     ]
   },
@@ -230,7 +245,7 @@
     "spell": 300693,
     "clause": "and costs $s3% less.",
     "labels": [
-      "300693 effect_value 301086e2 #4"
+      "300693 behaviour_metric_delta aftershock_cost_earthquake"
     ],
     "kind": "claim"
   },
@@ -238,7 +253,8 @@
     "spell": 300693,
     "clause": "@ext:Shares a cooldown with other Seismic spells.:ext@",
     "labels": [
-      "300693 effect_value #5"
+      "300693 behaviour_metric_delta shared_cd_crash_refused",
+      "300693 behaviour_metric_delta shared_cd_spike_refused"
     ],
     "kind": "claim"
   },
@@ -1831,18 +1847,21 @@
       {
         "claim": "While active, dealing direct damage has a $h% chance",
         "labels": [
-          "520466 effect_value #0"
+          "520466 behaviour_metric_delta proc_rate"
         ]
       },
       {
         "claim": "over $520467d",
         "labels": [
-          "520466 spell_duration 520467 #1"
+          "520466 behaviour_metric_delta barrage_lasts",
+          "520466 behaviour_metric_delta barrage_ends"
         ]
       },
       {
         "claim": "to hurl 3 hammers",
-        "labels": []
+        "labels": [
+          "520466 behaviour_metric_delta three_hammers"
+        ]
       }
     ]
   },
@@ -1850,7 +1869,7 @@
     "spell": 520466,
     "clause": "each dealing ${$520468m1+0+$SP*0.325+$AP*0.278} Physical damage.",
     "labels": [
-      "520466 effect_value 520468e0 #2"
+      "520466 behaviour_metric_delta hammer_damage_base"
     ],
     "kind": "claim"
   },
@@ -1858,21 +1877,24 @@
     "spell": 520466,
     "clause": "Lasts for $d.",
     "labels": [
-      "520466 aura_duration_ms #3"
+      "520466 behaviour_metric_delta buff_duration"
     ],
     "kind": "claim"
   },
   {
     "spell": 520466,
     "clause": "Damage scales with damage modifiers to Mountain Hammer.",
-    "labels": [],
+    "labels": [
+      "520466 behaviour_metric_delta mountain_hammer_mod"
+    ],
     "kind": "claim"
   },
   {
     "spell": 520469,
     "clause": "Damage dealt by each hammer triggered by Judgment of The Three Hammers now grants you $520729s1% increased critical strike chance",
     "labels": [
-      "520469 effect_value 520729e0 #0"
+      "520469 behaviour_metric_delta crit_chance_melee",
+      "520469 behaviour_metric_delta crit_chance_spell"
     ],
     "kind": "claim"
   },
@@ -1884,12 +1906,15 @@
       {
         "claim": "for $520729d",
         "labels": [
-          "520469 spell_duration 520729 #1"
+          "520469 behaviour_metric_delta duration_lasts",
+          "520469 behaviour_metric_delta duration_ends"
         ]
       },
       {
         "claim": "and damage",
-        "labels": []
+        "labels": [
+          "520469 behaviour_metric_delta damage_done"
+        ]
       }
     ]
   },
@@ -1897,7 +1922,7 @@
     "spell": 520469,
     "clause": "stacking up to $520729u times.",
     "labels": [
-      "520469 max_stacks 520729 #2"
+      "520469 behaviour_metric_delta max_stacks"
     ],
     "kind": "claim"
   },
@@ -2650,14 +2675,19 @@
   {
     "spell": 561193,
     "clause": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.",
-    "labels": [],
+    "labels": [
+      "561193 behaviour_metric_delta quake_5_enemies",
+      "561193 behaviour_metric_delta quake_4_enemies_control",
+      "561193 behaviour_metric_delta mountain_hammer_grants"
+    ],
     "kind": "claim"
   },
   {
     "spell": 561193,
     "clause": "Increases your attack power by $804124s2% of your Stamina",
     "labels": [
-      "561193 effect_value 804124e1 #0"
+      "561193 behaviour_metric_delta thanes_rage_ap_base",
+      "561193 behaviour_metric_delta thanes_rage_ap_sta"
     ],
     "kind": "claim"
   },
@@ -2669,12 +2699,16 @@
       {
         "claim": "for $804124d",
         "labels": [
-          "561193 spell_duration 804124 #1"
+          "561193 behaviour_metric_delta thanes_rage_duration_lasts",
+          "561193 behaviour_metric_delta thanes_rage_duration_ends"
         ]
       },
       {
         "claim": "and your Stamina by 10% of your Strength",
-        "labels": []
+        "labels": [
+          "561193 behaviour_metric_delta thanes_rage_sta_base",
+          "561193 behaviour_metric_delta thanes_rage_sta_str"
+        ]
       }
     ]
   },
@@ -3161,7 +3195,7 @@
     "spell": 680395,
     "clause": "Auto attacks now have a $h% chance to grant you Aftershock.",
     "labels": [
-      "680395 effect_value #0"
+      "680395 proc_rate"
     ],
     "kind": "claim"
   },
@@ -3828,12 +3862,17 @@
       {
         "claim": "Throw a hammer at an enemy dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
         "labels": [
-          "681424 effect_value e0 #0"
+          "681424 behaviour_metric_delta damage_base",
+          "681424 behaviour_metric_delta damage_ap",
+          "681424 behaviour_metric_delta damage_sp",
+          "681424 behaviour_metric_delta damage_sp_nature_aura"
         ]
       },
       {
         "claim": "$?s680405[ and up to $x nearby enemies,][]",
-        "labels": []
+        "labels": [
+          "681424 behaviour_metric_delta nearby_enemies_680405"
+        ]
       }
     ]
   },
@@ -3841,7 +3880,8 @@
     "spell": 681424,
     "clause": "and stunning them for $d.",
     "labels": [
-      "681424 aura_duration_ms #1"
+      "681424 behaviour_metric_delta stun_duration",
+      "681424 behaviour_metric_delta stun_interrupt"
     ],
     "kind": "claim"
   },
@@ -5737,13 +5777,17 @@
   {
     "spell": 505157,
     "clause": "2 Charges,",
-    "labels": [],
+    "labels": [
+      "505157 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
     "spell": 505157,
     "clause": "8 sec recharge",
-    "labels": [],
+    "labels": [
+      "505157 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
@@ -5754,18 +5798,23 @@
       {
         "claim": "plus ${$m3+0+$spn*.2+$AP*.1} Nature damage",
         "labels": [
-          "505157 effect_value e2 #0"
+          "505157 behaviour_metric_delta damage_base",
+          "505157 behaviour_metric_delta damage_sp",
+          "505157 behaviour_metric_delta damage_ap"
         ]
       },
       {
         "claim": "to enemies within $a1 yds",
         "labels": [
-          "505157 effect_radius e0 #1"
+          "505157 behaviour_metric_delta radius"
         ]
       },
       {
         "claim": "Stomp the ground, dealing Weapon Damage",
-        "labels": []
+        "labels": [
+          "505157 behaviour_metric_delta damage_base",
+          "505157 behaviour_metric_delta damage_ap"
+        ]
       }
     ]
   },
@@ -5777,13 +5826,14 @@
       {
         "claim": "and reduces their melee and ranged haste by $520463s1%",
         "labels": [
-          "505157 effect_value 520463e0 #2"
+          "505157 behaviour_metric_delta melee_haste",
+          "505157 behaviour_metric_delta ranged_haste"
         ]
       },
       {
         "claim": "for $520463d",
         "labels": [
-          "505157 spell_duration 520463 #3"
+          "505157 behaviour_metric_delta debuff_duration"
         ]
       }
     ]
@@ -6471,7 +6521,11 @@
       {
         "claim": "Move the earth, dealing ${$806186m2+$SP*.65+$AP*.17+$STA*1.25} Physical damage",
         "labels": [
-          "806185 effect_value 806186e1 #0"
+          "806185 behaviour_metric_delta damage_base",
+          "806185 behaviour_metric_delta damage_sp",
+          "806185 behaviour_metric_delta damage_sp_magic_aura",
+          "806185 behaviour_metric_delta damage_ap",
+          "806185 behaviour_metric_delta damage_sta"
         ]
       },
       {
@@ -6483,7 +6537,8 @@
       {
         "claim": "in a $807724R yd frontal cone",
         "labels": [
-          "806185 effect_value #7"
+          "806185 behaviour_metric_delta cone_edge",
+          "806185 behaviour_metric_delta radius_edge"
         ]
       }
     ]
@@ -6496,18 +6551,20 @@
       {
         "claim": "repeating every $t1 sec",
         "labels": [
-          "806185 aura_amplitude_ms #2"
+          "806185 behaviour_metric_delta pulse_period"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "806185 aura_duration_ms #3"
+          "806185 behaviour_metric_delta buff_duration"
         ]
       },
       {
         "claim": "pulling them toward you",
-        "labels": []
+        "labels": [
+          "806185 behaviour_metric_delta pull"
+        ]
       }
     ]
   },
@@ -6519,13 +6576,14 @@
       {
         "claim": "Each time an enemy is pulled toward you, you gain $807434s1% reduced damage taken",
         "labels": [
-          "806185 effect_value 807434e0 #4"
+          "806185 behaviour_hit_ratio damage_taken",
+          "806185 behaviour_metric_delta no_pull_no_buff_control"
         ]
       },
       {
         "claim": "for $807434d",
         "labels": [
-          "806185 spell_duration 807434 #5"
+          "806185 behaviour_metric_delta defense_duration"
         ]
       }
     ]
@@ -6534,7 +6592,7 @@
     "spell": 806185,
     "clause": "stacking $807434u times.",
     "labels": [
-      "806185 max_stacks 807434 #6"
+      "806185 behaviour_metric_delta defense_max_stacks"
     ],
     "kind": "claim"
   },
