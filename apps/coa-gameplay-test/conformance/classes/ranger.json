@@ -504,8 +504,11 @@
       "wait_ms": 3500,
       "expire_ms": 500,
       "dummy_distance": 10,
-      "target_health_pct": 15,
-      "observe_source": "Deadshot 573246 'Generates 2 Advantage' (stacks of 804329) at a dummy held at 15% health (TargetAuraState 2, health below 20%) 10 yd away (RangeIndex 54, 5 to 30 yd). Stacks read 0 before (no cast, the control) and 2 after one real cast. CastingTimeIndex 18 is a ranged-speed cast time (-1000000 in SpellCastTimes), so the stacks are read 3500 ms after the cast; prove-03 read 0 stacks after 500 ms."
+      "observe_source": "Deadshot 573246 'Generates 2 Advantage' (AscensionCustomResourceData.h:232 {21, 573243, 573246, 804329, 2}, stacks of 804329) at a dummy held below 20% health (TargetAuraState 2): the dummy is set to 19% at the start of the before phase and to 15% at the start of the after phase (phase_target_health_pct), so the health aura state is refreshed long before the cast; the earlier design set the health right before the cast and the cast was refused with 111. 10 yd away (RangeIndex 54, 5 to 30 yd). Stacks read 0 before (no cast, the control) and 2 after one real cast, 3500 ms later (CastingTimeIndex 18 is a ranged-speed cast time).",
+      "phase_target_health_pct": [
+        19,
+        15
+      ]
     },
     {
       "spell": 561106,
@@ -2416,7 +2419,8 @@
       "trials": 100,
       "dummy_distance": 10,
       "void_on_cast_failure": true,
-      "expected_source": "300706 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 (SPELLMOD_EFFECT2), BasePoints 9 + 1 = +10 ($s1), EffectSpellClassMask[1] 1 matching Quick Shot (SpellFamilyFlags[1] 1; level 60 rank 572732) whose Effect[1] is Ranged Weapon Damage 90% ($s2). Non-critical hits of Quick Shot 572732 at the dummy 10 yd away (outside the 5 yd minimum range) without the passive (control) and with it learned: expected mean ratio 1.1 (stated bonus +10%, band 2 points). The weapon percent goes from 90% to 100% and multiplies the whole of the effect sum."
+      "expected_source": "300706 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 (SPELLMOD_EFFECT2), BasePoints 9 + 1 = +10 ($s1), EffectSpellClassMask[1] 1 matching Quick Shot (SpellFamilyFlags[1] 1; level 60 rank 572732) whose Effect[1] is Ranged Weapon Damage 90% ($s2). Non-critical hits of Quick Shot 572732 at the dummy 10 yd away (outside the 5 yd minimum range) without the passive (control) and with it learned: expected mean ratio 1.1 (stated bonus +10%, band 2 points). The weapon percent goes from 90% to 100% and multiplies the whole of the effect sum.",
+      "parts": 2
     },
     {
       "spell": 301359,
@@ -2707,7 +2711,8 @@
       "trials": 100,
       "dummy_distance": 10,
       "void_on_cast_failure": true,
-      "expected_source": "560531 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, EffectMiscValue 127 (all schools), BasePoints 2 + 1 = 3 ($s3), caster target. Non-critical hits of Quick Shot 572732 (Physical, ranged weapon) at the dummy 10 yd away (outside the 5 yd minimum range) without the passive (control) and with 560531 learned: expected mean ratio 1.03 (stated +3%, band 2 points). Effect[0] and Effect[1] are the party area auras, not a damage effect; 560531 is learned onto the caster alone, so the caster is in no group and its own +5% attack power would also move Quick Shot's weapon part: see below. The weapon sum includes the normalized damage of the ranged attack power term (RAP 240/14*2.8 = 48 of 201); +5% ranged attack power adds 2.4 to 201.25, so the true expected ratio is 1.03 x 1.0119 = 1.042, inside the 2 point band of 1.03."
+      "expected_source": "560531 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, EffectMiscValue 127 (all schools), BasePoints 2 + 1 = 3 ($s3), caster target. Non-critical hits of Quick Shot 572732 (Physical, ranged weapon) at the dummy 10 yd away (outside the 5 yd minimum range) without the passive (control) and with 560531 learned: expected mean ratio 1.03 (stated +3%, band 2 points). Effect[0] and Effect[1] are the party area auras, not a damage effect; 560531 is learned onto the caster alone, so the caster is in no group and its own +5% attack power would also move Quick Shot's weapon part: see below. The weapon sum includes the normalized damage of the ranged attack power term (RAP 240/14*2.8 = 48 of 201); +5% ranged attack power adds 2.4 to 201.25, so the true expected ratio is 1.03 x 1.0119 = 1.042, inside the 2 point band of 1.03.",
+      "parts": 2
     },
     {
       "spell": 680471,
@@ -3699,8 +3704,10 @@
         ]
       },
       "critical": false,
-      "trials": 20,
-      "expected_source": "Precision Shot 572113 Effect[0] SCHOOL_DAMAGE 1003 + 1..54 (mean 1030.5, $m1) plus the spell_bonus_data row of its first rank 500075 with ap_bonus 0.485 on the ranged attack power (the $RAP*0.485 term; Unit::SpellDamageBonusDone, Unit.cpp:9958-9970, the ranged attack type for a ranged-slot spell of DmgClass ranged), int32 truncated. At the reference ranged attack power 240 (class file reference_stats) the term reads 116, at 1240 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) 601: 1631.5 / 1146.5 = 1.423 (+42.3%, band 2.1 points). The Advantage stack 804329 (the cast gate, CasterAuraSpell) is set in both arms before every trial: its damage bonus multiplies the whole hit alike, so the ratio does not depend on it; the armor and the class aura 887009 cancel alike. Non-critical hits of 572113 at the dummy 15 yd away (SpellRange 94 is 8 to 40 yd). Focus is set to 100 before each cast (cost 40)."
+      "trials": 40,
+      "expected_source": "Precision Shot 572113 Effect[0] SCHOOL_DAMAGE 1003 + 1..54 (mean 1030.5, $m1) plus the spell_bonus_data row of its first rank 500075 with ap_bonus 0.485 on the ranged attack power (the $RAP*0.485 term; Unit::SpellDamageBonusDone, Unit.cpp:9958-9970, the ranged attack type for a ranged-slot spell of DmgClass ranged), int32 truncated. At the reference ranged attack power 240 (class file reference_stats) the term reads 116, at 1240 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) 601: 1631.5 / 1146.5 = 1.423 (+42.3%, band 2.1 points). The Advantage stack 804329 (the cast gate, CasterAuraSpell) is set in both arms before every trial: its damage bonus multiplies the whole hit alike, so the ratio does not depend on it; the armor and the class aura 887009 cancel alike. Non-critical hits of 572113 at the dummy 15 yd away (SpellRange 94 is 8 to 40 yd). Focus is set to 100 before each cast (cost 40).",
+      "parts": 2,
+      "min_trials": 40
     },
     {
       "spell": 561186,
@@ -3764,8 +3771,9 @@
         ]
       },
       "critical": false,
-      "trials": 20,
-      "expected_source": "Hunting Shot 547205 Effect[0] 121 NORMALIZED_WEAPON_DMG with BasePoints 30 + 1..3 (31 to 33, mean 32, the $s1 flat part): the Daggers set's bow 3027 (20.8 to 39.7, mean 30.25, normalized speed 2.8) plus ranged attack power / 14 x 2.8 = 0.2 x RAP (Unit::GetAPMultiplier) plus 32, at 100% weapon damage (the stock Spell::EffectWeaponDmg path; no script touches 547205). Reference ranged attack power 240: 30.25 + 48 + 32 = 110.25; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1240): 30.25 + 248 + 32 = 310.25: ratio 2.814 (+181.4%, band 9.07 points). A reading without the flat part would give 278.25 / 78.25 = 3.556. The armor and the class aura 887009 cancel alike. Non-critical hits of 547205 at the dummy 10 yd away (SpellRange 54 is 5 to 30 yd). Focus is set to 100 before each cast (cost 40)."
+      "trials": 140,
+      "expected_source": "Hunting Shot 547205 Effect[0] 121 NORMALIZED_WEAPON_DMG with BasePoints 30 + 1..3 (31 to 33, mean 32, the $s1 flat part): the Daggers set's bow 3027 (20.8 to 39.7, mean 30.25, normalized speed 2.8) plus ranged attack power / 14 x 2.8 = 0.2 x RAP (Unit::GetAPMultiplier) plus 32, at 100% weapon damage (the stock Spell::EffectWeaponDmg path; no script touches 547205). Reference ranged attack power 240: 30.25 + 48 + 32 = 110.25; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1240): 30.25 + 248 + 32 = 310.25: ratio 2.814 (+181.4%, band 9.07 points). A reading without the flat part would give 278.25 / 78.25 = 3.556. The armor and the class aura 887009 cancel alike. Non-critical hits of 547205 at the dummy 10 yd away (SpellRange 54 is 5 to 30 yd). Focus is set to 100 before each cast (cost 40).",
+      "min_trials": 140
     },
     {
       "spell": 801435,
@@ -4887,11 +4895,12 @@
       },
       "before_expected": 0,
       "expected": 0,
-      "observe_source": "Pilfering 705087 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) +10 on Dirty Blades 680276 (70 -> 80 percent); Effect[1] aura 354 BasePoints 49 + 1 = 50 ($s2) triggers 520880 (spell_ascension_ranger_dirty_blades::Heal, AscensionRangerTalents.cpp:449-466: heal = 50% of the 520571 hit's damage on the caster). With Dirty Blades set on the caster (health held at 50%, regeneration off) the 520880 heals of the caster over the 520571 damage on the dummy in the 2 swing intervals after the learn must read 0.50; before the learn no 520880 heal exists.",
+      "observe_source": "Pilfering 705087 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) +10 on Dirty Blades 680276 (70 -> 80 percent); Effect[1] aura 354 BasePoints 49 + 1 = 50 ($s2) triggers 520880 (spell_ascension_ranger_dirty_blades::Heal, AscensionRangerTalents.cpp:497-512: heal = int32(hit damage x 50 / 100) per hit, truncated). Cause of the earlier alert (0.4872 vs 0.5): 117 damage in 3 hits of 39 and 57 healed, 3 x floor(39 / 2) = 57, the per-hit truncation of a small hit; +5000 attack power (harness player fixture) makes each hit large so the truncation is under 0.1%. With Dirty Blades set on the caster (health held at 50%, regeneration off) the 520880 heals of the caster over the 520571 damage on the dummy in the 2 swing intervals after the learn must read 0.50; before the learn no 520880 heal exists.",
       "caster_health": [
         5000,
         10000
-      ]
+      ],
+      "player_attack_power": 5000
     },
     {
       "spell": 680469,
@@ -6162,7 +6171,7 @@
     },
     {
       "spell": 704320,
-      "name": "Lethal Cunning (Advantage stacks after 1 tick of 5 sec)",
+      "name": "Lethal Cunning (Advantage stacks 5 sec after entering Elude: 1 at entry and 1 from the first tick)",
       "kind": "metric_delta",
       "variant": "tick_stack",
       "label_suffix": "tick_stack",
@@ -6175,15 +6184,15 @@
         "spell": 804329
       },
       "before_expected": 0,
-      "expected": 1,
+      "expected": 2,
       "wait_ms": 5700,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Lethal Cunning 704320: the Elude cast handler (AscensionClassMechanics.cpp:1610-1616) casts 704321 on the caster when the caster has 704320; 704321 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 5000, triggers 524860 (Advantage buffer, Effect[0] triggers Advantage 804329), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, BasePoints 9 + 1 = 10 Focus (MiscValue 2), amplitude 5000. The tooltip's 'every 5 sec' covers both effects (Advantage and Focus): the caster casts Elude 801345 without the passive (control) and with it learned; the Advantage stacks read 5700 ms after the cast are 0 then 1."
+      "observe_source": "Lethal Cunning 704320 with owner ruling Q-rg-17 at_entry (Ranger ADR 0011): entering Elude gives 1 Advantage at once (524860 cast in the Elude hook after 704321) and 704321 (aura 23, amplitude 5000, triggers 524860) gives one more per tick. The caster casts Elude 801345 without the passive (control, 0 stacks) and with it learned; the stacks read 5700 ms after the cast are 2 (the entry stack and the first tick)."
     },
     {
       "spell": 704320,
-      "name": "Lethal Cunning (Advantage stacks after 2 ticks of 5 sec)",
+      "name": "Lethal Cunning (Advantage stacks 10 sec after entering Elude: 1 at entry and 2 from the ticks)",
       "kind": "metric_delta",
       "variant": "two_ticks",
       "label_suffix": "two_ticks",
@@ -6196,11 +6205,11 @@
         "spell": 804329
       },
       "before_expected": 0,
-      "expected": 2,
+      "expected": 3,
       "wait_ms": 10700,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Lethal Cunning 704320: the Elude cast handler (AscensionClassMechanics.cpp:1610-1616) casts 704321 on the caster when the caster has 704320; 704321 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 5000, triggers 524860 (Advantage buffer, Effect[0] triggers Advantage 804329), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, BasePoints 9 + 1 = 10 Focus (MiscValue 2), amplitude 5000. The tooltip's 'every 5 sec' covers both effects (Advantage and Focus): the caster casts Elude 801345 without the passive (control) and with it learned; the Advantage stacks read 10700 ms after the cast are 0 then 2."
+      "observe_source": "Lethal Cunning 704320 with owner ruling Q-rg-17 at_entry (Ranger ADR 0011): 1 stack at entry and one per 5000 ms tick (704321 aura 23, 524860). The stacks read 10700 ms after the Elude cast are 3 (the entry stack and two ticks), 0 in the control without the passive."
     },
     {
       "spell": 704320,
@@ -11284,6 +11293,452 @@
         "source": "Skullpiercer 501721 is a single-target ranged shot (no chain, no radius) cast at the stream's own dummy by id; the Advantage fixture and the Advantage increment 524659 are auras and casts on the caster itself, and Rub It In acts only on the owner (HandleRangerAdvantageSpent reads the casting player)."
       },
       "observe_source": "Rub It In 705085 Effect[0] BasePoints 19 + 1 = 20 (the tooltip's 20%); HandleRangerAdvantageSpent (AscensionClassMechanics.cpp:955-962) rolls roll_chance_i(20) once per Advantage stack spent and each success calls AddRangerAdvantage, a triggered cast of Advantage Increment 524659. A forced_roll mutant does not reach that roll, so the rate is measured: one cycle holds Advantage at one stack, casts Skullpiercer at the stream's dummy (the trial is that cast, spending one stack) and counts the casts of 524659 (the event). Control: the talent unlearned for two cycles per stream and part: no refund may appear."
+    },
+    {
+      "spell": 704320,
+      "name": "Lethal Cunning (1 Advantage stack on entering Elude)",
+      "kind": "metric_delta",
+      "variant": "entry_stack",
+      "label_suffix": "entry_stack",
+      "quote": "Entering Elude generates 1 stack of Advantage",
+      "trigger_spell": 801345,
+      "gate_spell": 704320,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lethal Cunning 704320 'Entering Elude generates 1 stack of Advantage' with owner ruling Q-rg-17 at_entry (Ranger ADR 0011): the Elude hook casts 704321 and then 524860 (triggered Advantage 804329) once. The caster casts Elude 801345 without the passive (control, 0 stacks) and with it learned; the stacks read 500 ms after the cast, before the first 5000 ms tick, are 1."
+    },
+    {
+      "spell": 806342,
+      "name": "Whipvine Arrow (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "effect": 1,
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "dealing ${$m2+0+$RAP*.33} Nature damage",
+      "expected": 2.9856,
+      "observe_spell": 806342,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804329,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804329,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Whipvine Arrow 806342 Effect[1] SCHOOL_DAMAGE BasePoints 77, DieSides 19: the roll is 78 to 96, mean 87 ($m2); the tooltip adds $RAP*.33 (spell_bonus_data ap_bonus 0.33, rev_20261127_05_ranger_power_coefficients.sql, Ranger ADR 0003). Reference ranged attack power 240: 87 + 79.2 = 166.2. QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only (1240): 87 + 409.2 = 496.2: ratio 2.9856 (+198.6%). 823764 (spellpen) is set in both arms and removes the partial Nature resists of the dummy; the Advantage stack 804329 (one, both arms) keeps the target script from clearing the target list (AscensionRangerSecondary.cpp:199-203); the class aura 887009 cancels in the ratio. Non-critical hits of 806342 at the dummy 10 yd away (SpellRange 113 is 0 to 30 yd)."
+    },
+    {
+      "spell": 806342,
+      "name": "Whipvine Arrow (damage breaks the root)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage caused may interrupt the effect.",
+      "expected": 0,
+      "before_expected": 1,
+      "trigger_spell": 572732,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "target_entry": 6,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        806342
+      ],
+      "setup_wait_ms": 4500,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 806342,
+        "caster": "caster"
+      },
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "dummy_distance": 10,
+      "observe_source": "Whipvine Arrow 806342 Effect[0] aura 26 SPELL_AURA_MOD_ROOT (DurationIndex 64 = 40000 ms), InterruptFlags 2, AuraInterruptFlags 0. Whipvine has a 1700 ms cast (CastingTimeIndex 90) and travels at 25 yd/s, so its root lands after 2.5 s (the first design read 0 at 2500 ms and 1 at 4000 ms). Both phases cast Whipvine at the Kobold Vermin 6 dummy 10 yd away, wait 4500 ms and read the root aura 806342 of the caster on it 1500 ms later; the before phase casts no damage (control: present, 1) and the after phase casts Quick Shot 572732 (a direct ranged hit) at the rooted dummy 4500 ms after the Whipvine cast, so the root is gone (0) if damage interrupts it. The tooltip says damage may interrupt the effect.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572732,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The breaking hit lands: Quick Shot 572732 is counted at the dummy once in the after phase and not in the before phase"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 807820,
+      "name": "Dust Toss (Elude is kept 1.5 s after the cast)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept",
+      "label_suffix": "stealth_kept",
+      "quote": "While in combat, you remain stealthed for 2 sec after using",
+      "trigger_spell": 807820,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 801345
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Dust Toss 807820 Effect[2] aura 183 SPELL_AURA_ASCENSION_TRIGGER_DELAYED, BasePoints 1999 + 1 = 2000 ms, triggers 808021 (Effect[0] SPELL_EFFECT_REMOVE_AURA MiscValue 801345, the Elude stance); Elude 801345 is set on the caster in both phases (form 30 fixture). The cast lands on the dummy 3 yd away. The Elude aura is present before the cast (1, control) and 1500 ms after the cast, before the 2000 ms delay (1)."
+    },
+    {
+      "spell": 807820,
+      "name": "Dust Toss (Elude is removed 2 s after the cast)",
+      "kind": "metric_delta",
+      "variant": "stealth_ends",
+      "label_suffix": "stealth_ends",
+      "quote": "While in combat, you remain stealthed for 2 sec after using",
+      "trigger_spell": 807820,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 801345
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "observe_source": "Dust Toss 807820 Effect[2] aura 183 SPELL_AURA_ASCENSION_TRIGGER_DELAYED, BasePoints 1999 + 1 = 2000 ms, triggers 808021 (Effect[0] SPELL_EFFECT_REMOVE_AURA MiscValue 801345, the Elude stance). The Elude aura is set on the caster in both phases (control: present before the cast, 1) and read 2600 ms after the cast, after the 2000 ms delay: gone (0)."
+    },
+    {
+      "spell": 560802,
+      "name": "Quel'dorei Poison (Woodland Arrow poison lasts 8 s)",
+      "kind": "metric_delta",
+      "variant": "woodland_lasts",
+      "label_suffix": "woodland_lasts",
+      "quote": "Damage dealt by Woodland Arrow and Emerald Arrow now poison enemies for $586212d,",
+      "trigger_spell": 806448,
+      "gate_spell": 560802,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "metric": "aura",
+      "fields": {
+        "spell": 586212
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9300,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9300,
+          9700
+        ],
+        "expired": [
+          11200,
+          11700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "586212 DurationIndex 31 = 8000 ms ($586212d). Woodland Arrow 806448 has a 2000 ms cast (CastingTimeIndex 5) and flies 15 yd at 50 yd/s (about 300 ms), so the poison starts about 2300 to 2600 ms after the cast command and ends 8000 ms later, 10300 to 10600 ms (the first design read at 8700 to 8900 ms and found it still present). With 560802 learned in both phases: present when read 9300 to 9700 ms after the cast (6.7 to 7.4 s into the poison) and gone when read 11200 to 11700 ms after it. Control (before): no cast, absent."
+    },
+    {
+      "spell": 560802,
+      "name": "Quel'dorei Poison (Emerald Arrow poison lasts 8 s)",
+      "kind": "metric_delta",
+      "variant": "emerald_lasts",
+      "label_suffix": "emerald_lasts",
+      "quote": "Damage dealt by Woodland Arrow and Emerald Arrow now poison enemies for $586212d,",
+      "trigger_spell": 806924,
+      "gate_spell": 560802,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "metric": "aura",
+      "fields": {
+        "spell": 586212
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11000,
+      "expiry_wait_ms": 2400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11000,
+          11400
+        ],
+        "expired": [
+          13200,
+          13800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "586212 DurationIndex 31 = 8000 ms ($586212d). Emerald Arrow 806924 has a 4000 ms cast (CastingTimeIndex 15) and flies 10 yd at 45 yd/s (about 220 ms), so the poison starts about 4200 to 4500 ms after the cast command and ends 8000 ms later, 12200 to 12500 ms. With 560802 learned in both phases: present when read 11000 to 11400 ms after the cast (6.5 to 7.2 s into the poison) and gone when read 13200 to 13800 ms after it. Control (before): no cast, absent."
+    },
+    {
+      "spell": 520581,
+      "name": "No Mercy (Flank forced-critical damage, +10% of the critical bonus)",
+      "kind": "metric_delta",
+      "variant": "flank_crit_damage",
+      "label_suffix": "flank_crit_damage",
+      "quote": "Increases the critical damage of",
+      "trigger_spell": 582530,
+      "gate_spell": 520581,
+      "gate_timing": "between",
+      "cast_in_before": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "caster_health": [
+        10000,
+        10000
+      ],
+      "player_attack_power": 100000,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582530,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 500,
+      "expected": 1025,
+      "expected_ratio": 2.05,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "520581 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 9 + 1 = +10% ($s1 = 10), on Flank. Unit::SpellCriticalDamageBonus (Unit.cpp:10676-10716) applies the spell mod to the critical bonus only (the part above the hit): a melee crit is 200%, with +10% on the bonus 210%. Owner ruling 2026-11-12 (Legacy of the Silver Hand): the crit bonus grows, not the whole hit. A forced melee critical Flank 582530 (Elude 801345 fixture, +100000 attack power so the weapon roll is a negligible share) is read before 520581 is learned (one hit, D x 2.0) and again after (cumulative D x 2.0 + D x 2.1): ratio after / before 4.1 / 2.0 = 2.05 +- 0.02, excluding 2.00 (no bonus) and 2.10 (+20% of the bonus)."
+    },
+    {
+      "spell": 705044,
+      "name": "Dirty Fighter (Flank critical strike chance +50)",
+      "kind": "metric_delta",
+      "variant": "flank_crit_chance",
+      "label_suffix": "flank_crit_chance",
+      "quote": "Increases the chance for",
+      "trigger_spell": 582530,
+      "gate_spell": 705044,
+      "gate_timing": "between",
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 582530,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "expected_gain": 50,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705044 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 49 + 1 = +50 ($s1 = 50), on Flank. The critical strike chance of Flank 582530 against the dummy (Unit::SpellTakenCritChance) is read before 705044 is learned (control) and after: the gain must be +50 points (tolerance 0.05)."
+    },
+    {
+      "spell": 92115,
+      "name": "Skirmisher (control: Toxic Dart ticks every 3000 ms)",
+      "kind": "hit_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "Increases the damage and tick rate of",
+      "trigger_spell": 807330,
+      "hit_spell": 807330,
+      "expected_ms": 3000,
+      "window": [
+        0,
+        10200
+      ],
+      "fixtures": [
+        [
+          801345,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 10,
+      "dummy_distance": 10,
+      "observe_source": "Control of tick_period. Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30): Elude 801345 is a caster fixture; the dummy stands 10 yd away (RangeIndex 54); 823764 keeps the Nature dart from being resisted. Without Skirmisher the ticks are 3000 ms apart."
+    },
+    {
+      "spell": 92115,
+      "name": "Skirmisher (Toxic Dart ticks every 2100 ms)",
+      "kind": "hit_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Increases the damage and tick rate of",
+      "trigger_spell": 807330,
+      "hit_spell": 807330,
+      "learn": [
+        92115
+      ],
+      "expected_ms": 2100,
+      "window": [
+        0,
+        7200
+      ],
+      "fixtures": [
+        [
+          801345,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 10,
+      "dummy_distance": 10,
+      "observe_source": "92115 carries 500022 (spell_linked_spell (92115, 500022, 2), Ranger ADR 0013): 500022 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -30% ($500022s1 = 30; Spell.dbc) on Toxic Dart 807330 (EffectAmplitude 3000 ms x 0.70 = 2100 ms). Elude 801345 and 823764 fixtures as the control; the hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period."
+    },
+    {
+      "spell": 92115,
+      "name": "Skirmisher (Toxic Dart tick damage +30%)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "dart_damage",
+      "label_suffix": "dart_damage",
+      "quote": "Increases the damage and tick rate of",
+      "expected": 1.3,
+      "observe_spell": 807330,
+      "cast_wait_ms": 6500,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            801345,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            801345,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          92115
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "92115 carries 500022 (Ranger ADR 0013): Effect[1] aura 108 SPELLMOD_DOT +30% ($500022s1 = 30) on Toxic Dart 807330 (class mask 0x8000). The ticks of Toxic Dart read at the dummy 10 yd away (RangeIndex 54) without Skirmisher (control) and with it learned: expected mean tick ratio 1.30 (stated +30%, band 2 points). Elude 801345 (form 30) and 823764 (no Nature resist) are set in both arms; each trial waits 6500 ms after the cast (2 ticks without, 3 with Skirmisher), non-critical ticks only; the dart is recast for every trial."
     }
   ],
   "player_observations": [],
