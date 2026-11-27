@@ -68,8 +68,8 @@ from behaviours import (AFTER, AGGRO_REDIRECT_REACTION, BEFORE, BEHAVIOUR_ABSORB
                         target_count_scenario, target_count_spec, threat_tick_ratio_scenario,
                         threat_tick_ratio_spec)
 from bonus import bonus_band
-from behaviours import (RUN_DEFAULT_TIMEOUT_MS, hit_arm, hit_ratio_entry_label, metric_delta_strike, cast_combat_spec,
-                        waited_ms)
+from behaviours import (COST_GATE_DUMMY_ROOT, RUN_DEFAULT_TIMEOUT_MS, hit_arm, hit_ratio_entry_label,
+                        metric_delta_strike, cast_combat_spec, waited_ms)
 from compare import STACKED_SAME, Verdict, judge_behaviour
 from hits import MAX_SCENARIO_MS, TIMEOUT_MARGIN_MS, aura_modifiers, creature_fixture
 import hit_ratio_versus
@@ -14287,6 +14287,40 @@ class PhaseAuraStrikerTests(unittest.TestCase):
         with mock.patch('behaviours.PHASE_AURA_UNITS', frozenset({'caster', 'dummy'})):
             with self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), entry)
+
+
+def rooted_titanstrike_entry(**changes) -> dict:
+    entry = next(entry for entry in load_fixture_class_file(19)['behaviours']
+                 if entry['kind'] == 'cost_gate' and entry.get('label_suffix') == 'titanstrike')
+    return {**entry, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CostGateRootedDummyTests(unittest.TestCase):
+    def test_the_dummy_is_rooted_once_before_the_first_arm(self):
+        scenario, _ = behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(rooted_dummy=True))
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        root = {'action': 'set_aura', 'actor': CASTER, 'target': TARGET, 'caster': TARGET,
+                'spell': COST_GATE_DUMMY_ROOT, 'stacks': 1}
+        self.assertEqual(steps.count(root), 1)
+        first_cast = next(index for index, step in enumerate(steps) if step['action'] == 'cast')
+        self.assertLess(steps.index(root), first_cast)
+        self.assertIn(f'Self Root Forever {COST_GATE_DUMMY_ROOT}', scenario['contract'])
+
+    def test_without_the_option_the_dummy_is_free_and_the_readings_match(self):
+        plain, plain_expectations = behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry())
+        rooted, rooted_expectations = behaviour_scenario(load_fixture_class_file(19),
+                                                         rooted_titanstrike_entry(rooted_dummy=True))
+        self.assertNotIn('Self Root Forever', plain['contract'])
+        self.assertEqual(plain_expectations, rooted_expectations)
+        self.assertEqual([step for step in rooted['steps'] if step.get('spell') != COST_GATE_DUMMY_ROOT],
+                         plain['steps'])
+
+    def test_rooted_dummy_is_a_boolean_on_a_dummy_target(self):
+        for changes in ({'rooted_dummy': 1}, {'rooted_dummy': 'true'}, {'rooted_dummy': True, 'target': CASTER}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(**changes))
 
 
 if __name__ == '__main__':

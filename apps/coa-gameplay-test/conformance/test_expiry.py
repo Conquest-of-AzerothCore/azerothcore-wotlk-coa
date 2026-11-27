@@ -622,3 +622,49 @@ class CastTimeAuraExpiryTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+SNATCH = 803115
+SNATCH_DISARM = 803123
+CUTTHROAT = 800359
+CUTTHROAT_STUN = 805958
+
+
+def triggered_entry(spell: int, aura: int, expected_ms: int, quote: str) -> dict:
+    return {'spell': spell, 'name': f'{spell} triggered aura', 'kind': 'cast_applies_aura', 'label_suffix': 'triggered',
+            'quote': quote, 'expected_ms': expected_ms, 'applied_aura': aura, 'target': 'dummy',
+            'cast_spell': spell, 'cast_target': 'dummy'}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class TriggeredAuraExpiryTest(unittest.TestCase):
+    def test_an_aura_an_instant_cast_triggers_without_travel_lands_within_its_cast_step(self):
+        records = Records(dataset(DBC_DIR))
+        self.assertTrue(lands_within_its_cast_step(records, SNATCH, SNATCH_DISARM))
+        self.assertTrue(lands_within_its_cast_step(records, CUTTHROAT, CUTTHROAT_STUN))
+        self.assertFalse(lands_within_its_cast_step(records, SNATCH, CUTTHROAT_STUN))
+        self.assertFalse(lands_within_its_cast_step(records, BECKON, SACRED_RESTRAINT))
+
+    def test_a_triggered_four_second_disarm_is_timed_from_the_act(self):
+        scenario, (expectation,) = behaviour_expiry(
+            CLASS_FILE, triggered_entry(SNATCH, SNATCH_DISARM, 4000,
+                                        "Snatch an enemy's melee weapons, disarming them for $d."))
+        self.assertIsNotNone(scenario)
+        run.validate(scenario)
+        arm = expectation.model['arms'][0]
+        self.assertIsNone(arm['applied_label'])
+        self.assertEqual((arm['before_margin_ms'], arm['after_margin_ms']), act_margins_of(4000))
+        stated = {'cast': 4000.0}
+        base = Verdict(expectation.label, 'alert', None, None, None, None, '', 'expiry-run', expectation.spell_id,
+                       expectation.rank_id, expectation.check)
+        self.assertEqual(judge_behaviour(base, simulated(scenario, expectation, stated), expectation).status, 'ok')
+        for shifted in (4000.0 - shift_of(4000), 4000.0 + shift_of(4000)):
+            with self.subTest(shifted=shifted):
+                verdict = judge_behaviour(base, simulated(scenario, expectation, {'cast': shifted}), expectation)
+                self.assertEqual(verdict.status, 'alert')
+
+    def test_a_one_second_triggered_stun_stays_unmodelled(self):
+        scenario, (expectation,) = behaviour_expiry(
+            CLASS_FILE, triggered_entry(CUTTHROAT, CUTTHROAT_STUN, 1000, 'and stuns the target for $805958d.'))
+        self.assertIsNone(scenario)
+        self.assertEqual(expectation.check, 'unmodelled')
