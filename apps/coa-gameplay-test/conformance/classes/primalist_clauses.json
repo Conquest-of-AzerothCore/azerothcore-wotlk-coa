@@ -425,7 +425,7 @@
     "spell": 300740,
     "clause": "Increases your Strength by $s1%",
     "labels": [
-      "300740 effect_value e0 #0"
+      "300740 behaviour_metric_delta strength"
     ],
     "kind": "claim"
   },
@@ -433,7 +433,8 @@
     "spell": 300740,
     "clause": "and your hit chance by $s2%.",
     "labels": [
-      "300740 effect_value e1 #1"
+      "300740 behaviour_metric_delta melee_hit",
+      "300740 behaviour_metric_delta spell_hit"
     ],
     "kind": "claim"
   },
@@ -1154,7 +1155,7 @@
     "spell": 503736,
     "clause": "Generates $s3% maximum mana",
     "labels": [
-      "503736 effect_value e2 #0"
+      "503736 behaviour_metric_delta instant_mana_pct"
     ],
     "kind": "claim"
   },
@@ -1162,7 +1163,7 @@
     "spell": 503736,
     "clause": "and $/10;s1 Rage,",
     "labels": [
-      "503736 effect_value e0 #1"
+      "503736 behaviour_metric_delta instant_rage"
     ],
     "kind": "claim"
   },
@@ -1170,7 +1171,7 @@
     "spell": 503736,
     "clause": "plus an additional $/10;503735s1 Rage",
     "labels": [
-      "503736 effect_value 503735e0 #2"
+      "503736 behaviour_metric_delta periodic_rage"
     ],
     "kind": "claim"
   },
@@ -1182,19 +1183,20 @@
       {
         "claim": "and ${$503735m3+$503735ppl3} mana",
         "labels": [
-          "503736 effect_value 503735e2 #3"
+          "503736 behaviour_metric_delta periodic_mana"
         ]
       },
       {
         "claim": "every $503735t3 sec",
         "labels": [
-          "503736 aura_amplitude_ms #4"
+          "503736 behaviour_metric_delta mana_period_before",
+          "503736 behaviour_metric_delta mana_period_after"
         ]
       },
       {
         "claim": "for $503735d",
         "labels": [
-          "503736 spell_duration 503735 #5"
+          "503736 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -2610,8 +2612,7 @@
     "spell": 570755,
     "clause": "Increases the friendly target's armor by $s1,",
     "labels": [
-      "570755 effect_value e0 #0",
-      "570755 aura_amount e0 #0"
+      "570755 behaviour_metric_delta armor"
     ],
     "kind": "claim"
   },
@@ -2623,25 +2624,32 @@
       {
         "claim": "all stats by $s2: Strength",
         "labels": [
-          "570755 effect_value e1 #1",
-          "570755 aura_amount e1 #1"
+          "570755 behaviour_metric_delta strength"
         ]
       },
       {
         "claim": "all stats by $s2: Agility",
-        "labels": []
+        "labels": [
+          "570755 behaviour_metric_delta agility"
+        ]
       },
       {
         "claim": "all stats by $s2: Stamina",
-        "labels": []
+        "labels": [
+          "570755 behaviour_metric_delta stamina"
+        ]
       },
       {
         "claim": "all stats by $s2: Intellect",
-        "labels": []
+        "labels": [
+          "570755 behaviour_metric_delta intellect"
+        ]
       },
       {
         "claim": "all stats by $s2: Spirit",
-        "labels": []
+        "labels": [
+          "570755 behaviour_metric_delta spirit"
+        ]
       }
     ]
   },
@@ -2653,14 +2661,13 @@
       {
         "claim": "and all resistances by $s3",
         "labels": [
-          "570755 effect_value e2 #2",
-          "570755 aura_amount e2 #2"
+          "570755 behaviour_metric_delta resistances"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "570755 aura_duration_ms #3"
+          "570755 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -3023,7 +3030,7 @@
     "spell": 680405,
     "clause": "Increases the damage of Mountain Hammer by $s1%.",
     "labels": [
-      "680405 effect_value e0 #0"
+      "680405 behaviour_hit_ratio mountain_hammer"
     ],
     "kind": "claim"
   },
@@ -4542,7 +4549,8 @@
     "spell": 707809,
     "clause": "Increases your Armor by $s1% of your Intellect",
     "labels": [
-      "707809 effect_value e0 #0"
+      "707809 behaviour_metric_delta armor_base",
+      "707809 behaviour_metric_delta armor_high_int"
     ],
     "kind": "claim"
   },
@@ -4550,7 +4558,8 @@
     "spell": 707809,
     "clause": "and reduces your damage taken by $s2%.",
     "labels": [
-      "707809 effect_value e1 #1"
+      "707809 behaviour_hit_ratio damage_taken_physical",
+      "707809 behaviour_hit_ratio damage_taken_magic"
     ],
     "kind": "claim"
   },
@@ -4635,7 +4644,7 @@
     "spell": 800133,
     "clause": "Roar with bestial fervor, generating $/10;s2 Rage",
     "labels": [
-      "800133 effect_value e1 #0"
+      "800133 behaviour_metric_delta rage"
     ],
     "kind": "claim"
   },
@@ -4647,14 +4656,13 @@
       {
         "claim": "and granting you $s1% increased attack speed",
         "labels": [
-          "800133 effect_value e0 #1",
-          "800133 aura_amount e0 #1"
+          "800133 behaviour_metric_delta attack_speed"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "800133 aura_duration_ms #2"
+          "800133 behaviour_metric_delta duration"
         ]
       }
     ]

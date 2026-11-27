@@ -256,7 +256,904 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 300740,
+      "name": "Ancient Power R1 (Strength +5%)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Increases your Strength by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300740,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 73.0,
+      "expected": 76.65,
+      "expected_ratio": 1.05,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 5 (Spell.dbc 300740 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 0 Strength, BasePoints 4 + DieSides 1 = +5%; Grovekeeper set 2533 War Maul). Reads live unrounded stat_exact for stat 0 (Strength, reference 73.0) before (control) and after a real learn of 300740: expected 76.65, ratio 1.05 (tol 0.002 excludes 1.00, 1.10, and 10% off +5% at 1.045 / 1.055). Trigger 60235 Greatness (+300 Spirit) does not modify Strength. Reference search 2026-11-27: coa-history spell 300740: 0 events in 186 logs (passive); bindmysoul talents.normalized.json, ascension-data advancement.tsv, coabuildhub spells_master_index.json, and CoA Knowledge MCP entry 300740 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300740,
+      "name": "Ancient Power R1 (melee hit chance +3%)",
+      "kind": "metric_delta",
+      "variant": "melee_hit",
+      "label_suffix": "melee_hit",
+      "quote": "and your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300740,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 3 (Spell.dbc 300740 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 2 + DieSides 1 = +3%; Grovekeeper set 2533 War Maul). StatSystem.cpp adds aura 333 into Player::m_modMeleeHitChance. Reads live melee_hit_chance before (0, control) and after a real learn of 300740 (+3.0 points, tol 0.01 excludes 0 and 6). Paired with spell_hit. Reference search 2026-11-27: coa-history spell 300740: 0 events in 186 logs (passive); bindmysoul, ascension-data, coabuildhub, and CoA Knowledge MCP match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300740,
+      "name": "Ancient Power R1 (spell hit chance +3%)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300740,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 3 (Spell.dbc 300740 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 2 + DieSides 1 = +3%; Grovekeeper set 2533 War Maul). Reads live spell_hit_chance (Unit::m_modSpellHitChance) before (0, control) and after a real learn of 300740 (+3.0 points, tol 0.01 excludes 0 and 6). Paired with melee_hit. Reference search 2026-11-27: coa-history spell 300740: 0 events in 186 logs (passive); bindmysoul, ascension-data, coabuildhub, and CoA Knowledge MCP match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503736,
+      "name": "Therazane's Rage (instant +10% maximum mana)",
+      "kind": "metric_delta",
+      "variant": "instant_mana_pct",
+      "label_suffix": "instant_mana_pct",
+      "quote": "Generates $s3% maximum mana",
+      "trigger_spell": 503736,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 503736,
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = 10 (Spell.dbc 503736 Effect[2] SPELL_EFFECT_ENERGIZE_PCT (137), MiscValue 0 Mana, BasePoints 9 + DieSides 1 = 10% of maximum mana; 0 mana cost, instant cast). Both phases hold mana at 0 with regeneration disabled; control skips cast (0), treatment casts 503736 for real and reads spell_energize_total (spell 503736, power 0) divided by live max_power (power 0) via ratio_to_metric: expected 0.10 (tol 0.001 absorbs integer floor of 1 mana while excluding 0.09 and 0.11, i.e. 10% off on both sides, as well as 0 and 0.20). Reference search 2026-11-27: coa-history spell 503736: 782 SPELL_CAST_SUCCESS and 1564 SPELL_ENERGIZE events across 44 logs (2 energize events per cast: Rage + Mana); coabuildhub spells_master_index.json and skill_line_ability.csv list 503736; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503736,
+      "name": "Therazane's Rage (instant +20 Rage)",
+      "kind": "metric_delta",
+      "variant": "instant_rage",
+      "label_suffix": "instant_rage",
+      "quote": "and $/10;s1 Rage,",
+      "trigger_spell": 503736,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 503736,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;s1 = 20 Rage = 200 raw Rage (Spell.dbc 503736 Effect[0] SPELL_EFFECT_ENERGIZE (30), MiscValue 1 Rage, BasePoints 199 + DieSides 1 = 200 raw Rage; 0 mana cost, instant cast). Both phases hold Rage at 0 with regeneration disabled; control skips cast (0), treatment casts 503736 for real and reads exact spell_energize_total (spell 503736, power 1) = 200 (tol 0 excludes 0 and 400). Reference search 2026-11-27: coa-history spell 503736: 782 casts / 1564 SPELL_ENERGIZE events across 44 logs (min=20 displayed Rage); coabuildhub spells_master_index.json matches; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503736,
+      "name": "Therazane's Rage (periodic +2 Rage/s = 20 Rage over 10s via 503735)",
+      "kind": "metric_delta",
+      "variant": "periodic_rage",
+      "label_suffix": "periodic_rage",
+      "quote": "plus an additional $/10;503735s1 Rage",
+      "trigger_spell": 503736,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 503735,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 10800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 503735,
+              "power": 1
+            },
+            "before_expected": 0,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "Spell.dbc 503735 Effect[0] aura 24 PERIODIC_ENERGIZE MiscValue 1 Rage, Amplitude 1000 ms over DurationIndex 1 = 10000 ms -> 10 ticks of 20 raw Rage."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;503735s1 = 2 Rage = 20 raw Rage per tick (Spell.dbc 503736 Effect[1] triggers 503735; 503735 DurationIndex 1 = 10000 ms, Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, MiscValue 1 Rage, BasePoints 19 + DieSides 1 = 20 raw Rage, EffectAmplitude 1000 ms -> 10 ticks = 200 raw Rage over 10000 ms). Uncast control reads 0; after real cast of 503736 and 10800 ms wait (800 ms post-expiry buffer), reads exact spell_energize_total (503735, power 1) = 200 and companion arm spell_energize_count = 10 (tol 0). Reference search 2026-11-27: coa-history spell 503735: 781 SPELL_AURA_APPLIED and 11633 SPELL_PERIODIC_ENERGIZE events across 44-45 logs (~14.90 events/cast = 10 Rage ticks of 2 every 1 s + 5 Mana ticks every 2 s, min=2); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503736,
+      "name": "Therazane's Rage (periodic 92 mana per tick x 5 ticks = 460 mana via 503735)",
+      "kind": "metric_delta",
+      "variant": "periodic_mana",
+      "label_suffix": "periodic_mana",
+      "quote": "and ${$503735m3+$503735ppl3} mana every $503735t3 sec for $503735d.",
+      "trigger_spell": 503736,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 503735,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 460,
+      "tolerance": 0,
+      "wait_ms": 10800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 503735,
+              "power": 0
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "Spell.dbc 503735 Effect[2] aura 24 PERIODIC_ENERGIZE MiscValue 0 Mana, Amplitude 2000 ms over DurationIndex 1 = 10000 ms -> 5 ticks of 92 mana."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "${$503735m3+$503735ppl3} at level 60: Spell.dbc 503735 BaseLevel 2, SpellLevel 2, MaxLevel 0, Effect[2] aura 24 SPELL_AURA_PERIODIC_ENERGIZE MiscValue 0 Mana, BasePoints 2 + DieSides 1 = 3, EffectRealPointsPerLevel 1.55, EffectAmplitude 2000 ms, DurationIndex 1 = 10000 ms. Under stock per-level truncation (SpellInfo.cpp:497, G-28), 3 + int32((60 - 2) * 1.55f) = 3 + 89 = 92 mana per tick (vs tooltip float 92.9); 5 ticks over 10000 ms = 460 mana exact. Uncast control reads 0; after real cast of 503736 and 10800 ms wait with regeneration disabled, reads spell_energize_total (503735, power 0) = 460 and companion arm spell_energize_count = 5 (tol 0). Reference search 2026-11-27: coa-history spell 503735: 11633 SPELL_PERIODIC_ENERGIZE events across 45 logs (max=97 including buffs, 15 ticks/cast = 10 Rage + 5 Mana); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503736,
+      "name": "Therazane's Rage (periodic mana tick period lower bracket: 0 ticks before 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "mana_period_before",
+      "label_suffix": "mana_period_before",
+      "quote": "and ${$503735m3+$503735ppl3} mana every $503735t3 sec for $503735d.",
+      "trigger_spell": 503736,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 503735,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1860,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1820,
+          1960
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Lower period bracket for $503735t3 = 2000 ms (Spell.dbc 503735 Effect[2] aura 24 PERIODIC_ENERGIZE MiscValue 0 Mana, EffectAmplitude 2000 ms). Reads spell_energize_count (spell 503735, power 0) at 1860 ms (game_time [1820, 1960] ms, strictly above 1800 ms = -10% of 2000 ms): 0 before and 0 after (excludes -10% period 1800 ms). Paired with mana_period_after. Reference search 2026-11-27: see periodic_mana."
+    },
+    {
+      "spell": 503736,
+      "name": "Therazane's Rage (periodic mana tick period upper bracket: 1 tick after 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "mana_period_after",
+      "label_suffix": "mana_period_after",
+      "quote": "and ${$503735m3+$503735ppl3} mana every $503735t3 sec for $503735d.",
+      "trigger_spell": 503736,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 503735,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2120,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2020,
+          2180
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper period bracket for $503735t3 = 2000 ms (Spell.dbc 503735 Effect[2] aura 24 PERIODIC_ENERGIZE MiscValue 0 Mana, EffectAmplitude 2000 ms). Reads spell_energize_count (spell 503735, power 0) at 2120 ms (game_time [2020, 2180] ms, strictly below 2200 ms = +10% of 2000 ms): 0 before and 1 after (excludes +10% period 2200 ms). Paired with mana_period_before to bracket the 2000 ms tick period on both sides. Reference search 2026-11-27: see periodic_mana."
+    },
+    {
+      "spell": 503736,
+      "name": "Therazane's Rage (503735 lasts $503735d = 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and ${$503735m3+$503735ppl3} mana every $503735t3 sec for $503735d.",
+      "trigger_spell": 503736,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 503735
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9200,
+          9800
+        ],
+        "expired": [
+          10200,
+          10800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$503735d = 10000 ms (Spell.dbc 503735 DurationIndex 1 = 10000 ms in SpellDuration.dbc; triggered by 503736 Effect[1]). Control reads aura 503735 absent (0) before cast; after a real cast of 503736, reads aura 503735 present (1) at 9500 ms (game_time [9200, 9800], above 9000 = -10%) and expired (0) at 10500 ms (game_time [10200, 10800], below 11000 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: coa-history spell 503735: 781 applies / 780 removals across 42-44 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570755,
+      "name": "Earthen Endurance R4 (ally armor +285 plus +24 from Agility = +309)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "Increases the friendly target's armor by $s1,",
+      "trigger_spell": 570755,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 309,
+      "expected_gain": 309,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 285 (Spell.dbc 570755 Effect[0] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE MiscValue 1 Armor, BasePoints 284 + DieSides 1 = +285; Effect[1] aura 29 MOD_STAT MiscValue -1 all stats +12 adds 2 * 12 = +24 Agility-derived armor in StatSystem.cpp:394; total expected armor gain on grouped ally = +309). Control skips cast; treatment casts 570755 at grouped ally (24% base mana, cast_power 2000) and reads live armor gain +309 (tol 0.5 excludes 0, +24 Agility-only, and double +618). Reference search 2026-11-27: coa-history spell 570755: 0 events in 186 logs (base rank 570752 has 23 casts / 13 applies across 6 logs); skill_line_ability.csv lists 570755 under skill 114; sidekick data.js lists Earthen Endurance; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570755,
+      "name": "Earthen Endurance R4 (ally Strength +12)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "all stats by $s2",
+      "trigger_spell": 570755,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 73.0,
+      "expected": 85.0,
+      "expected_gain": 12.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570755 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_TARGET_ALLY). Casts 570755 at grouped ally (uncast control reads baseline Strength 73.0); after cast reads live stat_exact stat 0 = 85.0, gain +12.0 (tol 0.05 excludes 0 and +24). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570755,
+      "name": "Earthen Endurance R4 (ally Agility +12)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "all stats by $s2",
+      "trigger_spell": 570755,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 57.0,
+      "expected": 69.0,
+      "expected_gain": 12.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570755 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_TARGET_ALLY). Casts 570755 at grouped ally (uncast control reads baseline Agility 57.0); after cast reads live stat_exact stat 1 = 69.0, gain +12.0 (tol 0.05 excludes 0 and +24). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570755,
+      "name": "Earthen Endurance R4 (ally Stamina +12)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "all stats by $s2",
+      "trigger_spell": 570755,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75.0,
+      "expected": 87.0,
+      "expected_gain": 12.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570755 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_TARGET_ALLY). Casts 570755 at grouped ally (uncast control reads baseline Stamina 75.0); after cast reads live stat_exact stat 2 = 87.0, gain +12.0 (tol 0.05 excludes 0 and +24). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570755,
+      "name": "Earthen Endurance R4 (ally Intellect +12)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "all stats by $s2",
+      "trigger_spell": 570755,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 100.0,
+      "expected": 112.0,
+      "expected_gain": 12.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570755 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_TARGET_ALLY). Casts 570755 at grouped ally (uncast control reads baseline Intellect 100.0); after cast reads live stat_exact stat 3 = 112.0, gain +12.0 (tol 0.05 excludes 0 and +24). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570755,
+      "name": "Earthen Endurance R4 (ally Spirit +12)",
+      "kind": "metric_delta",
+      "variant": "spirit",
+      "label_suffix": "spirit",
+      "quote": "all stats by $s2",
+      "trigger_spell": 570755,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 108.15,
+      "expected": 120.51,
+      "expected_gain": 12.36,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570755 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_TARGET_ALLY). On race 1 (Human), The Human Spirit 20598 (aura 137 +3% Spirit) scales base 105 -> 108.15 and +12 flat Spirit -> +12 * 1.03 = +12.36 (120.51, stat_exact +- 0.05; uncast control reads 108.15). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570755,
+      "name": "Earthen Endurance R4 (ally all 6 magic resistances +20)",
+      "kind": "metric_delta",
+      "variant": "resistances",
+      "label_suffix": "resistances",
+      "quote": "and all resistances by $s3 for $d.",
+      "trigger_spell": 570755,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "resistance",
+      "fields": {
+        "school": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 2
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "source": "570755 E2 aura 143 MiscValue 126 adds +20 Fire resistance (school 2)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "source": "570755 E2 aura 143 MiscValue 126 adds +20 Nature resistance (school 3)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 4
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "source": "570755 E2 aura 143 MiscValue 126 adds +20 Frost resistance (school 4)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "source": "570755 E2 aura 143 MiscValue 126 adds +20 Shadow resistance (school 5)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 6
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "source": "570755 E2 aura 143 MiscValue 126 adds +20 Arcane resistance (school 6)."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = 20 (Spell.dbc 570755 Effect[2] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE MiscValue 126 = all 6 magic schools Holy/Fire/Nature/Frost/Shadow/Arcane, BasePoints 19 + DieSides 1 = +20, TARGET_UNIT_TARGET_ALLY). Uncast control reads 0 on all 6 magic schools; after a real cast of 570755 at grouped ally, main reading (school 1 Holy) and ally_arm companion arms (schools 2..6) all read +20 exact (tol 0). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570755,
+      "name": "Earthen Endurance R4 (duration 30 min on ally)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and all resistances by $s3 for $d.",
+      "trigger_spell": 570755,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 570755,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1725000,
+      "expiry_wait_ms": 120000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1710000,
+          1790000
+        ],
+        "expired": [
+          1810000,
+          1890000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 1800000 ms (30 min, Spell.dbc 570755 DurationIndex 30 = 1800000 ms in SpellDuration.dbc). Uncast control reads aura 570755 absent (0) on grouped ally; after a real cast of 570755 at ally, reads aura 570755 present (1) at 1725000 ms (game_time [1710000, 1790000], above 1620000 ms = -10%) and expired (0) at 1845000 ms (game_time [1810000, 1890000], below 1980000 ms = +10%), excluding 10% off on both sides (ADR 0139 accelerated clock). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 680405,
+      "name": "Everythings A Nail (Mountain Hammer damage +50%)",
+      "kind": "hit_ratio",
+      "variant": "mountain_hammer",
+      "label_suffix": "mountain_hammer",
+      "quote": "Increases the damage of Mountain Hammer by $s1%.",
+      "expected": 1.5,
+      "observe_spell": 681424,
+      "learn": [
+        681424
+      ],
+      "cast_power": 1000,
+      "control": {},
+      "treatment": {
+        "learn": [
+          680405
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 50 (Spell.dbc 680405 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 0 SPELLMOD_DAMAGE, BasePoints 49 + DieSides 1 = +50%, EffectSpellClassMask[0] 1048576 = 0x100000 matching Mountain Hammer R6 681424 SpellFamilyName 37 SpellFamilyFlags[0] 1048576; Mountain King set dual 1H Mace 2028 satisfies 681424 EquippedItemSubClassMask 41105). Casts Mountain Hammer 681424 (PowerType 1 Rage, ManaCost 200, cast_power 1000, Speed 28.0 projectile, Physical damage DmgClass 1, SPELL_ATTR7_NO_ATTACK_MISS) at dummy without 680405 (control) vs with 680405 learned by real learn (treatment): expected ratio 1.50 (+50%, G-19 band +47.5% to +52.5%). Reference search 2026-11-27: coa-history spell 680405: 0 events in 186 logs (passive; positive control 681424 Mountain Hammer has 20 casts / 20 SPELL_DAMAGE events across 6 logs); bindmysoul talents.normalized.json, ascension-data advancement.tsv, coabuildhub spells_master_index.json, and CoA Knowledge MCP entry 680405 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707809,
+      "name": "Stoneskin R2 (Armor +400% of baseline Intellect = +400)",
+      "kind": "metric_delta",
+      "variant": "armor_base",
+      "label_suffix": "armor_base",
+      "quote": "Increases your Armor by $s1% of your Intellect",
+      "trigger_spell": 60235,
+      "gate_spell": 707809,
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 400,
+      "expected_gain": 400,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 400 (Spell.dbc 707809 Effect[0] aura 182 SPELL_AURA_MOD_RESISTANCE_OF_STAT_PERCENT, MiscValue 1 Armor, MiscValueB 3 Intellect, BasePoints 399 + DieSides 1 = +400%; Geomancy set 1H Mace 2028 + Wand 5239). StatSystem.cpp:402 adds CalculatePct(GetStat(STAT_INTELLECT), 400). At baseline Primalist reference Intellect 100.0, 400% = +400.0 Armor exact (tol 0.5 excludes 0, +800, and 10% off at +360/+440). Control: reading before learning 707809. Paired with armor_high_int (+60 Intellect -> +640 Armor) to prove Intellect scaling. Reference search 2026-11-27: coa-history spell 707809: 0 events in 186 logs (passive); ascension-data advancement.tsv and mind_of_ascension_talent.csv list Stoneskin rank 2 707809; sidekick data.js omits the damage reduction clause (older snapshot, G-9); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707809,
+      "name": "Stoneskin R2 (Armor +400% of boosted Intellect 160 = +640)",
+      "kind": "metric_delta",
+      "variant": "armor_high_int",
+      "label_suffix": "armor_high_int",
+      "quote": "Increases your Armor by $s1% of your Intellect",
+      "trigger_spell": 60235,
+      "gate_spell": 707809,
+      "target": "caster",
+      "phase_auras": [
+        [
+          42995,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 640,
+      "expected_gain": 640,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 400 (Spell.dbc 707809 Effect[0] aura 182 SPELL_AURA_MOD_RESISTANCE_OF_STAT_PERCENT, MiscValue 1 Armor, MiscValueB 3 Intellect, BasePoints 399 + DieSides 1 = +400%). Precondition fixture Arcane Intellect R7 42995 (+60 Intellect, Spell.dbc Effect[0] aura 29 bp=59+1) lifts caster Intellect from 100 to 160 in both phases: 400% of 160 = +640.0 Armor gain exact (tol 0.5). Together with armor_base (+400 at 100 Intellect), proves 4.00x Intellect slope (+240 Armor per +60 Intellect). Reference search 2026-11-27: see armor_base."
+    },
+    {
+      "spell": 707809,
+      "name": "Stoneskin R2 (Physical damage taken -6%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken_physical",
+      "label_suffix": "damage_taken_physical",
+      "judge": "damage_ratio",
+      "expected": 0.94,
+      "quote": "and reduces your damage taken by $s2%.",
+      "strike_spell": 42395,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 2200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            707809
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 707809,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            707809
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 707809,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s2 = 6 (Spell.dbc 707809 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127 all schools, BasePoints -7 + DieSides 1 = -6%). Lacerating Slash 42395 (1735 fixed Physical bleed every 2000 ms, SchoolMask 1, MECHANIC_BLEED, ignores armor per Unit::IsDamageReducedByArmor at Unit.cpp:2417-2420 so 707809 Effect[0] +400 Armor does not confound the -6% Effect[1] damage-taken check) strikes the caster 10 times per arm (settle_ms 2200) at 100% of 100000 HP: control has 707809 unlearned (aura 0), treatment learns 707809 by real learn (aura 1). Expected ratio 0.94 (-6%, G-19 band -8% to -4%, strictly excludes 0% and -12%). Paired with damage_taken_magic. Reference search 2026-11-27: see armor_base."
+    },
+    {
+      "spell": 707809,
+      "name": "Stoneskin R2 (Magic damage taken -6%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken_magic",
+      "label_suffix": "damage_taken_magic",
+      "judge": "damage_ratio",
+      "expected": 0.94,
+      "quote": "and reduces your damage taken by $s2%.",
+      "strike_spell": 41394,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            707809
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 707809,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            707809
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 707809,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s2 = 6 (Spell.dbc 707809 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127 all schools, BasePoints -7 + DieSides 1 = -6%). Light of the Naaru 41394 (1100 fixed Holy, DmgClass 1 magic, striker_spell_hit true, fixture 33143 -1000% crit taken on both arms) strikes the caster 10 times per arm at 100% of 100000 HP: control without 707809 vs treatment with 707809 learned by real learn -> expected ratio 0.94 (-6%, G-19 band -8% to -4%, excludes 0% and -12%). Paired with damage_taken_physical. Reference search 2026-11-27: see armor_base."
+    },
+    {
+      "spell": 800133,
+      "name": "Frenzied Roar (generates 20 Rage)",
+      "kind": "metric_delta",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "Roar with bestial fervor, generating $/10;s2 Rage",
+      "trigger_spell": 800133,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800133,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;s2 = 20 Rage = 200 raw Rage (Spell.dbc 800133 Effect[1] SPELL_EFFECT_ENERGIZE (30), MiscValue 1 Rage, BasePoints 199 + DieSides 1 = 200 raw Rage; ManaCostPercentage 8, cast_power 2000; Wildwalker set 2533 War Maul). Both phases hold Rage at 0 with regeneration disabled; uncast control reads 0, after real cast of 800133 reads exact spell_energize_total (spell 800133, power 1) = 200 (tol 0 excludes 0 and 400). Reference search 2026-11-27: coa-history spell 800133: 0 events in 186 logs; bindmysoul talents.normalized.json, ascension-data advancement.tsv, coabuildhub spells_master_index.json, and CoA Knowledge MCP entry 800133 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800133,
+      "name": "Frenzied Roar (melee attack speed +20%)",
+      "kind": "metric_delta",
+      "variant": "attack_speed",
+      "label_suffix": "attack_speed",
+      "quote": "and granting you $s1% increased attack speed for $d.",
+      "trigger_spell": 800133,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3300,
+      "expected": 2750,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (Spell.dbc 800133 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 19 + DieSides 1 = +20% melee attack speed; Wildwalker set War Maul 2533 speed_ms = 3300). Uncast control reads main-hand attack_time_ms = 3300 ms; after real cast of 800133 (ManaCostPercentage 8, cast_power 2000), reads 3300 / 1.20 = 2750.0 ms (tol 1 ms excludes 3300 ms, double 2357 ms, and 10% off +20% at 2796.6 / 2704.9 ms). Reference search 2026-11-27: see rage."
+    },
+    {
+      "spell": 800133,
+      "name": "Frenzied Roar (lasts $d = 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and granting you $s1% increased attack speed for $d.",
+      "trigger_spell": 800133,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 800133
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14400,
+      "expiry_wait_ms": 1200,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          14000,
+          14800
+        ],
+        "expired": [
+          15200,
+          16000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 15000 ms (Spell.dbc 800133 DurationIndex 8 = 15000 ms in SpellDuration.dbc). Control reads aura 800133 absent (0) before cast; after real cast of 800133 (ManaCostPercentage 8, cast_power 2000), reads aura 800133 present (1) at 14400 ms (game_time [14000, 14800], above 13500 ms = -10%) and expired (0) at 15600 ms (game_time [15200, 16000], below 16500 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see rage."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
