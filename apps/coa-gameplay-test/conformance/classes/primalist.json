@@ -258,7 +258,6 @@
       "tooltip": "Auto attacks now have a $h% chance to deal Weapon Damage and restore $300743s1% of your maximum mana.",
       "chance_token": "$h",
       "band": true,
-      "baseline": true,
       "trigger": {
         "action": "attack",
         "spell": 0
@@ -1341,7 +1340,7 @@
       "tolerance": 1,
       "wait_ms": 1500,
       "expire_ms": 1500,
-      "observe_source": "300730 and Blood-Cursed Armor 685028 (both Effect[0] 65 APPLY_AREA_AURA_RAID, aura 22 MiscValue 1 Armor, 390 + 25*(60-30) = +1140 Armor at level 60; Spell.dbc) are in spell_group 2000200 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; data/sql/updates/pending_db_world/rev_1789953857480777600.sql:8-9,19-20). Partner 685028 learned up front raises caster Armor from 114 (57 Agility * 2) to 1254 (>= 1200 floor, proving partner applies); after real learn of 300730, Armor gain is 0 (tol 1, excluding stacked +1140). Paired with no_stack_aura proving 300730 aura is present. Reference search 2026-11-27: see party_armor."
+      "observe_source": "300730 and Blood-Cursed Armor 685028 (both Effect[0] 65 APPLY_AREA_AURA_RAID, aura 22 MiscValue 1 Armor, 390 + 25*(60-30) = +1140 Armor at level 60; Spell.dbc) are in spell_group 2000200 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; data/sql/updates/pending_db_world/rev_1789953857480777600.sql:8-9,19-20). Partner 685028 learned up front raises caster Armor from base Armor 130 to 1270 (130 + 1140 = 1270 >= 1200 floor, proving partner applies); after real learn of 300730, Armor gain is 0 (tol 1, excluding stacked +1140). Paired with no_stack_aura proving 300730 aura is present. Reference search 2026-11-27: see party_armor."
     },
     {
       "spell": 300730,
@@ -1589,14 +1588,15 @@
             "actors": [
               "caster"
             ],
-            "metric": "spell_cast_count",
+            "metric": "spell_damage_count",
             "fields": {
-              "spell": 505157
+              "spell": 505157,
+              "target": "dummy"
             },
             "before_expected": 0,
             "expected": 1,
             "tolerance": 0,
-            "source": "3rd melee attack in treatment is Quake 505157 (DmgClass 2 melee, 0 Rage, 8 yd radius hitting dummy at 3 yd): 0 before, 1 after."
+            "source": "3rd melee attack in treatment is Quake 505157 (DmgClass 2 melee, 0 Rage, 8 yd radius hitting dummy at 3 yd -> 1 damage event on dummy): 0 before, 1 after."
           },
           {
             "actors": [
@@ -1618,8 +1618,14 @@
       "expected": 0,
       "wait_ms": 500,
       "expire_ms": 12500,
+      "game_time": {
+        "after": [
+          1800,
+          2600
+        ]
+      },
       "void_on_cast_failure": true,
-      "observe_source": "Companion to 300731 after_2_attacks: after critical Hand of the Earthmother 502808 (ally_casts, 2000 ms settle) grants 300735 (3 charges in rev_1789925442805380900.sql:8), three DmgClass 2 melee attacks (two Rylak's Bite 706494 charges + Quake 505157, 1600 ms apart, total ~5.7 s << 12000 ms duration proven separately by 300731 duration) land on dummy: aura 300735 is consumed (0) and AP returns to base 126. Reference search 2026-11-27: see crit_heal_ap."
+      "observe_source": "Companion to 300731 after_2_attacks: after critical Hand of the Earthmother 502808 (ally_casts, 2000 ms settle) grants 300735 (3 charges in rev_1789925442805380900.sql:8), three DmgClass 2 melee attacks (two Rylak's Bite 706494 charges + Quake 505157, 1600 ms apart) land damage on dummy (verified by spell_damage_count arms on both 706494 and 505157); game_time [1800, 2600] ms from the 2nd 706494 cast bounds the post-3rd-attack read (~5.7 s total age << 12000 ms duration proven separately by 300731 duration): aura 300735 is consumed (0) and AP returns to base 126. Reference search 2026-11-27: see crit_heal_ap."
     },
     {
       "spell": 300731,
@@ -2029,6 +2035,157 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "$300743s1 = 5 (Spell.dbc 300743 Effect[0] 137 SPELL_EFFECT_ENERGIZE_PCT, MiscValue 0 Mana, BasePoints 4 + DieSides 1 = 5% of maximum mana). With mana held at 0 (disable_regeneration true) and forced_roll 300742 (rate proved separately by 300742 proc_rate), 1 swing interval lands 1 auto attack (verified by spell_energize_count == 1 arm): spell_energize_total(300743, power 0) / max_power(0) reads 0 in control and floor(2489 * 0.05) / 2489 = 124 / 2489 = 0.049819 in treatment (expected 0.05, tol 0.001 excludes 0.045 and 0.055, i.e. 10% off 5%). Reference search 2026-11-27: coa-history 300743 2522 SPELL_ENERGIZE events across 27 logs; see weapon_damage."
+    },
+    {
+      "spell": 503718,
+      "name": "Infused With Power (Hammer of Life 803973/806073 effective heal triggers 503719)",
+      "kind": "metric_delta",
+      "variant": "hammer_of_life",
+      "label_suffix": "hammer_of_life",
+      "quote": "Effectively healing allies with Hammer of Life or Hand of the Earthmother now has a $h% chance to apply Infused With Power.",
+      "learn": [
+        803973
+      ],
+      "trigger_spell": 706494,
+      "gate_spell": 503718,
+      "forced_roll": 503718,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806073,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Hammer of Life 803973 (AscensionPrimalistSecondary.cpp:180-218) triggers 806073 heal on damaged grouped ally once per Rylak's Bite 706494 hit (1 in control, 2 cumulative in treatment)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_effective_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 806073,
+              "target": "ally"
+            },
+            "source": "Effective healing done by triggered Hammer of Life Heal 806073 on damaged grouped ally (ratio-only arm paired with 706494 damage)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 706494,
+              "target": "dummy"
+            },
+            "source": "Rylak's Bite 706494 melee damage on dummy driving Hammer of Life 803973's 20% heal amount."
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 1,
+            "denominator": 2,
+            "expected": 0.2,
+            "tolerance": 0.015,
+            "floor_count": 0,
+            "source": "803973 Effect[0] BasePoints 19 + DieSides 1 = 20% (AscensionPrimalistSecondary.cpp:197-202) casts 806073 for floor(damage * 20 / 100) effective heal on damaged ally (proving spell_effective_heal_total(806073) > 0)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 503719
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "G-23 scripted-spell proof for Hammer of Life 803973 -> triggered 806073 (SpellFamilyFlags[2] 1048576, AscensionPrimalistSecondary.cpp:180-218 casting with TRIGGERED_FULL_MASK & ~TRIGGERED_DISALLOW_PROC_EVENTS; rev_1789930940500339900.sql:7 spell_proc 503718 Mask2 1048576, AttributesMask 2 TRIGGERED_CAN_PROC). With 803973 learned and forced_roll 503718 (rate proved separately by 503718 proc_rate), Rylak's Bite 706494 on dummy triggers 806073 effective heal on damaged grouped ally (5000/10000 HP; verified by spell_heal_count 1 -> 2 and spell_effective_heal_total(806073) / spell_damage_total(706494) == 0.20 +- 0.015 with floor_count), leaving aura 503719 absent (0) before learning 503718 and present (1) after real learn of 503718. Reference search 2026-11-27: see raid_crit."
+    },
+    {
+      "spell": 503718,
+      "name": "Infused With Power (full-health ally overheal does not proc 503719)",
+      "kind": "metric_delta",
+      "variant": "overheal_no_proc",
+      "label_suffix": "overheal_no_proc",
+      "quote": "Effectively healing allies with Hammer of Life or Hand of the Earthmother now has a $h% chance to apply Infused With Power.",
+      "trigger_spell": 502808,
+      "gate_spell": 503718,
+      "forced_roll": 503718,
+      "target": "ally",
+      "measure_actor": "ally",
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 502808,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Proves Hand of the Earthmother 502808 landed on full-HP ally in both phases (1 before, 2 cumulative after)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_effective_heal_total",
+            "fields": {
+              "spell": 502808,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Proves 0 effective healing (100% overheal) on full-HP ally in both phases."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 503719
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 503718 effective-healing predicate (rev_1789930940500339900.sql:9-10 binds spell_script_names 503718 to aura_ascension_vitality_surge at AscensionPrimalistVitality.cpp:9-26 requiring heal->GetEffectiveHeal() > 0): under forced_roll 503718, Hand of the Earthmother 502808 cast on a full-HP grouped ally (verified spell_heal_count 1 -> 2 and spell_effective_heal_total 0 -> 0) leaves aura 503719 absent (0) even after learning 503718. Reference search 2026-11-27: see raid_crit."
     },
     {
       "spell": 503718,
@@ -2544,6 +2701,64 @@
       ],
       "after_wait_ms": 11000,
       "observe_source": "Boulder Dash 500692 (180000 ms cooldown, 35% base mana, cast_power 2000 within 2489 max mana; encases/pacifies caster for 10000 ms while pulsing 500693 in a 4 yd radius) is primed with dummy placed at dummy_distance 20 yd (outside 500693's 4 yd pulse so priming causes 0 spurious procs, within Mountain Hammer 681424's 30 yd range); arm_wait_ms 11000 lets the previous arm's 10 s Boulder Dash pacify aura expire before priming the next arm, and after_wait_ms 11000 waits 1 s past Boulder Dash's 10 s pacify aura so Mountain Hammer 681424 lands 1 direct hit and cuts remaining cooldown by 1000 ms (AscensionPrimalistGuidance.cpp:76-81; margin_ms 80 excludes 10% off on both sides). Reference search 2026-11-27: see cd_bearskin."
+    },
+    {
+      "spell": 504214,
+      "name": "Vitality Surge (full-health ally overheal does not proc 504215)",
+      "kind": "metric_delta",
+      "variant": "overheal_no_proc",
+      "label_suffix": "overheal_no_proc",
+      "quote": "All effective healing done now has a $h% chance to increase the haste of party",
+      "trigger_spell": 502808,
+      "gate_spell": 504214,
+      "forced_roll": 504214,
+      "target": "ally",
+      "measure_actor": "ally",
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 502808,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Proves Hand of the Earthmother 502808 landed on full-HP ally in both phases (1 before, 2 cumulative after)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_effective_heal_total",
+            "fields": {
+              "spell": 502808,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Proves 0 effective healing (100% overheal) on full-HP ally in both phases."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504215
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 504214 effective-healing predicate (rev_1789913117613402800.sql:10-11 binds spell_script_names 504214 to aura_ascension_vitality_surge at AscensionPrimalistVitality.cpp:9-26 requiring heal->GetEffectiveHeal() > 0): under forced_roll 504214, Hand of the Earthmother 502808 cast on a full-HP grouped ally (verified spell_heal_count 1 -> 2 and spell_effective_heal_total 0 -> 0) leaves aura 504215 absent (0) even after learning 504214. Reference search 2026-11-27: see raid_spell_haste."
     },
     {
       "spell": 504214,

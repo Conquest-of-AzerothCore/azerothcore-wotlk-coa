@@ -1052,7 +1052,9 @@
     "spell": 503718,
     "clause": "Effectively healing allies with Hammer of Life or Hand of the Earthmother now has a $h% chance to apply Infused With Power.",
     "labels": [
-      "503718 proc_rate"
+      "503718 proc_rate",
+      "503718 behaviour_metric_delta hammer_of_life",
+      "503718 behaviour_metric_delta overheal_no_proc"
     ],
     "kind": "claim"
   },
@@ -1305,7 +1307,8 @@
     "spell": 504214,
     "clause": "All effective healing done now has a $h% chance to increase the haste of party",
     "labels": [
-      "504214 proc_rate"
+      "504214 proc_rate",
+      "504214 behaviour_metric_delta overheal_no_proc"
     ],
     "kind": "claim"
   },
