@@ -42,7 +42,7 @@ class CostGateCooldownOnEventTests(unittest.TestCase):
         _, expectations = self.built()
         statuses = []
         for expectation in expectations:
-            value = float(expectation.expected)
+            value = float(expectation.displayed)
             if refused_arm is not None and expectation.model.get('arm') == refused_arm:
                 value = NOT_READY
             base = Verdict(expectation.label, 'alert', None, None, None, None, '', 'fake', expectation.spell_id,
