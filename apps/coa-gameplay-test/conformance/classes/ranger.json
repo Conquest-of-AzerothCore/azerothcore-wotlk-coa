@@ -1176,6 +1176,315 @@
       "cast_spell": 520578,
       "cast_target": "caster",
       "observe_source": "520578 DurationIndex 1 = 10000 ms ($d, Spell.dbc), TARGET_UNIT_CASTER. The entry casts 520578 at the caster and its expiry pair times the aura from the cast (the Briar Veil 800084 duration entry)."
+    },
+    {
+      "spell": 706399,
+      "name": "Battle Screech (ally attack power +165)",
+      "kind": "metric_delta",
+      "variant": "ally_ap",
+      "label_suffix": "ally_ap",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 706399,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 291,
+      "expected": 456,
+      "expected_gain": 165,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706399 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, EffectBasePoints 164 + 1 = 165 ($s1), TARGET_UNIT_CASTER_AREA_RAID. The grouped ally's attack power (reference value 291 from the class file) before the cast (the control, nothing cast) and after one real cast at the caster: gain 165 within 0.01."
+    },
+    {
+      "spell": 706399,
+      "name": "Battle Screech (ally spell power +165)",
+      "kind": "metric_delta",
+      "variant": "ally_sp",
+      "label_suffix": "ally_sp",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 706399,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_power",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0,
+      "expected": 165,
+      "expected_gain": 165,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706399 Effect[1] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, EffectMiscValue 127 (all schools), EffectBasePoints 164 + 1 = 165 ($s1), TARGET_UNIT_CASTER_AREA_RAID. The grouped ally's Shadow spell power (reference 0) before the cast (the control) and after one real cast at the caster: gain 165 within 0.01."
+    },
+    {
+      "spell": 706399,
+      "name": "Battle Screech (the aura on the ally is held to 14.3 s and gone by 15.7 s)",
+      "kind": "metric_delta",
+      "variant": "ally_held",
+      "label_suffix": "ally_held",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 706399,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 706399
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14000,
+      "expire_ms": 500,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          13688,
+          14812
+        ],
+        "expired": [
+          15188,
+          16312
+        ]
+      },
+      "observe_source": "706399 DurationIndex gives 15000 ms ($d). One real cast: the aura 706399 is present on the grouped ally when read 13688..14813 ms after the cast (game time) and gone when read 15188..16312 ms after it, so the duration lies in the band, excluding 10% off on both sides. Control: nothing cast in the before phase."
+    },
+    {
+      "spell": 800086,
+      "name": "Horn of War (ally melee crit +5)",
+      "kind": "metric_delta",
+      "variant": "ally_crit",
+      "label_suffix": "ally_crit",
+      "quote": "that grants $s1% increased critical strike chance to party and raid members.",
+      "trigger_spell": 800086,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            11334,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800086 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, EffectBasePoints 4 + 1 = 5 ($s1), SPELL_EFFECT_APPLY_AREA_AURA_RAID (Spell.dbc). The grouped ally's melee critical strike chance before the cast (the control) and after one real Horn of War at the caster: gain 5 within 0.01. Greater Agility 11334 (one aura effect, +25 Agility) is set on the ally in both phases (ally_auras, a precondition fixture) so that the ally's crit chance is recomputed before the cast: without it the control reads the unrecomputed 0 and the gain reads 9.32 (the 4.32 base plus 5) in prove-06."
+    },
+    {
+      "spell": 800086,
+      "name": "Horn of War (the aura on the ally is held to 27.4 s and gone by 30.4 s)",
+      "kind": "metric_delta",
+      "variant": "ally_held",
+      "label_suffix": "ally_held",
+      "quote": "that grants $s1% increased critical strike chance to party and raid members.",
+      "trigger_spell": 800086,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800086
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 29000,
+      "expire_ms": 500,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "expiry_wait_ms": 1800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          27375,
+          29625
+        ],
+        "expired": [
+          30375,
+          32625
+        ]
+      },
+      "observe_source": "800086 DurationIndex gives 30000 ms ($d). One real cast: the aura 800086 is present on the grouped ally when read 27375..29625 ms after the cast (game time) and gone when read 30375..32625 ms after it, so the duration lies in the band, excluding 10% off on both sides. Control: nothing cast in the before phase."
+    },
+    {
+      "spell": 806360,
+      "name": "Horn of Alacrity (ally melee haste +5)",
+      "kind": "metric_delta",
+      "variant": "ally_haste",
+      "label_suffix": "ally_haste",
+      "quote": "that grants $s1% increased haste to party and raid members.",
+      "trigger_spell": 806360,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1600,
+      "expected": 1523.8095,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806360 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, EffectBasePoints 4 + 1 = 5 ($s1), TARGET_UNIT_CASTER_AREA_RAID (Spell.dbc). The grouped ally's main-hand attack time (dagger 2534, 1600 ms) before the cast (the control) and after one real Horn of Alacrity at the caster: 1600 / 1.05 = 1523.8095 ms within 1 ms."
+    },
+    {
+      "spell": 806360,
+      "name": "Horn of Alacrity (the aura on the ally is held to 27.4 s and gone by 30.4 s)",
+      "kind": "metric_delta",
+      "variant": "ally_held",
+      "label_suffix": "ally_held",
+      "quote": "that grants $s1% increased haste to party and raid members.",
+      "trigger_spell": 806360,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806360
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 29000,
+      "expire_ms": 500,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "expiry_wait_ms": 1800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          27375,
+          29625
+        ],
+        "expired": [
+          30375,
+          32625
+        ]
+      },
+      "observe_source": "806360 DurationIndex gives 30000 ms ($d). One real cast: the aura 806360 is present on the grouped ally when read 27375..29625 ms after the cast (game time) and gone when read 30375..32625 ms after it. Control: nothing cast in the before phase."
+    },
+    {
+      "spell": 520492,
+      "name": "Frenzy (ally melee haste +30)",
+      "kind": "metric_delta",
+      "variant": "ally_haste",
+      "label_suffix": "ally_haste",
+      "quote": "increasing their haste by $s1% for $d.",
+      "trigger_spell": 520492,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1600,
+      "expected": 1230.7692,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520492 Effect[1] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, EffectBasePoints 29 + 1 = 30 ($s1) (Spell.dbc). The grouped ally's main-hand attack time (dagger 2534, 1600 ms) before the cast (the control) and after one real Frenzy at the caster: 1600 / 1.3 = 1230.7692 ms within 1 ms."
+    },
+    {
+      "spell": 520492,
+      "name": "Frenzy (the aura on the ally is held to 18.3 s and gone by 20.4 s)",
+      "kind": "metric_delta",
+      "variant": "ally_held",
+      "label_suffix": "ally_held",
+      "quote": "increasing their haste by $s1% for $d.",
+      "trigger_spell": 520492,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 520492
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 19000,
+      "expire_ms": 500,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          18250,
+          19750
+        ],
+        "expired": [
+          20250,
+          21750
+        ]
+      },
+      "observe_source": "520492 DurationIndex gives 20000 ms ($d). One real cast: the aura 520492 is present on the grouped ally when read 18250..19750 ms after the cast (game time) and gone when read 20250..21750 ms after it. Control: nothing cast in the before phase."
+    },
+    {
+      "spell": 705094,
+      "name": "Defense of the Ancients (ally armor +1140)",
+      "kind": "metric_delta",
+      "variant": "ally_armor",
+      "label_suffix": "ally_armor",
+      "quote": "increasing the Armor of party and raid members by ${$m1}",
+      "trigger_spell": 60235,
+      "gate_spell": 705094,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1140,
+      "expected_gain": 1140,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "705094 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (physical, armor), SPELL_EFFECT_APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER; ${$m1} resolves to 1140 with the reference stats (packet). The grouped ally's armor before the passive is learned (the control) and after a real learn: gain 1140 within 0.5. Greatness 60235 is the harmless timed self-cast in both phases."
     }
   ],
   "player_observations": [],
