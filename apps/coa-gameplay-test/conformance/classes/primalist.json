@@ -27213,6 +27213,2471 @@
       "wait_ms": 500,
       "expire_ms": 16000,
       "observe_source": "807467 DBC ExcludeCasterAuraSpell = 573255 aborts cast 2 in Spell::CheckCast (Spell.cpp:5951-5952) with SPELL_FAILED_CASTER_AURASTATE (22) while Exhaustion 573255 is active on the caster (matching Bloodmage 680679 precedent; ally-side filtering via spell_ascension_neptulon_wrath::Select at AscensionPrimalistNeptulonWrath.cpp:43-50 and 537250->ExcludeTargetAuraSpell = 573255 at :85-86 is not reached on a same-caster recast). Before casts 807467 (ally gets 537250 and 573255); after expire_ms 16000, 537250 (15s) expires naturally while 573255 (60s) stays 1; recast attempt in after phase leaves 537250 == 0 while 573255 stays 1 (zero set_aura fixtures). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 300691,
+      "name": "Rush of the Hunt (Wildclaw +15% damage against bleeding enemy)",
+      "kind": "hit_ratio",
+      "variant": "wildclaw_bleeding",
+      "label_suffix": "wildclaw_bleeding",
+      "quote": "Increases the damage of Wildclaw and Rylak's Bite by $s1% against bleeding enemies.",
+      "expected": 1.15,
+      "observe_spell": 520566,
+      "learn": [
+        520566
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "target_auras": [
+        [
+          560313,
+          1
+        ]
+      ],
+      "control": {},
+      "treatment": {
+        "learn": [
+          300691
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "min_trials": 40,
+      "expected_source": "300691 Effect[0] aura 112 converted to SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE (MiscValue 18 AURA_STATE_BLEEDING, MiscValueB 20007 ASCENSION_CLASSMASK_AURASTATE_DAMAGE, BasePoints 14 + DieSides 1 = +15% = $s1%, EffectSpellClassMask[0] 1 matching Wildclaw 520566 Flags[0] 524289 and Mask[2] 64 matching Rylak's Bite 706494 Flags[2] 64; Spell.dbc + AscensionPrimalistRushHunt.cpp:16-29 + Unit.cpp:11599-11609). Precondition target_auras 560313 (Torn to Shreds bleed, Mechanic 15 -> AURA_STATE_BLEEDING) set on dummy; Wildclaw 520566 non-critical hits at +20000 AP (void_on_cast_failure omitted because 2H War Maul skips triggered off-hand 504240) measure 1.15x (G-19 band [1.13, 1.17], excludes 1.00 and 1.30). Paired with wildclaw_not_bleeding control and Rylak's Bite arms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 0 events for passive 300691; bindmysoul talents.normalized.json and coabuildhub spells_master_index.json 300691 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300691,
+      "name": "Rush of the Hunt (Wildclaw 0% bonus against non-bleeding enemy)",
+      "kind": "hit_ratio",
+      "variant": "wildclaw_not_bleeding",
+      "label_suffix": "wildclaw_not_bleeding",
+      "quote": "Increases the damage of Wildclaw and Rylak's Bite by $s1% against bleeding enemies.",
+      "expected": 1.0,
+      "observe_spell": 520566,
+      "learn": [
+        520566
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          300691
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "min_trials": 40,
+      "expected_source": "Bleeding-gate negative control for 300691 Rush of the Hunt on Wildclaw 520566: identical +20000 AP non-crit setup without a bleed aura on the dummy measures ratio 1.00 (excludes 1.15), proving the +15% bonus requires AURA_STATE_BLEEDING. Reference search 2026-11-27: see wildclaw_bleeding."
+    },
+    {
+      "spell": 300691,
+      "name": "Rush of the Hunt (Rylak's Bite +15% damage against bleeding enemy)",
+      "kind": "metric_delta",
+      "variant": "rylaks_bite_bleeding",
+      "label_suffix": "rylaks_bite_bleeding",
+      "quote": "Increases the damage of Wildclaw and Rylak's Bite by $s1% against bleeding enemies.",
+      "trigger_spell": 706494,
+      "gate_spell": 300691,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          560313,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_since": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706494,
+        "target": "dummy"
+      },
+      "before_expected": 4500,
+      "expected": 5175,
+      "expected_ratio": 1.15,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "Second named spell of 300691 Rush of the Hunt: Rylak's Bite 706494 (SpellFamilyFlags[2] 64 matching 300691 EffectSpellClassMask[2] 64, Effect[0] NORMALIZED_WEAPON_DMG +148 at lvl 60, Effect[1] 120% weapon; Spell.dbc). With Torn to Shreds bleed 560313 (Mechanic 15 -> AURA_STATE_BLEEDING) and 33143 non-crit on dummy at +20000 AP (2533 War Maul norm 3.3, 0.85x class tuning 887019, dummy armor kept ~0.91 -> ~4630 control), learning 300691 increases 706494 hit by 1.15x (tol 0.02 -> [1.13, 1.17], excludes 1.00 and 1.30). Reference search 2026-11-27: see wildclaw_bleeding."
+    },
+    {
+      "spell": 300691,
+      "name": "Rush of the Hunt (Rylak's Bite 0% bonus against non-bleeding enemy)",
+      "kind": "metric_delta",
+      "variant": "rylaks_bite_not_bleeding",
+      "label_suffix": "rylaks_bite_not_bleeding",
+      "quote": "Increases the damage of Wildclaw and Rylak's Bite by $s1% against bleeding enemies.",
+      "trigger_spell": 706494,
+      "gate_spell": 300691,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_since": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706494,
+        "target": "dummy"
+      },
+      "before_expected": 4500,
+      "expected": 4500,
+      "expected_ratio": 1.0,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "Bleeding-gate negative control for 300691 Rush of the Hunt on Rylak's Bite 706494: without a bleed aura on the dummy, learning 300691 leaves 706494 damage at ratio 1.00 (tol 0.02, excludes 1.15). Reference search 2026-11-27: see wildclaw_bleeding."
+    },
+    {
+      "spell": 300698,
+      "name": "Earthshaker (Seismic Crash +10% periodic damage)",
+      "kind": "hit_ratio",
+      "variant": "seismic_crash_damage",
+      "label_suffix": "seismic_crash_damage",
+      "quote": "Increases the damage dealt by Seismic abilities by $s2%",
+      "expected": 1.1,
+      "observe_spell": 503264,
+      "learn": [
+        503264
+      ],
+      "cast_wait_ms": 1500,
+      "cast_power": 2000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300698
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "min_trials": 40,
+      "expected_source": "300698 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 22 SPELLMOD_DOT, BasePoints 9 + DieSides 1 = +10% ($s2%), EffectSpellClassMask[7] 0x400000 matching Seismic Crash 503264 (SpellFamilyFlags[1] 0x400000, 5 fixed periodic Physical ticks of 388 base over 1000 ms; Spell.dbc + AscensionPrimalistEarthshaker.cpp:59-65). G-23 subset split: 3 of 5 damaging Seismic spells tested across distinct shapes (Seismic Crash 503264 DoT via Effect[2], Seismic Spike 582532 magic AoE via Effect[1], Seismic Smash 300693 melee cone via Effect[1] C++ mask[2]|=1024; Seismic Tremor 681114 and Seismic Wave 572878 share the same Effect[1..2] masks). G-19 band [1.08, 1.12] excludes 1.00 and 1.20. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 0 events for passive 300698 (909281/909283 are unrelated Earthshaker procs); bindmysoul and coabuildhub 300698 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300698,
+      "name": "Earthshaker (Seismic Spike +10% direct damage)",
+      "kind": "hit_ratio",
+      "variant": "seismic_spike_damage",
+      "label_suffix": "seismic_spike_damage",
+      "quote": "Increases the damage dealt by Seismic abilities by $s2%",
+      "expected": 1.1,
+      "observe_spell": 582532,
+      "learn": [
+        582532
+      ],
+      "cast_power": 2000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300698
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "min_trials": 40,
+      "expected_source": "300698 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 SPELLMOD_DAMAGE, BasePoints 9 + DieSides 1 = +10% ($s2%), EffectSpellClassMask[3] 16 matching Seismic Spike 582532 (SpellFamilyFlags[0] 16, direct magic-class Physical AoE; Spell.dbc). At +20000 SP (1.2675 SP coeff dominates base roll variance), 40 non-crit trials per arm measure 1.10x (G-19 band [1.08, 1.12], excludes 1.00 and 1.20). Paired with seismic_crash_damage and seismic_smash_damage (G-23). Reference search 2026-11-27: see seismic_crash_damage."
+    },
+    {
+      "spell": 300698,
+      "name": "Earthshaker (Seismic Smash +10% melee-class damage)",
+      "kind": "hit_ratio",
+      "variant": "seismic_smash_damage",
+      "label_suffix": "seismic_smash_damage",
+      "quote": "Increases the damage dealt by Seismic abilities by $s2%",
+      "expected": 1.1,
+      "observe_spell": 300693,
+      "learn": [
+        300693
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          300698
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "min_trials": 40,
+      "expected_source": "300698 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER +10% ($s2%) extended with Mask[2]|=1024 by AscensionPrimalistEarthshaker.cpp:64 matching Seismic Smash 300693 (SpellFamilyFlags[2] 1024, DmgClass 2 melee-class Physical cone). At +20000 AP (0.22 AP scaling dominates 16-point die sides), 40 non-crit trials per arm measure 1.10x (G-19 band [1.08, 1.12], excludes 1.00 and 1.20). Paired with seismic_crash_damage and seismic_spike_damage (G-23). Reference search 2026-11-27: see seismic_crash_damage."
+    },
+    {
+      "spell": 300698,
+      "name": "Earthshaker (Seismic Crash periodic ticks critically strike)",
+      "kind": "metric_delta",
+      "variant": "seismic_crash_periodic_crit",
+      "label_suffix": "seismic_crash_periodic_crit",
+      "quote": "and allows their periodic damage to critically strike.",
+      "gate_spell": 300698,
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503264,
+              "target": "dummy",
+              "periodic": true
+            },
+            "before_expected": 5,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "Confirms all 5 periodic ticks of Seismic Crash 503264 landed in control (5) and 5 more in treatment (cumulative 10)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503264,
+        "target": "dummy",
+        "critical": true,
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "300698 Effect[0] aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT (Spell.dbc Mask[1] 0x400000 matching Seismic Crash 503264) + aura_ascension_earthshaker_periodic (AscensionPrimalistEarthshaker.cpp:16-44, rev_1789925441624236400.sql on -803981) snapshots Nature spell crit chance on Physical Seismic periodic ticks. Under force_crit spell (100% spell crit), 503264 lands 5 periodic ticks over 1000 ms in both arms (verified by companion arm 5 -> 10): 0 critical ticks before learning 300698 (control) vs all 5 critical ticks after real learn (0 -> 5, tol 0). Paired with seismic_tremor_periodic_crit. Reference search 2026-11-27: coa-history 503264 shows 343 critical ticks out of 1954 SPELL_PERIODIC_DAMAGE events across 8 live logs; see seismic_crash_damage."
+    },
+    {
+      "spell": 300698,
+      "name": "Earthshaker (Seismic Tremor periodic ticks critically strike)",
+      "kind": "metric_delta",
+      "variant": "seismic_tremor_periodic_crit",
+      "label_suffix": "seismic_tremor_periodic_crit",
+      "quote": "and allows their periodic damage to critically strike.",
+      "gate_spell": 300698,
+      "trigger_spell": 681114,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681114,
+              "target": "dummy",
+              "periodic": true
+            },
+            "before_expected": 3,
+            "expected": 11,
+            "tolerance": 0,
+            "source": "Confirms 3 periodic ticks of Seismic Tremor 681114 landed during control wait_ms (3), remaining 5 ticks finished during expire_ms 25000 (total 8), plus 3 treatment periodic ticks (cumulative 11)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681114,
+        "target": "dummy",
+        "critical": true,
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 10500,
+      "expire_ms": 25000,
+      "void_on_cast_failure": true,
+      "observe_source": "Second periodic Seismic spell for 300698 Earthshaker: AscensionPrimalistEarthshaker.cpp:57-58 adds Mask[0]|=64 matching Seismic Tremor 681114 (SpellFamilyFlags[0] 64, 3000 ms period over 24000 ms) and rev_1789925441624236400.sql attaches aura_ascension_earthshaker_periodic to -680442. Under force_crit spell, reading periodic-only critical ticks (periodic: true excludes Effect[0] direct hit) at wait_ms 10500 (ticks at 3, 6, 9 s; expire_ms 25000 expires control DoT before treatment cast) gives 0 critical periodic ticks in control (all 8 control ticks non-crit) and 3 of 3 critical periodic ticks in treatment (0 -> 3, tol 0). Reference search 2026-11-27: see seismic_crash_damage."
+    },
+    {
+      "spell": 301087,
+      "name": "Pulverize (critical Totemic Smash triggers 500945 AoE on up to 5 enemies)",
+      "kind": "metric_delta",
+      "variant": "crit_aoe_repeat",
+      "label_suffix": "crit_aoe_repeat",
+      "quote": "Critical strikes with Totemic Smash now trigger the area of effect portion of its damage an additional time.",
+      "gate_spell": 301087,
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8,
+        4.0
+      ],
+      "area_sum": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802557,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Totemic Smash 802557 critically struck the primary dummy in both control (1) and treatment (cumulative 2)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500945,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "301087 Pulverize (Effect[0] triggers 500945; AscensionPrimalistPulverize.cpp:18-58 OnSpellHitResult casts 500945 at primary target position on critical hit of Totemic Smash 800178 rank chain -> 802557; 500945 has RadiusIndex 14 = 8 yd, MaxAffectedTargets 5, TARGET_DEST_DEST + TARGET_UNIT_DEST_AREA_ENEMY). Places primary dummy at 3.0 yd plus 5 area_dummies at 3.2..4.0 yd (6 total inside 8 yd, headroom 1): under force_crit melee, 802557 crits primary in both arms (companion arm 1 -> 2), triggering 0 hits of 500945 in control and exactly 5 hits across the area in treatment (tol 0, excludes 0 and uncapped 6). Paired with non_crit_control and aoe_damage_amount. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 0 events for passive 301087, 2439 SPELL_DAMAGE events (1111 crits) for repeat helper 500945 across 8 logs; bindmysoul and coabuildhub 301087 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 301087,
+      "name": "Pulverize (non-critical Totemic Smash does not trigger 500945)",
+      "kind": "metric_delta",
+      "variant": "non_crit_control",
+      "label_suffix": "non_crit_control",
+      "quote": "Critical strikes with Totemic Smash now trigger the area of effect portion of its damage an additional time.",
+      "gate_spell": 301087,
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802557,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Totemic Smash 802557 hit the dummy in both control (1) and treatment (cumulative 2)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802557,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Totemic Smash 802557 did not critically strike under 33143 in either phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500945,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Non-critical negative control for 301087 Pulverize (AscensionPrimalistPulverize.cpp:45 checks critical): precondition fixture 33143 on dummy prevents crits (companion arms confirm 802557 lands 1 -> 2 with 0 -> 0 crits), leaving 500945 damage count at 0 -> 0. Reference search 2026-11-27: see crit_aoe_repeat."
+    },
+    {
+      "spell": 301087,
+      "name": "Pulverize (500945 repeat deals Totemic Smash AoE portion damage)",
+      "kind": "metric_delta",
+      "variant": "aoe_damage_amount",
+      "label_suffix": "aoe_damage_amount",
+      "quote": "Critical strikes with Totemic Smash now trigger the area of effect portion of its damage an additional time.",
+      "gate_spell": 301087,
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "player_attack_power": 20000,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500945,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 11024,
+      "after_at_least": 10960,
+      "after_at_most": 11090,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Verifies the 500945 repeat triggered by 301087 Pulverize deals the AoE portion of Totemic Smash 802557 (${$m2+$AP*0.35}, AscensionPrimalistPulverize.cpp:51-53 copies CalculateSpellDamage(EFFECT_1) = 84..85 into SPELLVALUE_BASE_POINT0; rev_1789918812348450100.sql sets 500945 ap_bonus = 0.35; DmgClass 2 melee crits at 2.0x under force_crit melee). At AP = 126 + 20000 = 20126: (84..85 + 7044.1 = 7128..7129) * 0.85 class tuning 887019 = 6058..6059; * dummy armor kept 0.9073..0.9124 = 5496..5528; * 2.0 crit = 10992..11056 (bounds [10960, 11090] exclude 0, unscaled base ~140, and 2x primary weapon hit ~22000). Reference search 2026-11-27: see crit_aoe_repeat."
+    },
+    {
+      "spell": 500294,
+      "name": "Torn to Shreds (Totemic Smash applies bleed for base formula over 4 ticks)",
+      "kind": "metric_delta",
+      "variant": "totemic_smash_bleed_base",
+      "label_suffix": "totemic_smash_bleed_base",
+      "quote": "Totemic Smash and Rylak's Bite now causes enemies to bleed for ${$560313m1*$<scalingbp>+$AP*0.045}",
+      "gate_spell": 500294,
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 560313,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms Torn to Shreds 560313 ticks 4 times over 12000 ms (3000 ms period) after learning 500294."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560313,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 132,
+      "after_at_least": 128,
+      "after_at_most": 136,
+      "wait_ms": 12500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500294 Effect[0] aura 42 triggers 560313 (rev_1789913112885178100.sql spell_proc Mask2 80 = 16 Totemic Smash | 64 Rylak's Bite, Chance 100; spell_bonus_data 560313 ap_dot_bonus 0.01125 = 0.045/4 per tick). Spell.dbc 560313 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 154 + DieSides 1 = 155, Amplitude 3000 ms, DurationIndex 29 = 12000 ms (4 ticks), Mechanic 15 Bleed (ignores armor). AscensionScalingBase.cpp:13-16 multiplies by ScalingBase(60) = 0.987431 -> 153.052; AscensionPrimalistTorn.cpp:25-26 divides by 4 ticks = 38.263/tick; + 126 * 0.01125 = 39.68/tick (total 158.72 raw = packet resolved tooltip); Primalist tuning 887019 (-15%, AscensionClassTuning.h:40) truncates per tick to 33 -> 4 ticks = 132 (bounds [128, 136] exclude 0, untuned 159, and 2-stack ~264). Paired with totemic_smash_bleed_ap and rylaks_bite_bleed. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 0 events for passive 500294, 560313 has 6752 SPELL_PERIODIC_DAMAGE and 596 APPLIED_DOSE events across 9 logs; bindmysoul and coabuildhub 500294 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 500294,
+      "name": "Torn to Shreds (Totemic Smash bleed +4.5% AP scaling at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "totemic_smash_bleed_ap",
+      "label_suffix": "totemic_smash_bleed_ap",
+      "quote": "Totemic Smash and Rylak's Bite now causes enemies to bleed for ${$560313m1*$<scalingbp>+$AP*0.045}",
+      "gate_spell": 500294,
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560313,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 896,
+      "after_at_least": 890,
+      "after_at_most": 904,
+      "wait_ms": 12500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP-scaling arm for 500294 -> 560313 (rev_1789913112885178100.sql ap_dot_bonus 0.01125/tick = 0.045 total over 4 ticks, ignores armor): at AP = 126 + 20000 = 20126, per-tick raw = 38.263 + 226.4175 = 264.68, x 0.85 class tuning 887019 = 224/tick -> 4 ticks = 896 (bounds [890, 904] exclude unscaled ~132, half-AP ~514, and doubled AP ~1660). Reference search 2026-11-27: see totemic_smash_bleed_base."
+    },
+    {
+      "spell": 500294,
+      "name": "Torn to Shreds (Rylak's Bite applies bleed for base formula over 4 ticks)",
+      "kind": "metric_delta",
+      "variant": "rylaks_bite_bleed",
+      "label_suffix": "rylaks_bite_bleed",
+      "quote": "Totemic Smash and Rylak's Bite now causes enemies to bleed for ${$560313m1*$<scalingbp>+$AP*0.045}",
+      "gate_spell": 500294,
+      "trigger_spell": 706494,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 560313,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms Rylak's Bite 706494 triggers Torn to Shreds 560313 for 4 periodic ticks after learning 500294."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560313,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 132,
+      "after_at_least": 128,
+      "after_at_most": 136,
+      "wait_ms": 12500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Second trigger spell for 500294 Torn to Shreds: Rylak's Bite 706494 (SpellFamilyFlags[2] 64 matching rev_1789913112885178100.sql Mask2 80 = 16|64). Reads 560313 bleed total over 4 ticks (12500 ms) at base AP 126: 0 in control -> [128, 136] (expected 132) after real learn of 500294. Reference search 2026-11-27: see totemic_smash_bleed_base."
+    },
+    {
+      "spell": 500294,
+      "name": "Torn to Shreds (bleed 560313 lasts 12000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "bleed_duration",
+      "label_suffix": "bleed_duration",
+      "quote": "over $560313d,",
+      "gate_spell": 500294,
+      "trigger_spell": 802557,
+      "trigger_power": 1000,
+      "aura": 560313,
+      "caster": false,
+      "expected_ms": 12000,
+      "control_window_ms": 2000,
+      "window_ms": 14500,
+      "poll_ms": 200,
+      "poll_before_cast": true,
+      "observe_source": "$560313d = 12000 ms (Spell.dbc 560313 DurationIndex 29 = 12000 ms). Casts Totemic Smash 802557 at dummy before learning 500294 (control: 0 applies over 2000 ms) and after learning 500294 (treatment: polls every 200 ms over 14500 ms, bracketing expiry inside G-19 +-5% band [11400, 12600] ms, excluding 10800 and 13200 ms). Reference search 2026-11-27: see totemic_smash_bleed_base."
+    },
+    {
+      "spell": 500294,
+      "name": "Torn to Shreds (bleed 560313 caps at 2 stacks after 3 casts)",
+      "kind": "metric_delta",
+      "variant": "stack_cap_2",
+      "label_suffix": "stack_cap_2",
+      "quote": "stacking 2 times.",
+      "gate_spell": 500294,
+      "trigger_spell": 802557,
+      "setup_casts": [
+        802557,
+        802557
+      ],
+      "setup_wait_ms": 6200,
+      "cast_power": 1000,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura_apply_count",
+            "fields": {
+              "spell": 560313
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms all 3 Totemic Smash 802557 casts applied/refreshed Torn to Shreds 560313 in treatment (0 in control), testing the cap past 2."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560313
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560313 StackAmount 2, DurationIndex 29 = 12000 ms; Totemic Smash 802557 RecoveryTime = 6000 ms. Three real Totemic Smash 802557 casts (2 setup + 1 trigger, setup_wait_ms 6200 clearing the 6000 ms CD while each cast refreshes the 12000 ms bleed) apply 0 stacks before learning 500294 (control) and cap at exactly 2 stacks after 3 real applications in treatment (companion arm aura_apply_count == 3; tol 0 excludes 1 and 3). Reference search 2026-11-27: coa-history 560313 has 596 SPELL_AURA_APPLIED_DOSE events across 9 logs; see totemic_smash_bleed_base."
+    },
+    {
+      "spell": 500937,
+      "name": "Totemic Echoes (Totemic Crash 547213 lasts 2000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "crash_duration",
+      "label_suffix": "crash_duration",
+      "quote": "Totemic Smash now applies Totemic Crash to an enemy for $547213d.",
+      "gate_spell": 500937,
+      "trigger_spell": 802557,
+      "trigger_power": 1000,
+      "aura": 547213,
+      "caster": false,
+      "expected_ms": 2000,
+      "control_window_ms": 1000,
+      "window_ms": 3500,
+      "poll_ms": 30,
+      "poll_before_cast": true,
+      "observe_source": "$547213d = 2000 ms (Spell.dbc 547213 DurationIndex 39 = 2000 ms; 500937 Effect[0] aura 42 triggers 547213; rev_1789930940498337500.sql spell_proc 500937 Mask2 16 Totemic Smash, AttributesMask 0 so triggered echo does not re-proc, Chance 100). Casts Totemic Smash 802557 at dummy before learning 500937 (control: 0 applies) and after (polls every 30 ms over 3500 ms, bracketing expiry inside G-19 +-5% band [1900, 2100] ms, excluding 1800 and 2200 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 0 events for passive 500937, 547213 Totemic Crash has 1097 APPLIED / 1097 REMOVED events across 7 logs; bindmysoul and coabuildhub 500937 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 500937,
+      "name": "Totemic Echoes (casts Totemic Smash for free at Totemic Crash expiry)",
+      "kind": "metric_delta",
+      "variant": "free_echo_cast",
+      "label_suffix": "free_echo_cast",
+      "quote": "At the end of the duration, if you are within 5 yds of the target, you cast Totemic Smash against them for free.",
+      "gate_spell": 500937,
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_power": [
+        1,
+        350,
+        350
+      ],
+      "disable_regeneration": true,
+      "phase_since": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 1
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms caster spent all 350 Rage on the initial 802557 cast and still had 0 Rage when the free echo fired (0 -> 0)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802557,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 1 Totemic Smash hit landed in control and 2 hits (initial + free expiry echo) landed in treatment (cumulative 3)."
+          }
+        ]
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802557
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 2600,
+      "void_on_cast_failure": true,
+      "observe_source": "aura_ascension_totemic_echoes::Expire (AscensionPrimalistTotemicEchoes.cpp:24-39, rev_1789930940498337500.sql on 547213): on AURA_REMOVE_BY_EXPIRE (2000 ms), casts highest known Totemic Smash 802557 with TRIGGERED_FULL_MASK (no Rage cost or CD). phase_power [1, 350, 350] with disable_regeneration gives exactly one Totemic Smash cost (350 raw Rage), leaving 0 Rage after the initial cast: control reads 1 cast/hit at wait_ms 2600; treatment after learning 500937 fires a second 802557 cast and hit at 0 Rage (phase_since spell_cast_count 1 -> 2, cumulative hits 1 -> 3, Rage 0 -> 0, tol 0). Paired with echo_not_early. Reference search 2026-11-27: see crash_duration."
+    },
+    {
+      "spell": 500937,
+      "name": "Totemic Echoes (echo does not fire before Totemic Crash 2s expiry)",
+      "kind": "metric_delta",
+      "variant": "echo_not_early",
+      "label_suffix": "echo_not_early",
+      "quote": "At the end of the duration, if you are within 5 yds of the target, you cast Totemic Smash against them for free.",
+      "gate_spell": 500937,
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_power": [
+        1,
+        350,
+        350
+      ],
+      "disable_regeneration": true,
+      "phase_since": true,
+      "game_time": {
+        "after": [
+          1200,
+          1750
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 547213
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Totemic Crash 547213 is still active on dummy at ~1400 ms (before its 2000 ms expiry)."
+          }
+        ]
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802557
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1400,
+      "expire_ms": 2600,
+      "void_on_cast_failure": true,
+      "observe_source": "Timing control for 'At the end of the duration': aura_ascension_totemic_echoes::Tick prevents the 1999 ms periodic trigger and only fires on AURA_REMOVE_BY_EXPIRE at 2000 ms (AscensionPrimalistTotemicEchoes.cpp:22-39). Read at wait_ms 1400 (game_time after window [1200, 1750] ms) shows 547213 still present (0 -> 1) while 802557 cast count stays 1 -> 1 (no early echo). Paired with free_echo_cast. Reference search 2026-11-27: see crash_duration."
+    },
+    {
+      "spell": 500937,
+      "name": "Totemic Echoes (echo fires when caster stands inside 5 yd at expiry)",
+      "kind": "metric_delta",
+      "variant": "range_inside",
+      "label_suffix": "range_inside",
+      "quote": "if you are within 5 yds of the target,",
+      "gate_spell": 500937,
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "step_out": {
+        "dx": -4.2,
+        "after_ms": 400,
+        "hold_ms": 2200,
+        "radius": 5.0,
+        "side": "inside"
+      },
+      "phase_since": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802557
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2600,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistTotemicEchoes.cpp:30 checks caster->IsWithinDistInMap(target, 5.0f) (3D distance less caster combat reach 1.5 yd and dummy entry 36 reach 1.275 yd <= 5.0 yd). step_out moves caster dx -4.2 yd from x=0 (dummy at x=3.0 -> center dist 7.2 yd, edge margin 7.2 - 2.775 - 5.0 = -0.575 yd inside 5.0 yd) 400 ms after casting 802557 and holds for 2200 ms across the 2000 ms expiry: echo fires (phase_since spell_cast_count 1 -> 2, tol 0). Paired with range_beyond. Reference search 2026-11-27: see crash_duration."
+    },
+    {
+      "spell": 500937,
+      "name": "Totemic Echoes (echo suppressed when caster stands beyond 5 yd at expiry)",
+      "kind": "metric_delta",
+      "variant": "range_beyond",
+      "label_suffix": "range_beyond",
+      "quote": "if you are within 5 yds of the target,",
+      "gate_spell": 500937,
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "step_out": {
+        "dx": -5.4,
+        "after_ms": 400,
+        "hold_ms": 2200,
+        "radius": 5.0,
+        "side": "beyond"
+      },
+      "phase_since": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802557
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2600,
+      "void_on_cast_failure": true,
+      "observe_source": "Beyond-range control for 500937 Totemic Echoes (AscensionPrimalistTotemicEchoes.cpp:30 IsWithinDistInMap 5.0f): step_out moves caster dx -5.4 yd (center dist 8.4 yd, edge margin 8.4 - 2.775 - 5.0 = +0.625 yd beyond 5.0 yd) at 400 ms and holds 2200 ms across expiry: echo does not fire (phase_since spell_cast_count 1 -> 1, tol 0). Paired with range_inside. Reference search 2026-11-27: see crash_duration."
+    },
+    {
+      "spell": 502724,
+      "name": "Primal Rush (rushes caster forward 20 yd along facing)",
+      "kind": "metric_delta",
+      "variant": "rush_displacement",
+      "label_suffix": "rush_displacement",
+      "quote": "$?s92148[You and your pet r][R]ush forward $a2 yd through enemies in a line,",
+      "trigger_spell": 502724,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "relocate_before_trigger": {
+        "dx": -20
+      },
+      "displacement": {
+        "bearing": 0,
+        "bearing_tolerance": 15
+      },
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$a2 = 20 yd (Spell.dbc 502724 Effect[1] 149 SPELL_EFFECT_CHARGE_DEST, TargetA 47 TARGET_DEST_CASTER_FRONT, EffectRadiusIndex[1] 9 = 20.0 yd; SpellEffects.cpp:6056-6079 MoveCharge; ManaCostPercentage 10 = 126 mana). relocate_before_trigger dx -20 steps into open Northshire ground before the cast; displacement with bearing 0 deg (+-15 deg) reads 0 yd in uncast control and 20 yd forward after casting 502724 (tol 0.5 yd excludes 18 yd and 22 yd = +-10%). Paired with enemies_in_line. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 502724 has 407 CAST_SUCCESS, 407 ENERGIZE (20..30 Rage), 337 SPELL_DAMAGE across 13-17 logs; bindmysoul and coabuildhub 500696 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 502724,
+      "name": "Primal Rush (strikes enemies along the 20 yd line and misses off-line/behind)",
+      "kind": "metric_delta",
+      "variant": "enemies_in_line",
+      "label_suffix": "enemies_in_line",
+      "quote": "$?s92148[You and your pet r][R]ush forward $a2 yd through enemies in a line,",
+      "trigger_spell": 502724,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "dummy_distance": 5.0,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 10.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "dx": 16.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "dx": 6.0,
+            "dy": 6.0,
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0
+          },
+          {
+            "dx": -5.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 502724,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502724 Effect[2] SPELL_EFFECT_SCHOOL_DAMAGE, TargetA 24 TARGET_UNIT_CONE_ENEMY_24 (24 deg forward cone, Spell.cpp:1289-1291), EffectRadiusIndex[2] 207 = 20.0 yd, MaxAffectedTargets 5 (Spell.dbc). Placed dummies along +x at 5, 10, 16 yd are each struck once (0 -> 1) while off-line (6, 6) at 45 deg and behind (-5, 0) take 0 hits (0 -> 0), with 3D positions verified before the cast. Paired with rush_displacement. Reference search 2026-11-27: see rush_displacement."
+    },
+    {
+      "spell": 502724,
+      "name": "Primal Rush (pet rushes forward with caster under Spirit Beast Master 92148)",
+      "kind": "metric_delta",
+      "variant": "pet_rush",
+      "label_suffix": "pet_rush",
+      "quote": "$?s92148[You and your pet r][R]ush forward $a2 yd through enemies in a line,",
+      "trigger_spell": 502724,
+      "target": "dummy",
+      "dummy_distance": 1.5,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "tamed_pet": {
+        "pet_stance": 2
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 1.5,
+            "expected": 18.5,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "Confirms caster starts 1.5 yd from dummy at spawn and completes the full 20.0 yd Primal Rush charge forward along +x to 18.5 yd past dummy within wait_ms 1000."
+          }
+        ]
+      },
+      "metric": "pet_distance",
+      "fields": {},
+      "before_expected": 2.0,
+      "expected": 2.0,
+      "tolerance": 3.0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Conditional '$?s92148[You and your pet r][R]ush forward' on Primal Rush 502724 with Spirit Beast Master 92148 learned (tamed_pet default spec 59 Wildwalker teaches 92148 and tames beast entry 1188). Uses pet_stance 2 (aggressive, engaging dummy at 1.5 yd in combat) because an out-of-combat passive pet in FollowMovementGenerator::GetVelocity (TargetedMovementGenerator.cpp:461-485) artificially matches caster MoveCharge velocity without any spell script. Before cast, pet fights dummy beside caster (pet_distance <= 5 yd, expected 2.0 +- 3.0); after casting 502724 (precondition ally_arm confirms caster completes the full 20.0 yd rush forward from 1.5 yd before dummy to 18.5 yd past dummy within wait_ms 1000, tol 0.5), if pet rushed with caster pet_distance would stay <= 5 yd, whereas with no pet-rush handler pet remains on dummy ~18-20 yd behind (honest alert). Reference search 2026-11-27: SpellEffects.cpp:6056-6079 EffectChargeDest moves m_caster only and src/server/ has no pet-rush script on 500696/502724 (unlike Rylak's Bite AscensionPrimalistRylaksBite.cpp:27-30); coa-history 806547 Primal Rush has 167 player SPELL_DAMAGE events (PowerType 3); see rush_displacement."
+    },
+    {
+      "spell": 502724,
+      "name": "Primal Rush (deals Nature damage matching ${$m3+0} at level 60)",
+      "kind": "metric_delta",
+      "variant": "nature_damage",
+      "label_suffix": "nature_damage",
+      "quote": "dealing ${$m3+0} Nature damage.",
+      "trigger_spell": 502724,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502724,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 546,
+      "after_at_least": 538,
+      "after_at_most": 554,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$m3+0} = 634.433 min roll (Spell.dbc 502724 Effect[2] SPELL_EFFECT_SCHOOL_DAMAGE, SchoolMask 8 Nature, BasePoints 613, DieSides 17, RealPointsPerLevel 10.2167, BaseLevel 58, MaxLevel 64 -> at level 60: 613 + 20.4334 + (1..17) = 634..650; ref SP 0). Primalist class tuning aura 887019 (-15%, AscensionClassTuning.h:40) scales to floor((634..650) * 0.85) = 538..552 (bounds [538, 554] exclude 0, untuned 634..650, and doubled). Preconditions 33143 (non-crit) and 823764 (unresisted) ensure clean Nature hit; uncast control reads 0. Reference search 2026-11-27: see rush_displacement."
+    },
+    {
+      "spell": 502724,
+      "name": "Primal Rush (generates 20 Rage)",
+      "kind": "metric_delta",
+      "variant": "rage_gain",
+      "label_suffix": "rage_gain",
+      "quote": "Generates $/10;s1 Rage.",
+      "trigger_spell": 502724,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "relocate_before_trigger": {
+        "dx": -20
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 502724,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;s1 = 20 Rage = 200 raw Rage (Spell.dbc 502724 Effect[0] SPELL_EFFECT_ENERGIZE, MiscValue 1 POWER_RAGE, BasePoints 199 + DieSides 1 = 200). Reads spell_energize_total of 502724 (power 1): 0 in uncast control -> 200 after casting 502724 (tol 0, excludes 0 and 400). Reference search 2026-11-27: coa-history 502724 has 407 SPELL_ENERGIZE events (min 20, max 30 with Rage talents); see rush_displacement."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (strikes enemy 5 times over 1s)",
+      "kind": "metric_delta",
+      "variant": "strike_count",
+      "label_suffix": "strike_count",
+      "quote": "Create stalactites that strike your enemy ${($d*1000/$T1)+1} times,",
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503264,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${($d*1000/$T1)+1} = (1*1000/250)+1 = 5 strikes (Spell.dbc 503264 DurationIndex 36 = 1000 ms, EffectAmplitude[0] 250 ms, AttributesEx5 512 SPELL_ATTR5_EXTRA_INITIAL_PERIOD -> initial tick at t=0 plus 4 periodic ticks at 250, 500, 750, 1000 ms). Reads spell_damage_count of 503264 on dummy after wait_ms 1500: 0 in uncast control -> 5 after casting 503264 (tol 0, excludes 4 and 6). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 503264 has 415 CAST_SUCCESS, 394 APPLIED, 1954 PERIODIC_DAMAGE (1954/394 = 4.96 ticks/apply); coabuildhub 803981 shows older rank-1 display; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (base Physical damage total over 5 strikes)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "dealing ${(($d*1000/$T1)+1)*($m1+$SP*.20+$AP*0.06)} Physical damage",
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 503264,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1675,
+      "after_at_least": 1665,
+      "after_at_most": 1685,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${(($d*1000/$T1)+1)*($m1+$SP*.20+$AP*0.06)} = 5*(388 + 0 + 126*0.06) = 1977.8 raw (Spell.dbc 503264 Effect[0] BasePoints 387 + DieSides 1 = 388, BaseLevel 60, SchoolMask 1 Physical; rev_1789922390770829400.sql spell_bonus_data 803981 dot_bonus 0.2, ap_dot_bonus 0.06). With 33143 non-crit and 673 (-528 zero dummy armor) and Primalist class tuning 887019 (-15%, AscensionClassTuning.h:40): per tick floor((388+7)*0.85) = 335 -> 5 ticks = 1675 (bounds [1665, 1685] exclude 0, untuned 1978, and doubled). Paired with damage_sp and damage_ap. Reference search 2026-11-27: see strike_count."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (SP scaling +0.20*SP per strike at +20000 SP)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "dealing ${(($d*1000/$T1)+1)*($m1+$SP*.20+$AP*0.06)} Physical damage",
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 503264,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 18675,
+      "after_at_least": 18650,
+      "after_at_most": 18700,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SP-scaling arm for Seismic Crash 503264 (rev_1789922390770829400.sql dot_bonus 0.2 per tick x 5 ticks = 1.0*SP): at +20000 SP, raw per tick = 388 + 4000 + 7 = 4395, x 0.85 class tuning 887019 = floor(3735.75) = 3735/tick -> 5 ticks = 18675 (unmitigated via 673 -528, non-crit via 33143; bounds [18650, 18700] exclude unscaled 1675, half-SP ~10175, and doubled SP ~35675). Reference search 2026-11-27: see strike_count."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (AP scaling +0.06*AP per strike at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "dealing ${(($d*1000/$T1)+1)*($m1+$SP*.20+$AP*0.06)} Physical damage",
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 503264,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6775,
+      "after_at_least": 6755,
+      "after_at_most": 6795,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP-scaling arm for Seismic Crash 503264 (rev_1789922390770829400.sql ap_dot_bonus 0.06 per tick x 5 ticks = 0.30*AP): at AP = 126 + 20000 = 20126, raw per tick = 388 + 1207 = 1595, x 0.85 class tuning 887019 = floor(1355.75) = 1355/tick -> 5 ticks = 6775 (unmitigated via 673 -528, non-crit via 33143; bounds [6755, 6795] exclude unscaled 1675, half-AP ~4225, and doubled AP ~11875). Reference search 2026-11-27: see strike_count."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (aura lasts 1000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "over $d.",
+      "gate_spell": 503264,
+      "trigger_spell": 503264,
+      "trigger_power": 2000,
+      "aura": 503264,
+      "caster": false,
+      "expected_ms": 1000,
+      "control_window_ms": 500,
+      "window_ms": 2000,
+      "poll_ms": 20,
+      "poll_before_cast": true,
+      "observe_source": "$d = 1000 ms (Spell.dbc 503264 DurationIndex 36 = 1000 ms). Casts 503264 before learn (control: refused, 0 applies) and after learn (polls every 20 ms over 2000 ms, bracketing expiry inside G-19 +-5% band [950, 1050] ms, excluding 900 and 1100 ms). Reference search 2026-11-27: see strike_count."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (generates 20 Rage via 681355)",
+      "kind": "metric_delta",
+      "variant": "rage_gain",
+      "label_suffix": "rage_gain",
+      "quote": "Generates$?s92149[ 2 stacks of Earthshaping. and][] $/10;681355s1 Rage.",
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681355,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;681355s1 = 20 Rage = 200 raw Rage (Spell.dbc 681355 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 POWER_RAGE BasePoints 199 + DieSides 1 = 200; triggered on cast of 803981 rank chain -> 503264 by AscensionPrimalistSeismicResources.cpp:40-41). Reads spell_energize_total of 681355 (power 1): 0 in uncast control -> 200 after casting 503264 (tol 0, excludes 0 and 400). Reference search 2026-11-27: see strike_count."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (generates 2 stacks of Earthshaping when 92149 is learned)",
+      "kind": "metric_delta",
+      "variant": "earthshaping_stacks",
+      "label_suffix": "earthshaping_stacks",
+      "quote": "Generates$?s92149[ 2 stacks of Earthshaping. and][] $/10;681355s1 Rage.",
+      "trigger_spell": 503264,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Conditional '$?s92149[ 2 stacks of Earthshaping. and][]' (AscensionCustomResourceData.h:431-432 grants 2 stacks of Earthshaping 680441 on Cast of 503258..503264 when passive 92149 is known). Reads caster aura_stacks of 680441 after casting 503264: 0 before learning 92149 (control) -> 2 after learning 92149 (tol 0, excludes 0, 1, and 4). Reference search 2026-11-27: see strike_count."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (shared cooldown refuses Seismic Spike)",
+      "kind": "metric_delta",
+      "variant": "shared_refusal_spike",
+      "label_suffix": "shared_refusal_spike",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "setup_casts": [
+        503264
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "Seismic Crash 503264 and Seismic Spike 582532 share Category 89 with CategoryRecoveryTime 8000 ms (Spell.dbc). Control casts 582532 alone (cast_failure 0); treatment casts 503264, waits 1600 ms (past 1250 ms GCD, inside 8000 ms shared CD), and attempts 582532 -> refused with 67 (SPELL_FAILED_NOT_READY). Paired with shared_refusal_grasp. Reference search 2026-11-27: see strike_count."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (shared cooldown refuses Seismic Grasp)",
+      "kind": "metric_delta",
+      "variant": "shared_refusal_grasp",
+      "label_suffix": "shared_refusal_grasp",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 807432,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "setup_casts": [
+        503264
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807432
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "Second Seismic partner for 503264 Category 89 shared cooldown (8000 ms): Seismic Grasp 807432 succeeds alone in control (cast_failure 0) and is refused with 67 (SPELL_FAILED_NOT_READY) 1600 ms after casting 503264 in treatment. Paired with shared_refusal_spike. Reference search 2026-11-27: see strike_count."
+    },
+    {
+      "spell": 503717,
+      "name": "Wild Carnage (Seismic Spike makes Wildclaw strike 4 additional enemies)",
+      "kind": "metric_delta",
+      "variant": "extra_targets",
+      "label_suffix": "extra_targets",
+      "quote": "Seismic Spike now causes your Wildclaws to strike up to 4 additional nearby targets,",
+      "gate_spell": 503717,
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        520566
+      ],
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 520566,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        }
+      ],
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8,
+        4.0
+      ],
+      "area_sum": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 582532
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Seismic Spike 582532 succeeded in both phases."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 cast succeeded in both phases (void_on_cast_failure omitted due to 2H off-hand 504240)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520566,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 6,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "observe_source": "503717 Effect[0] aura 42 triggers Wild Carnage buff 800041 on direct Seismic Spike damage (rev_1789930940499338000.sql Mask0 16, aura_ascension_primalist_direct_damage). AscensionPrimalistWildCarnage.cpp:16-22 sets 800041 Effect[0] (SPELLMOD_JUMP_TARGETS) BasePoints=3 -> +4 jump targets on Wildclaw 520566 (EffectChainTarget[0] 1 -> 1 + 4 = 5 total = 1 primary + 4 additional nearby enemies, Spell.cpp:1930-1944). With primary dummy at 3.0 yd and 5 extra dummies at 3.2..4.0 yd (6 total inside 10 yd melee jump radius, headroom 1), Wildclaw after Seismic Spike strikes 1 enemy in control and 5 enemies in treatment (cumulative area_sum 1 -> 6, expected_gain 5, tol 0, excludes 1 unmodified and 6 over-cap). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 0 events for passive 503717, buff 800041 has 470 APPLIED / 141 REFRESH / 471 REMOVED across 8 logs; bindmysoul and coabuildhub 503717 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503717,
+      "name": "Wild Carnage (Wildclaw deals 15% reduced damage per additional enemy struck)",
+      "kind": "metric_delta",
+      "variant": "reduced_damage_chain",
+      "label_suffix": "reduced_damage_chain",
+      "quote": "dealing reduced damage with each additional enemy struck.",
+      "gate_spell": 503717,
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        520566
+      ],
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 520566,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        }
+      ],
+      "dummy_distance": 3.0,
+      "phase_since": true,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 4.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 3266,
+            "tolerance": 55
+          },
+          {
+            "dx": 5.5,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 2776,
+            "tolerance": 55
+          },
+          {
+            "dx": 7.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 2359,
+            "tolerance": 55
+          },
+          {
+            "dx": 8.5,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 2006,
+            "tolerance": 55
+          },
+          {
+            "dx": 10.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520566,
+        "target": "dummy"
+      },
+      "before_expected": 3842,
+      "expected": 3842,
+      "tolerance": 45,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "observe_source": "800041 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 20 SPELLMOD_DAMAGE_MULTIPLIER, BasePoints -16 + DieSides 1 = -15% on Wildclaw 520566 (EffectDamageMultiplier[0] 1.0 -> 0.85 per jump, SpellInfo.cpp:611-617, Spell.cpp:8684-8688; SearchChainTargets Spell.cpp:2284-2305 visits nearest target first along +x). At +20000 AP with 34640 (-100000 crit on caster, non-crit across all dummies), primary dummy at 3.0 yd deals ~3842 (1.00x, [3818, 3867] per 520566 mh_ap); placed dummies at 4.0, 5.5, 7.0, 8.5 yd take 0 in control and 0.85^k in treatment: 3266 (0.85), 2776 (0.7225), 2359 (0.6141), 2006 (0.5220) (+-55, mutually disjoint bands proving strict per-jump reduction), while headroom area5 at 10.0 yd takes 0 -> 0. Reference search 2026-11-27: see extra_targets."
+    },
+    {
+      "spell": 503717,
+      "name": "Wild Carnage (buff 800041 lasts 6000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "buff_duration",
+      "label_suffix": "buff_duration",
+      "quote": "Lasts $800041d.",
+      "gate_spell": 503717,
+      "trigger_spell": 582532,
+      "trigger_power": 2000,
+      "aura": 800041,
+      "caster": true,
+      "expected_ms": 6000,
+      "control_window_ms": 1000,
+      "window_ms": 8000,
+      "poll_ms": 100,
+      "poll_before_cast": true,
+      "observe_source": "$800041d = 6000 ms (Spell.dbc 800041 DurationIndex 32 = 6000 ms). Casts Seismic Spike 582532 at dummy before learning 503717 (control: 0 applies) and after (polls every 100 ms over 8000 ms, bracketing 800041 expiry on caster inside G-19 +-5% band [5700, 6300] ms, excluding 5400 and 6600 ms). Reference search 2026-11-27: see extra_targets."
+    },
+    {
+      "spell": 574323,
+      "name": "Tremors (periodic damage has 10% chance to trigger Seismic reset 680445)",
+      "kind": "flat_chance_rate",
+      "variant": "periodic_reset_rate",
+      "label_suffix": "periodic_reset_rate",
+      "quote": "Periodic damage now has a $h% chance to reset the cooldown of your Seismic abilties",
+      "chance_pct": 10,
+      "talents": [
+        574323
+      ],
+      "trigger_spell": 503264,
+      "trigger_target": "dummy",
+      "cast_power": 2000,
+      "cast_wait_ms": 1600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 503264,
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 680445
+      },
+      "cycles": 60,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 5,
+      "parts": 4,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Seismic Crash 503264 is single-target periodic damage cast at each stream's own dummy; Seismic Reset 680445 is self-cast on caster."
+      },
+      "source": "$h = 10% (Spell.dbc 574323 ProcChance 10; rev_1789943654278140400.sql spell_proc ProcFlags 262144 DONE_PERIODIC, Chance 10 + aura_ascension_primalist_periodic_damage AscensionPrimalistTremors.cpp:12-30 checking damage->GetDamageType() == DOT; Effect[0..2] trigger 680445 Seismic Reset, 681380 Grasp Reset, 562312 free cast). 680445/681380 resetCategory emits multiple SMSG_CLEAR_COOLDOWN packets per proc, so flat_chance_rate counts 680445 casts 1:1 per proc across 4 parts x 8 isolated streams x 60 cycles x 5 ticks of Seismic Crash 503264 = 9600 periodic trials (>= 8917 flip-proof minimum for 10% G-20 band [8%, 12%]; 640 control ticks with 0 procs). Paired with resets_seismic_spike_cd, resets_seismic_grasp_cd, and direct_damage_no_proc. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 0 events for passive 574323, 562312 Tremors free-cast buff has 874 APPLIED / 513 REFRESH / 872 REMOVED across 8 logs; bindmysoul and coabuildhub 574323 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 574323,
+      "name": "Tremors (forced proc on periodic damage resets Seismic Spike 8s cooldown)",
+      "kind": "metric_delta",
+      "variant": "resets_seismic_spike_cd",
+      "label_suffix": "resets_seismic_spike_cd",
+      "quote": "Periodic damage now has a $h% chance to reset the cooldown of your Seismic abilties",
+      "gate_spell": 574323,
+      "trigger_spell": 503264,
+      "forced_roll": 574323,
+      "learn": [
+        582532
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 582532,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 680445
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "Confirms forced 574323 proc fired 680445 on all 5 periodic ticks of Seismic Crash 503264 (0 in control)."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "Proves real 574323 -> 680445 (Effect 195 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN on 803981/804433/680442 + Category 89) cooldown reset link: forced_roll 574323 (+1000% SPELLMOD_CHANCE_OF_SUCCESS -> 110%) forces proc on Seismic Crash 503264 ticks (puts Category 89 on 8000 ms CD). Attempting Seismic Spike 582532 at delay_ms 1600 (< 8000 ms) with reset_cooldown false fails with 67 (SPELL_FAILED_NOT_READY) before learning 574323 and succeeds (0) after real learn. Paired with resets_seismic_grasp_cd. Reference search 2026-11-27: see periodic_reset_rate."
+    },
+    {
+      "spell": 574323,
+      "name": "Tremors (forced proc on periodic damage resets Seismic Grasp 8s cooldown)",
+      "kind": "metric_delta",
+      "variant": "resets_seismic_grasp_cd",
+      "label_suffix": "resets_seismic_grasp_cd",
+      "quote": "Periodic damage now has a $h% chance to reset the cooldown of your Seismic abilties",
+      "gate_spell": 574323,
+      "trigger_spell": 503264,
+      "forced_roll": 574323,
+      "learn": [
+        807432
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 807432,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681380
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "Confirms forced 574323 proc fired 681380 (Seismic Grasp reset) on all 5 ticks of 503264 (0 in control)."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807432
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "Proves real 574323 -> 681380 (Effect 195 on 807432 Seismic Grasp + Category 89) cooldown reset link: attempting Seismic Grasp 807432 1600 ms after Seismic Crash 503264 fails with 67 in control and succeeds (0) after learning 574323 under forced_roll. Reference search 2026-11-27: see periodic_reset_rate."
+    },
+    {
+      "spell": 574323,
+      "name": "Tremors (direct damage does not trigger Seismic reset)",
+      "kind": "metric_delta",
+      "variant": "direct_damage_no_proc",
+      "label_suffix": "direct_damage_no_proc",
+      "quote": "Periodic damage now has a $h% chance to reset the cooldown of your Seismic abilties",
+      "gate_spell": 574323,
+      "trigger_spell": 582532,
+      "forced_roll": 574323,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 680445
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Periodic-damage negative control for 574323 Tremors (aura_ascension_primalist_periodic_damage AscensionPrimalistTremors.cpp:23 requires damage->GetDamageType() == DOT): casting direct-damage Seismic Spike 582532 under forced_roll 574323 produces 0 casts of 680445 in both arms. Reference search 2026-11-27: see periodic_reset_rate."
+    },
+    {
+      "spell": 574323,
+      "name": "Tremors (free-cast buff 562312 lasts 10000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "free_cast_duration",
+      "label_suffix": "free_cast_duration",
+      "quote": "within $562312d",
+      "gate_spell": 574323,
+      "trigger_spell": 503264,
+      "trigger_power": 2000,
+      "aura": 562312,
+      "caster": true,
+      "expected_ms": 10000,
+      "control_window_ms": 2000,
+      "window_ms": 14500,
+      "poll_ms": 200,
+      "poll_before_cast": true,
+      "repeat": {
+        "count": 1,
+        "every_ms": 1600
+      },
+      "forced_roll": 574323,
+      "observe_source": "$562312d = 10000 ms (Spell.dbc 562312 DurationIndex 1 = 10000 ms; triggered by 574323 Effect[2] aura 42). Casts Seismic Crash 503264 under forced_roll 574323 (control: 0 applies over 2000 ms; treatment: last tick at t=1000 ms refreshes 562312, polled every 200 ms over 14500 ms, bracketing expiry inside G-19 +-5% band [9500, 10500] ms, excluding 9000 and 11000 ms). Reference search 2026-11-27: see periodic_reset_rate."
+    },
+    {
+      "spell": 574323,
+      "name": "Tremors (562312 makes next Seismic Spike cast free at insufficient mana)",
+      "kind": "metric_delta",
+      "variant": "free_next_cast",
+      "label_suffix": "free_next_cast",
+      "quote": "and cause your next cast within $562312d to be free of cost.",
+      "gate_spell": 574323,
+      "trigger_spell": 503264,
+      "forced_roll": 574323,
+      "learn": [
+        582532
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_power": [
+        0,
+        400,
+        400
+      ],
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 582532,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 96,
+            "expected": 96,
+            "tolerance": 1,
+            "source": "Confirms 400 - 304 (Seismic Crash 24% of 1268 base mana) = 96 mana left; treatment Seismic Spike spent 0 mana (96 -> 96)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Seismic Spike 582532 failed in control (0 hits) and landed for free in treatment (1 hit)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 562312
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Tremors 562312 (Charges 1, rev_1789943654278140400.sql:8) was consumed by the free Seismic Spike cast."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 85,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "observe_source": "562312 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 SPELLMOD_COST -100% (BasePoints -101 + DieSides 1; Mask (80, 4194304, 262144) covering Seismic Spike/Tremor/Crash/Grasp via Spell.dbc + AscensionPrimalistTremors.cpp:43; Charges 1 via rev_1789943654278140400.sql:8). Starting at 400 mana (disable_regeneration true), Seismic Crash 503264 spends int32(1268*0.24) = 304 mana leaving 96 mana (< 291 mana cost of Seismic Spike 582532). With reset_cooldown true isolating cost from cooldown, 582532 is refused with 85 (SPELL_FAILED_NO_POWER) in control and succeeds (0) in treatment spending 0 mana (96 -> 96) while consuming 562312 (stacks 0). Paired with consumed_after_one_cast. Reference search 2026-11-27: see periodic_reset_rate."
+    },
+    {
+      "spell": 574323,
+      "name": "Tremors (562312 makes only the next cast free; second cast pays full mana)",
+      "kind": "metric_delta",
+      "variant": "consumed_after_one_cast",
+      "label_suffix": "consumed_after_one_cast",
+      "quote": "and cause your next cast within $562312d to be free of cost.",
+      "gate_spell": 574323,
+      "trigger_spell": 503264,
+      "forced_roll": 574323,
+      "learn": [
+        582532
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_power": [
+        0,
+        1500,
+        1500
+      ],
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 582532,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 582532,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 614,
+      "expected": 905,
+      "expected_gain": 291,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "Consumption arm for 'your next cast': starting at 1500 mana (disable_regeneration true), casts 503264 (-304 mana) followed by TWO Seismic Spike 582532 casts (291 mana each = int32(1268*0.23)). Control pays both (1500 - 304 - 291 - 291 = 614 mana); treatment under forced_roll 574323 gets 1st cast free and pays full 291 for 2nd cast (1500 - 304 - 0 - 291 = 905 mana; expected_gain +291, tol 1 excludes 0 and +582 doubled). Reference search 2026-11-27: see periodic_reset_rate."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (strikes primary and up to 4 nearby enemies = 5 total cap)",
+      "kind": "metric_delta",
+      "variant": "target_cap_5",
+      "label_suffix": "target_cap_5",
+      "quote": "Bring forth a massive stalagmite from the ground beneath an enemy and up to $?s706173[6][4] nearby enemies,",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8,
+        4.0
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 582532 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, TargetA 6 TARGET_UNIT_TARGET_ENEMY, EffectChainTarget[0] 5, MaxAffectedTargets 5, RadiusIndex 14 = 8 yd (Spell.cpp:1930-1952 SelectImplicitChainTargets). Places primary dummy at 3.0 yd plus 5 area_dummies at 3.2..4.0 yd (6 total inside 8 yd, headroom 1): area_sum spell_damage_count reads 0 in uncast control and exactly 5 after casting 582532 (tol 0, excludes 1 single-target and 6 over-cap). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 582532 has 590 CAST_SUCCESS / 2059 SPELL_DAMAGE across 12 logs (mean 3.49 hits/cast), 681356 has 2880 ENERGIZE (4..6 Rage, mean 4.0); coabuildhub 804433 matches verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (conditional $?s706173[6][] grants 6 nearby = 7 total targets)",
+      "kind": "metric_delta",
+      "variant": "terrasmash_706173_targets",
+      "label_suffix": "terrasmash_706173_targets",
+      "quote": "Bring forth a massive stalagmite from the ground beneath an enemy and up to $?s706173[6][4] nearby enemies,",
+      "trigger_spell": 582532,
+      "gate_spell": 706173,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8,
+        4.0,
+        4.2,
+        4.4
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 5,
+      "expected": 12,
+      "expected_gain": 7,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Conditional '$?s706173[6][4] nearby enemies': Spell.dbc 706173 (Terrasmash) carries Effect[2] aura 107 SPELLMOD_JUMP_TARGETS +2 on Mask[6] 16 (Seismic Spike), but Attributes 384 (DO_NOT_DISPLAY|DO_NOT_LOG, lacks SPELL_ATTR0_PASSIVE 64) and DurationIndex 0, and coa-obtainable --class 31 706173 reports NOT FOUND (no CharacterAdvancement, trainer, or calculator row; superseded by 574326 Tears of the Earthmother +4 targets). Places 8 dummies inside 8 yd (headroom 1 beyond 7): reads 5 hits before learning 706173 and tests whether learning 706173 raises hits to 7 (cumulative area_sum 5 -> 12, expected_gain 7, tol 0; alerts if 706173 does not apply as a passive). Reference search 2026-11-27: see target_cap_5."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (base Physical damage at ref AP 126, SP 0)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "dealing ${$m1+0+$spn*1.2675+$AP*0.12675} Physical damage.",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 780,
+      "after_at_least": 714,
+      "after_at_most": 848,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$m1+0+$spn*1.2675+$AP*0.12675} (Spell.dbc 582532 Effect[0] BasePoints 804, DieSides 155, RealPointsPerLevel 5.15, BaseLevel 56, MaxLevel 64 -> at level 60: 804 + 20.6 + (1..155) = 825..979; rev_20261026_09 spell_bonus_data 804433 direct_bonus 1.2675, ap_bonus 0.12675 -> +15.97 at AP 126 = 841..995 raw). With 33143 non-crit, 673 (-528 zero dummy armor), and Primalist class tuning 887019 (-15%, AscensionClassTuning.h:40): floor((841..995) * 0.85) = 714..845 (bounds [714, 848] exclude 0, untuned 841..995, and doubled). Paired with damage_sp and damage_ap. Reference search 2026-11-27: see target_cap_5."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (SP scaling +1.2675*SP at +20000 SP)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "dealing ${$m1+0+$spn*1.2675+$AP*0.12675} Physical damage.",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 22328,
+      "after_at_least": 22250,
+      "after_at_most": 22405,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SP-scaling arm for Seismic Spike 582532 (rev_20261026_09 direct_bonus 1.2675): at +20000 SP, raw = (841..995) + 25350 = 26191..26345; x 0.85 class tuning 887019 = 22262..22393 (unmitigated via 673 -528, non-crit via 33143; bounds [22250, 22405] exclude unscaled ~780, half-SP ~11550, and doubled SP ~43875). Reference search 2026-11-27: see target_cap_5."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (AP scaling +0.12675*AP at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "dealing ${$m1+0+$spn*1.2675+$AP*0.12675} Physical damage.",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2935,
+      "after_at_least": 2860,
+      "after_at_most": 3010,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP-scaling arm for Seismic Spike 582532 (rev_20261026_09 ap_bonus 0.12675): at AP = 126 + 20000 = 20126, raw = (825..979) + 2551 = 3376..3530; x 0.85 class tuning 887019 = 2869..3000 (unmitigated via 673 -528, non-crit via 33143; bounds [2860, 3010] exclude unscaled ~780, half-AP ~1855, and doubled AP ~5090). Reference search 2026-11-27: see target_cap_5."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (generates 4 Rage on 1 target struck)",
+      "kind": "metric_delta",
+      "variant": "rage_single_target",
+      "label_suffix": "rage_single_target",
+      "quote": "Generates $/10;681356s1 Rage for each target struck.",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681356,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 40,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;681356s1 = 4 Rage = 40 raw Rage per target struck (Spell.dbc 681356 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 POWER_RAGE BasePoints 39 + DieSides 1 = 40; cast per hit by AscensionPrimalistSeismicResources.cpp:49-56). 1 dummy -> 0 in uncast control, 40 after casting 582532 (tol 0). Paired with rage_multi_target. Reference search 2026-11-27: see target_cap_5."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (generates 12 Rage across 3 targets struck = 4 per target)",
+      "kind": "metric_delta",
+      "variant": "rage_multi_target",
+      "label_suffix": "rage_multi_target",
+      "quote": "Generates $/10;681356s1 Rage for each target struck.",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "area_dummies": [
+        3.2,
+        3.4
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681356,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 120,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Per-target scaling arm for 582532 -> 681356 Rage generation (AscensionPrimalistSeismicResources.cpp:49-56): with 3 dummies inside 8 yd (primary + 2 area_dummies), spell_energize_total of 681356 (power 1) reads 0 -> 120 raw Rage (3 x 40, tol 0, excludes flat 40 and 240). Paired with rage_single_target. Reference search 2026-11-27: see target_cap_5."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (generates 1 Earthshaping when 92149 is learned)",
+      "kind": "metric_delta",
+      "variant": "earthshaping_stack",
+      "label_suffix": "earthshaping_stack",
+      "quote": "$?s92149[ Generates 1 Earthshaping.][]",
+      "trigger_spell": 582532,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Conditional '$?s92149[ Generates 1 Earthshaping.][]' (AscensionCustomResourceData.h:437-438 grants 1 stack of Earthshaping 680441 on Cast of 582532 when passive 92149 is known). Reads caster aura_stacks of 680441: 0 before learning 92149 (control) -> 1 after learning 92149 (tol 0, excludes 0 and 2). Reference search 2026-11-27: see target_cap_5."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (shared cooldown refuses Seismic Crash)",
+      "kind": "metric_delta",
+      "variant": "shared_refusal_crash",
+      "label_suffix": "shared_refusal_crash",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "setup_casts": [
+        582532
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503264
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "Seismic Spike 582532 and Seismic Crash 503264 share Category 89 with CategoryRecoveryTime 8000 ms (Spell.dbc). Control casts 503264 alone (cast_failure 0); treatment casts 582532, waits 1600 ms (past 1250 ms GCD, inside 8000 ms shared CD), and attempts 503264 -> refused with 67 (SPELL_FAILED_NOT_READY). Paired with shared_refusal_grasp. Reference search 2026-11-27: see target_cap_5."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (shared cooldown refuses Seismic Grasp)",
+      "kind": "metric_delta",
+      "variant": "shared_refusal_grasp",
+      "label_suffix": "shared_refusal_grasp",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 807432,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "setup_casts": [
+        582532
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807432
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "Second Seismic partner for 582532 Category 89 shared cooldown (8000 ms): Seismic Grasp 807432 succeeds alone in control (cast_failure 0) and is refused with 67 (SPELL_FAILED_NOT_READY) 1600 ms after casting 582532 in treatment. Paired with shared_refusal_crash. Reference search 2026-11-27: see target_cap_5."
+    },
+    {
+      "spell": 802557,
+      "name": "Totemic Smash (primary target 140% weapon + 423 + AoE at reference AP 126)",
+      "kind": "metric_delta",
+      "variant": "primary_base",
+      "label_suffix": "primary_base",
+      "quote": "Smash an enemy for $s1% Weapon Damage plus ${$m3+0}.",
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802557,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 568,
+      "after_at_least": 544,
+      "after_at_most": 592,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 802557 Effect[0] 31 WEAPON_PERCENT_DAMAGE 140% (BasePoints 139+1), Effect[2] 121 NORMALIZED_WEAPON_DMG +423 (BasePoints 422+1), Effect[1] 2 SCHOOL_DAMAGE 84..85 + 0.35*AP (rev_1789918812348450100.sql); SpellEffects.cpp:4747-4763 applies Effect[0] 140% before Effect[2] +423, and Spell.cpp:8658-8689 sums Effect[1] onto the primary target hit. Wildwalker 2533 War Maul (84.53-119.41, norm 3.3, ref AP 126): norm weapon 114..149 -> 1.40*(114..149)+423 = 582..631, plus AoE 128..129 = 710..760; x 0.85 class tuning 887019 = 603..646; x dummy armor kept 0.9073..0.9124 = 547..589 (bounds [544, 592] exclude omitting +423 [220..260] and doubled). Precondition 33143 prevents crit; uncast control reads 0. Paired with primary_ap, aoe_base, and aoe_ap. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 802557 has 1161 CAST_SUCCESS / 2448 SPELL_DAMAGE across 6 logs; bindmysoul and coabuildhub 800178 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 802557,
+      "name": "Totemic Smash (primary target 140% weapon scaling at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "primary_ap",
+      "label_suffix": "primary_ap",
+      "quote": "Smash an enemy for $s1% Weapon Damage plus ${$m3+0}.",
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802557,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 11086,
+      "after_at_least": 11025,
+      "after_at_most": 11150,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "140% weapon-damage scaling arm for 802557 at AP = 126 + 20000 = 20126 (2533 War Maul norm 3.3 -> norm weapon 4828..4863): 1.40*(4828..4863) + 423 = 7182..7231, plus AoE (84..85 + 7044.1 = 7128..7129) = 14310..14360; x 0.85 class tuning 887019 = 12163..12206; x dummy armor kept 0.9073..0.9124 = 11036..11137 (bounds [11025, 11150] exclude 100% weapon ~9580, 126% (-10%) ~10560, 154% (+10%) ~11610, and 280%). Reference search 2026-11-27: see primary_base."
+    },
+    {
+      "spell": 802557,
+      "name": "Totemic Smash (additional AoE damage on nearby enemy at reference AP 126)",
+      "kind": "metric_delta",
+      "variant": "aoe_base",
+      "label_suffix": "aoe_base",
+      "quote": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "area_dummies": [
+        3.5
+      ],
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802557,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 99,
+      "after_at_least": 95,
+      "after_at_most": 103,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Isolates Effect[1] AoE damage (${$m2+$AP*0.35} = 84..85 + 126*0.35 = 128..129 raw; Spell.dbc 802557 Effect[1] BasePoints 83 DieSides 2, rev_1789918812348450100.sql ap_bonus 0.35) on secondary dummy area1 (3.5 yd, 0.5 yd from primary, receives Effect[1] only without weapon strike). With 34640 non-crit, 0.85 class tuning 887019, and dummy armor kept 0.9073..0.9124: 128..129 * 0.85 * 0.9073..0.9124 = 98.7..100.0 (bounds [95, 103] exclude 0 and doubled ~198). Paired with aoe_ap. Reference search 2026-11-27: see primary_base."
+    },
+    {
+      "spell": 802557,
+      "name": "Totemic Smash (additional AoE damage +35% AP scaling at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "aoe_ap",
+      "label_suffix": "aoe_ap",
+      "quote": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "area_dummies": [
+        3.5
+      ],
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802557,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 5512,
+      "after_at_least": 5485,
+      "after_at_most": 5540,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP-scaling arm for 802557 Effect[1] AoE on area1 (rev_1789918812348450100.sql ap_bonus 0.35): at AP = 126 + 20000 = 20126, raw = 84..85 + 7044.1 = 7128..7129; x 0.85 class tuning 887019 = 6058..6059; x dummy armor kept 0.9073..0.9124 = 5497..5529 (bounds [5485, 5540] exclude unscaled ~99, half-AP ~2800, and doubled AP ~10950). Reference search 2026-11-27: see primary_base."
+    },
+    {
+      "spell": 802557,
+      "name": "Totemic Smash (AoE caps at up to 5 enemies)",
+      "kind": "metric_delta",
+      "variant": "aoe_target_cap",
+      "label_suffix": "aoe_target_cap",
+      "quote": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+      "trigger_spell": 802557,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "area_dummies": [
+        3.1,
+        3.2,
+        3.3,
+        3.4,
+        3.5
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802557,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip states 'to up to $500945i[=5] enemies'. Places primary dummy at 3.0 yd plus 5 area_dummies at 3.1..3.5 yd (6 enemies total within 0.5 yd of primary, well inside both 5 yd and 8 yd): expects area_sum spell_damage_count == 5 (headroom 1 unstruck). Note: Spell.dbc 802557 has MaxAffectedTargets 0 (only 500945 carries MaxAffectedTargets 5), so uncapped 6 hits alerts as a server/DBC defect. Reference search 2026-11-27: see primary_base."
+    },
+    {
+      "spell": 802557,
+      "name": "Totemic Smash (AoE radius 8 yd around primary target)",
+      "kind": "radius_edge",
+      "variant": "aoe_radius_edge",
+      "label_suffix": "aoe_radius_edge",
+      "quote": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+      "gate_spell": 802557,
+      "cast_spell": 802557,
+      "hit_spell": 802557,
+      "power": 1000,
+      "radius": 8,
+      "dummy_reach": 1.275,
+      "primary_yd": 3,
+      "repeats": 1,
+      "settle_ms": 1000,
+      "leeway": false,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB), added for a player caster against a non-player target (Spell.cpp:9481-9483)",
+      "observe_source": "Tooltip states 'within $500945a1[=8] yds' (500945 EffectRadiusIndex[0] 14 = 8.0 yd). TARGET_UNIT_DEST_AREA_ENEMY (TargetB 16) adds dummy combat reach 1.275 yd with no leeway (Spell.cpp:1396-1405): brackets 8.0 + 1.275 = 9.275 yd around primary dummy (+-0.5 yd). Note: Spell.dbc 802557 Effect[1] carries EffectRadiusIndex[1] 8 (5.0 yd) instead of 14 (8.0 yd), so missing the inside dummy at 8.775 yd alerts as a server/DBC defect. Reference search 2026-11-27: see primary_base."
     }
   ],
   "player_observations": [],
