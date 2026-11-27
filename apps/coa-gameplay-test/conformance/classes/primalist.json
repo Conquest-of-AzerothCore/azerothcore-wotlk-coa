@@ -608,6 +608,42 @@
         "source": "Stoneshard 681536 is single-target (EffectImplicitTargetA[0]=6 TARGET_UNIT_TARGET_ENEMY, EffectRadiusIndex[0]=0) and Rockslide 560154 repeats the same single-target spell at the same victim (AscensionPrimalistGeomancy.cpp:85-95); 0 yd splash.",
         "wards": []
       }
+    },
+    {
+      "aura": 707616,
+      "name": "Mountain Avatar",
+      "tooltip": "|cFF66DDFFLevel 50 Passive|r\r\nDamage dealt by |cffffffffGeode Barrage|r or |cffffffffGeodes|r now has a $h% chance to grant you |cffffffffEarthen Avatar|r for 5 sec.\r\n\r\nIf |cffffffffEarthen Avatar|r is already active triggering this effect will instead extend the duration by 5 sec.@s:680421:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 804002
+      },
+      "trigger_text": "Damage dealt by Geodes",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 680421,
+      "proc_spell_source": "aura_ascension_mountain_avatar::Proc (AscensionPrimalistMountainAvatar.cpp:37-60; else branch :47-59) casts EarthenAvatar 680421 (AscensionPrimalistMountainAvatar.cpp:16) when 680421 is not active (and extends via SetDuration in :41-46 when already active). Clearing 680421 before every attempt via attempt_auras guarantees every proc calls CastSpell(680421) and increments spell_cast_count(680421) by 1.",
+      "attempt_auras": [
+        {
+          "spell": 680421,
+          "stacks": 0,
+          "source": "precondition fixture, not the subject: clears Earthen Avatar 680421 from caster before each Geode 804002 cast so consecutive procs call CastSpell(680421) rather than extending an active aura without a cast event"
+        }
+      ],
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "sized_attempts": 8633,
+      "handler": "aura_ascension_mountain_avatar::Proc (AscensionPrimalistMountainAvatar.cpp:37-60) with spell_proc rev_1789949665753906300.sql (Chance=5, DisableEffectsMask=2, SpellFamilyFlags matching Geode Barrage 803138 and Geode 804002). Native spell_proc rolls 5% ($h = 5 in Spell.dbc). Trigger: Geode 804002 (instant, 0 CD, 0 cost, Speed 30 yd/s -> 166 ms flight delay under Spell.cpp:2484-2488 5.0 yd clamp, 500 ms interval); attempt_auras clears 680421 before each cast so every proc increments spell_cast_count(680421). Baseline arm without 707616 must read 0 events. Sized at 8633 attempts (9 parts x 960, residual_target 0.001 per pair, min_detectable 4 pts, >= 5755 trials). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 707616 0 events (passive), 680421 444 APPLIED / 445 REMOVED (10 logs), 803138 16671 hits, 804002 6030 hits; coabuildhub/bindmysoul match 5%.",
+      "dbc": {
+        "ProcChance": 5,
+        "ProcFlags": 0,
+        "ProcCharges": 0
+      },
+      "spell_proc": {
+        "Chance": 5,
+        "DisableEffectsMask": 2
+      }
     }
   ],
   "triggers": [
@@ -19255,6 +19291,1631 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Consumption proof for 803829 ('Your next spell'): after 803829, the 1st Stoneshard 681536 (delay 1600 ms) lands instantly and consumes 803299 (AscensionPrimalistMagmaFissure.cpp:62-64); the 2nd Stoneshard 1600 ms later reverts to its 2000 ms cast time so at 600 ms after the 2nd cast total hits remain 1 (not 2). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 300695,
+      "name": "Blessed by the Earth (Primal Rush damage grants 1 stack of Earth's Rage 806068)",
+      "kind": "metric_delta",
+      "variant": "primal_rush_grant",
+      "label_suffix": "primal_rush_grant",
+      "quote": "Damage dealt by Primal Rush and Quake now grant Earth's Rage.",
+      "trigger_spell": 502724,
+      "gate_spell": 300695,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 502724,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Primal Rush 502724 lands its Nature damage hit in both phases (cumulative 1 before, 2 after)."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "300695 aura_ascension_blessed_by_earth (AscensionPrimalistMountain.cpp:16-44; spell_proc rev_20260914_14_mountain_and_reflexes.sql Chance=100, SpellFamilyFlags[0] & 16384 matching Primal Rush R7 502724): damaging hit against hostile dummy casts Earth's Rage 806068 (DurationIndex 31 = 8000 ms, StackAmount 5; Spell.dbc). Primal Rush Effect[1] CHARGE_DEST moves +20 yd along +x; relocate_before_trigger dx -12 places caster at x=-12 (15 yd before dummy at x=+3) in before and x=-4 (7 yd before dummy) in after so both +20 yd rushes pass through dummy. Fixture 823764 prevents magic resist; companion arm confirms cumulative spell_damage_count(502724) == 1 before and 2 after. Control (before learning 300695) reads 0 stacks; after learning 300695 reads 1 stack (tolerance 0). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 300695 0 events (passive), 806068 Earth's Rage 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul match (older 2% haste vs installed Spell.dbc 3%; installed Spell.dbc governs)."
+    },
+    {
+      "spell": 300695,
+      "name": "Blessed by the Earth (Quake damage grants 1 stack of Earth's Rage 806068)",
+      "kind": "metric_delta",
+      "variant": "quake_grant",
+      "label_suffix": "quake_grant",
+      "quote": "Damage dealt by Primal Rush and Quake now grant Earth's Rage.",
+      "trigger_spell": 505157,
+      "gate_spell": 300695,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "300695 aura_ascension_blessed_by_earth (AscensionPrimalistMountain.cpp:16-44; spell_proc rev_20260914_14_mountain_and_reflexes.sql Chance=100, SpellFamilyFlags[2] & 256 matching Quake R7 505157): damaging hit against hostile dummy casts Earth's Rage 806068 (1 stack). Fixture 823764 prevents magic resist. Control (before learning 300695) reads 0 stacks; after learning 300695 reads 1 stack (tolerance 0; paired with primal_rush_grant). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 300695 0 events (passive), 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; installed Spell.dbc governs."
+    },
+    {
+      "spell": 300695,
+      "name": "Blessed by the Earth (Earth's Rage 806068 increases movement speed by 4%: 1.0 -> 1.04)",
+      "kind": "metric_delta",
+      "variant": "move_speed",
+      "label_suffix": "move_speed",
+      "quote": "grant Earth's Rage.@s:806068:0@",
+      "trigger_spell": 505157,
+      "gate_spell": 300695,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.04,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "ended_read": {
+        "unlearn": [
+          300695
+        ],
+        "wait_ms": 9000,
+        "duration_ms": 8000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "${$m1}% = 4% (Spell.dbc 806068 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 3 + DieSides 1 = +4%). Triggered via Quake R7 505157 with 300695 learned: run_speed_rate moves 1.0 -> 1.04 (tolerance 0.001 excludes 1.00, +-10% of +4% [1.036, 1.044], and doubled 1.08), and ended_read confirms return to 1.0 after 9000 ms (past 806068's 8000 ms duration). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul match 4%."
+    },
+    {
+      "spell": 300695,
+      "name": "Blessed by the Earth (Earth's Rage 806068 increases haste by 3%: MH 2400 -> 2330.1 ms)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "grant Earth's Rage.@s:806068:0@",
+      "trigger_spell": 505157,
+      "gate_spell": 300695,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2400,
+      "expected": 2330.097,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "ended_read": {
+        "unlearn": [
+          300695
+        ],
+        "wait_ms": 9000,
+        "duration_ms": 8000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "${$m2}% = 3% (Spell.dbc 806068 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE, MiscValue 127, BasePoints 2 + DieSides 1 = +3%; SpellAuraEffects.cpp:5115-5132; modifies melee haste only while 806068's tooltip says bare 'haste', so this entry is kept unlinked from primalist_clauses.json pending owner ruling Q-pr-h4-1 per Mentor Decision D-8). Mountain King set (dual 2028 Hammer, base MH speed 2400 ms): 1 stack of 806068 granted via Quake 505157 reduces attack_time_ms from 2400 to 2400 / 1.03 = 2330.097 ms (tolerance 2 excludes 2400, +-10% of -69.9 ms [2337.1, 2323.1], and doubled 2264.2 ms); ended_read confirms return to 2400 ms after 9000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul carry older 2% value vs installed Spell.dbc 3% (installed Spell.dbc governs)."
+    },
+    {
+      "spell": 300695,
+      "name": "Blessed by the Earth (Earth's Rage 806068 lasts $d = 8000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "grant Earth's Rage.@s:806068:0@",
+      "trigger_spell": 505157,
+      "gate_spell": 300695,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7550,
+      "expiry_wait_ms": 950,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7400,
+          7700
+        ],
+        "expired": [
+          8350,
+          8650
+        ]
+      },
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 8000 ms (Spell.dbc 806068 DurationIndex 31 = 8000 ms). Under gate_timing: 'start', trigger_only_after: true, 300695 is already learned at start and the before phase reads 0 with Quake 505157 uncast (unlearned gating is proved by primal_rush_grant and quake_grant); after casting Quake 505157, 806068 is present (1) in game_time after [7400, 7700] ms (excludes -10% at 7200 ms) and absent (0) in expired [8350, 8650] ms (excludes +10% at 8800 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul match 8 sec."
+    },
+    {
+      "spell": 300695,
+      "name": "Blessed by the Earth (Earth's Rage 806068 caps at $u = 5 stacks across 6 targets hit by Quake)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "grant Earth's Rage.@s:806068:0@",
+      "trigger_spell": 505157,
+      "gate_spell": 300695,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "area_dummies": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "$u = 5 (Spell.dbc 806068 StackAmount 5). Single cast of Quake R7 505157 (SRC_AREA_ENEMY, 8 yd radius) hits 6 hostile dummies (main dummy at 3 yd + 5 area_dummies at 2 yd; 300695 spell_proc Cooldown 0 procs per damaged target), attempting 6+ stacks through 300695: before phase reads 0; after phase caps at exactly 5 stacks (tolerance 0; excludes 4 and 6). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 1965 APPLIED_DOSE in 28 logs; coabuildhub/bindmysoul match 5 stacks."
+    },
+    {
+      "spell": 300728,
+      "name": "Primal Guardian (Bearskin 800094 expiry grants 503716 +10% melee haste: 2400 -> 2181.8 ms)",
+      "kind": "metric_delta",
+      "variant": "bearskin_haste",
+      "label_suffix": "bearskin_haste",
+      "quote": "When Earthen Avatar, Bearskin or Rock Barrier is removed or expires, you now gain $503716s1% melee haste",
+      "trigger_spell": 800094,
+      "gate_spell": 300728,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2400,
+      "expected": 2181.818,
+      "tolerance": 2,
+      "wait_ms": 10500,
+      "expire_ms": 16000,
+      "ended_read": {
+        "unlearn": [
+          300728
+        ],
+        "wait_ms": 16000,
+        "duration_ms": 15000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$503716s1 = 10% (Spell.dbc 503716 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 9 + DieSides 1 = +10%, DurationIndex 8 = 15000 ms). primalist_talent_events::OnAuraRemove (AscensionPrimalistTalents.cpp:74-85) is a unified removal/expiry hook gated only on mode != AURA_REMOVE_BY_DEATH that casts 503716 when Bearskin 800094 (DurationIndex 1 = 10000 ms), Rock Barrier 503630, or Earthen Avatar 680421 ends while 300728 is active (exercised via natural expiry across all three buffs). Read at wait_ms 10500 (500 ms after Bearskin expiry): before (without 300728) reads 2400 ms; after reads 2400 / 1.10 = 2181.818 ms (tolerance 2 excludes 2400, +-10% of -218.2 ms [2203.6, 2160.0], and doubled 2000 ms); ended_read confirms return to 2400 ms 16000 ms later. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 300728 0 events (passive), 503716 718 REFRESH / 400 REMOVED in 9 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 300728,
+      "name": "Primal Guardian (Rock Barrier 503630 expiry grants 503716 +10% melee haste: 2400 -> 2181.8 ms)",
+      "kind": "metric_delta",
+      "variant": "rock_barrier_haste",
+      "label_suffix": "rock_barrier_haste",
+      "quote": "When Earthen Avatar, Bearskin or Rock Barrier is removed or expires, you now gain $503716s1% melee haste",
+      "trigger_spell": 503630,
+      "gate_spell": 300728,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2400,
+      "expected": 2181.818,
+      "tolerance": 2,
+      "wait_ms": 10500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "primalist_talent_events::OnAuraRemove (AscensionPrimalistTalents.cpp:74-85, unified removal/expiry hook gated on mode != AURA_REMOVE_BY_DEATH) casts 503716 (+10% melee haste, 15000 ms) when self-cast Rock Barrier 503630 (DurationIndex 1 = 10000 ms, 2 native charges: 1 before, 1 after) expires while 300728 is active. Read at wait_ms 10500: before reads 2400 ms; after reads 2181.818 ms (tolerance 2; paired with bearskin_haste and earthen_avatar_haste). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 503716 718 REFRESH / 400 REMOVED in 9 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 300728,
+      "name": "Primal Guardian (Earthen Avatar 680421 expiry grants 503716 +10% melee haste: 2400 -> 2181.8 ms)",
+      "kind": "metric_delta",
+      "variant": "earthen_avatar_haste",
+      "label_suffix": "earthen_avatar_haste",
+      "quote": "When Earthen Avatar, Bearskin or Rock Barrier is removed or expires, you now gain $503716s1% melee haste",
+      "trigger_spell": 680421,
+      "gate_spell": 300728,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2400,
+      "expected": 2181.818,
+      "tolerance": 2,
+      "wait_ms": 20500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "primalist_talent_events::OnAuraRemove (AscensionPrimalistTalents.cpp:74-85, unified removal/expiry hook gated on mode != AURA_REMOVE_BY_DEATH) casts 503716 (+10% melee haste, 15000 ms) when self-cast Earthen Avatar 680421 (DurationIndex 18 = 20000 ms) expires while 300728 is active. Read at wait_ms 20500 (500 ms after 680421's +20% haste ends): before reads 2400 ms; after reads 2181.818 ms (tolerance 2; paired with bearskin_haste and rock_barrier_haste). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 503716 718 REFRESH / 400 REMOVED in 9 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 300728,
+      "name": "Primal Guardian (503716 lasts $503716d = 15000 ms after Bearskin expiry)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $503716d",
+      "trigger_spell": 800094,
+      "gate_spell": 300728,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 503716
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 24250,
+      "expiry_wait_ms": 1600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          24050,
+          24500
+        ],
+        "expired": [
+          25650,
+          26100
+        ]
+      },
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "$503716d = 15000 ms (Spell.dbc 503716 DurationIndex 8 = 15000 ms). Under gate_timing: 'start', trigger_only_after: true, 300728 is already learned at start and the before phase reads 0 with Bearskin 800094 uncast (unlearned gating is proved by bearskin_haste, rock_barrier_haste, and earthen_avatar_haste). Bearskin 800094 lasts 10000 ms, so 503716 applies at t=10000 ms and expires at t=25000 ms: present (1) in game_time after [24050, 24500] ms (14050..14500 ms after expiry, excluding -10% at 13500 ms) and absent (0) in expired [25650, 26100] ms (15650..16100 ms after expiry, excluding +10% at 16500 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 503716 718 REFRESH / 400 REMOVED in 9 logs; coabuildhub/bindmysoul match 15 sec."
+    },
+    {
+      "spell": 300728,
+      "name": "Primal Guardian (503716 increases parry chance by 10%: 5% -> 15%)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "and parry chance",
+      "trigger_spell": 800094,
+      "gate_spell": 300728,
+      "learn": [
+        3127
+      ],
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 15,
+      "expected_gain": 10,
+      "tolerance": 0.05,
+      "wait_ms": 10500,
+      "expire_ms": 16000,
+      "ended_read": {
+        "unlearn": [
+          300728
+        ],
+        "wait_ms": 16000,
+        "duration_ms": 15000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "503716 Effect[1] aura 47 SPELL_AURA_MOD_PARRY_PERCENT, BasePoints 9 + DieSides 1 = +10% (Spell.dbc; SpellAuraEffects.cpp:4872-4886; StatSystem.cpp:935-955). Precondition fixture learn=[3127] (Parry passive) enables CanParry() in both phases so base parry is 5.0% in before and isolates 503716's exact +10% gain (5.0 -> 15.0, expected_gain 10, tolerance 0.05 excludes 0, +-10% [+9, +11], and doubled +20). Ended_read confirms return to 5.0% 16000 ms after unlearning 300728. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 503716 718 REFRESH / 400 REMOVED in 9 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 503630,
+      "name": "Rock Barrier (2 charges, 20 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 20 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 20000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 503630 -> SpellChargesCategory.dbc row 29 (MaxCharges 2, RecoveryTime 20000 ms). Spends both charges casting 503630 on caster, confirms 3rd cast refused at 0 charges, and brackets 20000 ms recharge at 5% (19000 ms still 0, 21000 ms back to 1), excluding +-10% (18000 / 22000 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 503630 720 SPELL_CAST_SUCCESS / 685 REMOVED in 15 logs; coabuildhub/bindmysoul match 2 Charges, 20 sec recharge."
+    },
+    {
+      "spell": 503630,
+      "name": "Rock Barrier (increases Armor by 980 + 3*STA = +1205 at base Stamina 75: 130 -> 1335)",
+      "kind": "metric_delta",
+      "variant": "armor_base",
+      "label_suffix": "armor_base",
+      "quote": "Raise rocks from beneath you, increasing your Armor by ${$m1+$STA*3}, scaling with your Stamina.",
+      "trigger_spell": 503630,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 130,
+      "expected": 1335,
+      "expected_gain": 1205,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "503630 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 1 (Armor), BasePoints 99 + DieSides 1 + RealPointsPerLevel 20.0 * (60 - BaseLevel 16) = 980 (Spell.dbc); primalist_barrier_scaling::ModifySpellEffectBaseValue (AscensionPrimalistBarrier.cpp:64-78, line 76) adds caster->GetStat(STAT_STAMINA) * 3.0f = 75 * 3 = 225 -> +1205 Armor (130 -> 1335, expected_gain 1205, tolerance 1 excludes 0, flat-only 980, +-10%, and doubled 2410). Paired with armor_stamina. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 503630 720 casts / 685 REMOVED in 15 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 503630,
+      "name": "Rock Barrier (Armor scales +3*STA with Power Word: Fortitude +115 Stamina -> +1550 Armor: 130 -> 1680)",
+      "kind": "metric_delta",
+      "variant": "armor_stamina",
+      "label_suffix": "armor_stamina",
+      "quote": "Raise rocks from beneath you, increasing your Armor by ${$m1+$STA*3}, scaling with your Stamina.",
+      "trigger_spell": 503630,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          48161,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 130,
+      "expected": 1680,
+      "expected_gain": 1550,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "Stamina scaling arm for 503630 ${$m1+$STA*3} via primalist_barrier_scaling::ModifySpellEffectBaseValue (AscensionPrimalistBarrier.cpp:64-78, line 76): precondition fixture 48161 (Power Word: Fortitude, aura 29 STAT_STAMINA +115 flat, no armor effect) raises Stamina from 75 to 190. Armor gain becomes 980 + 190 * 3 = +1550 (130 -> 1680, tolerance 1 excludes base +1205, +2*STA 1360, and +4*STA 1740). Paired with armor_base. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): see armor_base."
+    },
+    {
+      "spell": 503630,
+      "name": "Rock Barrier (lasts $d = 10000 ms when unexpended)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "or $d",
+      "trigger_spell": 503630,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 503630
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9450,
+      "expiry_wait_ms": 1100,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9250,
+          9650
+        ],
+        "expired": [
+          10350,
+          10800
+        ]
+      },
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 10000 ms (Spell.dbc 503630 DurationIndex 1 = 10000 ms). Uncast control reads 0; after casting 503630, aura 503630 is present (1) in game_time after [9250, 9650] ms (excludes -10% at 9000 ms) and absent (0) in expired [10350, 10800] ms (excludes +10% at 11000 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 503630 720 casts / 685 REMOVED in 15 logs; coabuildhub/bindmysoul match 10 sec."
+    },
+    {
+      "spell": 503630,
+      "name": "Rock Barrier (lasts 10 attacks, launches Geode 804002 and generates 5 Rage via 804099 per hit)",
+      "kind": "taken_hit",
+      "variant": "charges_geode_rage",
+      "label_suffix": "charges_geode_rage",
+      "judge": "counts",
+      "quote": "Lasts for $n attacks or $d. Expending a charge of Rock Barrier launches a Geode at the enemy.",
+      "strike_spell": 41394,
+      "striker_untriggered": true,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "cast_power": 2000,
+      "trials": 1,
+      "strikes": 1,
+      "settle_ms": 500,
+      "count_reads": {
+        "strike_hits": {
+          "metric": "spell_damage_count",
+          "spell": 41394,
+          "caster": "striker",
+          "target": "caster"
+        },
+        "geodes": {
+          "metric": "spell_damage_count",
+          "spell": 804002,
+          "target": "striker"
+        },
+        "geode_dmg": {
+          "metric": "spell_damage_total",
+          "spell": 804002,
+          "target": "striker"
+        },
+        "rage": {
+          "metric": "spell_energize_total",
+          "spell": 804099,
+          "power": 1
+        },
+        "barrier": {
+          "metric": "aura",
+          "spell": 503630,
+          "state": true
+        }
+      },
+      "count_total": [
+        "strike_hits"
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "striker_casts": [
+            19951
+          ],
+          "auras": [
+            [
+              984954,
+              1
+            ]
+          ],
+          "strikes": 1,
+          "counts": {
+            "geodes": 0,
+            "geode_dmg": 0,
+            "rage": 0
+          },
+          "require": {
+            "barrier": 0
+          }
+        },
+        {
+          "name": "nine_hits",
+          "striker_casts": [
+            19951
+          ],
+          "auras": [
+            [
+              984954,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              503630,
+              "caster"
+            ]
+          ],
+          "strikes": 9,
+          "counts": {
+            "geodes": 9,
+            "rage": 450
+          },
+          "bands": {
+            "geode_dmg": [
+              1251,
+              1280
+            ]
+          },
+          "require": {
+            "barrier": 1
+          }
+        },
+        {
+          "name": "eleven_hits",
+          "striker_casts": [
+            19951
+          ],
+          "auras": [
+            [
+              984954,
+              1
+            ],
+            [
+              503630,
+              0
+            ]
+          ],
+          "casts": [
+            [
+              503630,
+              "caster"
+            ]
+          ],
+          "strikes": 11,
+          "counts": {
+            "geodes": 10,
+            "rage": 500
+          },
+          "bands": {
+            "geode_dmg": [
+              1390,
+              1422
+            ]
+          },
+          "require": {
+            "barrier": 0
+          }
+        }
+      ],
+      "observe_source": "503630 ProcCharges 10 ($n = 10, Spell.dbc) and spell_proc ProcFlags 1048576 TAKEN_DAMAGE, AttributesMask 0 (rev_20260930_46_primalist_rock_barrier_geode.sql): untriggered Light of the Naaru 41394 strikes from pacified striker (striker_casts [19951] Pacify Self so Geode counter-damage cannot cause extra melee swings; caster fixture 984954 prevents spell crits on DmgClass 1 Magic Geode 804002) expend 1 charge per strike and launch Geode 804002 -> energize 804099 for 50 internal Rage (5 Rage, $/10;s2). Control (no 503630): 0 geodes, 0 damage, 0 rage, barrier 0; nine_hits (1st charge of 503630, 9 strikes in 2.7 s < 10 s): 9 geodes, 450 internal Rage, geode_dmg in [1251, 1280] (9 x [139, 142.2]), barrier still 1; eleven_hits (2nd charge of 503630, 11 strikes in 3.3 s < 10 s): exactly 10 geodes, 500 internal Rage, geode_dmg in [1390, 1422], barrier 0 (consumed on 10th strike, 11th launches nothing). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 503630 720 casts (15 logs), 804002 6030 SPELL_DAMAGE (13 logs, mean 1198.0), 804099 40278 SPELL_ENERGIZE (100 logs); coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 503630,
+      "name": "Rock Barrier (Geode 804002 Physical damage at base stats: [139, 142])",
+      "kind": "metric_delta",
+      "variant": "geode_base",
+      "label_suffix": "geode_base",
+      "quote": "launches a Geode at the enemy.@s:804002:0@",
+      "trigger_spell": 804002,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804002,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Geode 804002 lands once on dummy (0 in uncast control)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 141,
+      "after_at_least": 139,
+      "after_at_most": 142,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804002 Geode Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Physical (SchoolMask 1, DmgClass 1 Magic), BasePoints 172 + DieSides 2 -> 173..174 (Spell.dbc); AscensionScalingBase.cpp:15 level-60 scalingbp 0.987431 with SpellInfo::CalcValue int32 truncation -> 170..171; spell_bonus_data (rev_1789898501007536500.sql) direct_bonus 0.349, ap_bonus 0.085. At reference SP=0, AP=126: raw (170..171 + 10.71) = 180.71..181.71 * 0.85 (class tuning aura 887019, AscensionClassTuning.h:40) = 153.60..154.45; min_level_armor: true (CoAGameplayTest.cpp:3746-3752) fixes dummy 36 (minlevel 11, unit_class 1, creature_classlevelstats.sql:93) deterministically to 528 armor (kept = 5500 / (5500 + 528) = 0.912409) -> 140.15..140.92 (140) -> band [139, 142] (midpoint 141; excludes 0, unscaled, and doubled; fixture 984954 prevents spell crits). Paired with geode_sp, geode_ap, and charges_geode_rage. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 804002 6030 SPELL_DAMAGE in 13 logs (mean 1198.0); coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 503630,
+      "name": "Rock Barrier (Geode 804002 Physical damage scales with +10000 SP * 0.349: [2830, 2850])",
+      "kind": "metric_delta",
+      "variant": "geode_sp",
+      "label_suffix": "geode_sp",
+      "quote": "launches a Geode at the enemy.@s:804002:0@",
+      "trigger_spell": 804002,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "player_spell_power": 10000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804002,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Geode 804002 lands once on dummy at +10000 SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2840,
+      "after_at_least": 2830,
+      "after_at_most": 2850,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SP scaling arm for Geode 804002 (spell_bonus_data direct_bonus 0.349, rev_1789898501007536500.sql) at player_spell_power +10000, AP=126: raw (170..171 int32-truncated + 3490 + 10.71) = 3670.71..3671.71 * 0.85 (class tuning 887019) = 3120.10..3120.95 * deterministic dummy 36 armor 528 (min_level_armor: true, CoAGameplayTest.cpp:3746-3752, kept 0.912409) = 2846.70..2847.48 (2846..2847) -> band [2830, 2850] (midpoint 2840; excludes base [139, 142], +-10%, and doubled). Paired with geode_base and geode_ap. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): see geode_base."
+    },
+    {
+      "spell": 503630,
+      "name": "Rock Barrier (Geode 804002 Physical damage scales with +20000 AP * 0.085: [1450, 1462])",
+      "kind": "metric_delta",
+      "variant": "geode_ap",
+      "label_suffix": "geode_ap",
+      "quote": "launches a Geode at the enemy.@s:804002:0@",
+      "trigger_spell": 804002,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804002,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Geode 804002 lands once on dummy at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1455,
+      "after_at_least": 1450,
+      "after_at_most": 1462,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm for Geode 804002 (spell_bonus_data ap_bonus 0.085, rev_1789898501007536500.sql) at player_attack_power +20000 (total AP 20126, SP=0): raw (170..171 int32-truncated + 1710.71) = 1880.71..1881.71 * 0.85 (class tuning 887019) = 1598.60..1599.45 * deterministic dummy 36 armor 528 (min_level_armor: true, CoAGameplayTest.cpp:3746-3752, kept 0.912409) = 1458.52..1459.29 (1458..1459) -> band [1450, 1462] (midpoint 1455; excludes base [139, 142], +-10%, and doubled). Paired with geode_base and geode_sp. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): see geode_base."
+    },
+    {
+      "spell": 560298,
+      "name": "Earthmother's Protection (Hand of the Earthmother 502808 Rage cost -50%: 350 -> 175 while Rock Barrier active)",
+      "kind": "cost_gate",
+      "quote": "While your Rock Barrier is active, the Rage cost of Hand of the Earthmother is reduced by $s1%.",
+      "gated_spell": 502808,
+      "resource": "power",
+      "reduction": 175,
+      "target": "ally",
+      "setup_casts": [
+        [
+          503630,
+          "caster"
+        ]
+      ],
+      "restore_charges": true,
+      "aura_duration_ms": 10000,
+      "observe_source": "560298 + aura_ascension_earthmother_protection_link (AscensionPrimalistBarrier.cpp:20-62) and primalist_barrier_metadata (AscensionPrimalistBarrier.cpp:80-97; rev_1789885430697069400.sql) apply 504853 (Effect[2] aura 108 SPELLMOD_COST -50% on Hand of the Earthmother 502808, base 350 internal Rage -> 175) while Rock Barrier 503630 (DurationIndex 1 = 10000 ms) is active and remove 504853 when 503630 ends. Arms: without (refused SPELL_FAILED_NO_POWER at 175 Rage), with (succeeds at 175 Rage), beyond (refused at 174 Rage), held (succeeds near end of 10000 ms Rock Barrier), expired (refused after 503630 expires and removes 504853). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 560298 0 events (passive), 504853 683 APPLIED / 686 REMOVED in 15 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 680406,
+      "name": "Call of the Mountain (reaching 5 stacks of Earth's Rage 806068 grants 680472; 4 stacks does not)",
+      "kind": "metric_delta",
+      "variant": "grant_at_five",
+      "label_suffix": "grant_at_five",
+      "quote": "Reaching 5 stacks of Earth's Rage now grants Call of the Mountain.",
+      "trigger_spell": 806068,
+      "gate_spell": 680406,
+      "target": "caster",
+      "measure_actor": "caster",
+      "setup_casts": [
+        806068,
+        806068,
+        806068,
+        806068
+      ],
+      "setup_wait_ms": 100,
+      "after_setup_stacks": [
+        {
+          "spell": 806068,
+          "actor": "caster",
+          "stacks": 4
+        }
+      ],
+      "after_setup_reads": [
+        {
+          "spell": 680472,
+          "expected": 0
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 680472
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 300,
+      "expire_ms": 9000,
+      "ended_read": {
+        "unlearn": [
+          680406
+        ],
+        "wait_ms": 9000,
+        "duration_ms": 8000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "aura_ascension_mountain_threshold (AscensionPrimalistMountain.cpp:46-81) on 806068 grants 680472 when 806068 reaches 5 stacks (with 680406 learned at level >= 40) and removes 680472 when 806068 ends. Four setup casts establish 4 stacks of 806068 (after_setup_stacks == 4) with 680472 still absent (after_setup_reads == 0 in both phases); 5th cast grants 680472 (0 before, 1 after), and ended_read confirms 680472 is removed after 806068's 8000 ms duration expires (9000 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680406 0 events (passive), 680472 329 APPLIED / 329 REMOVED in 9 logs; coabuildhub/bindmysoul match."
+    },
+    {
+      "spell": 680406,
+      "name": "Call of the Mountain (680472 increases parry chance by 5%: 5% -> 10%)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "grants Call of the Mountain.@s:680472:0@",
+      "trigger_spell": 806068,
+      "gate_spell": 680406,
+      "learn": [
+        3127
+      ],
+      "target": "caster",
+      "measure_actor": "caster",
+      "setup_casts": [
+        806068,
+        806068,
+        806068,
+        806068
+      ],
+      "setup_wait_ms": 100,
+      "after_setup_stacks": [
+        {
+          "spell": 806068,
+          "actor": "caster",
+          "stacks": 4
+        }
+      ],
+      "after_setup_reads": [
+        {
+          "spell": 680472,
+          "expected": 0
+        }
+      ],
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 10,
+      "expected_gain": 5,
+      "tolerance": 0.05,
+      "wait_ms": 300,
+      "expire_ms": 9000,
+      "ended_read": {
+        "unlearn": [
+          680406
+        ],
+        "wait_ms": 9000,
+        "duration_ms": 8000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 5% (Spell.dbc 680472 Effect[0] aura 47 SPELL_AURA_MOD_PARRY_PERCENT, BasePoints 4 + DieSides 1 = +5%; StatSystem.cpp:935-955). Precondition fixture learn=[3127] (Parry passive) enables CanParry() in both phases (5.0% base) so 680472's exact +5% gain is isolated (5.0 -> 10.0, expected_gain 5, tolerance 0.05 excludes 0, +-10% [+4.5, +5.5], and doubled +10). Ended_read confirms return to 5.0% after 806068 expires (9000 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680472 329 APPLIED / 329 REMOVED in 9 logs; coabuildhub/bindmysoul match 5% parry."
+    },
+    {
+      "spell": 680406,
+      "name": "Call of the Mountain (680472 reduces damage taken by 5%: 0.95x)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "judge": "damage_ratio",
+      "expected": 0.95,
+      "quote": "grants Call of the Mountain.@s:680472:0@",
+      "strike_spell": 41394,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 50,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            680406
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 680472,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            680406
+          ],
+          "opening_casts": [
+            [
+              806068,
+              "caster"
+            ],
+            [
+              806068,
+              "caster"
+            ],
+            [
+              806068,
+              "caster"
+            ],
+            [
+              806068,
+              "caster"
+            ],
+            [
+              806068,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 100,
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 680472,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s2 = -5% (Spell.dbc 680472 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127 all schools, BasePoints -6 + DieSides 1 = -5%). Striker casts Light of the Naaru 41394 (fixed 1100 Holy, striker_spell_hit true): control has 680472 == 0 (1100 damage); treatment learns 680406 and casts 5x 806068 (reaching 5 stacks -> 680472 == 1; 10 trials finish in 3.6 s < 8 s duration) -> 1045 damage (ratio 0.9500, excludes 1.00 and 0.90). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680472 329 APPLIED / 329 REMOVED in 9 logs; coabuildhub/bindmysoul match 5% damage taken reduction."
+    },
+    {
+      "spell": 680406,
+      "name": "Call of the Mountain (680472 increases damage dealt by 5%: 1.05x on Mountain Hammer 681424)",
+      "kind": "hit_ratio",
+      "variant": "damage_dealt",
+      "label_suffix": "damage_dealt",
+      "quote": "grants Call of the Mountain.@s:680472:0@",
+      "expected": 1.05,
+      "observe_spell": 681424,
+      "cast_power": 1000,
+      "critical": false,
+      "trials": 20,
+      "warmup": [
+        806068,
+        806068,
+        806068,
+        806068
+      ],
+      "control": {
+        "auras": [
+          [
+            984954,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680406
+        ],
+        "auras": [
+          [
+            984954,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 806068,
+            "target": "caster"
+          }
+        ]
+      },
+      "observe_source": "$s3 = +5% (Spell.dbc 680472 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 all schools, BasePoints 4 + DieSides 1 = +5%). Observed on zero-variance Mountain Hammer R5 681424 (BasePoints 688, DieSides 1, non-crit; fixture 984954 prevents spell crits on both arms so all 20/20 trials land cleanly): control warms up 4 stacks of 806068 (no 680472; expires after 8 s during the control trials so treatment starts from 0 stacks); treatment learns 680406, warms up 4 stacks, and casts 806068 before each trial (5th stack grants 680472 and keeps 806068 refreshed at 5 stacks across all 20 trials). Expected ratio 1.05 (excludes 1.00 and 1.10). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680472 329 APPLIED / 329 REMOVED in 9 logs; older coabuildhub/bindmysoul snapshot omits $s3% damage dealt (installed Spell.dbc governs)."
+    },
+    {
+      "spell": 680421,
+      "name": "Earthen Avatar (increases damage dealt by 15%: 1.15x on Mountain Hammer 681424)",
+      "kind": "hit_ratio",
+      "variant": "damage_dealt",
+      "label_suffix": "damage_dealt",
+      "quote": "Become an avatar of the earth, increasing your damage dealt and reducing your damage taken by $s1%,",
+      "expected": 1.15,
+      "observe_spell": 681424,
+      "cast_power": 1000,
+      "critical": false,
+      "trials": 20,
+      "control": {
+        "auras": [
+          [
+            984954,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            984954,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 680421,
+            "target": "caster",
+            "power": 2000
+          }
+        ]
+      },
+      "observe_source": "$s1 = +15% (Spell.dbc 680421 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 all schools, BasePoints 14 + DieSides 1 = +15%). Observed on zero-variance Mountain Hammer R5 681424 (non-crit, 1000 Rage; fixture 984954 prevents spell crits on both arms so all 20/20 trials land cleanly): control casts without 680421; treatment refills mana via fixture power: 2000 and casts 680421 (Spell.dbc ManaCost = 0, ManaCostPercentage = 25 -> 25% base mana) before each trial. Expected ratio 1.15 (excludes 1.00 and 1.30). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680421 444 APPLIED / 445 REMOVED in 10 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 680421,
+      "name": "Earthen Avatar (reduces damage taken by 15%: 0.85x, patched from raw DBC -20%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "judge": "damage_ratio",
+      "expected": 0.85,
+      "quote": "and reducing your damage taken by $s1%",
+      "strike_spell": 41394,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "cast_power": 2000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 50,
+      "arms": [
+        {
+          "name": "control",
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 680421,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "opening_casts": [
+            [
+              680421,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 680421,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s1 = 15% (tooltip uses single $s1% for both damage dealt and taken; raw Spell.dbc 680421 Effect[2] aura 87 has BasePoints -21 = -20%, which primalist_avatar_metadata::OnLoadSpellCustomAttr in AscensionPrimalistMountainAvatar.cpp:117-118 patches to BasePoints = -16 = -15% at load to match tooltip). Striker casts Light of the Naaru 41394 (fixed 1100 Holy, striker_spell_hit true): control takes 1100; treatment casts 680421 (lasts 20 s > 3.5 s for 10 trials) and takes 935 -> ratio 0.8500 (excludes 1.00, raw DBC 0.80, and doubled 0.70). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680421 444 APPLIED / 445 REMOVED in 10 logs; coabuildhub/bindmysoul match 15%."
+    },
+    {
+      "spell": 680421,
+      "name": "Earthen Avatar (increases melee haste by 20%: MH 2400 -> 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "and increasing your melee haste by $s2%",
+      "trigger_spell": 680421,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2400,
+      "expected": 2000,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = +20% (Spell.dbc 680421 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 19 + DieSides 1 = +20%; SpellAuraEffects.cpp:5115-5132). Mountain King set (dual 2028 Hammer, base MH speed 2400 ms): uncast control reads 2400 ms; after casting 680421 reads 2400 / 1.20 = 2000 ms (tolerance 2 excludes 2400, +-10% of -400 ms [2040, 1960], and doubled 1714 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680421 444 APPLIED / 445 REMOVED in 10 logs; coabuildhub/bindmysoul match 20% melee haste."
+    },
+    {
+      "spell": 680421,
+      "name": "Earthen Avatar (lasts $d = 20000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 680421,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680421
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 19000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          18800,
+          19300
+        ],
+        "expired": [
+          20700,
+          21300
+        ]
+      },
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 20000 ms (Spell.dbc 680421 DurationIndex 18 = 20000 ms). Uncast control reads 0; after casting 680421, aura 680421 is present (1) in game_time after [18800, 19300] ms (excludes -10% at 18000 ms) and absent (0) in expired [20700, 21300] ms (excludes +10% at 22000 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680421 444 APPLIED / 445 REMOVED in 10 logs; coabuildhub/bindmysoul match 20 sec."
+    },
+    {
+      "spell": 680421,
+      "name": "Earthen Avatar (immune to stuns, roots, and snares via companion aura 680427 for the duration)",
+      "kind": "immunity",
+      "quote": "Immune to stuns, roots, and snares for the duration.",
+      "aura": 680427,
+      "target": "caster",
+      "effects": [
+        {
+          "spell": 2880,
+          "words": "stuns"
+        },
+        {
+          "spell": 47021,
+          "words": "roots"
+        },
+        {
+          "spell": 38767,
+          "words": "snares"
+        }
+      ],
+      "observe_source": "aura_ascension_earthen_avatar (AscensionPrimalistMountainAvatar.cpp:82-96) adds companion aura 680427 (SetMaxDuration(-1)/SetDuration(-1) while 680421 is active, removed when 680421 ends): 680427 Effect[0] aura 77 MECHANIC_IMMUNITY MiscValue 11 (MECHANIC_SNARE), Effect[1] MiscValue 12 (MECHANIC_STUN), Effect[2] MiscValue 7 (MECHANIC_ROOT; Spell.dbc). Fixtures: Stun 2880 (Mech 12), Net 47021 (Mech 7), Daze 38767 (Mech 11) all land before 680421, are blocked on 3 dummy casts while 680421/680427 are active, and land again after 680421 expires at 20000 ms (confirming 680427 is removed). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680421 444 APPLIED / 445 REMOVED in 10 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 680421,
+      "name": "Earthen Avatar (usable while stunned)",
+      "kind": "cast_state",
+      "quote": "Usable while stunned.",
+      "state_aura": 56,
+      "control_spell": 800094,
+      "blocked_result": 108,
+      "observe_source": "Spell.dbc 680421 AttributesEx5 = 8 (SPELL_ATTR5_ALLOW_WHILE_STUNNED, 0x00000008, SharedDefines.h:645, Spell.cpp:7149). Under Stun 56 (aura 12 SPELL_AURA_MOD_STUN), control spell Bearskin 800094 (AttributesEx5 = 0) is refused with SPELL_FAILED_STUNNED (108), while Earthen Avatar 680421 succeeds cleanly. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680421 444 APPLIED / 445 REMOVED in 10 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 706201,
+      "name": "Stonefaced (casting Seismic Spike 582532 grants 2 stacks of Earth's Rage 806068)",
+      "kind": "metric_delta",
+      "variant": "seismic_spike_grant",
+      "label_suffix": "seismic_spike_grant",
+      "quote": "Casting Seismic abilities now also grants 2 stacks of Earth's Rage.",
+      "trigger_spell": 582532,
+      "gate_spell": 706201,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "706201 spell_proc (rev_1789918807547402200.sql, Chance=100, SpellPhaseMask=4 CAST, matching Seismic Spike 582532 / Seismic Wave 572878 / Seismic Tremor 681114 / Seismic Crash 503264 / Seismic Smash 300693) triggers 573215 Effect[0] (175 MODIFY_AURA_STACKS MiscValue 2 -> +2 stacks of Earth's Rage 806068; Spell.dbc). Before phase (without 706201) reads 0 stacks; after phase reads 2 stacks (tolerance 0; paired with seismic_wave_grant). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 706201/573215 0 events (passive/hidden), 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul match (older 2% haste vs installed Spell.dbc 3%)."
+    },
+    {
+      "spell": 706201,
+      "name": "Stonefaced (casting Seismic Wave 572878 grants 2 stacks of Earth's Rage 806068)",
+      "kind": "metric_delta",
+      "variant": "seismic_wave_grant",
+      "label_suffix": "seismic_wave_grant",
+      "quote": "Casting Seismic abilities now also grants 2 stacks of Earth's Rage.",
+      "trigger_spell": 572878,
+      "gate_spell": 706201,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "Second Seismic family member for 706201 (rev_1789918807547402200.sql): casting Seismic Wave R7 572878 (PowerType 1 Rage, ManaCost 400, cast_power 1000) grants 0 stacks before learning 706201 and 2 stacks of Earth's Rage 806068 after learning 706201 (tolerance 0; paired with seismic_spike_grant). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): see seismic_spike_grant."
+    },
+    {
+      "spell": 706201,
+      "name": "Stonefaced (2 stacks of Earth's Rage 806068 increase movement speed by 8%: 1.0 -> 1.08)",
+      "kind": "metric_delta",
+      "variant": "move_speed",
+      "label_suffix": "move_speed",
+      "quote": "grants 2 stacks of Earth's Rage.@s:806068:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 706201,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.08,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "ended_read": {
+        "unlearn": [
+          706201
+        ],
+        "wait_ms": 9000,
+        "duration_ms": 8000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "${$m1}% = 4% per stack (Spell.dbc 806068 Effect[0] aura 31 +4%); casting Seismic Spike 582532 with 706201 grants 2 stacks -> +8% run_speed_rate (1.0 -> 1.08, tolerance 0.001 excludes 1.00, 1 stack 1.04, +-10% [1.072, 1.088], and doubled 1.16); ended_read confirms return to 1.0 after 9000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul match 4%/stack."
+    },
+    {
+      "spell": 706201,
+      "name": "Stonefaced (2 stacks of Earth's Rage 806068 increase haste by 6%: War Maul 3300 -> 3113.2 ms)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "grants 2 stacks of Earth's Rage.@s:806068:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 706201,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3300,
+      "expected": 3113.2075,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "ended_read": {
+        "unlearn": [
+          706201
+        ],
+        "wait_ms": 9000,
+        "duration_ms": 8000
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "${$m2}% = 3% per stack (Spell.dbc 806068 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE +3%; modifies melee haste only while 806068's tooltip says bare 'haste', so this entry is kept unlinked from primalist_clauses.json pending owner ruling Q-pr-h4-1 per Mentor Decision D-8). Default Wildwalker set (2533 War Maul, base MH speed 3300 ms): 2 stacks via 582532 + 706201 give +6% melee haste -> 3300 / 1.06 = 3113.2075 ms (tolerance 2 excludes 3300, 1 stack 3203.9 ms, +-10% of -186.8 ms [3131.9, 3094.5], and doubled 2946.4 ms); ended_read confirms return to 3300 ms after 9000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul carry older 2% vs installed Spell.dbc 3%."
+    },
+    {
+      "spell": 706201,
+      "name": "Stonefaced (Earth's Rage 806068 lasts $d = 8000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "grants 2 stacks of Earth's Rage.@s:806068:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 706201,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7550,
+      "expiry_wait_ms": 950,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7400,
+          7700
+        ],
+        "expired": [
+          8350,
+          8650
+        ]
+      },
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 8000 ms (Spell.dbc 806068 DurationIndex 31 = 8000 ms). Under gate_timing: 'start', trigger_only_after: true, 706201 is already learned at start and the before phase reads 0 with Seismic Spike 582532 uncast (unlearned gating is proved by seismic_spike_grant and seismic_wave_grant); after casting 582532, 806068 is present (1) in game_time after [7400, 7700] ms (excludes -10% at 7200 ms) and absent (0) in expired [8350, 8650] ms (excludes +10% at 8800 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul match 8 sec."
+    },
+    {
+      "spell": 706201,
+      "name": "Stonefaced (Earth's Rage 806068 caps at $u = 5 stacks across 3 Seismic Spike casts)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "grants 2 stacks of Earth's Rage.@s:806068:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 706201,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        582532,
+        582532
+      ],
+      "setup_wait_ms": 1400,
+      "trigger_reset_after_setup": true,
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "$u = 5 (Spell.dbc 806068 StackAmount 5). Two setup casts + 1 trigger cast of Seismic Spike 582532 (1400 ms spacing, reset_cooldown before each cast, 2000 mana fixture) attempt 3 x 2 = 6 stacks through 706201: before phase reads 0; after phase caps at exactly 5 stacks (tolerance 0; excludes 4 and 6). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 1965 APPLIED_DOSE in 28 logs; coabuildhub/bindmysoul match 5 stacks."
+    },
+    {
+      "spell": 706201,
+      "name": "Stonefaced (defect #11: casting Seismic Spike 582532 without Call of the Mountain 680406 must not grant 680472)",
+      "kind": "metric_delta",
+      "variant": "no_call_of_mountain_leak",
+      "label_suffix": "no_call_of_mountain_leak",
+      "quote": "Casting Seismic abilities now also grants 2 stacks of Earth's Rage.",
+      "trigger_spell": 582532,
+      "gate_spell": 706201,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 806068
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Positive witness confirming Stonefaced 706201 actually procced and granted 2 stacks of Earth's Rage 806068 on Seismic Spike 582532."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 680472
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "Confirmed Server Defect #11 (Mentor Decision D-8; intentionally unlinked in primalist_clauses.json): 706201 spell_proc triggers 573215, whose Effect[0] (175 MODIFY_AURA_STACKS) grants 2 stacks of Earth's Rage 806068 while Effect[1] (EffectAscensionTriggerSpellDelayed, SpellEffects.cpp:1076-1116, 100 ms delay) unconditionally casts Call of the Mountain 680472 even at 2 stacks and without 680406 learned, because mountain_talent_metadata::OnLoadSpellCustomAttr (AscensionPrimalistMountain.cpp:88-92) zeroes only 806068 Effect[2] and leaves 573215 Effect[1] active. Read at wait_ms 500 (>= 300 ms past the 100 ms delayed trigger) with 680406 unlearned: ally_arm confirms aura_stacks(806068) == 0 before and 2 after; main metric expects aura(680472) == 0 in both phases (reproducibly triggers alert with 680472 == 1 until fixed). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680472 329 APPLIED / 329 REMOVED in 9 logs; 706201 tooltip claims only 2 stacks of Earth's Rage."
+    },
+    {
+      "spell": 707616,
+      "name": "Mountain Avatar (Geode Barrage 502776 damage triggers Earthen Avatar 680421)",
+      "kind": "metric_delta",
+      "variant": "geode_barrage_grant",
+      "label_suffix": "geode_barrage_grant",
+      "quote": "Damage dealt by Geode Barrage or Geodes now has a $h% chance to grant you Earthen Avatar",
+      "trigger_spell": 502776,
+      "gate_spell": 707616,
+      "forced_roll": {
+        "talent": 707616,
+        "forced_percent": 10000
+      },
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 680421
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "aura_ascension_mountain_avatar (AscensionPrimalistMountainAvatar.cpp:21-68; spell_proc rev_1789949665753906300.sql Chance=5, DisableEffectsMask=2, SpellFamilyFlags matching Geode Barrage tick 803138 and Geode 804002): proves the Geode Barrage 502776 (2500 ms cast + 1000 ms periodic trigger of 803138; read at wait_ms 4000) trigger path with forced_roll {talent: 707616, forced_percent: 10000} (5% * 101 = 505% >= 100% deterministic proc; SPELLMOD_CHANCE_OF_SUCCESS mutant removed at end). Before phase reads 0; after phase reads 1 (paired with 707616 proc_rate on Geode 804002). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 707616 0 events (passive), 680421 444 APPLIED / 445 REMOVED (10 logs), 803138 16671 hits; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 707616,
+      "name": "Mountain Avatar (granted Earthen Avatar 680421 lasts 5 sec)",
+      "kind": "metric_delta",
+      "variant": "grant_5s",
+      "label_suffix": "grant_5s",
+      "quote": "for 5 sec.",
+      "trigger_spell": 804002,
+      "gate_spell": 707616,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "forced_roll": {
+        "talent": 707616,
+        "forced_percent": 10000
+      },
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680421
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4800,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4700,
+          4950
+        ],
+        "expired": [
+          5250,
+          5550
+        ]
+      },
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "observe_source": "aura_ascension_mountain_avatar::Proc (AscensionPrimalistMountainAvatar.cpp:37-60; else branch :47-59) casts EarthenAvatar 680421 and calls SetMaxDuration(5000)/SetDuration(5000) when 680421 is not yet active. Under gate_timing: 'start', trigger_only_after: true, 707616 is already learned at start and the before phase reads 0 with Geode 804002 uncast (unlearned gating is proved by 707616 proc_rate and geode_barrage_grant). Single Geode 804002 (Speed 30 yd/s, clamped to min dist 5.0 yd in Spell.cpp:2484-2488 -> floor(5 / 30 * 1000) = 166 ms flight delay) with forced_roll {talent: 707616, forced_percent: 10000} (5% * 101 = 505% >= 100%) grants 680421 at t=166 ms -> expires at t=5166 ms: present (1) in game_time after [4700, 4950] ms (strictly excludes -10% at 4666 ms) and absent (0) in expired [5250, 5550] ms (strictly excludes +10% at 5666 ms and full 20000 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680421 444 APPLIED / 445 REMOVED in 10 logs; coabuildhub/bindmysoul match 5 sec."
+    },
+    {
+      "spell": 707616,
+      "name": "Mountain Avatar (extends already-active Earthen Avatar 680421 duration by 5 sec: 20s -> 25s)",
+      "kind": "metric_delta",
+      "variant": "extend_5s",
+      "label_suffix": "extend_5s",
+      "quote": "If Earthen Avatar is already active triggering this effect will instead extend the duration by 5 sec.",
+      "trigger_spell": 804002,
+      "gate_spell": 707616,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "forced_roll": {
+        "talent": 707616,
+        "forced_percent": 10000
+      },
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        680421
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2000,
+      "after_setup_reads": [
+        {
+          "spell": 680421,
+          "expected": 1
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804002,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Geode 804002 actually lands on dummy during Earthen Avatar."
+          }
+        ]
+      },
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 680421
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 22700,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          22550,
+          22850
+        ],
+        "expired": [
+          23150,
+          23450
+        ]
+      },
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "aura_ascension_mountain_avatar::Proc (AscensionPrimalistMountainAvatar.cpp:37-60; if branch :41-46): when EarthenAvatar 680421 is already active, calls SetDuration(GetDuration() + 5000) (raising max duration if needed). Under gate_timing: 'start', trigger_only_after: true, 707616 is already learned at start and the before phase reads 0 with 680421 and 804002 uncast (unlearned 680421+804002 control is proved by extend_5s_control). Setup casts 680421 (20000 ms) at t=0, waits setup_wait_ms 2000 ms (after_setup_reads confirms 680421 == 1, 18000 ms remaining, distinct from 5000 ms), then casts Geode 804002 (166 ms flight delay under Spell.cpp:2484-2488; ally_arm confirms spell_damage_count == 1). Measured from trigger_spell 804002 with forced_roll {talent: 707616, forced_percent: 10000}: after phase extends 680421 by +5000 ms to +23000 ms -> present (1) in game_time after [22550, 22850] ms (excludes no-op 18000, plain refresh 20000, and -10% of +5s at 22500 ms) and absent (0) in expired [23150, 23450] ms (excludes +10% of +5s at 23500 ms and double 28000 ms). Paired with extend_5s_control. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680421 444 APPLIED / 445 REMOVED in 10 logs; coabuildhub/bindmysoul match verbatim."
+    },
+    {
+      "spell": 707616,
+      "name": "Mountain Avatar (unlearned vs learned control: active Earthen Avatar 680421 + Geode 804002 extends only with 707616)",
+      "kind": "metric_delta",
+      "variant": "extend_5s_control",
+      "label_suffix": "extend_5s_control",
+      "quote": "If Earthen Avatar is already active triggering this effect will instead extend the duration by 5 sec.",
+      "trigger_spell": 804002,
+      "gate_spell": 707616,
+      "gate_timing": "between",
+      "forced_roll": {
+        "talent": 707616,
+        "forced_percent": 10000
+      },
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        680421
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2000,
+      "after_setup_reads": [
+        {
+          "spell": 680421,
+          "expected": 1
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804002,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Geode 804002 lands on dummy during Earthen Avatar in both phases (cumulative 1 before, 2 after)."
+          }
+        ]
+      },
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 680421
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 22700,
+      "game_time": {
+        "after": [
+          22550,
+          22850
+        ]
+      },
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "Unlearned vs learned control companion for 707616 extend_5s (aura_ascension_mountain_avatar::Proc, AscensionPrimalistMountainAvatar.cpp:37-60; if branch :41-46): both phases cast EarthenAvatar 680421 (20000 ms), wait setup_wait_ms 2000 ms (after_setup_reads confirms 680421 == 1), cast Geode 804002 (166 ms flight delay under Spell.cpp:2484-2488; ally_arm confirms cumulative spell_damage_count == 1 before and 2 after), and read aura(680421) at wait_ms 22700 (game_time after [22550, 22850] ms). Before learning 707616, 680421 expires at +18000 ms and reads 0; after learning 707616 (forced_roll 10000%), 680421 is extended by +5000 ms to +23000 ms and reads 1. Paired with extend_5s (upper/lower expiry bracket). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 680421 444 APPLIED / 445 REMOVED in 10 logs; coabuildhub/bindmysoul match verbatim."
     }
   ],
   "player_observations": [],
