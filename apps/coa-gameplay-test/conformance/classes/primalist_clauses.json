@@ -753,19 +753,24 @@
       {
         "claim": "preventing any spell in that school from being cast for $d",
         "labels": [
-          "500615 aura_duration_ms #0"
+          "500615 behaviour_expiry lockout"
         ]
       },
       {
         "claim": "Cave in your target, interrupting spellcasting",
-        "labels": []
+        "labels": [
+          "500615 behaviour_metric_delta interrupt_stops_cast"
+        ]
       }
     ]
   },
   {
     "spell": 500615,
     "clause": "Successfully interrupting a target generates 1 stack of Earthshaping.",
-    "labels": [],
+    "labels": [
+      "500615 behaviour_metric_delta interrupt_earthshaping",
+      "500615 behaviour_metric_delta non_interrupt_no_earthshaping"
+    ],
     "kind": "claim"
   },
   {
@@ -1636,7 +1641,7 @@
   },
   {
     "spell": 504446,
-    "clause": "With every strike, the Earthmother\u2019s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+    "clause": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
     "labels": [
       "504446 effect_value e0 #0"
     ],
@@ -2027,7 +2032,8 @@
     "spell": 537212,
     "clause": "Your Seismic Grasp now roots enemies for $537216d.",
     "labels": [
-      "537212 spell_duration 537216 #0"
+      "537212 behaviour_metric_delta root_held",
+      "537212 behaviour_metric_delta root_expiry"
     ],
     "kind": "claim"
   },
@@ -2377,7 +2383,9 @@
     "spell": 560157,
     "clause": "Attacks which would otherwise kill you now instead reform you in stone, healing for $560179s1% maximum health",
     "labels": [
-      "560157 effect_value 560179e0 #0"
+      "560157 behaviour_metric_delta cheat_control",
+      "560157 behaviour_metric_delta cheat_survives",
+      "560157 behaviour_metric_delta cheat_heal"
     ],
     "kind": "claim"
   },
@@ -2389,13 +2397,14 @@
       {
         "claim": "and reducing your Physical damage taken by $560179s2%",
         "labels": [
-          "560157 effect_value 560179e1 #1"
+          "560157 behaviour_hit_ratio physical_dr",
+          "560157 behaviour_hit_ratio magic_unchanged"
         ]
       },
       {
         "claim": "for $560179d",
         "labels": [
-          "560157 spell_duration 560179 #2"
+          "560157 behaviour_metric_delta proc_duration"
         ]
       }
     ]
@@ -2403,7 +2412,10 @@
   {
     "spell": 560157,
     "clause": "Can only occur once every 2 min.",
-    "labels": [],
+    "labels": [
+      "560157 behaviour_metric_delta icd_held",
+      "560157 behaviour_metric_delta icd_reopen"
+    ],
     "kind": "claim"
   },
   {
@@ -2692,14 +2704,18 @@
     "spell": 561037,
     "clause": "At the end of the duration of Earth's Embrace, you now disorient all nearby enemies for $706200d.",
     "labels": [
-      "561037 spell_duration 706200 #0"
+      "561037 behaviour_metric_delta disorient_on_expiry",
+      "561037 behaviour_metric_delta disorient_expiry",
+      "561037 behaviour_metric_delta disorient_not_early"
     ],
     "kind": "claim"
   },
   {
     "spell": 561037,
     "clause": "Damage dealt will end the effect.",
-    "labels": [],
+    "labels": [
+      "561037 behaviour_metric_delta damage_breaks"
+    ],
     "kind": "claim"
   },
   {
@@ -5230,12 +5246,15 @@
       {
         "claim": "Summon a stone hand to grip the target, incapacitating them for $d",
         "labels": [
-          "800145 aura_duration_ms #0"
+          "800145 behaviour_metric_delta pve_lasts",
+          "800145 behaviour_metric_delta incapacitates"
         ]
       },
       {
         "claim": "(8 sec vs. players)",
-        "labels": []
+        "labels": [
+          "800145 behaviour_metric_delta pvp_lasts"
+        ]
       }
     ]
   },
@@ -5248,7 +5267,9 @@
   {
     "spell": 800145,
     "clause": "Damage dealt will break the effect.",
-    "labels": [],
+    "labels": [
+      "800145 behaviour_metric_delta damage_breaks"
+    ],
     "kind": "claim"
   },
   {
@@ -6539,14 +6560,20 @@
   {
     "spell": 805919,
     "clause": "Taunts the target to attack you.",
-    "labels": [],
+    "labels": [
+      "805919 aggro_redirect primary after",
+      "805919 aggro_redirect extra1 after"
+    ],
     "kind": "claim"
   },
   {
     "spell": 805919,
     "clause": "If the target is tauntable and not currently targeting you, they become petrified, slowing their next attack by $572908s1%.",
     "labels": [
-      "805919 effect_value 572908e0 #0"
+      "805919 behaviour_metric_delta petrify_slow",
+      "805919 behaviour_metric_delta already_targeting_control",
+      "805919 behaviour_metric_delta untauntable_player_control",
+      "805919 behaviour_metric_delta next_attack_consumes"
     ],
     "kind": "claim"
   },
@@ -6558,12 +6585,22 @@
       {
         "claim": "for $d",
         "labels": [
-          "806143 aura_duration_ms #0"
+          "806143 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Encapsulate your body in amber, becoming immune to all Physical attacks and spells",
-        "labels": []
+        "labels": [
+          "806143 immunity 806143 cast",
+          "806143 immunity 806143 applied",
+          "806143 immunity 38767 without",
+          "806143 immunity 38767 with",
+          "806143 immunity 38767 control",
+          "806143 immunity 35317 without",
+          "806143 immunity 35317 with",
+          "806143 immunity 35317 control",
+          "806143 immunity 806143 expired"
+        ]
       }
     ]
   },
@@ -6575,14 +6612,14 @@
       {
         "claim": "and healing you for ${$m2+0+$SP*.5}",
         "labels": [
-          "806143 effect_value e1 #1",
-          "806143 aura_amount e1 #1"
+          "806143 behaviour_metric_delta heal_base",
+          "806143 behaviour_metric_delta heal_sp_magic_aura"
         ]
       },
       {
         "claim": "every $t2 sec",
         "labels": [
-          "806143 aura_amplitude_ms #2"
+          "806143 behaviour_metric_delta heal_period"
         ]
       },
       {
@@ -6591,7 +6628,10 @@
       },
       {
         "claim": "or act.",
-        "labels": []
+        "labels": [
+          "806143 behaviour_metric_delta no_cast",
+          "806143 behaviour_metric_delta no_attack"
+        ]
       }
     ]
   },
@@ -6602,15 +6642,25 @@
     "claims": [
       {
         "claim": "Usable while stunned.",
-        "labels": []
+        "labels": [
+          "806143 cast_state control",
+          "806143 cast_state state",
+          "806143 cast_state allowed"
+        ]
       },
       {
         "claim": "Usable while feared.",
-        "labels": []
+        "labels": [
+          "806143 behaviour_metric_delta usable_feared",
+          "806143 behaviour_metric_delta feared_control"
+        ]
       },
       {
         "claim": "Usable while polymorphed.",
-        "labels": []
+        "labels": [
+          "806143 behaviour_metric_delta usable_polymorphed",
+          "806143 behaviour_metric_delta polymorphed_control"
+        ]
       }
     ]
   },
@@ -6927,33 +6977,38 @@
       {
         "claim": "and slowing their movement speed by $s1%",
         "labels": [
-          "807432 effect_value e0 #0",
-          "807432 aura_amount e0 #0"
+          "807432 behaviour_metric_delta slow"
         ]
       },
       {
         "claim": "over $d",
         "labels": [
-          "807432 aura_duration_ms #1"
+          "807432 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Form mud and debris beneath an enemy, dismounting them,",
-        "labels": []
+        "labels": [
+          "807432 behaviour_metric_delta dismount"
+        ]
       }
     ]
   },
   {
     "spell": 807432,
     "clause": "$?s92149[\r\n\r\nGenerates 1 Earthshaping.][]",
-    "labels": [],
+    "labels": [
+      "807432 behaviour_metric_delta earthshaping_gain"
+    ],
     "kind": "claim"
   },
   {
     "spell": 807432,
     "clause": "@ext:Shares a cooldown with other Seismic spells.:ext@",
     "labels": [
-      "807432 effect_value #2"
+      "807432 behaviour_metric_delta shared_refusal_spike",
+      "807432 behaviour_metric_delta shared_ready_spike",
+      "807432 behaviour_metric_delta shared_refusal_crash"
     ],
     "kind": "claim"
   },

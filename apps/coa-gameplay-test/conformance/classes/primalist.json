@@ -29678,6 +29678,1938 @@
       "leeway": false,
       "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB), added for a player caster against a non-player target (Spell.cpp:9481-9483)",
       "observe_source": "Tooltip states 'within $500945a1[=8] yds' (500945 EffectRadiusIndex[0] 14 = 8.0 yd). TARGET_UNIT_DEST_AREA_ENEMY (TargetB 16) adds dummy combat reach 1.275 yd with no leeway (Spell.cpp:1396-1405): brackets 8.0 + 1.275 = 9.275 yd around primary dummy (+-0.5 yd). Note: Spell.dbc 802557 Effect[1] carries EffectRadiusIndex[1] 8 (5.0 yd) instead of 14 (8.0 yd), so missing the inside dummy at 8.775 yd alerts as a server/DBC defect. Reference search 2026-11-27: see primary_base."
+    },
+    {
+      "spell": 500615,
+      "name": "Cave In (4 sec school lockout)",
+      "kind": "school_lockout",
+      "variant": "lockout",
+      "label_suffix": "lockout",
+      "quote": "preventing any spell in that school from being cast for $d",
+      "interrupt_spell": 500615,
+      "cast_spell": 500615,
+      "channel_spell": 12051,
+      "observe_source": "500615 Cave In Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST, DurationIndex 35 = 4000 ms ($d, SpellDuration.dbc), instant, Range 30 yd (RangeIndex 4), ManaCostPercentage 18, RecoveryTime 24000 ms, SPELL_ATTR7_NO_ATTACK_MISS (Spell.dbc). Dummy channels Evocation 12051 (Arcane, PreventionType 1, ChannelInterruptFlags 31756, 8 s): Arcane school_prohibited reads 0 before cast (control), 1 before 4000 ms and 0 after 4000 ms (Creature::ProhibitSpellSchool, excluding +-10% on both sides). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 500615; bindmysoul talents.normalized.json and coabuildhub spells_master_index.json entry 500615 match verbatim ('for 4 seconds')."
+    },
+    {
+      "spell": 500615,
+      "name": "Cave In (interrupts enemy spellcasting)",
+      "kind": "metric_delta",
+      "variant": "interrupt_stops_cast",
+      "label_suffix": "interrupt_stops_cast",
+      "quote": "Cave in your target, interrupting spellcasting",
+      "trigger_spell": 500615,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "target_casts_before": [
+        12051
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500615 Cave In Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST (Spell.dbc). Dummy channels Evocation 12051 (8 s) in both phases via target_casts_before: casting reads 1 in uncast control and 0 after real cast of 500615 in treatment (wait_ms 500). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 500615; bindmysoul and coabuildhub 500615 match verbatim."
+    },
+    {
+      "spell": 500615,
+      "name": "Cave In (successful interrupt generates 1 stack of Earthshaping)",
+      "kind": "metric_delta",
+      "variant": "interrupt_earthshaping",
+      "label_suffix": "interrupt_earthshaping",
+      "quote": "Successfully interrupting a target generates 1 stack of Earthshaping.",
+      "trigger_spell": 500615,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "target_casts_before": [
+        12051
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "casting",
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms dummy channels Evocation 12051 in control (casting 1) and is interrupted by Cave In 500615 in treatment (casting 0)."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "HandleAscensionClassMechanics26To32SuccessfulInterrupt (AscensionClassMechanics26To32.cpp:114-134) grants 1 stack of Earthshaping 680441 when Primalist successfully interrupts with Cave In 500615. Dummy channels Evocation 12051 via target_casts_before (confirmed casting 1 -> 0 by ally_arm): caster Earthshaping 680441 aura_stacks moves from 0 (uncast control) to 1 (treatment, excludes 0 and 2). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 500615; bindmysoul and coabuildhub 500615 match verbatim."
+    },
+    {
+      "spell": 500615,
+      "name": "Cave In (control: non-interrupt cast generates 0 Earthshaping)",
+      "kind": "metric_delta",
+      "variant": "non_interrupt_no_earthshaping",
+      "label_suffix": "non_interrupt_no_earthshaping",
+      "quote": "Successfully interrupting a target generates 1 stack of Earthshaping.",
+      "trigger_spell": 500615,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "casting",
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming dummy is not casting in either phase so Cave In 500615 does not trigger an interrupt."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for HandleAscensionClassMechanics26To32SuccessfulInterrupt (AscensionClassMechanics26To32.cpp:114-134): casting Cave In 500615 at an idle non-casting dummy (precondition casting == 0) produces 0 stacks of Earthshaping 680441 (0 before, 0 after), proving the 'Successfully interrupting' gate. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 500615; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 537212,
+      "name": "Spinebreaker (Seismic Grasp roots enemy for 3.5 sec, held at 3300 ms)",
+      "kind": "metric_delta",
+      "variant": "root_held",
+      "label_suffix": "root_held",
+      "quote": "Your Seismic Grasp now roots enemies for $537216d.",
+      "trigger_spell": 807432,
+      "gate_spell": 537212,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 537216,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "537212 spell_proc (rev_1789918808749197600.sql) triggers Spinebreaker root 537216 (DurationIndex 551 = 3500 ms) on Seismic Grasp 807432 hit after 537212 is learned."
+          }
+        ]
+      },
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 11000,
+      "game_time": {
+        "after": [
+          3200,
+          3450
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "537212 Spinebreaker passive Effect[0] SPELL_AURA_PROC_TRIGGER_SPELL -> 537216 (Spell.dbc); spell_proc row rev_1789918808749197600.sql (SpellFamilyName 37, SpellFamilyMask2 262144 matching Seismic Grasp 807432, ProcFlags 65536, SpellPhaseMask 2, HitMask 3, DisableEffectsMask 4, Chance 100). 537216 Effect[0] SPELL_AURA_MOD_ROOT (26), Mechanic 7, DurationIndex 551 = 3500 ms ($537216d; SpellDuration.dbc). Precondition fixture 823764 (target magic resistance -9999) prevents binary Nature resist on trigger cast 807432 (Unit.cpp:2563-2607, 4079-4091). Control (537212 unlearned): Seismic Grasp 807432 leaves dummy rooted 0 and aura 537216 0 (expire_ms 11000 clears 10000 ms Seismic Grasp). Treatment (537212 learned): at wait_ms 3300 (game_time [3200, 3450] ms, strictly above -10% = 3150 ms), dummy rooted reads 1 and aura 537216 reads 1. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 537212/537216 (passive/proc; 807432 1 cast); bindmysoul and coabuildhub 537212 match verbatim ('roots enemies for 3.5 sec.')."
+    },
+    {
+      "spell": 537212,
+      "name": "Spinebreaker (537216 root expires by 3800 ms, bracketing 3500 ms)",
+      "kind": "metric_delta",
+      "variant": "root_expiry",
+      "label_suffix": "root_expiry",
+      "quote": "Your Seismic Grasp now roots enemies for $537216d.",
+      "trigger_spell": 807432,
+      "gate_spell": 537212,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 537216,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expiry_wait_ms": 400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3200,
+          3450
+        ],
+        "expired": [
+          3600,
+          3800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "537216 DurationIndex 551 = 3500 ms ($537216d, SpellDuration.dbc; +-10% bounds 3150 ms and 3850 ms). Precondition fixture 823764 prevents binary Nature resist on trigger cast 807432. With 537212 learned at start and Seismic Grasp 807432 cast in treatment only, 537216 aura on dummy reads 0 before cast, 1 in game_time [3200, 3450] ms (above 3150 ms) and 0 in game_time [3600, 3800] ms (below 3850 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 537212/537216; bindmysoul and coabuildhub match verbatim."
+    },
+    {
+      "spell": 560157,
+      "name": "Earthmother's Blessing (control: lethal strike kills without talent)",
+      "kind": "metric_delta",
+      "variant": "cheat_control",
+      "label_suffix": "cheat_control",
+      "quote": "Attacks which would otherwise kill you now instead reform you in stone, healing for $560179s1% maximum health",
+      "trigger_spell": 800094,
+      "gate_spell": 800094,
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 32247,
+        "health": 100,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "metric": "alive",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "primalist_talent_events::OnDamage (AscensionPrimalistTalents.cpp:63-72): lethal damage (>= current health) while Primalist holds 560157 and has no 560157 cooldown sets damage=0, adds 120000 ms cooldown on 560157, and casts 560179 (Effect[0] SPELL_EFFECT_HEAL_PCT BasePoints 29 + DieSides 1 = 30% max HP, $560179s1). Control arm (560157 never learned; gate_spell is neutral 800094 closing cast attempted after the strike): striker 36 hits caster (100/10000 HP) with 32247 (1000 Physical, lethal) -> alive moves 1 -> 0. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 560157 0 events (passive); 560179 18 SPELL_HEAL (1768-5125, mean 3629) in 6 logs; bindmysoul and coabuildhub 560157 match verbatim."
+    },
+    {
+      "spell": 560157,
+      "name": "Earthmother's Blessing (treatment: caster survives lethal strike)",
+      "kind": "metric_delta",
+      "variant": "cheat_survives",
+      "label_suffix": "cheat_survives",
+      "quote": "Attacks which would otherwise kill you now instead reform you in stone, healing for $560179s1% maximum health",
+      "trigger_spell": 800094,
+      "gate_spell": 560157,
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "strike": {
+        "spell": 32247,
+        "health": 100,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 560179
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms lethal 32247 strike actually landed and triggered 560179 in treatment (0 before, 1 after), ruling out a vacuous alive 1 -> 1 pass."
+          }
+        ]
+      },
+      "metric": "alive",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Treatment survival arm paired with cheat_control (AscensionPrimalistTalents.cpp:63-72): 560157 is learned between phases; the same lethal 32247 strike (1000 Physical at 100/10000 HP) triggers 560179 (ally_arm spell_cast_count 0 -> 1) and leaves caster alive (1 before, 1 after; contrasted against 0 in cheat_control). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 560179 18 SPELL_HEAL in 6 logs; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 560157,
+      "name": "Earthmother's Blessing (treatment: lethal strike heals 30% max health = 3000)",
+      "kind": "metric_delta",
+      "variant": "cheat_heal",
+      "label_suffix": "cheat_heal",
+      "quote": "Attacks which would otherwise kill you now instead reform you in stone, healing for $560179s1% maximum health",
+      "trigger_spell": 800094,
+      "gate_spell": 560157,
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 32247,
+        "health": 100,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560179
+      },
+      "before_expected": 0,
+      "expected": 3000,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560179 Effect[0] 136 SPELL_EFFECT_HEAL_PCT BasePoints 29 + DieSides 1 = 30% max HP ($560179s1, Spell.dbc), triggered by AscensionPrimalistTalents.cpp:71 on lethal 32247 hit at 100/10000 HP (anti-crit aura 984954 active since 560179 lacks SPELL_ATTR2_CANT_CRIT): spell_heal_total of 560179 reads 0 before and 3000 (exact 30% of 10000; excludes 0 and 6000) after. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 560179 18 SPELL_HEAL (1768-5125) in 6 logs; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 560157,
+      "name": "Earthmother's Blessing (560179 reduces Physical damage taken by 70%)",
+      "kind": "taken_hit",
+      "variant": "physical_dr",
+      "label_suffix": "physical_dr",
+      "judge": "damage_ratio",
+      "expected": 0.3,
+      "quote": "and reducing your Physical damage taken by $560179s2%",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "learn": [
+        560179
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 560179,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "casts": [
+            [
+              560179,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "560179 Effect[1] SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (87) MiscValue 1 (SPELL_SCHOOL_MASK_NORMAL / Physical), BasePoints -71 + DieSides 1 = -70% ($560179s2; Spell.dbc). Real cast of 560179 (the proc spell proven cast by AscensionPrimalistTalents.cpp:71 in cheat_heal/proc_duration) on caster reduces taken Physical direct damage from Void Zone 92559 (SchoolMask 1, 1000 base) to 0.30x of control over 10 trials (G-19 band +-0.035 excludes 1.0 0x and 0.0 2x). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 560179 18 applies/removes in 6 logs; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 560157,
+      "name": "Earthmother's Blessing (control: 560179 leaves magic damage taken unchanged)",
+      "kind": "taken_hit",
+      "variant": "magic_unchanged",
+      "label_suffix": "magic_unchanged",
+      "judge": "damage_ratio",
+      "expected": 1.0,
+      "quote": "and reducing your Physical damage taken by $560179s2%",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "learn": [
+        560179
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 560179,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "casts": [
+            [
+              560179,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "School-restriction control for 560179 Effect[1] MiscValue 1 (Physical only; Spell.dbc): under real cast of 560179, Holy damage taken from Light of the Naaru 41394 (SchoolMask 2, 1100 base) stays at 1.0x of control over 10 trials. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 560179 18 applies in 6 logs; bindmysoul/coabuildhub match."
+    },
+    {
+      "spell": 560157,
+      "name": "Earthmother's Blessing (560179 lasts 3 sec after lethal-hit trigger)",
+      "kind": "metric_delta",
+      "variant": "proc_duration",
+      "label_suffix": "proc_duration",
+      "quote": "for $560179d.",
+      "trigger_spell": 800094,
+      "gate_spell": 560157,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 32247,
+        "health": 100,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 100
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560179
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2750,
+      "expiry_wait_ms": 350,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2680,
+          2860
+        ],
+        "expired": [
+          3000,
+          3180
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560179 DurationIndex 27 = 3000 ms ($560179d, SpellDuration.dbc; +-10% bounds 2700 ms and 3300 ms). Lethal 32247 strike (100/10000 HP, strike.wait_ms 100 ms before closing trigger cast stamp) triggers 560179 via AscensionPrimalistTalents.cpp:71: aura 560179 reads 0 before strike, 1 at game_time [2680, 2860] ms (~2780-2960 ms after apply, strictly > 2700 ms) and 0 at game_time [3000, 3180] ms (~3100-3280 ms after apply, strictly < 3300 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 560179 18 applies/removes in 6 logs; bindmysoul and coabuildhub match ('for 3 seconds')."
+    },
+    {
+      "spell": 560157,
+      "name": "Earthmother's Blessing (2 min ICD held before 120 sec)",
+      "kind": "metric_delta",
+      "variant": "icd_held",
+      "label_suffix": "icd_held",
+      "quote": "Can only occur once every 2 min.",
+      "trigger_spell": 800094,
+      "gate_spell": 560157,
+      "gate_timing": "start",
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 32247,
+        "health": 100,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "alive",
+            "fields": {},
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Phase 1 lethal strike was cheated (alive 1) and Phase 2 lethal strike at ~118.8 s actually landed and killed caster while 560157 ICD held (alive 0)."
+          }
+        ]
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 560179
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 118000,
+      "observe_source": "AscensionPrimalistTalents.cpp:67-69 checks !player->HasSpellCooldown(560157) and adds a 120000 ms cooldown (2 min; +-10% bounds 108000 ms and 132000 ms). Phase 1 lethal 32247 strike (100/10000 HP) triggers 560179 (spell_cast_count == 1, alive == 1). After expire_ms 118000 (~118.8 s elapsed, strictly inside [108 s, 120 s)), phase 2 lethal strike lands and kills caster (ally_arm alive 1 -> 0) while spell_cast_count stays 1 (closing 800094 is intentionally refused while dead). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): bindmysoul and coabuildhub match verbatim."
+    },
+    {
+      "spell": 560157,
+      "name": "Earthmother's Blessing (2 min ICD reopens after 120 sec)",
+      "kind": "metric_delta",
+      "variant": "icd_reopen",
+      "label_suffix": "icd_reopen",
+      "quote": "Can only occur once every 2 min.",
+      "trigger_spell": 800094,
+      "gate_spell": 560157,
+      "gate_timing": "start",
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 32247,
+        "health": 100,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "alive",
+            "fields": {},
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms caster survived both lethal strikes (alive 1 -> 1) as 560179 fired twice."
+          }
+        ]
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 560179
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 120500,
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bracket for AscensionPrimalistTalents.cpp:69 120000 ms cooldown (+10% = 132000 ms): phase 1 lethal 32247 strike fires 560179 (count 1, alive 1); after expire_ms 120500 (~121.3 s elapsed, strictly inside (120 s, 132 s]), phase 2 lethal strike fires 560179 a second time (spell_cast_count == 2, alive 1). Paired with icd_held, brackets the 2 min ICD within [118.8 s, 121.3 s]. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): bindmysoul/coabuildhub match."
+    },
+    {
+      "spell": 561037,
+      "name": "Embraced By Earth! (disorients nearby enemies for 6 sec on Earth's Embrace expiry)",
+      "kind": "metric_delta",
+      "variant": "disorient_on_expiry",
+      "label_suffix": "disorient_on_expiry",
+      "quote": "At the end of the duration of Earth's Embrace, you now disorient all nearby enemies for $706200d.",
+      "trigger_spell": 806143,
+      "gate_spell": 561037,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": -5,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "dx": 0,
+            "dy": 5,
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "dx": 14,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 706200,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 13600,
+      "expire_ms": 15000,
+      "game_time": {
+        "after": [
+          13450,
+          13900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "primalist_secondary_auras::OnAuraRemove (AscensionPrimalistSecondary.cpp:62-64) casts 706200 on Earth's Embrace 806143 (DurationIndex 31 = 8000 ms) expiry when 561037 is active. 706200 Effect[0] SPELL_AURA_MOD_CONFUSE (5), Mechanic 2 (disorient), TargetA 63 / TargetB 16 TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 14 (8.0 yd), DurationIndex 32 = 6000 ms ($706200d; Spell.dbc). Control (561037 unlearned): 806143 expiry applies 706200 to 0 dummies. Treatment (561037 learned): at wait_ms 13600 (game_time [13450, 13900] ms = 5450-5900 ms after 8000 ms expiry, > -10% 5400 ms), dummy (3 yd) and placed area1 (-5, 0) / area2 (0, 5) all hold 706200 (1) while far area3 (14, 0) holds 0 (positions verified by placed area_dummies). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 561037/706200; bindmysoul and coabuildhub 561037 match verbatim."
+    },
+    {
+      "spell": 561037,
+      "name": "Embraced By Earth! (706200 disorient expires by 14550 ms, bracketing 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "disorient_expiry",
+      "label_suffix": "disorient_expiry",
+      "quote": "At the end of the duration of Earth's Embrace, you now disorient all nearby enemies for $706200d.",
+      "trigger_spell": 806143,
+      "gate_spell": 561037,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 706200,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 13600,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13450,
+          13900
+        ],
+        "expired": [
+          14100,
+          14550
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "806143 expires at 8000 ms; 706200 lasts 6000 ms (DurationIndex 32, +-10% = [5400, 6600] ms -> [13400, 14600] ms from 806143 cast). On dummy at 3 yd, 706200 reads 0 before cast, 1 in game_time [13450, 13900] ms (above 13400 ms) and 0 in game_time [14100, 14550] ms (below 14600 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 561037/706200; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 561037,
+      "name": "Embraced By Earth! (control: 706200 does not fire while Earth's Embrace is still active)",
+      "kind": "metric_delta",
+      "variant": "disorient_not_early",
+      "label_suffix": "disorient_not_early",
+      "quote": "At the end of the duration of Earth's Embrace, you now disorient all nearby enemies for $706200d.",
+      "trigger_spell": 806143,
+      "gate_spell": 561037,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806143
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Earth's Embrace 806143 is active on caster at 4000 ms (before its 8000 ms expiry)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 706200,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3900,
+          4200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Proves 'At the end of the duration of Earth's Embrace' (AscensionPrimalistSecondary.cpp:62-64 checks mode == AURA_REMOVE_BY_EXPIRE): at game_time [3900, 4200] ms after casting 806143, 806143 is still present on caster (1) and 706200 is still absent on dummy (0). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 561037/706200; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 561037,
+      "name": "Embraced By Earth! (damage dealt ends 706200 disorient early)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage dealt will end the effect.",
+      "learn": [
+        561037,
+        806143
+      ],
+      "trigger_spell": 582532,
+      "gate_spell": 561037,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        806143
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 8500,
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Seismic Spike 582532 lands 1 direct hit on dummy in treatment (0 in control)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 706200,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "primalist_secondary_metadata::OnLoadSpellCustomAttr (AscensionPrimalistSecondary.cpp:318-319) adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 706200. Both phases run setup cast Earth's Embrace 806143 with 561037 learned and wait 8500 ms (500 ms after 8000 ms expiry, ~5500 ms remaining on 706200). Control (uncast): 706200 stays 1 (spell_damage_count 0). Treatment: Seismic Spike 582532 hits dummy once (spell_damage_count 1) and ends 706200 early (aura 0 at wait_ms 500, ~5000 ms before natural 6000 ms expiry proven in disorient_expiry). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 800145,
+      "name": "Stone Grip (lasts 40 sec on a non-player enemy)",
+      "kind": "metric_delta",
+      "variant": "pve_lasts",
+      "label_suffix": "pve_lasts",
+      "quote": "Summon a stone hand to grip the target, incapacitating them for $d",
+      "trigger_spell": 800145,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 800145,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 40500,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          40000,
+          41200
+        ],
+        "expired": [
+          42000,
+          43500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "800145 Stone Grip: CastingTimeIndex 16 = 1500 ms, DurationIndex 64 = 40000 ms ($d, SpellDuration.dbc; +-10% bounds 36000 ms and 44000 ms -> 37500 ms and 45500 ms from cast start), RangeIndex 4 (30 yd), ManaCostPercentage 8, Effect[0] SPELL_AURA_MOD_STUN (12), Mechanic overridden to MECHANIC_SAPPED and Effect[1] cleared by AscensionPrimalistSecondary.cpp:327-331. On dummy, aura 800145 reads 0 before cast, 1 in game_time [40000, 41200] ms (~38500-39700 ms after land, > 36000 ms) and 0 in game_time [42000, 43500] ms (~40500-42000 ms after land, < 44000 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 800145 has 261 SPELL_CAST_START, 103 SPELL_AURA_APPLIED, 94 SPELL_AURA_REMOVED in 3 logs; bindmysoul and coabuildhub entry 800145 ('Grip') match verbatim ('for 40 sec')."
+    },
+    {
+      "spell": 800145,
+      "name": "Stone Grip (incapacitates target, stopping melee attacks)",
+      "kind": "metric_delta",
+      "variant": "incapacitates",
+      "label_suffix": "incapacitates",
+      "quote": "Summon a stone hand to grip the target, incapacitating them for $d",
+      "trigger_spell": 800145,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "target_attack_window": {
+        "engage_ms": 1000,
+        "land_ms": 1800
+      },
+      "metric": "melee_attacks_taken",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "expected_ratio": 0,
+      "tolerance": 0.01,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800145 Effect[0] SPELL_AURA_MOD_STUN (12), Mechanic MECHANIC_SAPPED (AscensionPrimalistSecondary.cpp:327-331), cast time 1500 ms. target_attack_window engages dummy (2000 ms swing speed) for 1000 ms: over wait_ms 6000, dummy lands melee swings in control (>= 2) and 0 swings after Stone Grip lands (land_ms 1800 = 1500 ms cast + 300 ms margin). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 800145 103 applies in 3 logs; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 800145,
+      "name": "Stone Grip (lasts 8 sec against enemy players)",
+      "kind": "metric_delta",
+      "variant": "pvp_lasts",
+      "label_suffix": "pvp_lasts",
+      "quote": "(8 sec vs. players)",
+      "trigger_spell": 800145,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 800145,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expiry_wait_ms": 800,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          8800,
+          9300
+        ],
+        "expired": [
+          9650,
+          10200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "GetDiminishingReturnsLimitDuration (SpellMgr.cpp:352-353) caps Stone Grip 800145 to 8000 ms against players (+-10% bounds 7200 ms and 8800 ms -> 8700 ms and 10300 ms from cast start with 1500 ms cast time). On enemy Orc player (race 2), aura 800145 reads 0 before cast, 1 in game_time [8800, 9300] ms (~7300-7800 ms after land, > 7200 ms) and 0 in game_time [9650, 10200] ms (~8150-8700 ms after land, < 8800 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 800145 103 applies in 3 logs; bindmysoul and coabuildhub match ('8 sec vs. players')."
+    },
+    {
+      "spell": 800145,
+      "name": "Stone Grip (damage dealt breaks the effect early)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage dealt will break the effect.",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "setup_casts": [
+        800145
+      ],
+      "setup_target": "dummy",
+      "setup_in_before": true,
+      "setup_wait_ms": 2000,
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Seismic Spike 582532 hits dummy once in treatment (0 in control)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800145,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800145 AuraInterruptFlags = 2 (AURA_INTERRUPT_FLAG_TAKE_DAMAGE; Spell.dbc). Both phases cast Stone Grip 800145 at dummy (setup_wait_ms 2000 = 1500 ms cast + 500 ms settle, ~39.5 s left on 40 s duration). Control (uncast): aura 800145 reads 1 (spell_damage_count 0). Treatment: Seismic Spike 582532 hits dummy once (spell_damage_count 1) and breaks Stone Grip 800145 (aura 0 at wait_ms 500). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 800145 has 61 SPELL_AURA_BROKEN and 40 SPELL_AURA_BROKEN_SPELL in 3 logs; bindmysoul and coabuildhub match verbatim."
+    },
+    {
+      "spell": 805919,
+      "name": "Gaze of Theradras (single-target taunt redirects target to caster)",
+      "kind": "aggro_redirect",
+      "quote": "Taunts the target to attack you.",
+      "self_cast": false,
+      "rooted": true,
+      "targets": [
+        {
+          "distance": 3.0,
+          "expected_redirect": true
+        },
+        {
+          "distance": 6.0,
+          "expected_redirect": false
+        }
+      ],
+      "observe_source": "805919 Gaze of Theradras Effect[0] SPELL_EFFECT_ATTACK_ME (114), Effect[1] SPELL_AURA_MOD_TAUNT (11), TargetA 6 (TARGET_UNIT_TARGET_ENEMY), RangeIndex 4 (30 yd), CategoryRecoveryTime 8000 ms, DurationIndex 27 (3000 ms; Spell.dbc). Two rooted REACT_DEFENSIVE dummies at 3.0 yd and 6.0 yd engaged by ally (positions verified by distance_2d within 0.25 yd): casting 805919 at dummy0 redirects dummy0's victim to caster (1) while untargeted dummy1 remains on ally (0). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 805919 has 257 SPELL_CAST_SUCCESS and 253 SPELL_AURA_APPLIED in 19 logs; coabuildhub 805919 matches verbatim."
+    },
+    {
+      "spell": 805919,
+      "name": "Gaze of Theradras (petrifies tauntable off-target enemy, slowing attack time by 50%)",
+      "kind": "metric_delta",
+      "variant": "petrify_slow",
+      "label_suffix": "petrify_slow",
+      "quote": "If the target is tauntable and not currently targeting you, they become petrified, slowing their next attack by $572908s1%.",
+      "trigger_spell": 805919,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 2000,
+            "expected": 3000,
+            "tolerance": 1,
+            "source": "Dummy entry 36 BaseAttackTime 2000 ms (creature_template.sql:99); 572908 Effect[0] SPELL_AURA_MOD_MELEE_RANGED_HASTE -50% ($572908s1) calls Unit::ApplyAttackTimePercentMod(-50, true) (Unit.cpp:15034) -> 2000 * 1.50 = 3000 ms (excludes 2000 ms 0x and 4000 ms 2x)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 572908,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_ascension_gaze_of_theradras (AscensionPrimalistSecondary.cpp:240-267, rev_1789379311228000700.sql:115) checks target->CanHaveThreatList() && target->GetVictim() != caster in BeforeHit and casts 572908 in AfterHit. 572908 DurationIndex 31 = 8000 ms, Effect[0] SPELL_AURA_MOD_MELEE_RANGED_HASTE (192) BasePoints -51 + DieSides 1 = -50% ($572908s1; Spell.dbc). On idle tauntable dummy (GetVictim() == nullptr != caster), casting 805919 applies 572908 (0 -> 1, still held at wait_ms 4000 without swinging) and slows dummy attack_time_ms from 2000 ms to 3000 ms (1.50x). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 572908 has 218 SPELL_AURA_APPLIED and 216 SPELL_AURA_REMOVED in 19 logs; coabuildhub match."
+    },
+    {
+      "spell": 805919,
+      "name": "Gaze of Theradras (control: no petrify when target already targets caster)",
+      "kind": "metric_delta",
+      "variant": "already_targeting_control",
+      "label_suffix": "already_targeting_control",
+      "quote": "If the target is tauntable and not currently targeting you, they become petrified, slowing their next attack by $572908s1%.",
+      "trigger_spell": 805919,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "target_attack_window": {
+        "engage_ms": 1000,
+        "land_ms": 200
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 572908,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "AscensionPrimalistSecondary.cpp:250 skips 572908 when target->GetVictim() == caster; read at +2300 ms after cast (strictly before a slowed 3000 ms swing could consume an erroneously applied 572908)."
+          },
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 2000,
+            "expected": 2000,
+            "tolerance": 1,
+            "source": "Dummy attack_time_ms remains 2000 ms when already targeting caster (read before any slowed 3000 ms swing could consume 572908)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 805919
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Gaze of Theradras 805919 actually casts and hits in treatment (0 -> 1); Spell::EffectTaunt (SpellEffects.cpp:4436-4439) intentionally emits SPELL_FAILED_DONT_REPORT (27) on hit when target->GetVictim() == caster, so void_on_cast_failure is omitted."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "alive",
+            "fields": {},
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming caster stays alive through both melee attack windows (caster_health 100000/100000)."
+          }
+        ]
+      },
+      "metric": "melee_attacks_taken",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2100,
+      "expire_ms": 1100,
+      "observe_source": "Negative control for 'not currently targeting you' (AscensionPrimalistSecondary.cpp:249-250): target_attack_window engages dummy (2000 ms swing speed) against caster so dummy->GetVictim() == caster (swing 1 at t=0; before window [1000, 3100] ms catches swing 2 -> 1; expire_ms 1100 lets swing 3 land at t=4000; 805919 casts at t=4200, 200 ms after swing 3; after window [4400, 6500] ms). Because 572908 is not applied (0 -> 0) and attack_time_ms stays 2000 ms, swing 4 lands normally at t=6000 (melee_attacks_taken 1 -> 1; an erroneous 572908 would delay swing 4 to t=6900 > 6500 leaving 0 swings, aura 1, and attack_time_ms 3000). spell_cast_count 805919 0 -> 1 confirms the cast landed (EffectTaunt intentionally emits SPELL_FAILED_DONT_REPORT 27 per SpellEffects.cpp:4436-4439). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 218/253 Gaze casts applied 572908 in 19 logs (86.2%, confirming conditional apply)."
+    },
+    {
+      "spell": 805919,
+      "name": "Gaze of Theradras (control: no petrify on untauntable enemy player)",
+      "kind": "metric_delta",
+      "variant": "untauntable_player_control",
+      "label_suffix": "untauntable_player_control",
+      "quote": "If the target is tauntable and not currently targeting you, they become petrified, slowing their next attack by $572908s1%.",
+      "trigger_spell": 805919,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 572908,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 'If the target is tauntable' (AscensionPrimalistSecondary.cpp:249 checks target->CanHaveThreatList(), false for players per ThreatManager.cpp:198-201): casting 805919 on an enemy Orc player (race 2) applies no 572908 (0 before, 0 after). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): coabuildhub matches."
+    },
+    {
+      "spell": 805919,
+      "name": "Gaze of Theradras (572908 consumed by target's next melee attack)",
+      "kind": "metric_delta",
+      "variant": "next_attack_consumes",
+      "label_suffix": "next_attack_consumes",
+      "quote": "If the target is tauntable and not currently targeting you, they become petrified, slowing their next attack by $572908s1%.",
+      "learn": [
+        572908
+      ],
+      "trigger_spell": 572908,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "target_attack_window": {
+        "engage_ms": 1000,
+        "land_ms": 300
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 572908,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "572908 (8000 ms duration, ProcCharges 1 AscensionPrimalistSecondary.cpp:320-321, spell_proc ProcFlags 68 rev_1789379311228000700.sql:123) is consumed by dummy's next melee swing well before 8000 ms (contrast petrify_slow where non-attacking dummy still holds 572908 at 4000 ms)."
+          },
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 2000,
+            "expected": 2000,
+            "tolerance": 1,
+            "source": "Once 572908 is consumed by the next attack, dummy attack_time_ms restores from 3000 ms to 2000 ms."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 572908
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Petrified 572908 actually casts in treatment (0 -> 1)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "alive",
+            "fields": {},
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming caster stays alive through both melee attack windows (caster_health 100000/100000)."
+          }
+        ]
+      },
+      "metric": "melee_attacks_taken",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_at_most": 3,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Proves 'slowing their next attack' (1-charge proc consumption): AscensionPrimalistSecondary.cpp:320-321 sets ProcCharges = 1 on 572908 and rev_1789379311228000700.sql:123 sets ProcFlags = 68 (DONE_MELEE_AUTO_ATTACK | DONE_RANGED_AUTO_ATTACK), HitMask = 12287, Chance = 100, Charges = 1. Under target_attack_window (4500 ms window, well below 572908's 8000 ms duration; caster_health 100000/100000 checked by alive==1), casting 572908 (spell_cast_count 0 -> 1) at an attacking dummy allows >= 1 melee swing that consumes 572908 (aura 0, attack_time_ms back to 2000 ms), contrasted with petrify_slow where an idle dummy still holds 572908 at 4000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 572908 218 applies / 216 removes in 19 logs."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d,",
+      "trigger_spell": 806143,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 806143
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 7700,
+      "expiry_wait_ms": 500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7500,
+          7900
+        ],
+        "expired": [
+          8100,
+          8600
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "806143 Earth's Embrace DurationIndex 31 = 8000 ms ($d, SpellDuration.dbc; +-10% bounds 7200 ms and 8800 ms). Aura 806143 on caster reads 0 before cast, 1 in game_time [7500, 7900] ms (above 7200 ms) and 0 in game_time [8100, 8600] ms (below 8800 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 806143; bindmysoul and coabuildhub 806143 match verbatim ('for 8 sec')."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (immune to Physical attacks and spells)",
+      "kind": "immunity",
+      "quote": "Encapsulate your body in amber, becoming immune to all Physical attacks and spells",
+      "effects": [
+        {
+          "spell": 38767,
+          "words": "Physical"
+        },
+        {
+          "spell": 35317,
+          "words": "spells"
+        }
+      ],
+      "observe_source": "806143 Earth's Embrace Effect[2] SPELL_AURA_SCHOOL_IMMUNITY (39), EffectMiscValue[2] 127 (all schools including Physical), DurationIndex 31 = 8000 ms (Spell.dbc). Fixtures applied by real creature casts: Daze 38767 (Physical SchoolMask 1) and Chilled Blood 35317 (Frost SchoolMask 16): both land without 806143, neither lands during 806143, and both land again after 806143 expires at 8000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 806143; bindmysoul and coabuildhub 806143 match verbatim."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (base periodic heal at SP=0: 4 ticks x 358 = 1432)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "and healing you for ${$m2+0+$SP*.5}",
+      "trigger_spell": 806143,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806143,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "806143 DurationIndex 31 = 8000 ms with EffectAmplitude[1] 2000 ms -> 4 periodic heal ticks."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806143,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1432,
+      "tolerance": 4,
+      "wait_ms": 8500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806143 Effect[1] SPELL_AURA_PERIODIC_HEAL (8), BaseLevel 31, SpellLevel 31, MaxLevel 0 (no cap), EffectBasePoints[1] 299 + EffectDieSides[1] 1 = 300, EffectRealPointsPerLevel[1] 2.0, EffectAmplitude[1] 2000 ms, DurationIndex 31 = 8000 ms (Spell.dbc; SkillLineAbility row 89590 skill 112). At level 60, SP=0, anti-crit aura 984954 active: per tick = 300 + (60 - 31) * 2.0 = 358; 4 ticks = 1432 (tol 4 excludes 0 and 2864). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 806143; bindmysoul and coabuildhub match ('300 + 50% SP every 2 sec')."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (SP scaling at +861 Magic SP via 1175473: expects 4 x 788 = 3152)",
+      "kind": "metric_delta",
+      "variant": "heal_sp_magic_aura",
+      "label_suffix": "heal_sp_magic_aura",
+      "quote": "and healing you for ${$m2+0+$SP*.5}",
+      "trigger_spell": 806143,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1175473,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "healing_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 861,
+            "expected": 861,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming Twilight Flames 1175473 Effect[1] SPELL_AURA_MOD_HEALING_DONE (+861) sets caster Nature healing_power (school 3) to 861 in both phases."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806143,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms 4 periodic heal ticks of 806143 landed under 1175473."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806143,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3152,
+      "tolerance": 20,
+      "wait_ms": 8500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806143 tooltip states '${$m2+0+$SP*.5}' per tick. Under real Magic SP aura Twilight Flames 1175473 (+861 healing_power, precondition checked) and anti-crit 984954: tooltip expects 358 + int(861 * 0.5) = 788 per tick, 4 ticks = 3152 (tol 20 excludes 1432 0x SP and 4872 2x SP). Server DBC has EffectBonusMultiplier[1] = 0.0 with no spell_bonus_data row or C++ scaling hook (Unit.cpp:10910-10944), so this entry checks whether the server delivers the advertised 0.5 SP coefficient. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 806143; bindmysoul and coabuildhub match ('300 + 50% SP')."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (periodic heal ticks every 2 sec)",
+      "kind": "metric_delta",
+      "variant": "heal_period",
+      "label_suffix": "heal_period",
+      "quote": "every $t2 sec,",
+      "trigger_spell": 806143,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_heal",
+        "spell": 806143,
+        "target": "caster",
+        "since_spell": 806143
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "tolerance": 100,
+      "wait_ms": 8500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "806143 Effect[1] SPELL_AURA_PERIODIC_HEAL EffectAmplitude[1] = 2000 ms ($t2, Spell.dbc; DurationIndex 31 = 8000 ms -> 4 ticks, 3 inter-tick intervals). Median inter-tick interval reads 2000 ms +- 100 ms (+-5%, strictly excluding +-10% at 1800 ms and 2200 ms) in both phases. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 806143; bindmysoul and coabuildhub match ('every 2 sec')."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (cannot cast spells under the aura)",
+      "kind": "metric_delta",
+      "variant": "no_cast",
+      "label_suffix": "no_cast",
+      "quote": "or act.",
+      "trigger_spell": 582532,
+      "gate_spell": 806143,
+      "setup_casts": [
+        806143
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806143
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Earth's Embrace 806143 is active on caster when Seismic Spike 582532 is refused."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 0,
+      "expected": 108,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8600,
+      "observe_source": "806143 Effect[0] SPELL_AURA_MOD_STUN (12), DurationIndex 31 = 8000 ms (Spell.dbc). Control (no 806143): Seismic Spike 582532 succeeds (cast_failure 0, aura 806143 0). Treatment (after setup cast 806143 + 1600 ms past GCD): aura 806143 reads 1 and Seismic Spike 582532 is refused with SPELL_FAILED_STUNNED (108, SharedDefines.h:1158). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (cannot melee attack under the aura)",
+      "kind": "metric_delta",
+      "variant": "no_attack",
+      "label_suffix": "no_attack",
+      "quote": "or act.",
+      "trigger_spell": 806143,
+      "gate_spell": 806143,
+      "gate_cast": true,
+      "target": "dummy",
+      "attack_swings": 2,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806143
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Earth's Embrace 806143 is held on caster through the 2-swing window (4800 ms < 8000 ms)."
+          }
+        ]
+      },
+      "metric": "melee_attack_count",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806143 Effect[0] SPELL_AURA_MOD_STUN (12), DurationIndex 31 = 8000 ms; Geomancy weapon set 2028 Hammer speed 2400 ms -> 2 swing intervals = 4800 ms < 8000 ms. Control (without 806143): caster lands melee swings; treatment (after gate_cast 806143, confirmed held via ally_arm aura 806143 == 1): 0 additional swings (expected_gain 0). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (usable while stunned)",
+      "kind": "cast_state",
+      "quote": "Usable while stunned, feared, or polymorphed.",
+      "state_aura": 56,
+      "control_spell": 800094,
+      "blocked_result": 108,
+      "observe_source": "806143 AttributesEx5 = 393224 includes SPELL_ATTR5_ALLOW_WHILE_STUNNED (0x8; Spell.dbc, Spell.cpp:7149); control spell Bearskin 800094 has AttributesEx5 = 0. Under Stun 56 (aura 12 SPELL_AURA_MOD_STUN, Mechanic 12) applied by dummy, Bearskin 800094 is refused with SPELL_FAILED_STUNNED (108), Stun 56 remains present, and Earth's Embrace 806143 succeeds (0). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events for 806143; bindmysoul and coabuildhub match verbatim."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (usable while feared)",
+      "kind": "metric_delta",
+      "variant": "usable_feared",
+      "label_suffix": "usable_feared",
+      "quote": "Usable while stunned, feared, or polymorphed.",
+      "trigger_spell": 806143,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "after_auras": [
+        [
+          12096,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 12096,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 806143
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806143 AttributesEx5 = 393224 includes SPELL_ATTR5_ALLOW_WHILE_FLEEING (0x20000; Spell.dbc, Spell.cpp:7143-7144). With Fear 12096 (aura 7 SPELL_AURA_MOD_FEAR, 8000 ms) active on caster immediately before casting (verified by before_trigger_reads aura_stacks 12096 == 1), Earth's Embrace 806143 succeeds and applies aura 806143 (0 -> 1, also purging Fear 12096 via SPELL_ATTR1_IMMUNITY_PURGES_EFFECT + SPELL_AURA_SCHOOL_IMMUNITY 127; paired with feared_control). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (control: ordinary spell refused while feared)",
+      "kind": "metric_delta",
+      "variant": "feared_control",
+      "label_suffix": "feared_control",
+      "quote": "Usable while stunned, feared, or polymorphed.",
+      "trigger_spell": 800094,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "after_auras": [
+        [
+          12096,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 12096,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800094
+      },
+      "before_expected": 0,
+      "expected": 34,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Control for usable_feared: under the same Fear 12096 fixture (verified held immediately before cast via before_trigger_reads), ordinary spell Bearskin 800094 (AttributesEx5 = 0) is refused with SPELL_FAILED_FLEEING (34, SharedDefines.h:1084). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul/coabuildhub match."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (usable while polymorphed)",
+      "kind": "metric_delta",
+      "variant": "usable_polymorphed",
+      "label_suffix": "usable_polymorphed",
+      "quote": "Usable while stunned, feared, or polymorphed.",
+      "trigger_spell": 806143,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "after_auras": [
+        [
+          118,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 118,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 806143
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806143 AttributesEx5 = 393224 includes SPELL_ATTR5_ALLOW_WHILE_CONFUSED (0x40000; Spell.dbc). With Polymorph 118 (Mechanic 17, Effect[0] SPELL_AURA_MOD_CONFUSE + Effect[1] SPELL_AURA_TRANSFORM, 20000 ms) active on caster immediately before casting (verified by before_trigger_reads aura_stacks 118 == 1), Earth's Embrace 806143 succeeds and applies aura 806143 (0 -> 1, purging Polymorph 118 via SPELL_ATTR1_IMMUNITY_PURGES_EFFECT + SPELL_AURA_SCHOOL_IMMUNITY 127; paired with polymorphed_control). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul and coabuildhub match."
+    },
+    {
+      "spell": 806143,
+      "name": "Earth's Embrace (control: ordinary spell refused while polymorphed)",
+      "kind": "metric_delta",
+      "variant": "polymorphed_control",
+      "label_suffix": "polymorphed_control",
+      "quote": "Usable while stunned, feared, or polymorphed.",
+      "trigger_spell": 800094,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "after_auras": [
+        [
+          118,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 118,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800094
+      },
+      "before_expected": 0,
+      "expected": 26,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Control for usable_polymorphed: under the same Polymorph 118 fixture (verified held immediately before cast via before_trigger_reads), ordinary spell Bearskin 800094 (AttributesEx5 = 0) is refused with SPELL_FAILED_CONFUSED (26, SharedDefines.h:1076). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul/coabuildhub match."
+    },
+    {
+      "spell": 807432,
+      "name": "Seismic Grasp (slows enemy movement speed by 50%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "and slowing their movement speed by $s1%",
+      "trigger_spell": 807432,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.57143,
+      "expected_ratio": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807432 Seismic Grasp Effect[0] SPELL_AURA_MOD_DECREASE_SPEED (33) BasePoints -51 + DieSides 1 = -50% ($s1; Spell.dbc). Precondition fixture 823764 (target magic resistance -9999) prevents binary Nature resist (Unit.cpp:2563-2607, 4079-4091). Dummy entry 36 run_speed_rate moves from 1.14286 (uncast control) to 0.57143 after real cast of 807432 (ratio 0.500 +- 0.001, excluding 1.0 0x and 0.0 2x). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 807432 has 1 SPELL_CAST_SUCCESS, 1 SPELL_AURA_APPLIED, 1 SPELL_AURA_REMOVED in 1 log; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 807432,
+      "name": "Seismic Grasp (slow lasts 10 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "over $d.",
+      "trigger_spell": 807432,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807432,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9300,
+          9800
+        ],
+        "expired": [
+          10200,
+          10800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807432 DurationIndex 1 = 10000 ms ($d, SpellDuration.dbc; +-10% bounds 9000 ms and 11000 ms). Precondition fixture 823764 (target magic resistance -9999) prevents binary Nature resist (Unit.cpp:2563-2607, 4079-4091). On dummy, aura 807432 reads 0 before cast, 1 in game_time [9300, 9800] ms (above 9000 ms) and 0 in game_time [10200, 10800] ms (below 11000 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 807432 1 apply/remove in 1 log; server Spell.dbc governs."
+    },
+    {
+      "spell": 807432,
+      "name": "Seismic Grasp (dismounts a mounted enemy player)",
+      "kind": "metric_delta",
+      "variant": "dismount",
+      "label_suffix": "dismount",
+      "quote": "Form mud and debris beneath an enemy, dismounting them,",
+      "trigger_spell": 807432,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts_before": [
+        458
+      ],
+      "setup_casts": [
+        800094
+      ],
+      "setup_target": "caster",
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 807432
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Seismic Grasp 807432 is uncast in control (0) and cast once in treatment (1)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 458
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807432 Seismic Grasp Effect[1] SPELL_AURA_MECHANIC_IMMUNITY (77) EffectMiscValue[1] 21 (MECHANIC_MOUNT) with AttributesEx 32768 (SPELL_ATTR1_IMMUNITY_PURGES_EFFECT; Spell.dbc): SpellInfo::ApplyAllSpellImmunitiesTo (SpellInfo.cpp:2889-2897) calls target->RemoveAurasWithMechanic(1ULL << 21) on apply. Precondition fixture 823764 prevents binary Nature resist. Enemy Orc player (race 2) learns and casts Brown Horse 458 (Mechanic 21, SPELL_AURA_MOUNTED, 1500 ms cast) for real via enemy_casts_before (500 ms settle + setup_wait_ms 1600 ms = 2100 ms > 1500 ms cast): in uncast control enemy remains mounted (aura 458 == 1); after real cast of Seismic Grasp 807432 at enemy in treatment, enemy is dismounted (aura 458 == 0). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 807432 1 cast in 1 log; server Spell.dbc governs."
+    },
+    {
+      "spell": 807432,
+      "name": "Seismic Grasp (generates 1 Earthshaping stack when 92149 is learned)",
+      "kind": "metric_delta",
+      "variant": "earthshaping_gain",
+      "label_suffix": "earthshaping_gain",
+      "quote": "Generates 1 Earthshaping.",
+      "trigger_spell": 807432,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h:445-446 grants 1 stack of Earthshaping 680441 on cast of Seismic Grasp 807432 when passive 92149 is learned. Control (92149 unlearned): casting 807432 yields 0 stacks of 680441 (expire_ms 11000 clears 10000 ms 807432 debuff). Treatment (92149 learned): casting 807432 yields 1 stack of 680441 (excludes 0 and 2). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 807432 1 cast in 1 log; server DBC/C++ govern."
+    },
+    {
+      "spell": 807432,
+      "name": "Seismic Grasp (shared 8 sec category-89 cooldown refuses Seismic Spike at 7400 ms)",
+      "kind": "metric_delta",
+      "variant": "shared_refusal_spike",
+      "label_suffix": "shared_refusal_spike",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "setup_casts": [
+        807432
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 7400,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "807432 Seismic Grasp and 582532 Seismic Spike share Category 89 with CategoryRecoveryTime 8000 ms (Spell.dbc; +-10% bounds 7200 ms and 8800 ms). Control (no setup cast): Seismic Spike 582532 succeeds (cast_failure 0). Treatment: setup cast 807432 + 7400 ms (past 1250 ms GCD and > 7200 ms -10%, below 8000 ms) refuses Seismic Spike 582532 with SPELL_FAILED_NOT_READY (67, SharedDefines.h:1117). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 807432 1 cast in 1 log; server Spell.dbc governs."
+    },
+    {
+      "spell": 807432,
+      "name": "Seismic Grasp (shared 8 sec category-89 cooldown clears for Seismic Spike by 8400 ms)",
+      "kind": "metric_delta",
+      "variant": "shared_ready_spike",
+      "label_suffix": "shared_ready_spike",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "setup_casts": [
+        807432
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 8400,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 582532
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Seismic Spike 582532 actually succeeded in both phases (1 before, 2 after 8400 ms wait past 8000 ms category-89 cooldown)."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "Upper bracket for Category 89 8000 ms shared cooldown (+10% = 8800 ms): after setup cast 807432 + 8400 ms (strictly inside (8000 ms, 8800 ms]), Seismic Spike 582532 succeeds (cast_failure 0). Paired with shared_refusal_spike (7400 ms -> 67), brackets the shared cooldown inside [7400, 8400] ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): server Spell.dbc governs."
+    },
+    {
+      "spell": 807432,
+      "name": "Seismic Grasp (shared category-89 cooldown refuses Seismic Crash)",
+      "kind": "metric_delta",
+      "variant": "shared_refusal_crash",
+      "label_suffix": "shared_refusal_crash",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "setup_casts": [
+        807432
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503264
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "807432 Seismic Grasp and 503264 Seismic Crash share Category 89 with CategoryRecoveryTime 8000 ms (Spell.dbc). Control (no setup cast): Seismic Crash 503264 succeeds (cast_failure 0). Treatment: setup cast 807432 + 1600 ms (past 1250 ms GCD, inside 8000 ms category CD) refuses Seismic Crash 503264 with SPELL_FAILED_NOT_READY (67). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): server Spell.dbc governs."
     }
   ],
   "player_observations": [],
