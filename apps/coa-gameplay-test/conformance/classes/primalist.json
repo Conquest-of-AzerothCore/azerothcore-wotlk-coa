@@ -359,6 +359,42 @@
         }
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 680395,
+      "name": "Mountain Giant",
+      "tooltip": "|cFF66DDFFLevel 10 Passive|r\r\nAuto attacks now have a $h% chance to grant you |cffffffffAftershock|r.@s:301086:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trial_hand": "both",
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "trigger_text": "Auto attacks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 301086,
+      "events_per_proc": 1,
+      "proc_spell_source": "680395 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 301086 (Aftershock); Spell.dbc.",
+      "handler": "Native spell_proc row data/sql/updates/pending_db_world/rev_1789904510221934100.sql:7 (SpellId 680395, ProcFlags 4 DONE_MELEE_AUTO_ATTACK, SpellTypeMask 1, SpellPhaseMask 2, HitMask 3 NORMAL|CRIT, AttributesMask 2 TRIGGERED_CAN_PROC, Chance 20 = $h; Mountain King dual-wield 2028 Hammer MH+OH 2400 ms, trial_hand both). Reference search 2026-11-27: coa-history 680395 0 events (passive), 301086 10663 applies / 9153 refreshes across 38-41 logs; coabuildhub spells_master_index.json 680395 matches verbatim; installed Spell.dbc governs.",
+      "dbc": {
+        "680395": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "680395": {
+          "ProcFlags": 4,
+          "Chance": 20,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [
@@ -8591,6 +8627,3100 @@
       "wait_ms": 1500,
       "expire_ms": 1500,
       "observe_source": "680476 Effect[1] (6 APPLY_AURA, aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 4 + DieSides 1 = +5%, $s2; Spell.dbc) is a personal self-only effect exempt from raid group 2000182 (SpellMgr::IsEffectInSameEffectStackGroup, SpellMgr.cpp:833). With partner Fiery Passion 560525 (+3% raid haste in group 2000182) learned up front, caster reads 1 / 1.03 = 0.970874 before learning 680476 (control) and 1 / (1.03 * 1.05) = 0.924642 after real learn of 680476 (Effect[0] +3% capped by 560525, Effect[1] +5% applies cleanly; tol 0.0001 excludes 0.970874 and 1/(1.03*1.03*1.05) = 0.897710). Reference search 2026-11-27: see party_haste."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Physical damage at reference AP 126 and Stamina 75: [129, 144])",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Raise the earth in a line in front of you with molten fury, dealing ${$m1+0+$AP*.22+$STA*.5} Physical damage",
+      "trigger_spell": 300693,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 300693,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Seismic Smash 300693 lands once on dummy (0 in uncast control)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 300693,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 136,
+      "after_at_least": 129,
+      "after_at_most": 144,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300693 Seismic Smash (SkillLineAbility 760077, BaseLevel 59, MaxLevel 60, Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, BasePoints 93, DieSides 16, EffectRealPointsPerLevel 10.85, SchoolMask 1 Physical, DmgClass 2 Melee, PowerType 1 Rage ManaCost 400; Spell.dbc) + AscensionPrimalistSeismicResources.cpp:84-85 (+0.22*AP + 0.5*Stamina). At lvl 60 ref stats (AP 126, STA 75): CalcValue = 93 + int(1*10.85) + (1..16) + 27.72 + 37.5 = 169..184; Primalist class tuning aura 887019 (AscensionClassTuning.h:40, -15%) scales to 143.65..156.4; dummy 36 armor (528..562 -> kept 0.9073..0.9124) yields [130.3, 142.7] -> [129, 144] (midpoint 136; excludes 0, unscaled base-only ~79..92, and doubled ~260..286). Fixture 33143 on dummy prevents crits. Uncast control reads 0. Paired with damage_ap, damage_sta, cone_line. Reference search 2026-11-27: coa-history 300693 has 1394 casts / 3578 SPELL_DAMAGE across 9 logs (mean 1767.0); coabuildhub spells_master_index.json 300693 matches verbatim; installed Spell.dbc governs."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Physical damage at +20000 AP: [3515, 3565])",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Raise the earth in a line in front of you with molten fury, dealing ${$m1+0+$AP*.22+$STA*.5} Physical damage",
+      "trigger_spell": 300693,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 300693,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Seismic Smash 300693 lands once on dummy at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 300693,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3540,
+      "after_at_least": 3515,
+      "after_at_most": 3565,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP-scaling arm ($AP*.22, AscensionPrimalistSeismicResources.cpp:84) for Seismic Smash 300693 with player_attack_power 20000 (+4400 pre-mitigation): (169..184 + 4400) * 0.85 (887019) * (0.9073..0.9124 dummy 36 armor) = [3523, 3556] -> [3515, 3565] (midpoint 3540; excludes unscaled [129, 144], 10% off at 3186/3894, and doubled ~6944). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Physical damage at +1000 Stamina: [514, 533])",
+      "kind": "metric_delta",
+      "variant": "damage_sta",
+      "label_suffix": "damage_sta",
+      "quote": "Raise the earth in a line in front of you with molten fury, dealing ${$m1+0+$AP*.22+$STA*.5} Physical damage",
+      "trigger_spell": 300693,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          706305,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 300693,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Seismic Smash 300693 lands once on dummy at +1000 Stamina."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 300693,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 523,
+      "after_at_least": 514,
+      "after_at_most": 533,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stamina-scaling arm ($STA*.5, AscensionPrimalistSeismicResources.cpp:85) for Seismic Smash 300693 with QA Test +100 Stamina 706305 x10 (+1000 STA -> +500 pre-mitigation): (169..184 + 500) * 0.85 (887019) * (0.9073..0.9124 dummy 36 armor) = [515.9, 530.5] -> [514, 533] (midpoint 523; excludes unscaled [129, 144], 10% off on the +387 gain at 484/562, and doubled ~910). Note: 300693 grants Thane's Rage in OnSpellCast AFTER damage is calculated, so +1000 STA does not inflate AP before the hit. Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (54-deg 12 yd frontal line cone hits inside, spares outside and behind)",
+      "kind": "metric_delta",
+      "variant": "cone_line",
+      "label_suffix": "cone_line",
+      "quote": "Raise the earth in a line in front of you with molten fury, dealing ${$m1+0+$AP*.22+$STA*.5} Physical damage",
+      "trigger_spell": 300693,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": {
+        "cone": {
+          "angle": 54,
+          "radius": 12,
+          "offset": 3.0,
+          "behind": 135,
+          "source": "Seismic Smash 300693 EffectImplicitTargetA[0]=54 (TARGET_UNIT_CONE_ENEMY_54, 54 deg at Spell.cpp:1292-1293, no spell_cone row) and EffectRadiusIndex[0]=32 (12 yd in SpellRadius.dbc)."
+        }
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 300693,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Proves 'in a line in front of you' for Seismic Smash 300693 (TARGET_UNIT_CONE_ENEMY_54 = 54 deg full cone at Spell.cpp:1292-1293, EffectRadiusIndex 32 = 12 yd in SpellRadius.dbc; Spell.dbc). area_dummies.cone verifies dummy inside cone is struck once (0 in uncast control) while area1 just outside half-angle and area2 behind caster take 0 hits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (grants Thane's Rage 804124)",
+      "kind": "metric_delta",
+      "variant": "grants_thanes_rage",
+      "label_suffix": "grants_thanes_rage",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 804124,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistSeismicResources.cpp:42-45 casts Thane's Rage 804124 on caster when Seismic Smash 300693 is cast. Uncast control reads aura 804124 == 0; after real cast reads 1. Reference search 2026-11-27: coa-history 804124 has 219 applies / 1175 refreshes / 224 removals across 9 logs; see damage_base."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (grants Aftershock 301086)",
+      "kind": "metric_delta",
+      "variant": "grants_aftershock",
+      "label_suffix": "grants_aftershock",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 301086,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistSeismicResources.cpp:42-45 casts Aftershock 301086 on caster when Seismic Smash 300693 is cast. Uncast control reads aura 301086 == 0; after real cast reads 1. Reference search 2026-11-27: coa-history 301086 has 10663 applies / 9153 refreshes / 10670 removals across 38-41 logs; see damage_base."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Thane's Rage attack power +20% of baseline Stamina: +16 AP)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_ap_base",
+      "label_suffix": "thanes_rage_ap_base",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126,
+      "expected": 142,
+      "expected_gain": 16,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thane's Rage 804124 Effect[1] aura 268 SPELL_AURA_MOD_ATTACK_POWER_OF_STAT_PERCENT, MiscValue 2 (Stamina), BasePoints 19 + DieSides 1 = 20% ($804124s2 = 20; Spell.dbc). At ref STR 73 / STA 75 / AP 126, 804124 Effect[0] raises Stamina by int(73*0.1) = +7 to 82, and Effect[1] adds int(82 * 0.20) = +16 AP (126 -> 142, tol 0.5; excludes 0, 10% off at 14.4/17.6, and doubled +32). Paired with thanes_rage_ap_sta. Reference search 2026-11-27: see grants_thanes_rage."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Thane's Rage attack power +20% of boosted Stamina: +39 AP)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_ap_sta",
+      "label_suffix": "thanes_rage_ap_sta",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          48161,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126,
+      "expected": 165,
+      "expected_gain": 39,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stamina-boost arm for Thane's Rage 804124 (+20% Stamina as AP, Spell.dbc Effect[1] aura 268). Fixture Power Word: Fortitude 48161 (+115 STA) in both phases lifts Stamina 75 -> 190; under 804124 Stamina becomes 190 + 7 = 197, granting int(197 * 0.20) = +39 AP (126 -> 165, tol 0.5; excludes baseline +16, 10% off at 35.1/42.9, and doubled +78). Reference search 2026-11-27: see grants_thanes_rage."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Thane's Rage duration 15 sec)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_duration",
+      "label_suffix": "thanes_rage_duration",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 804124,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14200,
+      "expiry_wait_ms": 1500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13800,
+          14600
+        ],
+        "expired": [
+          15300,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$804124d = 15000 ms (Spell.dbc 804124 DurationIndex 8 = 15000 ms in SpellDuration.dbc). Uncast control reads 0; after real cast of 300693, aura 804124 reads 1 at game_time [13800, 14600] ms (> 13500 = -10%) and 0 at game_time [15300, 16200] ms (< 16500 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see grants_thanes_rage."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Thane's Rage Stamina +10% of baseline Strength: +7 Stamina)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_sta_base",
+      "label_suffix": "thanes_rage_sta_base",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75,
+      "expected": 82,
+      "expected_gain": 7,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thane's Rage 804124 Effect[0] remapped to SPELL_AURA_MOD_STAT (STAT_STAMINA) by primalist_thanes_rage_metadata (AscensionPrimalistQuakingThane.cpp:66-72) and set to int32(STR * 0.1f) by aura_ascension_thanes_rage (AscensionPrimalistQuakingThane.cpp:85-89). At ref STR 73 / STA 75, Stamina rises 75 -> 82 (+7 exact, tol 0.5; excludes 0 and doubled +14). Paired with thanes_rage_sta_str. Reference search 2026-11-27: see grants_thanes_rage."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Thane's Rage Stamina +10% of boosted Strength: +10 Stamina)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_sta_str",
+      "label_suffix": "thanes_rage_sta_str",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          58449,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75,
+      "expected": 85,
+      "expected_gain": 10,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Strength-boost arm for Thane's Rage 804124 (+10% Strength as Stamina, AscensionPrimalistQuakingThane.cpp:85-89). Fixture Strength 58449 (+30 STR, Effect[0] aura 29 MiscValue 0) in both phases lifts Strength 73 -> 103: Stamina rises 75 -> 85 (+10 = int32(103 * 0.1f), tol 0.5; excludes baseline +7 and doubled +20). Reference search 2026-11-27: see grants_thanes_rage."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Aftershock duration 15 sec)",
+      "kind": "metric_delta",
+      "variant": "aftershock_duration",
+      "label_suffix": "aftershock_duration",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 301086,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14200,
+      "expiry_wait_ms": 1500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13800,
+          14600
+        ],
+        "expired": [
+          15300,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$301086d = 15000 ms (Spell.dbc 301086 DurationIndex 8 = 15000 ms in SpellDuration.dbc). Uncast control reads 0; after real cast of 300693, aura 301086 reads 1 at game_time [13800, 14600] ms (> 13500 = -10%) and 0 at game_time [15300, 16200] ms (< 16500 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see grants_aftershock."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Aftershock makes Geode Barrage instant cast: 2500 ms -> 0 ms)",
+      "kind": "metric_delta",
+      "variant": "aftershock_instant_geode",
+      "label_suffix": "aftershock_instant_geode",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502776
+      ],
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 502776
+      },
+      "before_expected": 2500,
+      "expected": 0,
+      "expected_gain": -2500,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_instant_geode",
+        "aftershock_instant_earthquake",
+        "aftershock_instant_consumed"
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Aftershock 301086 Effect[0] aura 108 SPELLMOD_CASTING_TIME MiscValue 10 BasePoints -101 + DieSides 1 = -100% on EffectSpellClassMask[0]=2048 (Geode Barrage 502776, CastingTimeIndex 19 = 2500 ms) and [2]=268435456 (Earthquake 520745, CastingTimeIndex 5 = 2000 ms; Spell.dbc). Uncast control reads 2500 ms; after casting 300693 reads 0 ms (gain -2500, tol 1). Paired via use_time_contrast with aftershock_instant_earthquake and aftershock_instant_consumed. Reference search 2026-11-27: see grants_aftershock."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Aftershock makes Earthquake instant cast: 2000 ms -> 0 ms)",
+      "kind": "metric_delta",
+      "variant": "aftershock_instant_earthquake",
+      "label_suffix": "aftershock_instant_earthquake",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 300693,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        520745
+      ],
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 2000,
+      "expected": 0,
+      "expected_gain": -2000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_instant_geode",
+        "aftershock_instant_earthquake",
+        "aftershock_instant_consumed"
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Aftershock 301086 Effect[0] (-100% cast time) on Earthquake 520745 (CastingTimeIndex 5 = 2000 ms, SpellFamilyFlags[2]=268435456; Spell.dbc). Uncast control reads 2000 ms; after casting 300693 reads 0 ms (gain -2000, tol 1). Paired via use_time_contrast with aftershock_instant_geode and aftershock_instant_consumed. Reference search 2026-11-27: see grants_aftershock."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Aftershock consumed after next Earthquake: cast time returns to 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "aftershock_instant_consumed",
+      "label_suffix": "aftershock_instant_consumed",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 520745,
+      "gate_spell": 300693,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "setup_casts": [
+        300693
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Aftershock 301086 (ProcCharges=1, AscensionPrimalistSeismicResources.cpp:68) is consumed by casting Earthquake 520745."
+          }
+        ]
+      },
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_instant_geode",
+        "aftershock_instant_earthquake",
+        "aftershock_instant_consumed"
+      ],
+      "observe_source": "Consumption arm ('Your next Geode Barrage or Earthquake') for Aftershock 301086 (ProcCharges=1 at AscensionPrimalistSeismicResources.cpp:68 and spell_proc rev_1789904510221934100.sql:8). Setup casts 300693 after learning 300693, then casts Earthquake 520745 which consumes Aftershock (aura 301086 == 0 verified by companion arm); cast time reads 2000 ms again in both phases (gain 0, tol 1). Paired via use_time_contrast. Reference search 2026-11-27: see grants_aftershock."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (Aftershock cuts real Earthquake Rage cost by 75%: 250 -> 62 spent, +188 Rage left)",
+      "kind": "metric_delta",
+      "variant": "aftershock_cost_earthquake",
+      "label_suffix": "aftershock_cost_earthquake",
+      "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
+      "trigger_spell": 520745,
+      "gate_spell": 300693,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 250,
+      "disable_regeneration": true,
+      "setup_casts": [
+        300693
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 520745
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Earthquake 520745 actually cast in both phases (1 before, 2 cumulative after)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Aftershock 301086 is absent in control and consumed by the treatment Earthquake cast."
+          }
+        ]
+      },
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 188,
+      "expected_gain": 188,
+      "tolerance": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aftershock 301086 Effect[2] aura 108 SPELLMOD_COST MiscValue 14 BasePoints -76 + DieSides 1 = -75% ($s3 = 75) on Earthquake 520745 (PowerType 1 Rage ManaCost 250; Spell.dbc). Both phases set Rage to exact 250 before casting 520745 (control via cast_power 250; treatment via pay_power_steps(1, 250) after setup cast of 300693 grants Aftershock 301086). Control spends 250 -> 0 Rage left; treatment spends floor(250 * 0.25) = 62 -> 188 Rage left (gain +188 +- 1; excludes 0 unmodified, 10% off at 169/207, and free 250). Companion arms confirm 520745 cast in both phases and Aftershock 301086 consumed (aura == 0). Reference search 2026-11-27: see grants_aftershock."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (shared Category 89 cooldown refuses Seismic Crash 503264)",
+      "kind": "metric_delta",
+      "variant": "shared_cd_crash_refused",
+      "label_suffix": "shared_cd_crash_refused",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "learn": [
+        300693
+      ],
+      "setup_casts": [
+        300693
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503264
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "300693 Seismic Smash and 503264 Seismic Crash share Category 89 with CategoryRecoveryTime 8000 ms (Spell.dbc). Control casts Seismic Crash 503264 alone (cast_failure == 0); treatment casts 300693 as setup (1500 ms wait clears 1250 ms GCD while inside 8000 ms Category 89 CD) then attempts 503264 -> refused with 67 (SPELL_FAILED_NOT_READY). Paired with shared_cd_spike_refused. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 300693,
+      "name": "Seismic Smash (shared Category 89 cooldown refuses Seismic Spike 582532)",
+      "kind": "metric_delta",
+      "variant": "shared_cd_spike_refused",
+      "label_suffix": "shared_cd_spike_refused",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "learn": [
+        300693
+      ],
+      "setup_casts": [
+        300693
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "observe_source": "300693 Seismic Smash and 582532 Seismic Spike share Category 89 with CategoryRecoveryTime 8000 ms (Spell.dbc). Control casts Seismic Spike 582532 alone (cast_failure == 0); treatment casts 300693 as setup (1500 ms wait clears 1250 ms GCD while inside 8000 ms Category 89 CD) then attempts 582532 -> refused with 67 (SPELL_FAILED_NOT_READY). Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 505157,
+      "name": "Quake (2 charges, 8 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 8 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 8000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 505157 -> SpellChargesCategory.dbc row 34 (MaxCharges 2, RecoveryTime 8000 ms; loaded by ApplyClientSpellCharges at AscensionClassMechanics.cpp:1085-1100). Spends both charges of 505157, confirms 3rd over-cast refused at 0 charges, and brackets 8000 ms recharge at +-5% (7600 ms still 0, 8400 ms back to 1), excluding 10% off (7200 and 8800 ms) on both sides. Reference search 2026-11-27: coa-history 505157 has 1318 casts / 4071 SPELL_DAMAGE across 8 logs (mean 1201.0); coabuildhub 803974 matches ('2 Charges, 8 sec recharge'); installed Spell.dbc and SpellCharges*.dbc govern."
+    },
+    {
+      "spell": 505157,
+      "name": "Quake (Weapon Damage + Nature flat damage at reference AP 126, SP 0: [185, 201])",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Stomp the ground, dealing Weapon Damage plus ${$m3+0+$spn*.2+$AP*.1} Nature damage",
+      "trigger_spell": 505157,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 505157,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Quake 505157 lands once on dummy (0 in uncast control)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 505157,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 193,
+      "after_at_least": 185,
+      "after_at_most": 201,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "505157 Quake (SchoolMask 8 Nature, DmgClass 2 Melee, SkillLineAbility 88598, Mountain King dual 2028 Hammer 19.98-33.3, norm 2.4; Spell.dbc): Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG (0 flat) yields floor(19.98 + 126/14*2.4)..floor(33.3 + 126/14*2.4) = 41..54; Effect[2] SPELL_EFFECT_SCHOOL_DAMAGE (BasePoints 166, DieSides 2, ppl 0) + spell_bonus_data 803974 (rev_20261026_09_coa_primalist_tooltip_coefficients.sql:7, direct_bonus 0.2, ap_bonus 0.1) yields 167..168 + int(126*0.1) = 179..180. Combined sum 220..234 scaled by Primalist class tuning aura 887019 (-15%, AscensionClassTuning.h:40) with Nature magic (no armor; fixture 823764 removes partial resist; fixture 33143 prevents crits) = [187, 198.9] -> [185, 201] (midpoint 193; excludes Weapon-only 35..46, Nature-only 152..153, and doubled ~386). Paired with damage_sp and damage_ap. Reference search 2026-11-27: see charge_recharge."
+    },
+    {
+      "spell": 505157,
+      "name": "Quake (Nature SP scaling at +20000 SP: [3585, 3601])",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Stomp the ground, dealing Weapon Damage plus ${$m3+0+$spn*.2+$AP*.1} Nature damage",
+      "trigger_spell": 505157,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 505157,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Quake 505157 lands once on dummy at +20000 SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 505157,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3593,
+      "after_at_least": 3585,
+      "after_at_most": 3601,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nature spell-power arm ($spn*.2, spell_bonus_data 803974 direct_bonus 0.2) for Quake 505157 with player_spell_power 20000 (hit_arm: true): adds 20000 * 0.2 * 0.85 (887019) = +3400 to base [187, 199] -> [3587, 3599] -> [3585, 3601] (midpoint 3593; excludes unscaled [185, 201], 10% off at 3253/3933, and doubled ~6993). Fixtures 33143 and 823764 prevent crits/resists. Reference search 2026-11-27: see charge_recharge."
+    },
+    {
+      "spell": 505157,
+      "name": "Quake (AP + Normalized Weapon scaling at +20000 AP: [4795, 4820])",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Stomp the ground, dealing Weapon Damage plus ${$m3+0+$spn*.2+$AP*.1} Nature damage",
+      "trigger_spell": 505157,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 505157,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Quake 505157 lands once on dummy at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 505157,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4807,
+      "after_at_least": 4795,
+      "after_at_most": 4820,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Combined Weapon-Damage (Effect[0] normalized 1H speed 2.4 -> 20000/14*2.4 = +3428.57) and Nature AP-bonus (Effect[2] spell_bonus_data 803974 ap_bonus 0.1 -> +2000) arm for Quake 505157 with player_attack_power 20000: adds (3428.57 + 2000) * 0.85 (887019) = +4614.29 to base [187, 199] -> [4801, 4813] -> [4795, 4820] (midpoint 4807; excludes Effect[2]-only ~1893 without weapon scaling and Weapon-only ~3107 without $AP*.1). Fixtures 33143 and 823764 prevent crits/resists. Reference search 2026-11-27: see charge_recharge."
+    },
+    {
+      "spell": 505157,
+      "name": "Quake (radius 8 yd)",
+      "kind": "radius_edge",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "to enemies within $a1 yds",
+      "gate_spell": 505157,
+      "cast_spell": 505157,
+      "cast_at": "caster",
+      "hit_spell": 505157,
+      "hit_metric": "spell_damage_count",
+      "radius": 8,
+      "dummy_reach": 1.275,
+      "primary_yd": 0.1,
+      "repeats": 1,
+      "settle_ms": 1500,
+      "leeway": true,
+      "reach_source": "dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB; Spell.cpp:9437-9442 adds target combat reach for player caster against non-player target)",
+      "observe_source": "$a1 = 8 yd (Spell.dbc 505157 Effect[0]/Effect[2] EffectRadiusIndex 195 = 8.0 yd in SpellRadius.dbc, TargetA 22 TARGET_SRC_CASTER, TargetB 15 TARGET_UNIT_SRC_AREA_ENEMY; player area leeway +2.66 yd at Spell.cpp:1388-1394 + dummy 36 reach 1.275 yd -> edge 11.935 yd). Control before learn hits 0; after learning 505157 hits inside dummy (0.5 yd inside edge) and spares outside dummy (0.5 yd beyond edge). Reference search 2026-11-27: see charge_recharge."
+    },
+    {
+      "spell": 505157,
+      "name": "Quake (reduces enemy melee haste by 20%: attack time x1.2)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "and reduces their melee and ranged haste by $520463s1% for $520463d.",
+      "trigger_spell": 505157,
+      "cast_in_before": false,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2400,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "505157 Effect[1] triggers Quake debuff 520463 (Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints -21 + DieSides 1 = -20% = -$520463s1%; Spell.dbc). Unit::ApplyAttackTimePercentMod multiplies attack time by 1.20: dummy main-hand attack_time_ms rises 2000 -> 2400 ms (ratio 1.200 +- 0.005; excludes 1.00 unmodified, 1.18/1.22, and 1.44 doubled). Paired with ranged_haste. Reference search 2026-11-27: see charge_recharge."
+    },
+    {
+      "spell": 505157,
+      "name": "Quake (reduces enemy ranged haste by 20%: ranged attack time x1.2)",
+      "kind": "metric_delta",
+      "variant": "ranged_haste",
+      "label_suffix": "ranged_haste",
+      "quote": "and reduces their melee and ranged haste by $520463s1% for $520463d.",
+      "trigger_spell": 505157,
+      "cast_in_before": false,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 2
+      },
+      "before_expected": 2000,
+      "expected": 2400,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520463 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE (-20%) also scales ranged attack time (hand 2): dummy ranged attack_time_ms rises 2000 -> 2400 ms (ratio 1.200 +- 0.005; excludes 1.00 and 1.44). Paired with melee_haste. Reference search 2026-11-27: see charge_recharge."
+    },
+    {
+      "spell": 505157,
+      "name": "Quake (haste debuff 520463 duration 10 sec)",
+      "kind": "metric_delta",
+      "variant": "debuff_duration",
+      "label_suffix": "debuff_duration",
+      "quote": "and reduces their melee and ranged haste by $520463s1% for $520463d.",
+      "trigger_spell": 505157,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 520463,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9300,
+      "expiry_wait_ms": 1400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9100,
+          9700
+        ],
+        "expired": [
+          10300,
+          10900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$520463d = 10000 ms (Spell.dbc 520463 DurationIndex 1 = 10000 ms in SpellDuration.dbc). Uncast control reads 0 on dummy; after real cast of 505157, aura 520463 reads 1 at game_time [9100, 9700] ms (> 9000 = -10%) and 0 at game_time [10300, 10900] ms (< 11000 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see charge_recharge."
+    },
+    {
+      "spell": 520466,
+      "name": "Judgement of The Three Hammers (20% proc rate on direct damage)",
+      "kind": "flat_chance_rate",
+      "variant": "proc_rate",
+      "label_suffix": "proc_rate",
+      "quote": "While active, dealing direct damage has a $h% chance to hurl 3 hammers over $520467d,",
+      "chance_pct": 20,
+      "talents": [
+        520466
+      ],
+      "learn": [
+        681424,
+        60235
+      ],
+      "trigger_spell": 681424,
+      "trigger_target": "dummy",
+      "cast_power": 1000,
+      "setup": {
+        "spell": 520466,
+        "target": "caster",
+        "power": 2000,
+        "every": 6
+      },
+      "unlearned": {
+        "setup": {
+          "spell": 60235,
+          "target": "caster",
+          "every": 6
+        }
+      },
+      "setup_wait_ms": 1750,
+      "cast_wait_ms": 1500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 681424,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 520467
+      },
+      "events_per_proc": 1,
+      "cycles": 110,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Mountain Hammer 681424 (EffectChainTarget[0] 0 without 681435, single TARGET_UNIT_TARGET_ENEMY) and Judgement 520466/520467/520468 (TARGET_UNIT_CASTER / TARGET_UNIT_TARGET_ENEMY) have 0 AoE radius; Spell.dbc."
+      },
+      "observe_source": "$h = 20% (Spell.dbc 520466 ProcChance 20, Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL -> 520467; spell_proc rev_1789936971083479600.sql:7 ProcFlags 69972 Chance 20 Cooldown 0; aura_ascension_primalist_judgement at AscensionPrimalistJudgement.cpp:21-31 filters direct non-DoT non-520468 enemy damage). 20 parts x 8 streams x 110 cycles = 17600 trials (>= 17319 flip-proof trials for 20% G-19 band 18..22%); setup recasts 520466 every 6 casts (1750 + 6*1500 = 10750 ms < 15000 ms duration); unlearned arm casts harmless 60235 and expects 0 procs. Reference search 2026-11-27: coa-history 520466/520468: 0 events in 186 logs (positive controls: 300693 1394 casts, 505157 1318 casts, 681424 20 casts); coabuildhub spells_master_index.json 520466 matches verbatim; installed Spell.dbc governs."
+    },
+    {
+      "spell": 520466,
+      "name": "Judgement of The Three Hammers (hurls 3 hammers per proc)",
+      "kind": "metric_delta",
+      "variant": "three_hammers",
+      "label_suffix": "three_hammers",
+      "quote": "While active, dealing direct damage has a $h% chance to hurl 3 hammers over $520467d,",
+      "trigger_spell": 505157,
+      "gate_spell": 520466,
+      "forced_roll": 520466,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "learn": [
+        520466
+      ],
+      "setup_casts": [
+        520466
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520468,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520466 procs 520467 (DurationIndex 39 = 2000 ms, EffectAmplitude[0] = 999 ms, AttributesEx5 512 SPELL_ATTR5_START_PERIODIC_AT_APPLY -> ticks at 0, 999, 1998 ms = 3 hammers of 520468; Spell.dbc). With forced_roll 520466 (rate proved separately by proc_rate), instant Quake 505157 strikes dummy without 520466 active (control: 0 hits of 520468) vs after real cast of 520466 (treatment: exactly 3 hits of 520468 within 2600 ms, tol 0). Reference search 2026-11-27: see proc_rate."
+    },
+    {
+      "spell": 520466,
+      "name": "Judgement of The Three Hammers (hammer barrage 520467 lasts 2 sec: present at 1850 ms)",
+      "kind": "metric_delta",
+      "variant": "barrage_lasts",
+      "label_suffix": "barrage_lasts",
+      "quote": "While active, dealing direct damage has a $h% chance to hurl 3 hammers over $520467d,",
+      "trigger_spell": 505157,
+      "gate_spell": 520466,
+      "forced_roll": 520466,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "learn": [
+        520466
+      ],
+      "setup_casts": [
+        520466
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 520467,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1860,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1810,
+          1960
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Lower duration bracket for $520467d = 2000 ms (Spell.dbc 520467 DurationIndex 39 = 2000 ms). Instant Quake 505157 hits dummy at t=0 -> forced_roll 520466 applies 520467 at t=0: absent (0) without 520466, present (1) at game_time [1810, 1960] ms (> 1800 = -10%). Paired with barrage_ends. Reference search 2026-11-27: see proc_rate."
+    },
+    {
+      "spell": 520466,
+      "name": "Judgement of The Three Hammers (hammer barrage 520467 ends by 2120 ms)",
+      "kind": "metric_delta",
+      "variant": "barrage_ends",
+      "label_suffix": "barrage_ends",
+      "quote": "While active, dealing direct damage has a $h% chance to hurl 3 hammers over $520467d,",
+      "trigger_spell": 505157,
+      "gate_spell": 520466,
+      "forced_roll": 520466,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "learn": [
+        520466
+      ],
+      "setup_casts": [
+        520466
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 520467
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 520467 actually procced in treatment before expiring."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 520467,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2100,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2040,
+          2190
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper duration bracket for $520467d = 2000 ms: companion arm confirms 520467 was cast once in treatment; aura 520467 reads 0 at game_time [2040, 2190] ms (< 2200 = +10%), excluding +10% overrun. Paired with barrage_lasts. Reference search 2026-11-27: see proc_rate."
+    },
+    {
+      "spell": 520466,
+      "name": "Judgement of The Three Hammers (3 hammers Physical damage vs tooltip O-37: [305, 322])",
+      "kind": "metric_delta",
+      "variant": "hammer_damage_base",
+      "label_suffix": "hammer_damage_base",
+      "quote": "each dealing ${$520468m1+0+$SP*0.325+$AP*0.278} Physical damage.",
+      "trigger_spell": 505157,
+      "gate_spell": 520466,
+      "forced_roll": 520466,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "learn": [
+        520466
+      ],
+      "setup_casts": [
+        520466
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520468,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 hammers (520468) landed on dummy in treatment (0 in control)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520468,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 313,
+      "after_at_least": 305,
+      "after_at_most": 322,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip formula ${$520468m1+0+$SP*0.325+$AP*0.278} borrows $520468m1 without a ppl term (owner ruling O-37: displayed value 100 governs, confirmed by packet 135.028 and coabuildhub '100 + 32.5% SP + 27.8% AP'). At ref stats (SP 0, AP 126): per-hammer tooltip = 100 + int(126*0.278) = 135; with 887019 (-15%) and dummy 36 armor (0.9073..0.9124) = 104.1..104.7 per hammer -> 3 hammers = [312, 315] -> [305, 322]. Note: Spell.dbc 520468 carries BaseLevel 1, MaxLevel 0, EffectRealPointsPerLevel[0] 5.0 (+295 at lvl 60 -> 395 base, ~332/hammer, ~996 total), so this check expects an O-37 ALERT. Fixture 33143 prevents crits. Reference search 2026-11-27: see proc_rate."
+    },
+    {
+      "spell": 520466,
+      "name": "Judgement of The Three Hammers (buff 520466 lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "buff_duration",
+      "label_suffix": "buff_duration",
+      "quote": "Lasts for $d.",
+      "trigger_spell": 520466,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 520466,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14200,
+      "expiry_wait_ms": 1500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13800,
+          14600
+        ],
+        "expired": [
+          15300,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 15000 ms (Spell.dbc 520466 DurationIndex 8 = 15000 ms in SpellDuration.dbc). Uncast control reads 0; after real cast of 520466, aura 520466 reads 1 at game_time [13800, 14600] ms (> 13500 = -10%) and 0 at game_time [15300, 16200] ms (< 16500 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see proc_rate."
+    },
+    {
+      "spell": 520466,
+      "name": "Judgement of The Three Hammers (scales +50% with Mountain Hammer modifier 680405)",
+      "kind": "metric_delta",
+      "variant": "mountain_hammer_mod",
+      "label_suffix": "mountain_hammer_mod",
+      "quote": "Damage scales with damage modifiers to Mountain Hammer.",
+      "trigger_spell": 505157,
+      "gate_spell": 680405,
+      "forced_roll": 520466,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "learn": [
+        520466
+      ],
+      "setup_casts": [
+        520466
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_since": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520468,
+              "target": "dummy"
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Confirms 3 hammers (520468) landed in each phase (3 before, 6 cumulative after)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520468,
+        "target": "dummy"
+      },
+      "before_expected": 300,
+      "expected": 450,
+      "expected_ratio": 1.5,
+      "tolerance": 0.01,
+      "wait_ms": 2600,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistJudgement.cpp:70-71 applies player->ApplySpellMod(MountainHammer=681130, SPELLMOD_DAMAGE, hit.damage) on Judgement Damage 520468 (SpellFamilyFlags [0,0,0], DieSides 1 zero variance). Everythings A Nail 680405 (Effect[0] aura 108 SPELLMOD_DAMAGE +50% on Mountain Hammer mask 0x100000; Spell.dbc) is absent in control and learned by real learn between phases; forced_roll 520466 triggers 3 non-crit hammers per phase (fixture 33143 on dummy; phase_since isolates each phase's 3-hammer sum): expected_ratio 1.50 +- 0.01 (excludes 1.00 unmodified, 1.25, and 2.00 doubled). Reference search 2026-11-27: see proc_rate."
+    },
+    {
+      "spell": 520469,
+      "name": "Shattering (+1% melee crit chance per hammer = +3% for 3 hammers)",
+      "kind": "metric_delta",
+      "variant": "crit_chance_melee",
+      "label_suffix": "crit_chance_melee",
+      "quote": "Damage dealt by each hammer triggered by Judgment of The Three Hammers now grants you $520729s1% increased critical strike chance",
+      "trigger_spell": 505157,
+      "gate_spell": 520469,
+      "forced_roll": 520466,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "learn": [
+        520466
+      ],
+      "setup_casts": [
+        520466
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "crit_field_refresh": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520468,
+              "target": "dummy"
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Confirms 3 hammers (520468) landed in each phase (3 cumulative before, 6 after)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 520729,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 0 stacks of 520729 without 520469 and 3 stacks (1 per hammer) with 520469."
+          }
+        ]
+      },
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.05,
+      "wait_ms": 2500,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "Shattering 520469 (AscensionPrimalistShattering.cpp:22-28) casts 520729 on each 520468 hammer hit; 520729 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 0 + DieSides 1 = +1% ($520729s1 = 1; HandleAuraModCritPct at SpellAuraEffects.cpp:5027-5030 updates melee and spell crit; Spell.dbc). With forced_roll 520466, 3 hammers land in both phases -> 0 stacks without 520469, 3 stacks with 520469 -> melee_crit_chance_refreshed rises by +3.00% (tol 0.05; excludes 0%, +1%, +2%, +4%, +6%). Paired with crit_chance_spell. Reference search 2026-11-27: coa-history 520469/520729: 0 events in 186 logs (see 520466 positive controls); coabuildhub spells_master_index.json 520469 matches verbatim; installed Spell.dbc governs."
+    },
+    {
+      "spell": 520469,
+      "name": "Shattering (+1% spell crit chance per hammer = +3% for 3 hammers)",
+      "kind": "metric_delta",
+      "variant": "crit_chance_spell",
+      "label_suffix": "crit_chance_spell",
+      "quote": "Damage dealt by each hammer triggered by Judgment of The Three Hammers now grants you $520729s1% increased critical strike chance",
+      "trigger_spell": 505157,
+      "gate_spell": 520469,
+      "forced_roll": 520466,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "learn": [
+        520466
+      ],
+      "setup_casts": [
+        520466
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 520729,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 3 stacks of 520729 after 3 hammers with 520469 (0 without)."
+          }
+        ]
+      },
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.05,
+      "wait_ms": 2500,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "520729 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT (+1% per stack) also updates spell crit chance (SpellAuraEffects.cpp:5030). 3 hammers grant 3 stacks -> Nature spell_crit_chance rises by +3.00% (tol 0.05; excludes 0%, +1%, +6%). Paired with crit_chance_melee. Reference search 2026-11-27: see crit_chance_melee."
+    },
+    {
+      "spell": 520469,
+      "name": "Shattering (buff 520729 lasts 10 sec: present at 11500 ms after trigger / ~9.4 s after 3rd hammer)",
+      "kind": "metric_delta",
+      "variant": "duration_lasts",
+      "label_suffix": "duration_lasts",
+      "quote": "and damage for $520729d,",
+      "trigger_spell": 505157,
+      "gate_spell": 520469,
+      "forced_roll": 520466,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "learn": [
+        520466
+      ],
+      "setup_casts": [
+        520466
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 520729,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11200,
+          11850
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Lower duration bracket for $520729d = 10000 ms (Spell.dbc 520729 DurationIndex 1 = 10000 ms). Instant Quake 505157 triggers 520467 at t=0 -> 3rd hammer (520468, Speed 32, 3 yd ~94 ms) hits at t~2092 ms and refreshes 520729 to full 10000 ms (expiry at t~12092 ms). Reads aura 520729 == 0 without 520469 and 1 with 520469 at game_time [11200, 11850] ms (> 2092 + 9000 = 11092 ms = -10%). Paired with duration_ends. Reference search 2026-11-27: see crit_chance_melee."
+    },
+    {
+      "spell": 520469,
+      "name": "Shattering (buff 520729 ends by 12500 ms after trigger / ~10.4 s after 3rd hammer)",
+      "kind": "metric_delta",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "and damage for $520729d,",
+      "trigger_spell": 505157,
+      "gate_spell": 520469,
+      "forced_roll": 520466,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "learn": [
+        520466
+      ],
+      "setup_casts": [
+        520466
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 520729
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 520729 was cast 3 times (once per hammer) in treatment before expiring."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 520729,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12550,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          12250,
+          12950
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper duration bracket for $520729d = 10000 ms (3rd hammer refreshes at t~2092 ms -> expires at t~12092 ms). Companion arm confirms 520729 was cast 3 times in treatment; aura 520729 reads 0 at game_time [12250, 12950] ms (< 2092 + 11000 = 13092 ms = +10%), excluding +10% overrun. Paired with duration_lasts. Reference search 2026-11-27: see crit_chance_melee."
+    },
+    {
+      "spell": 520469,
+      "name": "Shattering (+10% damage done at 10 real stacks on Mountain Hammer)",
+      "kind": "metric_delta",
+      "variant": "damage_done",
+      "label_suffix": "damage_done",
+      "quote": "and damage for $520729d,",
+      "trigger_spell": 681424,
+      "gate_spell": 520469,
+      "forced_roll": 520466,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        520466,
+        582532
+      ],
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "setup_casts": [
+        520466,
+        582532,
+        582532,
+        582532,
+        582532
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 2200,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_since": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 520729,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "Confirms 0 stacks of 520729 in control and 10 real stacks in treatment."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681424,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms 1 Mountain Hammer 681424 hit per phase (1 before, 2 cumulative after)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681424,
+        "target": "dummy"
+      },
+      "before_expected": 540,
+      "expected": 594,
+      "expected_ratio": 1.1,
+      "tolerance": 0.015,
+      "wait_ms": 500,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "520729 Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (+1% damage done per stack; Spell.dbc). Setup casts 520466 + 4x Seismic Spike 582532 (with forced_roll 520466 -> 12 hammers -> 0 stacks without 520469, 10 real stacks with 520469, confirmed by companion arm), then casts a single deterministic Mountain Hammer 681424 (DieSides 1, fixture 33143 prevents crits, phase_since isolates the single trigger hit): before ~547 (>= 540), after at 10 stacks = 1.10x (expected_ratio 1.10 +- 0.015; excludes 1.00 unmodified, 1.05 half, and 1.20 doubled). Reference search 2026-11-27: see crit_chance_melee.",
+      "phase_power": [
+        0,
+        2400,
+        2400
+      ]
+    },
+    {
+      "spell": 520469,
+      "name": "Shattering (stacks cap strictly at 10 after 12 hammers)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking up to $520729u times.",
+      "trigger_spell": 681424,
+      "gate_spell": 520469,
+      "forced_roll": 520466,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        520466,
+        681424
+      ],
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "setup_casts": [
+        520466,
+        681424,
+        681424,
+        681424
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 2200,
+      "trigger_reset_after_setup": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520468,
+              "target": "dummy"
+            },
+            "before_expected": 12,
+            "expected": 24,
+            "tolerance": 0,
+            "source": "Confirms 12 hammers (> 10 cap) landed in each phase (12 before, 24 cumulative after)."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520729,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 11500,
+      "void_on_cast_failure": true,
+      "observe_source": "$520729u = 10 (Spell.dbc 520729 StackAmount 10). With forced_roll 520466, 3 setup casts + 1 trigger cast of 681424 (all within 15 s 520466 buff and 10 s 520729 refresh window) hurl 12 hammers (520468 count == 12 per phase verified by companion arm): aura_stacks of 520729 reads 0 without 520469 and caps strictly at 10 with 520469 (tol 0; excludes 9, 11, and uncapped 12). Reference search 2026-11-27: see crit_chance_melee."
+    },
+    {
+      "spell": 561193,
+      "name": "Quaking Thane (striking 5 enemies with Quake grants Thane's Rage)",
+      "kind": "metric_delta",
+      "variant": "quake_5_enemies",
+      "label_suffix": "quake_5_enemies",
+      "quote": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.@s:804124:0@",
+      "trigger_spell": 505157,
+      "gate_spell": 561193,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804124,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_ascension_quaking_thane::Hit (AscensionPrimalistQuakingThane.cpp:39-45, rev_1789943657921834900.sql:6 on -803974) counts distinct enemy Quake victims and casts Thane's Rage 804124 on caster when victims == 5. Places 1 primary dummy (3 yd) + 4 area_dummies (3.2..3.8 yd) = 5 enemies inside 8 yd Quake radius: aura 804124 reads 0 without 561193 (control) and 1 after real learn of 561193. Paired with quake_4_enemies_control and mountain_hammer_grants. Reference search 2026-11-27: coa-history 561193: 0 events (passive), 804124: 219 applies / 1175 refreshes across 9 logs; coabuildhub spells_master_index.json 561193 matches verbatim; installed Spell.dbc governs."
+    },
+    {
+      "spell": 561193,
+      "name": "Quaking Thane (boundary control: striking only 4 enemies with Quake does NOT grant Thane's Rage)",
+      "kind": "metric_delta",
+      "variant": "quake_4_enemies_control",
+      "label_suffix": "quake_4_enemies_control",
+      "quote": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.@s:804124:0@",
+      "trigger_spell": 505157,
+      "gate_spell": 561193,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 505157,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Quake 505157 actually hit the primary dummy in both phases (4 enemies total)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804124,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Threshold boundary control ('at least 5 enemies') for Quaking Thane 561193 (AscensionPrimalistQuakingThane.cpp:43): with 1 primary + 3 area_dummies = 4 enemies inside 8 yd (hit confirmed by companion arm), aura 804124 stays 0 even with 561193 learned. Paired with quake_5_enemies and mountain_hammer_grants. Reference search 2026-11-27: see quake_5_enemies."
+    },
+    {
+      "spell": 561193,
+      "name": "Quaking Thane (casting Mountain Hammer grants Thane's Rage)",
+      "kind": "metric_delta",
+      "variant": "mountain_hammer_grants",
+      "label_suffix": "mountain_hammer_grants",
+      "quote": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.@s:804124:0@",
+      "trigger_spell": 681424,
+      "gate_spell": 561193,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 804124,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_ascension_quaking_thane::Cast (AscensionPrimalistQuakingThane.cpp:47-51, rev_1789943657921834900.sql:7 on -681130) casts Thane's Rage 804124 on caster on Mountain Hammer cast. Aura 804124 reads 0 without 561193 (control) and 1 after real learn of 561193. Paired with quake_5_enemies and quake_4_enemies_control. Reference search 2026-11-27: see quake_5_enemies."
+    },
+    {
+      "spell": 561193,
+      "name": "Quaking Thane (Thane's Rage attack power +20% of baseline Stamina: +16 AP)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_ap_base",
+      "label_suffix": "thanes_rage_ap_base",
+      "quote": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.@s:804124:0@",
+      "trigger_spell": 681424,
+      "gate_spell": 561193,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126,
+      "expected": 142,
+      "expected_gain": 16,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thane's Rage 804124 granted by Quaking Thane 561193 on Mountain Hammer 681424 cast: Effect[1] aura 268 (+20% of Stamina as AP, $804124s2 = 20; Spell.dbc). At ref STR 73 / STA 75 (82 under 804124), AP rises 126 -> 142 (+16 exact, tol 0.5; excludes 0 and doubled +32). Paired with thanes_rage_ap_sta. Reference search 2026-11-27: see quake_5_enemies."
+    },
+    {
+      "spell": 561193,
+      "name": "Quaking Thane (Thane's Rage attack power +20% of boosted Stamina: +39 AP)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_ap_sta",
+      "label_suffix": "thanes_rage_ap_sta",
+      "quote": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.@s:804124:0@",
+      "trigger_spell": 681424,
+      "gate_spell": 561193,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          48161,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126,
+      "expected": 165,
+      "expected_gain": 39,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stamina-boost arm for Thane's Rage 804124 via Quaking Thane 561193: fixture 48161 (+115 STA) in both phases lifts Stamina 75 -> 190 (197 under 804124), granting int(197 * 0.20) = +39 AP (126 -> 165, tol 0.5; excludes baseline +16 and doubled +78). Reference search 2026-11-27: see quake_5_enemies."
+    },
+    {
+      "spell": 561193,
+      "name": "Quaking Thane (Thane's Rage lasts 15 sec: present at 14200 ms)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_duration_lasts",
+      "label_suffix": "thanes_rage_duration_lasts",
+      "quote": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.@s:804124:0@",
+      "trigger_spell": 681424,
+      "gate_spell": 561193,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 804124,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13800,
+          14600
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Lower duration bracket for $804124d = 15000 ms (DurationIndex 8 = 15000 ms) granted by Quaking Thane 561193 on Mountain Hammer 681424 AfterCast (instant at cast): reads 0 without 561193, 1 with 561193 at game_time [13800, 14600] ms (> 13500 = -10%). Paired with thanes_rage_duration_ends. Reference search 2026-11-27: see quake_5_enemies."
+    },
+    {
+      "spell": 561193,
+      "name": "Quaking Thane (Thane's Rage ends by 15700 ms)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_duration_ends",
+      "label_suffix": "thanes_rage_duration_ends",
+      "quote": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.@s:804124:0@",
+      "trigger_spell": 681424,
+      "gate_spell": 561193,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 804124
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 804124 was cast once in treatment before expiring."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804124,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          15300,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper duration bracket for $804124d = 15000 ms via Quaking Thane 561193: companion arm confirms 804124 cast once in treatment; aura 804124 reads 0 at game_time [15300, 16200] ms (< 16500 = +10%), excluding +10% overrun. Paired with thanes_rage_duration_lasts. Reference search 2026-11-27: see quake_5_enemies."
+    },
+    {
+      "spell": 561193,
+      "name": "Quaking Thane (Thane's Rage Stamina +10% of baseline Strength: +7 Stamina)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_sta_base",
+      "label_suffix": "thanes_rage_sta_base",
+      "quote": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.@s:804124:0@",
+      "trigger_spell": 681424,
+      "gate_spell": 561193,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75,
+      "expected": 82,
+      "expected_gain": 7,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thane's Rage 804124 granted by Quaking Thane 561193 raises Stamina by int32(STR * 0.1f) (AscensionPrimalistQuakingThane.cpp:85-89): at ref STR 73 / STA 75, rises 75 -> 82 (+7 exact, tol 0.5; excludes 0 and doubled +14). Paired with thanes_rage_sta_str. Reference search 2026-11-27: see quake_5_enemies."
+    },
+    {
+      "spell": 561193,
+      "name": "Quaking Thane (Thane's Rage Stamina +10% of boosted Strength: +10 Stamina)",
+      "kind": "metric_delta",
+      "variant": "thanes_rage_sta_str",
+      "label_suffix": "thanes_rage_sta_str",
+      "quote": "Striking at least 5 enemies with Quake or casting Mountain Hammer now grants you Thane's Rage.@s:804124:0@",
+      "trigger_spell": 681424,
+      "gate_spell": 561193,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          58449,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75,
+      "expected": 85,
+      "expected_gain": 10,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Strength-boost arm for Thane's Rage 804124 via Quaking Thane 561193: fixture 58449 (+30 STR) lifts STR 73 -> 103, raising Stamina 75 -> 85 (+10 = int32(103 * 0.1f), tol 0.5; excludes baseline +7 and doubled +20). Reference search 2026-11-27: see quake_5_enemies."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (Aftershock makes Geode Barrage instant cast: 2500 ms -> 0 ms)",
+      "kind": "metric_delta",
+      "variant": "aftershock_instant_geode",
+      "label_suffix": "aftershock_instant_geode",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 301086,
+      "gate_spell": 680395,
+      "attack_swings": 1,
+      "forced_roll": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502776
+      ],
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 502776
+      },
+      "before_expected": 2500,
+      "expected": 0,
+      "expected_gain": -2500,
+      "tolerance": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_instant_geode",
+        "aftershock_instant_earthquake",
+        "aftershock_instant_control"
+      ],
+      "observe_source": "Aftershock 301086 granted by Mountain Giant 680395 (attack_swings 1, forced_roll 680395) makes Geode Barrage 502776 instant cast (2500 -> 0 ms, gain -2500, tol 1). Paired via use_time_contrast with aftershock_instant_earthquake and aftershock_instant_control. Reference search 2026-11-27: coa-history 680395: 0 events (passive), 301086: 10663 applies / 9153 refreshes across 38-41 logs; coabuildhub spells_master_index.json 680395 matches verbatim; installed Spell.dbc governs."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (Aftershock makes Earthquake instant cast: 2000 ms -> 0 ms)",
+      "kind": "metric_delta",
+      "variant": "aftershock_instant_earthquake",
+      "label_suffix": "aftershock_instant_earthquake",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 301086,
+      "gate_spell": 680395,
+      "attack_swings": 1,
+      "forced_roll": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        520745
+      ],
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 2000,
+      "expected": 0,
+      "expected_gain": -2000,
+      "tolerance": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_instant_geode",
+        "aftershock_instant_earthquake",
+        "aftershock_instant_control"
+      ],
+      "observe_source": "Aftershock 301086 granted by Mountain Giant 680395 makes Earthquake 520745 instant cast (2000 -> 0 ms, gain -2000, tol 1). Paired via use_time_contrast with aftershock_instant_geode and aftershock_instant_control. Reference search 2026-11-27: see aftershock_instant_geode."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (control: Aftershock leaves Stoneshard cast time unchanged at 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "aftershock_instant_control",
+      "label_suffix": "aftershock_instant_control",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 301086,
+      "gate_spell": 680395,
+      "attack_swings": 1,
+      "forced_roll": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        681536
+      ],
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_instant_geode",
+        "aftershock_instant_earthquake",
+        "aftershock_instant_control"
+      ],
+      "observe_source": "Zero-gain control arm for Mountain Giant 680395 Aftershock instant-cast (use_time_contrast): Stoneshard 681536 (CastingTimeIndex 5 = 2000 ms, SpellFamilyFlags[1]=0x200) is outside Aftershock 301086's class mask ([0x800, 0, 0x10000000]) and stays 2000 -> 2000 ms (gain 0, tol 1). Reference search 2026-11-27: see aftershock_instant_geode."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (Aftershock reduces Earthquake cost by 75%: 250 -> 62.5 Rage)",
+      "kind": "metric_delta",
+      "variant": "aftershock_cost_earthquake",
+      "label_suffix": "aftershock_cost_earthquake",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 301086,
+      "gate_spell": 680395,
+      "attack_swings": 1,
+      "forced_roll": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        520745
+      ],
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 250,
+      "expected": 62.5,
+      "expected_gain": -187.5,
+      "tolerance": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_cost_earthquake",
+        "aftershock_cost_control"
+      ],
+      "observe_source": "Aftershock 301086 granted by Mountain Giant 680395 reduces Earthquake 520745 Rage cost by 75% ($s3 = 75): 250 -> 62.5 (integer 62 or 63 within tol 1; gain -187.5). Paired via use_time_contrast with aftershock_cost_control. Reference search 2026-11-27: see aftershock_instant_geode."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (control: Aftershock leaves Stoneshard cost unchanged at 400 Rage)",
+      "kind": "metric_delta",
+      "variant": "aftershock_cost_control",
+      "label_suffix": "aftershock_cost_control",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 301086,
+      "gate_spell": 680395,
+      "attack_swings": 1,
+      "forced_roll": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        681536
+      ],
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 400,
+      "expected": 400,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_cost_earthquake",
+        "aftershock_cost_control"
+      ],
+      "observe_source": "Zero-gain control arm for Mountain Giant 680395 Aftershock cost reduction (use_time_contrast): Stoneshard 681536 (ManaCost 400 Rage) is outside Aftershock 301086's class mask and stays 400 -> 400 (gain 0, tol 1). Reference search 2026-11-27: see aftershock_instant_geode."
+    },
+    {
+      "spell": 681424,
+      "name": "Mountain Hammer (Physical damage at reference AP 126, SP 0: [542, 553])",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
+      "trigger_spell": 681424,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681424,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Mountain Hammer 681424 hits dummy once (0 in uncast control)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681424,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 547,
+      "after_at_least": 542,
+      "after_at_most": 553,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "681424 Mountain Hammer Rank 6 (SkillLineAbility 49434, BaseLevel 60, MaxLevel 70, Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 688 + DieSides 1 = 689, ppl 4.38 -> 0 at lvl 60, SchoolMask 1 Physical, DmgClass 1 Magic, PowerType 1 Rage ManaCost 200, Speed 28.0, EquippedItemSubClassMask 41105 satisfied by Mountain King dual 2028 Hammer; Spell.dbc) + spell_bonus_data 681130 (rev_20261026_09_coa_primalist_tooltip_coefficients.sql:9, direct_bonus 0.355, ap_bonus 0.155). At ref stats (SP 0, AP 126): 689 + int(126*0.155) = 708; * 0.85 (887019 class tuning, AscensionClassTuning.h:40) = 601.8; * dummy 36 armor (0.9073..0.9124) = [546.0, 549.1] -> [542, 553] (midpoint 547; excludes 0, unscaled, and doubled ~1095). Fixture 33143 prevents crits. Paired with damage_ap and damage_sp. Reference search 2026-11-27: coa-history 681424 has 20 casts / 20 SPELL_DAMAGE across 6 logs (mean 1794.0); coabuildhub 681130 matches formula; installed Spell.dbc governs."
+    },
+    {
+      "spell": 681424,
+      "name": "Mountain Hammer (AP scaling at +20000 AP: [2930, 2960])",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
+      "trigger_spell": 681424,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681424,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Mountain Hammer 681424 hits dummy once at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681424,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2945,
+      "after_at_least": 2930,
+      "after_at_most": 2960,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP-scaling arm ($AP*0.155, spell_bonus_data 681130 ap_bonus 0.155) for Mountain Hammer 681424 with player_attack_power 20000 (+3100 pre-mitigation): (708 + 3100) * 0.85 (887019) * (0.9073..0.9124 armor) = [2936.7, 2953.3] -> [2930, 2960] (midpoint 2945; excludes unscaled 547, 10% off at 2705/3185, and doubled ~5343). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 681424,
+      "name": "Mountain Hammer (SP scaling at +20000 SP: [6015, 6065])",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
+      "trigger_spell": 681424,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681424,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Mountain Hammer 681424 hits dummy once at +20000 SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681424,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6040,
+      "after_at_least": 6015,
+      "after_at_most": 6065,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SP-scaling arm ($spn*0.355, spell_bonus_data 681130 direct_bonus 0.355) for Mountain Hammer 681424 with player_spell_power 20000 (ApplySpellPowerBonus -> m_baseSpellPower, +7100 pre-mitigation): (708 + 7100) * 0.85 (887019) * (0.9073..0.9124 armor) = [6021.6, 6055.4] -> [6015, 6065] (midpoint 6040; excludes unscaled 547, 10% off at 5491/6589, and doubled ~11533). Note: pure Nature-only SP aura (SPELL_AURA_MOD_DAMAGE_DONE MiscValue 8) is not remapped for 681130 in Unit.cpp:9914 (observation documented in report). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 681424,
+      "name": "Mountain Hammer (tooltip $?s680405 mismatch alert: 680405 grants 0 extra nearby targets)",
+      "kind": "metric_delta",
+      "variant": "nearby_enemies_680405",
+      "label_suffix": "nearby_enemies_680405",
+      "quote": "$?s680405[ and up to $x nearby enemies,][]",
+      "trigger_spell": 681424,
+      "gate_spell": 680405,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681424,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 6,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reproducing alert for DBC tooltip mismatch across all 6 ranks of Mountain Hammer (681130, 681420..681424): Description[enUS] writes '$?s680405[ and up to $x nearby enemies,][]', gating the multi-target text on 680405 (Everythings A Nail: Effect[0] aura 108 SPELLMOD_DAMAGE +50%, 0 jump targets) instead of 681435 (Hammer Time!: Effect[0] aura 107 SPELLMOD_JUMP_TARGETS +5, already proven in 681435). With 6 dummies inside 10 yd, learning 680405 leaves Mountain Hammer hitting only 1 enemy (cumulative 2, gain 1 vs expected 5) -> genuine ALERT. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 681424,
+      "name": "Mountain Hammer (stun duration 5 sec on humanoid target)",
+      "kind": "metric_delta",
+      "variant": "stun_duration",
+      "label_suffix": "stun_duration",
+      "quote": "and stunning them for $d.",
+      "trigger_spell": 681424,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 681424,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4750,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4660,
+          4980
+        ],
+        "expired": [
+          5260,
+          5580
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 5000 ms (Spell.dbc 681424 DurationIndex 28 = 5000 ms, Effect[1] aura 12 SPELL_AURA_MOD_STUN EffectMechanic 12, Speed 28.0 -> ~107 ms flight over 3 yd, lands at ~107 ms and expires at ~5107 ms). Humanoid Kobold Vermin 6 (stock dummy 36 is Mechanical): uncast control reads 0; after real cast reads 1 at game_time [4660, 4980] ms (4553..4873 ms post-impact > 4500 = -10%) and 0 at [5260, 5580] ms (5153..5473 ms post-impact < 5500 = +10%), excluding 10% off on both sides. Paired with stun_interrupt. Reference search 2026-11-27: see damage_base (coa-history 681424 has 8 SPELL_AURA_APPLIED / 8 SPELL_AURA_REMOVED across 3 logs)."
+    },
+    {
+      "spell": 681424,
+      "name": "Mountain Hammer (stun interrupts humanoid target channel)",
+      "kind": "metric_delta",
+      "variant": "stun_interrupt",
+      "label_suffix": "stun_interrupt",
+      "quote": "and stunning them for $d.",
+      "trigger_spell": 681424,
+      "cast_in_before": false,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "target_casts_before": [
+        12051
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Proves Mountain Hammer 681424 Effect[1] SPELL_AURA_MOD_STUN actually stuns the target: humanoid Kobold Vermin 6 channels Evocation 12051 (casting == 1 before cast) and is stunned out of the channel (casting == 0 at 500 ms after 681424 cast). Paired with stun_duration. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (36-hit Physical damage vs tooltip O-37: [28000, 28410])",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Move the earth, dealing ${$806186m2+$SP*.65+$AP*.17+$STA*1.25} Physical damage",
+      "trigger_spell": 806185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "setup_casts": [
+        806185,
+        806185,
+        806185,
+        806185,
+        806185,
+        806185,
+        806185,
+        806185,
+        806185,
+        806185,
+        806185
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 4500,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806186,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 36,
+            "tolerance": 0,
+            "source": "Confirms all 36 pulses (12 casts x 3 pulses) of Mountain Fury 806186 landed on dummy."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 28205,
+      "after_at_least": 28000,
+      "after_at_most": 28410,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806185 Mountain Fury -> 807724 -> 806186 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE (BasePoints 891, DieSides 15, SchoolMask 1 Physical, DmgClass 2 Melee; Spell.dbc) + spell_bonus_data 806186 (rev_1789895379868557400.sql:5 direct_bonus 0.65, ap_bonus 0.17) + AscensionPrimalistMountainFury.cpp:55 (+1.25*Stamina). Tooltip borrows $806186m2 without ppl (O-37 displayed base 892..906, mean 899): at ref stats (SP 0, AP 126, STA 75), per-hit tooltip mean = (899 + 21 + 93) * 0.85 (887019) * dummy 36 armor (0.9073..0.9124) = 781.2..785.6 (sd 3.35). Over 12 casts x 3 pulses = 36 non-crit hits (fixture 33143), tooltip 36-hit 6-sigma band across armor is [28000, 28410] (midpoint 28205; P(false alert) < 1e-8). Server Spell.dbc 806186 carries BaseLevel 58, MaxLevel 60, ppl 5.2 (+10 at lvl 60 -> 902..916 -> 36-hit mean ~28526..28562 +- 20.1, > +5.7 sigma above 28410), so this check deterministically ALERTS on O-37 with < 1e-8 flip risk. Paired with damage_sp, damage_ap, damage_sta. Reference search 2026-11-27: coa-history 806185/806186/807434: 0 events in 186 logs (see 300693/505157 positive controls); coabuildhub spells_master_index.json 806185 matches coefficients; installed Spell.dbc governs."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (SP scaling at +20000 SP: [10800, 10885])",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Move the earth, dealing ${$806186m2+$SP*.65+$AP*.17+$STA*1.25} Physical damage",
+      "trigger_spell": 806185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806186,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 pulse of 806186 landed on dummy at +20000 SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10840,
+      "after_at_least": 10790,
+      "after_at_most": 10890,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SP-scaling arm ($SP*.65, spell_bonus_data 806186 direct_bonus 0.65) for Mountain Fury 806185 with player_spell_power 20000 (+13000 pre-mitigation): (1007..1021 + 13000) * 0.85 (887019) * (0.9073..0.9124 dummy 36 armor) = [10802, 10874] -> [10790, 10890] (midpoint 10840; excludes unscaled ~784, 10% off at 9835/11845, and doubled ~20896). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (AP scaling at +20000 AP: [3395, 3445])",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Move the earth, dealing ${$806186m2+$SP*.65+$AP*.17+$STA*1.25} Physical damage",
+      "trigger_spell": 806185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806186,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 pulse of 806186 landed on dummy at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3420,
+      "after_at_least": 3395,
+      "after_at_most": 3445,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP-scaling arm ($AP*.17, spell_bonus_data 806186 ap_bonus 0.17) for Mountain Fury 806185 with player_attack_power 20000 (+3400 pre-mitigation): (1007..1021 + 3400) * 0.85 (887019) * (0.9073..0.9124 dummy 36 armor) = [3398, 3428] -> [3395, 3445] (midpoint 3420; excludes unscaled ~784, 10% off at 3156/3684, and doubled ~6056). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (Stamina scaling at +1000 Stamina: [1735, 1775])",
+      "kind": "metric_delta",
+      "variant": "damage_sta",
+      "label_suffix": "damage_sta",
+      "quote": "Move the earth, dealing ${$806186m2+$SP*.65+$AP*.17+$STA*1.25} Physical damage",
+      "trigger_spell": 806185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          706305,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806186,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 pulse of 806186 landed on dummy at +1000 Stamina."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1755,
+      "after_at_least": 1735,
+      "after_at_most": 1775,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stamina-scaling arm ($STA*1.25, AscensionPrimalistMountainFury.cpp:55) for Mountain Fury 806185 with QA Test +100 Stamina 706305 x10 (+1000 STA -> +1250 pre-mitigation): (1007..1021 + 1250) * 0.85 (887019) * (0.9073..0.9124 dummy 36 armor) = [1740, 1760] -> [1735, 1775] (midpoint 1755; excludes unscaled ~784, 10% off on the +967 gain at 1658/1852, and doubled ~2722). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (54-deg 10 yd frontal cone hits inside, spares outside and behind)",
+      "kind": "metric_delta",
+      "variant": "cone_edge",
+      "label_suffix": "cone_edge",
+      "quote": "in a $807724R yd frontal cone,",
+      "trigger_spell": 806185,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": {
+        "cone": {
+          "angle": 54,
+          "radius": 10,
+          "offset": 3.0,
+          "behind": 135,
+          "source": "Mountain Fury cone 807724 EffectImplicitTargetA[0]=54 (TARGET_UNIT_CONE_ENEMY_54, 54 deg at Spell.cpp:1292-1293, no spell_cone row) and RadiusEntry 13 (10 yd, AscensionPrimalistMountainFury.cpp:32-34)."
+        }
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$807724R = 10 yd (SpellRange.dbc 7 = 10 yd; RadiusEntry set to SpellRadius 13 = 10 yd by AscensionPrimalistMountainFury.cpp:32-34), TARGET_UNIT_CONE_ENEMY_54 = 54 deg (Spell.cpp:1292-1293). area_dummies.cone verifies dummy inside cone is struck once at pulse 1 (0 in uncast control) while area1 just outside half-angle and area2 behind caster take 0 hits. Paired with radius_edge. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (10 yd cone radius edge with combat reach and leeway)",
+      "kind": "metric_delta",
+      "variant": "radius_edge",
+      "label_suffix": "radius_edge",
+      "quote": "in a $807724R yd frontal cone,",
+      "trigger_spell": 806185,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 12.6,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 15.3,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.275,
+            "expected": 1.275,
+            "tolerance": 0.01,
+            "precondition": true,
+            "source": "dummy entry 36 combat_reach 1.275 yd (Spell.cpp:9450-9461 adds target combat reach)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Radius edge for Mountain Fury 807724 (10 yd radius + 1.275 yd dummy 36 combat reach + 2.66 yd player leeway at Spell.cpp:1305 = 13.935 yd effective edge). area_dummies.placed brackets 13.935 yd strictly inside +-10%: area1 at (12.6, 0) (9.58% inside) is struck once while area2 at (15.3, 0) (9.80% beyond) takes 0 hits. Paired with cone_edge. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (repeats every 2 sec)",
+      "kind": "hit_period",
+      "variant": "pulse_period",
+      "label_suffix": "pulse_period",
+      "quote": "repeating every $t1 sec for $d.",
+      "trigger_spell": 806185,
+      "hit_spell": 806186,
+      "expected_ms": 2000,
+      "read_at_cast": true,
+      "window": [
+        0,
+        4600
+      ],
+      "poll_ms": 50,
+      "observe_source": "$t1 = 2000 ms (Spell.dbc 806185 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL EffectAmplitude 2000, AttributesEx5 512 START_PERIODIC_AT_APPLY -> 3 pulses of 806186 at 0, 2000, 4000 ms over DurationIndex 35 = 4000 ms). read_at_cast=true polls over [0, 4600] ms every 50 ms and judges mean period against 2000 ms +- 5% (1900..2100 ms, excluding 10% off on both sides). Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (periodic buff lasts 4 sec)",
+      "kind": "metric_delta",
+      "variant": "buff_duration",
+      "label_suffix": "buff_duration",
+      "quote": "repeating every $t1 sec for $d.",
+      "trigger_spell": 806185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 806185,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3750,
+      "expiry_wait_ms": 500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3650,
+          3950
+        ],
+        "expired": [
+          4100,
+          4380
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 4000 ms (Spell.dbc 806185 DurationIndex 35 = 4000 ms in SpellDuration.dbc). Uncast control reads 0; after real cast of 806185, aura 806185 reads 1 at game_time [3650, 3950] ms (> 3600 = -10%) and 0 at game_time [4100, 4380] ms (< 4400 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (pulls enemy at 8 yd inside 10 yd cone toward caster within [0, 4.5] yd)",
+      "kind": "metric_delta",
+      "variant": "pull",
+      "label_suffix": "pull",
+      "quote": "pulling them toward you,",
+      "trigger_spell": 806185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 8.0,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 8.0,
+      "expected": 2.0,
+      "after_at_least": 0.0,
+      "after_at_most": 4.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Proves 'pulling them toward you' for Mountain Fury 806185 -> 807724 -> 806186 Effect[0] 145 SPELL_EFFECT_PULL_TOWARDS_DEST (TargetB 55 TARGET_DEST_CASTER_FRONT_LEAP, RadiusIndex 15, MiscValue 100 = 10 yd/s; SpellEffects.cpp:6257-6273, Spell.cpp:1504-1660). Dummy spawns 8.0 yd in front of caster (inside 10 yd frontal cone): uncast control reads distance_2d == 8.0 yd; after real cast of 806185, dummy is pulled within [0.0, 4.5] yd (>= 3.5 yd closer toward caster; excludes unmoved 8.0 yd and pushed away > 8.0 yd). Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (5 pulled enemies grant 5 stacks of 807434 = -10% damage taken)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "quote": "Each time an enemy is pulled toward you, you gain $807434s1% reduced damage taken for $807434d,",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "cast_power": 1000,
+      "trials": 5,
+      "settle_ms": 200,
+      "targets": [
+        [
+          "d1",
+          5.0
+        ],
+        [
+          "d2",
+          5.5
+        ],
+        [
+          "d3",
+          6.0
+        ],
+        [
+          "d4",
+          6.5
+        ],
+        [
+          "d5",
+          7.0
+        ]
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807434,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            806185
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              806185,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 300,
+          "checks": [
+            {
+              "metric": "aura_stacks",
+              "spell": 807434,
+              "equals": 5
+            }
+          ]
+        }
+      ],
+      "observe_source": "$807434s1 = 2% per stack (Spell.dbc 807434 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 BasePoints -3 + DieSides 1 = -2%; granted by spell_ascension_mountain_fury_pull at AscensionPrimalistMountainFury.cpp:71-78 on each pulled target). 5 dummies stand 5..7 yd in front of caster: one real cast of 806185 pulls all 5 on pulse 1 (verified aura_stacks 807434 == 5, refreshed at 2s and 4s), reducing 92559 (1000 fixed Physical) strikes by 5 x 2% = -10% -> ratio 0.90 (G-19 band 0.88..0.92; excludes 1.00 and 0.80). Paired with no_pull_no_buff_control. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (control: no enemies in cone grants 0 stacks of 807434)",
+      "kind": "metric_delta",
+      "variant": "no_pull_no_buff_control",
+      "label_suffix": "no_pull_no_buff_control",
+      "quote": "Each time an enemy is pulled toward you, you gain $807434s1% reduced damage taken for $807434d,",
+      "trigger_spell": 806185,
+      "cast_in_before": false,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 20.0,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807434,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Pull-gating control ('Each time an enemy is pulled toward you') for Mountain Fury 806185: Effect[1] periodic self-trigger is disabled by primalist_mountain_metadata (AscensionPrimalistMountainFury.cpp:35-39) so 807434 is only cast when 806186 pulls a valid enemy (lines 71-78). With dummy at 20 yd (beyond 13.935 yd edge), casting 806185 yields 0 stacks of 807434. Paired with damage_taken. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (807434 defense buff lasts 3 sec after final pull at 4000 ms)",
+      "kind": "metric_delta",
+      "variant": "defense_duration",
+      "label_suffix": "defense_duration",
+      "quote": "Each time an enemy is pulled toward you, you gain $807434s1% reduced damage taken for $807434d,",
+      "trigger_spell": 806185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 807434,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 6820,
+      "expiry_wait_ms": 340,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          6740,
+          6960
+        ],
+        "expired": [
+          7060,
+          7280
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$807434d = 3000 ms (Spell.dbc 807434 DurationIndex 27 = 3000 ms). 806185 pulses at 0, 2000, and 4000 ms; the final pull at 4000 ms refreshes 807434 to full 3000 ms (expiry at 7000 ms). Uncast control reads 0; after real cast reads 1 at game_time [6740, 6960] ms (2740..2960 ms post-final-pull > 2700 = -10%) and 0 at [7060, 7280] ms (3060..3280 ms post-final-pull < 3300 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (807434 stacks cap strictly at 5 when 7 enemies are pulled)",
+      "kind": "metric_delta",
+      "variant": "defense_max_stacks",
+      "label_suffix": "defense_max_stacks",
+      "quote": "stacking $807434u times.",
+      "trigger_spell": 806185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0,
+        6.5
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 807434
+            },
+            "before_expected": 0,
+            "expected": 7,
+            "tolerance": 0,
+            "source": "Confirms 7 enemies (> 5 cap) triggered 7 casts of 807434 on pulse 1."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807434,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$807434u = 5 (Spell.dbc 807434 StackAmount 5). Places 1 primary dummy (3 yd) + 6 area_dummies (4.0..6.5 yd) = 7 enemies inside the 10 yd frontal cone: companion arm confirms 7 casts of 807434 on pulse 1 (> 5), while aura_stacks caps strictly at 5 (0 in uncast control, tol 0; excludes 4, 6, and uncapped 7). Reference search 2026-11-27: see damage_base."
     }
   ],
   "player_observations": [],
