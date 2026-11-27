@@ -189,8 +189,12 @@ def at_apply_entry(**changes) -> dict:
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class HitPeriodFirstTickAtApplyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.scenario, [cls.expectation] = behaviour_scenario(load_fixture_class_file(23), at_apply_entry())
+
     def judged(self, ticks: list[float], flagged: bool = True) -> Verdict:
-        _, [expectation] = behaviour_scenario(load_fixture_class_file(23), at_apply_entry())
+        expectation = self.expectation
         model = expectation.model
         if not flagged:
             model = {key: value for key, value in model.items() if key != 'first_tick_at_apply'}
@@ -221,7 +225,7 @@ class HitPeriodFirstTickAtApplyTests(unittest.TestCase):
     def test_the_option_changes_only_the_contract_and_the_model(self):
         plain_scenario, [plain] = behaviour_scenario(load_fixture_class_file(23), {**at_apply_entry(),
                                                                                  'first_tick_at_apply': False})
-        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), at_apply_entry())
+        scenario, expectation = self.scenario, self.expectation
         run.validate(scenario)
         self.assertEqual(scenario['steps'], plain_scenario['steps'])
         self.assertTrue(expectation.model['first_tick_at_apply'])
