@@ -5719,11 +5719,14 @@ def mount_block_scenario(class_file: dict, spec: MountBlockSpec) -> tuple[dict, 
     return scenario, expectations
 
 
+SPELL_CAST_OK = 255
+
+
 def mount_block_spec(entry: dict) -> MountBlockSpec:
     blocked = entry.get('blocked_result', SPELL_FAILED_CASTER_AURASTATE)
-    if isinstance(blocked, bool) or not isinstance(blocked, int) or blocked <= 0:
-        raise ValueError(f'{entry["spell"]} mount_block blocked_result is a positive SpellCastResult code, '
-                         f'not {blocked!r}')
+    if isinstance(blocked, bool) or not isinstance(blocked, int) or blocked <= 0 or blocked == SPELL_CAST_OK:
+        raise ValueError(f'{entry["spell"]} mount_block blocked_result is a positive SpellCastResult code other than '
+                         f'SPELL_CAST_OK {SPELL_CAST_OK}, not {blocked!r}')
     return MountBlockSpec(entry['spell'], entry['name'], entry['quote'],
                           int(entry.get('mount_spell', GENERIC_GROUND_MOUNT_SPELL)), blocked)
 

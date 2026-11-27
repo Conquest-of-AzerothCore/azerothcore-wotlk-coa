@@ -9948,7 +9948,7 @@ class MountBlockScenarioTests(unittest.TestCase):
                          (self.scenario, self.expectations))
 
     def test_a_refusal_code_that_is_not_a_positive_integer_is_refused(self):
-        for blocked in (0, -1, True, '146', 146.0):
+        for blocked in (0, -1, True, '146', 146.0, 255):
             with self.subTest(blocked=blocked):
                 with self.assertRaisesRegex(ValueError, 'blocked_result is a positive SpellCastResult code'):
                     behaviour_scenario(CLASS_FILE, {**r1a_entry(self.BRAND, 'mount_block'), 'blocked_result': blocked})
