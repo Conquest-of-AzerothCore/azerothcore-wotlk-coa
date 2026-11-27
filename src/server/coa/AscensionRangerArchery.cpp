@@ -35,7 +35,8 @@ enum RangerArcherySpells : uint32
     SPELL_INCENDIARY_ARROWS = 524869,
     SPELL_INCENDIARY_EXPLOSION = 570182,
     SPELL_HAWKEYE = 800358,
-    SPELL_HAWKEYE_ARROW = 801192
+    SPELL_HAWKEYE_ARROW = 801192,
+    SPELL_HUNTING_QUIVER = 800262
 };
 
 enum RangerArcheryChains : uint32
@@ -367,6 +368,21 @@ void ApplySkirmishCriticalStrikeScope(SpellInfo* info)
         LOG_ERROR("coa", "Skipped unexpected Skirmish critical strike record {}", info->Id);
 }
 
+void ApplyHuntingQuiverCreatureCriticalChance(SpellInfo* info)
+{
+    if (info->Id != SPELL_HUNTING_QUIVER)
+        return;
+    SpellEffectInfo& critical = info->Effects[EFFECT_1];
+    if (IsRangerSpell(info) && critical.IsAura(SPELL_AURA_MOD_CRIT_PERCENT_VERSUS) && critical.MiscValue > 0)
+    {
+        critical.ApplyAuraName = SPELL_AURA_OVERRIDE_CLASS_SCRIPTS;
+        critical.MiscValueB = critical.MiscValue;
+        critical.MiscValue = ASCENSION_CREATURE_GLOBAL_CRIT;
+    }
+    else
+        LOG_ERROR("coa", "Skipped unexpected Hunting Quiver record {}", info->Id);
+}
+
 void ApplyQuickShotRange(SpellInfo* info)
 {
     if (!IsRangerSpell(info) || !IsQuickShot(info->Id))
@@ -392,6 +408,7 @@ public:
         ApplyIncendiaryArrowsCharges(info);
         ApplyBrutalShotAttributes(info);
         ApplySkirmishCriticalStrikeScope(info);
+        ApplyHuntingQuiverCreatureCriticalChance(info);
         ApplyQuickShotRange(info);
     }
 };

@@ -13676,6 +13676,10 @@ class MetricDeltaOwnCastContrastTests(unittest.TestCase):
 from test_periodic_dispel_party import PartyPulseTests  # noqa: E402,F401
 from test_fixed_count_swing import FixedCountSwingTests  # noqa: E402,F401
 from test_cost_gate_relocate import CostGateRelocateBeforeAttemptTests  # noqa: E402,F401
+from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
+from test_opt_in_fixture_fields import CastAppliesAuraDummyDistanceTests  # noqa: E402,F401
+from test_required_aura_kept_stacks import (RequiredAuraKeepsEntryStacksTests,  # noqa: E402,F401
+                                            StacksSetSinceLastCastTests)
 
 
 UNBROKEN = 707407

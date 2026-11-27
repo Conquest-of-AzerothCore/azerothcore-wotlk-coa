@@ -88,6 +88,14 @@ class OwnedSpawnPickupTests(unittest.TestCase):
                 self.assertEqual(self.judged(entry, gone_at=None).status, 'alert')
                 self.assertEqual(self.judged(entry, treatment_aura=0.0).status, 'alert')
 
+    def test_a_creature_already_gone_at_the_first_poll_is_unmeasured_not_an_alert(self):
+        for entry in (HEAL_ENTRY, SPEED_ENTRY):
+            with self.subTest(measure=entry['measure']):
+                verdict = self.judged(entry, gone_at=0)
+                self.assertEqual(verdict.status, 'unmeasured')
+                self.assertIn('not bracketed', verdict.explanation)
+                self.assertEqual(self.judged(entry, gone_at=1).status, 'ok')
+
     def test_a_wrong_heal_speed_or_duration_alerts(self):
         self.assertEqual(self.judged(HEAL_ENTRY, treatment_heal=432.0).status, 'alert')
         self.assertEqual(self.judged(SPEED_ENTRY, treatment_speed=1.3).status, 'alert')

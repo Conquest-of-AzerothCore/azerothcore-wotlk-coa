@@ -67,6 +67,14 @@ class CounterTransformTests(unittest.TestCase):
         falcon, _ = self.built(FALCONSTRIKE)
         self.assertEqual(falcon['creatures'][0]['distance'], 10.0)
 
+    def test_the_contract_names_the_caster_aura_fixture_it_sets(self):
+        dirty, _ = self.built(DIRTY_FIGHTER)
+        self.assertIn('Precondition fixtures', dirty['contract'])
+        self.assertIn('804329 before each 802036', dirty['contract'])
+        self.assertIn('not the subject of any check', dirty['contract'])
+        falcon, _ = self.built(FALCONSTRIKE)
+        self.assertNotIn('Precondition fixtures', falcon['contract'])
+
     def test_the_stated_transform_and_its_consumption_read_ok(self):
         self.assertEqual(self.judged(FALCONSTRIKE), 'ok')
         self.assertEqual(self.judged(DIRTY_FIGHTER), 'ok')

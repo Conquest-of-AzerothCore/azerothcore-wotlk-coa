@@ -29,6 +29,9 @@ critical Skullpiercer or Assault hit and at two stacks casts 681787, which repla
 - `force_crit` sets the crit rating and the matching hit rating to 100000 (the `last_application_expiry` precedent)
   and reads the counted spell's critical damage events after each cast; a count that does not rise by one per cast is
   unmeasured, not judged.
+- A counted or replacement spell whose DBC row names a `CasterAuraSpell` gets it from a `set_aura` step before each
+  cast (Skullpiercer 802036 needs Advantage 804329). The scenario contract names that fixture (G-21 point 6, mentor
+  M-r8-4): a precondition that is not the subject of any check. A seeded test asserts the sentence.
 - The evidence metric `counter_transform_casts` is registered as `event` in the kind's `METRIC_EVIDENCE`.
 
 ## Consequences

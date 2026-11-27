@@ -3254,9 +3254,17 @@
     "clause": "and your critical strike chance against them by $s2%.",
     "labels": [
       "800262 effect_value e1 #1",
-      "800262 aura_amount e1 #1"
+      "800262 aura_amount e1 #1",
+      "800262 behaviour_metric_delta beast_crit_taken",
+      "800262 behaviour_metric_delta dragonkin_crit_taken",
+      "800262 behaviour_metric_delta humanoid_control_crit_taken",
+      "800262 behaviour_metric_delta beast_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "impl5/prove-01",
+    "claim_index": 301
   },
   {
     "spell": 800262,
