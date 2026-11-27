@@ -26,3 +26,5 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0017](0017-elven-enchantments-exact-searing-quiver-percent.md) | Elven Enchantments raises Searing Quiver's percent by exactly 25% | accepted |
 | [0018](0018-marked-for-death-needs-a-target-below-35-percent.md) | Marked for Death needs a target below 35% health | accepted |
 | [0019](0019-falconstrike-deals-ranged-weapon-damage.md) | Falconstrike deals ranged weapon damage | accepted |
+| [0020](0020-serrations-poisoned-bonus-reaches-every-ability.md) | Serrations' poisoned bonus reaches every Ranger ability | accepted |
+| [0021](0021-skirmishers-quiver-critical-damage-every-school.md) | Skirmisher's Quiver raises critical damage of every school | accepted |
