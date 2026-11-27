@@ -74,6 +74,7 @@
 #include <array>
 #include <cctype>
 #include <cmath>
+#include <limits>
 #include <list>
 #include <string>
 #include <string_view>
@@ -920,6 +921,21 @@ bool DidRangerAdvantageConsumerSucceed(Spell* spell, Player const* player)
     return !hasExternalTarget;
 }
 
+int32 RangerSearingQuiverBasePoints(Player const* player, Unit const* target,
+    uint32 damage, int32 pct)
+{
+    int32 const share = CalculatePct(damage, pct);
+    SpellInfo const* fireArrows =
+        sSpellMgr->GetSpellInfo(SPELL_RANGER_SEARING_QUIVER_DAMAGE);
+    float const tuning = fireArrows ?
+        player->GetAscensionNormalTuningDamageMultiplier(target,
+            fireArrows->GetSchoolMask()) : 1.0f;
+    if (tuning <= 0.0f)
+        return share;
+    return int32(std::min<double>(std::ceil(double(share) / double(tuning)),
+        double(std::numeric_limits<int32>::max())));
+}
+
 void HandleRangerQuiverHit(Player* player, Unit* target,
     SpellInfo const* spellInfo, uint32 damage)
 {
@@ -929,7 +945,8 @@ void HandleRangerQuiverHit(Player* player, Unit* target,
     if (AuraEffect const* searing = player->GetAuraEffect(
             SPELL_RANGER_SEARING_QUIVER, EFFECT_0); searing && damage)
     {
-        int32 fireDamage = CalculatePct(damage, searing->GetAmount());
+        int32 fireDamage = RangerSearingQuiverBasePoints(player, target,
+            damage, searing->GetAmount());
         player->CastCustomSpell(target, SPELL_RANGER_SEARING_QUIVER_DAMAGE,
             &fireDamage, nullptr, nullptr, true, nullptr, searing);
     }
