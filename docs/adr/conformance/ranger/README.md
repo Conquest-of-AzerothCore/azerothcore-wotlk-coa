@@ -10,6 +10,6 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0001](0001-ranger-base-spells-in-extra-spells.md) | Ranger base spells in extra_spells | accepted |
 | [0002](0002-ranger-weapon-sets.md) | Ranger weapon sets | accepted |
 | [0003](0003-ranger-power-coefficients.md) | Ranger attack power coefficients from the tooltips | accepted |
-| [0004](0004-ranger-dagger-in-either-hand.md) | Ranger dagger bonus with a dagger in either hand | accepted; Flank binding waits for Q-r2-1 |
+| [0004](0004-ranger-dagger-in-either-hand.md) | Ranger dagger bonus with a dagger in either hand | accepted |
 | [0005](0005-hunting-quiver-critical-chance-against-beasts-and-dragonkin.md) | Hunting Quiver raises critical strike chance against Beasts and Dragonkin | accepted |
 | [0006](0006-toxic-dart-ranged-haste-on-period-and-duration.md) | Toxic Dart's ranged haste shortens its period and its duration | accepted; binding waits for Q-sql-1 |

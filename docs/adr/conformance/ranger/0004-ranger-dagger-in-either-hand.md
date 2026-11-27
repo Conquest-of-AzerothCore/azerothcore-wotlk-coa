@@ -1,7 +1,8 @@
 # 0004. Ranger dagger bonus with a dagger in either hand: Assault and Flank
 
-- Status: accepted for Assault; Flank's script is built but waits for its `spell_script_names` binding (owner
-  question Q-r2-1). Mentor decisions M-r2-6, M-r2-7, M-r2-8; owner ruling Q-r1-3.
+- Status: accepted for Assault and Flank. Flank's `spell_script_names` binding was authorized by owner question Q-sql-1
+  (rows 3-11, replacing Q-r2-1) and ships in `rev_20261127_07_ranger_flank_dagger_script.sql`. Mentor decisions M-r2-6,
+  M-r2-7, M-r2-8; owner ruling Q-r1-3.
 - Date: 2026-11-27
 
 ## Context
@@ -40,9 +41,8 @@
   `SPELL_EFFECT_WEAPON_PERCENT_DAMAGE` when a dagger is in either hand. `Validate` accepts `804940`, `805082`-`805088`
   and `582530` (`582531` is above level 60, M-r1-9). `582754` stays ungranted, so Flank keeps one channel.
 
-Flank's binding is a `spell_script_names` row per accepted id, outside the coefficient scope of Q-r1-1. Until the owner
-answers Q-r2-1 the script is registered but bound to no spell, and the worldserver logs "Script named
-'spell_ascension_ranger_flank' is not assigned in the database." at startup.
+Flank's binding is a `spell_script_names` row per accepted id, outside the coefficient scope of Q-r1-1. Owner question
+Q-sql-1 (rows 3-11) authorized the nine rows; they ship in `rev_20261127_07_ranger_flank_dagger_script.sql`.
 
 ## Consequences
 
@@ -65,9 +65,8 @@ answers Q-r2-1 the script is registered but bound to no spell, and the worldserv
   judges the ratio of (hit / k - S) instead, where the main-hand weapon term W cancels and S comes from the model the
   Daggers/Polearm control validated. Flank's Effect[0] is `SPELL_EFFECT_NORMALIZED_WEAPON_DMG`, scaled by Effect[1]
   with the weapon roll, so every Flank arm is divided by its own (W + F).
-- Flank stays at 150% until the binding rows are applied. Its regression,
-  `scenarios/exploratory/ranger/ranger-flank-dagger-either-hand.json` with `check_ranger_dagger_factor.py flank`, moves
-  into the catalog and `checks.json` with those rows. The flank mode uses the same scripted probe (M-r5-4), so the
+- Flank deals 300% weapon damage with a dagger in either hand. Its regression,
+  `scenarios/ranger-flank-dagger-either-hand.json`, is judged by `check_ranger_dagger_factor.py flank` (`checks.json`). The flank mode uses the same scripted probe (M-r5-4), so the
   PvE Power of the swords sits in k. Flank's weapon term is normalized and cannot be read directly: the checker derives
   the main hand's base damage from the read minimum and maximum less attack power / 14 x the read attack time,
   requires it to match the item table, adds attack power / 14 x the normalized speed and truncates each edge as the
