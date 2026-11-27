@@ -1082,6 +1082,100 @@
       "before_expected": 0,
       "expected": 67,
       "observe_source": "800261 and 800260 carry the same Category with CategoryRecoveryTime 3000 (Spell.dbc, read in the packet). The harness resets the cooldown of 800260, makes a real cast of 800261 at the caster (setup, after phase only), then casts 800260: the refusal reason read is 67 (SPELL_FAILED_NOT_READY, SharedDefines.h:1117) after 800261, and 0 (cast accepted) in the before phase, the control, where 800260 is cast alone. Pattern of the Solar Invocation 503651 shared_refused entry."
+    },
+    {
+      "spell": 560959,
+      "name": "Survival Expert (Briar Veil dodge 50 -> 75)",
+      "kind": "metric_delta",
+      "label_suffix": "briar_veil",
+      "quote": "Increases the dodge chance provided by Briar Veil by $s1%.",
+      "trigger_spell": 800084,
+      "gate_spell": 560959,
+      "target": "caster",
+      "metric": "dodge_chance",
+      "fields": {},
+      "before_expected": 50,
+      "expected": 75,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "observe_source": "560959 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 3, EffectBasePoints[0] 24 + 1 = +25 ($s1). Briar Veil 800084 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT, BasePoints 49 + 1 = 50, DurationIndex 1 = 10000 ms. The caster's dodge chance after a real Briar Veil: 50 without 560959 (control), then 560959 is learned, the first aura expires (10500 ms) and a second real cast gives 75, within 0.01 (Witch Hunter Dark Barrier 705520 effectiveness_delta precedent). Judged as a gain of 25 over a before reading of at least 50: the live dodge also holds the 0.37 points of the reference Agility, so the absolute readings are 50.37 and 75.37.",
+      "expected_gain": 25,
+      "variant": "briar_veil"
+    },
+    {
+      "spell": 520628,
+      "name": "Freedom (immunity to roots and snares)",
+      "kind": "immunity",
+      "quote": "causing them to become immune to roots and snares",
+      "effects": [
+        {
+          "spell": 47021,
+          "words": "roots"
+        },
+        {
+          "spell": 38767,
+          "words": "snares"
+        }
+      ],
+      "observe_source": "520628 Effect[0] and Effect[1] aura 77 SPELL_AURA_MECHANIC_IMMUNITY, MiscValue 7 (Root) and 11 (Snare), APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER (Spell.dbc), DurationIndex gives 8000 ms ($d). Fixtures from the Testament of Will 801455 immunity entry: Daze 38767 (Spell.dbc Mechanic 11 Snare, one aura 33 effect; Chilled Blood 35317 has Mechanic 0 and landed in prove-03) and Root 47021. The caster is the subject (an area aura of the raid owner reaches the caster itself); the dummy lands each fixture three times inside the window (none may land) and once after expiry as the control."
+    },
+    {
+      "spell": 520578,
+      "name": "Adrenaline Rush (dispels harmful effects)",
+      "kind": "dispel_removal",
+      "variant": "harmful",
+      "label_suffix": "harmful",
+      "quote": "dispeling all harmful effects from yourself",
+      "debuffs": [
+        31589,
+        18267,
+        2818,
+        55095
+      ],
+      "wait_ms": 1000,
+      "arms": [
+        {
+          "name": "self",
+          "target": "dummy",
+          "removed": false,
+          "caster_removed": true
+        }
+      ],
+      "observe_source": "520578 Effect[1] 38 SPELL_EFFECT_DISPEL, EffectMiscValue 7 (all dispel types), EffectBasePoints 99 + 1 = 100 removals, and Effect[2] 108 SPELL_EFFECT_DISPEL_MECHANIC, EffectMiscValue 15, both TARGET_UNIT_CASTER (Spell.dbc). Slow 31589 (Dispel 1 magic), Curse of Weakness 18267 (curse), Deadly Poison 2818 (poison) and Frost Fever 55095 (disease) are set on the caster and, as the control, on the dummy (Witchblood Tonic 802278 and Rebuke 525051 fixtures); 520578 is cast for real: the caster's four auras must be gone while the dummy's stay. A bleed fixture is not used."
+    },
+    {
+      "spell": 520578,
+      "name": "Adrenaline Rush (movement speed +40%)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "increasing your movement speed by $s1%",
+      "trigger_spell": 520578,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1.4,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520578 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, EffectBasePoints 39 + 1 = 40 ($s1), TARGET_UNIT_CASTER (Spell.dbc). The caster's run speed rate (Unit::GetSpeedRate) is 1 before the cast (the control, nothing cast) and 1.4 after one real cast, within 0.001 (excludes 1.35 and 1.45). The reference Ranger is not in Elude."
+    },
+    {
+      "spell": 520578,
+      "name": "Adrenaline Rush (aura lasts 10 s)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "movement speed by $s1% for $d.",
+      "expected_ms": 10000,
+      "applied_aura": 520578,
+      "target": "caster",
+      "cast_spell": 520578,
+      "cast_target": "caster",
+      "observe_source": "520578 DurationIndex 1 = 10000 ms ($d, Spell.dbc), TARGET_UNIT_CASTER. The entry casts 520578 at the caster and its expiry pair times the aura from the cast (the Briar Veil 800084 duration entry)."
     }
   ],
   "player_observations": [],
