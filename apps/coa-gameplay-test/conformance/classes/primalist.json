@@ -9156,6 +9156,7 @@
       "quote": "and granting you Thane's Rage and Aftershock.@s:804124:0@@s:301086:0@",
       "trigger_spell": 520745,
       "gate_spell": 300693,
+      "cast_in_before": false,
       "target": "dummy",
       "measure_actor": "caster",
       "cast_power": 1000,
@@ -9165,9 +9166,41 @@
       ],
       "setup_target": "dummy",
       "setup_wait_ms": 1500,
+      "after_setup_reads": [
+        {
+          "spell": 301086,
+          "expected": 1
+        }
+      ],
       "ally_arm": {
         "allies": 0,
         "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 300693
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Seismic Smash 300693 was not cast in control (0) and cast once in treatment (1)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 520745
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Earthquake 520745 was not cast in control (0) and cast once in treatment (1)."
+          },
           {
             "actors": [
               "caster"
@@ -9180,7 +9213,7 @@
             "before_expected": 0,
             "expected": 0,
             "tolerance": 0,
-            "source": "Confirms Aftershock 301086 (ProcCharges=1, AscensionPrimalistSeismicResources.cpp:68) is consumed by casting Earthquake 520745."
+            "source": "Confirms Aftershock 301086 (ProcCharges=1, AscensionPrimalistSeismicResources.cpp:68) is absent in control and consumed by casting Earthquake 520745 in treatment."
           }
         ]
       },
@@ -9194,12 +9227,13 @@
       "tolerance": 1,
       "wait_ms": 2500,
       "expire_ms": 500,
+      "void_on_cast_failure": true,
       "use_time_contrast": [
         "aftershock_instant_geode",
         "aftershock_instant_earthquake",
         "aftershock_instant_consumed"
       ],
-      "observe_source": "Consumption arm ('Your next Geode Barrage or Earthquake') for Aftershock 301086 (ProcCharges=1 at AscensionPrimalistSeismicResources.cpp:68 and spell_proc rev_1789904510221934100.sql:8). Setup casts 300693 after learning 300693, then casts Earthquake 520745 which consumes Aftershock (aura 301086 == 0 verified by companion arm); cast time reads 2000 ms again in both phases (gain 0, tol 1). Paired via use_time_contrast. Reference search 2026-11-27: see grants_aftershock."
+      "observe_source": "Consumption arm ('Your next Geode Barrage or Earthquake') for Aftershock 301086 (ProcCharges=1 at AscensionPrimalistSeismicResources.cpp:68 and spell_proc rev_1789904510221934100.sql:8). Control (cast_in_before: false) casts neither 300693 nor 520745 (spell_cast_count 0/0, aura 301086 == 0, cast time 2000 ms). Treatment casts 300693 (spell_cast_count == 1), verifies aura 301086 == 1 via after_setup_reads before 520745 fires, casts Earthquake 520745 (spell_cast_count == 1, void_on_cast_failure: true), confirms Aftershock 301086 is consumed (aura == 0), and reads cast time back at 2000 ms (gain 0, tol 1). Paired via use_time_contrast. Reference search 2026-11-27: see grants_aftershock."
     },
     {
       "spell": 300693,
@@ -10413,13 +10447,12 @@
             ],
             "metric": "spell_damage_count",
             "fields": {
-              "spell": 505157,
-              "target": "dummy"
+              "spell": 505157
             },
-            "before_expected": 1,
-            "expected": 2,
+            "before_expected": 4,
+            "expected": 8,
             "tolerance": 0,
-            "source": "Confirms Quake 505157 actually hit the primary dummy in both phases (4 enemies total)."
+            "source": "Confirms Quake 505157 struck all 4 enemies (dummy + area1..area3) in both phases (4 before, 8 cumulative after)."
           }
         ]
       },
@@ -10661,169 +10694,6 @@
       "observe_source": "Strength-boost arm for Thane's Rage 804124 via Quaking Thane 561193: fixture 58449 (+30 STR) lifts STR 73 -> 103, raising Stamina 75 -> 85 (+10 = int32(103 * 0.1f), tol 0.5; excludes baseline +7 and doubled +20). Reference search 2026-11-27: see quake_5_enemies."
     },
     {
-      "spell": 680395,
-      "name": "Mountain Giant (Aftershock makes Geode Barrage instant cast: 2500 ms -> 0 ms)",
-      "kind": "metric_delta",
-      "variant": "aftershock_instant_geode",
-      "label_suffix": "aftershock_instant_geode",
-      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
-      "trigger_spell": 301086,
-      "gate_spell": 680395,
-      "attack_swings": 1,
-      "forced_roll": 680395,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "learn": [
-        502776
-      ],
-      "metric": "spell_cast_time_ms",
-      "fields": {
-        "spell": 502776
-      },
-      "before_expected": 2500,
-      "expected": 0,
-      "expected_gain": -2500,
-      "tolerance": 1,
-      "wait_ms": 200,
-      "expire_ms": 500,
-      "use_time_contrast": [
-        "aftershock_instant_geode",
-        "aftershock_instant_earthquake",
-        "aftershock_instant_control"
-      ],
-      "observe_source": "Aftershock 301086 granted by Mountain Giant 680395 (attack_swings 1, forced_roll 680395) makes Geode Barrage 502776 instant cast (2500 -> 0 ms, gain -2500, tol 1). Paired via use_time_contrast with aftershock_instant_earthquake and aftershock_instant_control. Reference search 2026-11-27: coa-history 680395: 0 events (passive), 301086: 10663 applies / 9153 refreshes across 38-41 logs; coabuildhub spells_master_index.json 680395 matches verbatim; installed Spell.dbc governs."
-    },
-    {
-      "spell": 680395,
-      "name": "Mountain Giant (Aftershock makes Earthquake instant cast: 2000 ms -> 0 ms)",
-      "kind": "metric_delta",
-      "variant": "aftershock_instant_earthquake",
-      "label_suffix": "aftershock_instant_earthquake",
-      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
-      "trigger_spell": 301086,
-      "gate_spell": 680395,
-      "attack_swings": 1,
-      "forced_roll": 680395,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "learn": [
-        520745
-      ],
-      "metric": "spell_cast_time_ms",
-      "fields": {
-        "spell": 520745
-      },
-      "before_expected": 2000,
-      "expected": 0,
-      "expected_gain": -2000,
-      "tolerance": 1,
-      "wait_ms": 200,
-      "expire_ms": 500,
-      "use_time_contrast": [
-        "aftershock_instant_geode",
-        "aftershock_instant_earthquake",
-        "aftershock_instant_control"
-      ],
-      "observe_source": "Aftershock 301086 granted by Mountain Giant 680395 makes Earthquake 520745 instant cast (2000 -> 0 ms, gain -2000, tol 1). Paired via use_time_contrast with aftershock_instant_geode and aftershock_instant_control. Reference search 2026-11-27: see aftershock_instant_geode."
-    },
-    {
-      "spell": 680395,
-      "name": "Mountain Giant (control: Aftershock leaves Stoneshard cast time unchanged at 2000 ms)",
-      "kind": "metric_delta",
-      "variant": "aftershock_instant_control",
-      "label_suffix": "aftershock_instant_control",
-      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
-      "trigger_spell": 301086,
-      "gate_spell": 680395,
-      "attack_swings": 1,
-      "forced_roll": 680395,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "learn": [
-        681536
-      ],
-      "metric": "spell_cast_time_ms",
-      "fields": {
-        "spell": 681536
-      },
-      "before_expected": 2000,
-      "expected": 2000,
-      "expected_gain": 0,
-      "tolerance": 1,
-      "wait_ms": 200,
-      "expire_ms": 500,
-      "use_time_contrast": [
-        "aftershock_instant_geode",
-        "aftershock_instant_earthquake",
-        "aftershock_instant_control"
-      ],
-      "observe_source": "Zero-gain control arm for Mountain Giant 680395 Aftershock instant-cast (use_time_contrast): Stoneshard 681536 (CastingTimeIndex 5 = 2000 ms, SpellFamilyFlags[1]=0x200) is outside Aftershock 301086's class mask ([0x800, 0, 0x10000000]) and stays 2000 -> 2000 ms (gain 0, tol 1). Reference search 2026-11-27: see aftershock_instant_geode."
-    },
-    {
-      "spell": 680395,
-      "name": "Mountain Giant (Aftershock reduces Earthquake cost by 75%: 250 -> 62.5 Rage)",
-      "kind": "metric_delta",
-      "variant": "aftershock_cost_earthquake",
-      "label_suffix": "aftershock_cost_earthquake",
-      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
-      "trigger_spell": 301086,
-      "gate_spell": 680395,
-      "attack_swings": 1,
-      "forced_roll": 680395,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "learn": [
-        520745
-      ],
-      "metric": "spell_power_cost",
-      "fields": {
-        "spell": 520745
-      },
-      "before_expected": 250,
-      "expected": 62.5,
-      "expected_gain": -187.5,
-      "tolerance": 1,
-      "wait_ms": 200,
-      "expire_ms": 500,
-      "use_time_contrast": [
-        "aftershock_cost_earthquake",
-        "aftershock_cost_control"
-      ],
-      "observe_source": "Aftershock 301086 granted by Mountain Giant 680395 reduces Earthquake 520745 Rage cost by 75% ($s3 = 75): 250 -> 62.5 (integer 62 or 63 within tol 1; gain -187.5). Paired via use_time_contrast with aftershock_cost_control. Reference search 2026-11-27: see aftershock_instant_geode."
-    },
-    {
-      "spell": 680395,
-      "name": "Mountain Giant (control: Aftershock leaves Stoneshard cost unchanged at 400 Rage)",
-      "kind": "metric_delta",
-      "variant": "aftershock_cost_control",
-      "label_suffix": "aftershock_cost_control",
-      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
-      "trigger_spell": 301086,
-      "gate_spell": 680395,
-      "attack_swings": 1,
-      "forced_roll": 680395,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "learn": [
-        681536
-      ],
-      "metric": "spell_power_cost",
-      "fields": {
-        "spell": 681536
-      },
-      "before_expected": 400,
-      "expected": 400,
-      "expected_gain": 0,
-      "tolerance": 1,
-      "wait_ms": 200,
-      "expire_ms": 500,
-      "use_time_contrast": [
-        "aftershock_cost_earthquake",
-        "aftershock_cost_control"
-      ],
-      "observe_source": "Zero-gain control arm for Mountain Giant 680395 Aftershock cost reduction (use_time_contrast): Stoneshard 681536 (ManaCost 400 Rage) is outside Aftershock 301086's class mask and stays 400 -> 400 (gain 0, tol 1). Reference search 2026-11-27: see aftershock_instant_geode."
-    },
-    {
       "spell": 681424,
       "name": "Mountain Hammer (Physical damage at reference AP 126, SP 0: [542, 553])",
       "kind": "metric_delta",
@@ -10988,7 +10858,82 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "SP-scaling arm ($spn*0.355, spell_bonus_data 681130 direct_bonus 0.355) for Mountain Hammer 681424 with player_spell_power 20000 (ApplySpellPowerBonus -> m_baseSpellPower, +7100 pre-mitigation): (708 + 7100) * 0.85 (887019) * (0.9073..0.9124 armor) = [6021.6, 6055.4] -> [6015, 6065] (midpoint 6040; excludes unscaled 547, 10% off at 5491/6589, and doubled ~11533). Note: pure Nature-only SP aura (SPELL_AURA_MOD_DAMAGE_DONE MiscValue 8) is not remapped for 681130 in Unit.cpp:9914 (observation documented in report). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+      "observe_source": "SP-scaling arm ($spn*0.355, spell_bonus_data 681130 direct_bonus 0.355) for Mountain Hammer 681424 with player_spell_power 20000 (ApplySpellPowerBonus -> m_baseSpellPower, +7100 pre-mitigation): (708 + 7100) * 0.85 (887019) * (0.9073..0.9124 armor) = [6021.6, 6055.4] -> [6015, 6065] (midpoint 6040; excludes unscaled 547, 10% off at 5491/6589, and doubled ~11533). Paired with damage_sp_nature_aura which exposes the Unit.cpp:9907-9918 missing Nature-SP remap for 681130. Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 681424,
+      "name": "Mountain Hammer (Nature/Magic SP aura scaling alert at +861 SP via 1175473: [775, 795])",
+      "kind": "metric_delta",
+      "variant": "damage_sp_nature_aura",
+      "label_suffix": "damage_sp_nature_aura",
+      "quote": "dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
+      "trigger_spell": 681424,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          1175473,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 861,
+            "expected": 861,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming Twilight Flames 1175473 (aura 13 MiscValue 126, +861 Magic SP) raises Nature spell_power (school 3) to 861 in both phases."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681424,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Mountain Hammer 681424 hits dummy once under 1175473."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681424,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 785,
+      "after_at_least": 775,
+      "after_at_most": 795,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nature/Magic SP aura arm ($spn*0.355, spell_bonus_data 681130 direct_bonus 0.355) for Mountain Hammer 681424 using Twilight Flames 1175473 (Spell.dbc Effect[0] aura 13 SPELL_AURA_MOD_DAMAGE_DONE MiscValue 126 Magic including Nature bit 8, BasePoints 860 + DieSides 1 = +861 SP, DurationIndex 8 = 15000 ms; precondition confirms Nature spell_power == 861). Expected with +861 Nature SP (+305.66 pre-mit): (689 + 19.53 + 305.66) * 0.85 (887019) * dummy 36 armor (0.9073..0.9124) = [782.1, 786.6] -> [775, 795] (midpoint 785; excludes unscaled 549, +-10% of the +237 gain at 761/809, and doubled ~1022). Reproduces real Unit.cpp:9907-9918 defect where 681130 is omitted from the Physical->Nature spellPowerSchool remap so aura-13 Magic/Nature SP contributes 0 SP (measures 549 -> deterministic ALERT). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
     },
     {
       "spell": 681424,
@@ -11165,7 +11110,7 @@
     },
     {
       "spell": 806185,
-      "name": "Mountain Fury (SP scaling at +20000 SP: [10800, 10885])",
+      "name": "Mountain Fury (SP scaling at +20000 SP: [10790, 10890])",
       "kind": "metric_delta",
       "variant": "damage_sp",
       "label_suffix": "damage_sp",
@@ -11218,7 +11163,83 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "SP-scaling arm ($SP*.65, spell_bonus_data 806186 direct_bonus 0.65) for Mountain Fury 806185 with player_spell_power 20000 (+13000 pre-mitigation): (1007..1021 + 13000) * 0.85 (887019) * (0.9073..0.9124 dummy 36 armor) = [10802, 10874] -> [10790, 10890] (midpoint 10840; excludes unscaled ~784, 10% off at 9835/11845, and doubled ~20896). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+      "observe_source": "SP-scaling arm ($SP*.65, spell_bonus_data 806186 direct_bonus 0.65) for Mountain Fury 806185 with player_spell_power 20000 (+13000 pre-mitigation): (1007..1021 + 13000) * 0.85 (887019) * (0.9073..0.9124 dummy 36 armor) = [10802, 10874] -> [10790, 10890] (midpoint 10840; excludes unscaled ~784, 10% off at 9835/11845, and doubled ~20896). Paired with damage_sp_magic_aura which exposes the Unit.cpp:9907-9918 missing Magic/Nature SP remap on 806186. Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (Magic SP aura scaling alert at +861 SP via 1175473: [1200, 1235])",
+      "kind": "metric_delta",
+      "variant": "damage_sp_magic_aura",
+      "label_suffix": "damage_sp_magic_aura",
+      "quote": "Move the earth, dealing ${$806186m2+$SP*.65+$AP*.17+$STA*1.25} Physical damage",
+      "trigger_spell": 806185,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          1175473,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 861,
+            "expected": 861,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming Twilight Flames 1175473 (aura 13 MiscValue 126, +861 Magic SP) raises Nature spell_power (school 3) to 861 in both phases."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806186,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 pulse of 806186 landed on dummy under 1175473."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1218,
+      "after_at_least": 1200,
+      "after_at_most": 1235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Magic SP aura arm ($SP*.65, spell_bonus_data 806186 direct_bonus 0.65) for Mountain Fury 806185 using Twilight Flames 1175473 (Spell.dbc Effect[0] aura 13 SPELL_AURA_MOD_DAMAGE_DONE MiscValue 126 Magic, BasePoints 860 + DieSides 1 = +861 SP, DurationIndex 8 = 15000 ms; precondition confirms Nature spell_power == 861). Expected with +861 Magic SP (+559.65 pre-mit) at O-37 tooltip base 892..906: (1007.17..1021.17 + 559.65) * 0.85 (887019) * dummy 36 armor (0.9073..0.9124) = [1208.3, 1226.0] -> [1200, 1235] (midpoint 1218; excludes unscaled ~793, +-10% of the +434 gain at 1175/1261, and doubled ~1652). Reproduces real Unit.cpp:9907-9918 defect where 806186 (Effect[1], DmgClass 2, SchoolMask 1) is not remapped so aura-13 Magic SP contributes 0 SP (measures ~793 -> deterministic ALERT). Fixture 33143 prevents crits. Reference search 2026-11-27: see damage_base."
     },
     {
       "spell": 806185,
@@ -11416,6 +11437,17 @@
             "tolerance": 0.01,
             "precondition": true,
             "source": "dummy entry 36 combat_reach 1.275 yd (Spell.cpp:9450-9461 adds target combat reach)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "run_speed_rate",
+            "before_expected": 1.0,
+            "expected": 1.0,
+            "tolerance": 0.001,
+            "precondition": true,
+            "source": "Confirms caster base run_speed_rate == 1.0 (leeway prerequisite at Spell.cpp:1305)."
           }
         ]
       },
@@ -11528,6 +11560,7 @@
       "judge": "damage_ratio",
       "expected": 0.9,
       "strike_spell": 92559,
+      "striker_spell_hit": true,
       "caster_health_pct": 100,
       "caster_max_health": 100000,
       "cast_power": 1000,

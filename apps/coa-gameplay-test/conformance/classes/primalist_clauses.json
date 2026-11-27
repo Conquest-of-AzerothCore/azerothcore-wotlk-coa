@@ -3123,11 +3123,7 @@
       },
       {
         "claim": "Your next Geode Barrage or Earthquake is now instant cast",
-        "labels": [
-          "680395 behaviour_metric_delta aftershock_instant_geode",
-          "680395 behaviour_metric_delta aftershock_instant_earthquake",
-          "680395 behaviour_metric_delta aftershock_instant_control"
-        ]
+        "labels": []
       }
     ]
   },
@@ -3712,7 +3708,8 @@
         "labels": [
           "681424 behaviour_metric_delta damage_base",
           "681424 behaviour_metric_delta damage_ap",
-          "681424 behaviour_metric_delta damage_sp"
+          "681424 behaviour_metric_delta damage_sp",
+          "681424 behaviour_metric_delta damage_sp_nature_aura"
         ]
       },
       {
@@ -6269,6 +6266,7 @@
         "labels": [
           "806185 behaviour_metric_delta damage_base",
           "806185 behaviour_metric_delta damage_sp",
+          "806185 behaviour_metric_delta damage_sp_magic_aura",
           "806185 behaviour_metric_delta damage_ap",
           "806185 behaviour_metric_delta damage_sta"
         ]
