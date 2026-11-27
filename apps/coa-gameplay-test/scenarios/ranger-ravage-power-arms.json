@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Ranger C2 power arms: Ravage 803851",
-  "contract": "Measurement (M-r1-3): Ravage 803851 bleed ticks; tooltip ${($d*1000/$T1)*($m1+$AP*0.080055)} over $d (per tick $m1+$AP*0.080055). Arms: base (Daggers set), rap (+ fixture 300114 QA Test +1000 RaP (Spell.dbc: Effect[0] aura 124 SPELL_AURA_MOD_RANGED_ATTACK_POWER, BasePoints 999) set by harness set_aura), ap (+ fixture 619740 Test Blessing of Might (Spell.dbc: Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER, BasePoints 999; Effect[2] inactive) set by harness set_aura); each arm casts at its own level-60 dummy 36; non-critical hits read cumulatively after every cast; probes spell_damage_done (base 1000) and armor_reduced_damage per arm. Slopes are judged outside the scenario.",
+  "name": "Ranger Ravage power coefficient arms (803851)",
+  "contract": "Ranger ADR 0003 regression (Ravage 803851, first rank, level 60): the tooltip names attack power x 0.080055, carried by spell_bonus_data ap_dot_bonus. Three arms, each with its own level-60 dummy 36: base (Daggers set), rap (fixture QA Test +1000 RaP 300114 by harness set_aura, Effect[0] aura 124) and ap (fixture Test Blessing of Might 619740 by harness set_aura, Effect[0] aura 99). Samples are non-critical Physical bleed tick hits read per cast. check_ranger_power_coefficients.py judges the stated-stat slope inside the G-19 band around coefficient x m (m = base probe / (1000 + coefficient x base stat), times the armor read for a Physical direct hit), its 99% half-width at most 0.8 of half the band, and the other-stat control slope interval holding 0. Before the fix both slopes were 0 (pair 20261127-162923/-163256 on rev 1c5cf3880b1b).",
   "timeout_ms": 600000,
   "players": [
     {
@@ -189,16 +189,14 @@
       "actor": "base",
       "metric": "aura",
       "spell": 887009,
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 1
     },
     {
       "action": "assert",
       "label": "dummy_base armor",
       "actor": "dummy_base",
       "metric": "armor",
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 528
     },
     {
       "action": "assert",
@@ -206,8 +204,7 @@
       "actor": "base",
       "metric": "first_rank_spell",
       "spell": 803851,
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 803851
     },
     {
       "action": "assert",
@@ -215,8 +212,7 @@
       "actor": "base",
       "metric": "knows_spell",
       "spell": 803851,
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 1
     },
     {
       "action": "set_aura",
@@ -370,16 +366,14 @@
       "actor": "rap",
       "metric": "aura",
       "spell": 887009,
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 1
     },
     {
       "action": "assert",
       "label": "dummy_rap armor",
       "actor": "dummy_rap",
       "metric": "armor",
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 528
     },
     {
       "action": "assert",
@@ -387,8 +381,7 @@
       "actor": "rap",
       "metric": "first_rank_spell",
       "spell": 803851,
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 803851
     },
     {
       "action": "assert",
@@ -396,8 +389,7 @@
       "actor": "rap",
       "metric": "knows_spell",
       "spell": 803851,
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 1
     },
     {
       "action": "set_aura",
@@ -551,16 +543,14 @@
       "actor": "ap",
       "metric": "aura",
       "spell": 887009,
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 1
     },
     {
       "action": "assert",
       "label": "dummy_ap armor",
       "actor": "dummy_ap",
       "metric": "armor",
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 528
     },
     {
       "action": "assert",
@@ -568,8 +558,7 @@
       "actor": "ap",
       "metric": "first_rank_spell",
       "spell": 803851,
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 803851
     },
     {
       "action": "assert",
@@ -577,8 +566,7 @@
       "actor": "ap",
       "metric": "knows_spell",
       "spell": 803851,
-      "min": -1000000000000000,
-      "max": 1000000000000000
+      "equals": 1
     },
     {
       "action": "set_aura",
@@ -606,12 +594,6 @@
       "target": "dummy_ap",
       "min": -1000000000000000,
       "max": 1000000000000000
-    },
-    {
-      "action": "set_aura",
-      "actor": "ap",
-      "spell": 804329,
-      "stacks": 0
     },
     {
       "action": "set_power",
@@ -659,6 +641,108 @@
       "metric": "spell_damage_count",
       "spell": 803851,
       "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "rap",
+      "power": 2,
+      "value": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rap",
+      "spell": 803851
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "rap",
+      "spell": 803851,
+      "target": "dummy_rap"
+    },
+    {
+      "action": "wait",
+      "ms": 13000
+    },
+    {
+      "action": "assert",
+      "label": "rap 803851 total #0",
+      "actor": "rap",
+      "metric": "spell_damage_total",
+      "spell": 803851,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 803851 count #0",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ap",
+      "power": 2,
+      "value": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 803851
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 803851,
+      "target": "dummy_ap"
+    },
+    {
+      "action": "wait",
+      "ms": 13000
+    },
+    {
+      "action": "assert",
+      "label": "ap 803851 total #0",
+      "actor": "ap",
+      "metric": "spell_damage_total",
+      "spell": 803851,
+      "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 803851 count #0",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_ap",
       "critical": false,
       "periodic": true,
       "min": -1000000000000000,
@@ -717,168 +801,6 @@
     },
     {
       "action": "set_power",
-      "actor": "base",
-      "power": 2,
-      "value": 50
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "base",
-      "spell": 803851
-    },
-    {
-      "action": "set_aura",
-      "actor": "base",
-      "spell": 804329,
-      "stacks": 0
-    },
-    {
-      "action": "cast",
-      "actor": "base",
-      "spell": 803851,
-      "target": "dummy_base"
-    },
-    {
-      "action": "wait",
-      "ms": 13000
-    },
-    {
-      "action": "assert",
-      "label": "base 803851 total #2",
-      "actor": "base",
-      "metric": "spell_damage_total",
-      "spell": 803851,
-      "target": "dummy_base",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "assert",
-      "label": "base 803851 count #2",
-      "actor": "base",
-      "metric": "spell_damage_count",
-      "spell": 803851,
-      "target": "dummy_base",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "set_power",
-      "actor": "base",
-      "power": 2,
-      "value": 50
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "base",
-      "spell": 803851
-    },
-    {
-      "action": "set_aura",
-      "actor": "base",
-      "spell": 804329,
-      "stacks": 0
-    },
-    {
-      "action": "cast",
-      "actor": "base",
-      "spell": 803851,
-      "target": "dummy_base"
-    },
-    {
-      "action": "wait",
-      "ms": 13000
-    },
-    {
-      "action": "assert",
-      "label": "base 803851 total #3",
-      "actor": "base",
-      "metric": "spell_damage_total",
-      "spell": 803851,
-      "target": "dummy_base",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "assert",
-      "label": "base 803851 count #3",
-      "actor": "base",
-      "metric": "spell_damage_count",
-      "spell": 803851,
-      "target": "dummy_base",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "assert",
-      "label": "base 803851 cast_count",
-      "actor": "base",
-      "metric": "spell_cast_count",
-      "spell": 803851,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "set_power",
-      "actor": "rap",
-      "power": 2,
-      "value": 50
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "rap",
-      "spell": 803851
-    },
-    {
-      "action": "set_aura",
-      "actor": "rap",
-      "spell": 804329,
-      "stacks": 0
-    },
-    {
-      "action": "cast",
-      "actor": "rap",
-      "spell": 803851,
-      "target": "dummy_rap"
-    },
-    {
-      "action": "wait",
-      "ms": 13000
-    },
-    {
-      "action": "assert",
-      "label": "rap 803851 total #0",
-      "actor": "rap",
-      "metric": "spell_damage_total",
-      "spell": 803851,
-      "target": "dummy_rap",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "assert",
-      "label": "rap 803851 count #0",
-      "actor": "rap",
-      "metric": "spell_damage_count",
-      "spell": 803851,
-      "target": "dummy_rap",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "set_power",
       "actor": "rap",
       "power": 2,
       "value": 50
@@ -923,168 +845,6 @@
       "metric": "spell_damage_count",
       "spell": 803851,
       "target": "dummy_rap",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "set_power",
-      "actor": "rap",
-      "power": 2,
-      "value": 50
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "rap",
-      "spell": 803851
-    },
-    {
-      "action": "set_aura",
-      "actor": "rap",
-      "spell": 804329,
-      "stacks": 0
-    },
-    {
-      "action": "cast",
-      "actor": "rap",
-      "spell": 803851,
-      "target": "dummy_rap"
-    },
-    {
-      "action": "wait",
-      "ms": 13000
-    },
-    {
-      "action": "assert",
-      "label": "rap 803851 total #2",
-      "actor": "rap",
-      "metric": "spell_damage_total",
-      "spell": 803851,
-      "target": "dummy_rap",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "assert",
-      "label": "rap 803851 count #2",
-      "actor": "rap",
-      "metric": "spell_damage_count",
-      "spell": 803851,
-      "target": "dummy_rap",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "set_power",
-      "actor": "rap",
-      "power": 2,
-      "value": 50
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "rap",
-      "spell": 803851
-    },
-    {
-      "action": "set_aura",
-      "actor": "rap",
-      "spell": 804329,
-      "stacks": 0
-    },
-    {
-      "action": "cast",
-      "actor": "rap",
-      "spell": 803851,
-      "target": "dummy_rap"
-    },
-    {
-      "action": "wait",
-      "ms": 13000
-    },
-    {
-      "action": "assert",
-      "label": "rap 803851 total #3",
-      "actor": "rap",
-      "metric": "spell_damage_total",
-      "spell": 803851,
-      "target": "dummy_rap",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "assert",
-      "label": "rap 803851 count #3",
-      "actor": "rap",
-      "metric": "spell_damage_count",
-      "spell": 803851,
-      "target": "dummy_rap",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "assert",
-      "label": "rap 803851 cast_count",
-      "actor": "rap",
-      "metric": "spell_cast_count",
-      "spell": 803851,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "set_power",
-      "actor": "ap",
-      "power": 2,
-      "value": 50
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "ap",
-      "spell": 803851
-    },
-    {
-      "action": "set_aura",
-      "actor": "ap",
-      "spell": 804329,
-      "stacks": 0
-    },
-    {
-      "action": "cast",
-      "actor": "ap",
-      "spell": 803851,
-      "target": "dummy_ap"
-    },
-    {
-      "action": "wait",
-      "ms": 13000
-    },
-    {
-      "action": "assert",
-      "label": "ap 803851 total #0",
-      "actor": "ap",
-      "metric": "spell_damage_total",
-      "spell": 803851,
-      "target": "dummy_ap",
-      "critical": false,
-      "periodic": true,
-      "min": -1000000000000000,
-      "max": 1000000000000000
-    },
-    {
-      "action": "assert",
-      "label": "ap 803851 count #0",
-      "actor": "ap",
-      "metric": "spell_damage_count",
-      "spell": 803851,
-      "target": "dummy_ap",
       "critical": false,
       "periodic": true,
       "min": -1000000000000000,
@@ -1143,6 +903,108 @@
     },
     {
       "action": "set_power",
+      "actor": "base",
+      "power": 2,
+      "value": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 803851
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 803851,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 13000
+    },
+    {
+      "action": "assert",
+      "label": "base 803851 total #2",
+      "actor": "base",
+      "metric": "spell_damage_total",
+      "spell": 803851,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 803851 count #2",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "rap",
+      "power": 2,
+      "value": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rap",
+      "spell": 803851
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "rap",
+      "spell": 803851,
+      "target": "dummy_rap"
+    },
+    {
+      "action": "wait",
+      "ms": 13000
+    },
+    {
+      "action": "assert",
+      "label": "rap 803851 total #2",
+      "actor": "rap",
+      "metric": "spell_damage_total",
+      "spell": 803851,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 803851 count #2",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
       "actor": "ap",
       "power": 2,
       "value": 50
@@ -1187,6 +1049,108 @@
       "metric": "spell_damage_count",
       "spell": 803851,
       "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 2,
+      "value": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 803851
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 803851,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 13000
+    },
+    {
+      "action": "assert",
+      "label": "base 803851 total #3",
+      "actor": "base",
+      "metric": "spell_damage_total",
+      "spell": 803851,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 803851 count #3",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "rap",
+      "power": 2,
+      "value": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rap",
+      "spell": 803851
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "rap",
+      "spell": 803851,
+      "target": "dummy_rap"
+    },
+    {
+      "action": "wait",
+      "ms": 13000
+    },
+    {
+      "action": "assert",
+      "label": "rap 803851 total #3",
+      "actor": "rap",
+      "metric": "spell_damage_total",
+      "spell": 803851,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 803851 count #3",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_rap",
       "critical": false,
       "periodic": true,
       "min": -1000000000000000,
@@ -1240,6 +1204,24 @@
       "target": "dummy_ap",
       "critical": false,
       "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 803851 cast_count",
+      "actor": "base",
+      "metric": "spell_cast_count",
+      "spell": 803851,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 803851 cast_count",
+      "actor": "rap",
+      "metric": "spell_cast_count",
+      "spell": 803851,
       "min": -1000000000000000,
       "max": 1000000000000000
     },
@@ -1302,6 +1284,72 @@
       "label": "ap ranged_attack_power end",
       "actor": "ap",
       "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 803851 critical count",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_base",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 803851 resisted count",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_base",
+      "resisted": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 803851 critical count",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_rap",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 803851 resisted count",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_rap",
+      "resisted": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 803851 critical count",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_ap",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 803851 resisted count",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 803851,
+      "target": "dummy_ap",
+      "resisted": true,
       "min": -1000000000000000,
       "max": 1000000000000000
     }
