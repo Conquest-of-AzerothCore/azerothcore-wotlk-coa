@@ -5151,6 +5151,767 @@
       "gate_spell": 705055,
       "expected": 2400,
       "observe_source": "Lethal Wounds 705055 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20% ($s1 = 20), no class mask (applies to every periodic effect of the caster). Toxic Dart 807330 (SpellFamilyFlags[0] 32768, Stances 536870912 = form 30, so Elude 801345 is set on the caster as a precondition fixture, with the spell penetration fixture 823764) has Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 106 = 24000 ms and AttributesEx5 512 (a tick at the cast). It is cast at a dummy 15 yd away (a 5 yd minimum range) and the median interval of the 807330 damage events on the dummy since the cast is read 7500 ms later (about 3 ticks): 3000 ms before the learn (control: 705055 not learned) and 3000 x 0.8 = 2400 ms after, within 100 ms (about 4% of 2400; excludes 2160 and 2640, 10% off). expire_ms 25000 ends the first 24000 ms aura before the second cast. The passive's own claim also names Viper's Bite, whose 250 ms trigger keeps its period (lot A Q-A2, owner question): not read here."
+    },
+    {
+      "spell": 573043,
+      "name": "Windrunner's Reach (ranged crit chance against Forest Spider 30, +2)",
+      "kind": "metric_delta",
+      "variant": "beast_crit",
+      "label_suffix": "beast_crit",
+      "quote": "your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 573043,
+      "target": "dummy",
+      "target_entry": 30,
+      "metric": "ranged_taken_crit_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573043 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20008, EffectMiscValueB 35, BasePoints 1 + 1 = 2 ($s2); AscensionConditionalCombatData.h row {573043, 27, 1, 112, 20008, 35, 1, 1, 21003, 35, ...} rewrites it to ASCENSION_CREATURE_GLOBAL_CRIT with mask 35 (creature types 1 Beast, 2 Dragonkin, 6 Undead), read by Unit::GetUnitCriticalChance (Unit.cpp:4456). The caster's ranged crit chance against Forest Spider 30, creature_template type 1 Beast (ranged_taken_crit_chance, Player::GetUnitCriticalChance(RANGED_ATTACK, victim)) is read before the learn (control) and after it: gain 2."
+    },
+    {
+      "spell": 573043,
+      "name": "Windrunner's Reach (ranged crit chance against Skeletal Warrior 48, +2)",
+      "kind": "metric_delta",
+      "variant": "undead_crit",
+      "label_suffix": "undead_crit",
+      "quote": "your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 573043,
+      "target": "dummy",
+      "target_entry": 48,
+      "metric": "ranged_taken_crit_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573043 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20008, EffectMiscValueB 35, BasePoints 1 + 1 = 2 ($s2); AscensionConditionalCombatData.h row {573043, 27, 1, 112, 20008, 35, 1, 1, 21003, 35, ...} rewrites it to ASCENSION_CREATURE_GLOBAL_CRIT with mask 35 (creature types 1 Beast, 2 Dragonkin, 6 Undead), read by Unit::GetUnitCriticalChance (Unit.cpp:4456). The caster's ranged crit chance against Skeletal Warrior 48, type 6 Undead (ranged_taken_crit_chance, Player::GetUnitCriticalChance(RANGED_ATTACK, victim)) is read before the learn (control) and after it: gain 2."
+    },
+    {
+      "spell": 573043,
+      "name": "Windrunner's Reach (ranged crit chance against Black Dragon Whelp 149, +2)",
+      "kind": "metric_delta",
+      "variant": "dragonkin_crit",
+      "label_suffix": "dragonkin_crit",
+      "quote": "your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 573043,
+      "target": "dummy",
+      "target_entry": 149,
+      "metric": "ranged_taken_crit_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573043 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20008, EffectMiscValueB 35, BasePoints 1 + 1 = 2 ($s2); AscensionConditionalCombatData.h row {573043, 27, 1, 112, 20008, 35, 1, 1, 21003, 35, ...} rewrites it to ASCENSION_CREATURE_GLOBAL_CRIT with mask 35 (creature types 1 Beast, 2 Dragonkin, 6 Undead), read by Unit::GetUnitCriticalChance (Unit.cpp:4456). The caster's ranged crit chance against Black Dragon Whelp 149, type 2 Dragonkin (ranged_taken_crit_chance, Player::GetUnitCriticalChance(RANGED_ATTACK, victim)) is read before the learn (control) and after it: gain 2."
+    },
+    {
+      "spell": 573043,
+      "name": "Windrunner's Reach (ranged crit chance against Harvest Golem 36, +0)",
+      "kind": "metric_delta",
+      "variant": "mechanical_control",
+      "label_suffix": "mechanical_control",
+      "quote": "your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 573043,
+      "target": "dummy",
+      "target_entry": 36,
+      "metric": "ranged_taken_crit_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573043 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20008, EffectMiscValueB 35, BasePoints 1 + 1 = 2 ($s2); AscensionConditionalCombatData.h row {573043, 27, 1, 112, 20008, 35, 1, 1, 21003, 35, ...} rewrites it to ASCENSION_CREATURE_GLOBAL_CRIT with mask 35 (creature types 1 Beast, 2 Dragonkin, 6 Undead), read by Unit::GetUnitCriticalChance (Unit.cpp:4456). The caster's ranged crit chance against Harvest Golem 36, type 9 Mechanical (outside the mask) (ranged_taken_crit_chance, Player::GetUnitCriticalChance(RANGED_ATTACK, victim)) is read before the learn (control) and after it: gain 0."
+    },
+    {
+      "spell": 573069,
+      "name": "Windrunner's Reach (ranged crit chance against Forest Spider 30, +4)",
+      "kind": "metric_delta",
+      "variant": "beast_crit",
+      "label_suffix": "beast_crit",
+      "quote": "your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 573069,
+      "target": "dummy",
+      "target_entry": 30,
+      "metric": "ranged_taken_crit_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573069 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20008, EffectMiscValueB 35, BasePoints 3 + 1 = 4 ($s2); AscensionConditionalCombatData.h row {573069, 27, 1, 112, 20008, 35, 3, 1, 21003, 35, ...} rewrites it to ASCENSION_CREATURE_GLOBAL_CRIT with mask 35 (creature types 1 Beast, 2 Dragonkin, 6 Undead), read by Unit::GetUnitCriticalChance (Unit.cpp:4456). The caster's ranged crit chance against Forest Spider 30, creature_template type 1 Beast (ranged_taken_crit_chance, Player::GetUnitCriticalChance(RANGED_ATTACK, victim)) is read before the learn (control) and after it: gain 4."
+    },
+    {
+      "spell": 573069,
+      "name": "Windrunner's Reach (ranged crit chance against Skeletal Warrior 48, +4)",
+      "kind": "metric_delta",
+      "variant": "undead_crit",
+      "label_suffix": "undead_crit",
+      "quote": "your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 573069,
+      "target": "dummy",
+      "target_entry": 48,
+      "metric": "ranged_taken_crit_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573069 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20008, EffectMiscValueB 35, BasePoints 3 + 1 = 4 ($s2); AscensionConditionalCombatData.h row {573069, 27, 1, 112, 20008, 35, 3, 1, 21003, 35, ...} rewrites it to ASCENSION_CREATURE_GLOBAL_CRIT with mask 35 (creature types 1 Beast, 2 Dragonkin, 6 Undead), read by Unit::GetUnitCriticalChance (Unit.cpp:4456). The caster's ranged crit chance against Skeletal Warrior 48, type 6 Undead (ranged_taken_crit_chance, Player::GetUnitCriticalChance(RANGED_ATTACK, victim)) is read before the learn (control) and after it: gain 4."
+    },
+    {
+      "spell": 573069,
+      "name": "Windrunner's Reach (ranged crit chance against Black Dragon Whelp 149, +4)",
+      "kind": "metric_delta",
+      "variant": "dragonkin_crit",
+      "label_suffix": "dragonkin_crit",
+      "quote": "your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 573069,
+      "target": "dummy",
+      "target_entry": 149,
+      "metric": "ranged_taken_crit_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573069 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20008, EffectMiscValueB 35, BasePoints 3 + 1 = 4 ($s2); AscensionConditionalCombatData.h row {573069, 27, 1, 112, 20008, 35, 3, 1, 21003, 35, ...} rewrites it to ASCENSION_CREATURE_GLOBAL_CRIT with mask 35 (creature types 1 Beast, 2 Dragonkin, 6 Undead), read by Unit::GetUnitCriticalChance (Unit.cpp:4456). The caster's ranged crit chance against Black Dragon Whelp 149, type 2 Dragonkin (ranged_taken_crit_chance, Player::GetUnitCriticalChance(RANGED_ATTACK, victim)) is read before the learn (control) and after it: gain 4."
+    },
+    {
+      "spell": 573069,
+      "name": "Windrunner's Reach (ranged crit chance against Harvest Golem 36, +0)",
+      "kind": "metric_delta",
+      "variant": "mechanical_control",
+      "label_suffix": "mechanical_control",
+      "quote": "your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 573069,
+      "target": "dummy",
+      "target_entry": 36,
+      "metric": "ranged_taken_crit_chance",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573069 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20008, EffectMiscValueB 35, BasePoints 3 + 1 = 4 ($s2); AscensionConditionalCombatData.h row {573069, 27, 1, 112, 20008, 35, 3, 1, 21003, 35, ...} rewrites it to ASCENSION_CREATURE_GLOBAL_CRIT with mask 35 (creature types 1 Beast, 2 Dragonkin, 6 Undead), read by Unit::GetUnitCriticalChance (Unit.cpp:4456). The caster's ranged crit chance against Harvest Golem 36, type 9 Mechanical (outside the mask) (ranged_taken_crit_chance, Player::GetUnitCriticalChance(RANGED_ATTACK, victim)) is read before the learn (control) and after it: gain 0."
+    },
+    {
+      "spell": 800359,
+      "name": "Cutthroat (stun lasts 2 sec with one stack of Advantage)",
+      "kind": "cast_applies_aura",
+      "variant": "stack_duration",
+      "label_suffix": "stack_duration",
+      "quote": "Duration increased by $/1000;704337S1 sec per stack of",
+      "expected_ms": 2000,
+      "applied_aura": 805958,
+      "target": "dummy",
+      "caster_auras": [
+        804329
+      ],
+      "dummy_distance": 10,
+      "cast_spell": 800359,
+      "cast_target": "dummy",
+      "observe_source": "Cutthroat 800359 Effect[1] triggers the stun 805958 (Effect[1] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 36 = 1000 ms); Advantage 804329 adds the hidden companion 704337 per stack (aura_ascension_ranger_advantage, AscensionRangerSecondary.cpp:30-37) whose Effect[0] is aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 1 (SPELLMOD_DURATION), BasePoints 999 + 1 = 1000 ms ($/1000;704337S1 = 1 sec). One stack of Advantage on the caster, one real cast at the dummy 10 yd away: the stun is expected to last 1000 + 1000 = 2000 ms."
+    },
+    {
+      "spell": 705068,
+      "name": "Aerial Assault (Falcon's Call Focus cost removed)",
+      "kind": "cost_gate",
+      "variant": "falcons_call",
+      "label_suffix": "falcons_call",
+      "quote": "Removes the Focus cost of",
+      "gated_spell": 804715,
+      "resource": "power",
+      "reduction": 30,
+      "target": "dummy"
+    },
+    {
+      "spell": 705068,
+      "name": "Aerial Assault (Falcon's Call slows up to 10 enemies)",
+      "kind": "fixed_count",
+      "variant": "cap",
+      "label_suffix": "cap",
+      "quote": "allows it to strike $s3 additional targets,",
+      "expected": 9,
+      "headroom": 2,
+      "far_dummy": false,
+      "primary_distance_reads": true,
+      "radius": 10.0,
+      "learn": [
+        705068
+      ],
+      "cast_spell": 804715,
+      "target_rank": 800252,
+      "metric": "aura",
+      "cast_target": "dummy",
+      "repeats": 1,
+      "settle_ms": 2500,
+      "radius_reason": "804715 Effect[0] triggers 800252 (Effect[1] aura 33 SPELL_AURA_MOD_DECREASE_SPEED) at TARGET_UNIT_DEST_AREA_ENEMY with EffectRadiusIndex 13 (10 yd), MaxAffectedTargets 8; 705068 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 34 (SPELLMOD_MAX_AFFECTED_TARGETS), BasePoints 1 + 1 = 2 ($s3). Twelve dummies, the primary and eleven more within 10 yd: with the passive the slow 800252 lands on the primary and 9 others (10 in all)"
+    },
+    {
+      "spell": 705068,
+      "name": "Aerial Assault (control: Falcon's Call slows up to 8 enemies without it)",
+      "kind": "fixed_count",
+      "variant": "cap_control",
+      "label_suffix": "cap_control",
+      "quote": "allows it to strike $s3 additional targets,",
+      "expected": 7,
+      "headroom": 2,
+      "far_dummy": false,
+      "primary_distance_reads": true,
+      "radius": 10.0,
+      "cast_spell": 804715,
+      "target_rank": 800252,
+      "metric": "aura",
+      "cast_target": "dummy",
+      "repeats": 1,
+      "settle_ms": 2500,
+      "radius_reason": "The control of the cap entry: 705068 not learned, 804715 MaxAffectedTargets 8, so the slow 800252 lands on the primary and 7 others of twelve dummies within 10 yd"
+    },
+    {
+      "spell": 524831,
+      "name": "Thread The Needle (a Quick Shot critical strike grants a stack)",
+      "kind": "metric_delta",
+      "variant": "crit_stack",
+      "label_suffix": "crit_stack",
+      "quote": "Critical strikes with Quick Shot or Falconstrike now reduce the cast time and cost of your next ability that consumes Advantage by $503647s1% for $503647d,",
+      "trigger_spell": 572732,
+      "gate_spell": 524831,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "force_crit": "ranged",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503647
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "524831 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Thread The Needle 503647 (Spell.dbc); the proc row (spell_proc 524831, rev_20260921_40_ranger_dead_procs.sql:1326) has SpellFamilyMask1 4194305 (Falconstrike and Quick Shot), ProcFlags 256 (ranged damage class), HitMask 2 (critical), SpellPhaseMask 2. Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away give the caster 503647 (StackAmount 3), 0 stacks before the passive is learned; one stack after one critical Quick Shot."
+    },
+    {
+      "spell": 807459,
+      "name": "Venom-Coated Seeds (Snapseed damage applies the hit chance reduction)",
+      "kind": "metric_delta",
+      "variant": "snapseed_debuff",
+      "label_suffix": "snapseed_debuff",
+      "quote": "Damage dealt by Snapseed now reduces the enemy's chance to hit by $807553s1% for $807553d.",
+      "trigger_spell": 804027,
+      "gate_spell": 807459,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 807553
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807459 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 807553 (Effect[0] aura 54 SPELL_AURA_MOD_HIT_CHANCE, BasePoints -16 + 1 = -15, TARGET_UNIT_TARGET_ENEMY); the proc row (rev_20260921_40_ranger_dead_procs.sql:1314) has SpellFamilyMask1 16 (Snapseed), ProcFlags 256, SpellTypeMask 1 (damage), SpellPhaseMask 2. One real Snapseed 804027 cast at the dummy: 807553 is absent on the dummy before the passive is learned (control) and present after."
+    },
+    {
+      "spell": 501721,
+      "name": "Skullpiercer (damage, +1000 ranged and melee attack power)",
+      "kind": "hit_ratio",
+      "variant": "rap_ap",
+      "label_suffix": "rap_ap",
+      "quote": "Aim for the skull, dealing ${$m1+0+$RAP*0.25+$AP*.1} Physical damage.",
+      "effect": 0,
+      "expected": 1.8555,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Skullpiercer 501721 Effect[0] SCHOOL_DAMAGE BasePoints 313, DieSides 13: the roll is 314 to 326, mean 320 (tooltip $m1 = 314); spell_ascension_ranger_skullpiercer::ScaleDamage (AscensionRangerScaling.cpp:36-56) adds 0.25 x ranged attack power + 0.10 x melee attack power (the tooltip's $RAP*0.25 and $AP*.1). Reference attack power 291 and ranged attack power 240 (class file reference_stats): 320 + 60 + 29.1 = 409.1. QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only adds 1000 to both: + 250 + 100 = 759.1: ratio 1.8555. The class aura 887009 and the armor of the dummy multiply both arms alike and cancel in the ratio. Non-critical hits of 501721 at the dummy 10 yd away."
+    },
+    {
+      "spell": 806924,
+      "name": "Emerald Arrow (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "Set up a powerful magical arrow and then shoot it, dealing ${$m1+$RAP*0.2} Nature damage to the target,",
+      "effect": 0,
+      "expected": 2.9324,
+      "observe_spell": 806924,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Emerald Arrow 806924 Effect[0] SCHOOL_DAMAGE BasePoints 50, DieSides 10: the roll is 51 to 60, mean 55.5 (tooltip $m1 = 51); the tooltip adds $RAP*0.2 (power coefficient merged in the class branch, Ranger ADR 0003). Reference ranged attack power 240: 55.5 + 48 = 103.5. QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only: + 200 = 303.5: ratio 2.9324. 823764 (beeg spellpen) is set in both arms and removes the partial Nature resists of the dummy; the class aura 887009 cancels in the ratio. Non-critical hits of 806924 at the dummy 10 yd away."
+    },
+    {
+      "spell": 570015,
+      "name": "Woodland Adept (speed aura amount +25%)",
+      "kind": "metric_delta",
+      "variant": "speed_aura",
+      "label_suffix": "speed_aura",
+      "quote": "increases your movement speed by $570017s1%",
+      "trigger_spell": 570015,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 570017,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Woodland Adept 570015 Effect[0] triggers 570017 (Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 24 + 1 = 25 ($570017s1)). The amount of effect 0 of 570017 on the caster reads 0 (absent) in the before phase (no cast, the control) and 25 after one real cast. The net run speed rate reads 1.00 after the cast because Elude, applied by the same spell, casts Elude SLS2 524886 (Effect[2] aura 33 MOD_DECREASE_SPEED, BasePoints -21 + 1 = -20): 1.25 x 0.8 = 1.0."
+    },
+    {
+      "spell": 570015,
+      "name": "Woodland Adept (speed aura lasts 10 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $570017d",
+      "expected_ms": 10000,
+      "applied_aura": 570017,
+      "target": "caster",
+      "cast_spell": 570015,
+      "cast_target": "caster"
+    },
+    {
+      "spell": 570015,
+      "name": "Woodland Adept (applies Elude)",
+      "kind": "metric_delta",
+      "variant": "elude",
+      "label_suffix": "elude",
+      "quote": "and applies Elude.",
+      "trigger_spell": 570015,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 801345
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Woodland Adept 570015 Effect[2] triggers Elude 801345 on the caster (Spell.dbc). The aura 801345 is absent on the caster before the cast (control) and present 500 ms after one real cast."
+    },
+    {
+      "spell": 704320,
+      "name": "Lethal Cunning (Advantage stacks after 1 tick of 5 sec)",
+      "kind": "metric_delta",
+      "variant": "tick_stack",
+      "label_suffix": "tick_stack",
+      "quote": "Entering Elude generates 1 stack of Advantage",
+      "trigger_spell": 801345,
+      "gate_spell": 704320,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lethal Cunning 704320: the Elude cast handler (AscensionClassMechanics.cpp:1610-1616) casts 704321 on the caster when the caster has 704320; 704321 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 5000, triggers 524860 (Advantage buffer, Effect[0] triggers Advantage 804329), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, BasePoints 9 + 1 = 10 Focus (MiscValue 2), amplitude 5000. The tooltip's 'every 5 sec' covers both effects (Advantage and Focus): the caster casts Elude 801345 without the passive (control) and with it learned; the Advantage stacks read 5700 ms after the cast are 0 then 1."
+    },
+    {
+      "spell": 704320,
+      "name": "Lethal Cunning (Advantage stacks after 2 ticks of 5 sec)",
+      "kind": "metric_delta",
+      "variant": "two_ticks",
+      "label_suffix": "two_ticks",
+      "quote": "Entering Elude generates 1 stack of Advantage",
+      "trigger_spell": 801345,
+      "gate_spell": 704320,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 10700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lethal Cunning 704320: the Elude cast handler (AscensionClassMechanics.cpp:1610-1616) casts 704321 on the caster when the caster has 704320; 704321 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 5000, triggers 524860 (Advantage buffer, Effect[0] triggers Advantage 804329), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, BasePoints 9 + 1 = 10 Focus (MiscValue 2), amplitude 5000. The tooltip's 'every 5 sec' covers both effects (Advantage and Focus): the caster casts Elude 801345 without the passive (control) and with it learned; the Advantage stacks read 10700 ms after the cast are 0 then 2."
+    },
+    {
+      "spell": 704320,
+      "name": "Lethal Cunning (10 Focus every 5 sec)",
+      "kind": "metric_delta",
+      "variant": "focus_tick",
+      "label_suffix": "focus_tick",
+      "quote": "and $704321s2 Focus every $704321t1 sec for $704321d.",
+      "trigger_spell": 801345,
+      "gate_spell": 704320,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 68.4,
+      "expected": 78.4,
+      "expected_gain": 10,
+      "tolerance": 2.0,
+      "wait_ms": 5700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lethal Cunning 704320: the Elude cast handler (AscensionClassMechanics.cpp:1610-1616) casts 704321 on the caster when the caster has 704320; 704321 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 5000, triggers 524860 (Advantage buffer, Effect[0] triggers Advantage 804329), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, BasePoints 9 + 1 = 10 Focus (MiscValue 2), amplitude 5000. Focus is set to 0 before each phase's Elude cast; 5700 ms later the Focus is the natural regeneration (12 per second, LiveClassResourcePolicy.h:12) without the passive (control, about 68.4) and 10 more with it learned (one tick at 5000 ms)."
+    },
+    {
+      "spell": 524831,
+      "name": "Thread The Needle (stacks at most 3 times)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $503647u times.",
+      "trigger_spell": 572732,
+      "gate_spell": 524831,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "force_crit": "ranged",
+      "setup_casts": [
+        572732,
+        572732,
+        572732
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503647
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Thread The Needle 503647 StackAmount 3 ($503647u). Four forced ranged critical hits of Quick Shot 572732 (three setup casts and the trigger cast, 1600 ms apart) each proc 524831 (spell_proc 524831 critical hit, rev_20260921_40_ranger_dead_procs.sql:1326): 0 stacks without the passive, 3 (not 4) with it learned."
+    },
+    {
+      "spell": 520621,
+      "name": "Coordination (a falcon hit grants a stack)",
+      "kind": "metric_delta",
+      "variant": "stack_grant",
+      "label_suffix": "stack_grant",
+      "quote": "now grant you a stack of Coordination when they deal damage.",
+      "trigger_spell": 804715,
+      "gate_spell": 520621,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520622
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_at_most": 10,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Coordination 520621 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190) aura 42 on 520622 (StackAmount 10, DurationIndex 8; Effect[0] aura 290 MOD_CRIT_PCT and Effect[1] aura 163 MOD_CRIT_DAMAGE_BONUS on TARGET_UNIT_MASTER); ranger_secondary_contracts (AscensionRangerSecondary.cpp:118) adds melee auto attack and melee damage class proc flags to 520621. Falcon's Call 804715 at the dummy 10 yd away summons a War Falcon 50264 that strikes the dummy: no stack without the passive, at least one and at most ten (the cap) 6000 ms after the cast with it learned."
+    },
+    {
+      "spell": 705076,
+      "name": "Falcon Charmer (War Falcons last 3 sec longer)",
+      "kind": "metric_delta",
+      "variant": "falcon_remaining",
+      "label_suffix": "falcon_remaining",
+      "quote": "Increases the duration of War Falcons by $/1000;s1 sec.",
+      "trigger_spell": 804715,
+      "gate_spell": 705076,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "owned_creature_remaining_ms",
+      "fields": {
+        "entry": 50264
+      },
+      "before_expected": 11400,
+      "expected": 14400,
+      "expected_gain": 3000,
+      "tolerance": 250,
+      "wait_ms": 500,
+      "expire_ms": 12500,
+      "void_on_cast_failure": true,
+      "observe_source": "Falcon Charmer 705076 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 1 (SPELLMOD_DURATION), BasePoints 2999 + 1 = 3000 ms ($/1000;s1), EffectSpellClassMask[2] 2048 (Falcon's Call summon 800251, SpellFamilyFlags[2] 2048, DurationIndex 29 = 12000 ms). The owned War Falcon 50264 summoned by Falcon's Call 804715 has about 11400 ms left 500 ms after the cast without the passive (control, 12000 less the cast delay) and 3000 ms more with it learned."
+    },
+    {
+      "spell": 532261,
+      "name": "Guidance (+1% damage with 1 Dragonhawk)",
+      "kind": "metric_delta",
+      "variant": "one_dragonhawk",
+      "label_suffix": "one_dragonhawk",
+      "quote": "Increases your Physical and Nature damage dealt by $632512s1% for each War Falcon or Dragonhawk you have active.",
+      "trigger_spell": 800086,
+      "learn": [
+        573056
+      ],
+      "gate_spell": 532261,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 532261,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Guidance 532261 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 9 (Physical and Nature), BasePoints 0 (rev_20260928_23_ranger_guidance_plumes.sql): aura_ascension_ranger_guidance sets the amount to the number of the owner's live War Falcons and Dragonhawks inside the presence aura radius (500 ms refresh, AscensionRangerTalents.cpp). Dragonhawk Tamer 573056 makes Horn of War 800086 summon one Dragonhawk 52393 (15000 ms): the amount of effect 0 of the caster's aura 532261 reads 0 in the before phase (no cast, the control) and 1 after one Horn of War with Guidance learned."
+    },
+    {
+      "spell": 524600,
+      "name": "Command Aura (the caster's own direct hit adds 67 Stormstrike damage)",
+      "kind": "metric_delta",
+      "variant": "rider",
+      "label_suffix": "rider",
+      "quote": "causing allied players to deal ${$RAP*0.35} additional damage as Stormstrike Damage when they deal direct damage.",
+      "trigger_spell": 572732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524600
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 537249,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 67.2,
+      "after_at_least": 63.8,
+      "after_at_most": 70.6,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Command Aura 524600 Effect[0] triggers 537248 on the raid (aura 231 SPELL_AURA_PROC_TRIGGER_SPELL_WITH_VALUE on Stormstrike Damage 537249); spell_proc 537248 (rev_20260930_90_raid_damage_auras_proc.sql:20) and spell_ascension_raid_damage_aura (spell 524600) give the rider 0.35 x ranged attack power ($RAP*0.35 = 84 at the reference ranged attack power 240). The reference character carries the class tuning aura 887009 (known_auras, -20% damage dealt to creatures), so the tooltip's 84 reads 84 x 0.8 = 67.2. Non-critical Quick Shot 572732 at the dummy 10 yd away (823764 no resist, 16255 = -100 no crit) deals 0 of 537249 in the control (no Command Aura cast) and 67.2 within 5% (band 63.8 to 70.6, excluding 0, 84 and 134) after one real cast of 524600 on the caster."
+    },
+    {
+      "spell": 524600,
+      "name": "Command Aura (a grouped ally's direct hit adds 67 Stormstrike damage)",
+      "kind": "metric_delta",
+      "variant": "ally_rider",
+      "label_suffix": "ally_rider",
+      "quote": "causing allied players to deal ${$RAP*0.35} additional damage as Stormstrike Damage when they deal direct damage.",
+      "trigger_spell": 524600,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "ally_attacks": [
+          {
+            "spell": 66903,
+            "power": 0,
+            "source": "Hammer of the Righteous 66903 (flat 16000 Holy direct hit, 0 cost) triggers the Command Aura rider 537249 on a grouped ally"
+          }
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 537248,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms that the grouped ally receives Command Aura 537248 in the treatment only"
+          }
+        ]
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 49987200,
+      "expected": 49974332.8,
+      "tolerance": 30,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Command Aura 524600 Effect[0] triggers 537248 on the raid (aura 231 SPELL_AURA_PROC_TRIGGER_SPELL_WITH_VALUE on Stormstrike Damage 537249); spell_proc 537248 (rev_20260930_90_raid_damage_auras_proc.sql:20) and spell_ascension_raid_damage_aura (spell 524600) give the rider 0.35 x ranged attack power ($RAP*0.35 = 84 at the reference ranged attack power 240). The grouped ally (a Ranger, so with the class tuning aura 887009: -20% damage to creatures) casts the flat 16000 direct hit 66903 at the 50000000-health dummy in both phases (823764 no resist on the ally, 33143 no crit on the dummy): the first hit leaves 50000000 - 12800 = 49987200 before the cast of 524600; the second leaves 49987200 - 12800 - 67.2 = 49974332.8 after it (band 30), excluding 49974400 (no rider) and 49974265 (twice)."
+    },
+    {
+      "spell": 804725,
+      "name": "Crippling Shot (movement speed reduced by 50%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "slowing movement speed by $s3%",
+      "trigger_spell": 804725,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 804725,
+        "effect": 2
+      },
+      "before_expected": 0,
+      "expected": -50,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Crippling Shot 804725 Effect[2] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -51 + 1 = -50 ($s3), TARGET_UNIT_TARGET_ENEMY, Speed 55 (missile delay floor(max(10, 5) / 55 x 1000) = 181 ms). The aura effect 2 on the dummy reads 0 (absent) before the cast and -50 800 ms after one real cast."
+    },
+    {
+      "spell": 804725,
+      "name": "Crippling Shot (the snare and mount block last 5 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "slowing movement speed by $s3%",
+      "expected_ms": 5000,
+      "applied_aura": 804725,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "read_after_ms": 300,
+      "cast_spell": 804725,
+      "cast_target": "dummy"
     }
   ],
   "player_observations": [],
