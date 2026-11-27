@@ -184,7 +184,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | {
     'ball_carried_count', 'ball_carried_quest', 'ball_turn_in_count', 'ball_turn_in_quest',
     'gossip_text',
     'stat', 'stat_exact', 'attack_power', 'ranged_attack_power', 'armor', 'item_armor_by_subclass',
-    'has_aura_state', 'weapon_damage_min',
+    'has_aura_state', 'weapon_damage_min', 'weapon_damage_max',
     'resistance',
     'attack_timer_ms',
     'attack_time_ms', 'pet_attack_time_ms', 'run_speed_rate', 'flight_speed_rate', 'display_id', 'target_entry', 'mount_display_id',
@@ -1284,7 +1284,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(False, f'{where}: spells only applies to carried_aura_count')
             if 'periodic' in step:
                 require(metric in {'spell_damage_done', 'spell_damage_taken', 'spell_healing_done',
-                                   'spell_healing_taken', 'spell_damage_total', 'spell_damage_count'}
+                                   'spell_healing_taken', 'spell_damage_total', 'spell_damage_count',
+                                   'spell_log_count', 'spell_absorb_total', 'spell_resist_total',
+                                   'spell_damage_with_resist_total'}
                         and type(step['periodic']) is bool,
                         f'{where}: periodic requires a damage/healing calculation and a boolean')
             require(metric in METRICS, f'{where}: unknown metric')

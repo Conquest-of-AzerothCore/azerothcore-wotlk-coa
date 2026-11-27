@@ -1769,6 +1769,28 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(metric=metric, spell=None), self.assertRaises(ValueError):
                 run.validate(invalid)
 
+    def test_spell_log_metrics_take_a_boolean_periodic_filter(self):
+        for metric in ('spell_log_count', 'spell_absorb_total', 'spell_resist_total', 'spell_damage_with_resist_total'):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': metric, 'spell': 116,
+                                      'target': 'target', 'critical': False, 'periodic': True, 'min': 0})
+            with self.subTest(metric=metric):
+                self.assertIs(run.validate(scenario), scenario)
+            invalid = copy.deepcopy(scenario)
+            invalid['steps'][-1]['periodic'] = 'yes'
+            with self.subTest(metric=metric, periodic='yes'), self.assertRaises(ValueError):
+                run.validate(invalid)
+
+    def test_weapon_damage_max_takes_a_hand_up_to_ranged(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'weapon_damage_max', 'hand': 2,
+                                  'min': 0})
+        self.assertIs(run.validate(scenario), scenario)
+        invalid = copy.deepcopy(scenario)
+        invalid['steps'][-1]['hand'] = 3
+        with self.assertRaises(ValueError):
+            run.validate(invalid)
+
     def test_spell_heal_absorb_total_needs_a_spell_and_takes_the_caster_target_and_critical_filters(self):
         scenario = copy.deepcopy(self.scenario)
         scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'spell_heal_absorb_total',
