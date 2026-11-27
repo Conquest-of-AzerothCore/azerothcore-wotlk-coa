@@ -4787,6 +4787,369 @@
         5000,
         10000
       ]
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (one_tick_by_2100)",
+      "kind": "metric_delta",
+      "variant": "one_tick_by_2100",
+      "label_suffix": "one_tick_by_2100",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "observe_source": "Masterful Archery 680469 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 2000 ($T1), triggers 573450 whose Effect[0] 64 casts 680471 (StackAmount 5). Elude 801345 is set on the caster in both phases as the precondition 'While in Elude'; Instinct 801434 is the harmless self cast the scenario times from. The passive is learned, 500 ms pass (expire_ms), Instinct is cast and the stacks are read wait_ms later: read 2100 ms after the learn: the first tick (2000 ms) has run, so the period is at most 2100 ms (+5%); before phase has no passive: 0.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (no_second_tick_before_3900)",
+      "kind": "metric_delta",
+      "variant": "no_second_tick_before_3900",
+      "label_suffix": "no_second_tick_before_3900",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "observe_source": "Masterful Archery 680469 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 2000 ($T1), triggers 573450 whose Effect[0] 64 casts 680471 (StackAmount 5). Elude 801345 is set on the caster in both phases as the precondition 'While in Elude'; Instinct 801434 is the harmless self cast the scenario times from. The passive is learned, 500 ms pass (expire_ms), Instinct is cast and the stacks are read wait_ms later: read 3900 ms after the learn: the second tick (4000 ms) has not run and one stack is present, so the period is above 1950 ms (-2.5%) and, with the first entry, within 5% of $T1 = 2000 ms; before phase has no passive: 0.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801345,
+      "name": "Elude (lasts)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Lasts $d.",
+      "trigger_spell": 801345,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 801345
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 60000,
+      "expire_ms": 500,
+      "observe_source": "Elude 801345 DurationIndex 21: SpellDuration.dbc row 21 reads Duration -1 and MaxDuration -1 (coa-dbc-viewer, /srv/coa/server-data/dbc, 2026-11-27), so $d is 'until cancelled' (the tooltip renders it unreadable). A real cast of 801345 (no cast in the before phase) leaves the aura on the caster 60000 ms later, with no cancel and no combat: it does not expire on a timer. The uncast before phase reads the aura absent."
+    },
+    {
+      "spell": 573044,
+      "name": "Lacerations (Ravage ticks critically strike under forced melee crit)",
+      "kind": "metric_delta",
+      "variant": "periodic_crit",
+      "label_suffix": "periodic_crit",
+      "quote": "Allows the periodic damage dealt by Ravage to critically strike.",
+      "trigger_spell": 803864,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "force_crit": "melee",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803864,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 10500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "observe_source": "Lacerations 573044 Effect[0] aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT, EffectSpellClassMask[1] 4096 matching Ravage 803864 (SpellFamilyFlags[1] 4096; Spell.dbc). AuraEffect::CalcPeriodicCritChance gives a periodic effect a crit chance only through such an aura when the aura is applied (the Templar Condemnation 704175 precedent, SpellAuraEffects.cpp:1180-1209). Ravage 803864 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 29 (12000 ms): the read 10500 ms after the cast covers the ticks at 3000, 6000 and 9000 ms. The caster's melee crit rating is forced (force_crit melee), so with the talent known when the bleed is applied every tick is critical: 3 critical ticks; before the learn (control) the same forced rating gives 0. The count is the cumulative critical periodic damage of 803864 on the dummy. expire_ms 13000 ends the first Ravage (12000 ms) before the second cast. Ravage is a held spell for its damage amount only; no amount is read here."
+    },
+    {
+      "spell": 300460,
+      "name": "Bleeding Edge (Serrated Shot ticks critically strike under forced ranged crit)",
+      "kind": "metric_delta",
+      "variant": "periodic_crit",
+      "label_suffix": "periodic_crit",
+      "quote": "Allows the periodic damage dealt by Serrated Shot to critically strike.",
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "measure_actor": "caster",
+      "force_crit": "ranged",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 575836,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 3500,
+      "expire_ms": 5000,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "observe_source": "Bleeding Edge 300460 Effect[0] aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT, EffectSpellClassMask[2] 128 matching Serrated Shot 575836 (SpellFamilyFlags[2] 128; Spell.dbc). A periodic effect gets a crit chance only through such an aura when it is applied (Condemnation 704175 precedent). Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 35 (4000 ms): Serrated Shot carries AttributesEx5 512 (SPELL_ATTR5_START_PERIODIC_AT_APPLY, SharedDefines.h; Spell.dbc), so it ticks at the application and again at 3000 ms: the read 3500 ms after the cast covers two ticks. The caster's ranged crit rating is forced (force_crit ranged) and the dummy stands 15 yd away (the spell has a 5 yd minimum range): with the talent known when the aura is applied both ticks are critical: 2 critical ticks; before the learn (control) the same forced rating gives 0. expire_ms 5000 ends the first aura before the second cast."
+    },
+    {
+      "spell": 560688,
+      "name": "Maximum Power (an Assault with 5 Advantage keeps Skirmish up past its 20 sec)",
+      "kind": "metric_delta",
+      "variant": "refresh_lasts",
+      "label_suffix": "refresh_lasts",
+      "quote": "Abilities used with 5 stacks of Advantage now refresh the duration of your active Skirmish by $/1000;560689s1 sec.",
+      "trigger_spell": 503103,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 802039
+      },
+      "measure_actor": "caster",
+      "expected": 1,
+      "wait_ms": 23800,
+      "expire_ms": 21000,
+      "observe_source": "Maximum Power 560688 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 560689 (Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION, BasePoints 4999 + 1 = +5000 ms = $/1000;560689s1, MiscValue 802039 Skirmish; the effect adds BasePoints + 1 to the aura's remaining duration, SpellEffects.cpp:909-928). HandleRangerMaximumPower (AscensionClassMechanics.cpp:974-980) casts 560689 when an Advantage consumer (CasterAuraSpell 804329) is used with exactly 5 stacks while Skirmish is on the caster. Advantage (5 stacks, fixture) and then Skirmish 802039 are set on the caster at the start of each phase (DurationIndex 0 plus 4000 ms per Advantage stack, 804329 Effect[1] BasePoints 3999 + 1: 20000 ms); a real Skirmish cast is not used because the consumer hook would refresh the Skirmish it casts itself, a confound. Assault 503103 (CasterAuraSpell 804329, TargetAuraState 2 AURA_STATE_HEALTHLESS_20_PERCENT, so the dummy is held at 15% then 10% health by phase_target_health_pct; the Assault rank of the level-60 reference character) is cast at the dummy with Advantage fixtured to 5. The aura is read 23800 ms after the cast (about 23821 ms after the aura was set: the 21 ms being the offset measured by the readback runs of this entry's first design: 19879 left of 20000 and 23879 of 24000 at a 100 ms wait) and 2400 ms later: without the passive (control) the aura (20000 ms) is gone at the first read (0); with it the remaining duration is 25000 ms, so the aura is present at the first read (4.7% under the end) and gone at the second (4.9% past it): the end lies inside the G-19 band of 5% on both sides. void_on_cast_failure makes a refused Assault unmeasured, not alert. Assault's damage is not read (Assault is a held spell for damage only). The before reading is taken before any cast, with the fixture aura just set: 1 in every entry.",
+      "phase_target_health_pct": [
+        15,
+        10
+      ],
+      "void_on_cast_failure": true,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          802039,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expiry_wait_ms": 2400,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 1
+    },
+    {
+      "spell": 524654,
+      "name": "Stonemason's Secret (an Assault with 5 Advantage keeps Dirty Blades up past its 24 sec)",
+      "kind": "metric_delta",
+      "variant": "extend_lasts",
+      "label_suffix": "extend_lasts",
+      "quote": "Your Skullpiercer and Assault used with 5 stacks of Advantage now extends the duration of Dirty Blades by $/1000;524653s1 sec.",
+      "trigger_spell": 503103,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 680276
+      },
+      "measure_actor": "caster",
+      "expected": 1,
+      "wait_ms": 28600,
+      "expire_ms": 25000,
+      "observe_source": "Stonemason's Secret 524654 (Effect[0] SPELL_AURA_DUMMY) is read by HandleAscensionRangerStonemason (AscensionRangerTalents.cpp:536-546): an Advantage consumer of family 27 with SpellFamilyFlags[1] 32768 or 134217728 (Assault, Skullpiercer) used with full Advantage (5 stacks) while the caster owns Dirty Blades 680276 casts 524653 (Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION, BasePoints 5999 + 1 = +6000 ms = $/1000;524653s1, MiscValue 680276, added to the aura's remaining duration, SpellEffects.cpp:909-928). Advantage (5 stacks, fixture) and then Dirty Blades are set on the caster at the start of each phase (a real Dirty Blades cast would spend the Advantage the trigger needs): DurationIndex 35 = 4000 ms plus 4000 ms per Advantage stack (804329 Effect[1] BasePoints 3999 + 1) = 24000 ms. Assault 503103 (CasterAuraSpell 804329, TargetAuraState 2 AURA_STATE_HEALTHLESS_20_PERCENT, so the dummy is held at 15% then 10% health by phase_target_health_pct; the Assault rank of the level-60 reference character) is cast at the dummy with Advantage fixtured to 5. The aura is read 28600 ms after the cast (about 28621 ms after the aura was set: the 21 ms being the offset measured by the readback runs of this entry's first design: 19879 left of 20000 and 23879 of 24000 at a 100 ms wait) and 2800 ms later: without the passive (control) the aura (24000 ms) is gone at the first read (0); with it the remaining duration is 30000 ms, so the aura is present at the first read (4.6% under the end) and gone at the second (4.7% past it): the end lies inside the G-19 band of 5% on both sides. void_on_cast_failure makes a refused Assault unmeasured, not alert. Assault's damage is not read (Assault is a held spell for damage only). The before reading is taken before any cast, with the fixture aura just set: 1 in every entry.",
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          680276,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "phase_target_health_pct": [
+        15,
+        10
+      ],
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "expiry_wait_ms": 2800,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 1
+    },
+    {
+      "spell": 560688,
+      "name": "Maximum Power (an Assault with 5 Advantage keeps Skirmish up past its 20 sec) - control without the passive",
+      "kind": "metric_delta",
+      "variant": "refresh_control",
+      "label_suffix": "refresh_control",
+      "quote": "Abilities used with 5 stacks of Advantage now refresh the duration of your active Skirmish by $/1000;560689s1 sec.",
+      "trigger_spell": 503103,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 802039
+      },
+      "measure_actor": "caster",
+      "expected": 0,
+      "wait_ms": 23800,
+      "expire_ms": 21000,
+      "observe_source": "Control of refresh_lasts: the same fixtures and the same Assault cast with the passive NOT learned (gate_spell is Assault 503103 itself, already learned): the aura is gone at the first read (its own duration without the extension is shorter than the read time). Maximum Power 560688 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 560689 (Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION, BasePoints 4999 + 1 = +5000 ms = $/1000;560689s1, MiscValue 802039 Skirmish; the effect adds BasePoints + 1 to the aura's remaining duration, SpellEffects.cpp:909-928). HandleRangerMaximumPower (AscensionClassMechanics.cpp:974-980) casts 560689 when an Advantage consumer (CasterAuraSpell 804329) is used with exactly 5 stacks while Skirmish is on the caster. Advantage (5 stacks, fixture) and then Skirmish 802039 are set on the caster at the start of each phase (DurationIndex 0 plus 4000 ms per Advantage stack, 804329 Effect[1] BasePoints 3999 + 1: 20000 ms); a real Skirmish cast is not used because the consumer hook would refresh the Skirmish it casts itself, a confound. Assault 503103 (CasterAuraSpell 804329, TargetAuraState 2 AURA_STATE_HEALTHLESS_20_PERCENT, so the dummy is held at 15% then 10% health by phase_target_health_pct; the Assault rank of the level-60 reference character) is cast at the dummy with Advantage fixtured to 5. The aura is read 23800 ms after the cast (about 23821 ms after the aura was set: the 21 ms being the offset measured by the readback runs of this entry's first design: 19879 left of 20000 and 23879 of 24000 at a 100 ms wait) and 2400 ms later: without the passive (control) the aura (20000 ms) is gone at the first read (0); with it the remaining duration is 25000 ms, so the aura is present at the first read (4.7% under the end) and gone at the second (4.9% past it): the end lies inside the G-19 band of 5% on both sides. void_on_cast_failure makes a refused Assault unmeasured, not alert. Assault's damage is not read (Assault is a held spell for damage only). The before reading is taken before any cast, with the fixture aura just set: 1 in every entry.",
+      "phase_target_health_pct": [
+        15,
+        10
+      ],
+      "void_on_cast_failure": true,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          802039,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expiry_wait_ms": 2400,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 1,
+      "gate_spell": 503103
+    },
+    {
+      "spell": 524654,
+      "name": "Stonemason's Secret (an Assault with 5 Advantage keeps Dirty Blades up past its 24 sec) - control without the passive",
+      "kind": "metric_delta",
+      "variant": "extend_control",
+      "label_suffix": "extend_control",
+      "quote": "Your Skullpiercer and Assault used with 5 stacks of Advantage now extends the duration of Dirty Blades by $/1000;524653s1 sec.",
+      "trigger_spell": 503103,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 680276
+      },
+      "measure_actor": "caster",
+      "expected": 0,
+      "wait_ms": 28600,
+      "expire_ms": 25000,
+      "observe_source": "Control of extend_lasts: the same fixtures and the same Assault cast with the passive NOT learned (gate_spell is Assault 503103 itself, already learned): the aura is gone at the first read (its own duration without the extension is shorter than the read time). Stonemason's Secret 524654 (Effect[0] SPELL_AURA_DUMMY) is read by HandleAscensionRangerStonemason (AscensionRangerTalents.cpp:536-546): an Advantage consumer of family 27 with SpellFamilyFlags[1] 32768 or 134217728 (Assault, Skullpiercer) used with full Advantage (5 stacks) while the caster owns Dirty Blades 680276 casts 524653 (Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION, BasePoints 5999 + 1 = +6000 ms = $/1000;524653s1, MiscValue 680276, added to the aura's remaining duration, SpellEffects.cpp:909-928). Advantage (5 stacks, fixture) and then Dirty Blades are set on the caster at the start of each phase (a real Dirty Blades cast would spend the Advantage the trigger needs): DurationIndex 35 = 4000 ms plus 4000 ms per Advantage stack (804329 Effect[1] BasePoints 3999 + 1) = 24000 ms. Assault 503103 (CasterAuraSpell 804329, TargetAuraState 2 AURA_STATE_HEALTHLESS_20_PERCENT, so the dummy is held at 15% then 10% health by phase_target_health_pct; the Assault rank of the level-60 reference character) is cast at the dummy with Advantage fixtured to 5. The aura is read 28600 ms after the cast (about 28621 ms after the aura was set: the 21 ms being the offset measured by the readback runs of this entry's first design: 19879 left of 20000 and 23879 of 24000 at a 100 ms wait) and 2800 ms later: without the passive (control) the aura (24000 ms) is gone at the first read (0); with it the remaining duration is 30000 ms, so the aura is present at the first read (4.6% under the end) and gone at the second (4.7% past it): the end lies inside the G-19 band of 5% on both sides. void_on_cast_failure makes a refused Assault unmeasured, not alert. Assault's damage is not read (Assault is a held spell for damage only). The before reading is taken before any cast, with the fixture aura just set: 1 in every entry.",
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ],
+        [
+          680276,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "phase_target_health_pct": [
+        15,
+        10
+      ],
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "expiry_wait_ms": 2800,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "before_expected": 1,
+      "gate_spell": 503103
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 807330,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 807330,
+        "target": "dummy",
+        "since_spell": 807330
+      },
+      "before_expected": 3000,
+      "tolerance": 100,
+      "wait_ms": 7500,
+      "expire_ms": 25000,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "spell": 705055,
+      "name": "Lethal Wounds (Toxic Dart ticks every 2400 ms)",
+      "variant": "tick_rate",
+      "label_suffix": "tick_rate",
+      "quote": "Increases the tick rate of your periodic damage effects by $s1%.",
+      "gate_spell": 705055,
+      "expected": 2400,
+      "observe_source": "Lethal Wounds 705055 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20% ($s1 = 20), no class mask (applies to every periodic effect of the caster). Toxic Dart 807330 (SpellFamilyFlags[0] 32768, Stances 536870912 = form 30, so Elude 801345 is set on the caster as a precondition fixture, with the spell penetration fixture 823764) has Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 106 = 24000 ms and AttributesEx5 512 (a tick at the cast). It is cast at a dummy 15 yd away (a 5 yd minimum range) and the median interval of the 807330 damage events on the dummy since the cast is read 7500 ms later (about 3 ticks): 3000 ms before the learn (control: 705055 not learned) and 3000 x 0.8 = 2400 ms after, within 100 ms (about 4% of 2400; excludes 2160 and 2640, 10% off). expire_ms 25000 ends the first 24000 ms aura before the second cast. The passive's own claim also names Viper's Bite, whose 250 ms trigger keeps its period (lot A Q-A2, owner question): not read here."
     }
   ],
   "player_observations": [],
