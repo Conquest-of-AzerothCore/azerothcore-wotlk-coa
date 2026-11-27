@@ -164,8 +164,15 @@
   {
     "spell": 300897,
     "clause": "Damage dealt by Skullpiercer is increased by 30% against Poisoned targets.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300897 behaviour_hit_ratio poisoned"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 11,
+    "note": "Fixture: Deadly Poison 2818 (Dispel poison) on the dummy makes it Poisoned (Unit.cpp:8597)."
   },
   {
     "spell": 301066,
@@ -257,9 +264,14 @@
     "spell": 500071,
     "clause": "and silencing them for $500616d.",
     "labels": [
-      "500071 spell_duration 500616 #1"
+      "500071 spell_duration 500616 #1",
+      "500071 behaviour_metric_delta silence_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 19
   },
   {
     "spell": 500071,
@@ -325,7 +337,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
+    "source_prove": "prove-08",
     "claim_index": 25
   },
   {
@@ -474,9 +486,15 @@
     "spell": 520353,
     "clause": "Your Instinct now additionally increases your critical strike rating by $s1% of your Agility.",
     "labels": [
-      "520353 effect_value e0 #0"
+      "520353 effect_value e0 #0",
+      "520353 behaviour_metric_delta crit_melee",
+      "520353 behaviour_metric_delta crit_ranged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 40
   },
   {
     "spell": 520369,
@@ -653,9 +671,15 @@
     "clause": "Falconstrike and Battle Screech now increase your movement speed by $520597s1% for $520597d.",
     "labels": [
       "520586 effect_value 520597e0 #0",
-      "520586 spell_duration 520597 #1"
+      "520586 spell_duration 520597 #1",
+      "520586 behaviour_metric_delta speed",
+      "520586 behaviour_metric_delta speed_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 55
   },
   {
     "spell": 520615,
@@ -1097,9 +1121,14 @@
     "spell": 524870,
     "clause": "Shoot a burning arrow dealing ${$m1+0+$RAP*0.27} Fire damage to an enemy",
     "labels": [
-      "524870 effect_value e0 #0"
+      "524870 effect_value e0 #0",
+      "524870 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 91
   },
   {
     "spell": 524870,
@@ -1145,7 +1174,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-05",
+    "source_prove": "prove-01",
     "claim_index": 96
   },
   {
@@ -1309,7 +1338,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
+    "source_prove": "prove-01",
     "claim_index": 113
   },
   {
@@ -1816,8 +1845,14 @@
   {
     "spell": 573060,
     "clause": "Using a Horn instantly transforms Quick Shot into Falconstrike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573060 behaviour_metric_delta horn_transform"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 155
   },
   {
     "spell": 573060,
@@ -2424,25 +2459,42 @@
     "clause": "Cast time of the next Incendiary Shot within $d is reduced by $s1%",
     "labels": [
       "705054 spell_duration 560698 #1",
-      "705054 effect_value 560698e0 #2"
+      "705054 effect_value 560698e0 #2",
+      "560698 behaviour_metric_delta cast_halved",
+      "560698 behaviour_metric_delta cast_not_early",
+      "560698 behaviour_metric_delta cast_completes"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 210
   },
   {
     "spell": 705054,
     "clause": "and critical strike chance increased by $s2%,",
     "labels": [
-      "705054 effect_value 560698e1 #3"
+      "705054 effect_value 560698e1 #3",
+      "560698 behaviour_crit_rate enchantments_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 211
   },
   {
     "spell": 705054,
     "clause": "stacking $u times.",
     "labels": [
-      "705054 max_stacks 560698 #4"
+      "705054 max_stacks 560698 #4",
+      "705054 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 212
   },
   {
     "spell": 705055,
@@ -2523,9 +2575,14 @@
     "spell": 706399,
     "clause": "Empower party and raid members within $a1 yds,",
     "labels": [
-      "706399 effect_radius e0 #0"
+      "706399 effect_radius e0 #0",
+      "706399 behaviour_metric_delta radius"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 218
   },
   {
     "spell": 706399,
@@ -3214,9 +3271,14 @@
     "spell": 800086,
     "clause": "While active, you generate 3 Focus every $t2 sec.",
     "labels": [
-      "800086 aura_amplitude_ms #2"
+      "800086 aura_amplitude_ms #2",
+      "800086 behaviour_metric_delta focus_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 276
   },
   {
     "spell": 800086,
@@ -3600,22 +3662,32 @@
     "spell": 800359,
     "clause": "and stuns the target for $805958d.",
     "labels": [
-      "800359 spell_duration 805958 #1"
+      "800359 spell_duration 805958 #1",
+      "800359 behaviour_metric_delta stun_stack_held",
+      "800359 behaviour_metric_delta stun_stack3_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 310,
+    "note": "Cutthroat needs Advantage: the unstacked 1000 ms stun cannot be cast; arms with 1 and 3 stacks (2000 and 4000 ms) give slope 1000 ms per stack and intercept 1000 ms."
   },
   {
     "spell": 800359,
     "clause": "Duration increased by $/1000;704337S1 sec per stack of Advantage.",
     "labels": [
       "800359 effect_value 704337e0 #2",
-      "800359 behaviour_cast_applies_aura stack_duration"
+      "800359 behaviour_cast_applies_aura stack_duration",
+      "800359 behaviour_metric_delta stun_stack_held",
+      "800359 behaviour_metric_delta stun_stack3_held"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-02",
-    "claim_index": 311
+    "claim_index": 311,
+    "note": "Arms with 1 and 3 Advantage stacks: 2000 and 4000 ms."
   },
   {
     "spell": 802397,
@@ -3890,9 +3962,14 @@
     "spell": 801951,
     "clause": "and granting the benefits of Elude without entering stealth for $d.",
     "labels": [
-      "801951 aura_duration_ms #0"
+      "801951 aura_duration_ms #0",
+      "801951 behaviour_metric_delta aura_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 336
   },
   {
     "spell": 501721,
@@ -4037,9 +4114,14 @@
     "spell": 803104,
     "clause": "If the target is bleeding, each strike deals an additional ${$803106m1+$803106ppl1+$AP*.25} Physical damage.",
     "labels": [
-      "803104 effect_value 803106e0 #2"
+      "803104 effect_value 803106e0 #2",
+      "803104 behaviour_hit_ratio bleed_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 348
   },
   {
     "spell": 803104,
@@ -4146,8 +4228,14 @@
   {
     "spell": 803864,
     "clause": "Generates 1 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803864 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 359
   },
   {
     "spell": 803864,
@@ -4232,7 +4320,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
+    "source_prove": "prove-01",
     "claim_index": 367
   },
   {
@@ -4299,10 +4387,11 @@
     "labels": [
       "804725 effect_value e2 #0",
       "804725 aura_amount e2 #0",
-      "804725 behaviour_metric_delta slow"
+      "804725 behaviour_metric_delta slow",
+      "804725 behaviour_metric_delta slow_speed"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-03",
     "claim_index": 372
@@ -4418,9 +4507,14 @@
     "spell": 806359,
     "clause": "Emanate an aura for $d that grants party",
     "labels": [
-      "806359 aura_duration_ms #0"
+      "806359 aura_duration_ms #0",
+      "806359 behaviour_metric_delta ally_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 384
   },
   {
     "spell": 806359,
@@ -4435,9 +4529,14 @@
     "spell": 806359,
     "clause": "While active, you generate 3 Focus every $t3 sec.",
     "labels": [
-      "806359 aura_amplitude_ms #3"
+      "806359 aura_amplitude_ms #3",
+      "806359 behaviour_metric_delta focus_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 386
   },
   {
     "spell": 806359,
