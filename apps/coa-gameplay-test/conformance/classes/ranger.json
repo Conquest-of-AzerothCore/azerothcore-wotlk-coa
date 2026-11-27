@@ -215,7 +215,9 @@
   "unmodelled_effects": [],
   "literal_tokens": [],
   "effect_notes": [],
-  "passive_targets": [],
+  "passive_targets": [
+    {"spell": 801438, "effect": 0, "targets": [501732, 503103], "tooltip_words": "Wild Strike"}
+  ],
   "procs": [],
   "triggers": [],
   "talent_modifiers": [],
