@@ -151,3 +151,33 @@ class HitPeriodTests(unittest.TestCase):
     def test_read_at_cast_is_a_boolean(self):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_fixture_class_file(23), at_cast_entry(read_at_cast='yes'))
+
+
+TOXIC_DART = 807330
+
+
+def toxic_dart_entry(**changes) -> dict:
+    return {'spell': 92115, 'kind': 'hit_period', 'variant': 'toxic_dart_period_control',
+            'label_suffix': 'toxic_dart_period_control', 'name': 'Skirmisher',
+            'quote': 'Increases the damage and tick rate of', 'trigger_spell': TOXIC_DART, 'hit_spell': TOXIC_DART,
+            'expected_ms': 3000, 'window': [0, 7500], 'fixtures': [[801345, 'caster']], 'poll_ms': 10, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class HitPeriodDummyDistanceTests(unittest.TestCase):
+    def test_a_dummy_distance_moves_only_the_dummy_and_names_it(self):
+        class_file = load_fixture_class_file(23)
+        plain, plain_expectations = behaviour_scenario(class_file, toxic_dart_entry())
+        placed, placed_expectations = behaviour_scenario(class_file, toxic_dart_entry(dummy_distance=10))
+        run.validate(placed)
+        self.assertEqual([creature['distance'] for creature in plain['creatures']], [3])
+        self.assertEqual([creature['distance'] for creature in placed['creatures']], [10.0])
+        self.assertEqual(placed['steps'], plain['steps'])
+        self.assertEqual(placed_expectations, plain_expectations)
+        self.assertEqual(placed['contract'], plain['contract'] + ' The dummy stands 10 yd from the caster.')
+
+    def test_a_dummy_distance_outside_the_limit_is_refused(self):
+        for distance in (0, -5, 1000):
+            with self.subTest(distance=distance):
+                with self.assertRaises(ValueError):
+                    behaviour_scenario(load_fixture_class_file(23), toxic_dart_entry(dummy_distance=distance))

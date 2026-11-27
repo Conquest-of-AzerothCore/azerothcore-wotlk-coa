@@ -26,3 +26,9 @@ bounds the lifetime on one side only (at least the last poll, or at most the fir
 alerts when that bound lies wholly outside the band and is otherwise `unmeasured`, never `ok`. `roll_source` (only with a baseline)
 names the server line that rolls the talent outside the forcing modifier, cited in the contract; such entries pool
 `parts`.
+
+`spawn_at_cast: true` (ADR 1339, absent by default) is for a creature summoned inside the trigger's cast, which the
+first spawn poll already sees: the count is read right before the treatment cast and that read, stamped with the
+treatment start, opens the spawn polls (as the baseline form does), so the spawn edge lies in (start, first poll]. A
+creature present before the cast leaves the spawn edge open (`unmeasured`). Ranger Dragonhawk Tamer 573056 with Horn of
+War 800086: spawn in (0, 8] ms, gone in (14974, 15008] ms against 15000.

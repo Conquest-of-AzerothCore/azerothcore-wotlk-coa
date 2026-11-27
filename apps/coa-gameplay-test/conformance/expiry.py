@@ -4,10 +4,10 @@ from pathlib import Path
 
 from behaviours import (CAST_SETTLE_MS, MECHANIC_DR_RESET_MS, MECHANIC_GAP_MARGIN_MS, STRIKER, STRIKER_DISTANCE,
                         STRIKER_HEALTH, CastAppliesAuraSpec, NotModelled, ally_group_steps, ally_players,
-                        behaviour_entry, cast_applies_aura_player,
-                        cast_applies_aura_distance, cast_applies_aura_spec, cast_gate_power_step,
-                        cast_applies_aura_steps, duration_refresh_spec, duration_spec, extra_cast_setup,
-                        extra_cast_steps, dummy_placement_text, mechanic_duration_spec, prose_rule)
+                        behaviour_entry, cast_applies_aura_creature, cast_applies_aura_distance,
+                        cast_applies_aura_entry_text, cast_applies_aura_player, cast_applies_aura_spec,
+                        cast_gate_power_step, cast_applies_aura_steps, duration_refresh_spec, duration_spec,
+                        extra_cast_setup, extra_cast_steps, dummy_placement_text, mechanic_duration_spec, prose_rule)
 from hits import MAIN_HAND, MAX_ACCELERATED_SCENARIO_MS, UNMODELLED, creature_fixture, records_of, timed
 from procs import swing_interval
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
@@ -301,8 +301,8 @@ def cast_applies_aura_expiry(class_file: dict, entry: dict) -> tuple[dict, list[
     scenario['players'] = [cast_applies_aura_player(class_file, spec)] + ally_players(class_file, {spec.cast_target})
     if TARGET in (spec.target, spec.cast_target, spec.extra_cast and spec.extra_cast.target):
         distance = cast_applies_aura_distance(records, spec)
-        scenario['creatures'] = [creature_fixture(class_file, distance)]
-        scenario['contract'] += dummy_placement_text(distance)
+        scenario['creatures'] = [cast_applies_aura_creature(class_file, spec, distance)]
+        scenario['contract'] += dummy_placement_text(distance) + cast_applies_aura_entry_text(spec)
     label = expiry_label(spec.spell) + (f' {spec.label_suffix}' if spec.label_suffix else '')
     return finished(scenario), [expiry_expectation(label, spec.spell, spec.applied_aura, str(spec.expected_ms),
                                                    prose_rule(spec.quote, spec.spell), arms)]

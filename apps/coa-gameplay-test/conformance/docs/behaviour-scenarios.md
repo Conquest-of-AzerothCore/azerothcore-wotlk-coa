@@ -778,6 +778,15 @@ without the allowing attribute: must be refused with `blocked_result`), reads `a
 comes first because the spell under test may remove the state it is allowed in. The three readings are judged by
 `compare.behaviour_cast_gate_verdict` (exact).
 
+`kept: true` (in place of `blocked_result`, ADR 1337) is the form for a state the caster's own casts end rather than
+refuse, such as stealth: `Spell::prepare` removes the `AURA_INTERRUPT_FLAG_CAST` auras for a spell without
+`SPELL_ATTR1_ALLOW_WHILE_STEALTHED` ("Does not break stealth"). The caster sets `state_aura` on itself, casts
+`control_spell` on itself (`<spell> cast_state control` 0, `control_state` 0: the state is gone), sets the state
+again after the global cooldown and casts `spell` on itself (`allowed` 0, `kept` 1). A control spell with the
+attribute is refused at generation. Reading "Usable while stealthed" as "does not break stealth" is the attribute's
+meaning, not a refusal; a hostile cast leaves this form out (Ranger Precision Shot 572113 has the attribute and still
+ends Elude 801345 when it hits).
+
 ### Mount-block scenarios (`behaviour_cast_condition`, `kind: "mount_block"`, ADR 0202)
 
 "preventing them from mounting" states that a unit holding `spell` cannot mount. `mount_block_scenario` teleports the
@@ -981,6 +990,10 @@ Unit.cpp:7107-7121). Two percentages of opposite signs are refused when the scen
 `relation: "additive"` (ADR 0420), on `group_stack_cap` and `party_stat_ratio`, adds the percent as points instead of
 multiplying: a crit chance of 5.25 reads 8.25 under +3%. Chilling Presence 300958: the grouped ally's melee crit
 chance gains 3 points, and the caster's Frost spell crit chance gains 3 with Electrifying Aura 560568 as well, not 6.
+An effect with `EffectRealPointsPerLevel` is read at the class file's `level`, counted from the spell's `BaseLevel`
+(`Records.levels_above_base`), and the contract names it (ADR 1336); before, the read refused it and `generate`
+stopped. Ranger Defense of the Ancients 705094 and Blood-Cursed Armor 685028 (both 390 armor + 25 per level above 30)
+read 1140 each at level 60, so with `relation: "additive"` the combined armor is the baseline plus 1140, not 2280.
 
 `party_stat_ratio` takes an optional `label_suffix`, appended to its label (`<spell> behaviour_party_stat_ratio
 <suffix>`) so a second entry of the spell reads another quantity, and `raid: true`, which groups four filler players
@@ -1318,6 +1331,13 @@ the expiry scenario (ADR 0212): Binding Scripture 801457's 707307 on the caster 
 `force_crit` (`melee`, `spell` or `ranged`, with a `cast_spell`) sets the forced crit rating on the caster in the readback and
 in the expiry scenario, for an aura that only a critical hit grants (ADR 0182): Scarlet Champion 805415's 805416
 after one forced-crit Argent Blade 807268, ending after 19500 and by 20625 ms against 20000.
+
+`dummy_entry` (a creature entry above 0, with the dummy as `target` or `cast_target`) replaces the dummy's entry 36
+in the readback and in the expiry scenario, and the contract names it (ADR 1334). Only the creature entry changes: a
+spell whose effect needs the creature template's own state uses an entry that has it, cited in `observe_source`. A
+disarm (`MECHANIC_DISARM`) needs an armed creature: `SpellInfo::CheckTarget` refuses an unarmed one with
+`SPELL_FAILED_TARGET_NO_WEAPONS` (124), so Ranger Snatch 803115's disarm 803123 never lands on entry 36, and entry 38
+loads item 1896 from its `creature_equip_template` row.
 
 A passive that lengthens another spell's aura states its control arm as `control: {"expected_ms": <ms>,
 "clear_auras": [<id>, ...]}` (ADR 0142). The expiry scenario then has two arms: `without`, the `cast_spell` cast

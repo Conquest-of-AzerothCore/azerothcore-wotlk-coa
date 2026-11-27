@@ -99,8 +99,14 @@
   {
     "spell": 300460,
     "clause": "Allows the periodic damage dealt by Serrated Shot to critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300460 behaviour_metric_delta periodic_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 8
   },
   {
     "spell": 300700,
@@ -355,14 +361,17 @@
     "spell": 500103,
     "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
     "labels": [
-      "500103 effect_value #2",
       "500103 behaviour_metric_delta shared_cooldown"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 33
+    "source_prove": "prove-01",
+    "claim_index": 33,
+    "reason": "The label reads 15.0 for an '@ext:' client extension note ('generic: client extension note, never a number'); the claim 'Shares a cooldown with other Quivers.' states no value, so the label measures nothing the claim states (guide 11.1, a label drop is judged by the claim text). The claim is proven by the shared_cooldown behaviour label.",
+    "dropped_labels": [
+      "500103 effect_value #2"
+    ]
   },
   {
     "spell": 500617,
@@ -912,9 +921,15 @@
     "spell": 524654,
     "clause": "Your Skullpiercer and Assault used with 5 stacks of Advantage now extends the duration of Dirty Blades by $/1000;524653s1 sec.",
     "labels": [
-      "524654 effect_value 524653e0 #0"
+      "524654 effect_value 524653e0 #0",
+      "524654 behaviour_metric_delta extend_lasts",
+      "524654 behaviour_metric_delta extend_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-09",
+    "claim_index": 86
   },
   {
     "spell": 524831,
@@ -1162,9 +1177,15 @@
     "spell": 560688,
     "clause": "Abilities used with 5 stacks of Advantage now refresh the duration of your active Skirmish by $/1000;560689s1 sec.",
     "labels": [
-      "560688 effect_value 560689e0 #0"
+      "560688 effect_value 560689e0 #0",
+      "560688 behaviour_metric_delta refresh_lasts",
+      "560688 behaviour_metric_delta refresh_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-09",
+    "claim_index": 114
   },
   {
     "spell": 560701,
@@ -1509,8 +1530,14 @@
   {
     "spell": 573044,
     "clause": "Allows the periodic damage dealt by Ravage to critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573044 behaviour_metric_delta periodic_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 149
   },
   {
     "spell": 573056,
@@ -1733,15 +1760,20 @@
     "spell": 680469,
     "clause": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
     "labels": [
-      "680469 aura_amplitude_ms #0",
       "680469 behaviour_metric_delta in_elude",
-      "680469 behaviour_metric_delta outside_elude"
+      "680469 behaviour_metric_delta outside_elude",
+      "680469 behaviour_metric_delta one_tick_by_2100",
+      "680469 behaviour_metric_delta no_second_tick_before_3900"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 173
+    "source_prove": "prove-01",
+    "claim_index": 173,
+    "reason": "The claim states a period ($T1 = 2000 ms), so the unmodelled amplitude label measures a stated value; it is replaced by two behaviour labels that bound the period: a stack is present 2100 ms after the learn (period at most 2100 ms) and exactly the first stack 3900 ms after it (period above 1950 ms), both against the uncast before phase, within 5% of 2000 ms (guide 11.1: a stated value is linked to a measuring label that passes in the same run).",
+    "dropped_labels": [
+      "680469 aura_amplitude_ms #0"
+    ]
   },
   {
     "spell": 680469,
@@ -1929,7 +1961,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07",
+    "source_prove": "prove-15",
     "claim_index": 190
   },
   {
@@ -2143,9 +2175,14 @@
     "spell": 705055,
     "clause": "Increases the tick rate of your periodic damage effects by $s1%.",
     "labels": [
-      "705055 effect_value e0 #0"
+      "705055 effect_value e0 #0",
+      "705055 behaviour_metric_delta tick_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-10",
+    "claim_index": 213
   },
   {
     "spell": 705061,
@@ -2988,14 +3025,17 @@
     "spell": 800260,
     "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
     "labels": [
-      "800260 effect_value #3",
       "800260 behaviour_metric_delta shared_cooldown"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 295
+    "source_prove": "prove-01",
+    "claim_index": 295,
+    "reason": "Same as claim 33: the label is the unmodelled client extension note of '@ext:Shares a cooldown with other Quivers.:ext@'; the claim states no value.",
+    "dropped_labels": [
+      "800260 effect_value #3"
+    ]
   },
   {
     "spell": 800261,
@@ -3093,14 +3133,17 @@
     "spell": 800262,
     "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
     "labels": [
-      "800262 effect_value #2",
       "800262 behaviour_metric_delta shared_cooldown"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 303
+    "source_prove": "prove-01",
+    "claim_index": 303,
+    "reason": "Same as claim 33: the label is the unmodelled client extension note of '@ext:Shares a cooldown with other Quivers.:ext@'; the claim states no value.",
+    "dropped_labels": [
+      "800262 effect_value #2"
+    ]
   },
   {
     "spell": 803666,
@@ -3227,14 +3270,17 @@
     "spell": 801069,
     "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
     "labels": [
-      "801069 effect_value #1",
       "801069 behaviour_metric_delta shared_cooldown"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 319
+    "source_prove": "prove-01",
+    "claim_index": 319,
+    "reason": "Same as claim 33: the label is the unmodelled client extension note of '@ext:Shares a cooldown with other Quivers.:ext@'; the claim states no value.",
+    "dropped_labels": [
+      "801069 effect_value #1"
+    ]
   },
   {
     "spell": 547205,
@@ -3274,14 +3320,18 @@
     "clause": "$?s524864[][Reducing your movement speed by $524886s3% while stealthed.] Lasts $d.",
     "labels": [
       "801345 effect_value 524886e2 #0",
-      "801345 effect_value #1",
-      "801345 behaviour_metric_delta speed"
+      "801345 behaviour_metric_delta speed",
+      "801345 behaviour_metric_delta lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06",
-    "claim_index": 324
+    "source_prove": "prove-01",
+    "claim_index": 324,
+    "reason": "'Lasts $d.' states a duration; Elude's DurationIndex 21 is SpellDuration Duration -1 (infinite), so the label reads 0 as 'unreadable: $d'. It is replaced by the lasts behaviour label: the aura is still on the caster 60000 ms after a real cast, absent in the uncast before phase.",
+    "dropped_labels": [
+      "801345 effect_value #1"
+    ]
   },
   {
     "spell": 801345,
@@ -3293,7 +3343,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06",
+    "source_prove": "prove-01",
     "claim_index": 325
   },
   {

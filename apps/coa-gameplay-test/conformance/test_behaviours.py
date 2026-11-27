@@ -14323,5 +14323,84 @@ class CostGateRootedDummyTests(unittest.TestCase):
                 behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(**changes))
 
 
+DEFENSE_OF_THE_ANCIENTS = 705094
+BLOOD_CURSED_ARMOR = 685028
+
+
+def per_level_group_stack_cap_entry() -> dict:
+    return {'spell': DEFENSE_OF_THE_ANCIENTS, 'name': 'Defense of the Ancients', 'kind': 'group_stack_cap',
+            'quote': 'Does not stack with similar effects.', 'effect': 0, 'partner': BLOOD_CURSED_ARMOR,
+            'partner_effect': 0, 'metric': 'armor', 'relation': 'additive', 'tolerance': 1}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class GroupStackCapPerLevelTests(unittest.TestCase):
+    def test_a_per_level_armor_aura_resolves_at_the_class_level(self):
+        for level, armor in ((60, 1140.0), (50, 890.0)):
+            with self.subTest(level=level):
+                scenario, [expectation] = behaviour_scenario({**CLASS_FILE, 'level': level},
+                                                             per_level_group_stack_cap_entry())
+                run.validate(scenario)
+                self.assertEqual((expectation.model['own_pct'], expectation.model['partner_pct']), (armor, armor))
+                self.assertIn(f'{DEFENSE_OF_THE_ANCIENTS} effect 0, {BLOOD_CURSED_ARMOR} effect 0 is resolved at '
+                              f'the reference level {level}', scenario['contract'])
+
+    def test_the_capped_reading_is_ok_and_the_summed_reading_alerts(self):
+        _, [expectation] = behaviour_scenario(CLASS_FILE, per_level_group_stack_cap_entry())
+        model = expectation.model
+        for combined, status in ((2140.0, 'ok'), (3280.0, 'alert')):
+            with self.subTest(combined=combined):
+                reads = FakeRun({model['baseline_label']: 1000.0, model['own_label']: 2140.0,
+                                 model['combined_label']: combined})
+                self.assertEqual(judge_behaviour(base_verdict(expectation), reads, expectation).status, status)
+
+    def test_a_flat_value_without_a_level_term_keeps_its_contract(self):
+        scenario, _ = group_stack_cap_scenario(CLASS_FILE, group_stack_cap_spec(serendipity_group_stack_cap_entry()))
+        self.assertNotIn('EffectRealPointsPerLevel', scenario['contract'])
+
+
+GUISE = 520753
+ELUDE = 801345
+BATTLE_SCREECH = 706399
+HORN_OF_WAR = 800086
+
+
+def guise_kept_entry(**changes) -> dict:
+    return {'spell': GUISE, 'name': 'Guise', 'kind': 'cast_state', 'quote': 'Usable while stealthed.',
+            'state_aura': ELUDE, 'control_spell': BATTLE_SCREECH, 'kept': True, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class CastStateKeptTests(unittest.TestCase):
+    def test_the_kept_form_casts_the_control_then_the_spell_under_the_own_state(self):
+        scenario, expectations = behaviour_scenario(CLASS_FILE, guise_kept_entry())
+        run.validate(scenario)
+        self.assertNotIn('creatures', scenario)
+        self.assertEqual([(expectation.label, expectation.displayed) for expectation in expectations],
+                         [(f'{GUISE} cast_state control', '0'), (f'{GUISE} cast_state control_state', '0'),
+                          (f'{GUISE} cast_state allowed', '0'), (f'{GUISE} cast_state kept', '1')])
+        states = [step for step in scenario['steps'] if step.get('spell') == ELUDE and step['action'] == 'set_aura']
+        self.assertEqual(states, [{'action': 'set_aura', 'actor': 'caster', 'spell': ELUDE, 'stacks': 1}] * 2)
+        casts = [step['spell'] for step in scenario['steps'] if step['action'] == 'cast']
+        self.assertEqual(casts, [BATTLE_SCREECH, GUISE])
+
+    def test_a_control_that_keeps_stealth_or_a_mixed_form_is_refused(self):
+        for changes in ({'control_spell': HORN_OF_WAR}, {'blocked_result': 34}, {'kept': False}, {'kept': 1}):
+            with self.subTest(changes=changes):
+                with self.assertRaises(ValueError):
+                    behaviour_scenario(CLASS_FILE, guise_kept_entry(**changes))
+
+    def test_a_state_the_spell_breaks_or_the_control_keeps_alerts(self):
+        _, expectations = behaviour_scenario(CLASS_FILE, guise_kept_entry())
+        right = {f'{GUISE} cast_state control': 0.0, f'{GUISE} cast_state control_state': 0.0,
+                 f'{GUISE} cast_state allowed': 0.0, f'{GUISE} cast_state kept': 1.0}
+        for label, wrong in ((f'{GUISE} cast_state kept', 0.0), (f'{GUISE} cast_state control_state', 1.0)):
+            with self.subTest(label=label):
+                for values, status in ((right, 'ok'), ({**right, label: wrong}, 'alert')):
+                    expectation = next(expectation for expectation in expectations if expectation.label == label)
+                    verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+                    self.assertEqual(verdict.status, status)
+
+
 if __name__ == '__main__':
     unittest.main()

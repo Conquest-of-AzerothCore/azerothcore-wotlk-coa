@@ -1,7 +1,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from behaviours import BEHAVIOUR_METRIC_DELTA, behaviour_entry, prose_rule, waited_ms
+from behaviours import (BEHAVIOUR_METRIC_DELTA, behaviour_entry, dummy_placement, dummy_placement_text, prose_rule,
+                        waited_ms)
 from bonus import bonus_band
 from hits import base_mana_steps, creature_fixture, timed
 from kinds.aura_window import AURA_WINDOW_STEP_OVERHEAD_MS
@@ -30,6 +31,7 @@ class HitPeriodSpec:
     setup_casts: tuple[tuple[str, int, str, int], ...] = ()
     learn: tuple[int, ...] = ()
     read_at_cast: bool = False
+    dummy_distance: float | None = None
 
 
 SETUP_ACTORS = (CASTER, TARGET)
@@ -64,7 +66,7 @@ def hit_period_spec(entry: dict) -> HitPeriodSpec:
                          int(entry.get('poll_ms', 1)), entry.get('label_suffix', 'hit_period'),
                          tuple(setup_cast(raw) for raw in entry.get('setup_casts', ())),
                          tuple(int(spell) for spell in entry.get('learn', ())),
-                         read_at_cast_of(entry))
+                         read_at_cast_of(entry), entry.get('dummy_distance'))
     low, high = spec.window
     if not 0 <= low < high or high - low < 2 * spec.expected_ms:
         raise ValueError(f'{spec.spell} hit_period polls a window of at least two periods after the cast')
@@ -92,6 +94,7 @@ def three_ticks_window(spec: HitPeriodSpec):
 def hit_period_scenario(class_file: dict, spec: HitPeriodSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'hit_period', spec.quote, float(spec.expected_ms))
+    distance = dummy_placement(records, spec.spell, spec.dummy_distance, None)
     facts = facts_of(records, spec.trigger_spell)
     fixtures = [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 1,
                  **({'target': on, 'caster': CASTER} if on != CASTER else {})} for spell, on in spec.fixtures]
@@ -128,9 +131,10 @@ def hit_period_scenario(class_file: dict, spec: HitPeriodSpec) -> tuple[dict, li
                      f'the game time and the '
                      f'{spec.hit_spell} hits on the dummy are read every {spec.poll_ms} ms of wait over {spec.window} '
                      f'ms of game time after the cast; (last stamped hit - first stamped hit) / (hits - 1) must lie '
-                     f'inside {spec.expected_ms} ms +- the G-19 band; no hit before the cast.{at_cast_text(spec)}'),
+                     f'inside {spec.expected_ms} ms +- the G-19 band; no hit before the cast.{at_cast_text(spec)}'
+                     f'{dummy_placement_text(distance)}'),
         'players': [player_fixture(class_file)],
-        'creatures': [creature_fixture(class_file)],
+        'creatures': [creature_fixture(class_file, distance)],
         'steps': steps}
     model = {'kind': 'cast_period', 'metric': PULSE_TARGETS_METRIC, 'quote': entry.quote,
              'expected_ms': spec.expected_ms, 'band_ms': bonus_band(float(spec.expected_ms)), 'reads': reads,
