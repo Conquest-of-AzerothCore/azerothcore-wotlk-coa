@@ -759,11 +759,15 @@
     "claims": [
       {
         "claim": "Raise a boulder out of the ground and encase yourself within it, preventing you from attacking",
-        "labels": []
+        "labels": [
+          "500692 behaviour_metric_delta no_attack"
+        ]
       },
       {
         "claim": "or casting spells.",
-        "labels": []
+        "labels": [
+          "500692 behaviour_metric_delta no_cast"
+        ]
       }
     ]
   },
@@ -771,18 +775,27 @@
     "spell": 500692,
     "clause": "For $d,",
     "labels": [
-      "500692 aura_duration_ms #0"
+      "500692 behaviour_cast_applies_aura duration",
+      "500692 behaviour_expiry duration"
     ],
     "kind": "claim"
   },
   {
     "spell": 500692,
     "clause": "you roll forward at $s2% increased movement speed,",
-    "labels": [
-      "500692 effect_value e1 #1",
-      "500692 aura_amount e1 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "at $s2% increased movement speed,",
+        "labels": [
+          "500692 behaviour_metric_delta speed"
+        ]
+      },
+      {
+        "claim": "you roll forward",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 500692,
@@ -792,12 +805,30 @@
       {
         "claim": "dealing ${$500693m1+$500693ppl1+$AP*.5+$SP*1} Physical damage to enemies you roll over,",
         "labels": [
-          "500692 effect_value 500693e0 #2"
+          "500692 behaviour_metric_delta damage_base",
+          "500692 behaviour_metric_delta damage_ap",
+          "500692 behaviour_metric_delta damage_sp_magic_aura"
         ]
       },
       {
         "claim": "and you are immune to crowd control effects.",
-        "labels": []
+        "labels": [
+          "500692 immunity cc 500692 cast",
+          "500692 immunity cc 500692 applied",
+          "500692 immunity cc 2880 without",
+          "500692 immunity cc 2880 with",
+          "500692 immunity cc 2880 control",
+          "500692 immunity cc 47021 without",
+          "500692 immunity cc 47021 with",
+          "500692 immunity cc 47021 control",
+          "500692 immunity cc 15487 without",
+          "500692 immunity cc 15487 with",
+          "500692 immunity cc 15487 control",
+          "500692 immunity cc 2119519 without",
+          "500692 immunity cc 2119519 with",
+          "500692 immunity cc 2119519 control",
+          "500692 immunity cc 500692 expired"
+        ]
       }
     ]
   },
@@ -3619,7 +3650,7 @@
     "spell": 680446,
     "clause": "Increases the movement speed granted by Boulder Dash by $s1%.",
     "labels": [
-      "680446 effect_value e0 #0"
+      "680446 behaviour_metric_delta boulder_speed"
     ],
     "kind": "claim"
   },
@@ -3919,11 +3950,15 @@
     "claims": [
       {
         "claim": "Removes the reagent cost from Fae Dust",
-        "labels": []
+        "labels": [
+          "681281 behaviour_metric_delta reagent_removed"
+        ]
       },
       {
         "claim": "and causes it to increase the target's stealth detection.",
-        "labels": []
+        "labels": [
+          "681281 behaviour_metric_delta stealth_detect"
+        ]
       }
     ]
   },
@@ -4155,14 +4190,20 @@
     "spell": 706148,
     "clause": "While inside your Bramblepatch your Seismic abilities now have a $807120s2% reduced cooldown.",
     "labels": [
-      "706148 effect_value 807120e1 #0"
+      "706148 behaviour_metric_delta seismic_spike_cd_open",
+      "706148 behaviour_metric_delta seismic_spike_cd_locked",
+      "706148 behaviour_metric_delta seismic_tremor_cd_open",
+      "706148 behaviour_metric_delta outside_bramblepatch_control"
     ],
     "kind": "claim"
   },
   {
     "spell": 706148,
     "clause": "In addition, the duration of Bramblepatch is doubled.",
-    "labels": [],
+    "labels": [
+      "706148 behaviour_cast_applies_aura duration_doubled",
+      "706148 behaviour_expiry duration_doubled"
+    ],
     "kind": "claim"
   },
   {
@@ -5530,7 +5571,7 @@
     "spell": 803610,
     "clause": "Brings a dead ally back to life with $s1 health",
     "labels": [
-      "803610 effect_value e0 #0"
+      "803610 behaviour_cast_combat peaceful health"
     ],
     "kind": "claim"
   },
@@ -5538,14 +5579,16 @@
     "spell": 803610,
     "clause": "and $q1 mana.",
     "labels": [
-      "803610 effect_value #1"
+      "803610 behaviour_cast_combat peaceful mana"
     ],
     "kind": "claim"
   },
   {
     "spell": 803610,
     "clause": "Cannot be cast when in combat.",
-    "labels": [],
+    "labels": [
+      "803610 behaviour_cast_combat peaceful refusal"
+    ],
     "kind": "claim"
   },
   {
@@ -5881,8 +5924,10 @@
     "spell": 803980,
     "clause": "The Earthmother marks you as her chosen one, reducing the cooldown of all other non-damaging spells and abilities by $s1%,",
     "labels": [
-      "803980 effect_value e0 #0",
-      "803980 aura_amount e0 #0"
+      "803980 behaviour_metric_delta cd_open_after",
+      "803980 behaviour_metric_delta cd_locked_before",
+      "803980 behaviour_metric_delta cd_damaging_unchanged",
+      "803980 behaviour_metric_delta cd_self_unchanged"
     ],
     "kind": "claim"
   },
@@ -5900,7 +5945,8 @@
       {
         "claim": "for $d",
         "labels": [
-          "803980 aura_duration_ms #2"
+          "803980 behaviour_cast_applies_aura duration",
+          "803980 behaviour_expiry duration"
         ]
       }
     ]
@@ -5909,8 +5955,8 @@
     "spell": 803980,
     "clause": "Instantly restores $s2% missing health,",
     "labels": [
-      "803980 effect_value e1 #3",
-      "803980 aura_amount e1 #3"
+      "803980 behaviour_metric_delta missing_health",
+      "803980 behaviour_metric_delta missing_health_scale"
     ],
     "kind": "claim"
   },
@@ -5922,16 +5968,22 @@
       {
         "claim": "repeating every $t2 sec",
         "labels": [
-          "803980 aura_amplitude_ms #4"
+          "803980 behaviour_metric_delta recovery_period"
         ]
       },
       {
         "claim": "restores missing mana to you",
-        "labels": []
+        "labels": [
+          "803980 behaviour_metric_delta missing_mana",
+          "803980 behaviour_metric_delta missing_mana_scale"
+        ]
       },
       {
         "claim": "and Rage to you",
-        "labels": []
+        "labels": [
+          "803980 behaviour_metric_delta missing_rage",
+          "803980 behaviour_metric_delta missing_rage_scale"
+        ]
       }
     ]
   },
@@ -6040,13 +6092,16 @@
       {
         "claim": "Sprinkle an ally with Fae Dust, reducing all Nature and Arcane damage they take by $s3%.",
         "labels": [
-          "804664 effect_value e2 #0",
-          "804664 aura_amount e2 #0"
+          "804664 behaviour_metric_delta nature_damage_taken",
+          "804664 behaviour_metric_delta arcane_damage_taken",
+          "804664 behaviour_metric_delta holy_control"
         ]
       },
       {
         "claim": "$?s681281[ increasing their stealth detection and][]",
-        "labels": []
+        "labels": [
+          "804664 behaviour_metric_delta stealth_detect"
+        ]
       }
     ]
   },
@@ -6054,7 +6109,7 @@
     "spell": 804664,
     "clause": "Lasts $d.",
     "labels": [
-      "804664 aura_duration_ms #1"
+      "804664 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -6441,12 +6496,16 @@
       {
         "claim": "Shifts a party member into the Emerald Dream for $d,",
         "labels": [
-          "805867 aura_duration_ms #0"
+          "805867 behaviour_cast_applies_aura duration",
+          "805867 behaviour_expiry duration"
         ]
       },
       {
         "claim": "making them immune to damage",
-        "labels": []
+        "labels": [
+          "805867 behaviour_metric_delta immune_damage_magic",
+          "805867 behaviour_metric_delta immune_damage_physical"
+        ]
       },
       {
         "claim": "unable to attack",
@@ -6465,22 +6524,31 @@
     "claims": [
       {
         "claim": "While active, the target quickly regenerates health",
-        "labels": []
+        "labels": [
+          "805867 behaviour_metric_delta regen_health"
+        ]
       },
       {
         "claim": "and mana",
-        "labels": []
+        "labels": [
+          "805867 behaviour_metric_delta regen_mana"
+        ]
       },
       {
         "claim": "and cannot be seen by other players or creatures.",
-        "labels": []
+        "labels": [
+          "805867 behaviour_metric_delta unseen_by_player",
+          "805867 behaviour_metric_delta unseen_by_creature"
+        ]
       }
     ]
   },
   {
     "spell": 805867,
     "clause": "Cannot be used on self.",
-    "labels": [],
+    "labels": [
+      "805867 behaviour_metric_delta cannot_self_cast"
+    ],
     "kind": "claim"
   },
   {
@@ -6648,7 +6716,8 @@
     "spell": 806415,
     "clause": "Grow a patch of brambles at your location for $d.",
     "labels": [
-      "806415 aura_duration_ms #0"
+      "806415 behaviour_cast_applies_aura duration",
+      "806415 behaviour_expiry duration"
     ],
     "kind": "claim"
   },
@@ -6659,11 +6728,22 @@
     "claims": [
       {
         "claim": "Allies in the area are immune to grip effects.",
-        "labels": []
+        "labels": [
+          "806415 immunity ally_grip 806415 cast",
+          "806415 immunity ally_grip 806415 applied",
+          "806415 immunity ally_grip 92578 without",
+          "806415 immunity ally_grip 92578 with",
+          "806415 immunity ally_grip 92578 control",
+          "806415 immunity ally_grip 806415 expired"
+        ]
       },
       {
         "claim": "Allies in the area are immune to knockback effects.",
-        "labels": []
+        "labels": [
+          "806415 behaviour_metric_delta ally_knockback_98",
+          "806415 behaviour_metric_delta ally_knockback_144",
+          "806415 behaviour_metric_delta ally_outside_knockback_control"
+        ]
       }
     ]
   },
@@ -6674,15 +6754,21 @@
     "claims": [
       {
         "claim": "Enemies in the area are unable to leap.",
-        "labels": []
+        "labels": [
+          "806415 behaviour_metric_delta enemy_no_leap"
+        ]
       },
       {
         "claim": "Enemies in the area are unable to dash.",
-        "labels": []
+        "labels": [
+          "806415 behaviour_metric_delta enemy_no_dash"
+        ]
       },
       {
         "claim": "Enemies in the area are unable to charge.",
-        "labels": []
+        "labels": [
+          "806415 behaviour_metric_delta enemy_no_charge"
+        ]
       }
     ]
   },

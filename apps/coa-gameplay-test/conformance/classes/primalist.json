@@ -27213,6 +27213,2403 @@
       "wait_ms": 500,
       "expire_ms": 16000,
       "observe_source": "807467 DBC ExcludeCasterAuraSpell = 573255 aborts cast 2 in Spell::CheckCast (Spell.cpp:5951-5952) with SPELL_FAILED_CASTER_AURASTATE (22) while Exhaustion 573255 is active on the caster (matching Bloodmage 680679 precedent; ally-side filtering via spell_ascension_neptulon_wrath::Select at AscensionPrimalistNeptulonWrath.cpp:43-50 and 537250->ExcludeTargetAuraSpell = 573255 at :85-86 is not reached on a same-caster recast). Before casts 807467 (ally gets 537250 and 573255); after expire_ms 16000, 537250 (15s) expires naturally while 573255 (60s) stays 1; recast attempt in after phase leaves 537250 == 0 while 573255 stays 1 (zero set_aura fixtures). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 803610,
+      "name": "Return to Life (resurrects dead ally with 820 health and 1030 mana out of combat, refused in combat)",
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "quote": "Brings a dead ally back to life with $s1 health",
+      "combat_cast": 681114,
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "Brings a dead ally back to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "observe_source": "Return to Life 803610 (Spell.dbc): Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, BasePoints 819 + DieSides 1 = 820 health ($s1), EffectMiscValue[0] = 1030 mana ($q1); Attributes 268435456 = SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (0x10000000), refused in combat by Spell::CheckCast (Spell.cpp:5942-5943) with SPELL_FAILED_AFFECTING_COMBAT (1); cast time 10000 ms, ManaCostPercentage 60. Out-of-combat arm completes the 10 s cast, ally accepts CMSG_RESURRECT_RESPONSE (after unoffered accept control stays dead) and revives with exact 820 health and 1030 mana; in-combat arm engages dummy via instant Seismic Tremor 681114 (12% base mana, 24 s DoT), confirms combat 1, and verifies cast_failure 1 and alive 0. Reference search 2026-11-27: coa-history 803610 has 1 cast start / 1 resurrect in 1 log; coabuildhub lists 801794 (R1) verbatim; sidekick lists Return to Life. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680446,
+      "name": "Rolling Momentum (Boulder Dash movement speed +30%, 1.7x -> 2.0x)",
+      "kind": "metric_delta",
+      "variant": "boulder_speed",
+      "label_suffix": "boulder_speed",
+      "quote": "Increases the movement speed granted by Boulder Dash by $s1%.",
+      "trigger_spell": 500692,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "cast_power": 2000,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.7,
+      "expected": 2.0,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500692
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Boulder Dash 500692 aura active in both control and treatment reads"
+          }
+        ]
+      },
+      "observe_source": "$s1 = 30% (Spell.dbc 680446 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 12 SPELLMOD_EFFECT2 BasePoints 29 + DieSides 1 = +30 on SpellClassMask[2]=536870912 matching 500692 Boulder Dash Effect[1] aura 31 MOD_INCREASE_SPEED base +70%). Before learning 680446, casting 500692 yields run_speed_rate 1.7; after expire_ms 11000 and learning 680446, casting 500692 yields run_speed_rate 2.0 (expected_gain 0.3, tol 0.001 excludes 0x = 0 and 2x = 0.6). Reference search 2026-11-27: coa-history 0 events (passive); bindmysoul 31-87-7-1b and coabuildhub match verbatim; sidekick lists Rolling Momentum. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 500692,
+      "name": "Boulder Dash (prevents melee auto-attacking while active)",
+      "kind": "metric_delta",
+      "variant": "no_attack",
+      "label_suffix": "no_attack",
+      "quote": "Raise a boulder out of the ground and encase yourself within it, preventing you from attacking or casting spells.",
+      "trigger_spell": 500692,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "melee_attack_count",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500692
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Boulder Dash 500692 absent during control swings and active after gate_cast"
+          }
+        ]
+      },
+      "observe_source": "500692 triggers companion aura 681302 via spell_linked_spell (rev_1789904505265343100.sql); AscensionPrimalistBoulder.cpp:37-41 sets 681302 Effect[2] to SPELL_AURA_MOD_PACIFY, preventing melee swings (Unit.cpp:3083 UNIT_FLAG_PACIFIED). Control phase swings 1 interval at dummy (melee_attack_count >= 1); gate_cast casts 500692 on caster and attempts 1 swing interval while 500692 is active (expected_gain 0, tol 0). Reference search 2026-11-27: coa-history 500692 has 76 casts / 76 applies across 23 logs; bindmysoul 31-87-7-0 and coabuildhub match verbatim; sidekick lists Boulder Dash. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 500692,
+      "name": "Boulder Dash (prevents casting spells while active)",
+      "kind": "metric_delta",
+      "variant": "no_cast",
+      "label_suffix": "no_cast",
+      "quote": "Raise a boulder out of the ground and encase yourself within it, preventing you from attacking or casting spells.",
+      "trigger_spell": 803138,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        500692
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803138
+      },
+      "before_expected": 0,
+      "expected": 105,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 1500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500692
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Boulder Dash 500692 absent in control cast and active during treatment cast attempt"
+          }
+        ]
+      },
+      "observe_source": "primalist_boulder_cast_lock::OnSpellCheckCast (AscensionPrimalistBoulder.cpp:53-59) returns SPELL_FAILED_SPELL_IN_PROGRESS (105) for any non-triggered player cast while Boulder Dash 500692 is active. Control casts instant 803138 at dummy (cast_failure 0); treatment casts 500692 first (setup_wait_ms 1500 > 1250 ms GCD, phase_power 2000) then attempts 803138 (cast_failure 105, tol 0). Reference search 2026-11-27: see no_attack."
+    },
+    {
+      "spell": 500692,
+      "name": "Boulder Dash (lasts 10 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "For $d,",
+      "expected_ms": 10000,
+      "applied_aura": 500692,
+      "target": "caster",
+      "cast_spell": 500692,
+      "cast_target": "caster",
+      "observe_source": "$d = 10000 ms (Spell.dbc 500692 DurationIndex = 10000 ms). Real cast of 500692 at caster verifies aura 500692 absent before cast, present after cast, and expiry brackets 10000 ms within +/-5% (+/-500 ms). Reference search 2026-11-27: see no_attack."
+    },
+    {
+      "spell": 500692,
+      "name": "Boulder Dash (movement speed +70%, 1.0x -> 1.7x)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "you roll forward at $s2% increased movement speed,",
+      "trigger_spell": 500692,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.7,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 70% (Spell.dbc 500692 Effect[1] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 69 + DieSides 1 = +70%). Uncast control reads run_speed_rate 1.0; after real cast of 500692 reads run_speed_rate 1.7 (expected_gain 0.7, tol 0.001 excludes 0x = 0 and 2x = 1.4). Reference search 2026-11-27: see no_attack."
+    },
+    {
+      "spell": 500692,
+      "name": "Boulder Dash (500693 base Physical damage tick at reference AP 126, SP 0)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "dealing ${$500693m1+$500693ppl1+$AP*.5+$SP*1} Physical damage to enemies you roll over,",
+      "trigger_spell": 500692,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "dummy_distance": 3.0,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500693,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 3,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "dummy stands 3.0 yd from caster inside 500693 EffectRadiusIndex 26 (4.0 yd)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 500693,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "one periodic tick of 500693 lands on apply (AttributesEx5=512, read at 200 ms before 500 ms tick 2)"
+          }
+        ]
+      },
+      "observe_source": "500692 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL (amplitude 500 ms) triggers 500693 (SchoolMask 1 Physical, DmgClass 2 MELEE, Effect[0] BasePoints 0 + DieSides 1 = 1, RealPointsPerLevel 0, radius 4 yd; rev_20260917_73_primalist_boulder_dash_coefficients.sql sets spell_bonus_data direct_bonus=1.0, ap_bonus=0.5). Anti-crit: Blessed Resilience 33143 (-1000% attacker weapon+spell crit) on dummy (never 984954, whose e0 grants +101% weapon crit on DmgClass MELEE). At level-60 reference stats (AP 126, SP 0), raw = 1 + 0 + 126*0.5 = 64; after Primalist class tuning 887019 (-15%, 0.85x) and dummy 36 armor (528..562 -> 0.9073..0.9124 kept): 64 * 0.85 * [0.9073, 0.9124] = [49.4, 49.6] (expected 50, tol 3 -> [47, 53]). Reference search 2026-11-27: see no_attack."
+    },
+    {
+      "spell": 500692,
+      "name": "Boulder Dash (500693 Physical damage scales with +2000 AP at 0.5x)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "dealing ${$500693m1+$500693ppl1+$AP*.5+$SP*1} Physical damage to enemies you roll over,",
+      "trigger_spell": 500692,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "dummy_distance": 3.0,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500693,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 823,
+      "tolerance": 8,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "dummy stands 3.0 yd from caster inside 500693 4.0 yd radius"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 500693,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "one periodic tick of 500693 lands on apply (read at 200 ms before 500 ms tick 2)"
+          }
+        ]
+      },
+      "observe_source": "Same as damage_base with +2000 AP (total AP 2126, SP 0; spell_bonus_data ap_bonus=0.5). Raw = 1 + 2126*0.5 = 1064; after 887019 (0.85x) and dummy armor (0.9073..0.9124): 1064 * 0.85 * [0.9073, 0.9124] = [820.6, 825.2] (expected 823, tol 8 -> [815, 831], excluding 0x AP ~50 and 2x AP ~1596). Anti-crit: 33143 on dummy. Reference search 2026-11-27: see no_attack."
+    },
+    {
+      "spell": 500692,
+      "name": "Boulder Dash (500693 Physical damage under real +861 Magic SP aura 1175473)",
+      "kind": "metric_delta",
+      "variant": "damage_sp_magic_aura",
+      "label_suffix": "damage_sp_magic_aura",
+      "quote": "dealing ${$500693m1+$500693ppl1+$AP*.5+$SP*1} Physical damage to enemies you roll over,",
+      "trigger_spell": 500692,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "dummy_distance": 3.0,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          1175473,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500693,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 715,
+      "tolerance": 8,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "dummy stands 3.0 yd from caster inside 500693 4.0 yd radius"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 500693,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "one periodic tick of 500693 lands on apply (read at 200 ms before 500 ms tick 2)"
+          }
+        ]
+      },
+      "observe_source": "Tooltip promises +$SP*1 on Physical spell 500693 (rev_20260917_73_primalist_boulder_dash_coefficients.sql direct_bonus=1.0). Under real Magic SP aura 1175473 (+861 Magic SP, MiscValue 126) and AP 126, tooltip raw = 1 + 63 + 861 = 925; after 887019 (0.85x) and dummy armor (0.9073..0.9124): [713.4, 717.4] (expected 715, tol 8 -> [707, 723]). Expected SERVER DEFECT ALERT: 500693 has SchoolMask 1 Physical and DmgClass 2 MELEE, and Unit.cpp:9907-9919 only remaps Physical->Nature SP for DmgClass MAGIC + a hardcoded list that omits 500693, so real Magic SP contributes 0 (~50 measured). Anti-crit: 33143 on dummy. Reference search 2026-11-27: see no_attack."
+    },
+    {
+      "spell": 500692,
+      "name": "Boulder Dash (immune to crowd control: stun, root, silence, sleep)",
+      "kind": "immunity",
+      "variant": "cc",
+      "quote": "and you are immune to crowd control effects.",
+      "aura": 680473,
+      "target": "caster",
+      "effects": [
+        {
+          "spell": 2880,
+          "words": "crowd control"
+        },
+        {
+          "spell": 47021,
+          "words": "crowd control"
+        },
+        {
+          "spell": 15487,
+          "words": "crowd control"
+        },
+        {
+          "spell": 2119519,
+          "words": "crowd control"
+        }
+      ],
+      "observe_source": "500692 links companion immunity aura 680473 (rev_1789904505265343100.sql, 10000 ms; AscensionPrimalistBoulder.cpp:28-36 sets E0 MECHANIC_DISARM, E1 MECHANIC_SILENCE, E2 aura 147 MECHANIC_IMMUNITY_MASK MiscValue 1733 covering stun/root/fear/sleep/confuse/polymorph). Tests four instant CC vehicles from dummy at default 3 yd: Stun 2880 (Mech 12), Net/Root 47021 (Mech 7), Silence 15487 (Mech 9), and Emerald Dragon Sleep 2119519 (regression #11623); all land before 500692, are blocked while 500692/680473 are active, and land again after 10000 ms expiry. Reference search 2026-11-27: see no_attack."
+    },
+    {
+      "spell": 681281,
+      "name": "Fae Presence (removes Strange Dust reagent cost from Fae Dust)",
+      "kind": "metric_delta",
+      "variant": "reagent_removed",
+      "label_suffix": "reagent_removed",
+      "quote": "Removes the reagent cost from Fae Dust",
+      "trigger_spell": 60235,
+      "gate_spell": 681281,
+      "learn": [
+        804664
+      ],
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 804664,
+          "target": "caster",
+          "delay_ms": 1600,
+          "in_before": true
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804664
+      },
+      "before_expected": 100,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "item_count",
+            "fields": {
+              "item": 10940
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "caster holds zero Strange Dust (item 10940) in both phases"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804664
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Fae Dust 804664 fails without reagent before 681281 and applies after 681281"
+          }
+        ]
+      },
+      "observe_source": "681281 Effect[1] aura 256 SPELL_AURA_NO_REAGENT_USE on SpellClassMask[4]=603979776 matching 804664 Fae Dust (Spell.dbc Reagent[0]=10940 Strange Dust, ReagentCount[0]=1). Using 0-cost trigger 60235 plus after_trigger_casts 804664 (which adds no reagent) with precondition item_count(10940)==0: before learning 681281, casting 804664 fails with SPELL_FAILED_REAGENTS (100) and aura 804664 == 0; after learning 681281, casting 804664 succeeds (cast_failure 0) and aura 804664 == 1. Reference search 2026-11-27: coa-history 0 events (passive); bindmysoul 31-87-0-7 and coabuildhub match verbatim; sidekick lists Fae Presence. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681281,
+      "name": "Fae Presence (causes Fae Dust to increase ally stealth detection at 20 yd)",
+      "kind": "metric_delta",
+      "variant": "stealth_detect",
+      "label_suffix": "stealth_detect",
+      "quote": "and causes it to increase the target's stealth detection.",
+      "trigger_spell": 804664,
+      "gate_spell": 681281,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": true,
+      "cast_power": 2000,
+      "dummy_distance": 20.0,
+      "phase_auras": [
+        [
+          1787,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "can_detect",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 20.0,
+            "expected": 20.0,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "stealthed dummy stands 20.0 yd from grouped ally"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804664
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Fae Dust 804664 applied to ally in both phases"
+          }
+        ]
+      },
+      "observe_source": "681281 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 SPELLMOD_EFFECT1 BasePoints 99 + DieSides 1 = +100 on 804664 Effect[0] aura 17 SPELL_AURA_MOD_STEALTH_DETECT (base 0; AscensionPrimalistFaePresence.cpp:18-21 sets MiscValue 10 -> STEALTH_GENERAL). Before learning 681281, ally with Fae Dust cannot detect equal-level dummy carrying Stealth 1787 at 20.0 yd (can_detect 0); after learning 681281 and recasting 804664, ally detects dummy (can_detect 1). Reference search 2026-11-27: see reagent_removed."
+    },
+    {
+      "spell": 804664,
+      "name": "Fae Dust (reduces Nature damage taken by ally by 3%)",
+      "kind": "metric_delta",
+      "variant": "nature_damage_taken",
+      "label_suffix": "nature_damage_taken",
+      "quote": "reducing all Nature and Arcane damage they take by $s3%.",
+      "trigger_spell": 804664,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 43137,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 400,
+        "after_trigger_ms": 200
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            33143,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804664
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Fae Dust 804664 absent in control strike and active on ally during treatment strike"
+          }
+        ]
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 8750,
+      "expected": 8788,
+      "expected_gain": 38,
+      "tolerance": 2,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = -3% (Spell.dbc 804664 Effect[2] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 72 = 8 Nature | 64 Arcane, BasePoints -4 + DieSides 1 = -3%). Striker casts flat 1250 Nature spell 43137 at ally (10000/10000 HP, anti-resist 823764, anti-crit 33143): control takes 1250 -> 8750 HP; under Fae Dust takes 1250 * 0.97 = 1212.5 -> 8787..8788 HP (expected_gain 38, tol 2 -> [36, 40], excluding 0x = 0, 2x = 75, and +/-10% [33.8, 41.3]). Reference search 2026-11-27: coa-history 804664 has 2 casts / 2 applies across 2 logs; coabuildhub matches verbatim; sidekick lists Fae Dust. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 804664,
+      "name": "Fae Dust (reduces Arcane damage taken by ally by 3%)",
+      "kind": "metric_delta",
+      "variant": "arcane_damage_taken",
+      "label_suffix": "arcane_damage_taken",
+      "quote": "reducing all Nature and Arcane damage they take by $s3%.",
+      "trigger_spell": 804664,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 2136043,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 400,
+        "after_trigger_ms": 200
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            33143,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804664
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Fae Dust 804664 absent in control strike and active on ally during treatment strike"
+          }
+        ]
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 8960,
+      "expected": 8991,
+      "expected_gain": 31,
+      "tolerance": 2,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = -3% Arcane damage taken (Spell.dbc 804664 Effect[2] MiscValue 72 = Nature | Arcane). Striker casts flat 1040 Arcane spell 2136043 at ally (10000/10000 HP, anti-resist 823764, anti-crit 33143): control takes 1040 -> 8960 HP; under Fae Dust takes 1040 * 0.97 = 1008.8 -> 8991..8992 HP (expected_gain 31, tol 2 -> [29, 33], excluding 0x = 0, 2x = 62, and +/-10% [28.1, 34.3]). Reference search 2026-11-27: see nature_damage_taken."
+    },
+    {
+      "spell": 804664,
+      "name": "Fae Dust (school control: Holy damage taken by ally unchanged)",
+      "kind": "metric_delta",
+      "variant": "holy_control",
+      "label_suffix": "holy_control",
+      "quote": "reducing all Nature and Arcane damage they take by $s3%.",
+      "trigger_spell": 804664,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 400,
+        "after_trigger_ms": 200
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            33143,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804664
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Fae Dust 804664 active on ally during Holy school control strike"
+          }
+        ]
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 8900,
+      "expected": 8900,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "School control for 804664 Effect[2] MiscValue 72 (Nature | Arcane only): striker casts flat 1100 Holy spell 41394 at ally (10000/10000 HP, anti-resist 823764, anti-crit 33143): health reads 8900 both without and with Fae Dust (expected_gain 0, tol 0). Reference search 2026-11-27: see nature_damage_taken."
+    },
+    {
+      "spell": 804664,
+      "name": "Fae Dust (with Fae Presence 681281 increases ally stealth detection at 20 yd)",
+      "kind": "metric_delta",
+      "variant": "stealth_detect",
+      "label_suffix": "stealth_detect",
+      "quote": "$?s681281[ increasing their stealth detection and][]",
+      "trigger_spell": 804664,
+      "gate_spell": 681281,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": true,
+      "cast_power": 2000,
+      "dummy_distance": 20.0,
+      "phase_auras": [
+        [
+          1787,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "can_detect",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1700,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 20.0,
+            "expected": 20.0,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "stealthed dummy stands 20.0 yd from grouped ally"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804664
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Fae Dust 804664 applied to ally in both phases"
+          }
+        ]
+      },
+      "observe_source": "Conditional stealth detection clause of 804664 gated by Fae Presence 681281 (681281 E0 +100 flat mod to 804664 E0 aura 17 MOD_STEALTH_DETECT; AscensionPrimalistFaePresence.cpp:18-21 sets STEALTH_GENERAL). Before learning 681281, ally with Fae Dust cannot detect stealthed dummy (1787) at 20.0 yd (can_detect 0); after learning 681281 and recasting 804664, ally detects dummy (can_detect 1). Reference search 2026-11-27: see nature_damage_taken."
+    },
+    {
+      "spell": 804664,
+      "name": "Fae Dust (lasts 15 min on grouped ally)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 804664,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804664,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 855000,
+      "expiry_wait_ms": 90000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          840000,
+          890000
+        ],
+        "expired": [
+          910000,
+          960000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 900000 ms (15 min, Spell.dbc 804664 DurationIndex = 900000 ms). Uncast control reads aura 804664 absent (0) on grouped ally; after real cast of 804664 (metric_delta provides reagent 10940), reads present (1) at 855000 ms (game_time [840000, 890000], above 810000 ms = -10%) and expired (0) at 945000 ms (game_time [910000, 960000], below 990000 ms = +10%), excluding +/-10% on both sides (accelerated clock, matching 570755 precedent). Reference search 2026-11-27: see nature_damage_taken."
+    },
+    {
+      "spell": 706148,
+      "name": "Grove Tender (inside Bramblepatch Seismic Spike CD cut by 80%: ready by 1750 ms)",
+      "kind": "metric_delta",
+      "variant": "seismic_spike_cd_open",
+      "label_suffix": "seismic_spike_cd_open",
+      "quote": "While inside your Bramblepatch your Seismic abilities now have a $807120s2% reduced cooldown.",
+      "trigger_spell": 804433,
+      "gate_spell": 706148,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        806415
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_in_before": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 804433,
+          "target": "dummy",
+          "delay_ms": 1750,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804433
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 13000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807120
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Bramblepatch ally area aura 807120 active on caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "$807120s2 = -80% (Spell.dbc 807120 Effect[1] aura 107 SPELLMOD_EFFECT2? BasePoints -81 + DieSides 1 = -80 modifying 706148 E0 aura 108 SPELLMOD_COOLDOWN on Seismic SpellFamilyFlags[0] 16|64; AscensionPrimalistGroveTender.cpp:21-25 adds bit 64). Seismic Spike 804433 has 8000 ms CD (GCD 1250 ms); 80% reduction yields 1600 ms (+/-10% = [1440, 1760] ms). Standing inside Bramblepatch (807120 == 1), recasting 804433 at 1750 ms fails with SPELL_FAILED_NOT_READY (67) without 706148 and succeeds (0) with 706148 (excluding CD >= 1760 ms = +10%). Reference search 2026-11-27: coa-history 0 events (passive); bindmysoul 31-84-7-6b and coabuildhub match verbatim; sidekick lists Grove Tender. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 706148,
+      "name": "Grove Tender (inside Bramblepatch Seismic Spike CD lower bound: still locked at 1450 ms)",
+      "kind": "metric_delta",
+      "variant": "seismic_spike_cd_locked",
+      "label_suffix": "seismic_spike_cd_locked",
+      "quote": "While inside your Bramblepatch your Seismic abilities now have a $807120s2% reduced cooldown.",
+      "trigger_spell": 804433,
+      "gate_spell": 706148,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        806415
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_in_before": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 804433,
+          "target": "dummy",
+          "delay_ms": 1450,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804433
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 13000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807120
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Bramblepatch ally area aura 807120 active on caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "Lower bound companion to seismic_spike_cd_open: at 1450 ms (> 1250 ms GCD, > 1440 ms = -10% of 1600 ms, < 1600 ms true reduced CD), Seismic Spike 804433 is still on cooldown (SPELL_FAILED_NOT_READY = 67) both before and after learning 706148, excluding reductions above 82% / 100%. Reference search 2026-11-27: see seismic_spike_cd_open."
+    },
+    {
+      "spell": 706148,
+      "name": "Grove Tender (inside Bramblepatch Seismic Tremor 681114 CD cut by 80%: ready by 1750 ms)",
+      "kind": "metric_delta",
+      "variant": "seismic_tremor_cd_open",
+      "label_suffix": "seismic_tremor_cd_open",
+      "quote": "While inside your Bramblepatch your Seismic abilities now have a $807120s2% reduced cooldown.",
+      "trigger_spell": 681114,
+      "gate_spell": 706148,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        806415
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_in_before": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681114,
+          "target": "dummy",
+          "delay_ms": 1750,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681114
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 13000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807120
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Bramblepatch ally area aura 807120 active on caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "Verifies AscensionPrimalistGroveTender.cpp:21-25 (SpellClassMask[0] |= 64): Seismic Tremor 681114 (SpellFamilyFlags[0]=64, 8000 ms category CD, 1250 ms GCD) also gets the 80% CD reduction inside Bramblepatch (cast_failure 67 -> 0 at 1750 ms). Reference search 2026-11-27: see seismic_spike_cd_open."
+    },
+    {
+      "spell": 706148,
+      "name": "Grove Tender (control outside Bramblepatch: Seismic Spike CD stays 8 s)",
+      "kind": "metric_delta",
+      "variant": "outside_bramblepatch_control",
+      "label_suffix": "outside_bramblepatch_control",
+      "quote": "While inside your Bramblepatch your Seismic abilities now have a $807120s2% reduced cooldown.",
+      "trigger_spell": 804433,
+      "gate_spell": 706148,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 804433,
+          "target": "dummy",
+          "delay_ms": 1750,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804433
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 9000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807120
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "no Bramblepatch 807120 aura in either phase"
+          }
+        ]
+      },
+      "observe_source": "Condition control for 'While inside your Bramblepatch': without casting Bramblepatch (807120 == 0), learning 706148 leaves 706148 E0 at 0% (Spell.dbc BasePoints -1 + DieSides 1 = 0) and Seismic Spike 804433 remains on cooldown at 1750 ms (cast_failure 67 -> 67). Reference search 2026-11-27: see seismic_spike_cd_open."
+    },
+    {
+      "spell": 706148,
+      "name": "Grove Tender (doubles Bramblepatch duration from 12 sec to 24 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration_doubled",
+      "label_suffix": "duration_doubled",
+      "quote": "In addition, the duration of Bramblepatch is doubled.",
+      "expected_ms": 24000,
+      "applied_aura": 806415,
+      "target": "caster",
+      "cast_spell": 806415,
+      "cast_target": "caster",
+      "control": {
+        "expected_ms": 12000
+      },
+      "observe_source": "706148 Effect[1] aura 107 SPELLMOD_DURATION BasePoints 11999 + DieSides 1 = +12000 ms on SpellClassMask[3]=2, [4]=4096 (Bramblepatch 806415/807859/807120 base 12000 ms -> 24000 ms). cast_applies_aura with control arm brackets 806415 expiry at 12000 ms (+/-5%) before learning 706148 and at 24000 ms (+/-5%) after learning 706148. Reference search 2026-11-27: see seismic_spike_cd_open."
+    },
+    {
+      "spell": 806415,
+      "name": "Bramblepatch (lasts 12 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Grow a patch of brambles at your location for $d.",
+      "expected_ms": 12000,
+      "applied_aura": 806415,
+      "target": "caster",
+      "cast_spell": 806415,
+      "cast_target": "caster",
+      "observe_source": "$d = 12000 ms (Spell.dbc 806415 DurationIndex = 12000 ms). Real cast of 806415 verifies aura 806415 absent before cast, present after cast, and expiry brackets 12000 ms within +/-5% (+/-600 ms). Reference search 2026-11-27: coa-history 806415 has 6 casts / 47 applies across 2 logs; bindmysoul 31-87-2-3 and coabuildhub match verbatim; sidekick lists Bramblepatch. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 806415,
+      "name": "Bramblepatch (allies in area immune to grip effects)",
+      "kind": "immunity",
+      "variant": "ally_grip",
+      "quote": "Allies in the area are immune to grip and knockback effects.",
+      "target": "ally",
+      "effects": [
+        {
+          "spell": 92578,
+          "words": "grip"
+        }
+      ],
+      "observe_source": "Spell.dbc 806415 Effect[1] PERSISTENT_AREA_AURA (6 yd) aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 6 = MECHANIC_GRIP on TARGET_UNIT_SRC_AREA_ALLY. Instant Mechanic-6 (MECHANIC_GRIP) vehicle 92578 (PULL_TOWARDS + 8 s aura) lands on grouped ally before 806415, is blocked on 3 dummy casts while 806415 is active on ally, and lands again after 12000 ms expiry. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 806415,
+      "name": "Bramblepatch (allies in area immune to SPELL_EFFECT_KNOCK_BACK 98)",
+      "kind": "metric_delta",
+      "variant": "ally_knockback_98",
+      "label_suffix": "ally_knockback_98",
+      "quote": "Allies in the area are immune to grip and knockback effects.",
+      "trigger_spell": 806415,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "strike": {
+        "spell": 13009,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807120
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Bramblepatch ally area aura 807120 absent in control and active on ally in treatment"
+          }
+        ]
+      },
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 239
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806415 E2 triggers ally area aura 807120 (6 yd); 807120 Effect[2] aura 37 SPELL_AURA_EFFECT_IMMUNITY MiscValue 98 = SPELL_EFFECT_KNOCK_BACK. Single-target knockback 13009 (Effect[0]=98, TargetA=6) from striker sends SMSG_MOVE_KNOCK_BACK (opcode 239, recorded in CoAGameplayTest.cpp:1652) once in control (1) and zero additional times while ally stands inside Bramblepatch (1 -> 1, expected_gain 0). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 806415,
+      "name": "Bramblepatch (allies in area immune to SPELL_EFFECT_KNOCK_BACK_DEST 144)",
+      "kind": "metric_delta",
+      "variant": "ally_knockback_144",
+      "label_suffix": "ally_knockback_144",
+      "quote": "Allies in the area are immune to grip and knockback effects.",
+      "trigger_spell": 806415,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "strike": {
+        "spell": 807010,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807120
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Bramblepatch ally area aura 807120 absent in control and active on ally in treatment"
+          }
+        ]
+      },
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 239
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistBramblepatch.cpp:31-36 rewrites 807120 Effect[0] to SPELL_AURA_EFFECT_IMMUNITY MiscValue 144 = SPELL_EFFECT_KNOCK_BACK_DEST. Area spell 807010 (Effect[1]=144 KNOCK_BACK_DEST, Radius 15 yd, SpellVisual 18370; expire_ms 3000 clears its 2000 ms E0 silence before treatment) sends SMSG_MOVE_KNOCK_BACK (opcode 239) in control (1) and zero additional times while ally is inside Bramblepatch (1 -> 1, expected_gain 0). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 806415,
+      "name": "Bramblepatch (area control: ally at 8 yd outside 6 yd patch still knocked back)",
+      "kind": "metric_delta",
+      "variant": "ally_outside_knockback_control",
+      "label_suffix": "ally_outside_knockback_control",
+      "quote": "Allies in the area are immune to grip and knockback effects.",
+      "trigger_spell": 806415,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_offsets": {
+        "ally": 8.0
+      },
+      "strike": {
+        "spell": 18072,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 8.0,
+            "expected": 8.0,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "ally stands 8.0 yd from caster, outside 6.0 yd Bramblepatch radius"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807120
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally outside 6 yd radius does not receive 807120"
+          }
+        ]
+      },
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 239
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Area boundary control for 'Allies in the area': ally relocated to 8.0 yd (> 6.0 yd EffectRadiusIndex 29) does not receive 807120 (0 -> 0) and receives SMSG_MOVE_KNOCK_BACK (opcode 239) from 18072 (Effect[1]=98, Range 10 yd, SpellVisual 39) in both phases (1 -> 2, expected_gain 1). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 806415,
+      "name": "Bramblepatch (enemies in area unable to leap — SPELL_EFFECT_LEAP_BACK 138)",
+      "kind": "metric_delta",
+      "variant": "enemy_no_leap",
+      "label_suffix": "enemy_no_leap",
+      "quote": "Enemies in the area are unable to leap, dash, or charge.",
+      "trigger_spell": 806415,
+      "target": "caster",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "enemy_casts": [
+        40622
+      ],
+      "enemy_casts_in_before": true,
+      "enemy_cast_wait_ms": 400,
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 40622
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 16000,
+      "observe_source": "806415 E0 triggers enemy area aura 807859 (6 yd); primalist_bramblepatch_movement::OnSpellCheckCast (AscensionPrimalistBramblepatch.cpp:46-64) returns SPELL_FAILED_NOT_HERE (60) for any spell with LEAP/JUMP/JUMP_DEST/CHARGE/CHARGE_DEST/LEAP_BACK while enemy carries 807859. Enemy player casts 0-cost LEAP_BACK spell 40622 (Effect[0]=138, 0 server displacement): succeeds before 806415 (cast_failure 0) and fails inside 806415 (cast_failure 60, tol 0). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 806415,
+      "name": "Bramblepatch (enemies in area unable to dash — SPELL_EFFECT_CHARGE_DEST 149)",
+      "kind": "metric_delta",
+      "variant": "enemy_no_dash",
+      "label_suffix": "enemy_no_dash",
+      "quote": "Enemies in the area are unable to leap, dash, or charge.",
+      "trigger_spell": 806415,
+      "target": "caster",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "enemy_casts": [
+        804521
+      ],
+      "enemy_casts_in_before": true,
+      "enemy_cast_wait_ms": 400,
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804521
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionPrimalistBramblepatch.cpp:57 blocks SPELL_EFFECT_CHARGE_DEST (149) with SPELL_FAILED_NOT_HERE (60) under 807859. Enemy player casts 0-cost 3.0-yd forward dash 804521 (Effect[0]=149, TargetA=47, 3.0 yd <= 6.0 yd patch radius so enemy remains inside Bramblepatch after control cast): succeeds before 806415 (cast_failure 0) and fails inside 806415 (cast_failure 60, tol 0). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 806415,
+      "name": "Bramblepatch (enemies in area unable to charge — SPELL_EFFECT_CHARGE 96)",
+      "kind": "metric_delta",
+      "variant": "enemy_no_charge",
+      "label_suffix": "enemy_no_charge",
+      "quote": "Enemies in the area are unable to leap, dash, or charge.",
+      "trigger_spell": 806415,
+      "target": "caster",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "enemy_casts": [
+        53602
+      ],
+      "enemy_casts_in_before": true,
+      "enemy_cast_wait_ms": 400,
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 53602
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionPrimalistBramblepatch.cpp:56 blocks SPELL_EFFECT_CHARGE (96) with SPELL_FAILED_NOT_HERE (60) under 807859. Enemy player casts 0-cost charge spell 53602 (Effect[0]=96, TargetA=22 TargetB=15 targeting hostile caster at 0 yd -> 0 displacement): succeeds before 806415 (cast_failure 0) and fails inside 806415 (cast_failure 60, tol 0). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (lasts 15 sec on grouped party member)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Shifts a party member into the Emerald Dream for $d,",
+      "expected_ms": 15000,
+      "applied_aura": 805867,
+      "target": "ally",
+      "cast_spell": 805867,
+      "cast_target": "ally",
+      "read_after_ms": 2299,
+      "observe_source": "$d = 15000 ms (Spell.dbc 805867 DurationIndex = 15000 ms, cast time 2000 ms, Speed 20, TARGET_UNIT_TARGET_RAID). Real cast at grouped ally (0 yd) with read_after_ms 2299 verifies aura 805867 absent before cast, present after 2000 ms cast, and expiry brackets 15000 ms within +/-10% travel band. Reference search 2026-11-27: coa-history 805867 has 1 cast start in 1 log; bindmysoul 31-87-1-6 and coabuildhub match verbatim; sidekick lists Dreamslip. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (party member immune to magic damage while active)",
+      "kind": "metric_delta",
+      "variant": "immune_damage_magic",
+      "label_suffix": "immune_damage_magic",
+      "quote": "making them immune to damage",
+      "trigger_spell": 805867,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          100602,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          51852,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 2350
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "ally_auras": [
+          [
+            100602,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            100602,
+            0,
+            "ally",
+            "ally"
+          ],
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            33143,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805867
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Dreamslip 805867 absent in control strike and active on ally during treatment strike"
+          }
+        ]
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 8900,
+      "expected": 10000,
+      "tolerance": 0,
+      "wait_ms": 50,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 805867 Effect[2] aura 39 SPELL_AURA_SCHOOL_IMMUNITY MiscValue 127 (all 7 schools). Striker holds phase 1|2 aura 51852 (SPELL_AURA_PHASE MiscValue 3) so striker shares phase with ally in both phase 1 (control) and phase 2 (Dreamslip), isolating true SCHOOL_IMMUNITY from phase-mask visibility. Striker casts flat 1100 Holy spell 41394 at ally (10000/10000 HP, anti-resist 823764, anti-crit 33143; lands at 2350..2550 ms after 2263 ms Dreamslip arrival and before first 500 ms regen tick at 2763 ms; 100602 normalizes scenario spawn phase to phase 1): SPELL_GO lands in both phases, health drops to 8900 in control and stays 10000 under Dreamslip. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (party member immune to Physical damage while active)",
+      "kind": "metric_delta",
+      "variant": "immune_damage_physical",
+      "label_suffix": "immune_damage_physical",
+      "quote": "making them immune to damage",
+      "trigger_spell": 805867,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          100602,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          51852,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 92559,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 2350
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "ally_auras": [
+          [
+            100602,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            100602,
+            0,
+            "ally",
+            "ally"
+          ],
+          [
+            33143,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805867
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Dreamslip 805867 absent in control strike and active on ally during treatment strike"
+          }
+        ]
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 9023,
+      "expected": 10000,
+      "tolerance": 2,
+      "wait_ms": 50,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Physical companion to immune_damage_magic (805867 E2 SCHOOL_IMMUNITY MiscValue 127 includes bit 1 Physical). Striker with phase 1|2 aura 51852 casts 1000 Physical spell 92559 (DmgClass 0) at ally (10000/10000 HP, anti-crit 33143): SPELL_GO lands in both phases, ally (armor 114 -> 2.3% reduction -> 977 dmg) drops to 9023 HP in control and takes 0 damage (health 10000) under Dreamslip. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (target regenerates 60% max health via 30 ticks of Rapid Regeneration 804315)",
+      "kind": "metric_delta",
+      "variant": "regen_health",
+      "label_suffix": "regen_health",
+      "quote": "While active, the target quickly regenerates health and mana",
+      "trigger_spell": 805867,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          10000
+        ],
+        "control_wait": true,
+        "ally_auras": [
+          [
+            33143,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            984954,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 804315,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 30,
+            "tolerance": 0,
+            "source": "Dreamslip triggers 30 periodic ticks of Rapid Regeneration 804315 (500 ms over 15000 ms)"
+          }
+        ]
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 1000,
+      "expected": 7000,
+      "expected_gain": 6000,
+      "tolerance": 0,
+      "wait_ms": 17500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "aura_ascension_dreamslip::Recover (AscensionPrimalistDreamslip.cpp:37-47) triggers Rapid Regeneration 804315 every 500 ms over 15000 ms (30 ticks, credited to original Dreamslip caster); 804315 Effect[0] SPELL_EFFECT_HEAL_PCT BasePoints 1 + DieSides 1 = 2% max health per tick -> 30 * 200 = +6000 health on 1000/10000 HP ally (regeneration off, timed no-cast control stays 1000, anti-crit 984954/33143). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (target regenerates 60% max mana via 30 ticks of Rapid Regeneration 804315)",
+      "kind": "metric_delta",
+      "variant": "regen_mana",
+      "label_suffix": "regen_mana",
+      "quote": "While active, the target quickly regenerates health and mana",
+      "trigger_spell": 805867,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ],
+        "control_wait": true
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0.0,
+      "expected": 0.5906,
+      "tolerance": 0.005,
+      "wait_ms": 17500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Rapid Regeneration 804315 Effect[1] SPELL_EFFECT_ENERGIZE_PCT BasePoints 1 + DieSides 1 = 2% max mana per 500 ms tick over 15000 ms (30 ticks = 60% max mana). With ally mana set to 0 and regeneration off, timed no-cast control reads power/max_power = 0.0; after Dreamslip completes, reads 0.60 (tol 0.02 covers integer truncation over 30 ticks and excludes 0x and 2x). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (target cannot be seen by other players while active, visible again after expiry)",
+      "kind": "metric_delta",
+      "variant": "unseen_by_player",
+      "label_suffix": "unseen_by_player",
+      "quote": "and cannot be seen by other players or creatures.",
+      "trigger_spell": 805867,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          100602,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            100602,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            100602,
+            0,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "metric": "can_detect",
+      "fields": {
+        "target": "ally"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "after_expiry_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expiry_wait_ms": 15500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 805867 Effect[0] aura 261 SPELL_AURA_PHASE MiscValue 2 shifts ally from phase 1 to phase 2 (WorldObject::InSamePhase). Caster (phase 1 player) reads can_detect(ally) = 1 before cast, 0 while Dreamslip is active (2500 ms), and 1 again after 15000 ms expiry (18000 ms total). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (target cannot be seen by creatures while active, visible again after expiry)",
+      "kind": "metric_delta",
+      "variant": "unseen_by_creature",
+      "label_suffix": "unseen_by_creature",
+      "quote": "and cannot be seen by other players or creatures.",
+      "trigger_spell": 805867,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "dummy",
+      "dummy_distance": 3.0,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          100602,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          100602,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            100602,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            100602,
+            0,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "metric": "can_detect",
+      "fields": {
+        "target": "ally"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "after_expiry_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expiry_wait_ms": 15500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Creature companion to unseen_by_player: dummy creature at 3.0 yd (phase 1) reads can_detect(ally) = 1 before cast, 0 while Dreamslip phase-2 aura 805867 is active (2500 ms), and 1 again after expiry. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (cannot be used on self — refused with SPELL_FAILED_BAD_TARGETS)",
+      "kind": "metric_delta",
+      "variant": "cannot_self_cast",
+      "label_suffix": "cannot_self_cast",
+      "quote": "Cannot be used on self.",
+      "trigger_spell": 805867,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          100602,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            100602,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            100602,
+            0,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805867
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "valid cast of 805867 on grouped ally succeeds in both phases"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805867
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "self-cast attempt does not apply 805867 to caster"
+          }
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 805867,
+          "target": "caster",
+          "delay_ms": 2500,
+          "in_before": false,
+          "reset_cooldown": true
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805867
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 17000,
+      "observe_source": "Spell.dbc 805867 AttributesEx 525312 includes SPELL_ATTR1_EXCLUDE_CASTER (0x80000), refusing self-cast in Spell::CheckCast with SPELL_FAILED_BAD_TARGETS (12). Control casts 805867 on grouped ally (cast_failure 0, ally aura 1); after 16000 ms expiry, treatment casts 805867 on ally then attempts self-cast on caster 2500 ms later (cast_failure 12, caster aura 0). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (5% CD reduction on non-damaging 30 s spell 503736: ready by 20450 ms)",
+      "kind": "metric_delta",
+      "variant": "cd_open_after",
+      "label_suffix": "cd_open_after",
+      "quote": "The Earthmother marks you as her chosen one, reducing the cooldown of all other non-damaging spells and abilities by $s1%,",
+      "trigger_spell": 503736,
+      "gate_timing": "start",
+      "learn": [
+        803980
+      ],
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 803980,
+          "target": "caster",
+          "delay_ms": 1000,
+          "in_before": false,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 503736,
+          "target": "caster",
+          "delay_ms": 20450,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503736
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 12000,
+      "observe_source": "aura_ascension_wildheart::Reduce (AscensionPrimalistWildheart.cpp:78-99) reduces remaining cooldown of each non-damaging spell (excluding self) by floor(rem * 5 / 100) every 1500 ms for 15000 ms with AttributesEx5=512 SPELL_ATTR5_START_PERIODIC_AT_APPLY (11 ticks at t=0..15000 ms). Therazane's Rage 503736 (30000 ms CD, 0 cost, instant, non-damaging) cast 1000 ms before 803980 starts at 29000 ms rem; 11 compound 5% cuts leave 5063 ms at t=15000 -> ready at 20063 ms after 803980 cast (vs 20733 ms at 4.5% = -10%, 19434 ms at 5.5% = +10%, 29000 ms at 0%). Recasting 503736 at 20450 ms fails (67) in control without 803980 and succeeds (0) with 803980 (excluding -10% = 4.5%). Reference search 2026-11-27: coa-history 803980 has 9 casts / 9 applies across 3 logs; bindmysoul 31-87-6-9 and coabuildhub match verbatim; sidekick lists Wildheart. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (5% CD reduction lower bound on 503736: still locked at 19700 ms)",
+      "kind": "metric_delta",
+      "variant": "cd_locked_before",
+      "label_suffix": "cd_locked_before",
+      "quote": "The Earthmother marks you as her chosen one, reducing the cooldown of all other non-damaging spells and abilities by $s1%,",
+      "trigger_spell": 503736,
+      "gate_timing": "start",
+      "learn": [
+        803980
+      ],
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 803980,
+          "target": "caster",
+          "delay_ms": 1000,
+          "in_before": false,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 503736,
+          "target": "caster",
+          "delay_ms": 19700,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503736
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 12000,
+      "observe_source": "Lower bound companion to cd_open_after: at 19700 ms after 803980 cast (> 19434 ms = +10% = 5.5%/tick, < 20063 ms true ready time), 503736 is still on cooldown (SPELL_FAILED_NOT_READY = 67) in both phases, excluding >= 5.5%/tick (+10%) or 10%/tick (2x). Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (damaging spell control: 30 s Eruption 802335 CD is not reduced)",
+      "kind": "metric_delta",
+      "variant": "cd_damaging_unchanged",
+      "label_suffix": "cd_damaging_unchanged",
+      "quote": "The Earthmother marks you as her chosen one, reducing the cooldown of all other non-damaging spells and abilities by $s1%,",
+      "trigger_spell": 802335,
+      "gate_timing": "start",
+      "learn": [
+        803980
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 803980,
+          "target": "caster",
+          "delay_ms": 1500,
+          "in_before": false,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 802335,
+          "target": "dummy",
+          "delay_ms": 26500,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802335
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 5000,
+      "observe_source": "Non-damaging filter control (DealsDamage in AscensionPrimalistWildheart.cpp:23-66,88): Eruption 802335 (30000 ms CD, periodic trigger -> 803140 Firestorm damage) cast 1500 ms before 803980 would be ready at ~20600 ms if cut, but remains locked at 26500 ms after 803980 (28000 ms < 30000 ms; cast_failure 67 -> 67). Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (self-exclusion control: own 300 s CD is not reduced)",
+      "kind": "metric_delta",
+      "variant": "cd_self_unchanged",
+      "label_suffix": "cd_self_unchanged",
+      "quote": "The Earthmother marks you as her chosen one, reducing the cooldown of all other non-damaging spells and abilities by $s1%,",
+      "trigger_spell": 803980,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 803980,
+          "target": "caster",
+          "delay_ms": 250000,
+          "in_before": false,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803980
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "Self-exclusion control ('all other', id != Wildheart at AscensionPrimalistWildheart.cpp:87): Wildheart 803980 has a 300000 ms CD. If Wildheart reduced its own CD by 5% over 10 ticks, remaining CD would drop to ~181000 ms (ready well before 250000 ms); excluding self keeps 803980 locked at 250000 ms (cast_failure 67, accelerated clock). Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (lasts 15 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "repeating every $T1 sec for $d.",
+      "expected_ms": 15000,
+      "applied_aura": 803980,
+      "target": "caster",
+      "cast_spell": 803980,
+      "cast_target": "caster",
+      "observe_source": "$d = 15000 ms (Spell.dbc 803980 DurationIndex = 15000 ms). Real cast verifies aura 803980 absent before cast, present after cast, and expiry brackets 15000 ms within +/-5% (+/-750 ms). Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (instantly restores 5% missing health: 5000/20000 -> +750)",
+      "kind": "metric_delta",
+      "variant": "missing_health",
+      "label_suffix": "missing_health",
+      "quote": "Instantly restores $s2% missing health,",
+      "trigger_spell": 803980,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "caster_health": [
+        5000,
+        20000
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 810040,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 750,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 810040,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "instant 810040 heal fires immediately on cast (read at 200 ms before 3000 ms tick)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 5000,
+            "expected": 5750,
+            "tolerance": 0,
+            "source": "5% of 15000 missing health = +750 -> 5750"
+          }
+        ]
+      },
+      "observe_source": "$s2 = 5% (Spell.dbc 803980 E1 BasePoints 4 + DieSides 1 = 5; spell_linked_spell triggers 810040 immediately on cast; spell_ascension_wildheart_recovery at AscensionPrimalistWildheart.cpp:134-145 computes floor((max - current) * 5 / 100); :126 sets SPELL_ATTR2_CANT_CRIT on 810040). At 5000/20000 HP (15000 missing), restores exact 750 health (spell_heal_total 750, health 5000 -> 5750, count 1). Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (missing-health scaling control: 10000/20000 -> +500)",
+      "kind": "metric_delta",
+      "variant": "missing_health_scale",
+      "label_suffix": "missing_health_scale",
+      "quote": "Instantly restores $s2% missing health,",
+      "trigger_spell": 803980,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "caster_health": [
+        10000,
+        20000
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 810040,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 500,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 10000,
+            "expected": 10500,
+            "tolerance": 0,
+            "source": "5% of 10000 missing health = +500 -> 10500 (not 5% of 20000 max = 1000)"
+          }
+        ]
+      },
+      "observe_source": "Missing-health scaling control (AscensionPrimalistWildheart.cpp:143): at 10000/20000 HP (10000 missing), 810040 restores exact 500 health (proving scaling on missing health rather than max health 1000). Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (recovery repeats every 3 sec: median interval 3000 ms, 6 ticks total)",
+      "kind": "metric_delta",
+      "variant": "recovery_period",
+      "label_suffix": "recovery_period",
+      "quote": "mana, and Rage to you, repeating every $t2 sec.",
+      "trigger_spell": 803980,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "caster_health": [
+        5000,
+        20000
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_heal",
+        "spell": 810040,
+        "target": "caster",
+        "since_spell": 803980
+      },
+      "before_expected": 3000,
+      "expected": 3000,
+      "tolerance": 150,
+      "wait_ms": 15500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 810040,
+              "target": "caster"
+            },
+            "before_expected": 6,
+            "expected": 12,
+            "tolerance": 0,
+            "source": "1 instant on cast + 5 periodic ticks at 3/6/9/12/15 s = 6 heals total"
+          }
+        ]
+      },
+      "observe_source": "$t2 = 3000 ms (Spell.dbc 803980 EffectAmplitude[1] = 3000 ms over 15000 ms duration, plus 1 instant cast via spell_linked_spell -> 6 total 810040 heals separated by 3000 ms). Measured event_interval_median_ms expected 3000, tol 150 -> [2850, 3150] ms, excluding +/-10% [2700, 3300] ms. Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (instantly restores 5% missing mana at 1000 starting mana)",
+      "kind": "metric_delta",
+      "variant": "missing_mana",
+      "label_suffix": "missing_mana",
+      "quote": "mana, and Rage to you, repeating every $t2 sec.",
+      "trigger_spell": 803980,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 810040,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 88,
+      "tolerance": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "810040 Effect[1] restores floor((max_mana - current_mana) * 5 / 100) (AscensionPrimalistWildheart.cpp:140-144). 803980 costs 100 + floor(15% * 1268) = 290 mana; starting at 1000 mana leaves 710 mana out of 2488 max mana -> 1778 missing -> floor(1778 * 5 / 100) = 88 mana (tol 1 -> [87, 89], excluding 0x = 0, 2x = 176, and +/-10% [79.2, 96.8]). Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (missing-mana scaling control at 2000 starting mana)",
+      "kind": "metric_delta",
+      "variant": "missing_mana_scale",
+      "label_suffix": "missing_mana_scale",
+      "quote": "mana, and Rage to you, repeating every $t2 sec.",
+      "trigger_spell": 803980,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 810040,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 38,
+      "tolerance": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Missing-mana scaling control: starting at 2000 mana leaves 1710 mana out of 2488 max mana -> 778 missing -> floor(778 * 5 / 100) = 38 mana (tol 1 -> [37, 39], proving scaling on missing mana rather than 5% of max mana = 124). Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (instantly restores 5% missing Rage: 400/1000 -> +30)",
+      "kind": "metric_delta",
+      "variant": "missing_rage",
+      "label_suffix": "missing_rage",
+      "quote": "mana, and Rage to you, repeating every $t2 sec.",
+      "trigger_spell": 803980,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        400,
+        400
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 810040,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 1
+            },
+            "before_expected": 400,
+            "expected": 430,
+            "tolerance": 0,
+            "source": "5% of 600 missing Rage = +30 -> 430"
+          }
+        ]
+      },
+      "observe_source": "810040 Effect[2] restores floor((1000 - current_rage) * 5 / 100) (AscensionPrimalistWildheart.cpp:140-144; Rage internal scale 10 = 1 displayed Rage, max 1000). At 400/1000 Rage (600 missing, regen off), restores exact 30 Rage (spell_energize_total 30, power 400 -> 430). Reference search 2026-11-27: see cd_open_after."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (missing-Rage scaling control: 800/1000 -> +10)",
+      "kind": "metric_delta",
+      "variant": "missing_rage_scale",
+      "label_suffix": "missing_rage_scale",
+      "quote": "mana, and Rage to you, repeating every $t2 sec.",
+      "trigger_spell": 803980,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        800,
+        800
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 810040,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 1
+            },
+            "before_expected": 800,
+            "expected": 810,
+            "tolerance": 0,
+            "source": "5% of 200 missing Rage = +10 -> 810 (not 5% of 1000 max = 50)"
+          }
+        ]
+      },
+      "observe_source": "Missing-Rage scaling control: at 800/1000 Rage (200 missing), 810040 restores exact 10 Rage (power 800 -> 810, proving scaling on missing Rage rather than max Rage 50). Reference search 2026-11-27: see cd_open_after."
     }
   ],
   "player_observations": [],
