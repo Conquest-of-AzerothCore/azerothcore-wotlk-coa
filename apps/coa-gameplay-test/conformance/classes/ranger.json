@@ -8747,6 +8747,369 @@
       "observe_source": "ranger_petalkeeper_casts (AscensionRangerPetalkeeper.cpp:182-195) casts Spawn Red Dreamflower 521222 on a Ranger holding Petalkeeper 520925 when a spell with SpellFamilyFlags[2] & 8192 (Woodland Arrow 806448, flags[2] 8192) is cast; 521222 Effect[0] SPELL_EFFECT_SUMMON of creature 454240 (RadiusIndex 18, TARGET_DEST_CASTER_RANDOM), DurationIndex 9 = 30000 ms ($521222d). One real Woodland Arrow at the dummy 10 yd away: the owned red flower count is 0 before the passive is learned (control), 1 at game_time [30600, 31900] ms after the cast start and 0 at [33600, 35500] ms: Woodland Arrow has a 2000 ms cast (SpellCastTimes 5) and the flower is summoned at its end, so the 30 s life ($521222d) runs to 32000 ms after the cast start; the windows are that plus or minus the G-19 5% band (1500 ms). Prove-06 read it present at 32018 ms and gone by 36 s."
     },
     {
+      "spell": 520925,
+      "name": "Petalkeeper (a critical Woodland Arrow puts the Ranger's Petals on its red flower)",
+      "kind": "metric_delta",
+      "variant": "petals_critical",
+      "label_suffix": "petals_critical",
+      "quote": "Critical strikes will apply a stack of Petals to red Dream Flowers.",
+      "trigger_spell": 806448,
+      "gate_spell": 520925,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 454240,
+        "spell": 521220,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "force_crit": "ranged",
+      "expected": 1,
+      "observe_source": "Petalkeeper 520925: ranger_petalkeeper_casts (AscensionRangerPetalkeeper.cpp) summons the red flower 454240 (Spawn Red Dreamflower 521222) when Woodland Arrow 806448 (SpellFamilyFlags[2] 8192) is cast; aura_ascension_ranger_petalkeeper casts Petals 521220 from the Ranger at each of its red flowers on every critical hit that damages an enemy, now accepted on the NON_ATTACKABLE and NOT_SELECTABLE flower (Ranger ADR 0023). Petals: StackAmount 10, Effect[1] aura 61 SPELL_AURA_MOD_SCALE BasePoints 9 + 1 = +10% object scale per stack (Unit::RecalculateObjectScale). One real Woodland Arrow (2000 ms cast, Speed 50) at the dummy 10 yd away with forced ranged critical hits (force_crit): its own critical hit lands after the flower is summoned at the end of the cast, so 3500 ms after the cast start the owned red flower holds the Ranger's Petals 521220 (owned_creature_count with the aura from the caster: 1); prove-02 read the flower scale 1.1 (one stack) in both runs. Control (before): Petalkeeper not learned, no flower, 0.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_count",
+            "fields": {
+              "entry": 454240
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Arm: the Woodland Arrow summoned the owned red flower 454240"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806448,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Arm: the Woodland Arrow landed one more critical hit on the dummy (the before phase also casts the arrow: 1 then 2)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 520925,
+      "name": "Petalkeeper (a non-critical Woodland Arrow puts no Petals on the red flower)",
+      "kind": "metric_delta",
+      "variant": "petals_non_critical",
+      "label_suffix": "petals_non_critical",
+      "quote": "Critical strikes will apply a stack of Petals to red Dream Flowers.",
+      "trigger_spell": 806448,
+      "gate_spell": 520925,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 454240,
+        "spell": 521220,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "expected": 0,
+      "observe_source": "Petalkeeper 520925: ranger_petalkeeper_casts (AscensionRangerPetalkeeper.cpp) summons the red flower 454240 (Spawn Red Dreamflower 521222) when Woodland Arrow 806448 (SpellFamilyFlags[2] 8192) is cast; aura_ascension_ranger_petalkeeper casts Petals 521220 from the Ranger at each of its red flowers on every critical hit that damages an enemy, now accepted on the NON_ATTACKABLE and NOT_SELECTABLE flower (Ranger ADR 0023). Petals: StackAmount 10, Effect[1] aura 61 SPELL_AURA_MOD_SCALE BasePoints 9 + 1 = +10% object scale per stack (Unit::RecalculateObjectScale). Non-critical control of petals_critical: the dummy carries Blessed Resilience 33143 (Effect[0] aura 197 SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, -1000%, added at the end of Unit::SpellTakenCritChance), so the Woodland Arrow cannot crit. 3500 ms after the cast start the owned flower is present (judged arm) and holds no Petals from the caster (0); prove-02 read its scale 1.0 in both runs. Control (before): Petalkeeper not learned, no flower, 0.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_count",
+            "fields": {
+              "entry": 454240
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Arm: the Woodland Arrow summoned the owned red flower 454240"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806448,
+              "target": "dummy",
+              "critical": false
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Arm: the Woodland Arrow landed one more non-critical hit on the dummy (the before phase also casts the arrow: 1 then 2)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 520925,
+      "quote": "Critical strikes will apply a stack of Petals to red Dream Flowers.",
+      "trigger_spell": 800086,
+      "gate_spell": 520925,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "setup_only_after": true,
+      "setup_wait_ms": 3000,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 521451
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "name": "Petalkeeper (10 critical hits: the next Horn bursts the red flower)",
+      "kind": "metric_delta",
+      "variant": "burst_ten",
+      "label_suffix": "burst_ten",
+      "setup_casts": [
+        806448,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "expected": 1,
+      "wait_ms": 1500,
+      "observe_source": "Petalkeeper 520925: ranger_petalkeeper_casts (AscensionRangerPetalkeeper.cpp) summons the red flower 454240 (Spawn Red Dreamflower 521222) when Woodland Arrow 806448 (SpellFamilyFlags[2] 8192) is cast; aura_ascension_ranger_petalkeeper casts Petals 521220 from the Ranger at each of its red flowers on every critical hit that damages an enemy, now accepted on the NON_ATTACKABLE and NOT_SELECTABLE flower (Ranger ADR 0023). Petals: StackAmount 10, Effect[1] aura 61 SPELL_AURA_MOD_SCALE BasePoints 9 + 1 = +10% object scale per stack (Unit::RecalculateObjectScale). A Ranger Horn (SpellFamilyFlags[2] & 1: Horn of War 800086) cast while a red flower holds the cap of Petals (10 stacks) makes the flower cast Red Dream 521451 (TARGET_UNIT_SRC_AREA_ALLY, EffectRadiusIndex 9 = 20 yd, DurationIndex 31 = 8000 ms) and despawn; the flower stands within 15 yd of the caster (521222 RadiusIndex 18), so the grouped ally standing with the caster is within 20 yd of it. Forced-critical ranged hits (force_crit): a Woodland Arrow then 9 Quick Shots 572732 at the dummy 10 yd away, 3000 ms apart (Quick Shot's cast time is the ranged weapon speed, CastingTimeIndex 18), Focus refilled after each setup cast: 10 damaging critical hits, 10 Petals stacks. Then Horn of War 800086: the grouped ally reads Red Dream 521451 1500 ms later, expected 1 (cap reached). Control (before): Petalkeeper not learned, 0."
+    },
+    {
+      "spell": 520925,
+      "quote": "Critical strikes will apply a stack of Petals to red Dream Flowers.",
+      "trigger_spell": 800086,
+      "gate_spell": 520925,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "setup_only_after": true,
+      "setup_wait_ms": 3000,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 521451
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "name": "Petalkeeper (9 critical hits: the next Horn does not burst the red flower)",
+      "kind": "metric_delta",
+      "variant": "no_burst_nine",
+      "label_suffix": "no_burst_nine",
+      "setup_casts": [
+        806448,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "expected": 0,
+      "wait_ms": 1500,
+      "observe_source": "Petalkeeper 520925: ranger_petalkeeper_casts (AscensionRangerPetalkeeper.cpp) summons the red flower 454240 (Spawn Red Dreamflower 521222) when Woodland Arrow 806448 (SpellFamilyFlags[2] 8192) is cast; aura_ascension_ranger_petalkeeper casts Petals 521220 from the Ranger at each of its red flowers on every critical hit that damages an enemy, now accepted on the NON_ATTACKABLE and NOT_SELECTABLE flower (Ranger ADR 0023). Petals: StackAmount 10, Effect[1] aura 61 SPELL_AURA_MOD_SCALE BasePoints 9 + 1 = +10% object scale per stack (Unit::RecalculateObjectScale). A Ranger Horn (SpellFamilyFlags[2] & 1: Horn of War 800086) cast while a red flower holds the cap of Petals (10 stacks) makes the flower cast Red Dream 521451 (TARGET_UNIT_SRC_AREA_ALLY, EffectRadiusIndex 9 = 20 yd, DurationIndex 31 = 8000 ms) and despawn; the flower stands within 15 yd of the caster (521222 RadiusIndex 18), so the grouped ally standing with the caster is within 20 yd of it. Forced-critical ranged hits (force_crit): a Woodland Arrow then 8 Quick Shots 572732 at the dummy 10 yd away, 3000 ms apart (Quick Shot's cast time is the ranged weapon speed, CastingTimeIndex 18), Focus refilled after each setup cast: 9 damaging critical hits, 9 Petals stacks. Then Horn of War 800086: the grouped ally reads Red Dream 521451 1500 ms later, expected 0 (one stack short of the cap). Control (before): Petalkeeper not learned, 0."
+    },
+    {
+      "spell": 520925,
+      "quote": "Critical strikes will apply a stack of Petals to red Dream Flowers.",
+      "trigger_spell": 800086,
+      "gate_spell": 520925,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "setup_only_after": true,
+      "setup_wait_ms": 3000,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 521451
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "name": "Petalkeeper (Red Dream on the ally is held 7.6 s after the burst: 8 s duration)",
+      "kind": "metric_delta",
+      "variant": "red_dream_held",
+      "label_suffix": "red_dream_held",
+      "setup_casts": [
+        806448,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "expected": 1,
+      "wait_ms": 7600,
+      "observe_source": "Petalkeeper 520925: ranger_petalkeeper_casts (AscensionRangerPetalkeeper.cpp) summons the red flower 454240 (Spawn Red Dreamflower 521222) when Woodland Arrow 806448 (SpellFamilyFlags[2] 8192) is cast; aura_ascension_ranger_petalkeeper casts Petals 521220 from the Ranger at each of its red flowers on every critical hit that damages an enemy, now accepted on the NON_ATTACKABLE and NOT_SELECTABLE flower (Ranger ADR 0023). Petals: StackAmount 10, Effect[1] aura 61 SPELL_AURA_MOD_SCALE BasePoints 9 + 1 = +10% object scale per stack (Unit::RecalculateObjectScale). A Ranger Horn (SpellFamilyFlags[2] & 1: Horn of War 800086) cast while a red flower holds the cap of Petals (10 stacks) makes the flower cast Red Dream 521451 (TARGET_UNIT_SRC_AREA_ALLY, EffectRadiusIndex 9 = 20 yd, DurationIndex 31 = 8000 ms) and despawn; the flower stands within 15 yd of the caster (521222 RadiusIndex 18), so the grouped ally standing with the caster is within 20 yd of it. Ten forced-critical hits (a Woodland Arrow then nine Quick Shots, 3000 ms apart) cap the Petals, then Horn of War 800086 bursts the flower: the grouped ally holds Red Dream 521451 when read 7600 to 7900 ms after the Horn (game time), inside the 8000 ms ($521451d, DurationIndex 31) minus 5% (G-19) bound. Paired with red_dream_gone. Control (before): Petalkeeper not learned, 0.",
+      "game_time": {
+        "after": [
+          7600,
+          7900
+        ]
+      }
+    },
+    {
+      "spell": 520925,
+      "quote": "Critical strikes will apply a stack of Petals to red Dream Flowers.",
+      "trigger_spell": 800086,
+      "gate_spell": 520925,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "setup_only_after": true,
+      "setup_wait_ms": 3000,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 521451
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "name": "Petalkeeper (Red Dream on the ally is gone 8.6 s after the burst: 8 s duration)",
+      "kind": "metric_delta",
+      "variant": "red_dream_gone",
+      "label_suffix": "red_dream_gone",
+      "setup_casts": [
+        806448,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732,
+        572732
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "expected": 0,
+      "wait_ms": 8600,
+      "observe_source": "Petalkeeper 520925: ranger_petalkeeper_casts (AscensionRangerPetalkeeper.cpp) summons the red flower 454240 (Spawn Red Dreamflower 521222) when Woodland Arrow 806448 (SpellFamilyFlags[2] 8192) is cast; aura_ascension_ranger_petalkeeper casts Petals 521220 from the Ranger at each of its red flowers on every critical hit that damages an enemy, now accepted on the NON_ATTACKABLE and NOT_SELECTABLE flower (Ranger ADR 0023). Petals: StackAmount 10, Effect[1] aura 61 SPELL_AURA_MOD_SCALE BasePoints 9 + 1 = +10% object scale per stack (Unit::RecalculateObjectScale). A Ranger Horn (SpellFamilyFlags[2] & 1: Horn of War 800086) cast while a red flower holds the cap of Petals (10 stacks) makes the flower cast Red Dream 521451 (TARGET_UNIT_SRC_AREA_ALLY, EffectRadiusIndex 9 = 20 yd, DurationIndex 31 = 8000 ms) and despawn; the flower stands within 15 yd of the caster (521222 RadiusIndex 18), so the grouped ally standing with the caster is within 20 yd of it. Same chain as red_dream_held: the grouped ally no longer holds Red Dream 521451 when read 8400 to 9200 ms after the Horn (game time), past the 8000 ms ($521451d) plus 5% (G-19) bound. Control (before): Petalkeeper not learned, 0; red_dream_held shows the aura was applied in the same chain.",
+      "game_time": {
+        "after": [
+          8400,
+          9200
+        ]
+      }
+    },
+    {
       "spell": 800260,
       "name": "Poison Quiver (the poison stacks 3 times)",
       "kind": "metric_delta",
@@ -11509,7 +11872,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Horn of Perseverance 800088 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, EffectMiscValue 127 (all schools), EffectBasePoints -11 + 1 = -10% ($s1), EffectApplyAuraName on SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) with TargetA 56 TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 12 = 100 yd. Skullpiercer 501721 ManaCost 30 (PowerType 2 Focus): the cost the harness reads with the grouped ally's own auras (SpellInfo::CalcPowerCost, CoAGameplayTest.cpp:3925-3930) before the Horn (30) and 1500 ms after the caster casts it (27 = 30 x 0.9)."
+      "observe_source": "Horn of Perseverance 800088 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, EffectMiscValue 127 (all schools), EffectBasePoints -11 + 1 = -10% ($s1), on SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 TARGET_UNIT_CASTER after the Ranger contract (Ranger ADR 0022; the DBC holds 35 APPLY_AREA_AURA_PARTY with TargetA 56), EffectRadiusIndex 12 = 100 yd. Skullpiercer 501721 ManaCost 30 (PowerType 2 Focus): the cost the harness reads with the grouped ally's own auras (SpellInfo::CalcPowerCost, CoAGameplayTest.cpp:3925-3930) before the Horn (30) and 1500 ms after the caster casts it (27 = 30 x 0.9)."
     },
     {
       "spell": 800088,
@@ -11531,7 +11894,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Horn of Perseverance 800088 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, EffectMiscValue 127 (all schools), EffectBasePoints -11 + 1 = -10% ($s1), EffectApplyAuraName on SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) with TargetA 56 TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 12 = 100 yd. Skullpiercer 501721 ManaCost 30: the caster's cost before the Horn (30) and 1500 ms after the cast (27)."
+      "observe_source": "Horn of Perseverance 800088 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, EffectMiscValue 127 (all schools), EffectBasePoints -11 + 1 = -10% ($s1), on SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 TARGET_UNIT_CASTER after the Ranger contract (Ranger ADR 0022; the DBC holds 35 APPLY_AREA_AURA_PARTY with TargetA 56), EffectRadiusIndex 12 = 100 yd. Skullpiercer 501721 ManaCost 30: the caster's cost before the Horn (30) and 1500 ms after the cast (27)."
     },
     {
       "spell": 800088,
@@ -11576,7 +11939,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 95 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] raid area aura on the caster after the Ranger contract, Ranger ADR 0022; EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 95 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
     },
     {
       "spell": 800088,
@@ -11621,7 +11984,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 105 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] raid area aura on the caster after the Ranger contract, Ranger ADR 0022; EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 105 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
     },
     {
       "spell": 800088,
@@ -11666,7 +12029,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 110 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] raid area aura on the caster after the Ranger contract, Ranger ADR 0022; EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 110 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
     },
     {
       "spell": 800088,
@@ -11711,7 +12074,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 125 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] raid area aura on the caster after the Ranger contract, Ranger ADR 0022; EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 125 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
     },
     {
       "spell": 800088,
@@ -11756,7 +12119,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 150 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] raid area aura on the caster after the Ranger contract, Ranger ADR 0022; EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 150 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
     },
     {
       "spell": 800088,
@@ -11772,7 +12135,7 @@
       "cast_power": 100,
       "ally_arm": {
         "allies": 5,
-        "reach_source": "Horn of Perseverance 800088 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID: SpellInfo.cpp:273 (TARGET_CHECK_RAID) and Spell.cpp:1396-1425 (SelectImplicitAreaTargets adds every raid member within the radius as a unit target, AddUnitTarget); no script filter is registered for 800088 (src/server/coa has no 800088 handler, grep)",
+        "reach_source": "Horn of Perseverance 800088 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_RAID with TargetA 1 after the Ranger contract (Ranger ADR 0022): the caster's aura spreads to raid members within the radius (UnitAura::FillTargetMap, SpellAuras.cpp:2927-2934, AnyGroupedUnitInObjectRangeCheck with raid=true uses IsInRaidWith, GridNotifiers.h:1043-1049); no script filter is registered for 800088",
         "arms": [
           {
             "actors": [
@@ -11787,7 +12150,7 @@
             "tolerance": 0.2,
             "precondition": true,
             "source": "Precondition: ally5 stands at 95 yd from the caster (dz 0)",
-            "reach_source": "Horn of Perseverance 800088 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID: SpellInfo.cpp:273 (TARGET_CHECK_RAID) and Spell.cpp:1396-1425 (SelectImplicitAreaTargets adds every raid member within the radius as a unit target, AddUnitTarget); no script filter is registered for 800088 (src/server/coa has no 800088 handler, grep)"
+            "reach_source": "Horn of Perseverance 800088 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_RAID with TargetA 1 after the Ranger contract (Ranger ADR 0022): the caster's aura spreads to raid members within the radius (UnitAura::FillTargetMap, SpellAuras.cpp:2927-2934, AnyGroupedUnitInObjectRangeCheck with raid=true uses IsInRaidWith, GridNotifiers.h:1043-1049); no script filter is registered for 800088"
           }
         ]
       },
@@ -11803,7 +12166,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip: party and raid members within $a1 = 100 yd. 800088 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) with TargetA 56 TARGET_UNIT_CASTER_AREA_RAID (SpellInfo.cpp:273, TARGET_CHECK_RAID), so Spell::SelectImplicitAreaTargets (Spell.cpp:1396-1425) selects raid members within the radius (EffectRadiusIndex 12 = 100 yd) whatever their subgroup and each receives the aura. ally5 stands in raid subgroup 2 (the first four allies fill the caster's party); it is 95 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast."
+      "observe_source": "Tooltip: party and raid members within $a1 = 100 yd. 800088 Effect[0] aura 72 on SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 TARGET_UNIT_CASTER after the Ranger contract (Ranger ADR 0022; the DBC holds 35 APPLY_AREA_AURA_PARTY with TargetA 56), EffectRadiusIndex 12 = 100 yd: the caster's raid area aura reaches raid members within the radius whatever their subgroup (IsInRaidWith). ally5 stands in raid subgroup 2 (the first four allies fill the caster's party); it is 95 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast."
     },
     {
       "spell": 800088,
@@ -11819,7 +12182,7 @@
       "cast_power": 100,
       "ally_arm": {
         "allies": 5,
-        "reach_source": "Horn of Perseverance 800088 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID: SpellInfo.cpp:273 (TARGET_CHECK_RAID) and Spell.cpp:1396-1425 (SelectImplicitAreaTargets adds every raid member within the radius as a unit target, AddUnitTarget); no script filter is registered for 800088 (src/server/coa has no 800088 handler, grep)",
+        "reach_source": "Horn of Perseverance 800088 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_RAID with TargetA 1 after the Ranger contract (Ranger ADR 0022): the caster's aura spreads to raid members within the radius (UnitAura::FillTargetMap, SpellAuras.cpp:2927-2934, AnyGroupedUnitInObjectRangeCheck with raid=true uses IsInRaidWith, GridNotifiers.h:1043-1049); no script filter is registered for 800088",
         "arms": [
           {
             "actors": [
@@ -11834,7 +12197,7 @@
             "tolerance": 0.2,
             "precondition": true,
             "source": "Precondition: ally5 stands at 110 yd from the caster (dz 0)",
-            "reach_source": "Horn of Perseverance 800088 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID: SpellInfo.cpp:273 (TARGET_CHECK_RAID) and Spell.cpp:1396-1425 (SelectImplicitAreaTargets adds every raid member within the radius as a unit target, AddUnitTarget); no script filter is registered for 800088 (src/server/coa has no 800088 handler, grep)"
+            "reach_source": "Horn of Perseverance 800088 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_RAID with TargetA 1 after the Ranger contract (Ranger ADR 0022): the caster's aura spreads to raid members within the radius (UnitAura::FillTargetMap, SpellAuras.cpp:2927-2934, AnyGroupedUnitInObjectRangeCheck with raid=true uses IsInRaidWith, GridNotifiers.h:1043-1049); no script filter is registered for 800088"
           }
         ]
       },
@@ -11850,7 +12213,305 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip: party and raid members within $a1 = 100 yd. 800088 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) with TargetA 56 TARGET_UNIT_CASTER_AREA_RAID (SpellInfo.cpp:273, TARGET_CHECK_RAID), so Spell::SelectImplicitAreaTargets (Spell.cpp:1396-1425) selects raid members within the radius (EffectRadiusIndex 12 = 100 yd) whatever their subgroup and each receives the aura. ally5 stands in raid subgroup 2 (the first four allies fill the caster's party); it is 110 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast."
+      "observe_source": "Tooltip: party and raid members within $a1 = 100 yd. 800088 Effect[0] aura 72 on SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 TARGET_UNIT_CASTER after the Ranger contract (Ranger ADR 0022; the DBC holds 35 APPLY_AREA_AURA_PARTY with TargetA 56), EffectRadiusIndex 12 = 100 yd: the caster's raid area aura reaches raid members within the radius whatever their subgroup (IsInRaidWith). ally5 stands in raid subgroup 2 (the first four allies fill the caster's party); it is 110 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast."
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (lone ally at 102.75 yd holds the aura: radius edge 103.0 yd)",
+      "kind": "metric_delta",
+      "variant": "radius_102_75",
+      "label_suffix": "radius_102_75",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 102.75,
+            "expected": 102.75,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 102.75 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 102.75
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd. The caster's aura reaches an ally within 100 yd plus both combat reaches: UnitAura::FillTargetMap (SpellAuras.cpp:2927-2934) searches with CalcRadius 100 (EffectRadiusIndex 12, SpellInfo.cpp:624-638) and AnyGroupedUnitInObjectRangeCheck calls IsWithinDistInMap (GridNotifiers.h:1051), whose defaults add the caster's and the ally's GetObjectSize (Object.h:550, Object.cpp:1257-1264), the combat reach 1.5 each (Object.cpp:2898-2900, measured by t11a prove-03), with a strict test and no leeway: predicted edge 100 + 1.5 + 1.5 = 103.0 yd (dz 0). Lone grouped ally at 102.75 yd from the caster (distance_2d precondition within 0.05) 1500 ms after the cast: inside the 103.0 yd edge, expected 1. The 0.5 yd bracket 102.75 / 103.25 (G-29) is paired with the stock control Trueshot Aura 19506 at the same distances."
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (lone ally at 103.25 yd does not hold the aura: radius edge 103.0 yd)",
+      "kind": "metric_delta",
+      "variant": "radius_103_25",
+      "label_suffix": "radius_103_25",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 103.25,
+            "expected": 103.25,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 103.25 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 103.25
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd. The caster's aura reaches an ally within 100 yd plus both combat reaches: UnitAura::FillTargetMap (SpellAuras.cpp:2927-2934) searches with CalcRadius 100 (EffectRadiusIndex 12, SpellInfo.cpp:624-638) and AnyGroupedUnitInObjectRangeCheck calls IsWithinDistInMap (GridNotifiers.h:1051), whose defaults add the caster's and the ally's GetObjectSize (Object.h:550, Object.cpp:1257-1264), the combat reach 1.5 each (Object.cpp:2898-2900, measured by t11a prove-03), with a strict test and no leeway: predicted edge 100 + 1.5 + 1.5 = 103.0 yd (dz 0). Lone grouped ally at 103.25 yd from the caster (distance_2d precondition within 0.05) 1500 ms after the cast: outside the 103.0 yd edge, expected 0. The 0.5 yd bracket 102.75 / 103.25 (G-29) is paired with the stock control Trueshot Aura 19506 at the same distances."
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (ally2 at 150 yd with an ally at 95 yd does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "chain_150",
+      "label_suffix": "chain_150",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally2",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 95,
+            "expected": 95,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 95 yd from the caster (dz 0)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 150,
+            "expected": 150,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: ally2 stands at 150 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 95,
+        "ally2": 150
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: the aura emanates from the Ranger to members within $a1 = 100 yd. 800088 Effect[0] aura 72 on SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 TARGET_UNIT_CASTER after the Ranger contract (Ranger ADR 0022; the DBC holds 35 APPLY_AREA_AURA_PARTY with TargetA 56), EffectRadiusIndex 12 = 100 yd: only the caster owns the aura, so it spreads from the caster alone. ally2 stands 150 yd from the caster and 55 yd behind the ally at 95 yd (dz 0): it does not hold the aura 1500 ms after the cast (0). Before Ranger ADR 0022 the ally's own copy relayed it (t11a prove-02 diag_chain_150 read 1 in both runs, build 6ee398a826fb). Control: chain_control_95."
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (ally2 at 95 yd with an ally at 95 yd holds the aura)",
+      "kind": "metric_delta",
+      "variant": "chain_control_95",
+      "label_suffix": "chain_control_95",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally2",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 95,
+            "expected": 95,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 95 yd from the caster (dz 0)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 95,
+            "expected": 95,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: ally2 stands at 95 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 95,
+        "ally2": 95
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of chain_150, same layout with ally2 at 95 yd: 800088 Effect[0] aura 72 on SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 TARGET_UNIT_CASTER after the Ranger contract (Ranger ADR 0022; the DBC holds 35 APPLY_AREA_AURA_PARTY with TargetA 56), EffectRadiusIndex 12 = 100 yd. The grouped ally and ally2 both stand 95 yd from the caster (dz 0); ally2 holds the aura 1500 ms after the cast (1). Regression of Ranger ADR 0022."
+    },
+    {
+      "spell": 800088,
+      "name": "Trueshot Aura 19506 stock control (lone ally at 102.75 yd holds it: edge 103.0 yd)",
+      "kind": "metric_delta",
+      "variant": "trueshot_102_75",
+      "label_suffix": "trueshot_102_75",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 19506,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 102.75,
+            "expected": 102.75,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 102.75 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 102.75
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 19506
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stock control for the 800088 radius edge (G-29): Trueshot Aura 19506 (family 9) Effect[1] and Effect[2] are SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 and EffectRadiusIndex 12 (100 yd), the shape 800088 takes after Ranger ADR 0022; no CoA code or SQL changes 19506 (only spell_group 2000180 lists it). The caster's aura reaches an ally within 100 yd plus both combat reaches: UnitAura::FillTargetMap (SpellAuras.cpp:2927-2934) searches with CalcRadius 100 (EffectRadiusIndex 12, SpellInfo.cpp:624-638) and AnyGroupedUnitInObjectRangeCheck calls IsWithinDistInMap (GridNotifiers.h:1051), whose defaults add the caster's and the ally's GetObjectSize (Object.h:550, Object.cpp:1257-1264), the combat reach 1.5 each (Object.cpp:2898-2900, measured by t11a prove-03), with a strict test and no leeway: predicted edge 100 + 1.5 + 1.5 = 103.0 yd (dz 0). The same Ranger casts 19506 with a lone grouped ally at 102.75 yd (distance_2d precondition within 0.05); the ally's aura 19506 read 1500 ms after the cast is expected 1. Trueshot Aura 19506 carries SPELL_ATTR0_PASSIVE in the server set, so the harness's learn of the trigger applies it at the scenario start and the ally holds it in both phases: before 1 and after 1."
+    },
+    {
+      "spell": 800088,
+      "name": "Trueshot Aura 19506 stock control (lone ally at 103.25 yd does not hold it: edge 103.0 yd)",
+      "kind": "metric_delta",
+      "variant": "trueshot_103_25",
+      "label_suffix": "trueshot_103_25",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 19506,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 103.25,
+            "expected": 103.25,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 103.25 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 103.25
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 19506
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Stock control for the 800088 radius edge (G-29): Trueshot Aura 19506 (family 9) Effect[1] and Effect[2] are SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 and EffectRadiusIndex 12 (100 yd), the shape 800088 takes after Ranger ADR 0022; no CoA code or SQL changes 19506 (only spell_group 2000180 lists it). The caster's aura reaches an ally within 100 yd plus both combat reaches: UnitAura::FillTargetMap (SpellAuras.cpp:2927-2934) searches with CalcRadius 100 (EffectRadiusIndex 12, SpellInfo.cpp:624-638) and AnyGroupedUnitInObjectRangeCheck calls IsWithinDistInMap (GridNotifiers.h:1051), whose defaults add the caster's and the ally's GetObjectSize (Object.h:550, Object.cpp:1257-1264), the combat reach 1.5 each (Object.cpp:2898-2900, measured by t11a prove-03), with a strict test and no leeway: predicted edge 100 + 1.5 + 1.5 = 103.0 yd (dz 0). The same Ranger casts 19506 with a lone grouped ally at 103.25 yd (distance_2d precondition within 0.05); the ally's aura 19506 read 1500 ms after the cast is expected 0. Trueshot Aura 19506 carries SPELL_ATTR0_PASSIVE in the server set, so it is on the caster from the scenario start; the ally at 103.25 yd reads 0 in both phases."
     },
     {
       "spell": 707319,
