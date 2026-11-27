@@ -29678,6 +29678,4042 @@
       "leeway": false,
       "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB), added for a player caster against a non-player target (Spell.cpp:9481-9483)",
       "observe_source": "Tooltip states 'within $500945a1[=8] yds' (500945 EffectRadiusIndex[0] 14 = 8.0 yd). TARGET_UNIT_DEST_AREA_ENEMY (TargetB 16) adds dummy combat reach 1.275 yd with no leeway (Spell.cpp:1396-1405): brackets 8.0 + 1.275 = 9.275 yd around primary dummy (+-0.5 yd). Note: Spell.dbc 802557 Effect[1] carries EffectRadiusIndex[1] 8 (5.0 yd) instead of 14 (8.0 yd), so missing the inside dummy at 8.775 yd alerts as a server/DBC defect. Reference search 2026-11-27: see primary_base."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (Primal Rush heals up to 5 allies on forward line)",
+      "kind": "metric_delta",
+      "variant": "cap_5_allies",
+      "label_suffix": "cap_5_allies",
+      "quote": "Passing through allies with Primal Rush now heals up to $301203i of them for ${$301203m1+$301203ppl1+$AP*0.25+$SP*0.35} and grants a stack of Running on Instinct.",
+      "trigger_spell": 502724,
+      "gate_spell": 300744,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 7,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 301203,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "AscensionPrimalistRunningInstinct.cpp:44-47 removes caster from 301203 TARGET_UNIT_CONE_ALLY target list."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 572029
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "AscensionPrimalistRunningInstinct.cpp:49-54 grants 1 stack of 572029 per healed ally (5 of 6 line allies -> 5 stacks)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 15,
+            "expected": 35,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Control ally at dx=5 sits 15 yd behind caster after control rush (x=20) and 35 yd behind after treatment rush (x=40)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 3,
+            "expected": 17,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Treatment line ally2 at dx=23 sits 3 yd in front of caster at x=20 before treatment rush and 17 yd behind at x=40."
+          },
+          {
+            "actors": [
+              "ally7"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 13,
+            "expected": 7,
+            "tolerance": 3,
+            "precondition": true,
+            "reach_source": "Spell.dbc 301203 Effect[0]=10 SPELL_EFFECT_HEAL TargetA=59 TARGET_UNIT_CONE_ALLY (TARGET_CHECK_ALLY, SpellInfo.cpp:276) RadiusIndex=207 (20 yd) MaxAffectedTargets=5; reaches friendly players including raid subgroup 2 (ally5..ally7).",
+            "source": "Treatment line ally7 at dx=33 sits 13 yd in front of caster at x=20 (inside 20 yd cone line) and 7 yd behind at x=40."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 23,
+        "ally3": 25,
+        "ally4": 27,
+        "ally5": 29,
+        "ally6": 31,
+        "ally7": 33
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 301203
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$301203i = 5 (Spell.dbc 301203 MaxAffectedTargets=5, Effect[0] SPELL_EFFECT_HEAL TargetA=59 TARGET_UNIT_CONE_ALLY RadiusIndex=207 = 20 yd; AscensionPrimalistRunningInstinct.cpp:28-63 casts 301203 on Primal Rush cast, adds SPELL_ATTR0_CU_CONE_LINE, removes caster). Control casts Primal Rush 502724 without 300744 from x=0 to x=20 passing ally at dx=5 (0 heals); treatment learns 300744 and casts 502724 from x=20 to x=40 passing 6 grouped allies at dx=23,25,27,29,31,33 (all inside 20 yd forward line, verified by distance_2d preconditions): total 301203 heals = 5 (exact cap, not 6), caster heal = 0, and 572029 stacks = 5. coa-history: 301203 has 327 SPELL_HEAL across 10 logs (min 100, max 492, mean 206.0); 572029 has 97 SPELL_AURA_APPLIED across 10 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (301203 base heal at reference stats: [197, 203])",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Passing through allies with Primal Rush now heals up to $301203i of them for ${$301203m1+$301203ppl1+$AP*0.25+$SP*0.35} and grants a stack of Running on Instinct.",
+      "trigger_spell": 502724,
+      "gate_spell": 300744,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 301203,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Non-vacuous control witness: ally at dx=5 sits directly on the control Primal Rush line (0->20) and receives 0 heals without 300744 (and 0 during treatment rush 20->40)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 15,
+            "expected": 35,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Control ally at dx=5 sits 15 yd behind caster after control rush (x=20) and 35 yd behind after treatment rush (x=40)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 5,
+            "expected": 15,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Treatment ally2 at dx=25 sits 5 yd in front of caster at x=20 before treatment rush and 15 yd behind at x=40."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 25
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 301203,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "after_at_least": 197,
+      "after_at_most": 203,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$301203m1+$301203ppl1+$AP*0.25+$SP*0.35} at level 60 (Spell.dbc 301203 Effect[0] SPELL_EFFECT_HEAL, BaseLevel 31, SpellLevel 31, MaxLevel 0, BasePoints 49, DieSides 6, RealPointsPerLevel 4.0 -> 49 + 29*4 + [1..6] = [166, 171]; rev_1789928212867572200.sql:11 spell_bonus_data 301203 direct_bonus 0.35, ap_bonus 0.25). At reference AP 126, SP 0: [166, 171] + floor(126 * 0.25 = 31.5) = [197, 203] (midpoint 200; excludes 0 and doubled). Precondition 984954 prevents crits; distance_2d preconditions verify control rush (0->20 past ally at dx=5) and treatment rush (20->40 past ally2 at dx=25), while non-vacuous control arm spell_heal_count(301203, ally) == 0 -> 0 proves control rush produced no 301203 heal without 300744 and treatment rush reads [197, 203] on ally2. Paired with heal_sp and heal_ap. Reference search 2026-11-27: see cap_5_allies."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (301203 SP scaling 0.35 at +2000 SP: [897, 903])",
+      "kind": "metric_delta",
+      "variant": "heal_sp",
+      "label_suffix": "heal_sp",
+      "quote": "Passing through allies with Primal Rush now heals up to $301203i of them for ${$301203m1+$301203ppl1+$AP*0.25+$SP*0.35} and grants a stack of Running on Instinct.",
+      "trigger_spell": 502724,
+      "gate_spell": 300744,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 2000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 301203,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Non-vacuous control witness: ally at dx=5 sits directly on the control Primal Rush line (0->20) and receives 0 heals without 300744 (and 0 during treatment rush 20->40)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 15,
+            "expected": 35,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Control ally at dx=5 sits 15 yd behind caster after control rush (x=20) and 35 yd behind after treatment rush (x=40)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 5,
+            "expected": 15,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Treatment ally2 at dx=25 sits 5 yd in front of caster at x=20 before treatment rush and 15 yd behind at x=40."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 25
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 301203,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 900,
+      "after_at_least": 897,
+      "after_at_most": 903,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SP coefficient arm ($SP*0.35) for Running on Instinct heal 301203 (rev_1789928212867572200.sql:11 direct_bonus 0.35): at player_spell_power 2000 (hit_arm: true) and ref AP 126: [166, 171] + 31.5 + 2000*0.35 (700) = [897, 903] (midpoint 900; excludes unscaled 200, 10% off at 830/970, and doubled 1600). Precondition 984954 prevents crits; distance_2d preconditions and non-vacuous control arm spell_heal_count(301203, ally) == 0 -> 0 verify both rush paths. Reference search 2026-11-27: see cap_5_allies."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (301203 AP scaling 0.25 at +2000 AP = 2126 total: [697, 703])",
+      "kind": "metric_delta",
+      "variant": "heal_ap",
+      "label_suffix": "heal_ap",
+      "quote": "Passing through allies with Primal Rush now heals up to $301203i of them for ${$301203m1+$301203ppl1+$AP*0.25+$SP*0.35} and grants a stack of Running on Instinct.",
+      "trigger_spell": 502724,
+      "gate_spell": 300744,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 301203,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Non-vacuous control witness: ally at dx=5 sits directly on the control Primal Rush line (0->20) and receives 0 heals without 300744 (and 0 during treatment rush 20->40)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 15,
+            "expected": 35,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Control ally at dx=5 sits 15 yd behind caster after control rush (x=20) and 35 yd behind after treatment rush (x=40)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 5,
+            "expected": 15,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Treatment ally2 at dx=25 sits 5 yd in front of caster at x=20 before treatment rush and 15 yd behind at x=40."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 25
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 301203,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 700,
+      "after_at_least": 697,
+      "after_at_most": 703,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP coefficient arm ($AP*0.25) for Running on Instinct heal 301203 (rev_1789928212867572200.sql:11 ap_bonus 0.25): at player_attack_power +2000 (total AP 2126) and SP 0: [166, 171] + floor(2126 * 0.25 = 531.5) = [697, 703] (midpoint 700; excludes unscaled 200, 10% off at 650/750, and doubled 1200). Precondition 984954 prevents crits; distance_2d preconditions and non-vacuous control arm spell_heal_count(301203, ally) == 0 -> 0 verify both rush paths. Reference search 2026-11-27: see cap_5_allies."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (passing through 1 ally grants 1 stack of 572029)",
+      "kind": "metric_delta",
+      "variant": "grant_stack",
+      "label_suffix": "grant_stack",
+      "quote": "and grants a stack of Running on Instinct.",
+      "trigger_spell": 502724,
+      "gate_spell": 300744,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 301203,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Witness that 301203 healed ally2 exactly once during treatment Primal Rush."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 15,
+            "expected": 35,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Control ally at dx=5 sits 15 yd behind caster after control rush (x=20) and 35 yd behind after treatment rush (x=40)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 5,
+            "expected": 15,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Treatment ally2 at dx=25 sits 5 yd in front of caster at x=20 before treatment rush and 15 yd behind at x=40."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 25
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572029
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistRunningInstinct.cpp:49-54 casts 572029 Running on Instinct on caster on each 301203 heal hit. Control rush (0->20 past ally at dx=5) without 300744 grants 0 stacks; treatment rush (20->40 past ally2 at dx=25, both verified by distance_2d preconditions) heals ally2 once and grants exactly 1 stack of 572029 (tol 0, excludes 0 and 2). Reference search 2026-11-27: see cap_5_allies."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (572029 caps at 5 stacks across 6 ally heals)",
+      "kind": "metric_delta",
+      "variant": "stack_cap_5",
+      "label_suffix": "stack_cap_5",
+      "quote": "and grants a stack of Running on Instinct.@s:572029:0@",
+      "trigger_spell": 502724,
+      "gate_spell": 300744,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 502724,
+          "target": "caster",
+          "delay_ms": 2000
+        }
+      ],
+      "ally_arm": {
+        "allies": 7,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 301203
+            },
+            "before_expected": 0,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Two treatment Primal Rushes (20->40 past ally2..4, then 40->60 past ally5..7) deliver 6 total 301203 heals so 572029 tries to stack 6 times."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 15,
+            "expected": 37.6,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Control ally at dx=5 sits 15 yd behind caster after control rush (x=20) and ~37.6 yd behind after both treatment rushes (rush 2 clips GetFirstCollisionPosition at dx=42.57 while its 20 yd 301203 cone from x=40 still reaches ally5..7 at dx=46..50)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 3,
+            "expected": 19.6,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "First treatment group ally2 at dx=23 sits 3 yd in front of caster at x=20 and ~19.6 yd behind at x=42.57."
+          },
+          {
+            "actors": [
+              "ally7"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 30,
+            "expected": 7.4,
+            "tolerance": 3,
+            "precondition": true,
+            "reach_source": "Spell.dbc 301203 Effect[0]=10 SPELL_EFFECT_HEAL TargetA=59 TARGET_UNIT_CONE_ALLY (TARGET_CHECK_ALLY, SpellInfo.cpp:276) RadiusIndex=207 (20 yd) MaxAffectedTargets=5; reaches friendly players including raid subgroup 2 (ally5..ally7).",
+            "source": "Second treatment group ally7 at dx=50 sits 30 yd in front of caster at x=20 (outside rush 1's 20 yd cone) and ~7.4 yd ahead at x=42.57 (inside rush 2's 20 yd cone from x=40)."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 23,
+        "ally3": 25,
+        "ally4": 27,
+        "ally5": 46,
+        "ally6": 48,
+        "ally7": 50
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572029
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$u = 5 (Spell.dbc 572029 StackAmount=5). Control rush (0->20 past ally at dx=5) without 300744 reads 0 stacks; treatment learns 300744 and makes 2 real Primal Rush 502724 casts (20->40 past 3 allies at dx=23,25,27; +2000 ms after_trigger_casts 40->60 past 3 allies at dx=46,48,50, outside rush 1's 23 yd effective cone; positions verified by distance_2d preconditions) producing 6 total 301203 heals (confirmed by arm == 6), while 572029 caps at exactly 5 stacks (not 6). Reference search 2026-11-27: see cap_5_allies."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (572029 buff lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "duration_20s",
+      "label_suffix": "duration_20s",
+      "quote": "and grants a stack of Running on Instinct.@s:572029:0@",
+      "trigger_spell": 502724,
+      "gate_spell": 300744,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 5
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 572029
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18800,
+          19800
+        ],
+        "expired": [
+          20200,
+          21200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 20000 ms (Spell.dbc 572029 DurationIndex 18 = 20000 ms). Uncast control (gate_timing start, trigger_only_after) reads aura 572029 = 0; treatment Primal Rush 502724 (0->20 past ally at dx=5) reads 1 at wait_ms 19200 (game_time [18800, 19800] ms, > 18000 ms = -10%) and 0 at +1600 ms expiry (game_time [20200, 21200] ms, < 22000 ms = +10%). Reference search 2026-11-27: see cap_5_allies."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (572029 at 5 stacks increases Wildclaw damage by +25%)",
+      "kind": "hit_ratio",
+      "variant": "damage_wildclaw_5s",
+      "label_suffix": "damage_wildclaw_5s",
+      "quote": "and grants a stack of Running on Instinct.@s:572029:0@",
+      "expected": 1.25,
+      "observe_spell": 520566,
+      "learn": [
+        520566
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            572029,
+            5
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 80,
+      "min_trials": 80,
+      "observe_source": "$s1 = 5% per stack -> +25% at 5 stacks (Spell.dbc 572029 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 0 SPELLMOD_DAMAGE BasePoints 4 + DieSides 1 = +5%/stack; AscensionPrimalistRunningInstinct.cpp:79-80 sets SpellClassMask (524369, 258, 263168) matching Wildclaw 520566 Flags[0]=524289). Precondition fixture set_aura 572029 x5 (real acquisition proven by grant_stack and stack_cap_5, guide 3.4); Grovekeeper 2533 War Maul with fixture attack_power 20000 (swamping weapon damage spread, matching 301299/573132) casts Wildclaw 520566 (300 Rage, cast_power 1000; omits void_on_cast_failure because 520566 triggers off-hand 504240 which returns DONT_REPORT 27 with a 2H weapon) without vs with 572029 x5 over 80 trials: expected ratio 1.25 (G-19 band 1.23..1.27). Reference search 2026-11-27: see cap_5_allies."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (572029 at 1 stack increases Seismic Spike damage by +5%)",
+      "kind": "hit_ratio",
+      "variant": "damage_spike_1s",
+      "label_suffix": "damage_spike_1s",
+      "quote": "and grants a stack of Running on Instinct.@s:572029:0@",
+      "expected": 1.05,
+      "observe_spell": 582532,
+      "learn": [
+        582532
+      ],
+      "cast_power": 2000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            572029,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 5% at 1 stack on Seismic direct damage (Spell.dbc 572029 Effect[0] mask includes bit 16 Seismic Spike 582532). Precondition fixture set_aura 572029 x1 (real grant proven by grant_stack, guide 3.4); observes Seismic Spike 582532 at +20000 SP: expected ratio 1.05 (G-19 band 1.03..1.07, excludes 1.00 and 1.10). Reference search 2026-11-27: see cap_5_allies."
+    },
+    {
+      "spell": 300744,
+      "name": "Running on Instinct (572029 at 5 stacks increases Seismic Crash DoT damage by +25%)",
+      "kind": "hit_ratio",
+      "variant": "damage_crash_dot_5s",
+      "label_suffix": "damage_crash_dot_5s",
+      "quote": "and grants a stack of Running on Instinct.@s:572029:0@",
+      "expected": 1.25,
+      "observe_spell": 503264,
+      "learn": [
+        503264
+      ],
+      "cast_power": 2000,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            572029,
+            5
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 5% per stack -> +25% at 5 stacks on Seismic periodic damage (Spell.dbc 572029 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 22 SPELLMOD_DOT BasePoints 4 + DieSides 1 = +5%/stack; mask (64, 4194304, 256) matching Seismic Crash 503264 Flags[1]=4194304). Precondition fixture set_aura 572029 x5 (real stacking proven by stack_cap_5, guide 3.4): expected ratio 1.25 (G-19 band 1.23..1.27). Reference search 2026-11-27: see cap_5_allies."
+    },
+    {
+      "spell": 300867,
+      "name": "Ride the Wave (Seismic Wave increases affected ally movement speed by +30%)",
+      "kind": "metric_delta",
+      "variant": "speed_30",
+      "label_suffix": "speed_30",
+      "quote": "Seismic Wave now increases the movement speed of affected allies by $300868s1% for $300868d.",
+      "trigger_spell": 572878,
+      "gate_spell": 300867,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 300868
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Affected ally at dx=5 receives 300868 Ride the Wave speed aura only after 300867 is learned."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "run_speed_rate",
+            "fields": {},
+            "before_expected": 1.0,
+            "expected": 1.0,
+            "tolerance": 0.0001,
+            "source": "Unaffected ally2 at dx=30 (outside Seismic Wave 25 yd heal radius) keeps run_speed_rate 1.0."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 300868
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Unaffected ally2 at dx=30 does not receive 300868."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 5,
+            "expected": 5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "ally stands 5 yd from caster (inside 25 yd Seismic Wave heal radius)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 30,
+            "expected": 30,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "ally2 stands 30 yd from caster (outside 25 yd Seismic Wave heal radius)."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 30
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "expected_ratio": 1.3,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$300868s1 = 30% (Spell.dbc 300868 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 29 + DieSides 1 = +30%; AscensionPrimalistRideWave.cpp:16-24 changes 300868 TargetA to TARGET_UNIT_TARGET_ALLY; rev_1789928212868592000.sql:7 spell_proc 300867 Mask1 256 Seismic Wave 572878, SpellTypeMask 2 HEAL, Chance 100). Control casts Seismic Wave 572878 (400 Rage, cast_power 1000) without 300867: ally at dx=5 reads run_speed_rate 1.0; treatment learns 300867: ally reads 1.30 (ratio 1.3, tol 0.001 excludes 1.0 and 1.6) and aura 300868=1, while unaffected ally2 at dx=30 stays 1.0 with aura 300868=0. coa-history: 300867/300868 0 events in 186 logs (300868 has SPELL_ATTR0_DO_NOT_LOG; positive control 572878 has 976 casts / 7172 heals across 8 logs). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 300867,
+      "name": "Ride the Wave (300868 movement speed buff lasts 4 sec)",
+      "kind": "metric_delta",
+      "variant": "duration_4s",
+      "label_suffix": "duration_4s",
+      "quote": "Seismic Wave now increases the movement speed of affected allies by $300868s1% for $300868d.",
+      "trigger_spell": 572878,
+      "gate_spell": 300867,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 5
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 300868
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3750,
+      "expiry_wait_ms": 500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3650,
+          3900
+        ],
+        "expired": [
+          4100,
+          4350
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$300868d = 4000 ms (Spell.dbc 300868 DurationIndex 35 = 4000 ms). Uncast control (gate_timing start, trigger_only_after) reads aura 300868 = 0 on ally; treatment Seismic Wave 572878 reads 1 at wait_ms 3750 (game_time [3650, 3900] ms, > 3600 ms = -10%) and 0 at +500 ms expiry (game_time [4100, 4350] ms, < 4400 ms = +10%). Reference search 2026-11-27: see speed_30."
+    },
+    {
+      "spell": 301306,
+      "name": "Earthmother's Roar (Protective Roar heals party & raid allies for 20% missing health)",
+      "kind": "metric_delta",
+      "variant": "missing_health_20",
+      "label_suffix": "missing_health_20",
+      "quote": "Your Protective Roar now also heals allies equal to $301307s1% of their missing health.",
+      "trigger_spell": 802782,
+      "gate_spell": 301306,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 5,
+        "ally_health": {
+          "ally": [
+            2000,
+            10000
+          ],
+          "ally2": [
+            6000,
+            10000
+          ],
+          "ally5": [
+            4000,
+            10000
+          ]
+        },
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "max_health",
+            "fields": {},
+            "before_expected": 2281,
+            "expected": 2281,
+            "tolerance": 1,
+            "precondition": true,
+            "source": "Protective Roar 802782 (+10% max HP) calls Player::UpdateMaxHealth(), computing level-60 Primalist base 2074 * 1.10 = 2281 max HP in both phases while keeping health percentage (20%/60%/40%)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "fields": {
+              "spell": 301307,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 182,
+            "tolerance": 2,
+            "source": "ally2 at 60% HP of 2281 max HP (missing 40% = 912.4) receives 20% missing health = 182 (tol 2, excludes 0 and 365)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "fields": {
+              "spell": 301307,
+              "target": "ally5"
+            },
+            "before_expected": 0,
+            "expected": 273,
+            "tolerance": 2,
+            "reach_source": "Spell.dbc 301307 Effect[0] TargetA=56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex=10 (30 yd); Spell.cpp:9452 TARGET_CHECK_RAID reaches raid subgroup 2 (ally5).",
+            "source": "Raid subgroup-2 ally5 at 40% HP of 2281 max HP (missing 60% = 1368.6) receives 20% missing health = 273 (tol 2, excludes 0 and 547)."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 301307,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 365,
+      "tolerance": 2,
+      "wait_ms": 1000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "$301307s1 = 20% (Spell.dbc 301307 Effect[0] BasePoints 19 + DieSides 1 = 20, TargetA 56 TARGET_UNIT_CASTER_AREA_RAID rad 30 yd; AscensionPrimalistEarthmotherRoar.cpp:30-59 casts 301307 on Protective Roar 802782 AfterCast and sets amount = missing * 20 / 100; rev_1789928212865596000.sql spell_bonus_data 0,0,0,0). Protective Roar 802782 (+10% max HP) triggers Player::UpdateMaxHealth() on grouped allies, setting max HP from real Stamina 75 (2074 * 1.10 = 2281, verified by max_health precondition arm) while preserving set_health ratios (20%, 60%, 40%): missing health is 1825 / 912 / 1369 -> 20% = 365 / 182 / 273 (tol 2 each, excluding 0, +-10%, and doubled). Precondition 984954 prevents crits; expire_ms 13000 outlasts 802782 12000 ms duration between phases. Control without 301306 reads 0 across all three allies. coa-history: 301307 has 53 SPELL_HEAL events in 1 log (min 17, max 917, mean 164.0). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 301306,
+      "name": "Earthmother's Roar (ungrouped outsider at 5 yd is not healed by 301307)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_heal",
+      "label_suffix": "outsider_no_heal",
+      "quote": "Your Protective Roar now also heals allies equal to $301307s1% of their missing health.",
+      "trigger_spell": 802782,
+      "gate_spell": 301306,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "caster_health_pct": 50,
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 301307,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Non-vacuous positive witness: injured caster (50% HP) receives 301307 heal in treatment."
+          }
+        ]
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 301307,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 301307 raid reach (Spell.dbc 301307 TargetA=56 TARGET_UNIT_CASTER_AREA_RAID): ungrouped outsider at dy=5 yd receives 0 heals from 301307 in both phases while injured caster (50% HP) receives 1 heal in treatment (positive witness arm) and void_on_cast_failure confirms 802782 succeeded. Reference search 2026-11-27: see missing_health_20."
+    },
+    {
+      "spell": 504570,
+      "name": "Spirit Charge (charges caster 15 yd to ally)",
+      "kind": "metric_delta",
+      "variant": "charge_displacement",
+      "label_suffix": "charge_displacement",
+      "quote": "Charge to an ally's aid, healing them for ${$m2+0+$BH*0.2+$AP*.2}",
+      "trigger_spell": 504570,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 15,
+            "expected": 0,
+            "tolerance": 3.5,
+            "source": "After Spirit Charge, caster closes from 15 yd to within melee reach of ally."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 15
+      },
+      "displacement": {},
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 3.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 504570 Effect[0]=149 SPELL_EFFECT_CHARGE_DEST TargetA=21 TARGET_UNIT_TARGET_ALLY TargetB=63 TARGET_DEST_TARGET_ANY RangeIndex=4 (0..30 yd). Uncast control has 0 displacement (ally at dx=15); after real cast of 504570 at ally, caster displaces ~15 yd (tol 3.5 yd for stop distance, excludes 0) and distance_2d(ally, caster) closes from 15 yd to <= 3.5 yd. coa-history: 504570 has 32 casts, 32 SPELL_HEAL (262..967, mean 647.0), 54 SPELL_DAMAGE (205..1100, mean 596.0) across 2 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 504570,
+      "name": "Spirit Charge (base ally heal at reference stats: 263)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Charge to an ally's aid, healing them for ${$m2+0+$BH*0.2+$AP*.2}",
+      "trigger_spell": 504570,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504570,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 263,
+      "tolerance": 2,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$m2+0+$BH*0.2+$AP*.2} at level 60 (Spell.dbc 504570 Rank 5, BaseLevel 54, SpellLevel 54, MaxLevel 62, Effect[1] SPELL_EFFECT_HEAL BasePoints 203, DieSides 1, RealPointsPerLevel 5.8176 -> 204 + int32(6 * 5.8176) = 238; rev_20260919_10_coa_stock_coefficient_carryover.sql:29 spell_bonus_data 800144 direct_bonus 0.2, ap_bonus 0.2). At reference AP 126, BH 0: 238 + floor(126 * 0.2 = 25.2) = 263 (tol 2, excludes 0 and doubled 526). Precondition 984954 prevents crits. Uncast control reads 0. Paired with heal_bh and heal_ap. Reference search 2026-11-27: see charge_displacement."
+    },
+    {
+      "spell": 504570,
+      "name": "Spirit Charge (ally heal BH scaling 0.2 at +2000 BH: 663)",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Charge to an ally's aid, healing them for ${$m2+0+$BH*0.2+$AP*.2}",
+      "trigger_spell": 504570,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 2000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504570,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 663,
+      "tolerance": 3,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "BH coefficient arm ($BH*0.2) for Spirit Charge 504570 (spell_bonus_data 800144 direct_bonus 0.2): at player_spell_power 2000 (hit_arm: true) and ref AP 126: 263 + 2000*0.2 (400) = 663 (tol 3, excludes unscaled 263, 10% off at 623/703, and doubled 1063). Precondition 984954 prevents crits. Reference search 2026-11-27: see charge_displacement."
+    },
+    {
+      "spell": 504570,
+      "name": "Spirit Charge (ally heal AP scaling 0.2 at +2000 AP = 2126 total: 663)",
+      "kind": "metric_delta",
+      "variant": "heal_ap",
+      "label_suffix": "heal_ap",
+      "quote": "Charge to an ally's aid, healing them for ${$m2+0+$BH*0.2+$AP*.2}",
+      "trigger_spell": 504570,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504570,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 663,
+      "tolerance": 3,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP coefficient arm ($AP*0.2) for Spirit Charge 504570 (spell_bonus_data 800144 ap_bonus 0.2): at player_attack_power +2000 (total AP 2126) and BH 0: 238 + floor(2126 * 0.2 = 425.2) = 663 (tol 3, excludes unscaled 263, 10% off at 623/703, and doubled 1063). Precondition 984954 prevents crits. Reference search 2026-11-27: see charge_displacement."
+    },
+    {
+      "spell": 504570,
+      "name": "Spirit Charge (base Nature splash damage at reference stats: 221 under -15% class tuning)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "and dealing ${$m3+0+$BH*0.2+$AP*.2} Nature damage to enemies within $a3 yds of them.",
+      "trigger_spell": 504570,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504570,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 221,
+      "tolerance": 2,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$m3+0+$BH*0.2+$AP*.2} Nature damage at level 60 (Spell.dbc 504570 Effect[2] SPELL_EFFECT_SCHOOL_DAMAGE SchoolMask 8, BaseLevel 54, MaxLevel 62, BasePoints 219, DieSides 1, RealPointsPerLevel 2.7375 -> 220 + int32(6 * 2.7375) = 236; spell_bonus_data 800144 direct_bonus 0.2, ap_bonus 0.2). At ref AP 126, SP 0: floor((236 + floor(126*0.2)=25) * 0.85) under class tuning 887019 (AscensionClassTuning.h:40) = floor(221.85) = 221 (expected 221 +- 2, excludes 0 and doubled 442). Preconditions 984954 (no crit) and 823764 (no partial resist); ally at dx=3 beside dummy at 3 yd. Paired with damage_sp and damage_ap. Reference search 2026-11-27: see charge_displacement."
+    },
+    {
+      "spell": 504570,
+      "name": "Spirit Charge (Nature splash damage SP/BH scaling 0.2 at +2000 SP: 561 under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "and dealing ${$m3+0+$BH*0.2+$AP*.2} Nature damage to enemies within $a3 yds of them.",
+      "trigger_spell": 504570,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "player_spell_power": {
+        "amount": 2000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504570,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 561,
+      "tolerance": 3,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SP/BH scaling arm (0.2, spell_bonus_data 800144 direct_bonus 0.2) for Spirit Charge 504570 Effect[2] Nature splash: at player_spell_power 2000 (hit_arm: true) and ref AP 126: floor((236 + 25 + 400) * 0.85) under class tuning 887019 = floor(561.85) = 561 (expected 561 +- 3, excludes unscaled 221, 10% off at 527/595, and doubled 901). Reference search 2026-11-27: see charge_displacement."
+    },
+    {
+      "spell": 504570,
+      "name": "Spirit Charge (Nature splash damage AP scaling 0.2 at +2000 AP: 561 under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "and dealing ${$m3+0+$BH*0.2+$AP*.2} Nature damage to enemies within $a3 yds of them.",
+      "trigger_spell": 504570,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504570,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 561,
+      "tolerance": 3,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm (0.2, spell_bonus_data 800144 ap_bonus 0.2) for Spirit Charge 504570 Effect[2] Nature splash: at player_attack_power +2000 (total AP 2126) and SP 0: floor((236 + 425) * 0.85) under class tuning 887019 = floor(561.85) = 561 (expected 561 +- 3, excludes unscaled 221, 10% off at 527/595, and doubled 901). Reference search 2026-11-27: see charge_displacement."
+    },
+    {
+      "spell": 504570,
+      "name": "Spirit Charge (Nature splash hits within 5 yd of ally, misses beyond)",
+      "kind": "metric_delta",
+      "variant": "damage_radius_5yd",
+      "label_suffix": "damage_radius_5yd",
+      "quote": "and dealing ${$m3+0+$BH*0.2+$AP*.2} Nature damage to enemies within $a3 yds of them.",
+      "trigger_spell": 504570,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "Target ally stands at (3, 0), co-located with primary dummy at (3, 0) as the 5 yd splash center."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 8.5,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "dx": 10.0,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504570,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$a3 = 5 yd (Spell.dbc 504570 Effect[2] TargetA=16 TARGET_UNIT_DEST_AREA_ENEMY RadiusIndex 8 = 5.0 yd; no player area leeway on TargetA 16; adds dummy entry 36 combat reach 1.275 yd -> effective edge 6.275 yd around ally at (3, 0)). area_dummies.placed reads position_x/y/z on caster, primary dummy at (3, 0) (0 yd from ally, hit=1), area1 at (8.5, 0) (5.5 yd from ally, inside 6.275 yd edge -> hit=1), and area2 at (10.0, 0) (7.0 yd from ally, outside 6.275 yd edge -> hit=0). Reference search 2026-11-27: see charge_displacement."
+    },
+    {
+      "spell": 560305,
+      "name": "Verdant Chase (cuts Primal Rush remaining cooldown by 5% every 2.5 sec)",
+      "kind": "cooldown_cut_series",
+      "variant": "primal_rush_cut",
+      "label_suffix": "primal_rush_cut",
+      "quote": "Your Spirit Charge and Primal Rush now cooldown faster.",
+      "gated_spell": 502724,
+      "casts": [
+        {
+          "spell": 502724,
+          "target": "caster",
+          "wait_ms": 200
+        }
+      ],
+      "series": {
+        "reads": 150,
+        "step_ms": 100
+      },
+      "expected_pct": 5,
+      "pct_source": [
+        560306,
+        1
+      ],
+      "expected_period_ms": 2500,
+      "period_source": [
+        560305,
+        0
+      ],
+      "min_ticks": 4,
+      "cast_power": 2000,
+      "observe_source": "Spell.dbc 560305 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 2500 ms -> 560306 (Effect[1] effect 192 BasePoints 4 + DieSides 1 = 5%, MiscValue 500696 Primal Rush chain; AscensionPrimalistVerdantChase.cpp:35-48 calls ModifySpellCooldown(-CalculatePct(remaining, 5))). Each arm casts Primal Rush 502724 (25000 ms CategoryRecoveryTime) and reads remaining cooldown + game_time_ms 150 times every 100 ms (15000 ms span, >= 4 ticks): control without 560305 falls by elapsed time alone; treatment cuts 5% per 2500 ms tick. coa-history: 560305/560306 0 events in 186 logs (passive/helper). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 560305,
+      "name": "Verdant Chase (cuts Spirit Charge 30s cooldown by ~6.55s)",
+      "kind": "cost_gate",
+      "variant": "spirit_charge_cut",
+      "label_suffix": "spirit_charge_cut",
+      "quote": "Your Spirit Charge and Primal Rush now cooldown faster.",
+      "gated_spell": 504570,
+      "resource": "cooldown",
+      "reduction": 6550,
+      "target": "ally",
+      "margin_ms": 450,
+      "arm_wait_ms": 1800,
+      "cast_power": 2000,
+      "observe_source": "Spirit Charge arm for Verdant Chase 560305 (560306 Effect[0] BasePoints 4 + 1 = 5% of remaining cooldown every 2500 ms on chain 800144 -> 504570, 30000 ms CategoryRecoveryTime; AscensionPrimalistVerdantChase.cpp:35-48). Learning 560305 starts the 2500 ms periodic aura at T0. With arm_wait_ms 1800 (arm gcd wait 1600 + 1800 = 3400 ms), the with arm casts 504570 at T0 + 3400 ms (first tick phase phi_with = 1600 ms -> 9 ticks of rem -= floor(rem*0.05) expire at 23516 ms, actual cut 6484 ms); W_with = 23900 ms sits +384 ms past expiry and proves cut >= 6100 ms (> 5836 ms = -10% of 6484 ms). The beyond arm casts 504570 at T0 + 31200 ms (phi_beyond = 1300 ms -> 9 ticks expire at 23404 ms, actual cut 6596 ms); W_beyond = 23000 ms sits -404 ms before expiry and proves cut < 7000 ms (< 7256 ms = +10% of 6596 ms). Both phases stay >= 900 ms clear of the 0/2500 ms tick-wrap boundary, margin_ms 450 < 655 ms (10% of 6550 ms), and without at 23900 ms is refused with NOT_READY 67. Reference search 2026-11-27: see primal_rush_cut."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (heals up to 8 of 10 candidate allies per cast)",
+      "kind": "heal_sum",
+      "variant": "heal_cap_8",
+      "label_suffix": "heal_cap_8",
+      "quote": "Create a seismic wave of healing water around you, healing for ${$m1+0+$BH*.3+$AP*.28+$BH*.3} health to up to $i allies",
+      "allies": [
+        {
+          "id": "a1",
+          "dx": 3,
+          "dy": 0,
+          "health": 500,
+          "maximum": 50000
+        },
+        {
+          "id": "a2",
+          "dx": 4,
+          "dy": 0,
+          "health": 500,
+          "maximum": 50000
+        },
+        {
+          "id": "a3",
+          "dx": 5,
+          "dy": 0,
+          "health": 500,
+          "maximum": 50000
+        },
+        {
+          "id": "a4",
+          "dx": 6,
+          "dy": 0,
+          "health": 500,
+          "maximum": 50000
+        },
+        {
+          "id": "a5",
+          "dx": 7,
+          "dy": 0,
+          "health": 500,
+          "maximum": 50000
+        },
+        {
+          "id": "a6",
+          "dx": 8,
+          "dy": 0,
+          "health": 500,
+          "maximum": 50000
+        },
+        {
+          "id": "a7",
+          "dx": 9,
+          "dy": 0,
+          "health": 500,
+          "maximum": 50000
+        }
+      ],
+      "creatures": [
+        {
+          "id": "c1",
+          "entry": 631,
+          "distance": 3,
+          "faction": 35
+        },
+        {
+          "id": "c2",
+          "entry": 631,
+          "distance": 5,
+          "faction": 35
+        }
+      ],
+      "casts": [
+        {
+          "spell": 572878,
+          "target": "caster",
+          "watch_ms": 1500,
+          "poll_ms": 500,
+          "refill_power": 1000
+        },
+        {
+          "spell": 572878,
+          "target": "caster",
+          "watch_ms": 1500,
+          "poll_ms": 500,
+          "refill_power": 1000
+        },
+        {
+          "spell": 572878,
+          "target": "caster",
+          "watch_ms": 1500,
+          "poll_ms": 500,
+          "refill_power": 1000
+        },
+        {
+          "spell": 572878,
+          "target": "caster",
+          "watch_ms": 1500,
+          "poll_ms": 500,
+          "refill_power": 1000
+        },
+        {
+          "spell": 572878,
+          "target": "caster",
+          "watch_ms": 1500,
+          "poll_ms": 500,
+          "refill_power": 1000
+        },
+        {
+          "spell": 572878,
+          "target": "caster",
+          "watch_ms": 1500,
+          "poll_ms": 500,
+          "refill_power": 1000
+        },
+        {
+          "spell": 572878,
+          "target": "caster",
+          "watch_ms": 1500,
+          "poll_ms": 500,
+          "refill_power": 1000
+        }
+      ],
+      "checks": [
+        {
+          "name": "heal_cap_8",
+          "judge": "cap",
+          "spell": 572878,
+          "expected": 56,
+          "witness": "treatment"
+        }
+      ],
+      "observe_source": "$i = 8 (Spell.dbc 572878 MaxAffectedTargets=8, Effect[0] SPELL_EFFECT_HEAL TargetA=31 TARGET_UNIT_DEST_AREA_ALLY, RadiusIndex 20 = 25 yd, PowerType 1 Rage ManaCost 400). 10 assistable units stand inside 10 yd: caster, 7 grouped allies (a1..a7), and 2 assistable creatures (entry 631, faction 35, CREATURE_TYPE_FLAG_TREAT_AS_RAID_UNIT 0x1000). 7 casts of 572878 yield exactly 56 heals (8 per cast, not 10); by exact inclusion-exclusion over 10 candidates (P(unit missed once) = 2/10, P(pair missed once) = 1/45), P(>=1 unit missed across 7 draws of 8 of 10) = 10*(0.2)^7 - 45*(1/45)^7 = 0.0128% per run (0.0256% per two-run pair, < 0.1%), so witness='treatment' proves every candidate was eligible. coa-history: 572878 has 976 casts, 7172 SPELL_HEAL (164..2700, mean 1013.0), 1831 SPELL_DAMAGE across 8 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (base ally heal at reference stats: [441, 457])",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Create a seismic wave of healing water around you, healing for ${$m1+0+$BH*.3+$AP*.28+$BH*.3} health to up to $i allies",
+      "trigger_spell": 572878,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572878,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 449,
+      "after_at_least": 441,
+      "after_at_most": 457,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$m1+0+$BH*.3+$AP*.28+$BH*.3} at level 60 (Spell.dbc 572878 Rank 7, BaseLevel 58, MaxLevel 66, Effect[0] SPELL_EFFECT_HEAL BasePoints 401, DieSides 17, RealPointsPerLevel 2.22 -> 401 + int32(2*2.22)=4 + [1..17] = [406, 422]; rev_20260924_01_primalist_seismic_wave_scaling.sql spell_bonus_data 805462 direct_bonus 0.3, ap_bonus 0.28 + AscensionPrimalistSecondary.cpp:273-277 adds +0.3 BH = 0.6 BH + 0.28 AP). At ref AP 126, BH 0: [406, 422] + floor(126 * 0.28 = 35.28) = [441, 457] (midpoint 449; excludes 0 and doubled). Precondition 984954 prevents crits. Paired with heal_bh and heal_ap. Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (ally heal BH scaling 0.6 at +2000 BH: [1641, 1657])",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Create a seismic wave of healing water around you, healing for ${$m1+0+$BH*.3+$AP*.28+$BH*.3} health to up to $i allies",
+      "trigger_spell": 572878,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 2000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572878,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1649,
+      "after_at_least": 1641,
+      "after_at_most": 1657,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "BH scaling arm ($BH*.3+$BH*.3 = 0.6*BH: spell_bonus_data 805462 direct_bonus 0.3 + AscensionPrimalistSecondary.cpp:276 int32(power * 0.3f)) for Seismic Wave 572878: at player_spell_power 2000 (hit_arm: true) and ref AP 126: [441, 457] + 2000 * 0.6 (1200) = [1641, 1657] (midpoint 1649; excludes 0.3*BH at 1049 and doubled 2849). Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (ally heal AP scaling 0.28 at +2000 AP = 2126 total: [1001, 1017])",
+      "kind": "metric_delta",
+      "variant": "heal_ap",
+      "label_suffix": "heal_ap",
+      "quote": "Create a seismic wave of healing water around you, healing for ${$m1+0+$BH*.3+$AP*.28+$BH*.3} health to up to $i allies",
+      "trigger_spell": 572878,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572878,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1009,
+      "after_at_least": 1001,
+      "after_at_most": 1017,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm ($AP*.28, spell_bonus_data 805462 ap_bonus 0.28) for Seismic Wave 572878: at player_attack_power +2000 (total AP 2126) and BH 0: [406, 422] + floor(2126 * 0.28 = 595.28) = [1001, 1017] (midpoint 1009; excludes unscaled 449 and doubled 1569). Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (base Nature damage at reference stats: [214, 249] under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "and dealing ${$m2+0+$AP*0.28+$BH*.3} Nature damage to enemies in a $a1 yd radius.",
+      "trigger_spell": 572878,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572878,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 232,
+      "after_at_least": 214,
+      "after_at_most": 249,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$m2+0+$AP*0.28+$BH*.3} Nature damage at level 60 (Spell.dbc 572878 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE SchoolMask 8, BaseLevel 58, MaxLevel 66, BasePoints 211, DieSides 41, RealPointsPerLevel 2.6375 -> 211 + int32(2*2.6375)=5 + [1..41] = [217, 257]; spell_bonus_data 805462 direct_bonus 0.3, ap_bonus 0.28). At ref AP 126, SP 0: ([217, 257] + 35.28) * 0.85 class tuning 887019 (AscensionClassTuning.h:40) = [214.4, 248.4] -> [214, 249] (midpoint 232; excludes 0 and doubled). Preconditions 984954 (no crit) and 823764 (no resist); dummy at 3 yd. Paired with damage_sp and damage_ap. Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (Nature damage SP/BH scaling 0.3 at +2000 SP: [724, 759] under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "and dealing ${$m2+0+$AP*0.28+$BH*.3} Nature damage to enemies in a $a1 yd radius.",
+      "trigger_spell": 572878,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_spell_power": {
+        "amount": 2000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572878,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 742,
+      "after_at_least": 724,
+      "after_at_most": 759,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SP/BH scaling arm (0.3, spell_bonus_data 805462 direct_bonus 0.3) for Seismic Wave 572878 Effect[1] Nature damage: at player_spell_power 2000 (hit_arm: true) and ref AP 126: ([217, 257] + 35.28 + 600) * 0.85 class tuning 887019 = [724.4, 758.4] -> [724, 759] (midpoint 742; excludes unscaled 232 and doubled 1252). Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (Nature damage AP scaling 0.28 at +2000 AP: [690, 725] under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "and dealing ${$m2+0+$AP*0.28+$BH*.3} Nature damage to enemies in a $a1 yd radius.",
+      "trigger_spell": 572878,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572878,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 708,
+      "after_at_least": 690,
+      "after_at_most": 725,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm (0.28, spell_bonus_data 805462 ap_bonus 0.28) for Seismic Wave 572878 Effect[1] Nature damage: at player_attack_power +2000 (total AP 2126) and SP 0: ([217, 257] + 595.28) * 0.85 class tuning 887019 = [690.4, 724.4] -> [690, 725] (midpoint 708; excludes unscaled 232 and doubled 1184). Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (Nature damage 25 yd radius edge \u2014 tooltip $a1 vs DBC e1 10 yd)",
+      "kind": "radius_edge",
+      "variant": "damage_radius_25yd",
+      "label_suffix": "damage_radius_25yd",
+      "quote": "and dealing ${$m2+0+$AP*0.28+$BH*.3} Nature damage to enemies in a $a1 yd radius.",
+      "gate_spell": 572878,
+      "cast_spell": 572878,
+      "cast_at": "caster",
+      "hit_spell": 572878,
+      "hit_metric": "spell_damage_count",
+      "power": 1000,
+      "radius": 25,
+      "dummy_reach": 1.275,
+      "primary_yd": 0.1,
+      "repeats": 1,
+      "settle_ms": 1000,
+      "leeway": false,
+      "reach_source": "dummy entry 36 combat reach 1.275 yd (creature_model_info display 367); added for player caster vs creature target (Spell.cpp:9481-9483)",
+      "observe_source": "$a1 = 25 yd (Spell.dbc 572878 Effect[0] heal EffectRadiusIndex 20 = 25.0 yd), but Spell.dbc 572878 Effect[1] Nature damage has EffectRadiusIndex[1] = 13 = 10.0 yd (TargetA 16 TARGET_UNIT_DEST_AREA_ENEMY, no leeway). Tests the tooltip's stated 25 yd radius on enemies (effective edge 26.275 yd with dummy_reach 1.275 yd): if Effect[1] stops at 10 yd, the inside dummy at 25.775 yd takes 0 damage and cleanly reproduces the DBC radius mismatch alert. Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (ally heal reaches 24.5 yd and stops beyond 25 yd)",
+      "kind": "metric_delta",
+      "variant": "heal_radius_25yd",
+      "label_suffix": "heal_radius_25yd",
+      "quote": "and dealing ${$m2+0+$AP*0.28+$BH*.3} Nature damage to enemies in a $a1 yd radius.",
+      "trigger_spell": 572878,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572878,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally2 at dx=26.5 yd (outside 25 yd Effect[0] heal radius) is not healed."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 24.5,
+            "expected": 24.5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "ally stands 24.5 yd from caster (0.5 yd inside 25 yd heal edge)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 26.5,
+            "expected": 26.5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "ally2 stands 26.5 yd from caster (1.5 yd outside 25 yd heal edge)."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 24.5,
+        "ally2": 26.5
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 572878,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion check for 572878 Effect[0] heal radius ($a1 = 25 yd, EffectRadiusIndex[0]=20, TARGET_UNIT_DEST_AREA_ALLY): proves ally at 24.5 yd is healed (1) while ally2 at 26.5 yd is not (0), isolating the 10 yd defect to Effect[1] damage. Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (shared Category 89 8s cooldown refuses Seismic Spike at 7.35s with NOT_READY 67)",
+      "kind": "metric_delta",
+      "variant": "shared_cd_blocks_spike",
+      "label_suffix": "shared_cd_blocks_spike",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 582532,
+      "gate_spell": 572878,
+      "setup_casts": [
+        572878
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 7350,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 572878 Category=89, RecoveryTime=0, CategoryRecoveryTime=8000 matches Seismic Spike 582532 (Category=89, RecoveryTime=8000, CategoryRecoveryTime=8000; Player.cpp:11907-11955 AddSpellAndCategoryCooldowns). Control casts 582532 without preceding 572878 (cast_failure = 0); treatment casts 572878 (setup_only_after, setup_target caster, auto-paying 400 Rage) then attempts 582532 after setup_wait_ms 7350 (> 7200 ms = -10% of 8000 ms): refused with SPELL_FAILED_NOT_READY (67). Paired with shared_cd_ready_spike, shared_cd_from_spike, shared_cd_ready_wave. Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (shared Category 89 8s cooldown allows Seismic Spike at 8.65s)",
+      "kind": "metric_delta",
+      "variant": "shared_cd_ready_spike",
+      "label_suffix": "shared_cd_ready_spike",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 582532,
+      "gate_spell": 572878,
+      "setup_casts": [
+        572878
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 8650,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572878,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Non-vacuous setup witness confirming setup Seismic Wave 572878 actually landed on dummy in treatment before the 8650 ms wait."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bound of 572878 -> 582532 shared Category 89 8000 ms cooldown: treatment casts 572878 (setup witness spell_damage_count(572878) 0 -> 1) then attempts 582532 at setup_wait_ms 8650 (< 8800 ms = +10% of 8000 ms) -> void_on_cast_failure guards both casts (0 cast failures) and spell_damage_count(582532) increments 1 -> 2, bracketing shared cooldown inside [7350, 8650] ms (strictly excluding +-10% [7200, 8800] ms). Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (casting Seismic Spike refuses Seismic Wave at 7.35s with NOT_READY 67)",
+      "kind": "metric_delta",
+      "variant": "shared_cd_from_spike",
+      "label_suffix": "shared_cd_from_spike",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 572878,
+      "gate_spell": 572878,
+      "setup_casts": [
+        582532
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 7350,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572878
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Reverse direction of Category 89 shared cooldown: control casts 572878 without preceding 582532 (cast_failure = 0); treatment casts Seismic Spike 582532 (setup_only_after, setup_target dummy) then attempts Seismic Wave 572878 at setup_wait_ms 7350 (> 7200 ms = -10%): refused with SPELL_FAILED_NOT_READY (67). Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 572878,
+      "name": "Seismic Wave (casting Seismic Spike allows Seismic Wave at 8.65s)",
+      "kind": "metric_delta",
+      "variant": "shared_cd_ready_wave",
+      "label_suffix": "shared_cd_ready_wave",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "trigger_spell": 572878,
+      "gate_spell": 572878,
+      "setup_casts": [
+        582532
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 8650,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Non-vacuous setup witness confirming setup Seismic Spike 582532 actually landed on dummy in treatment before the 8650 ms wait."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572878,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reverse upper bound of 582532 -> 572878 shared Category 89 8000 ms cooldown: treatment casts 582532 (setup witness spell_damage_count(582532) 0 -> 1) then attempts 572878 at setup_wait_ms 8650 (< 8800 ms = +10% of 8000 ms) -> void_on_cast_failure guards both casts (0 cast failures) and spell_damage_count(572878) increments 1 -> 2, bracketing reverse shared cooldown inside [7350, 8650] ms. Reference search 2026-11-27: see heal_cap_8."
+    },
+    {
+      "spell": 706138,
+      "name": "Earth's Guidance (Seismic Spike damage cuts Seismic cooldown by 1s under forced roll)",
+      "kind": "cost_gate",
+      "variant": "cdr_damage_spike",
+      "label_suffix": "cdr_damage_spike",
+      "quote": "Damage and healing done by Seismic spells now has a $h% chance to reduce the cooldown of all Seismic spells by $/1000;681357s1 sec.",
+      "gated_spell": 582532,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "dummy",
+      "forced_roll": 706138,
+      "margin_ms": 80,
+      "cast_power": 2000,
+      "observe_source": "$/1000;681357s1 = 1 sec (Spell.dbc 681357 Effect[0] BasePoints -1001 + DieSides 1 = -1000 ms; rev_1789946742301254700.sql spell_proc 706138 mask (80, 4194560, 263168), Chance 20, SpellTypeMask 3 DAMAGE|HEAL; AscensionPrimalistEarthsGuidance.cpp:22-54 reduces every active Seismic cooldown by 1000 ms). forced_roll 706138 (+1000% SPELLMOD_CHANCE_OF_SUCCESS via SpellAuras.cpp:2398) makes priming Seismic Spike 582532 (8000 ms CD) proc 706138 on its own hit -> 7000 ms CD. margin_ms 80 (< 100 ms = 10% of 1000 ms) brackets [6920, 7080] ms (refused at 7080 without 706138, succeeds at 7080 with 706138, refused at 6920). coa-history: 706138/681357 0 events in 186 logs (passive/PreventDefaultAction). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 706138,
+      "name": "Earth's Guidance (Seismic Wave effective heal cuts Seismic cooldown by 1s \u2014 ready at 7.08s)",
+      "kind": "metric_delta",
+      "variant": "cdr_heal_wave_ready",
+      "label_suffix": "cdr_heal_wave_ready",
+      "quote": "Damage and healing done by Seismic spells now has a $h% chance to reduce the cooldown of all Seismic spells by $/1000;681357s1 sec.",
+      "trigger_spell": 572878,
+      "gate_spell": 706138,
+      "setup_casts": [
+        572878
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 7080,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "forced_roll": 706138,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572878,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Control setup heals ally once (retry at 7080 ms refused -> 1); treatment setup heals ally (2, proc cuts 1000 ms) and retry at 7080 ms succeeds (3)."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572878
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "observe_source": "Healing arm (upper bound) for Earth's Guidance 706138 (AscensionPrimalistEarthsGuidance.cpp:28-29 requires heal->GetEffectiveHeal() > 0): caster stays at full HP (0 effective self-heal) while 1 injured ally (500/20000) receives 1 effective heal from setup Seismic Wave 572878 (8000 ms CategoryRecoveryTime). With forced_roll 706138, control retries at setup_wait_ms 7080 (< 7100 ms = 8000 - 900, excluding -10% of 1000 ms cut) and gets NOT_READY 67; treatment succeeds (cast_failure 0, ally heal count 1 -> 3). Paired with cdr_heal_wave_held. Reference search 2026-11-27: see cdr_damage_spike."
+    },
+    {
+      "spell": 706138,
+      "name": "Earth's Guidance (Seismic Wave effective heal still on cooldown at 6.92s \u2014 excludes +10% cut)",
+      "kind": "metric_delta",
+      "variant": "cdr_heal_wave_held",
+      "label_suffix": "cdr_heal_wave_held",
+      "quote": "Damage and healing done by Seismic spells now has a $h% chance to reduce the cooldown of all Seismic spells by $/1000;681357s1 sec.",
+      "trigger_spell": 572878,
+      "gate_spell": 706138,
+      "setup_casts": [
+        572878
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 6920,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "forced_roll": 706138,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572878,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms both control and treatment setup casts effectively healed ally while both retries at 6920 ms were refused."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572878
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "observe_source": "Healing arm (lower bound) for Earth's Guidance 706138: at setup_wait_ms 6920 (> 6900 ms = 8000 - 1100, excluding +10% of 1000 ms cut and double-proc 6000 ms), retry is still refused with NOT_READY 67 in both phases while ally heal count increments 1 -> 2, bracketing the healing CDR strictly inside [920, 1080] ms. Reference search 2026-11-27: see cdr_damage_spike."
+    },
+    {
+      "spell": 707514,
+      "name": "Earthmother's Warden (Seismic Wave cooldown -2s: 8s -> 6s)",
+      "kind": "cost_gate",
+      "variant": "cdr_seismic_wave",
+      "label_suffix": "cdr_seismic_wave",
+      "quote": "Reduces the cooldown of your Seismic abilities by $/1000;s1 sec.",
+      "gated_spell": 572878,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "caster",
+      "margin_ms": 150,
+      "cast_power": 1000,
+      "observe_source": "$/1000;s1 = 2 sec (Spell.dbc 707514 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 11 SPELLMOD_COOLDOWN BasePoints -2001 + DieSides 1 = -2000 ms; mask (16, 4194560, 263168) extended with bit 64 in AscensionPrimalistEarthmotherWarden.cpp:18-22 -> (80, 4194560, 263168) covering all 6 Seismic spells). Seismic Wave 572878 (CategoryRecoveryTime 8000 -> 6000 ms, cast_power 1000): margin_ms 150 (< 200 ms = 10% of 2000 ms) brackets [5850, 6150] ms. G-23 subset split: 3 of 6 masked Seismic spells tested in game (Seismic Wave 572878 AoE heal/dmg, Seismic Tremor 681114 DoT scripted mask bit 64, Seismic Spike 582532 direct AoE; Seismic Crash 503264, Seismic Smash 300693, Seismic Grasp 807432 share the same Effect[0] mask). coa-history: 707514 0 events in 186 logs (passive). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 707514,
+      "name": "Earthmother's Warden (Seismic Tremor cooldown -2s: 8s -> 6s, scripted bit 64)",
+      "kind": "cost_gate",
+      "variant": "cdr_seismic_tremor",
+      "label_suffix": "cdr_seismic_tremor",
+      "quote": "Reduces the cooldown of your Seismic abilities by $/1000;s1 sec.",
+      "gated_spell": 681114,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy",
+      "margin_ms": 150,
+      "cast_power": 2000,
+      "observe_source": "Seismic Tremor 681114 arm for Earthmother's Warden 707514: specifically proves AscensionPrimalistEarthmotherWarden.cpp:21 (SpellClassMask[0] |= 64 matching 681114 Flags[0]=64, CategoryRecoveryTime 8000 -> 6000 ms). margin_ms 150 (< 10% of 2000 ms) brackets [5850, 6150] ms. G-23 subset split: see cdr_seismic_wave. Reference search 2026-11-27: see cdr_seismic_wave."
+    },
+    {
+      "spell": 707514,
+      "name": "Earthmother's Warden (Seismic Spike cooldown -2s: 8s -> 6s)",
+      "kind": "cost_gate",
+      "variant": "cdr_seismic_spike",
+      "label_suffix": "cdr_seismic_spike",
+      "quote": "Reduces the cooldown of your Seismic abilities by $/1000;s1 sec.",
+      "gated_spell": 582532,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy",
+      "margin_ms": 150,
+      "cast_power": 2000,
+      "observe_source": "Seismic Spike 582532 arm for Earthmother's Warden 707514 (RecoveryTime/CategoryRecoveryTime 8000 -> 6000 ms, Flags[0]=16). margin_ms 150 (< 10% of 2000 ms) brackets [5850, 6150] ms. G-23 subset split: see cdr_seismic_wave. Reference search 2026-11-27: see cdr_seismic_wave."
+    },
+    {
+      "spell": 802888,
+      "name": "Eternally Chosen (Primal Rush summons 2 Spirits of Life that both heal a party ally \u2014 reproduces Spirit-2 self-twin targeting defect)",
+      "kind": "metric_delta",
+      "variant": "primal_rush_summon_2",
+      "label_suffix": "primal_rush_summon_2",
+      "quote": "Spirit Charge and Primal Rush now summons 2 Spirits of Life that immediately cast a lesser Spirit Charge on the nearest ally,",
+      "trigger_spell": 502724,
+      "gate_spell": 802888,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_count",
+            "fields": {
+              "entry": 840002
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms 572826 summons 2 Spirits of Life (840002) on Primal Rush."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms both Spirits of Life cast 572830 Lesser Spirit Charge (total count 2 across all targets including twin spirit)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 500,
+            "expected": 500,
+            "tolerance": 0,
+            "source": "Farther ally2 at dx=50 is untouched."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "ally at dx=20 sits near caster after control rush (x=20) and 20 yd behind caster after treatment rush (x=40)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 30,
+            "expected": 10,
+            "tolerance": 3,
+            "precondition": true,
+            "source": "Farther ally2 at dx=50 sits 30 yd in front of caster at x=20 and 10 yd ahead at x=40."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20,
+        "ally2": 50
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 572830,
+        "target": "ally"
+      },
+      "fields_sum": {
+        "spell": 572830,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 802888 Effect[0] aura 42 -> 572826 (Effect[0] SUMMON BasePoints 1 + DieSides 1 = 2 creature 840002 at TargetA=73 TARGET_DEST_CASTER_RADIUS rad 10 yd; rev_1789953848962783500.sql spell_proc 802888 Mask0 16384 Primal Rush | Mask1 131072 Spirit Charge; AscensionPrimalistLifeSpirit.cpp:46-59 spawns both TempSummon 840002 at the same *destination and calls spirit->CastSpell(nullptr, 572830, TRIGGERED_FULL_MASK, nullptr, nullptr, owner->GetGUID())). Because 572830 uses TARGET_UNIT_NEARBY_PARTY (Spell.cpp:9400-9453) and Unit::IsInPartyWith (Unit.cpp:16727-16730) returns true for two TempSummons sharing the same owner, Spirit 2 spawns at 0.0 yd from Spirit 1 and selects Spirit 1 instead of a party player: owned_creature_count == 2 and total spell_heal_count(572830) == 2, while fields_sum(ally + caster) measures 1 (cleanly reproducing the Spirit-2 targeting defect). coa-history: 572830 has 4469 SPELL_DAMAGE and 3057 SPELL_HEAL across 10 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 802888,
+      "name": "Eternally Chosen (Spirit Charge summons 2 Spirits of Life that both heal a party ally \u2014 reproduces Spirit-2 self-twin targeting defect)",
+      "kind": "metric_delta",
+      "variant": "spirit_charge_summon_2",
+      "label_suffix": "spirit_charge_summon_2",
+      "quote": "Spirit Charge and Primal Rush now summons 2 Spirits of Life that immediately cast a lesser Spirit Charge on the nearest ally,",
+      "trigger_spell": 504570,
+      "gate_spell": 802888,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_count",
+            "fields": {
+              "entry": 840002
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms 572826 summons 2 Spirits of Life (840002) on Spirit Charge."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms both Spirits of Life cast 572830 (total count 2 across all targets including twin spirit)."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 572830,
+        "target": "ally"
+      },
+      "fields_sum": {
+        "spell": 572830,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Spirit Charge arm for Eternally Chosen 802888 (rev_1789953848962783500.sql Mask1 131072 matches 504570 Spirit Charge): owned_creature_count == 2 and total spell_heal_count(572830) == 2, while fields_sum(ally + caster) expects 2 and measures 1 because Spirit 2 spawns at 0.0 yd from Spirit 1 and targets Spirit 1 instead of ally/caster. Reference search 2026-11-27: see primal_rush_summon_2."
+    },
+    {
+      "spell": 802888,
+      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge base heal at reference stats: [844, 886])",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "healing them for ${$572830m2+$572830ppl2+$spn*.2+$AP*.2}",
+      "trigger_spell": 502724,
+      "gate_spell": 802888,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms exactly 2 Lesser Spirit Charge 572830 heals summed into spell_heal_total."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572830
+      },
+      "before_expected": 0,
+      "expected": 864,
+      "after_at_least": 844,
+      "after_at_most": 886,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "${$572830m2+$572830ppl2+$spn*.2+$AP*.2} at level 60 (Spell.dbc 572830 BaseLevel 22, MaxLevel 0, Effect[1] SPELL_EFFECT_HEAL BasePoints 54, DieSides 21, RealPointsPerLevel 9.0 -> 54 + 38*9 + [1..21] = [397, 417]; AscensionPrimalistLifeSpirit.cpp:105-106 adds 0.2*(owner Nature SP + owner AP) before native modifiers; rev_1789913116473201900.sql spell_bonus_data 572830 0,0,0,0). At ref AP 126, SP 0: each Spirit heals [397, 417] + 25.2 = [422, 443] -> 2 casts of 572830 total [844, 886] (midpoint 864; excludes 0 and 1 Spirit 432). Paired with heal_sp and heal_ap (targeting defect separately reproduced by primal_rush_summon_2). Reference search 2026-11-27: see primal_rush_summon_2."
+    },
+    {
+      "spell": 802888,
+      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge Nature SP scaling 0.2 at +2000 SP: [1644, 1686])",
+      "kind": "metric_delta",
+      "variant": "heal_sp",
+      "label_suffix": "heal_sp",
+      "quote": "healing them for ${$572830m2+$572830ppl2+$spn*.2+$AP*.2}",
+      "trigger_spell": 502724,
+      "gate_spell": 802888,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 2000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms exactly 2 Lesser Spirit Charge 572830 heals."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572830
+      },
+      "before_expected": 0,
+      "expected": 1664,
+      "after_at_least": 1644,
+      "after_at_most": 1686,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Nature SP scaling arm ($spn*.2, AscensionPrimalistLifeSpirit.cpp:105) for 2 Spirits of Life 572830 heal: at player_spell_power 2000 (hit_arm: true) and ref AP 126: each Spirit adds 2000*0.2 = +400 -> 2 Spirits total [1644, 1686] (midpoint 1664; excludes unscaled 864 and doubled 2464). Reference search 2026-11-27: see primal_rush_summon_2."
+    },
+    {
+      "spell": 802888,
+      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge AP scaling 0.2 at +2000 AP: [1644, 1686])",
+      "kind": "metric_delta",
+      "variant": "heal_ap",
+      "label_suffix": "heal_ap",
+      "quote": "healing them for ${$572830m2+$572830ppl2+$spn*.2+$AP*.2}",
+      "trigger_spell": 502724,
+      "gate_spell": 802888,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms exactly 2 Lesser Spirit Charge 572830 heals."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 20
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572830
+      },
+      "before_expected": 0,
+      "expected": 1664,
+      "after_at_least": 1644,
+      "after_at_most": 1686,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm ($AP*.2, AscensionPrimalistLifeSpirit.cpp:106) for 2 Spirits of Life 572830 heal: at player_attack_power +2000 (total AP 2126) and SP 0: each Spirit adds 2000*0.2 = +400 -> 2 Spirits total [1644, 1686] (midpoint 1664; excludes unscaled 864 and doubled 2464). Reference search 2026-11-27: see primal_rush_summon_2."
+    },
+    {
+      "spell": 802888,
+      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge base Nature damage: 728 under -15% tuning \u2014 reproduces 1-hit Spirit-2 defect)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "and dealing ${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage to nearby enemies.",
+      "trigger_spell": 504570,
+      "gate_spell": 802888,
+      "target": "ally",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572830,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Expects both summoned Spirits of Life to charge ally/caster and splash dummy at 3 yd (measures 1 because Spirit 2 targets Spirit 1 at 10 yd)."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572830,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 728,
+      "tolerance": 8,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage at level 60 (Spell.dbc 572830 BaseLevel 22, MaxLevel 0, Effect[2] SPELL_EFFECT_SCHOOL_DAMAGE SchoolMask 8, BasePoints 61, DieSides 1, RealPointsPerLevel 9.0 -> 62 + 38*9 = 404; AscensionPrimalistLifeSpirit.cpp:105-106 adds 0.2*(owner Nature SP + owner AP); because line 57 passes originalCaster=owner->GetGUID(), Primalist class tuning 887019 -15% applies: floor((404 + 25.2) * 0.85) = 364 per Spirit -> 2 Spirits = 728 +- 8). Cleanly reproduces the Spirit-2 targeting defect: Spirit 1 charges ally/caster and hits dummy for exact 364 (1 hit), while Spirit 2 targets Spirit 1 at 10 yd (> 6.275 yd from dummy) and misses dummy completely (total 364 instead of 728). Paired with damage_sp and damage_ap. Reference search 2026-11-27: see primal_rush_summon_2."
+    },
+    {
+      "spell": 802888,
+      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge Nature SP scaling 0.2: 1408 under -15% tuning \u2014 reproduces 1-hit Spirit-2 defect)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "and dealing ${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage to nearby enemies.",
+      "trigger_spell": 504570,
+      "gate_spell": 802888,
+      "target": "ally",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 2000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572830,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Expects 2 hits on dummy; Spirit-2 targeting defect yields 1 hit (704 instead of 1408)."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572830,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1408,
+      "tolerance": 12,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Nature SP scaling arm ($spn*.2, AscensionPrimalistLifeSpirit.cpp:105) for 2 Spirits of Life 572830 Nature damage under class tuning 887019 -15%: at player_spell_power 2000 (hit_arm: true) and ref AP 126: floor((404 + 25.2 + 400) * 0.85) = 704 per Spirit -> 2 Spirits = 1408 +- 12 (measures 1 hit = 704 under Spirit-2 targeting defect). Reference search 2026-11-27: see primal_rush_summon_2."
+    },
+    {
+      "spell": 802888,
+      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge AP scaling 0.2: 1408 under -15% tuning \u2014 reproduces 1-hit Spirit-2 defect)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "and dealing ${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage to nearby enemies.",
+      "trigger_spell": 504570,
+      "gate_spell": 802888,
+      "target": "ally",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572830,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Expects 2 hits on dummy; Spirit-2 targeting defect yields 1 hit (704 instead of 1408)."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572830,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1408,
+      "tolerance": 12,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm ($AP*.2, AscensionPrimalistLifeSpirit.cpp:106) for 2 Spirits of Life 572830 Nature damage under class tuning 887019 -15%: at player_attack_power +2000 (total AP 2126) and SP 0: floor((404 + 425.2) * 0.85) = 704 per Spirit -> 2 Spirits = 1408 +- 12 (measures 1 hit = 704 under Spirit-2 targeting defect). Reference search 2026-11-27: see primal_rush_summon_2."
+    },
+    {
+      "spell": 806536,
+      "name": "Primordial Earth (melee critical strike summons 1 Spirit of Life that casts Lesser Spirit Charge)",
+      "kind": "metric_delta",
+      "variant": "melee_crit_summon_1",
+      "label_suffix": "melee_crit_summon_1",
+      "quote": "Critical strikes with melee attacks now summon 1 Spirit of Life that immediately casts a lesser Spirit Charge on a nearby ally,",
+      "trigger_spell": 520566,
+      "gate_spell": 806536,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The 1 summoned Spirit of Life immediately casts 572830 Lesser Spirit Charge (1 heal on nearby party member; CANT_TARGET_SELF leaves only caster/ally eligible)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572830,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Spirit of Life's 572830 splash hit the dummy once."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms a real melee critical strike of Wildclaw 520566 landed in both phases."
+          }
+        ]
+      },
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 840002
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 806536 Effect[0] aura 42 -> 572853 (Effect[0] SUMMON BasePoints 0 + DieSides 1 = 1 creature 840002 Spirit of Life, Duration 5000 ms; rev_1789913116473201900.sql spell_proc 806536 ProcFlags 20 DONE_MELEE_AUTO_ATTACK|DONE_SPELL_MELEE_DMG_CLASS, HitMask 2 CRIT, Chance 100; AscensionPrimalistLifeSpirit.cpp:37-60 spawns 1 TempSummon 840002 that immediately casts 572830 with originalCaster=owner->GetGUID()). Omits void_on_cast_failure because Wildclaw 520566 triggers off-hand 504240 returning DONT_REPORT 27 with a 2H weapon; spell_damage_count(520566, critical=true) verifies both crits landed. Control critical Wildclaw 520566 (force_crit melee) without 806536 summons 0 spirits; treatment learns 806536 and summons exactly 1 Spirit of Life with 1 heal and 1 splash hit of 572830. Paired with melee_auto_crit_summon_1 and non_crit_no_summon. coa-history: 572830 has 4469 SPELL_DAMAGE and 3057 SPELL_HEAL from minions across 10 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 806536,
+      "name": "Primordial Earth (melee auto-attack critical strike summons 1 Spirit of Life)",
+      "kind": "metric_delta",
+      "variant": "melee_auto_crit_summon_1",
+      "label_suffix": "melee_auto_crit_summon_1",
+      "quote": "Critical strikes with melee attacks now summon 1 Spirit of Life that immediately casts a lesser Spirit Charge on a nearby ally,",
+      "trigger_spell": 520566,
+      "gate_spell": 806536,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Summoned Spirit of Life immediately casts 572830 Lesser Spirit Charge on nearby party member after melee auto-attack crit."
+          }
+        ]
+      },
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 840002
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1000,
+      "observe_source": "Auto-attack arm (DONE_MELEE_AUTO_ATTACK, ProcFlags bit 4 in rev_1789913116473201900.sql): 1 forced-crit melee auto-attack swing (Grovekeeper 2533 War Maul 3300 ms) summons 0 Spirits of Life before learning 806536 and 1 Spirit of Life (with 1 heal of 572830) after learning 806536. Reference search 2026-11-27: see melee_crit_summon_1."
+    },
+    {
+      "spell": 806536,
+      "name": "Primordial Earth (non-critical melee strike does not summon Spirit of Life)",
+      "kind": "metric_delta",
+      "variant": "non_crit_no_summon",
+      "label_suffix": "non_crit_no_summon",
+      "quote": "Critical strikes with melee attacks now summon 1 Spirit of Life that immediately casts a lesser Spirit Charge on a nearby ally,",
+      "trigger_spell": 520566,
+      "gate_spell": 806536,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy",
+              "critical": false
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Non-vacuous hit witness confirming Wildclaw 520566 landed as a non-critical melee hit in both phases."
+          }
+        ]
+      },
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 840002
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Negative control for Primordial Earth 806536 HitMask 2 (PROC_HIT_CRITICAL): precondition 33143 on dummy forces non-critical Wildclaw 520566 hits (witnessed by spell_damage_count critical=false incrementing 1 -> 2), summoning 0 Spirits of Life even with 806536 learned. Omits void_on_cast_failure because Wildclaw 520566 triggers off-hand 504240 returning DONT_REPORT 27 with 2H War Maul 2533; spell_damage_count(520566) verifies both casts landed. Reference search 2026-11-27: see melee_crit_summon_1."
+    },
+    {
+      "spell": 806536,
+      "name": "Primordial Earth (1 Spirit Lesser Spirit Charge base heal at reference stats: [422, 443])",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "healing them for ${$572830m2+$572830ppl2+$spn*.2+$AP*.2}",
+      "trigger_spell": 520566,
+      "gate_spell": 806536,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 Lesser Spirit Charge 572830 heal."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572830,
+        "target": "ally"
+      },
+      "fields_sum": {
+        "spell": 572830,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 432,
+      "after_at_least": 422,
+      "after_at_most": 443,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "${$572830m2+$572830ppl2+$spn*.2+$AP*.2} at level 60 (1 Spirit of Life from Primordial Earth 806536 -> 572853): 54 + 38*9 + [1..21] + 126*0.2 (25.2) = [422, 443] (midpoint 432; excludes 0 and 2 Spirits 864). Precondition 984954 suppresses owner spell crit (-1000% spell crit via aura 57) on DmgClass=1 Lesser Spirit Charge 572830 while keeping force_crit melee on Wildclaw 520566. Omits void_on_cast_failure because Wildclaw 520566 triggers off-hand 504240 returning DONT_REPORT 27 with 2H War Maul 2533; spell_heal_count(572830) == 0 -> 1 witnesses the proc. fields_sum across (ally + caster) proves the heal landed on a party player deterministically regardless of 0 yd GUID tie. Paired with heal_sp and heal_ap. Reference search 2026-11-27: see melee_crit_summon_1."
+    },
+    {
+      "spell": 806536,
+      "name": "Primordial Earth (1 Spirit Lesser Spirit Charge Nature SP scaling 0.2 at +2000 SP: [822, 843])",
+      "kind": "metric_delta",
+      "variant": "heal_sp",
+      "label_suffix": "heal_sp",
+      "quote": "healing them for ${$572830m2+$572830ppl2+$spn*.2+$AP*.2}",
+      "trigger_spell": 520566,
+      "gate_spell": 806536,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "player_spell_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 Lesser Spirit Charge 572830 heal."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572830,
+        "target": "ally"
+      },
+      "fields_sum": {
+        "spell": 572830,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 832,
+      "after_at_least": 822,
+      "after_at_most": 843,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Nature SP scaling arm ($spn*.2, AscensionPrimalistLifeSpirit.cpp:105) for 1 Spirit of Life 572830 heal: at player_spell_power 2000 and ref AP 126: [422, 443] + 2000*0.2 (400) = [822, 843] (midpoint 832; excludes unscaled 432 and doubled 1232). Precondition 984954 suppresses owner spell crit on 572830 while keeping force_crit melee; omits void_on_cast_failure for 2H War Maul off-hand 504240 DONT_REPORT 27 (witnessed by spell_heal_count(572830) == 0 -> 1); fields_sum sums ally + caster deterministically. Reference search 2026-11-27: see melee_crit_summon_1."
+    },
+    {
+      "spell": 806536,
+      "name": "Primordial Earth (1 Spirit Lesser Spirit Charge AP scaling 0.2 at +2000 AP: [822, 843])",
+      "kind": "metric_delta",
+      "variant": "heal_ap",
+      "label_suffix": "heal_ap",
+      "quote": "healing them for ${$572830m2+$572830ppl2+$spn*.2+$AP*.2}",
+      "trigger_spell": 520566,
+      "gate_spell": 806536,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572830
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 Lesser Spirit Charge 572830 heal."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572830,
+        "target": "ally"
+      },
+      "fields_sum": {
+        "spell": 572830,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 832,
+      "after_at_least": 822,
+      "after_at_most": 843,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "AP scaling arm ($AP*.2, AscensionPrimalistLifeSpirit.cpp:106) for 1 Spirit of Life 572830 heal: at player_attack_power +2000 (total AP 2126) and SP 0: [397, 417] + 2126*0.2 (425.2) = [822, 843] (midpoint 832; excludes unscaled 432 and doubled 1232). Precondition 984954 suppresses owner spell crit on 572830 while keeping force_crit melee; omits void_on_cast_failure for 2H War Maul off-hand 504240 DONT_REPORT 27 (witnessed by spell_heal_count(572830) == 0 -> 1); fields_sum sums ally + caster deterministically. Reference search 2026-11-27: see melee_crit_summon_1."
+    },
+    {
+      "spell": 806536,
+      "name": "Primordial Earth (1 Spirit Lesser Spirit Charge base Nature damage at reference stats: 364 under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "and dealing ${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage to nearby enemies.",
+      "trigger_spell": 520566,
+      "gate_spell": 806536,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572830,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 Spirit of Life 572830 Nature splash hit on dummy."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572830,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 364,
+      "tolerance": 4,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage at level 60 (1 Spirit of Life from Primordial Earth 806536 -> 572853; 62 + 38*9 + 126*0.2 = 429.2; because AscensionPrimalistLifeSpirit.cpp:57 passes originalCaster=owner->GetGUID(), Primalist class tuning aura 887019 -15% applies, AscensionClassTuning.h:40): floor(429.2 * 0.85) = 364 (tol 4, excludes 0 and 2 Spirits 728). Preconditions 984954 (no owner spell crit on 572830 while keeping force_crit melee) and 823764 (no partial resist); omits void_on_cast_failure for 2H War Maul off-hand 504240 DONT_REPORT 27 (witnessed by spell_damage_count(572830) == 0 -> 1). Paired with damage_sp and damage_ap. Reference search 2026-11-27: see melee_crit_summon_1."
+    },
+    {
+      "spell": 806536,
+      "name": "Primordial Earth (1 Spirit Lesser Spirit Charge Nature SP scaling 0.2 at +2000 SP: 704 under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "and dealing ${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage to nearby enemies.",
+      "trigger_spell": 520566,
+      "gate_spell": 806536,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "player_spell_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572830,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 Spirit of Life 572830 hit."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572830,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 704,
+      "tolerance": 6,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Nature SP scaling arm ($spn*.2, AscensionPrimalistLifeSpirit.cpp:105) for 1 Spirit of Life 572830 Nature damage under class tuning 887019 -15%: at player_spell_power 2000 and ref AP 126: floor((404 + 25.2 + 400) * 0.85) = 704 (tol 6, excludes unscaled 364 and doubled 1044). Preconditions 984954 (no owner spell crit on 572830) and 823764 (no resist); omits void_on_cast_failure for 2H War Maul off-hand 504240 DONT_REPORT 27 (witnessed by spell_damage_count(572830) == 0 -> 1). Reference search 2026-11-27: see melee_crit_summon_1."
+    },
+    {
+      "spell": 806536,
+      "name": "Primordial Earth (1 Spirit Lesser Spirit Charge AP scaling 0.2 at +2000 AP: 704 under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "and dealing ${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage to nearby enemies.",
+      "trigger_spell": 520566,
+      "gate_spell": 806536,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "disable_regeneration": true,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572830,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 Spirit of Life 572830 hit."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572830,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 704,
+      "tolerance": 6,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "AP scaling arm ($AP*.2, AscensionPrimalistLifeSpirit.cpp:106) for 1 Spirit of Life 572830 Nature damage under class tuning 887019 -15%: at player_attack_power +2000 (total AP 2126) and SP 0: floor((404 + 425.2) * 0.85) = 704 (tol 6, excludes unscaled 364 and doubled 1044). Preconditions 984954 (no owner spell crit on 572830) and 823764 (no resist); omits void_on_cast_failure for 2H War Maul off-hand 504240 DONT_REPORT 27 (witnessed by spell_damage_count(572830) == 0 -> 1). Reference search 2026-11-27: see melee_crit_summon_1."
+    },
+    {
+      "spell": 807558,
+      "name": "Douse (Seismic Spike triggers 807559 Frost damage at reference AP 126: 8 under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "frost_damage_base",
+      "label_suffix": "frost_damage_base",
+      "quote": "Striking an enemy with Seismic spells now deals an additional ${$807558m1*$<scalingbp>+$AP*0.08} Frost damage",
+      "trigger_spell": 582532,
+      "gate_spell": 807558,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807559,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$807558m1*$<scalingbp>+$AP*0.08} Frost damage (Spell.dbc 807558 Effect[0] BasePoints 0, DieSides 0 -> CalcValue 0 at SpellInfo.cpp:503; AscensionPrimalistDouse.cpp:22-26 sets 807559 BasePoints=-1, DieSides=1 -> 0 base; rev_1789953852616117000.sql spell_proc 807558 mask (80, 4194560, 263168), Chance 100, spell_bonus_data 807559 ap_bonus 0.08). At ref AP 126: floor(floor(126*0.08 = 10.08) * 0.85) under class tuning 887019 (AscensionClassTuning.h:40) = floor(8.5) = 8 (expected 8 +- 1, excludes 0 and doubled 16). Preconditions 984954 (no crit) and 823764 (no resist); Speed 25 missile settled over wait_ms 1500. Paired with frost_damage_ap and frost_damage_wave. coa-history: 807559 has 3027 SPELL_DAMAGE across 14 logs (min 8, max 1073, mean 239.0); 803514 has 1711 SPELL_AURA_APPLIED across 14 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 807558,
+      "name": "Douse (Seismic Wave also triggers 807559 Frost damage)",
+      "kind": "metric_delta",
+      "variant": "frost_damage_wave",
+      "label_suffix": "frost_damage_wave",
+      "quote": "Striking an enemy with Seismic spells now deals an additional ${$807558m1*$<scalingbp>+$AP*0.08} Frost damage",
+      "trigger_spell": 572878,
+      "gate_spell": 807558,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807559,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Second Seismic spell arm (Seismic Wave 572878, Flags[1]=256, rev_1789953852616117000.sql spell_proc 807558 mask (80, 4194560, 263168)) proving Douse 807558 triggers 807559 Frost damage across Seismic spells (0 before learn, 1 after). Reference search 2026-11-27: see frost_damage_base."
+    },
+    {
+      "spell": 807558,
+      "name": "Douse (807559 Frost damage AP scaling 0.08 at +2000 AP = 2126 total: 144 under -15% tuning)",
+      "kind": "metric_delta",
+      "variant": "frost_damage_ap",
+      "label_suffix": "frost_damage_ap",
+      "quote": "Striking an enemy with Seismic spells now deals an additional ${$807558m1*$<scalingbp>+$AP*0.08} Frost damage",
+      "trigger_spell": 582532,
+      "gate_spell": 807558,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807559,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 144,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm ($AP*0.08, rev_1789953852616117000.sql spell_bonus_data 807559 ap_bonus 0.08) for Douse 807559: at player_attack_power +2000 (total AP 2126) and SP 0: floor(floor(2126*0.08 = 170.08) * 0.85) under class tuning 887019 = floor(144.5) = 144 (expected 144 +- 2, excludes unscaled 8, 10% off at 130/158, and doubled 288). Reference search 2026-11-27: see frost_damage_base."
+    },
+    {
+      "spell": 807558,
+      "name": "Douse (803514 reduces all 6 magic resistances by 74 at level 60)",
+      "kind": "metric_delta",
+      "variant": "resist_reduction",
+      "label_suffix": "resist_reduction",
+      "quote": "and reduces all resistances by ${-($803514m1+$803514ppl1)}",
+      "trigger_spell": 582532,
+      "gate_spell": 807558,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          29718,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 2
+            },
+            "before_expected": 200,
+            "expected": 126,
+            "tolerance": 0,
+            "source": "803514 E0 aura 22 MiscValue 126 reduces Fire resistance (school 2) by 74 (200 -> 126)."
+          },
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 200,
+            "expected": 126,
+            "tolerance": 0,
+            "source": "803514 E0 aura 22 MiscValue 126 reduces Nature resistance (school 3) by 74 (200 -> 126)."
+          },
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 4
+            },
+            "before_expected": 200,
+            "expected": 126,
+            "tolerance": 0,
+            "source": "803514 E0 aura 22 MiscValue 126 reduces Frost resistance (school 4) by 74 (200 -> 126)."
+          },
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 200,
+            "expected": 126,
+            "tolerance": 0,
+            "source": "803514 E0 aura 22 MiscValue 126 reduces Shadow resistance (school 5) by 74 (200 -> 126)."
+          },
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 6
+            },
+            "before_expected": 200,
+            "expected": 126,
+            "tolerance": 0,
+            "source": "803514 E0 aura 22 MiscValue 126 reduces Arcane resistance (school 6) by 74 (200 -> 126)."
+          }
+        ]
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 1
+      },
+      "before_expected": 200,
+      "expected": 126,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${-($803514m1+$803514ppl1)} at level 60 (Spell.dbc 803514 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126 all 6 magic schools, BaseLevel 12, MaxLevel 60, BasePoints -21, DieSides 1, RealPointsPerLevel -1.1458300352): under stock per-level truncation (SpellInfo.cpp:497, G-28), -20 + int32(48 * -1.1458300352) = -20 - 54 = -74 (vs tooltip float 74.9998). Precondition fixture 29718 Elemental Armor (+200 all 6 magic resistances on dummy) prevents 0-floor clamping: all 6 magic schools read 200 before learn and 126 after real Seismic Spike 582532 cast with 807558 learned (tol 0, excludes 0 and -148). Reference search 2026-11-27: see frost_damage_base."
+    },
+    {
+      "spell": 807558,
+      "name": "Douse (803514 increases target Magic damage taken by +2%)",
+      "kind": "hit_ratio",
+      "variant": "magic_damage_taken",
+      "label_suffix": "magic_damage_taken",
+      "quote": "and increases their Magic damage taken by $803514s2% for $803514d.",
+      "expected": 1.02,
+      "observe_spell": 15208,
+      "learn": [
+        15208,
+        582532
+      ],
+      "cast_power": 2000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          582532
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807558
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          582532
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "control_excluded": {
+        "residual": 0.001
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$803514s2 = 2% (Spell.dbc 803514 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 all 6 magic schools; AscensionPrimalistDouse.cpp:27-29 sets BasePoints=1 -> +2% Magic damage taken). Casts Seismic Spike 582532 before each trial to apply 803514 Doused in treatment only (with 807558 learned), then observes level-56 Nature magic spell Lightning Bolt Rank 10 (15208) at +20000 SP (high hit ~12500 eliminates integer truncation and swamps base roll variance so control_excluded residual <= 0.001 passes cleanly at exact +2.00%, excluding 1.00 and 1.04). Reference search 2026-11-27: see frost_damage_base."
+    },
+    {
+      "spell": 807558,
+      "name": "Douse (803514 Doused debuff lasts 10 sec)",
+      "kind": "metric_delta",
+      "variant": "debuff_duration",
+      "label_suffix": "debuff_duration",
+      "quote": "and increases their Magic damage taken by $803514s2% for $803514d.",
+      "trigger_spell": 582532,
+      "gate_spell": 807558,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803514,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9300,
+      "expiry_wait_ms": 1400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9100,
+          9700
+        ],
+        "expired": [
+          10300,
+          10900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$803514d = 10000 ms (Spell.dbc 803514 DurationIndex 1 = 10000 ms). Uncast control reads aura 803514 = 0 on dummy; after real Seismic Spike 582532 cast with 807558 learned, dummy holds 803514 (1) at wait_ms 9300 (game_time [9100, 9700] ms, > 9000 ms = -10%) and loses it (0) at +1400 ms expiry (game_time [10300, 10900] ms, < 11000 ms = +10%). Reference search 2026-11-27: see frost_damage_base."
+    },
+    {
+      "spell": 807560,
+      "name": "Primal Awakening (raid & party spell haste +30%)",
+      "kind": "metric_delta",
+      "variant": "spell_haste_raid",
+      "label_suffix": "spell_haste_raid",
+      "quote": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
+      "trigger_spell": 807560,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "measure_actor": "ally5",
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 807560 Effect[0]=6 aura 65 SPELL_AURA_MOD_CASTING_SPEED_NOT_STACK TargetA=56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex=12 (100 yd); Spell.cpp:9452 TARGET_CHECK_RAID reaches raid subgroup 2 (ally5) and party subgroup 1 (ally).",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "cast_speed_multiplier",
+            "fields": {},
+            "before_expected": 1.0,
+            "expected": 0.769231,
+            "tolerance": 0.0005,
+            "source": "Party subgroup-1 ally gains +30% spell haste (UNIT_MOD_CAST_SPEED 1 / 1.30 = 0.769231)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_speed_multiplier",
+            "fields": {},
+            "before_expected": 1.0,
+            "expected": 0.769231,
+            "tolerance": 0.0005,
+            "source": "Caster gains +30% spell haste (1 / 1.30 = 0.769231)."
+          }
+        ]
+      },
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.769231,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 30% (Spell.dbc 807560 Effect[0] aura 65 SPELL_AURA_MOD_CASTING_SPEED_NOT_STACK BasePoints 29 + DieSides 1 = +30%, TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 12 = 100 yd). Uncast control reads cast_speed_multiplier 1.0; after real cast of 807560 (26% base mana, cast_power 2000), raid subgroup-2 ally5, party ally, and caster all read 1 / 1.30 = 0.769231 (tol 0.0005, excludes 1.0 and 0.625). Paired with outsider_no_haste. coa-history: 807560 has 2 casts / 10 SPELL_AURA_APPLIED in 1 log; 804457 has 956 SPELL_AURA_APPLIED across 10 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 807560,
+      "name": "Primal Awakening (raid & party melee and ranged haste +30%)",
+      "kind": "metric_delta",
+      "variant": "melee_ranged_haste_raid",
+      "label_suffix": "melee_ranged_haste_raid",
+      "quote": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
+      "trigger_spell": 807560,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "measure_actor": "ally5",
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 807560 Effect[1]=6 aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE TargetA=56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex=12 (100 yd); Spell.cpp:9452 TARGET_CHECK_RAID reaches raid subgroup 2 (ally5) and party subgroup 1 (ally).",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 2200,
+            "expected": 1692.3077,
+            "tolerance": 2,
+            "source": "Party ally main-hand attack time (default 2200 ms / 1.30 = 1692.31 ms)."
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 2
+            },
+            "before_expected": 2000,
+            "expected": 1538.4615,
+            "tolerance": 2,
+            "reach_source": "Spell.dbc 807560 Effect[1] aura 192 TargetA=56 TARGET_UNIT_CASTER_AREA_RAID reaches raid subgroup 2 (ally5).",
+            "source": "Raid subgroup-2 ally5 ranged attack time (default 2000 ms / 1.30 = 1538.46 ms)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 3300,
+            "expected": 2538.4615,
+            "tolerance": 2,
+            "source": "Caster main-hand attack time (Grovekeeper War Maul 2533 3300 ms / 1.30 = 2538.46 ms)."
+          }
+        ]
+      },
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2200,
+      "expected": 1692.3077,
+      "expected_ratio": 0.769231,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 30% melee & ranged haste (Spell.dbc 807560 Effect[1] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + DieSides 1 = +30%, TargetA 56 TARGET_UNIT_CASTER_AREA_RAID). Uncast control reads 2200 ms MH / 2000 ms ranged on raid allies and 3300 ms MH on caster (Grovekeeper War Maul 2533); after real cast of 807560, raid ally5 and party ally read 1692.31 ms MH (ratio 0.769231, tol 0.002), ally5 reads 1538.46 ms ranged, and caster reads 2538.46 ms MH. Reference search 2026-11-27: see spell_haste_raid."
+    },
+    {
+      "spell": 807560,
+      "name": "Primal Awakening (ungrouped outsider at 5 yd receives no haste)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_haste",
+      "label_suffix": "outsider_no_haste",
+      "quote": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
+      "trigger_spell": 807560,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807560
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Non-vacuous positive witness: caster receives 807560 haste aura in treatment."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807560
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 807560 raid reach (TargetA 56 TARGET_UNIT_CASTER_AREA_RAID): ungrouped outsider at dy=5 yd receives aura 807560 = 0 while caster receives aura 807560 = 1 (positive witness arm) and void_on_cast_failure confirms 807560 cast succeeded. Reference search 2026-11-27: see spell_haste_raid."
+    },
+    {
+      "spell": 807560,
+      "name": "Primal Awakening (haste buff lasts 20 sec on ally)",
+      "kind": "metric_delta",
+      "variant": "haste_duration_20s",
+      "label_suffix": "haste_duration_20s",
+      "quote": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
+      "trigger_spell": 807560,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807560
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18800,
+          19800
+        ],
+        "expired": [
+          20200,
+          21200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 20000 ms (Spell.dbc 807560 DurationIndex 18 = 20000 ms). Uncast control reads aura 807560 = 0 on ally; after real cast of 807560, ally holds 807560 (1) at wait_ms 19200 (game_time [18800, 19800] ms, > 18000 ms = -10%) and loses it (0) at +1600 ms expiry (game_time [20200, 21200] ms, < 22000 ms = +10%). Reference search 2026-11-27: see spell_haste_raid."
+    },
+    {
+      "spell": 807560,
+      "name": "Primal Awakening (Worn Out 804457 lasts 300 sec on ally)",
+      "kind": "metric_delta",
+      "variant": "worn_out_duration_300s",
+      "label_suffix": "worn_out_duration_300s",
+      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+      "trigger_spell": 807560,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804457
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 288000,
+      "expiry_wait_ms": 24000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          280000,
+          296000
+        ],
+        "expired": [
+          304000,
+          320000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$804457d = 300000 ms (Spell.dbc 807560 Effect[2] TRIGGER_SPELL 804457 Worn Out, DurationIndex 5 = 300000 ms). Uncast control reads aura 804457 = 0 on ally; after real cast of 807560, ally holds 804457 (1) at wait_ms 288000 (game_time [280000, 296000] ms, > 270000 ms = -10%) and loses it (0) at +24000 ms expiry (game_time [304000, 320000] ms, < 330000 ms = +10%). Reference search 2026-11-27: see spell_haste_raid."
+    },
+    {
+      "spell": 807560,
+      "name": "Primal Awakening (Worn Out 804457 blocks similar raid haste 560567 Tempest's Call on ally)",
+      "kind": "metric_delta",
+      "variant": "worn_out_lockout",
+      "label_suffix": "worn_out_lockout",
+      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+      "trigger_spell": 560567,
+      "gate_spell": 807560,
+      "setup_casts": [
+        807560
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 21000,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "cast_speed_multiplier",
+            "fields": {},
+            "before_expected": 0.769231,
+            "expected": 1.0,
+            "tolerance": 0.0005,
+            "source": "Tempest's Call 560567 grants +30% spell haste (0.769231) without prior 807560 and leaves cast_speed_multiplier 1.0 when ally holds Worn Out 804457."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804457
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Ally holds Worn Out 804457 after Tempest's Call in control and from Primal Awakening in treatment."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560567
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 302000,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 807560 Effect[2] triggers 804457 Worn Out (300000 ms), matching ExcludeTargetAuraSpell=804457 on similar raid haste spell Tempest's Call 560567 (ExcludeCasterAuraSpell=0, 26% base mana, +30% haste). Control casts 560567 without prior 807560: ally receives 560567 (aura=1, cast_speed_multiplier 0.769231). After expire_ms 302000 lets control 804457 expire naturally, treatment casts real 807560 (setup_only_after), waits 21000 ms for 807560's 20s haste to expire while 804457 remains on ally, then casts 560567: ally is blocked (aura 560567=0, cast_speed_multiplier 1.0). Reference search 2026-11-27: see spell_haste_raid."
     }
   ],
   "player_observations": [],

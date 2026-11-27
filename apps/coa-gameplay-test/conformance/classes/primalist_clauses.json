@@ -544,18 +544,22 @@
       {
         "claim": "heals up to $301203i of them",
         "labels": [
-          "300744 effect_value #0"
+          "300744 behaviour_metric_delta cap_5_allies"
         ]
       },
       {
         "claim": "Passing through allies with Primal Rush now heals them for ${$301203m1+$301203ppl1+$AP*0.25+$SP*0.35}",
         "labels": [
-          "300744 effect_value 301203e0 #1"
+          "300744 behaviour_metric_delta heal_base",
+          "300744 behaviour_metric_delta heal_sp",
+          "300744 behaviour_metric_delta heal_ap"
         ]
       },
       {
         "claim": "and grants a stack of Running on Instinct.",
-        "labels": []
+        "labels": [
+          "300744 behaviour_metric_delta grant_stack"
+        ]
       }
     ]
   },
@@ -567,13 +571,15 @@
       {
         "claim": "Damage of Wildclaw and Seismic spells is increased by $s1%",
         "labels": [
-          "300744 effect_value 572029e0 #2"
+          "300744 behaviour_hit_ratio damage_wildclaw_5s",
+          "300744 behaviour_hit_ratio damage_spike_1s",
+          "300744 behaviour_hit_ratio damage_crash_dot_5s"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "300744 spell_duration 572029 #3"
+          "300744 behaviour_metric_delta duration_20s"
         ]
       }
     ]
@@ -582,7 +588,7 @@
     "spell": 300744,
     "clause": "stacking $u times.",
     "labels": [
-      "300744 max_stacks 572029 #4"
+      "300744 behaviour_metric_delta stack_cap_5"
     ],
     "kind": "claim"
   },
@@ -594,13 +600,13 @@
       {
         "claim": "Seismic Wave now increases the movement speed of affected allies by $300868s1%",
         "labels": [
-          "300867 effect_value 300868e0 #0"
+          "300867 behaviour_metric_delta speed_30"
         ]
       },
       {
         "claim": "for $300868d",
         "labels": [
-          "300867 spell_duration 300868 #1"
+          "300867 behaviour_metric_delta duration_4s"
         ]
       }
     ]
@@ -636,7 +642,8 @@
     "spell": 301306,
     "clause": "Your Protective Roar now also heals allies equal to $301307s1% of their missing health.",
     "labels": [
-      "301306 effect_value 301307e0 #0"
+      "301306 behaviour_metric_delta missing_health_20",
+      "301306 behaviour_metric_delta outsider_no_heal"
     ],
     "kind": "claim"
   },
@@ -2543,7 +2550,13 @@
   {
     "spell": 560305,
     "clause": "Your Spirit Charge and Primal Rush now cooldown faster.",
-    "labels": [],
+    "labels": [
+      "560305 behaviour_metric_delta primal_rush_cut",
+      "560305 behaviour_metric_delta primal_rush_cut_period",
+      "560305 cost_gate 504570 spirit_charge_cut without",
+      "560305 cost_gate 504570 spirit_charge_cut with",
+      "560305 cost_gate 504570 spirit_charge_cut beyond"
+    ],
     "kind": "claim"
   },
   {
@@ -4181,7 +4194,12 @@
       {
         "claim": "to reduce the cooldown of all Seismic spells by $/1000;681357s1 sec",
         "labels": [
-          "706138 effect_value 681357e0 #1"
+          "706138 cost_gate 582532 cdr_damage_spike without",
+          "706138 cost_gate 582532 cdr_damage_spike with",
+          "706138 cost_gate 582532 cdr_damage_spike beyond",
+          "706138 cost_gate 582532 cdr_damage_spike released",
+          "706138 behaviour_metric_delta cdr_heal_wave_ready",
+          "706138 behaviour_metric_delta cdr_heal_wave_held"
         ]
       }
     ]
@@ -4890,7 +4908,15 @@
     "spell": 707514,
     "clause": "Reduces the cooldown of your Seismic abilities by $/1000;s1 sec.",
     "labels": [
-      "707514 effect_value e0 #0"
+      "707514 cost_gate 572878 cdr_seismic_wave without",
+      "707514 cost_gate 572878 cdr_seismic_wave with",
+      "707514 cost_gate 572878 cdr_seismic_wave beyond",
+      "707514 cost_gate 681114 cdr_seismic_tremor without",
+      "707514 cost_gate 681114 cdr_seismic_tremor with",
+      "707514 cost_gate 681114 cdr_seismic_tremor beyond",
+      "707514 cost_gate 582532 cdr_seismic_spike without",
+      "707514 cost_gate 582532 cdr_seismic_spike with",
+      "707514 cost_gate 582532 cdr_seismic_spike beyond"
     ],
     "kind": "claim"
   },
@@ -5199,7 +5225,10 @@
     "spell": 504570,
     "clause": "Charge to an ally's aid, healing them for ${$m2+0+$BH*0.2+$AP*.2}",
     "labels": [
-      "504570 effect_value #1"
+      "504570 behaviour_metric_delta charge_displacement",
+      "504570 behaviour_metric_delta heal_base",
+      "504570 behaviour_metric_delta heal_bh",
+      "504570 behaviour_metric_delta heal_ap"
     ],
     "kind": "claim"
   },
@@ -5211,13 +5240,15 @@
       {
         "claim": "within $a3 yds of them",
         "labels": [
-          "504570 effect_radius e2 #0"
+          "504570 behaviour_metric_delta damage_radius_5yd"
         ]
       },
       {
         "claim": "and dealing ${$m3+0+$BH*0.2+$AP*.2} Nature damage to enemies",
         "labels": [
-          "504570 effect_value #2"
+          "504570 behaviour_metric_delta damage_base",
+          "504570 behaviour_metric_delta damage_sp",
+          "504570 behaviour_metric_delta damage_ap"
         ]
       }
     ]
@@ -5768,14 +5799,19 @@
   {
     "spell": 802888,
     "clause": "Spirit Charge and Primal Rush now summons 2 Spirits of Life that immediately cast a lesser Spirit Charge on the nearest ally,",
-    "labels": [],
+    "labels": [
+      "802888 behaviour_metric_delta primal_rush_summon_2",
+      "802888 behaviour_metric_delta spirit_charge_summon_2"
+    ],
     "kind": "claim"
   },
   {
     "spell": 802888,
     "clause": "healing them for ${$572830m2+$572830ppl2+$spn*.2+$AP*.2}",
     "labels": [
-      "802888 effect_value 572830e1 #0"
+      "802888 behaviour_metric_delta heal_base",
+      "802888 behaviour_metric_delta heal_sp",
+      "802888 behaviour_metric_delta heal_ap"
     ],
     "kind": "claim"
   },
@@ -5783,7 +5819,9 @@
     "spell": 802888,
     "clause": "and dealing ${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage to nearby enemies.",
     "labels": [
-      "802888 effect_value 572830e2 #1"
+      "802888 behaviour_metric_delta damage_base",
+      "802888 behaviour_metric_delta damage_sp",
+      "802888 behaviour_metric_delta damage_ap"
     ],
     "kind": "claim"
   },
@@ -6415,13 +6453,15 @@
       {
         "claim": "to up to $i allies",
         "labels": [
-          "572878 effect_value #0"
+          "572878 behaviour_metric_delta heal_cap_8"
         ]
       },
       {
         "claim": "Create a seismic wave of healing water around you, healing for ${$m1+0+$BH*.3+$AP*.28+$BH*.3} health",
         "labels": [
-          "572878 effect_value #2"
+          "572878 behaviour_metric_delta heal_base",
+          "572878 behaviour_metric_delta heal_bh",
+          "572878 behaviour_metric_delta heal_ap"
         ]
       }
     ]
@@ -6434,13 +6474,16 @@
       {
         "claim": "in a $a1 yd radius",
         "labels": [
-          "572878 effect_radius e0 #1"
+          "572878 behaviour_metric_delta damage_radius_25yd",
+          "572878 behaviour_metric_delta heal_radius_25yd"
         ]
       },
       {
         "claim": "and dealing ${$m2+0+$AP*0.28+$BH*.3} Nature damage to enemies",
         "labels": [
-          "572878 effect_value #3"
+          "572878 behaviour_metric_delta damage_base",
+          "572878 behaviour_metric_delta damage_sp",
+          "572878 behaviour_metric_delta damage_ap"
         ]
       }
     ]
@@ -6449,7 +6492,10 @@
     "spell": 572878,
     "clause": "@ext:Shares a cooldown with other Seismic spells.:ext@",
     "labels": [
-      "572878 effect_value #4"
+      "572878 behaviour_metric_delta shared_cd_blocks_spike",
+      "572878 behaviour_metric_delta shared_cd_ready_spike",
+      "572878 behaviour_metric_delta shared_cd_from_spike",
+      "572878 behaviour_metric_delta shared_cd_ready_wave"
     ],
     "kind": "claim"
   },
@@ -6769,14 +6815,20 @@
   {
     "spell": 806536,
     "clause": "Critical strikes with melee attacks now summon 1 Spirit of Life that immediately casts a lesser Spirit Charge on a nearby ally,",
-    "labels": [],
+    "labels": [
+      "806536 behaviour_metric_delta melee_crit_summon_1",
+      "806536 behaviour_metric_delta melee_auto_crit_summon_1",
+      "806536 behaviour_metric_delta non_crit_no_summon"
+    ],
     "kind": "claim"
   },
   {
     "spell": 806536,
     "clause": "healing them for ${$572830m2+$572830ppl2+$spn*.2+$AP*.2}",
     "labels": [
-      "806536 effect_value 572830e1 #0"
+      "806536 behaviour_metric_delta heal_base",
+      "806536 behaviour_metric_delta heal_sp",
+      "806536 behaviour_metric_delta heal_ap"
     ],
     "kind": "claim"
   },
@@ -6784,7 +6836,9 @@
     "spell": 806536,
     "clause": "and dealing ${$572830m3+$572830ppl3+$spn*.2+$AP*.2} Nature damage to nearby enemies.",
     "labels": [
-      "806536 effect_value 572830e2 #1"
+      "806536 behaviour_metric_delta damage_base",
+      "806536 behaviour_metric_delta damage_sp",
+      "806536 behaviour_metric_delta damage_ap"
     ],
     "kind": "claim"
   },
@@ -7016,7 +7070,9 @@
     "spell": 807558,
     "clause": "Striking an enemy with Seismic spells now deals an additional ${$807558m1*$<scalingbp>+$AP*0.08} Frost damage",
     "labels": [
-      "807558 effect_value e0 #0"
+      "807558 behaviour_metric_delta frost_damage_base",
+      "807558 behaviour_metric_delta frost_damage_wave",
+      "807558 behaviour_metric_delta frost_damage_ap"
     ],
     "kind": "claim"
   },
@@ -7024,7 +7080,7 @@
     "spell": 807558,
     "clause": "and reduces all resistances by ${-($803514m1+$803514ppl1)}",
     "labels": [
-      "807558 effect_value 803514e0 #1"
+      "807558 behaviour_metric_delta resist_reduction"
     ],
     "kind": "claim"
   },
@@ -7036,13 +7092,13 @@
       {
         "claim": "and increases their Magic damage taken by $803514s2%",
         "labels": [
-          "807558 effect_value 803514e1 #2"
+          "807558 behaviour_hit_ratio magic_damage_taken"
         ]
       },
       {
         "claim": "for $803514d",
         "labels": [
-          "807558 spell_duration 803514 #3"
+          "807558 behaviour_metric_delta debuff_duration"
         ]
       }
     ]
@@ -7055,19 +7111,22 @@
       {
         "claim": "Enrage all nearby allies, increasing their spell haste by $s1%",
         "labels": [
-          "807560 effect_value e0 #0",
-          "807560 aura_amount e0 #0"
+          "807560 behaviour_metric_delta spell_haste_raid",
+          "807560 behaviour_metric_delta outsider_no_haste"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "807560 aura_duration_ms #1"
+          "807560 behaviour_metric_delta haste_duration_20s"
         ]
       },
       {
         "claim": "increasing their melee and ranged haste by $s1%",
-        "labels": []
+        "labels": [
+          "807560 behaviour_metric_delta melee_ranged_haste_raid",
+          "807560 behaviour_metric_delta outsider_no_haste"
+        ]
       }
     ]
   },
@@ -7075,7 +7134,8 @@
     "spell": 807560,
     "clause": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
     "labels": [
-      "807560 spell_duration 804457 #2"
+      "807560 behaviour_metric_delta worn_out_duration_300s",
+      "807560 behaviour_metric_delta worn_out_lockout"
     ],
     "kind": "claim"
   },
