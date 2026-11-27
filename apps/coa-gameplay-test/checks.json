@@ -695,6 +695,15 @@
       "args": [
         "806368"
       ]
+    },
+    {
+      "script": "check_ranger_dagger_factor.py",
+      "scenarios": [
+        "ranger-assault-dagger-either-hand"
+      ],
+      "args": [
+        "assault"
+      ]
     }
   ]
 }
