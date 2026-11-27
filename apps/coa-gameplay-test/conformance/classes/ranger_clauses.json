@@ -636,9 +636,14 @@
     "spell": 520621,
     "clause": "stacking $u times.",
     "labels": [
-      "520621 max_stacks 520622 #2"
+      "520621 max_stacks 520622 #2",
+      "520621 behaviour_metric_delta stack_grant"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 59
   },
   {
     "spell": 520628,
@@ -927,9 +932,15 @@
     "spell": 524600,
     "clause": "causing allied players to deal ${$RAP*0.35} additional damage as Stormstrike Damage when they deal direct damage.",
     "labels": [
-      "524600 effect_value #1"
+      "524600 effect_value #1",
+      "524600 behaviour_metric_delta rider",
+      "524600 behaviour_metric_delta ally_rider"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 84
   },
   {
     "spell": 524600,
@@ -963,17 +974,27 @@
     "clause": "Critical strikes with Quick Shot or Falconstrike now reduce the cast time and cost of your next ability that consumes Advantage by $503647s1% for $503647d,",
     "labels": [
       "524831 effect_value 503647e0 #0",
-      "524831 spell_duration 503647 #1"
+      "524831 spell_duration 503647 #1",
+      "524831 behaviour_metric_delta crit_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 87
   },
   {
     "spell": 524831,
     "clause": "stacking $503647u times.",
     "labels": [
-      "524831 max_stacks 503647 #2"
+      "524831 max_stacks 503647 #2",
+      "524831 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 88
   },
   {
     "spell": 524864,
@@ -1051,9 +1072,14 @@
     "spell": 532261,
     "clause": "Increases your Physical and Nature damage dealt by $632512s1% for each War Falcon or Dragonhawk you have active.",
     "labels": [
-      "532261 effect_value 632512e0 #0"
+      "532261 effect_value 632512e0 #0",
+      "532261 behaviour_metric_delta one_dragonhawk"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 97
   },
   {
     "spell": 534605,
@@ -1469,9 +1495,16 @@
     "clause": "Slip into the shadows, entering an improved stealth mode, increases your movement speed by $570017s1% for $570017d, and applies Elude.",
     "labels": [
       "570015 effect_value 570017e0 #0",
-      "570015 spell_duration 570017 #1"
+      "570015 spell_duration 570017 #1",
+      "570015 behaviour_metric_delta speed_aura",
+      "570015 behaviour_cast_applies_aura duration",
+      "570015 behaviour_metric_delta elude"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 140
   },
   {
     "spell": 570737,
@@ -1553,9 +1586,17 @@
     "spell": 573043,
     "clause": "In addition, your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
     "labels": [
-      "573043 effect_value e1 #1"
+      "573043 effect_value e1 #1",
+      "573043 behaviour_metric_delta beast_crit",
+      "573043 behaviour_metric_delta undead_crit",
+      "573043 behaviour_metric_delta dragonkin_crit",
+      "573043 behaviour_metric_delta mechanical_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 148
   },
   {
     "spell": 573044,
@@ -1690,9 +1731,17 @@
     "spell": 573069,
     "clause": "In addition, your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
     "labels": [
-      "573069 effect_value e1 #1"
+      "573069 effect_value e1 #1",
+      "573069 behaviour_metric_delta beast_crit",
+      "573069 behaviour_metric_delta undead_crit",
+      "573069 behaviour_metric_delta dragonkin_crit",
+      "573069 behaviour_metric_delta mechanical_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 162
   },
   {
     "spell": 573074,
@@ -1978,8 +2027,15 @@
   {
     "spell": 704320,
     "clause": "Entering Elude generates 1 stack of Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704320 behaviour_metric_delta tick_stack",
+      "704320 behaviour_metric_delta two_ticks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 187
   },
   {
     "spell": 704320,
@@ -1987,9 +2043,14 @@
     "labels": [
       "704320 effect_value 704321e1 #0",
       "704320 aura_amplitude_ms #1",
-      "704320 spell_duration 704321 #2"
+      "704320 spell_duration 704321 #2",
+      "704320 behaviour_metric_delta focus_tick"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 188
   },
   {
     "spell": 705026,
@@ -2268,9 +2329,16 @@
     "spell": 705068,
     "clause": "Removes the Focus cost of Falcon's Call, allows it to strike $s3 additional targets,",
     "labels": [
-      "705068 effect_value e2 #0"
+      "705068 effect_value e2 #0",
+      "705068 cost_gate 804715 falcons_call without",
+      "705068 cost_gate 804715 falcons_call with",
+      "705068 cap behaviour_fixed_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 216
   },
   {
     "spell": 705068,
@@ -2390,9 +2458,14 @@
     "spell": 705076,
     "clause": "Increases the duration of War Falcons by $/1000;s1 sec.",
     "labels": [
-      "705076 effect_value e0 #0"
+      "705076 effect_value e0 #0",
+      "705076 behaviour_metric_delta falcon_remaining"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 228
   },
   {
     "spell": 705085,
@@ -3281,9 +3354,14 @@
     "spell": 800359,
     "clause": "Duration increased by $/1000;704337S1 sec per stack of Advantage.",
     "labels": [
-      "800359 effect_value 704337e0 #2"
+      "800359 effect_value 704337e0 #2",
+      "800359 behaviour_cast_applies_aura stack_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 311
   },
   {
     "spell": 802397,
@@ -3534,9 +3612,14 @@
     "spell": 501721,
     "clause": "Aim for the skull, dealing ${$m1+0+$RAP*0.25+$AP*.1} Physical damage.",
     "labels": [
-      "501721 effect_value e0 #0"
+      "501721 effect_value e0 #0",
+      "501721 behaviour_hit_ratio rap_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 337
   },
   {
     "spell": 501721,
@@ -3835,9 +3918,14 @@
     "spell": 806924,
     "clause": "Set up a powerful magical arrow and then shoot it, dealing ${$m1+$RAP*0.2} Nature damage to the target, increased for each stack of Advantage.",
     "labels": [
-      "806924 effect_value e0 #0"
+      "806924 effect_value e0 #0",
+      "806924 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 367
   },
   {
     "spell": 806924,
@@ -3879,17 +3967,27 @@
     "clause": "Fire a crippling shot at an enemy slowing movement speed by $s3%",
     "labels": [
       "804725 effect_value e2 #0",
-      "804725 aura_amount e2 #0"
+      "804725 aura_amount e2 #0",
+      "804725 behaviour_metric_delta slow"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 372
   },
   {
     "spell": 804725,
     "clause": "and knocking them off their mounts, making them unable to mount again for $d.",
     "labels": [
-      "804725 aura_duration_ms #1"
+      "804725 aura_duration_ms #1",
+      "804725 behaviour_cast_applies_aura duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 373
   },
   {
     "spell": 804939,
@@ -4247,9 +4345,14 @@
     "clause": "Damage dealt by Snapseed now reduces the enemy's chance to hit by $807553s1% for $807553d.",
     "labels": [
       "807459 effect_value 807553e0 #0",
-      "807459 spell_duration 807553 #1"
+      "807459 spell_duration 807553 #1",
+      "807459 behaviour_metric_delta snapseed_debuff"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 411
   },
   {
     "spell": 807493,
