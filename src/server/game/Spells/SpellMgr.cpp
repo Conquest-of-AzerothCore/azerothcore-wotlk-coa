@@ -832,8 +832,13 @@ void SpellMgr::GetSetOfSpellsInSpellGroup(SpellGroup group_id, std::set<uint32>&
 
 bool SpellMgr::IsEffectInSameEffectStackGroup(SpellInfo const* spellInfo, uint8 effectIndex, SpellGroup group) const
 {
-    // CoA raid groups must not swallow a talent's separate personal effect.
-    return (group < 2000180 || group > 2000184 || spellInfo->Effects[effectIndex].IsAreaAuraEffect()) &&
+    // CoA raid groups must not swallow a talent's separate personal effect. A raid-wide effect is an area aura or
+    // an aura applied to the caster's party or raid area (Horn of Alacrity).
+    SpellEffectInfo const& effect = spellInfo->Effects[effectIndex];
+    bool const raidWide = effect.IsAreaAuraEffect() || (effect.Effect == SPELL_EFFECT_APPLY_AURA &&
+        (effect.TargetA.GetTarget() == TARGET_UNIT_CASTER_AREA_RAID ||
+            effect.TargetA.GetTarget() == TARGET_UNIT_CASTER_AREA_PARTY));
+    return (group < 2000180 || group > 2000184 || raidWide) &&
         IsSpellMemberOfSpellGroup(spellInfo->GetFirstRankSpell()->Id, group);
 }
 
