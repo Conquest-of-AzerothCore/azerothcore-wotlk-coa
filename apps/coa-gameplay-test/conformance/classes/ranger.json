@@ -11284,6 +11284,92 @@
         "source": "Skullpiercer 501721 is a single-target ranged shot (no chain, no radius) cast at the stream's own dummy by id; the Advantage fixture and the Advantage increment 524659 are auras and casts on the caster itself, and Rub It In acts only on the owner (HandleRangerAdvantageSpent reads the casting player)."
       },
       "observe_source": "Rub It In 705085 Effect[0] BasePoints 19 + 1 = 20 (the tooltip's 20%); HandleRangerAdvantageSpent (AscensionClassMechanics.cpp:955-962) rolls roll_chance_i(20) once per Advantage stack spent and each success calls AddRangerAdvantage, a triggered cast of Advantage Increment 524659. A forced_roll mutant does not reach that roll, so the rate is measured: one cycle holds Advantage at one stack, casts Skullpiercer at the stream's dummy (the trial is that cast, spending one stack) and counts the casts of 524659 (the event). Control: the talent unlearned for two cycles per stream and part: no refund may appear."
+    },
+    {
+      "spell": 560701,
+      "name": "Elven Tactics (Advantage kept by Skullpiercer)",
+      "kind": "aura_keep_rate",
+      "variant": "keep_rate",
+      "label_suffix": "keep_rate",
+      "quote": "You now have a $s1% chance to not consume Advantage on cast.",
+      "aura": 804329,
+      "aura_stacks": 1,
+      "consumer": 501721,
+      "control_spell": 572732,
+      "chance_pct": 20,
+      "trials": 300,
+      "control_trials": 4,
+      "learn": [
+        560701
+      ],
+      "parts": 50,
+      "observe_source": "AscensionClassMechanics.cpp:1479-1499: a completed Advantage consumer (CasterAuraSpell 804329; Skullpiercer 501721) rolls ApplySpellMod(582770, SPELLMOD_CHANCE_OF_SUCCESS) from 100 and casts Advantage Decrement 520618 only when roll_chance_f succeeds; Elven Tactics 560701 Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (MiscValue 18) BasePoints -21 + 1 = -20 on mask word 2 32768 (582770), so 80% consume and 20% keep. Advantage 804329 is set at one stack by harness set_aura before every cast (a precondition fixture) and read after it; a failed cast is no trial. Control: Quick Shot 572732 (a generator outside the consumer) keeps it every time. 560701 learned for real in both arms. Sizing: 50 parts of 300 casts (15000, the band needs 10618)."
+    },
+    {
+      "spell": 680470,
+      "kind": "flat_chance_rate",
+      "variant": "refund_rate",
+      "label_suffix": "refund_rate",
+      "name": "Sniper's Focus (each Advantage stack spent refunds 20 Focus 20% of the time)",
+      "quote": "Consuming Advantage now has a $803401s1% chance per Advantage spent to refund $807318s1 Focus.",
+      "chance_pct": 20,
+      "trigger_spell": 501721,
+      "trigger_target": "dummy",
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "attempt_auras": [
+        {
+          "spell": 804329,
+          "stacks": 1,
+          "source": "Advantage 804329 held at exactly one stack before each cast (a precondition fixture, not the claim): a Skullpiercer spends every stack the caster holds (HandleRangerAdvantageSpent, AscensionClassMechanics.cpp:955-962), so one stack is one 20% roll; Skullpiercer's CasterAuraSpell is Advantage, which the Ranger would otherwise build with Quick Shots between casts"
+        }
+      ],
+      "cast_wait_ms": 2000,
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 501721
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 807318
+      },
+      "cycles": 450,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Skullpiercer 501721 is a single-target ranged shot (no chain, no radius) cast at the stream's own dummy by id; the Advantage fixture and the Advantage increment 524659 are auras and casts on the caster itself, and Rub It In acts only on the owner (HandleRangerAdvantageSpent reads the casting player)."
+      },
+      "observe_source": "Sniper's Focus 680470 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL naming Sniper's Focus 807318 (Effect[0] SPELL_EFFECT_ENERGIZE Focus, BasePoints 19 + 1 = 20, $807318s1); HandleRangerAdvantageSpent (AscensionClassMechanics.cpp:976-990) rolls roll_chance_i(RANGER_ADVANTAGE_REFUND_CHANCE = 20) once per Advantage stack spent and each success casts 807318 on the caster (triggered). A forced_roll mutant does not reach that roll, so the rate is measured with the flat_chance_rate shape of Rub It In 705085 (claim 229): Advantage held at exactly one stack, Skullpiercer 501721 at the stream's dummy spends it (one 20% roll), the event is the cast of 807318. Control: the talent unlearned for two cycles per stream and part: no refund may appear. The refunded amount (20) is the data label effect_value 807318e0."
+    },
+    {
+      "spell": 706277,
+      "name": "Outlaw (Footpad's Adaptation: ally Strength +12 -> +14)",
+      "kind": "effectiveness_delta",
+      "variant": "adaptation_effectiveness",
+      "label_suffix": "adaptation_effectiveness",
+      "quote": "Increases the effectiveness of your Adaptations by $s1%.",
+      "trigger_spell": 523493,
+      "gate_spell": 706277,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 12,
+      "expected": 14,
+      "expected_gain": 2,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Outlaw 706277 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 19 + 1 = +20 ($s1%) on mask word 2 512 = SpellFamilyFlags[2] 512 of Footpad's Adaptation 523493 (Effect[1] aura 29 MOD_STAT all primary attributes, BasePoints 11 + 1 = +12, $s2). A real Footpad's Adaptation is cast on a grouped ally in both phases, Outlaw learned between them: the ally's Strength gain over its value before the first cast is 12 without Outlaw and floor(12 x 1.2) = 14 with it (engine integer percent modifier, tolerance 0.5)."
     }
   ],
   "player_observations": [],
