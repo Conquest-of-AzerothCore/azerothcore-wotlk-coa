@@ -1869,6 +1869,107 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Battle Screech 706399 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints 164 + 1 = +165 ($s1), TARGET_UNIT_CASTER_AREA_RAID (the ally_ap entry reads +165 alone). Flourishing Growth 807334 is another party and raid attack or spell power buff of the same shape (Effect[0] aura 344, BasePoints 164 + 1 = +165, no power cost, 10 s cooldown, tooltip 'Does not stack with similar effects.'); one real cast of it at the caster is made in both phases (setup, the before phase's only cast), so the caster's attack power reads 291 + 165 = 456 before; one real Battle Screech is then cast in the after phase only: with the amounts equal the gain must be 0, a stacked reading gains 165."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (Instinct restores 40 extra Focus)",
+      "kind": "metric_delta",
+      "variant": "focus",
+      "label_suffix": "focus",
+      "quote": "Casting Instinct now also restores $s1 extra Focus",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "before_expected": 40,
+      "expected": 80,
+      "expected_gain": 40,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707319 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 3 (SPELLMOD_EFFECT1), BasePoints 39 + 1 = +40 ($s1) on Instinct 801434, whose Effect[0] energizes 40 Focus. The caster's Focus is set to 0 before each cast (regeneration off); one real Instinct before the passive is learned (40, the control) and one after the learn (80): gain 40."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (Instinct grants 10% more of Agility as melee attack power)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Instinct now grants you an additional $s2% of your Agility as melee attack power.",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 343,
+      "expected": 356,
+      "expected_gain": 13,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "observe_source": "707319 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 9 + 1 = +10 ($s2) on Instinct 801434, whose Effect[1] aura 268 gives 40% of Agility as attack power (the Instinct attack_power entry: 291 + 52 = 343). Reference Agility 130: one second after one real Instinct before the passive is learned (343) and after it is learned (the 15 s Instinct aura expired in between, expire_ms 16000): 291 + 0.50 x 130 = 356, gain 13 within 1."
+    },
+    {
+      "spell": 706748,
+      "name": "'Tactical' Advantage (damage dealt to a target after Knockout, 15%)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "knockout",
+      "label_suffix": "knockout",
+      "quote": "Knockout and Bushwhack now increases your damage dealt against the target by $706749s1%",
+      "expected": 1.15,
+      "observe_spell": 561186,
+      "cast_power": 100,
+      "target_entry": 6,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 801435,
+            "target": "dummy",
+            "power": 100
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 801435,
+            "target": "dummy",
+            "power": 100
+          }
+        ],
+        "learn": [
+          706748
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "fixture": {
+        "attack_power": 10000
+      },
+      "expected_source": "706748 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 706749 (Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, MiscValue 127, BasePoints 14 + 1 = +15% ($706749s1)). Every trial casts Knockout 801435 at the Kobold Vermin 6 dummy (the Brand of the Unworthy fixture, which accepts the stun) and then Quills 561186, whose hit breaks the stun and takes the +15% when 706748 is learned (treatment) and not otherwise (control): expected mean ratio 1.15 (stated bonus +15%, band 2 points). Advantage 804329 is the Quills cast gate in both arms; attack power +10000 is a precondition fixture so that the weapon die is small against the hit (Quills 65 + 1..30 plus 0.3 x AP); armor and the class aura 887009 cancel. Non-critical hits of Quills."
     }
   ],
   "player_observations": [],
