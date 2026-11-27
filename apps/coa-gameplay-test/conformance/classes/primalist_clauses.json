@@ -9,13 +9,17 @@
   {
     "spell": 92148,
     "clause": "You may now tame beasts in Azeroth to aid you as a companion.",
-    "labels": [],
+    "labels": [
+      "92148 behaviour_metric_delta tame_beast"
+    ],
     "kind": "claim"
   },
   {
     "spell": 92148,
     "clause": "@ext::ext@",
-    "labels": [],
+    "labels": [
+      "92148 behaviour_metric_delta harness_20s"
+    ],
     "kind": "claim"
   },
   {
@@ -873,18 +877,24 @@
       },
       {
         "claim": "Command your pet to dash forward a short distance towards your target,",
-        "labels": []
+        "labels": [
+          "500764 behaviour_metric_delta pet_dash"
+        ]
       },
       {
         "claim": "interrupting spellcasting",
-        "labels": []
+        "labels": [
+          "500764 behaviour_metric_delta interrupt_cast"
+        ]
       }
     ]
   },
   {
     "spell": 500860,
     "clause": "Revives your animal spirit pet, recalling them back to this world.",
-    "labels": [],
+    "labels": [
+      "500860 behaviour_metric_delta revive"
+    ],
     "kind": "claim"
   },
   {
@@ -984,13 +994,13 @@
       {
         "claim": "Command your pet to shred up to $i enemies",
         "labels": [
-          "502732 effect_value #0"
+          "502732 behaviour_metric_delta target_cap_5"
         ]
       },
       {
         "claim": "within $504684a1 yds",
         "labels": [
-          "502732 effect_radius 504684e0 #1"
+          "502732 behaviour_metric_delta radius_8yd"
         ]
       }
     ]
@@ -1003,13 +1013,14 @@
       {
         "claim": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage",
         "labels": [
-          "502732 effect_value 504684e0 #2"
+          "502732 behaviour_metric_delta bleed_base",
+          "502732 behaviour_metric_delta bleed_ap"
         ]
       },
       {
         "claim": "over $504684d",
         "labels": [
-          "502732 spell_duration 504684 #3"
+          "502732 behaviour_metric_delta bleed_duration_21s"
         ]
       }
     ]
@@ -1643,7 +1654,7 @@
   },
   {
     "spell": 504446,
-    "clause": "With every strike, the Earthmother\u2019s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+    "clause": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
     "labels": [
       "504446 effect_value e0 #0"
     ],
@@ -2059,7 +2070,9 @@
       },
       {
         "claim": "two-handed weapons grant Primal Might.",
-        "labels": []
+        "labels": [
+          "537218 behaviour_metric_delta primal_might_grant"
+        ]
       }
     ]
   },
@@ -2148,7 +2161,7 @@
     "spell": 537218,
     "clause": "While wielding a two-handed weapon, your attack power is increased by $s1%,",
     "labels": [
-      "537218 effect_value 704098e0 #3"
+      "537218 behaviour_metric_delta primal_might_ap"
     ],
     "kind": "claim",
     "text_source": {
@@ -2180,13 +2193,13 @@
       {
         "claim": "you generate $/10;s3 Rage",
         "labels": [
-          "537218 effect_value 704098e2 #4"
+          "537218 behaviour_metric_delta primal_might_rage"
         ]
       },
       {
         "claim": "every $t3 sec",
         "labels": [
-          "537218 aura_amplitude_ms #5"
+          "537218 behaviour_metric_delta primal_might_rage_period"
         ]
       }
     ]
@@ -2195,7 +2208,7 @@
     "spell": 537218,
     "clause": "and the damage you deal with Wildclaw is increased by $563262s1%.",
     "labels": [
-      "537218 effect_value 563262e0 #6"
+      "537218 behaviour_metric_delta primal_might_wildclaw"
     ],
     "kind": "claim",
     "text_source": {
@@ -2878,13 +2891,13 @@
       {
         "claim": "Heal your pet for $o1 health",
         "labels": [
-          "570335 effect_value #0"
+          "570335 behaviour_metric_delta heal_total"
         ]
       },
       {
         "claim": "over $d",
         "labels": [
-          "570335 aura_duration_ms #1"
+          "570335 behaviour_metric_delta duration_15s"
         ]
       }
     ]
@@ -3113,13 +3126,17 @@
   {
     "spell": 574302,
     "clause": "Summon your animal spirit to you.",
-    "labels": [],
+    "labels": [
+      "574302 behaviour_metric_delta call"
+    ],
     "kind": "claim"
   },
   {
     "spell": 574303,
     "clause": "Dismiss your animal spirit.",
-    "labels": [],
+    "labels": [
+      "574303 behaviour_metric_delta dismiss"
+    ],
     "kind": "claim"
   },
   {
@@ -4774,13 +4791,17 @@
   {
     "spell": 706494,
     "clause": "2 Charges,",
-    "labels": [],
+    "labels": [
+      "706494 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
     "spell": 706494,
     "clause": "10 sec recharge",
-    "labels": [],
+    "labels": [
+      "706494 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
@@ -4791,18 +4812,20 @@
       {
         "claim": "dealing $s2% Weapon Damage",
         "labels": [
-          "706494 effect_value e1 #0"
+          "706494 behaviour_metric_delta weapon_damage_ap"
         ]
       },
       {
         "claim": "plus ${$m1+0}",
         "labels": [
-          "706494 effect_value e0 #1"
+          "706494 behaviour_metric_delta flat_bonus_base"
         ]
       },
       {
         "claim": "You and your pet rush towards an enemy",
-        "labels": []
+        "labels": [
+          "706494 behaviour_metric_delta rush"
+        ]
       }
     ]
   },
@@ -4893,13 +4916,13 @@
       {
         "claim": "Casting Primal Shred now empowers your pet, causing its auto attacks to strike up to $707369s1 nearby enemies",
         "labels": [
-          "707367 effect_value 707369e0 #0"
+          "707367 behaviour_metric_delta cleave_4_enemies"
         ]
       },
       {
         "claim": "for $707369d",
         "labels": [
-          "707367 spell_duration 707369 #1"
+          "707367 behaviour_metric_delta duration_21s"
         ]
       }
     ]

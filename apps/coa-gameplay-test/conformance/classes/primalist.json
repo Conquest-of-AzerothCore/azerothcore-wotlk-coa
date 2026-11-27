@@ -31542,7 +31542,7 @@
     },
     {
       "spell": 572878,
-      "name": "Seismic Wave (Nature damage 25 yd radius edge \u2014 tooltip $a1 vs DBC e1 10 yd)",
+      "name": "Seismic Wave (Nature damage 25 yd radius edge — tooltip $a1 vs DBC e1 10 yd)",
       "kind": "radius_edge",
       "variant": "damage_radius_25yd",
       "label_suffix": "damage_radius_25yd",
@@ -31822,7 +31822,7 @@
     },
     {
       "spell": 706138,
-      "name": "Earth's Guidance (Seismic Wave effective heal cuts Seismic cooldown by 1s \u2014 ready at 7.08s)",
+      "name": "Earth's Guidance (Seismic Wave effective heal cuts Seismic cooldown by 1s — ready at 7.08s)",
       "kind": "metric_delta",
       "variant": "cdr_heal_wave_ready",
       "label_suffix": "cdr_heal_wave_ready",
@@ -31875,7 +31875,7 @@
     },
     {
       "spell": 706138,
-      "name": "Earth's Guidance (Seismic Wave effective heal still on cooldown at 6.92s \u2014 excludes +10% cut)",
+      "name": "Earth's Guidance (Seismic Wave effective heal still on cooldown at 6.92s — excludes +10% cut)",
       "kind": "metric_delta",
       "variant": "cdr_heal_wave_held",
       "label_suffix": "cdr_heal_wave_held",
@@ -31973,7 +31973,7 @@
     },
     {
       "spell": 802888,
-      "name": "Eternally Chosen (Primal Rush summons 2 Spirits of Life that both heal a party ally \u2014 reproduces Spirit-2 self-twin targeting defect)",
+      "name": "Eternally Chosen (Primal Rush summons 2 Spirits of Life that both heal a party ally — reproduces Spirit-2 self-twin targeting defect)",
       "kind": "metric_delta",
       "variant": "primal_rush_summon_2",
       "label_suffix": "primal_rush_summon_2",
@@ -32081,7 +32081,7 @@
     },
     {
       "spell": 802888,
-      "name": "Eternally Chosen (Spirit Charge summons 2 Spirits of Life that both heal a party ally \u2014 reproduces Spirit-2 self-twin targeting defect)",
+      "name": "Eternally Chosen (Spirit Charge summons 2 Spirits of Life that both heal a party ally — reproduces Spirit-2 self-twin targeting defect)",
       "kind": "metric_delta",
       "variant": "spirit_charge_summon_2",
       "label_suffix": "spirit_charge_summon_2",
@@ -32331,7 +32331,7 @@
     },
     {
       "spell": 802888,
-      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge base Nature damage: 728 under -15% tuning \u2014 reproduces 1-hit Spirit-2 defect)",
+      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge base Nature damage: 728 under -15% tuning — reproduces 1-hit Spirit-2 defect)",
       "kind": "metric_delta",
       "variant": "damage_base",
       "label_suffix": "damage_base",
@@ -32398,7 +32398,7 @@
     },
     {
       "spell": 802888,
-      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge Nature SP scaling 0.2: 1408 under -15% tuning \u2014 reproduces 1-hit Spirit-2 defect)",
+      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge Nature SP scaling 0.2: 1408 under -15% tuning — reproduces 1-hit Spirit-2 defect)",
       "kind": "metric_delta",
       "variant": "damage_sp",
       "label_suffix": "damage_sp",
@@ -32469,7 +32469,7 @@
     },
     {
       "spell": 802888,
-      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge AP scaling 0.2: 1408 under -15% tuning \u2014 reproduces 1-hit Spirit-2 defect)",
+      "name": "Eternally Chosen (2 Spirits Lesser Spirit Charge AP scaling 0.2: 1408 under -15% tuning — reproduces 1-hit Spirit-2 defect)",
       "kind": "metric_delta",
       "variant": "damage_ap",
       "label_suffix": "damage_ap",
@@ -33714,6 +33714,1269 @@
       "expire_ms": 302000,
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 807560 Effect[2] triggers 804457 Worn Out (300000 ms), matching ExcludeTargetAuraSpell=804457 on similar raid haste spell Tempest's Call 560567 (ExcludeCasterAuraSpell=0, 26% base mana, +30% haste). Control casts 560567 without prior 807560: ally receives 560567 (aura=1, cast_speed_multiplier 0.769231). After expire_ms 302000 lets control 804457 expire naturally, treatment casts real 807560 (setup_only_after), waits 21000 ms for 807560's 20s haste to expire while 804457 remains on ally, then casts 560567: ally is blocked (aura 560567=0, cast_speed_multiplier 1.0). Reference search 2026-11-27: see spell_haste_raid."
+    },
+    {
+      "spell": 92148,
+      "name": "Spirit Beast Master (92148 enables taming beast 1188 via 574301)",
+      "kind": "metric_delta",
+      "variant": "tame_beast",
+      "label_suffix": "tame_beast",
+      "quote": "You may now tame beasts in Azeroth to aid you as a companion.",
+      "trigger_spell": 574301,
+      "gate_spell": 92148,
+      "target": "dummy",
+      "target_entry": 1188,
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "specialization": 59,
+      "unlearn_after_specialization": [
+        92148
+      ],
+      "cast_power": 2000,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1188,
+      "tolerance": 0,
+      "wait_ms": 21500,
+      "expire_ms": 500,
+      "observe_source": "92148 Spirit Beast Master (Wildwalker level-10 specialization passive; AscensionCompat.cpp:11852-11857 IsAscensionPrimalistTameEligible requires HasSpell(92148) && spec == 59 && level >= 10; AscensionTaughtAbilityData.h:37-43 teaches Harness Animal Spirit 574301 on learning 92148). Switches to spec 59 and unlearns auto-granted 92148 before the control phase: attempting 574301 on tameable Grizzled Black Bear 1188 (creature_template 1188, level 60 <= 60) fails without 92148 (pet_entry = 0). Learning 92148 between phases enables 574301; channeling 574301 for 20 s tames 1188 (pet_entry = 1188 at wait_ms 21500). coa-history: 92148/574301 have 0 events (passive/out-of-combat tame); bindmysoul and coabuildhub 92148 match verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 92148,
+      "name": "Spirit Beast Master (Harness Animal Spirit 574301 tames at 20 sec, excluding +-10%)",
+      "kind": "metric_delta",
+      "variant": "harness_20s",
+      "label_suffix": "harness_20s",
+      "quote": "@ext:@s:574301:0@:ext@",
+      "trigger_spell": 574301,
+      "gate_spell": 92148,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "target_entry": 1188,
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "after_expiry_expected": 1188,
+      "tolerance": 0,
+      "wait_ms": 18500,
+      "expiry_wait_ms": 2500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18100,
+          19500
+        ],
+        "expired": [
+          20200,
+          21800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Raw Spell.dbc 92148 line '@ext:@s:574301:0@:ext@' (stripped to '@ext::ext@' in ledger) pulls in Harness Animal Spirit 574301: 'Begin harnessing an animal spirit, after 20 sec you successfully tame the animal spirit.' (Spell.dbc 574301 DurationIndex 18 = 20000 ms, Effect[1] aura 23 triggers 574304 Tame Beast, ApplyAscensionPrimalistSpiritBeastContract AscensionPrimalistSpiritBeast.cpp:204-207 sets Effect[1].Amplitude = 20000 ms). Uncast control reads pet_entry = 0. After casting 574301 at tameable beast 1188 (cast_power 2000 for 48% base mana), pet_entry still reads 0 at wait_ms 18500 (game_time.after [18100, 19500] ms, strictly > 18000 ms = -10%) and reads 1188 at +2500 ms (game_time.expired [20200, 21800] ms, strictly < 22000 ms = +10%), bracketing 20000 ms cleanly on both sides. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 574302,
+      "name": "Call Animal Spirit (summons dismissed tamed pet 1188)",
+      "kind": "metric_delta",
+      "variant": "call",
+      "label_suffix": "call",
+      "quote": "Summon your animal spirit to you.",
+      "trigger_spell": 574302,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tamed_pet": {
+        "initial_state": "dismissed"
+      },
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1188,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 574302 Call Animal Spirit: instant, 0 cost, Effect[0] 56 SPELL_EFFECT_SUMMON_PET, TargetA 32 TARGET_DEST_CASTER_SUMMON (SpellEffects.cpp:4271 EffectSummonPet; AscensionTamingData.h:105). tamed_pet tames beast 1188 in spec 59 then dismisses it via 574303 (verified pet_entry == 0 precondition). Uncast control reads pet_entry = 0; after real cast of 574302, pet_entry = 1188 (tol 0). coa-history 574302: 62 SPELL_CAST_SUCCESS across 13 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 574303,
+      "name": "Dismiss Animal Spirit (dismisses active tamed pet 1188)",
+      "kind": "metric_delta",
+      "variant": "dismiss",
+      "label_suffix": "dismiss",
+      "quote": "Dismiss your animal spirit.",
+      "trigger_spell": 574303,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tamed_pet": {},
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 1188,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 574303 Dismiss Animal Spirit: CastingTimeIndex 19 = 2500 ms cast, 0 cost, Effect[1] 102 SPELL_EFFECT_DISMISS_PET TargetA 5 TARGET_UNIT_PET, Effect[2] 64 triggers 47531 (SpellEffects.cpp:5640 EffectDismissPet; AscensionTamingData.h:105). tamed_pet tames beast 1188 in spec 59 (verified pet_entry == 1188). Uncast control reads pet_entry = 1188; after real cast of 574303 + 3500 ms wait (2500 ms cast + 1000 ms margin), pet_entry = 0 (tol 0). coa-history 574303: 5 SPELL_CAST_START across 4 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 500860,
+      "name": "Recall Animal Spirit (revives dead tamed pet 1188)",
+      "kind": "metric_delta",
+      "variant": "revive",
+      "label_suffix": "revive",
+      "quote": "Revives your animal spirit pet, recalling them back to this world.",
+      "trigger_spell": 500860,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "tamed_pet": {
+        "initial_state": "dead"
+      },
+      "metric": "pet_health",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 500860 Recall Animal Spirit: CastingTimeIndex 170 = 8000 ms cast, ManaCostPercentage 80 (cast_power 2000), Effect[0] 109 SPELL_EFFECT_RESURRECT_PET BasePoints 14 + DieSides 1 = 15% max health (SpellEffects.cpp:6324-6364 EffectResurrectPet revives dead pet to CountPctFromMaxHealth(15) beside owner). tamed_pet tames beast 1188 in spec 59 then kills it via pet death fixture (verified pet_health == 0). Uncast control reads pet_health = 0; after real cast of 500860 + 9500 ms wait (8000 ms cast + 1500 ms margin), pet_health >= 1 (revived alive). coa-history 500860: 4 casts / 4 applied / 4 removed across 4 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 570335,
+      "name": "Mend Animal Spirit (heals pet for 880 health over 5 ticks)",
+      "kind": "metric_delta",
+      "variant": "heal_total",
+      "label_suffix": "heal_total",
+      "quote": "Heal your pet for $o1 health over $d.",
+      "trigger_spell": 570335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tamed_pet": {
+        "pet_health": [
+          100,
+          10000
+        ],
+        "target_pet": true
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 570335,
+              "target": "caster",
+              "target_pet": true
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "Spell.dbc 570335 DurationIndex 8 (15000 ms) / EffectAmplitude 3000 ms = 5 periodic heal ticks."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_effective_heal_total",
+            "fields": {
+              "spell": 570335,
+              "target": "caster",
+              "target_pet": true
+            },
+            "before_expected": 0,
+            "expected": 880,
+            "tolerance": 0,
+            "source": "Damaged pet (100/10000 HP) receives all 880 effective healing without overheal."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 570335,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "expected": 880,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$o1 = 880 (Spell.dbc 570335 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, BasePoints 25 + DieSides 1 = 26, RealPointsPerLevel 3.0, BaseLevel 10, MaxLevel 0, SkillLineAbility line 110 -> at level 60: 26 + 3.0 * (60 - 10) = 176 per tick; EffectAmplitude 3000 ms over DurationIndex 8 = 15000 ms -> 5 * 176 = 880; ManaCostPercentage 15, cast_power 2000; 887019 Effect[2] healing mod = 0%, ref SP = 0). Precondition aura 984954 (-1000% spell crit on caster) prevents heal crits; pet_health [100, 10000] prevents overheal. Uncast control reads 0; after real cast of 570335 on pet (target_pet: true) and 16000 ms wait, reads spell_heal_total = 880, spell_effective_heal_total = 880, and spell_heal_count = 5 (tol 0, excludes 0 and 1760). coa-history 570335: 6 casts / 22 SPELL_PERIODIC_HEAL across 4 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 570335,
+      "name": "Mend Animal Spirit (HoT lasts 15 sec on pet)",
+      "kind": "metric_delta",
+      "variant": "duration_15s",
+      "label_suffix": "duration_15s",
+      "quote": "Heal your pet for $o1 health over $d.",
+      "trigger_spell": 570335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "tamed_pet": {
+        "pet_health": [
+          100,
+          10000
+        ],
+        "target_pet": true
+      },
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 570335
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13800,
+          14800
+        ],
+        "expired": [
+          15200,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 15000 ms (Spell.dbc 570335 DurationIndex 8 = 15000 ms). Uncast control reads pet_aura_stacks(570335) = 0; after real cast of 570335 on pet (target_pet: true), pet holds 570335 (1) at wait_ms 14200 (game_time.after [13800, 14800] ms, strictly > 13500 ms = -10%) and loses it (0) at +1600 ms (game_time.expired [15200, 16200] ms, strictly < 16500 ms = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 500764,
+      "name": "Throat Clamp (pet dashes forward towards target via 500811)",
+      "kind": "metric_delta",
+      "variant": "pet_dash",
+      "label_suffix": "pet_dash",
+      "quote": "Command your pet to dash forward a short distance towards your target, interrupting spellcasting and preventing any spell in that school from being cast for $d.",
+      "trigger_spell": 500764,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 8.0,
+            "expected": 8.0,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "Confirms caster remains stationary 8.0 yd from dummy throughout both phases while the pet dashes."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_go_count",
+            "fields": {
+              "spell": 500811,
+              "pet": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "AscensionPrimalistTalents.cpp:188: spell_ascension_throat_clamp makes pet cast 500811 (Effect[1]=96 SPELL_EFFECT_CHARGE)."
+          }
+        ]
+      },
+      "metric": "pet_distance",
+      "fields": {},
+      "before_expected": 3.5,
+      "expected": 6.7,
+      "tolerance": 1.5,
+      "wait_ms": 250,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 500764 Throat Clamp (RangeIndex 11 = 15 yd, instant, ManaCostPercentage 9, cast_power 2000) -> spell_ascension_throat_clamp (AscensionPrimalistTalents.cpp:174-196) commands pet to cast 500811 (RangeIndex 11 = 15 yd, Effect[1] 96 SPELL_EFFECT_CHARGE -> SpellEffects.cpp:6041-6042 MoveCharge to dummy at SPEED_CHARGE 42 yd/s). Passive pet starts beside caster (pet_distance 3.48 yd, band [2.0, 5.0]; caster->dummy precondition 8.0 +- 0.5 yd on flat courtyard navmesh); 250 ms after real cast of 500764 (charge takes ~190 ms, read before passive MoveFollow returns), pet has cast 500811 (spell_go_count 0 -> 1) and dashed forward to dummy (~6.7 yd from stationary caster, band [5.2, 8.2], strictly excluding no-dash 3.48 yd). coa-history: 500764 5 casts / 500811 3 SPELL_INTERRUPT in 2 logs; bindmysoul and coabuildhub 500764 match verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 500764,
+      "name": "Throat Clamp (interrupts target's spellcasting)",
+      "kind": "metric_delta",
+      "variant": "interrupt_cast",
+      "label_suffix": "interrupt_cast",
+      "quote": "Command your pet to dash forward a short distance towards your target, interrupting spellcasting and preventing any spell in that school from being cast for $d.",
+      "trigger_spell": 500764,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "target_casts_before": [
+        12051
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_go_count",
+            "fields": {
+              "spell": 500811,
+              "pet": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms pet cast Throat Clamp helper 500811 (Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST)."
+          }
+        ]
+      },
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "500764 -> pet casts 500811 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST (AscensionPrimalistTalents.cpp:188; SpellEffects.cpp:4831-4865). Dummy at 8 yd (inside 15 yd range) channels Evocation 12051 (Arcane, 8 s, PreventionType 1, ChannelInterruptFlags 31756) in both phases. Uncast control reads dummy casting = 1; after real cast of 500764 (pet casts 500811: 0 -> 1), dummy casting drops to 0. expire_ms 10000 lets the control Evocation channel finish before the treatment channel starts. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502732,
+      "name": "Primal Shred (pet shreds up to 5 enemies cap out of 7 nearby)",
+      "kind": "metric_delta",
+      "variant": "target_cap_5",
+      "label_suffix": "target_cap_5",
+      "quote": "Command your pet to shred up to $i enemies within $504684a1 yds,",
+      "trigger_spell": 502732,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 2,
+      "area_dummies": [
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0
+      ],
+      "area_sum": true,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_distance",
+            "fields": {},
+            "before_expected": 3.5,
+            "expected": 3.5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "Confirms pet stands at PET_FOLLOW_DIST (~3.5 yd on +y) so all 7 dummies at 2..5 yd lie well inside 504684's 8 yd radius."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504684
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$i = 5 (Spell.dbc 502732 Effect[0] 140 SPELL_EFFECT_FORCE_CAST 504684 on TARGET_UNIT_PET, PowerType 1 Rage ManaCost 250; 504684 MaxAffectedTargets = 5, TargetA 22 SRC_CASTER, TargetB 15 SRC_AREA_ENEMY, EffectRadiusIndex 195 = 8.0 yd). Level-60 pet with settle_ms 3500 (> 61017 3000 ms hit/expertise scaling tick -> 0% miss/dodge/parry) stands beside caster (pet_distance 3.5 +- 0.25 yd) with 7 dummies at 2.0..5.0 yd (all within 8 yd of pet) and sums aura 504684 via area_sum: 0 in uncast control -> exactly 5 after real cast of 502732 (tol 0, excludes 0, 1, 6, and 7). coa-history: 502732 515 casts / 504684 4604 ticks in 6 logs; bindmysoul and coabuildhub 500940 match verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502732,
+      "name": "Primal Shred (pet bleed 8 yd radius edge)",
+      "kind": "metric_delta",
+      "variant": "radius_8yd",
+      "label_suffix": "radius_8yd",
+      "quote": "Command your pet to shred up to $i enemies within $504684a1 yds,",
+      "trigger_spell": 502732,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 2,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 8.2,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "dx": 9.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0
+          }
+        ]
+      },
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_distance",
+            "fields": {},
+            "before_expected": 3.5,
+            "expected": 3.5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "Confirms pet stands at PET_FOLLOW_DIST/ANGLE (0, +3.5) so placed dummies at dx 8.2 and 9.0 lie at 8.92 yd and 9.66 yd from pet."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504684
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$504684a1 = 8 yd (Spell.dbc 504684 EffectRadiusIndex[0] 195 = 8.0 yd, TargetA 22 SRC_CASTER, TargetB 15 SRC_AREA_ENEMY). Cast by level-60 pet (settle_ms 3500 for 61017 hit/expertise; not player -> GetLeewayBonusRadius = 0.0, Object.cpp:1787-1808; IsControlledByPlayer = true -> adds dummy entry 36 combat reach 1.275 yd, Spell.cpp:9476): effective edge = 9.275 yd from pet (-10% = 8.475 yd, +10% = 10.075 yd). With pet at (0, +3.5) (pet_distance precondition 3.5 +- 0.25 yd): primary at (2, 0) and area1 at (8.2, 0) (dist from pet sqrt(8.2^2 + 3.5^2) = 8.92 yd, strictly > 8.475 yd) receive 504684 (0 -> 1), while area2 at (9.0, 0) (dist from pet sqrt(9.0^2 + 3.5^2) = 9.66 yd, strictly < 10.075 yd) stays 0 -> 0, strictly excluding +-10% on both sides. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502732,
+      "name": "Primal Shred (bleed total Physical damage at reference AP 126)",
+      "kind": "metric_delta",
+      "variant": "bleed_base",
+      "label_suffix": "bleed_base",
+      "quote": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
+      "trigger_spell": 502732,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504684,
+              "target": "dummy",
+              "pet": true
+            },
+            "before_expected": 0,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "Spell.dbc 504684 DurationIndex 86 (21000 ms) / EffectAmplitude 3000 ms + AttributesEx5 0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD = 8 bleed ticks (confirmed in live CoA log 2026-08-16-18.59.34)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504684,
+        "target": "dummy",
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 704,
+      "after_at_least": 696,
+      "after_at_most": 712,
+      "wait_ms": 22000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Per-tick formula $504684m1+$504684ppl1+$AP*0.05 at level 60, ref AP 126 (Spell.dbc 504684 BasePoints 75 + DieSides 1 = 76, RealPointsPerLevel 0.458333, BaseLevel 55, MaxLevel 61 -> int32(76 + 5*0.458333) = 78; primalist_primal_shred_bleed AscensionPrimalistTalents.cpp:255-270 adds 0.05 * owner AP = 6.3 -> 84.3; Bear family passive 17208 SkillLine 210 Effect[0] aura 79 adds +5% Physical damage -> int(84.3*1.05) = 88 per tick; periodic bleed ignores armor and player tuning auras 887019/887084 do not apply to pet). 504684 carries AttributesEx5 0x8200 (0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD) over DurationIndex 86 (21000 ms) / Amplitude 3000 ms -> 8 ticks (1 immediate at apply + 7 periodic; archived live CoA combat log 2026-08-16-18.59.34 confirms 8 ticks at 19:03:20.118..19:03:41.089, though tooltip token ($504684d*1000/$504684t1) multiplies by 7 without +1): 8 * 88 = 704 (band [696, 712] excludes 0, 7 ticks 616, omitting AP 656, omitting Bear 17208 672, and doubled 1408). Level-60 pet with settle_ms 3500 (61017 hit/expertise) and 33143 on dummy (non-crit). Companion arm confirms 8 ticks; paired with bleed_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502732,
+      "name": "Primal Shred (bleed AP scaling at +20000 owner AP)",
+      "kind": "metric_delta",
+      "variant": "bleed_ap",
+      "label_suffix": "bleed_ap",
+      "quote": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
+      "trigger_spell": 502732,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504684,
+              "target": "dummy",
+              "pet": true
+            },
+            "before_expected": 0,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "Confirms all 8 ticks (EXTRA_INITIAL_PERIOD) of 504684 landed at +20000 owner AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504684,
+        "target": "dummy",
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 9104,
+      "after_at_least": 9070,
+      "after_at_most": 9138,
+      "wait_ms": 22000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Owner AP scaling arm for Primal Shred 504684 (AscensionPrimalistTalents.cpp:267-268 adds 0.05 * owner AP per tick; Bear passive 17208 adds +5% Physical; EXTRA_INITIAL_PERIOD delivers 8 ticks, live-confirmed). At owner AP 126 + 20000 = 20126: tick = int((78 + 0.05*20126) * 1.05) = int(1084.3 * 1.05) = 1138 -> 8 * 1138 = 9104 (band [9070, 9138] strictly excludes unscaled 704, 7 ticks 7966, -10% 8264, +10% 9944, and doubled). Level-60 pet with settle_ms 3500 (61017) and 33143 on dummy (non-crit); uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502732,
+      "name": "Primal Shred (bleed lasts 21 sec on dummy)",
+      "kind": "metric_delta",
+      "variant": "bleed_duration_21s",
+      "label_suffix": "bleed_duration_21s",
+      "quote": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
+      "trigger_spell": 502732,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504684
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 20000,
+      "expiry_wait_ms": 1800,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          19500,
+          20600
+        ],
+        "expired": [
+          21300,
+          22400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$504684d = 21000 ms (Spell.dbc 504684 DurationIndex 86 = 21000 ms). Level-60 pet with settle_ms 3500 (61017 hit/expertise scaling -> 0% miss/dodge/parry on melee-class spell 504684). Uncast control reads aura 504684 = 0 on dummy; after real cast of 502732, dummy holds 504684 (1) at wait_ms 20000 (game_time.after [19500, 20600] ms, strictly > 18900 ms = -10%) and loses it (0) at +1800 ms (game_time.expired [21300, 22400] ms, strictly < 23100 ms = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 706494,
+      "name": "Rylak's Bite (2 charges, 10 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 10 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 10000,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "observe_source": "SpellCharges.dbc row 706494 -> SpellChargesCategory.dbc row 92 (MaxCharges 2, RecoveryTime 10000 ms; ApplyClientSpellCharges AscensionClassMechanics.cpp:1085-1100). Spends both charges casting 706494 at dummy (5 yd, inside RangeIndex 195 = 8 yd), confirms 3rd over-cast is refused at 0 charges, and brackets 10000 ms recharge at +-5% (9500 ms still 0, 10500 ms back to 1), excluding +-10% (9000 / 11000 ms). coa-history 706494: 682 casts / 678 SPELL_DAMAGE across 6 logs; bindmysoul and coabuildhub 706342 match ('2 Charges, 10 sec recharge'). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 706494,
+      "name": "Rylak's Bite (120% weapon damage scaling at +40000 AP)",
+      "kind": "metric_delta",
+      "variant": "weapon_damage_ap",
+      "label_suffix": "weapon_damage_ap",
+      "quote": "You and your pet rush towards an enemy and strike them, dealing $s2% Weapon Damage plus ${$m1+0}.",
+      "trigger_spell": 706494,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_attack_power": 40000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 706494,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 hit of Rylak's Bite 706494 landed on dummy."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706494,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8978,
+      "after_at_least": 8798,
+      "after_at_most": 9158,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 120% Weapon Damage (Spell.dbc 706494 Effect[1] 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 119 + DieSides 1 = 120%, Effect[0] 121 NORMALIZED_WEAPON_DMG; Wildwalker War Maul 2533 84.53-119.41, norm 3.3). At player_attack_power +40000 (total AP 40126), normalized weapon roll is 9542..9577; 120% weapon + 138 = 11588..11630 -> x 0.85 class tuning 887019 -> x dummy 36 armor kept 0.9073..0.9124 = 8937..9020 (G-19 +-2% band [8798, 9158] strictly excludes 100% ~7500, 110% ~8250, 130% ~9720, and 240% ~17900). Precondition 33143 suppresses crits; uncast control reads 0. The flat-bonus term '+ ${$m1+0}' is tested separately by flat_bonus_base. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 706494,
+      "name": "Rylak's Bite (flat bonus +138 over 5 hits at reference AP 126)",
+      "kind": "metric_delta",
+      "variant": "flat_bonus_base",
+      "label_suffix": "flat_bonus_base",
+      "quote": "You and your pet rush towards an enemy and strike them, dealing $s2% Weapon Damage plus ${$m1+0}.",
+      "trigger_spell": 706494,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 706494,
+          "target": "dummy",
+          "delay_ms": 2000,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 706494,
+          "target": "dummy",
+          "delay_ms": 11000,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 706494,
+          "target": "dummy",
+          "delay_ms": 11000,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 706494,
+          "target": "dummy",
+          "delay_ms": 11000,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 706494,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "Confirms all 5 casts of Rylak's Bite 706494 (200 Rage each = 1000 Rage) landed on dummy."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706494,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1144,
+      "after_at_least": 1072,
+      "after_at_most": 1217,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip flat bonus '${$m1+0}' = 138 (Spell.dbc 706494 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 137 + DieSides 1 = 138; RealPointsPerLevel 5.0, BaseLevel 58, MaxLevel 66 -> client rank_spell maps to 199 whose SkillLineAbility class_mask 512 omits class 31 so client_spell_level = 0 and tooltip displays 138; server SpellInfo.cpp:486-497 uses caster level 60 -> 148, and SpellEffects.cpp:4756-4759 applies Effect[0] before Effect[1] 120% because AscensionFlatAfterWeaponPercent is false on 706494 -> 1.20*(weapon+148) = 1.20*weapon + 177.6). Wildwalker War Maul 2533 (84.53-119.41, norm 3.3, ref AP 126 -> norm 114..149): tooltip 1.20*weapon + 138 after 0.85x 887019 and dummy armor 0.9073..0.9124 = 211.9..245.7/hit -> 5 hits mean 1144, 99.95% sum-of-5-uniforms bound [1072, 1217] (residual <0.05%/run; excludes weapon-only 569 and current server 1.20*(weapon+148) mean 1297, 99.95% [1225, 1369], reproducing the honest server/DBC alert deterministically without flip). Precondition 33143 prevents crits; uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 706494,
+      "name": "Rylak's Bite (both caster and pet rush towards enemy via 707293)",
+      "kind": "metric_delta",
+      "variant": "rush",
+      "label_suffix": "rush",
+      "quote": "You and your pet rush towards an enemy and strike them, dealing $s2% Weapon Damage plus ${$m1+0}.",
+      "trigger_spell": 706494,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 7.5,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 7.5,
+            "expected": 1.3,
+            "tolerance": 0.8,
+            "source": "AscensionPrimalistRylaksBite.cpp:26: caster casts 707293 (SPELL_EFFECT_CHARGE) and closes from 7.5 yd to melee (~1.3 yd) at dummy."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_go_count",
+            "fields": {
+              "spell": 707293
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms caster fired Rylak's Bite Charge 707293."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_go_count",
+            "fields": {
+              "spell": 707293,
+              "pet": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "AscensionPrimalistRylaksBite.cpp:27-30: confirms pet also fired Rylak's Bite Charge 707293."
+          }
+        ]
+      },
+      "metric": "pet_distance",
+      "fields": {},
+      "before_expected": 3.5,
+      "expected": 0.5,
+      "tolerance": 1.0,
+      "wait_ms": 250,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistRylaksBite.cpp:19-31 (rev_20260926_65_primalist_rylaks_bite_charge.sql): casting 706494 triggers 707293 (Effect[1] 96 SPELL_EFFECT_CHARGE, DmgClass 2 SPELL_DAMAGE_CLASS_MELEE) on both caster and active pet. Level-60 passive pet with settle_ms 3500 (> 61017 3000 ms hit/expertise scaling tick -> 0% miss/dodge/parry on melee-class 707293) starts motionless at PET_FOLLOW_DIST (0, +3.5; pet_distance 3.48 yd, band [2.5, 4.5]). Casting 706494 at dummy (7.5 yd, inside RangeIndex 195 = 8 yd) rushes caster to melee (~1.13 yd from dummy, distance_2d arm) and rushes pet via 707293 directly onto dummy beside caster so at wait_ms 250 pet_distance drops to ~0.1..0.5 yd (band [-0.5, 1.5], strictly disjoint from both before [2.5, 4.5] and passive MoveFollow which never closes below PET_FOLLOW_DIST 3.5 yd). Companion arms verify both caster and pet spell_go_count(707293) == 1. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 707367,
+      "name": "Spiritual Frenzy (Primal Shred empowers pet auto attacks to cleave up to 4 enemies)",
+      "kind": "metric_delta",
+      "variant": "cleave_4_enemies",
+      "label_suffix": "cleave_4_enemies",
+      "quote": "Casting Primal Shred now empowers your pet, causing its auto attacks to strike up to $707369s1 nearby enemies for $707369d.",
+      "trigger_spell": 502732,
+      "gate_spell": 707367,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "area_dummies": [
+        2.1,
+        2.2,
+        2.3,
+        2.4,
+        2.5
+      ],
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0,
+        "pet_attack_ms": 1500
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 707369
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "707367 procs 707368 -> 707369 Spiritual Frenzy on pet after casting Primal Shred 502732."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_melee_hits",
+            "fields": {},
+            "before_expected": 1,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "1 primary melee hit in control + 4 hits (1 primary + 3 cleave out of 5 extra enemies) in treatment = 5 cumulative."
+          }
+        ]
+      },
+      "metric": "pet_melee_swings",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "$707369s1 = 4 (Spell.dbc 707367 passive proc on 502732 Primal Shred -> 707368 FORCE_CAST -> 707369 on pet BasePoints 3 + DieSides 1 = 4; rev_1789946749806723800.sql; AscensionPrimalistSpiritualFrenzy.cpp:67-100 Cleave strikes clamp(4 - 1, 0, 3) = 3 additional melee-range enemies via AttackerStateUpdate). Spawns 6 dummies in melee range (2.0..2.5 yd) and runs pet_attack_ms 1500 (< 2000 ms Grizzled Black Bear BaseAttackTime -> exactly 1 primary swing per phase; expire_ms 3000 resets swing timer). Before learning 707367: casting 502732 grants 0 stacks of 707369 and pet deals 1 melee swing/hit. After learning 707367: casting 502732 grants 707369 (1) and 1 primary swing cleaves 3 of 5 extra dummies -> +4 swings/hits (cumulative 1 -> 5, tol 0, excluding +1 un-cleaved and +6 uncapped). coa-history 707369: 244 applied / 282 refreshed across 7 logs; bindmysoul and coabuildhub 707367 match verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 707367,
+      "name": "Spiritual Frenzy (707369 lasts 21 sec on pet)",
+      "kind": "metric_delta",
+      "variant": "duration_21s",
+      "label_suffix": "duration_21s",
+      "quote": "Casting Primal Shred now empowers your pet, causing its auto attacks to strike up to $707369s1 nearby enemies for $707369d.",
+      "trigger_spell": 502732,
+      "gate_spell": 707367,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 707369
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 20000,
+      "expiry_wait_ms": 1800,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          19500,
+          20600
+        ],
+        "expired": [
+          21300,
+          22400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$707369d = 21000 ms (Spell.dbc 707369 DurationIndex 86 = 21000 ms). Uncast control reads pet_aura_stacks(707369) = 0; after casting Primal Shred 502732 with 707367 learned, pet holds 707369 (1) at wait_ms 20000 (game_time.after [19500, 20600] ms, strictly > 18900 ms = -10%) and loses it (0) at +1800 ms (game_time.expired [21300, 22400] ms, strictly < 23100 ms = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (2H War Maul grants Primal Might 704098 and not Bestial Might 801242)",
+      "kind": "metric_delta",
+      "variant": "primal_might_grant",
+      "label_suffix": "primal_might_grant",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "trigger_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801242
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "With 2H War Maul 2533 equipped, Bestial Might 801242 must remain absent."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 563262
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "AscensionPrimalistWeapons.cpp:93-94: Primal Might 704098 Apply grants Wildclaw bonus 563262."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 704098
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistWeapons.cpp:24-66 (rev_20260913_01_primal_weapons.sql, rev_20261020_82_coa_primal_weapons_spellbook_patch.sql): casting 537218 (15% base mana, cast_power 2000) in spec 59 while wielding Wildwalker 2H War Maul 2533 (INVTYPE_2HWEAPON) casts 704098 Primal Might (and 563262 Wildclaw bonus) while leaving 801242 Bestial Might absent. Uncast control reads 0; treatment reads 704098 = 1, 563262 = 1, 801242 = 0 (tol 0). coa-history: 704098 1657 periodic energize ticks in 16 logs, 563262 1 applied, 806070 2371 / 806071 2964 applied in 5 logs; coabuildhub 704098 matches. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (2H Primal Might increases attack power by 10%)",
+      "kind": "metric_delta",
+      "variant": "primal_might_ap",
+      "label_suffix": "primal_might_ap",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "trigger_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126.0,
+      "expected": 138.6,
+      "expected_ratio": 1.1,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10% (Spell.dbc 704098 Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 9 + DieSides 1 = +10%). Under Wildwalker 2H War Maul 2533 in spec 59, uncast control reads baseline AP 126.0; after real cast of 537218 (granting 704098), live attack_power reads 138.6 (ratio 1.10, tol 0.005 excludes 1.00 and 1.20). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (2H Primal Might generates 3 Rage per tick = 90 raw over 3 ticks)",
+      "kind": "metric_delta",
+      "variant": "primal_might_rage",
+      "label_suffix": "primal_might_rage",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "trigger_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 704098,
+              "power": 1
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Spell.dbc 704098 Effect[2] Amplitude 5000 ms ticks 3 times in [0, 16500] ms (5, 10, 15 s)."
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 704098,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 90,
+      "tolerance": 0,
+      "wait_ms": 16500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          15500,
+          17500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;s3 = 3 Rage = 30 raw Rage per tick (Spell.dbc 704098 Effect[2] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, MiscValue 1 POWER_RAGE, BasePoints 29 + DieSides 1 = 30 raw Rage, EffectAmplitude 5000 ms). Uncast control reads 0; after real cast of 537218 in spec 59 and wait_ms 16500 (game_time.after [15500, 17500] ms, strictly after tick 3 at 15000 ms and before tick 4 at 20000 ms), reads spell_energize_total = 90 and spell_energize_count = 3 (tol 0, excludes 0 and 180). coa-history 704098: 1657 SPELL_PERIODIC_ENERGIZE ticks (min=3, max=3) across 16 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (2H Primal Might Rage ticks every 5 sec)",
+      "kind": "metric_delta",
+      "variant": "primal_might_rage_period",
+      "label_suffix": "primal_might_rage_period",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "trigger_spell": 537218,
+      "gate_timing": "start",
+      "target": "caster",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_energize",
+        "spell": 704098,
+        "since_spell": 537218
+      },
+      "before_expected": 5000,
+      "expected": 5000,
+      "tolerance": 250,
+      "wait_ms": 16500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$t3 = 5000 ms (Spell.dbc 704098 Effect[2] EffectAmplitude 5000 ms). Resets Rage to 0 via phase_power [1, 0, 0] (with disable_regeneration) so periodic Rage gains emit SMSG_PERIODICAURALOG, casts 537218 in spec 59, and waits 16500 ms (3 ticks at 5000, 10000, 15000 ms -> 2 intervals), reading event_interval_median_ms of 704098 spell_energize events since 537218: 5000 +- 250 ms (5% band strictly excludes 4500 and 5500 ms, +-10% on both sides; uncast control is primal_might_rage). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (2H Primal Might increases Wildclaw damage by 25% via 563262)",
+      "kind": "metric_delta",
+      "variant": "primal_might_wildclaw",
+      "label_suffix": "primal_might_wildclaw",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "trigger_spell": 520566,
+      "gate_spell": 537218,
+      "setup_casts": [
+        537218
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "learn": [
+        520566
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_since": true,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 563262
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 537218 granted 563262 Wildclaw +25% bonus in treatment only."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 cast succeeded in both phases (void_on_cast_failure omitted because 2H War Maul skips off-hand 504240)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 537218
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Primal Weapons 537218 setup cast succeeded."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520566,
+        "target": "dummy"
+      },
+      "before_expected": 5000,
+      "expected": 6944,
+      "expected_ratio": 1.3695,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$563262s1 = 25% (Spell.dbc 563262 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 24 + DieSides 1 = +25%, EffectSpellClassMask[0] 1 matching Wildclaw 520566 SpellFamilyFlags[0] 524289; auto-applied by 704098 Apply, AscensionPrimalistWeapons.cpp:93-94). At player_attack_power +20000 under Wildwalker 2H War Maul 2533 (norm 3.3, 33143 non-crit on dummy) in spec 59 (AscensionClassTuning.h:40,105 -> 887019 0.85x * 887084 +32% = 1.122x): control without 537218 has AP 20126 -> norm weapon 4828..4863 + 123 = 4951..4986 -> x 1.122 x dummy armor 0.9073..0.9124 = 5040..5104 (before_expected >= 5000). After real 537218 cast (setup_only_after), 704098 adds +10% AP (22138 -> 5425..5460, AP-only ratio 1.0956x) AND 563262 adds +25% Wildclaw damage -> 6900..6988 (combined ratio 1.0956 * 1.25 = 1.3695 +- 0.02 -> [1.3495, 1.3895], strictly excluding AP-only 1.0956 and doubled 563262 1.6434). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     }
   ],
   "player_observations": [],
