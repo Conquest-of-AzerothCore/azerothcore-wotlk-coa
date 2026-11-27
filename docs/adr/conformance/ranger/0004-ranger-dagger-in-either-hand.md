@@ -1,7 +1,7 @@
 # 0004. Ranger dagger bonus with a dagger in either hand: Assault and Flank
 
-- Status: accepted for Assault; Flank's script is built but waits for its `spell_script_names` binding (owner
-  question Q-r2-1). Mentor decisions M-r2-6, M-r2-7, M-r2-8; owner ruling Q-r1-3.
+- Status: accepted for Assault; Flank's script waits outside this branch, with its `spell_script_names` binding,
+  for owner question Q-r2-1 (mentor M-r5-3). Mentor decisions M-r2-6, M-r2-7, M-r2-8; owner ruling Q-r1-3.
 - Date: 2026-11-27
 
 ## Context
@@ -32,7 +32,8 @@
 ## Decision
 
 `AscensionRangerAssault.cpp` holds one helper, `HasDaggerInEitherHand` (main hand or off hand,
-`GetWeaponForAttack(..., true)`, subclass dagger), used by both scripts:
+`GetWeaponForAttack(..., true)`, subclass dagger), used by the Assault script; the Flank script below is designed and
+kept on the fix branch (`feat/ranger-conformance-fix`) until Q-r2-1 is answered:
 
 - `spell_ascension_ranger_assault` sets Effect[2] to (base points + 1) x 7/4 at `OnEffectLaunch` when a dagger is in
   either hand. The scaled effect stays the spell's own main-hand weapon damage (M-r2-7).
@@ -41,8 +42,7 @@
   and `582530` (`582531` is above level 60, M-r1-9). `582754` stays ungranted, so Flank keeps one channel.
 
 Flank's binding is a `spell_script_names` row per accepted id, outside the coefficient scope of Q-r1-1. Until the owner
-answers Q-r2-1 the script is registered but bound to no spell, and the worldserver logs "Script named
-'spell_ascension_ranger_flank' is not assigned in the database." at startup.
+answers Q-r2-1 neither the script nor its binding is in this branch.
 
 ## Consequences
 
