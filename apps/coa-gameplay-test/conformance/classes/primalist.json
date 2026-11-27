@@ -2227,6 +2227,812 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "806533 Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 2 + DieSides 1 = +3% ($s1 = 3; Spell.dbc). Ranged attack time (hand 2) before vs after real learn: ratio 1 / 1.03 = 0.970874 +- 0.001 (excludes 1.000 and 0.9434). Reference search 2026-11-27: coa-history 0 events in 186 logs (passive leaves no combat-log event; Primalist positive controls: 502724 Primal Rush 73 events, 502808 Hand of the Earthmother 45, 681424 Mountain Hammer 20); bindmysoul talents.normalized.json and advancement.tsv carry no Primalist rows for this spell; coabuildhub spells_master_index.json 806533 matches verbatim. Expected values come strictly from /srv/coa/server-data/dbc/Spell.dbc and tooltip."
+    },
+    {
+      "spell": 574314,
+      "name": "Cave Dweller R1 (maximum Rage +15 -> 1000 to 1150 internal)",
+      "kind": "metric_delta",
+      "variant": "max_rage",
+      "label_suffix": "max_rage",
+      "quote": "Increases your maximum Rage by $/10;s1",
+      "trigger_spell": 60235,
+      "gate_spell": 574314,
+      "target": "caster",
+      "metric": "max_power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 1000,
+      "expected": 1150,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$/10;s1 = 15 Rage (574314 Effect[0] aura 35 SPELL_AURA_MOD_INCREASE_ENERGY, MiscValue 1 POWER_RAGE, BasePoints 149 + DieSides 1 = +150 internal = +15 displayed Rage; Spell.dbc). Reads live max_power(1) before (1000) and after a real learn of 574314 (1150, tolerance 0 excludes 1000, 1300, and +-10% off +150). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 574314,
+      "name": "Cave Dweller R1 (spell pushback reduction 50%)",
+      "kind": "pushback_reduction",
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+      "cast_spell": 681536,
+      "cast_power": 1000,
+      "reducer_spell": 574314,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 800,
+      "windows": [
+        [
+          1970,
+          2020
+        ],
+        [
+          2470,
+          2520
+        ],
+        [
+          1970,
+          2020
+        ],
+        [
+          2220,
+          2270
+        ]
+      ],
+      "expected_pct": 50,
+      "repeats": 10,
+      "observe_source": "$s2 = 50 (574314 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 49 + DieSides 1 = 50%; Spell.dbc). Stoneshard 681536 (CastingTimeIndex 5 = 2000 ms, 400 Rage, cast_power 1000) unhit (2000 ms) and hit once at 800 ms by Light of the Naaru 41394 (+500 ms pushback -> 2500 ms before learn; +250 ms -> 2250 ms after learning 574314), 10 repeats per phase, 50% judged in G-19 band [47.5%, 52.5%]. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 574361,
+      "name": "Cave Dweller R2 (maximum Rage +30 -> 1000 to 1300 internal)",
+      "kind": "metric_delta",
+      "variant": "max_rage",
+      "label_suffix": "max_rage",
+      "quote": "Increases your maximum Rage by $/10;s1",
+      "trigger_spell": 60235,
+      "gate_spell": 574361,
+      "target": "caster",
+      "metric": "max_power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 1000,
+      "expected": 1300,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$/10;s1 = 30 Rage (574361 Effect[0] aura 35 SPELL_AURA_MOD_INCREASE_ENERGY, MiscValue 1 POWER_RAGE, BasePoints 299 + DieSides 1 = +300 internal = +30 displayed Rage; Spell.dbc). Reads live max_power(1) before (1000) and after a real learn of 574361 (1300, tolerance 0 excludes 1000, 1600, and +-10% off +300). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 574361,
+      "name": "Cave Dweller R2 (spell pushback reduction 100%)",
+      "kind": "pushback_reduction",
+      "variant": "pushback",
+      "label_suffix": "pushback",
+      "quote": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+      "cast_spell": 681536,
+      "cast_power": 1000,
+      "reducer_spell": 574361,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 800,
+      "windows": [
+        [
+          1970,
+          2020
+        ],
+        [
+          2470,
+          2520
+        ],
+        [
+          1970,
+          2020
+        ],
+        [
+          1970,
+          2020
+        ]
+      ],
+      "expected_pct": 100,
+      "repeats": 10,
+      "observe_source": "$s2 = 100 (574361 Effect[1] aura 149 SPELL_AURA_REDUCE_PUSHBACK, BasePoints 99 + DieSides 1 = 100%; Spell.dbc). Stoneshard 681536 (2000 ms cast, 400 Rage, cast_power 1000) unhit (2000 ms) and hit once at 800 ms by Light of the Naaru 41394 (+500 ms -> 2500 ms before learn; +0 ms -> 2000 ms after learning 574361), 10 repeats per phase, 100% judged in G-19 band [95%, 105%]. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680404,
+      "name": "Mountain Thane R1 (Stamina +5%: 75 -> 78.75)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "Increases your Stamina by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 680404,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75,
+      "expected": 78.75,
+      "expected_ratio": 1.05,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 5 (680404 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 2 STAT_STAMINA, BasePoints 4 + DieSides 1 = +5%; Spell.dbc). Reference level 60 Human Primalist Stamina is 75; with 680404 learned, stat_exact reads 75 * 1.05 = 78.75 (expected_ratio 1.05, tolerance 0.002 excludes 1.0, 1.10, and +-10% off +5%). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680404,
+      "name": "Mountain Thane R1 (Earth's Rage stacks 1 additional time: 5 -> 6)",
+      "kind": "metric_delta",
+      "variant": "earths_rage_stacks",
+      "label_suffix": "earths_rage_stacks",
+      "quote": "and causes Earth's Rage to stack 1 additional time.",
+      "trigger_spell": 806068,
+      "gate_spell": 680404,
+      "target": "caster",
+      "setup_casts": [
+        806068,
+        806068,
+        806068,
+        806068,
+        806068,
+        806068
+      ],
+      "setup_wait_ms": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 5,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "680404 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 31 SPELLMOD_MAX_STACKS, BasePoints 0 + DieSides 1 = +1, EffectSpellClassMask[1] 0x4 matching Earth's Rage 806068 (StackAmount 5, DurationIndex 8000 ms, 0 cost, 0 GCD; Spell.dbc). Seven real casts of 806068 (6 setup + 1 trigger, 100 ms apart) cap at 5 stacks before learning 680404 (control) and at 6 stacks after learning 680404 (expire_ms 9000 clears prior 8000 ms aura). Tolerance 0 excludes 5 (no effect) and 7 (double). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681479,
+      "name": "Mountain Thane R2 (Stamina +10%: 75 -> 82.5)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "Increases your Stamina by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 681479,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75,
+      "expected": 82.5,
+      "expected_ratio": 1.1,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 10 (681479 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 2 STAT_STAMINA, BasePoints 9 + DieSides 1 = +10%; Spell.dbc). Reference level 60 Human Primalist Stamina is 75; with 681479 learned, stat_exact reads 75 * 1.10 = 82.5 (expected_ratio 1.1, tolerance 0.002 excludes 1.0, 1.20, and +-10% off +10%). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681479,
+      "name": "Mountain Thane R2 (Earth's Rage stack cap vs literal tooltip '1 additional times')",
+      "kind": "metric_delta",
+      "variant": "earths_rage_stacks",
+      "label_suffix": "earths_rage_stacks",
+      "quote": "and causes Earth's Rage to stack 1 additional times.",
+      "trigger_spell": 806068,
+      "gate_spell": 681479,
+      "target": "caster",
+      "setup_casts": [
+        806068,
+        806068,
+        806068,
+        806068,
+        806068,
+        806068,
+        806068
+      ],
+      "setup_wait_ms": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806068
+      },
+      "before_expected": 5,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "Literal tooltip of 681479 in /srv/coa/server-data/dbc/Spell.dbc states 'causes Earth's Rage to stack 1 additional times' (base 5 + 1 = 6), whereas 681479 Effect[1] aura 107 SPELLMOD_MAX_STACKS (MiscValue 31) has BasePoints 1 + DieSides 1 = +2 (5 + 2 = 7). Eight real casts of 806068 (7 setup + 1 trigger) cap at 5 without 681479; expecting literal tooltip 6 reproduces the tooltip-vs-DBC mismatch cleanly as an alert if the server applies 7. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680408,
+      "name": "Earthenforged Barrier (Rock Barrier Armor +50%: +1205 -> +1807)",
+      "kind": "metric_delta",
+      "variant": "barrier_armor",
+      "label_suffix": "barrier_armor",
+      "quote": "Increases the Armor provided by Rock Barrier by $s2%",
+      "trigger_spell": 503630,
+      "gate_spell": 680408,
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1335,
+      "expected": 1937,
+      "expected_gain": 602,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 50 (680408 Effect[1] aura 108 SPELLMOD_ALL_EFFECTS MiscValue 8, BasePoints 49 + DieSides 1 = +50%, mask 0x200000 matching Rock Barrier 503630; Spell.dbc). Rock Barrier 503630 Effect[0] aura 22 MOD_RESISTANCE (Armor) has BaseLevel 16, SpellLevel 16, MaxLevel 0, BasePoints 99 + DieSides 1 = 100, RealPointsPerLevel 20.0 -> 100 + (60 - 16) * 20 = 980, plus Stamina * 3 (75 * 3 = 225, AscensionPrimalistBarrier.cpp:76, added before ApplyEffectModifiers at SpellInfo.cpp:531) = +1205 Armor (130 base + 1205 = 1335). With 680408 (+50%), int32(1205 * 1.50) = 1807 Armor -> 130 + 1807 = 1937 (gain +602, tolerance 0.5 excludes 0, double +1205, and +-10% off +602). expire_ms 11000 > 10000 ms clears prior Rock Barrier. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680408,
+      "name": "Earthenforged Barrier (Rock Barrier reduces spell/ability cost by 25% for duration)",
+      "kind": "cost_gate",
+      "variant": "barrier_cost",
+      "label_suffix": "barrier_cost",
+      "quote": "and it now reduces the cost of your spells and abilities by $s1% for the duration.",
+      "gated_spell": 681424,
+      "resource": "power",
+      "reduction": 50,
+      "setup_casts": [
+        [
+          503630,
+          "caster"
+        ]
+      ],
+      "aura_duration_ms": 10000,
+      "target": "dummy",
+      "observe_source": "$s1 = -25 (680408 Effect[0] aura 107 SPELLMOD_EFFECT2 MiscValue 12, BasePoints -26 + DieSides 1 = -25 on Rock Barrier 503630 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT MiscValue 127 all schools, BasePoints -1 + 1 = 0 -> -25% for 10000 ms; Spell.dbc). Gated spell Mountain Hammer 681424 (instant, Physical, 200 Rage) costs 200 * 0.75 = 150 Rage (reduction 50) while Rock Barrier is active: refused at 150 without 680408 (control), accepted at 150 with 680408 + Rock Barrier, refused at 149 (beyond), accepted 300 ms before 10000 ms end (held), and refused 300 ms after end (expired). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs.",
+      "restore_charges": true
+    },
+    {
+      "spell": 680409,
+      "name": "Tilling the Earth R1 (expertise +5)",
+      "kind": "metric_delta",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "and increases your expertise by $s2.",
+      "trigger_spell": 60235,
+      "gate_spell": 680409,
+      "target": "caster",
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 5 (680409 Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE, BasePoints 4 + DieSides 1 = +5; Spell.dbc). Reads live expertise before (0) and after a real learn of 680409 (+5, tolerance 0.5 excludes 0, +10, and +-10% off 5). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681375,
+      "name": "Tilling the Earth R2 (expertise +10)",
+      "kind": "metric_delta",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "and increases your expertise by $s2.",
+      "trigger_spell": 60235,
+      "gate_spell": 681375,
+      "target": "caster",
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 10 (681375 Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE, BasePoints 9 + DieSides 1 = +10; Spell.dbc). Reads live expertise before (0) and after a real learn of 681375 (+10, tolerance 0.5 excludes 0, +20, and +-10% off 10). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680424,
+      "name": "Legacy of the Bronzebeards (Earthen Avatar damage done +15% -> +30%)",
+      "kind": "hit_ratio",
+      "variant": "avatar_damage_done",
+      "label_suffix": "avatar_damage_done",
+      "quote": "Increases the effectiveness of Earthen Avatar by $s2%.",
+      "expected": 1.130435,
+      "observe_spell": 681424,
+      "learn": [
+        681424,
+        680421
+      ],
+      "cast_power": 1000,
+      "control": {
+        "casts": [
+          {
+            "spell": 680421,
+            "target": "caster",
+            "power": 2000
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680424
+        ],
+        "casts": [
+          {
+            "spell": 680421,
+            "target": "caster",
+            "power": 2000
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "$s2 = 100 (680424 Effect[1] aura 108 SPELLMOD_ALL_EFFECTS MiscValue 8, BasePoints 99 + DieSides 1 = +100%, mask [1] 0x80000 matching Earthen Avatar 680421; Spell.dbc). Earthen Avatar 680421 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE is +15% (1.15); with 680424 (+100%) it doubles to +30% (1.30), ratio 1.30 / 1.15 = 1.130435 (G-19 band excludes 1.00 and +45%/1.15 = 1.261). Mountain Hammer 681424 (instant Physical, BasePoints 688 + DieSides 1 = zero roll variance) cast 20 non-crit times per arm after real Earthen Avatar cast. Paired with avatar_damage_taken. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680424,
+      "name": "Legacy of the Bronzebeards (Earthen Avatar damage taken -15% -> -30%)",
+      "kind": "taken_hit",
+      "variant": "avatar_damage_taken",
+      "label_suffix": "avatar_damage_taken",
+      "judge": "damage_ratio",
+      "expected": 0.823529,
+      "quote": "Increases the effectiveness of Earthen Avatar by $s2%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 90,
+      "caster_max_health": 100000,
+      "cast_power": 2000,
+      "trials": 20,
+      "arms": [
+        {
+          "name": "control",
+          "casts": [
+            [
+              680421,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            680424
+          ],
+          "casts": [
+            [
+              680421,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "$s2 = 100 (680424 Effect[1] aura 108 SPELLMOD_ALL_EFFECTS +100% on Earthen Avatar 680421; Spell.dbc). Earthen Avatar 680421 Effect[2] aura 87 MOD_DAMAGE_PERCENT_TAKEN is -15% (patched to BasePoints -16 + 1 = -15 at AscensionPrimalistMountainAvatar.cpp:118 to match '$s1%' = 15% tooltip); with 680424 (+100%) it doubles to -30%, so taken damage ratio is 0.70 / 0.85 = 0.823529 (G-19 band excludes 1.00 and 0.55 / 0.85 = 0.647). Striker (entry 36) casts Light of the Naaru 41394 20 times per arm after real 680421 cast. Paired with avatar_damage_done. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680453,
+      "name": "Gaze of Therazane R1 (Stoneshard Geomancy range extended to 35.5 yd)",
+      "kind": "metric_delta",
+      "variant": "geomancy_range_extended",
+      "label_suffix": "geomancy_range_extended",
+      "quote": "Increases the range of your Geomancy spells by $s1%",
+      "trigger_spell": 681536,
+      "gate_spell": 680453,
+      "target": "dummy",
+      "dummy_distance": 35.5,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 2300,
+      "expire_ms": 1600,
+      "observe_source": "$s1 = 10 (680453 Effect[0] aura 108 SPELLMOD_RANGE MiscValue 5, BasePoints 9 + DieSides 1 = +10%, mask [0x808, 0x2200, 0x10200002] matching Stoneshard 681536 base range 30 yd; Spell.dbc). Spell::CheckRange adds caster + dummy combat reach (1.5 + 1.275 = 2.775 yd): 32.775 yd base, 35.775 yd extended (+3 yd; +-10% of +3 yd = 35.475 / 36.075 yd). At 35.5 yd, refused out of range (97) before learning 680453 (control) and accepted (0) after. Paired with geomancy_range_capped at 36.0 yd. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680453,
+      "name": "Gaze of Therazane R1 (Stoneshard Geomancy range capped at 36.0 yd)",
+      "kind": "metric_delta",
+      "variant": "geomancy_range_capped",
+      "label_suffix": "geomancy_range_capped",
+      "quote": "Increases the range of your Geomancy spells by $s1%",
+      "trigger_spell": 681536,
+      "gate_spell": 680453,
+      "target": "dummy",
+      "dummy_distance": 36.0,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "wait_ms": 600,
+      "expire_ms": 1600,
+      "observe_source": "Upper range bracket for 680453 (+10% = +3 yd) on Stoneshard 681536 (30 * 1.10 + 2.775 = 35.775 yd; +10% of +3 yd = 36.075 yd): at 36.0 yd, refused out of range (97) both before and after learning 680453, excluding +10% off the +3 yd delta and +20% (+6 yd). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680453,
+      "name": "Gaze of Therazane R1 (Seismic Tremor range extended to 30.1 yd)",
+      "kind": "metric_delta",
+      "variant": "seismic_range_extended",
+      "label_suffix": "seismic_range_extended",
+      "quote": "and of Seismic spells by $s2 yds.",
+      "trigger_spell": 681114,
+      "gate_spell": 680453,
+      "target": "dummy",
+      "dummy_distance": 30.1,
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681114
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 1600,
+      "observe_source": "$s2 = 8 (680453 Effect[1] aura 107 SPELLMOD_RANGE MiscValue 5, BasePoints 7 + DieSides 1 = +8 yd, mask [0x50, 0x400000, 0x40400] matching Seismic Tremor 681114 base range 20 yd; Spell.dbc). With 2.775 yd combat reach: 22.775 yd base, 30.775 yd extended (+-10% of +8 yd = 29.975 / 31.575 yd). At 30.1 yd, refused (97) before learning 680453 and accepted (0) after. Paired with seismic_range_capped at 31.4 yd. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680453,
+      "name": "Gaze of Therazane R1 (Seismic Tremor range capped at 31.4 yd)",
+      "kind": "metric_delta",
+      "variant": "seismic_range_capped",
+      "label_suffix": "seismic_range_capped",
+      "quote": "and of Seismic spells by $s2 yds.",
+      "trigger_spell": 681114,
+      "gate_spell": 680453,
+      "target": "dummy",
+      "dummy_distance": 31.4,
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681114
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "wait_ms": 600,
+      "expire_ms": 1600,
+      "observe_source": "Upper range bracket for 680453 (+8 yd) on Seismic Tremor 681114 (20 + 8 + 2.775 = 30.775 yd; +10% of +8 yd = 31.575 yd): at 31.4 yd, refused (97) both before and after learning 680453, excluding +10% off +8 yd and +16 yd. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680458,
+      "name": "Gaze of Therazane R2 (Stoneshard Geomancy range extended to 38.3 yd)",
+      "kind": "metric_delta",
+      "variant": "geomancy_range_extended",
+      "label_suffix": "geomancy_range_extended",
+      "quote": "Increases the range of your Geomancy spells by $s1%",
+      "trigger_spell": 681536,
+      "gate_spell": 680458,
+      "target": "dummy",
+      "dummy_distance": 38.3,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 2300,
+      "expire_ms": 1600,
+      "observe_source": "$s1 = 20 (680458 Effect[0] aura 108 SPELLMOD_RANGE MiscValue 5, BasePoints 19 + DieSides 1 = +20%, mask [0x808, 0x2200, 0x10200002] matching Stoneshard 681536 base range 30 yd; Spell.dbc). With 2.775 yd combat reach: 32.775 yd base, 38.775 yd extended (+6 yd; +-10% of +6 yd = 38.175 / 39.375 yd). At 38.3 yd, refused (97) before learning 680458 and accepted (0) after. Paired with geomancy_range_capped at 39.2 yd. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680458,
+      "name": "Gaze of Therazane R2 (Stoneshard Geomancy range capped at 39.2 yd)",
+      "kind": "metric_delta",
+      "variant": "geomancy_range_capped",
+      "label_suffix": "geomancy_range_capped",
+      "quote": "Increases the range of your Geomancy spells by $s1%",
+      "trigger_spell": 681536,
+      "gate_spell": 680458,
+      "target": "dummy",
+      "dummy_distance": 39.2,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "wait_ms": 600,
+      "expire_ms": 1600,
+      "observe_source": "Upper range bracket for 680458 (+20% = +6 yd) on Stoneshard 681536 (30 * 1.20 + 2.775 = 38.775 yd; +10% of +6 yd = 39.375 yd): at 39.2 yd, refused (97) both before and after learning 680458, excluding +10% off +6 yd and +40% (+12 yd). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680458,
+      "name": "Gaze of Therazane R2 (Seismic Tremor range extended to 37.3 yd)",
+      "kind": "metric_delta",
+      "variant": "seismic_range_extended",
+      "label_suffix": "seismic_range_extended",
+      "quote": "and of Seismic spells by $s2 yds.",
+      "trigger_spell": 681114,
+      "gate_spell": 680458,
+      "target": "dummy",
+      "dummy_distance": 37.3,
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681114
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 1600,
+      "observe_source": "$s2 = 16 (680458 Effect[1] aura 107 SPELLMOD_RANGE MiscValue 5, BasePoints 15 + DieSides 1 = +16 yd, mask [0x50, 0x400000, 0x40400] matching Seismic Tremor 681114 base range 20 yd; Spell.dbc). With 2.775 yd combat reach: 22.775 yd base, 38.775 yd extended (+-10% of +16 yd = 37.175 / 40.375 yd). At 37.3 yd, refused (97) before learning 680458 and accepted (0) after. Paired with seismic_range_capped at 40.2 yd. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 680458,
+      "name": "Gaze of Therazane R2 (Seismic Tremor range capped at 40.2 yd)",
+      "kind": "metric_delta",
+      "variant": "seismic_range_capped",
+      "label_suffix": "seismic_range_capped",
+      "quote": "and of Seismic spells by $s2 yds.",
+      "trigger_spell": 681114,
+      "gate_spell": 680458,
+      "target": "dummy",
+      "dummy_distance": 40.2,
+      "cast_power": 2000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681114
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "wait_ms": 600,
+      "expire_ms": 1600,
+      "observe_source": "Upper range bracket for 680458 (+16 yd) on Seismic Tremor 681114 (20 + 16 + 2.775 = 38.775 yd; +10% of +16 yd = 40.375 yd): at 40.2 yd, refused (97) both before and after learning 680458, excluding +10% off +16 yd and +32 yd. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681363,
+      "name": "Rock Solid (Rock Barrier lasts 15 hits instead of 10)",
+      "kind": "block_charge_strikes",
+      "variant": "barrier_charges",
+      "label_suffix": "barrier_charges",
+      "quote": "Increases the amount of charges of Rock Barrier by $s1.",
+      "aura": 503630,
+      "effect": 0,
+      "require_block": false,
+      "strike_spell": 34580,
+      "striker_untriggered": true,
+      "striker_auras": [
+        803393,
+        19951
+      ],
+      "cast_power": 2000,
+      "observe_source": "$s1 = 5 (681363 Effect[0] aura 107 SPELLMOD_CHARGES MiscValue 4, BasePoints 4 + DieSides 1 = +5, mask 0x200000 matching Rock Barrier 503630; Spell.dbc). Rock Barrier 503630 has ProcCharges 10, Duration 10000 ms, ManaCostPercentage 15, and spell_proc ProcFlags 1048576 (TAKEN_DAMAGE, rev_20260930_46_primalist_rock_barrier_geode.sql); Aura::CalcMaxCharges (SpellAuras.cpp:934) applies SPELLMOD_CHARGES (+5 -> 15). Uses block_charge_strikes with require_block: false, striker_untriggered: true, striker_auras: [803393, 19951] (+100% hit and Pacify Self 19951 aura 25 so Geode 804002 counter-damage cannot cause extra striker melee swings while Impale 34580 PreventionType 0 lands cleanly), Impale 34580 (instant, 0 CD, 300 ms spacing -> 16 strikes in 6.3 s < 10 s): control consumes Rock Barrier on hit 10; treatment (after real learn of 681363) consumes it on hit 15. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681435,
+      "name": "Hammer Time! (Mountain Hammer strikes 1 primary + 4 extra = 5 enemies)",
+      "kind": "count",
+      "quote": "Your Mountain Hammer now strikes up to $s1 enemies.",
+      "expected": 4,
+      "target_rank": 681424,
+      "radius": 10.0,
+      "radius_reason": "$s1 = 5 (681435 Effect[0] aura 107 SPELLMOD_JUMP_TARGETS MiscValue 17, BasePoints 4 + DieSides 1 = +5, mask [0] 0x100000 matching Mountain Hammer 681424; Spell.dbc). Mountain Hammer 681424 has EffectChainTarget[0] 0 and DmgClass 1 (SPELL_DAMAGE_CLASS_MAGIC): Spell::SelectImplicitChainTargets (Spell.cpp:1930-1944) applies +5 -> maxTargets 5 (1 primary + 4 extra via SearchChainTargets with default 10.0 yd magic jump radius at Spell.cpp:2223-2230). With headroom 1 (5 extra dummies inside 10 yd), 0 extra are hit before learn and exactly 4 extra after. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681478,
+      "name": "Untamed (Primal Rush displacement 20 yd -> 23 yd)",
+      "kind": "metric_delta",
+      "variant": "primal_rush_range",
+      "label_suffix": "primal_rush_range",
+      "quote": "Increases the range of Primal Rush by $s2 yds.",
+      "trigger_spell": 502724,
+      "gate_spell": 681478,
+      "target": "caster",
+      "metric": "position_x",
+      "fields": {},
+      "displacement": {},
+      "before_expected": 20,
+      "expected": 23,
+      "expected_gain": 3,
+      "tolerance": 0.25,
+      "wait_ms": 1500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 3 (681478 Effect[1] aura 107 SPELLMOD_RADIUS MiscValue 6, BasePoints 2 + DieSides 1 = +3 yd, mask [0] 0x4000 matching Primal Rush 502724; Spell.dbc). Primal Rush 502724 Effect[1] is SPELL_EFFECT_CHARGE_DEST (149) with EffectRadiusIndex[1] 9 (20.0 yd). relocate_before_trigger dx -20 steps back into open ground before each rush so the after rush does not hit the Northshire terrain boundary; 2D displacement (metric position_x with displacement) reads 20 yd before learning 681478 (control) and 23 yd after (+3 yd gain, tolerance 0.25 yd excludes 0, +6 yd, and +-10% off +3 yd). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs.",
+      "relocate_before_trigger": {
+        "dx": -20
+      }
+    },
+    {
+      "spell": 681494,
+      "name": "Whispers of the Earth (Geode Barrage cast time 2500 ms -> 2200 ms)",
+      "kind": "metric_delta",
+      "variant": "geode_barrage",
+      "label_suffix": "geode_barrage",
+      "quote": "Reduces the cast time of Geode Barrage and Stoneshard by 0.3 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 681494,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 502776
+      },
+      "before_expected": 2500,
+      "expected": 2200,
+      "expected_gain": -300,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "geode_barrage",
+        "stoneshard",
+        "earthquake_control"
+      ],
+      "observe_source": "0.3 sec = -300 ms (681494 Effect[1] aura 107 SPELLMOD_CASTING_TIME MiscValue 10, BasePoints -301 + DieSides 1 = -300 ms, mask [0x800, 0x200, 0] matching Geode Barrage 502776 CastingTimeIndex 19 = 2500 ms and Stoneshard 681536 CastingTimeIndex 5 = 2000 ms; Spell.dbc). Live spell_cast_time_ms of 502776 drops 2500 -> 2200 ms (-300 ms, tolerance 1 ms). Paired via use_time_contrast with stoneshard (-300 ms) and earthquake_control (0 ms). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681494,
+      "name": "Whispers of the Earth (Stoneshard cast time 2000 ms -> 1700 ms)",
+      "kind": "metric_delta",
+      "variant": "stoneshard",
+      "label_suffix": "stoneshard",
+      "quote": "Reduces the cast time of Geode Barrage and Stoneshard by 0.3 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 681494,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 2000,
+      "expected": 1700,
+      "expected_gain": -300,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "geode_barrage",
+        "stoneshard",
+        "earthquake_control"
+      ],
+      "observe_source": "Stoneshard 681536 (CastingTimeIndex 5 = 2000 ms, SpellFamilyFlags[1] 0x200) cast time drops 2000 -> 1700 ms (-300 ms, tolerance 1 ms) after learning 681494. Paired via use_time_contrast with geode_barrage and earthquake_control. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681494,
+      "name": "Whispers of the Earth (control: Earthquake cast time unchanged at 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "earthquake_control",
+      "label_suffix": "earthquake_control",
+      "quote": "Reduces the cast time of Geode Barrage and Stoneshard by 0.3 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 681494,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "geode_barrage",
+        "stoneshard",
+        "earthquake_control"
+      ],
+      "observe_source": "Zero-gain control arm for 681494 Whispers of the Earth (use_time_contrast): Earthquake 520745 (CastingTimeIndex 5 = 2000 ms, SpellFamilyFlags [0, 0, 0x10000000]) is outside 681494's class mask [0x800, 0x200, 0] and stays 2000 -> 2000 ms (gain 0). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 706137,
+      "name": "Keeper of the Grove (Bramblepatch cooldown 120s -> 90s)",
+      "kind": "cost_gate",
+      "variant": "bramblepatch_cd",
+      "label_suffix": "bramblepatch_cd",
+      "quote": "Reduces the cooldown of Bramblepatch by $/1000;s1 sec.",
+      "gated_spell": 806415,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "caster",
+      "observe_source": "$/1000;s1 = 30 sec (706137 Effect[0] aura 107 SPELLMOD_COOLDOWN MiscValue 11, BasePoints -30001 + DieSides 1 = -30000 ms, mask [0] 0x2 matching Bramblepatch 806415 RecoveryTime 120000 ms; Spell.dbc). Cooldown cost_gate attempts 806415 at 90500 ms without 706137 (refused 67), at 90500 ms with 706137 (accepted 0), and at 89500 ms with 706137 (beyond, refused 67). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 706150,
+      "name": "Nature's Call R1 (healing received +6%)",
+      "kind": "hit_ratio",
+      "variant": "healing_received",
+      "label_suffix": "healing_received",
+      "quote": "Increases your healing done and received by $s1%.",
+      "expected": 1.06,
+      "metric": "spell_heal_total",
+      "observe_spell": 25297,
+      "caster": "ally",
+      "target": "caster",
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 2000,
+      "control": {},
+      "treatment": {
+        "learn": [
+          706150
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "$s1 = 6 (706150 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT BasePoints 5 + DieSides 1 = +6% healing received; Spell.dbc). Grouped ally (without 706150, isolating healing received from Effect[1] healing done) casts Healing Touch 25297 (Nature heal, spell_power 20000) 20 non-crit times on the caster before (control) and after learning 706150 (treatment): expected ratio 1.06 (G-19 band [1.04, 1.08] excludes 1.00 and 1.1236). Paired with healing_done. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 706150,
+      "name": "Nature's Call R1 (healing done +6%)",
+      "kind": "hit_ratio",
+      "variant": "healing_done",
+      "label_suffix": "healing_done",
+      "quote": "Increases your healing done and received by $s1%.",
+      "expected": 1.06,
+      "metric": "spell_heal_total",
+      "observe_spell": 502808,
+      "caster": "caster",
+      "target": "ally",
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 1000,
+      "control": {},
+      "treatment": {
+        "learn": [
+          706150
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "$s1 = 6 (706150 Effect[1] aura 136 SPELL_AURA_MOD_HEALING_DONE_PERCENT MiscValue 126 magic schools, BasePoints 5 + DieSides 1 = +6% healing done; Spell.dbc). Caster heals a grouped ally (without 706150, isolating healing done from Effect[0] healing received) with Hand of the Earthmother 502808 (instant Nature heal, 350 Rage, cast_power 1000, spell_power 20000) 20 non-crit times before (control) and after learning 706150 (treatment): expected ratio 1.06 (G-19 band [1.04, 1.08] excludes 1.00 and 1.1236). Paired with healing_received. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 706153,
+      "name": "Pulverize R1 (Totemic Smash critical strike chance +10%)",
+      "kind": "metric_delta",
+      "variant": "totemic_smash_crit",
+      "label_suffix": "totemic_smash_crit",
+      "quote": "Increases the critical strike chance of Totemic Smash by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706153,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 802557,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 10 (706153 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE MiscValue 7, BasePoints 9 + DieSides 1 = +10%, mask [2] 0x10 matching Totemic Smash 802557; Spell.dbc). Reads live spell_done_crit_chance of 802557 against dummy before (control) and after a real learn of 706153 (+10.0000, tolerance 0.0001 excludes 0, +20, and +-10% off 10). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 707811,
+      "name": "Pulverize R2 (Totemic Smash critical strike chance +20%)",
+      "kind": "metric_delta",
+      "variant": "totemic_smash_crit",
+      "label_suffix": "totemic_smash_crit",
+      "quote": "Increases the critical strike chance of Totemic Smash by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707811,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 802557,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 20 (707811 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE MiscValue 7, BasePoints 19 + DieSides 1 = +20%, mask [2] 0x10 matching Totemic Smash 802557; Spell.dbc). Reads live spell_done_crit_chance of 802557 against dummy before (control) and after a real learn of 707811 (+20.0000, tolerance 0.0001 excludes 0, +40, and +-10% off 20). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
     }
   ],
   "player_observations": [],
