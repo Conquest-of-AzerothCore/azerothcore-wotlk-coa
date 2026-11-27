@@ -14,6 +14,7 @@ from values import Expectation, TARGET, dataset, facts_of
 
 KIND = 'hit_period'
 ORDER = 11
+EXTRA_INITIAL_PERIOD = 0x200
 
 
 @dataclass(frozen=True)
@@ -104,6 +105,9 @@ def three_ticks_window(spec: HitPeriodSpec):
 
 def hit_period_scenario(class_file: dict, spec: HitPeriodSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
+    if spec.first_tick_at_apply and not records.field('Spell', spec.hit_spell, 'AttributesEx5') & EXTRA_INITIAL_PERIOD:
+        raise ValueError(f'{spec.spell} hit_period first_tick_at_apply needs hit spell {spec.hit_spell} to carry '
+                         f'SPELL_ATTR5_EXTRA_INITIAL_PERIOD (AttributesEx5 0x200)')
     entry = behaviour_entry(records, spec.spell, spec.name, 'hit_period', spec.quote, float(spec.expected_ms))
     distance = dummy_placement(records, spec.spell, spec.dummy_distance, None)
     facts = facts_of(records, spec.trigger_spell)

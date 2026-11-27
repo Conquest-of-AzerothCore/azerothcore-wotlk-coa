@@ -183,8 +183,12 @@ class HitPeriodDummyDistanceTests(unittest.TestCase):
                     behaviour_scenario(load_fixture_class_file(23), toxic_dart_entry(dummy_distance=distance))
 
 
+SERRATED_SHOT = 575836
+
+
 def at_apply_entry(**changes) -> dict:
-    return {**chain_period_entry(), 'window': [0, 2500], 'first_tick_at_apply': True, **changes}
+    return {**chain_period_entry(), 'window': [0, 2500], 'first_tick_at_apply': True, 'hit_spell': SERRATED_SHOT,
+            **changes}
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -232,6 +236,14 @@ class HitPeriodFirstTickAtApplyTests(unittest.TestCase):
         self.assertNotIn('first_tick_at_apply', plain.model)
         self.assertIn('first tick lands at the aura apply', scenario['contract'])
         self.assertTrue(scenario['contract'].startswith(plain_scenario['contract']))
+
+    def test_the_option_needs_a_hit_spell_with_the_extra_initial_period_attribute(self):
+        entry = chain_period_entry()
+        self.assertNotEqual(entry['hit_spell'], SERRATED_SHOT)
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_fixture_class_file(23), {**at_apply_entry(), 'hit_spell': entry['hit_spell']})
+        behaviour_scenario(load_fixture_class_file(23), {**entry, 'window': [0, 2500]})
+        behaviour_scenario(load_fixture_class_file(23), at_apply_entry())
 
     def test_entries_outside_the_rules_are_refused(self):
         for changes in ({'first_tick_at_apply': 'yes'}, {'read_at_cast': True}, {'window': [0, 3000]},
