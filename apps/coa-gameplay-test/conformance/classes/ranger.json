@@ -4921,6 +4921,352 @@
       "tolerance": 1,
       "wait_ms": 1500,
       "observe_source": "data/sql/updates/pending_db_world/rev_1789953857480777600.sql:4-20 spell_group 2000200 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, the raid armor group) lists Defense of the Ancients 705094 and Blood-Cursed Armor 685028, both passive Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID with aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (armor), BasePoints 389 + 1 with 25 per level (EffectRealPointsPerLevel, 1140 at the reference level 60, read at the class level since ADR 1336). The caster's armor is read baseline, after learning 705094 alone (+1140) and after also learning 685028: the combined reading stays at +1140, not +2280 (relation additive, tolerance 1). Tool lane run 20261127-175023 read 276, 1416, 1416. Control for 705094 landing: the ally_armor entry (+1140 alone)."
+    },
+    {
+      "spell": 705072,
+      "name": "Razorquills (control: Toxic Dart ticks every 3000 ms)",
+      "kind": "hit_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "Increases the tick rate of Toxic Dart",
+      "trigger_spell": 807330,
+      "hit_spell": 807330,
+      "expected_ms": 3000,
+      "window": [
+        0,
+        7500
+      ],
+      "fixtures": [
+        [
+          801345,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 10,
+      "dummy_distance": 10,
+      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30), so Elude 801345 is set on the caster as in the advantage entry; RangeIndex 54 (5 to 30 yd), so the dummy stands 10 yd away (dummy_distance, ADR 1338); the travelling dart lands after its flight, so the first tick is read from the cast, not at it; 823764 (spellpen) keeps the Nature dart from being resisted. The hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. Control arm of 705072 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20 ($s1 = 20), EffectSpellClassMask[0] 32768 = SpellFamilyFlags[0] of Toxic Dart (the mask word 2, 64, is the other named spell, Emerald Arrow). Without 705072 Toxic Dart ticks every 3000 ms over [0, 7500] ms (two ticks at least). Reference search 2026-11-27: coa-history spell 705072: 0 events in 186 logs (a passive leaves no event; positive control 803115 Snatch has events); coa-history spell 807330: 253 casts and 4012 periodic damage events in 18 logs, aggregates only (no tick timestamps), so no tick spacing is available."
+    },
+    {
+      "spell": 705072,
+      "name": "Razorquills (Toxic Dart ticks every 2400 ms)",
+      "kind": "hit_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Increases the tick rate of Toxic Dart",
+      "trigger_spell": 807330,
+      "hit_spell": 807330,
+      "expected_ms": 2400,
+      "window": [
+        0,
+        8200
+      ],
+      "fixtures": [
+        [
+          801345,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 10,
+      "dummy_distance": 10,
+      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30), so Elude 801345 is set on the caster as in the advantage entry; RangeIndex 54 (5 to 30 yd), so the dummy stands 10 yd away (dummy_distance, ADR 1338); the travelling dart lands after its flight, so the first tick is read from the cast, not at it; 823764 (spellpen) keeps the Nature dart from being resisted. The hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. 705072 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -20% ($s1 = 20, bp -21 + 1) on 807330's EffectAmplitude 3000: AuraEffect::CalculatePeriodic applies SPELLMOD_ACTIVATION_TIME to the amplitude (SpellAuraEffects.cpp:723-725), so the period is 3000 x 0.8 = 2400 ms, the data reading used for the other classes (Cultist 301317, Felsworn 300485: the data governs; the tooltip's rate reading would be 3000 / 1.2 = 2500, 4% from the data value and inside the same 5% band, so the pair does not separate the two readings). Paired with tick_period_control. The Emerald Arrow half of the clause is not measured here (806921-806925 are held spells). Reference search 2026-11-27: coa-history spell 705072: 0 events in 186 logs (a passive leaves no event; positive control 803115 Snatch has events); coa-history spell 807330: 253 casts and 4012 periodic damage events in 18 logs, aggregates only (no tick timestamps), so no tick spacing is available.",
+      "learn": [
+        705072
+      ]
+    },
+    {
+      "spell": 705055,
+      "name": "Lethal Wounds (control: Toxic Dart ticks every 3000 ms)",
+      "kind": "hit_period",
+      "variant": "toxic_dart_control",
+      "label_suffix": "toxic_dart_control",
+      "quote": "Increases the tick rate of your periodic damage effects",
+      "trigger_spell": 807330,
+      "hit_spell": 807330,
+      "expected_ms": 3000,
+      "window": [
+        0,
+        7500
+      ],
+      "fixtures": [
+        [
+          801345,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 10,
+      "dummy_distance": 10,
+      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30), so Elude 801345 is set on the caster as in the advantage entry; RangeIndex 54 (5 to 30 yd), so the dummy stands 10 yd away (dummy_distance, ADR 1338); the travelling dart lands after its flight, so the first tick is read from the cast, not at it; 823764 (spellpen) keeps the Nature dart from being resisted. The hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. Control arm: 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME, BasePoints -21 + 1 = -20 ($s1 = 20), EffectSpellClassMask [134316032, 3321889792, 2147484896]: word 0 holds 32768 (Toxic Dart) and word 2 holds 128 (Serrated Shot 575836 SpellFamilyFlags[2]). Without 705055 Toxic Dart ticks every 3000 ms. Reference search 2026-11-27: coa-history spell 705055: 0 events in 186 logs (a passive leaves no event; positive control 803115 Snatch has events); coa-history spell 807330: 253 casts and 4012 periodic damage events in 18 logs, aggregates only (no tick timestamps), so no tick spacing is available."
+    },
+    {
+      "spell": 705055,
+      "name": "Lethal Wounds (Toxic Dart ticks every 2400 ms)",
+      "kind": "hit_period",
+      "variant": "toxic_dart",
+      "label_suffix": "toxic_dart",
+      "quote": "Increases the tick rate of your periodic damage effects",
+      "trigger_spell": 807330,
+      "hit_spell": 807330,
+      "expected_ms": 2400,
+      "window": [
+        0,
+        8200
+      ],
+      "fixtures": [
+        [
+          801345,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 10,
+      "dummy_distance": 10,
+      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30), so Elude 801345 is set on the caster as in the advantage entry; RangeIndex 54 (5 to 30 yd), so the dummy stands 10 yd away (dummy_distance, ADR 1338); the travelling dart lands after its flight, so the first tick is read from the cast, not at it; 823764 (spellpen) keeps the Nature dart from being resisted. The hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME, BasePoints -21 + 1 = -20 ($s1 = 20), EffectSpellClassMask [134316032, 3321889792, 2147484896]: word 0 holds 32768 (Toxic Dart) and word 2 holds 128 (Serrated Shot 575836 SpellFamilyFlags[2]). 3000 x 0.8 = 2400 ms (the data governs, as for Razorquills). Paired with toxic_dart_control. Reference search 2026-11-27: coa-history spell 705055: 0 events in 186 logs (a passive leaves no event; positive control 803115 Snatch has events); coa-history spell 807330: 253 casts and 4012 periodic damage events in 18 logs, aggregates only (no tick timestamps), so no tick spacing is available.",
+      "learn": [
+        705055
+      ]
+    },
+    {
+      "spell": 705055,
+      "name": "Lethal Wounds (Serrated Shot ticks every 2400 ms)",
+      "kind": "metric_delta",
+      "variant": "serrated_shot",
+      "label_suffix": "serrated_shot",
+      "quote": "Increases the tick rate of your periodic damage effects",
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 575836,
+        "target": "dummy",
+        "since_spell": 575836
+      },
+      "before_expected": 3000,
+      "expected": 2400,
+      "tolerance": 100,
+      "wait_ms": 7600,
+      "expire_ms": 8500,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, DurationIndex 35 = 4000 ms, AttributesEx5 512 (SPELL_ATTR5_EXTRA_INITIAL_PERIOD: a tick at the apply and one per period), RangeIndex 54 (5 to 30 yd): the dummy stands 15 yd away. One stack of Advantage 804329 is set on the caster in each phase (+4000 ms per stack, 575836's tooltip), so the aura lasts 8000 ms. The caster's spell_damage events of 575836 on the dummy since the cast are read after 7600 ms and the median interval between them is judged (event_interval_median_ms, the Felsworn 300485 shape): a hit_period read_at_cast of this instant first tick flipped in prove-03 (the tick lands in (9, 28] ms in one run and (0, 9] in the other, against the first poll). 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME, BasePoints -21 + 1 = -20 ($s1 = 20), EffectSpellClassMask [134316032, 3321889792, 2147484896]: word 0 holds 32768 (Toxic Dart) and word 2 holds 128 (Serrated Shot 575836 SpellFamilyFlags[2]). 3000 x 0.8 = 2400 ms (the data governs, as for Razorquills); the tooltip's rate reading, 3000 / 1.2 = 2500, is 100 ms away and the tolerance is 100 ms. Read before (control: 705055 not learned, 3000 ms) and after a real learn. Reference search 2026-11-27: coa-history spell 705055: 0 events in 186 logs (a passive leaves no event); spell 575836: 850 casts and 13624 periodic damage events in 26 logs, aggregates only (no tick spacing).",
+      "gate_spell": 705055
+    },
+    {
+      "spell": 575836,
+      "name": "Serrated Shot (ticks every 3 s)",
+      "kind": "metric_delta",
+      "variant": "period",
+      "label_suffix": "period",
+      "quote": "repeating every $t1 sec",
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 575836,
+        "target": "dummy",
+        "since_spell": 575836
+      },
+      "before_expected": 3000,
+      "expected": 3000,
+      "tolerance": 100,
+      "wait_ms": 7600,
+      "expire_ms": 8500,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, DurationIndex 35 = 4000 ms, AttributesEx5 512 (SPELL_ATTR5_EXTRA_INITIAL_PERIOD: a tick at the apply and one per period), RangeIndex 54 (5 to 30 yd): the dummy stands 15 yd away. One stack of Advantage 804329 is set on the caster in each phase (+4000 ms per stack, 575836's tooltip), so the aura lasts 8000 ms. The caster's spell_damage events of 575836 on the dummy since the cast are read after 7600 ms and the median interval between them is judged (event_interval_median_ms, the Felsworn 300485 shape): a hit_period read_at_cast of this instant first tick flipped in prove-03 (the tick lands in (9, 28] ms in one run and (0, 9] in the other, against the first poll). $t1 = 3000 (575836 Effect[0] EffectAmplitude, Spell.dbc). Two real casts in turn (the first aura ends before the second cast), each read at 7600 ms: the median interval is 3000 ms within 100 ms both times. Reference search 2026-11-27: coa-history spell 575836: 850 casts and 13624 periodic damage events in 26 logs, aggregates only, so no tick spacing is available."
+    },
+    {
+      "spell": 573060,
+      "name": "Falconstrike (War Falcon lasts 6 s)",
+      "kind": "metric_delta",
+      "variant": "falcon_lasts",
+      "label_suffix": "falcon_lasts",
+      "quote": "Using a Horn instantly transforms Quick Shot into Falconstrike.",
+      "trigger_spell": 806443,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50393
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "void_on_cast_failure": true,
+      "gate_spell": 573060,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          573338,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_expiry_expected": 0,
+      "wait_ms": 5500,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5200,
+          5900
+        ],
+        "expired": [
+          6100,
+          6800
+        ]
+      },
+      "observe_source": "Falconstrike 806443 (rank 60, SpellLevel 60; chain 806345, 806437-806443) Effect[1] SPELL_EFFECT_TRIGGER_SPELL 520587, whose Effect[0] triggers Falconstrike Summon 520588: Effect[0] 28 SPELL_EFFECT_SUMMON of creature 50393 (War Falcon), DurationIndex 32 = 6000 ms ($520588d, SpellDuration.dbc). The cast needs the talent 573060 and its ready aura 573338 on the caster (AscensionRangerFalconstrike.cpp FalconstrikeReady: HasAura(573060) and HasAura(573338, caster)), so 573060 is the gate learned at the start and 573338 is set on the caster before the cast (the ready state a Horn or five Quick Shots would give). The dummy stands 10 yd away (RangeIndex 4). Owned War Falcon 50393 count: 0 before the cast (control), 1 at game_time [5200, 5900] ms after it (6000 ms minus 13% below) and 0 at [6100, 6800] ms (past the end, within 13%). Reference search 2026-11-27: coa-history spell 520588 (Falconstrike Summon): 3854 SPELL_SUMMON events by players in 15 logs, so the summon happens in play, aggregates only (no lifetime); spell 573060: 0 events in 186 logs (a passive leaves no event)."
+    },
+    {
+      "spell": 800358,
+      "name": "Hawkeye (an arrow every 3 s at a Hunting Shot target)",
+      "kind": "hit_period",
+      "variant": "arrow_period",
+      "label_suffix": "arrow_period",
+      "quote": "You now fire an arrow every $t1 sec",
+      "trigger_spell": 547205,
+      "hit_spell": 801192,
+      "expected_ms": 3000,
+      "window": [
+        0,
+        11000
+      ],
+      "fixtures": [],
+      "learn": [
+        800358
+      ],
+      "poll_ms": 10,
+      "dummy_distance": 10,
+      "observe_source": "Hawkeye 800358 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_ENEMY with aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 3000 ms ($t1), EffectTriggerSpell 801192, EffectRadiusIndex 10 (30 yd, $a1); aura_ascension_ranger_hawkeye::IsMarkedEnemy (AscensionRangerArchery.cpp:299-306) limits the area aura to enemies carrying the caster's Hunting Shot. Hunting Shot rank 547205 (SpellLevel 60, Effect[1] aura 330, DurationIndex 0: the mark stays) is cast at the dummy 10 yd away (RangeIndex 54) with 800358 learned; the hits of Hawkeye 801192 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the arrow period (the first arrow lands at a phase of the periodic timer, so the window [0, 11000] holds at least three). Reference search 2026-11-27: coa-history spell 801192 (Hawkeye): 7206 SPELL_DAMAGE events by players in 10 logs, aggregates only (no timestamps), so no arrow spacing is available; spell 800358: 0 events (a passive)."
+    },
+    {
+      "spell": 520783,
+      "name": "Falcon Diving (a kill summons a War Falcon)",
+      "kind": "metric_delta",
+      "variant": "falcon_kill",
+      "label_suffix": "falcon_kill",
+      "quote": "Killing an enemy that yields experience or honor now summons a War Falcon to aid you in combat for $807119d.",
+      "trigger_spell": 572732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50393
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "void_on_cast_failure": true,
+      "gate_spell": 520783,
+      "after_target_health": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Falcon Diving 520783 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 807119, with the spell_proc row of rev_20260921_40_ranger_dead_procs.sql (ProcFlags 2 PROC_FLAG_KILL, AttributesMask 1 PROC_ATTR_REQ_EXP_OR_HONOR, Cooldown 4000): a kill of an enemy that yields experience triggers Falcon Diving 807119, Effect[0] 28 SPELL_EFFECT_SUMMON of creature 50393 (War Falcon). Quick Shot rank 572732 is cast at the dummy 10 yd away in both phases; after_target_health 1 leaves the dummy at 1 health in the treatment phase only, so that cast kills it and the control cast (full health, 520783 not yet learned) does not; 520783 is the gate learned between the phases. Owned War Falcon 50393 count: 0 in the control phase, 1 at 1500 ms after the killing cast. The summon's 12 s lifetime is the falcon_lasts entry. Reference search 2026-11-27: coa-history spells 520783 and 807119: 0 events in 186 logs; the logs end 2026-08-31 and the proc row that makes Falcon Diving fire is dated 2026-09-21, so the absence is not evidence (no positive control for a kill proc)."
+    },
+    {
+      "spell": 520783,
+      "name": "Falcon Diving (the summoned War Falcon lasts 12 s)",
+      "kind": "metric_delta",
+      "variant": "falcon_lasts",
+      "label_suffix": "falcon_lasts",
+      "quote": "Killing an enemy that yields experience or honor now summons a War Falcon to aid you in combat for $807119d.",
+      "trigger_spell": 807119,
+      "target": "caster",
+      "cast_power": 0,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50393
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 11300,
+      "expiry_wait_ms": 1300,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          10800,
+          11800
+        ],
+        "expired": [
+          12200,
+          13200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Falcon Diving 807119 (the spell 520783's proc triggers) Effect[0] 28 SPELL_EFFECT_SUMMON of creature 50393 (War Falcon), TARGET_DEST_CASTER_BACK_LEFT, DurationIndex 29 = 12000 ms ($807119d, SpellDuration.dbc). The proc's own conditions are the falcon_kill entry; here 807119 is cast on the caster directly, as the proc casts it (AuraEffect::HandleProcTriggerSpellAuraProc casts the triggered spell on the caster), so the lifetime of the summon it makes is read: owned War Falcon 50393 count 0 before the cast (control), 1 at game_time [10800, 11800] ms after it and 0 at [12200, 13200] ms. Reference search 2026-11-27: coa-history spells 520783 and 807119: 0 events in 186 logs; the logs end 2026-08-31 and the proc row that makes Falcon Diving fire is dated 2026-09-21, so the absence is not evidence (no positive control for a kill proc)."
+    },
+    {
+      "spell": 706282,
+      "name": "Forest Fighter (a critical Falconstrike summons an additional War Falcon)",
+      "kind": "metric_delta",
+      "variant": "additional_falcon",
+      "label_suffix": "additional_falcon",
+      "quote": "Critically striking with Falconstrike will now summon an additional War Falcon.",
+      "trigger_spell": 806443,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50393
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "void_on_cast_failure": true,
+      "gate_spell": 706282,
+      "learn": [
+        573060
+      ],
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          573338,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1500,
+      "expire_ms": 7000,
+      "observe_source": "Forest Fighter 706282 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Falconstrike Summon 520588 (Effect[0] SPELL_EFFECT_SUMMON of creature 50393, DurationIndex 32 = 6000 ms; spell_proc row of rev_20260921_40_ranger_dead_procs.sql: ProcFlags 256, HitMask 2 critical); the talent 573060 is learned at the start in both phases, so a Falconstrike 806443 at the dummy (ready aura 573338 set on the caster, forced melee crit rating) summons its own War Falcon 520588 either way: the count reads 1 in the control phase (706282 not known) and 2 after 706282 is learned, with the critical strike forced in both phases by the melee crit rating (Falconstrike carries no SPELL_ATTR0_USES_RANGED_SLOT, so its crit roll uses the melee attack type: a forced ranged crit rating gave 0 critical Falconstrike hits in the prove-06 diagnostic, a forced melee one gave 1 then 2 in prove-07) (the first falcon's 6000 ms end is waited out by expire_ms 7000 between the phases). Reference search 2026-11-27: coa-history spell 706282: 0 events in 186 logs (a passive); the summon 520588 has 3854 SPELL_SUMMON events in 15 logs, in which an additional summon on a critical hit cannot be separated."
     }
   ],
   "player_observations": [],
