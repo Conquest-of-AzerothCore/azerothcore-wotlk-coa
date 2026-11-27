@@ -35,8 +35,12 @@ Sources:
 
 - Proficiencies: Daggers `1180` (skill `173`), Bows `264` (skill `45`) and Polearms `200` (skill `229`) are class 21
   rows of `AscensionLiveBaselineData.h` `Proficiencies` (lines 921-929), granted by `InitializeLiveBaseline`
-  (`AscensionCompat.cpp:1406-1413`). `ClassProficiencies` (`AscensionCustomClassData.h:1438-1442`) holds Bows, Daggers
-  and Crossbows but not Polearms; class 21 has no `TalentProficiencies` row.
+  (`AscensionCompat.cpp:1406-1413`). The same class 21 rows also grant One-Handed Axes `196` (skill `44`),
+  One-Handed Swords `201` (skill `43`), Crossbows `5011` (skill `226`), Fist Weapons `15590` (skill `473`) and
+  `9077` Leather and `9078` Cloth (skills `414` and `415`). The sets use only daggers, polearm and bow because those
+  are the weapon types the sourced spell conditions below name; a one-hand sword was a legitimate weapon type, and
+  was rejected only as the prop item `49340`. `ClassProficiencies` (`AscensionCustomClassData.h:1438-1442`)
+  holds Bows, Daggers and Crossbows but not Polearms; class 21 has no `TalentProficiencies` row.
 - Hand layout: the class 21 starter outfit (`LiveStarterItems`, `AscensionCustomClassData.h:1673-1675`) is 484323
   Weathered Knife (dagger, slot 15), 484373 Weathered Axe (one-hand axe, slot 16) and 484322 Old Bow (slot 17). Dual
   Wield `674` is a class 21 live baseline spell (`AscensionLiveBaselineData.h:160`), as for the Witch Hunter, whose dual
@@ -45,7 +49,8 @@ Sources:
   off-hand strike `560962` has `EquippedItemClass` 2, mask 173555 and the off-hand `AttributesEx3` flag); Rusty Shiv
   `561315` (mask 32768, Dagger); Marked for Death `806973` ("While you have daggers equipped"; trigger `806974` mask
   32768); Assault `803108` (1.75x with a dagger, `AscensionRangerAssault.cpp:42-46`); Flank `804940` (2x with a
-  dagger); Serrated Shot's trigger `802038` (mask 173555).
+  dagger); Serrated Shot's trigger `802038` (mask 173555). Marked for Death `806973` and Rusty Shiv `561315` also
+  support the dagger off hand: the first requires daggers by tooltip, the second a dagger by its DBC mask.
 - Polearm: Skewer `800093` (mask 64 with the main-hand `AttributesEx3` flag); Beatdown `705047`, Ambuscade `705053`,
   Polearm Craft `707885`, Trueshot Lodge Training `803113`/`803855` and Tip of the Spear `807023` name a polearm in
   their tooltips, and their triggers `706586`, `707887`, `712481`, `803854`, `807024` require mask 64;
@@ -78,7 +83,9 @@ Throw `2764` (Thrown) fits no set and stays outside the sets.
 - A behaviour, proc or trigger entry of a polearm talent is measured with the polearm; every other entry with two
   daggers and the bow.
 - Trueshot Lodge Training measures its polearm clause; its off-hand damage clause has no off-hand swing in that set.
-  Beatdown's base chance, the non-dagger damage of Assault and Flank, and Wild Strike's off-hand strike under Tip of
-  the Spear are each measured in one weapon state only.
+  Beatdown's base chance and Wild Strike's off-hand strike under Tip of the Spear are each measured in one weapon
+  state only.
+- Assault `803108` and Flank `804940` both carry `EquippedItemSubClassMask` 173555, which includes subclass 6
+  (polearm), so the Polearm set measures their non-dagger damage and the Daggers set their dagger damage.
 - If the naked run refuses the off-hand Rondel, `weapon_set_spells` gains `{"Daggers": [674]}`.
 - If the owner changes an unsourced item choice, only that item changes, and the naked run and the pair repeat.

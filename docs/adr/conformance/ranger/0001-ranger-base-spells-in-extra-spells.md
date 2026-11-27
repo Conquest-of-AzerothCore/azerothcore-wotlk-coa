@@ -13,8 +13,8 @@ reported 67 candidates that no class file entry accounted for, plus 2 same-name 
 Under [ADR 0016](../../0016-conformance-class-spells-beyond-character-advancement.md) and the kit-listing precedent
 (`apps/coa-gameplay-test/conformance/docs/spell-sets.md`, Bloodmage ADR 0002), a spell outside `CharacterAdvancement.dbc`
 enters the class spell set through `extra_spells` with a combat log event, a live class kit listing
-(`ascensionsidekick data.js coaKits`) or an owner ruling. The owner's private combat log archive was not consulted for
-this decision; no log citation is claimed.
+(`ascensionsidekick data.js coaKits`) or an owner ruling. The owner's private combat log archive was unavailable to this
+session, so no log citation is claimed.
 
 ## Options
 
@@ -27,8 +27,9 @@ this decision; no log citation is claimed.
 ## Decision
 
 `classes/ranger.json` gains 29 `extra_spells` entries, each with the citation
-`ascensionsidekick data.js coaKits Ranger <spec> kit, fetched 2026-09-18` (snapshot fetched 2026-09-18, name matched
-against the DBC spell name):
+`ascensionsidekick data.js coaKits Ranger <spec> kit, fetched 2026-09-18` (snapshot fetched 2026-09-18). Each id below
+comes from the server grant that `audit-extra` found (`ClassSpells`, `LiveBaseline`, trainer rows); the kit name only
+supplies reachability (owner, 2026-11-12, `spell-sets.md:61`):
 
 - Archery (9): `500073` Serrated Shot, `500074` Quick Shot, `500103` Searing Quiver, `572178` Uncover Weakness,
   `800260` Poison Quiver, `800262` Hunting Quiver, `801069` Skirmisher's Quiver, `802036` Skullpiercer,
@@ -59,9 +60,14 @@ and exits 0.
 ## Consequences
 
 - `classes/ranger.json` spans 177 + 29 spells in the generated set; excluded entries stay out of the ledger.
-- A kit citation matches by name only (the snapshot carries no spell ids); a log event for any of the 29 would replace
-  it with a stronger citation.
+- A kit citation matches by name only (the snapshot carries no spell ids, and a name such as Wild Strike can match
+  several records); the id is the server grant's, and a log event for any of the 29 would replace the citation with a
+  stronger one.
+- Coverage gap: Nerve Venom `570244` and Burning Toxin `570245` carry Ranger scripts
+  (`AscensionRangerScaling.cpp`, `rev_20261011_02_coa_ranger_nerve_venom.sql`,
+  `rev_20261011_03_coa_ranger_burning_toxin.sql`) while their Weapon Craft recipes are excluded, so that class-owned
+  code has no clause. Whether the coatings are in conformance scope is the pending owner question Q-r1-4.
 - The 5 Weapon Craft tooltips carry weapon-coating proc clauses and the shared kit's Camper and Improved Waterskins
-  talents mention Bushcraft spells; promoting those spells to `extra_spells` is the remedy if the clause ledger needs
-  them.
+  talents mention Bushcraft spells; promoting those spells to `extra_spells` is the remedy if the owner brings them
+  into scope.
 - The Ranger extra-spell citations need a test of the kit-citation form (the existing check is Necromancer-specific).
