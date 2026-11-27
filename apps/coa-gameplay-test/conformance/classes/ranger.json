@@ -893,6 +893,21 @@
       "cast_spell": 520492,
       "cast_target": "caster",
       "observe_source": "520492 Effect[2] 64 SPELL_EFFECT_TRIGGER_SPELL casts Worn Out 804457 (DurationIndex 5 = 300000 ms, Spell.dbc, the $804457d of the tooltip) on TARGET_UNIT_CASTER_AREA_RAID. The entry casts 520492 at the caster and reads 804457 on it; its expiry pair times the aura from the cast."
+    },
+    {
+      "spell": 800261,
+      "name": "Light Quiver exclusivity",
+      "kind": "exclusivity",
+      "quote": "Only 1 Quiver may be active at a time.",
+      "chain": [
+        800261,
+        500103,
+        800260,
+        800262,
+        801069
+      ],
+      "wait_ms": 3200,
+      "observe_source": "The five Ranger Quivers (AscensionClassMechanics.cpp:177-181: Searing 500103, Poison 800260, Light 800261, Hunting 800262, Skirmisher's 801069) share RecoveryTime and CategoryRecoveryTime 3000 (Spell.dbc). Each Quiver of the chain is cast in turn, looping back to the first: the previous Quiver's aura must be gone and the new one present (same entry shape as Witch Hunter Tonic exclusivity 802278)."
     }
   ],
   "player_observations": [],
