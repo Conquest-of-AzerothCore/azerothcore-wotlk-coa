@@ -8,3 +8,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | ADR | Title | Note |
 |---|---|---|
 | [0001](0001-ranger-base-spells-in-extra-spells.md) | Ranger base spells in extra_spells | accepted |
+| [0002](0002-ranger-weapon-sets.md) | Ranger weapon sets | accepted |

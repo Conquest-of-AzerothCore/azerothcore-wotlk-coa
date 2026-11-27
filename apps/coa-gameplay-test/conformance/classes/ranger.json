@@ -4,42 +4,61 @@
   "race": 1,
   "level": 60,
   "weapon": {
-    "item": 49340,
+    "item": 2534,
     "slot": 15,
-    "subclass": 7,
-    "min_damage": 1.440000057220459,
-    "max_damage": 2.4000000953674316,
+    "subclass": 15,
+    "min_damage": 28.46,
+    "max_damage": 45.46,
     "speed_ms": 1600,
     "inventory_type": 13,
-    "normalized_speed": 2.4
+    "normalized_speed": 1.7,
+    "skill_line": 173
   },
   "skill_lines": [
-    43,
     76,
     77,
-    78
+    78,
+    173
   ],
   "ratings": {
     "spell_hit_rating": 10000,
     "melee_hit_rating": 10000,
     "expertise_rating": 10000
   },
-  "reference_stats": {},
+  "reference_stats": {
+    "attack_power": 291.0,
+    "ranged_attack_power": 240.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 61.0,
+    "stat 1": 130.0,
+    "stat 2": 94.0,
+    "stat 3": 62.0,
+    "stat 4": 65.0,
+    "skill 76": 300.0,
+    "skill 77": 300.0,
+    "skill 78": 300.0,
+    "skill 173": 300.0
+  },
   "log_queries": {},
-  "alternate_weapons": [
+  "alternate_weapons": [],
+  "off_hand_weapons": [
     {
-      "item": 72038,
-      "slot": 15,
-      "subclass": 0,
-      "min_damage": 2.3399999141693115,
-      "max_damage": 3.9000000953674316,
-      "speed_ms": 2600,
+      "item": 2534,
+      "slot": 16,
+      "subclass": 15,
+      "min_damage": 28.46,
+      "max_damage": 45.46,
+      "speed_ms": 1600,
       "inventory_type": 13,
-      "normalized_speed": 2.4,
-      "skill_line": 44
+      "normalized_speed": 1.7,
+      "skill_line": 173
     }
   ],
-  "off_hand_weapons": [],
   "known_auras": [],
   "probe_auras": [],
   "extra_spells": [
@@ -405,5 +424,77 @@
       "name": "Weapon Craft: Jagged Edge",
       "reason": "Bushcraft profession spell (skill line 505, trainer-taught): recipe that applies a timed weapon coating; absent from the Ranger kit listing"
     }
-  ]
+  ],
+  "weapon_sets": {
+    "Daggers": {
+      "main_hand": {
+        "item": 2534,
+        "slot": 15,
+        "subclass": 15,
+        "min_damage": 28.46,
+        "max_damage": 45.46,
+        "speed_ms": 1600,
+        "inventory_type": 13,
+        "normalized_speed": 1.7,
+        "skill_line": 173
+      },
+      "off_hand": {
+        "item": 2534,
+        "slot": 16,
+        "subclass": 15,
+        "min_damage": 28.46,
+        "max_damage": 45.46,
+        "speed_ms": 1600,
+        "inventory_type": 13,
+        "normalized_speed": 1.7,
+        "skill_line": 173
+      },
+      "ranged": {
+        "item": 3027,
+        "slot": 17,
+        "subclass": 2,
+        "min_damage": 20.8,
+        "max_damage": 39.7,
+        "speed_ms": 2400,
+        "inventory_type": 15,
+        "normalized_speed": 2.8,
+        "skill_line": 45
+      }
+    },
+    "Polearm": {
+      "main_hand": {
+        "item": 15811,
+        "slot": 15,
+        "subclass": 6,
+        "min_damage": 77.24,
+        "max_damage": 108.2,
+        "speed_ms": 3800,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 229
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 3027,
+        "slot": 17,
+        "subclass": 2,
+        "min_damage": 20.8,
+        "max_damage": 39.7,
+        "speed_ms": 2400,
+        "inventory_type": 15,
+        "normalized_speed": 2.8,
+        "skill_line": 45
+      }
+    }
+  },
+  "default_weapon_set": "Daggers",
+  "spell_weapon_sets": {
+    "705047": "Polearm",
+    "705053": "Polearm",
+    "707885": "Polearm",
+    "800093": "Polearm",
+    "803113": "Polearm",
+    "803855": "Polearm",
+    "807023": "Polearm"
+  }
 }
