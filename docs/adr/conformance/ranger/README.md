@@ -28,3 +28,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0019](0019-falconstrike-deals-ranged-weapon-damage.md) | Falconstrike deals ranged weapon damage | accepted |
 | [0020](0020-serrations-poisoned-bonus-reaches-every-ability.md) | Serrations' poisoned bonus reaches every Ranger ability | accepted |
 | [0021](0021-skirmishers-quiver-critical-damage-every-school.md) | Skirmisher's Quiver raises critical damage of every school | accepted |
+| [0024](0024-skydiver-lasts-for-woodland-stalker-rangers.md) | Skydiver lasts through Backstep's leap for Rangers who know Woodland Stalker | accepted |

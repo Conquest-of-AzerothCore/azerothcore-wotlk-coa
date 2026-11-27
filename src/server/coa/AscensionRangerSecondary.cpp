@@ -16,6 +16,9 @@ namespace
 constexpr uint32 AdvantageCompanions[] = {520614, 704337, 801429, 801700, 802612};
 constexpr uint32 NeurotoxinSilence = 500616;
 constexpr uint32 AdvantageSilenceDuration = 704337;
+constexpr uint32 Skydiver = 800684;
+constexpr uint32 Backstep = 800685;
+constexpr uint32 WoodlandStalker = 705034;
 
 std::mutex neurotoxinSilenceLock;
 std::map<std::pair<ObjectGuid, ObjectGuid>, int32> neurotoxinSilenceBonus;
@@ -97,6 +100,11 @@ public:
 
     void OnCalcMaxDuration(Aura const* aura, int32& duration) override
     {
+        if (aura->GetId() == Skydiver)
+        {
+            GiveSkydiverBackstepLifetime(aura, duration);
+            return;
+        }
         if (aura->GetId() != NeurotoxinSilence || duration <= 0 || aura->GetType() != UNIT_AURA_TYPE)
             return;
         int32 const captured = TakeNeurotoxinSilence(aura->GetCasterGUID(), aura->GetOwner()->GetGUID());
@@ -104,6 +112,16 @@ public:
         int32 const remaining = caster ? AdvantageSilenceBonus(caster) : 0;
         if (captured > remaining)
             duration += captured - remaining;
+    }
+
+    static void GiveSkydiverBackstepLifetime(Aura const* aura, int32& duration)
+    {
+        if (duration != 0)
+            return;
+        Unit const* caster = aura->GetCaster();
+        SpellInfo const* backstep = sSpellMgr->GetSpellInfo(Backstep);
+        if (caster && backstep && caster->HasAura(WoodlandStalker))
+            duration = backstep->GetMaxDuration();
     }
 
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
