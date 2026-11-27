@@ -290,9 +290,14 @@
     "spell": 572113,
     "clause": "Precisely shoot an enemy from a great distance, inflicting ${$m1+$RAP*0.485} Physical damage.",
     "labels": [
-      "572113 effect_value e0 #0"
+      "572113 effect_value e0 #0",
+      "572113 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 26
   },
   {
     "spell": 572113,
@@ -1248,9 +1253,14 @@
     "spell": 561186,
     "clause": "dealing ${$m1+0+$AP*0.3} Ranged Physical damage.",
     "labels": [
-      "561186 effect_value e0 #1"
+      "561186 effect_value e0 #1",
+      "561186 behaviour_hit_ratio ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 127
   },
   {
     "spell": 561186,
@@ -1761,8 +1771,14 @@
   {
     "spell": 681539,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "681539 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 181
   },
   {
     "spell": 704311,
@@ -2139,8 +2155,14 @@
   {
     "spell": 706399,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706399 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 220
   },
   {
     "spell": 705071,
@@ -2263,8 +2285,14 @@
   {
     "spell": 705094,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705094 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 234
   },
   {
     "spell": 705098,
@@ -2329,9 +2357,14 @@
     "clause": "Knockout and Bushwhack now increases your damage dealt against the target by $706749s1% for $706749d.",
     "labels": [
       "706748 effect_value 706749e0 #0",
-      "706748 spell_duration 706749 #1"
+      "706748 spell_duration 706749 #1",
+      "706748 behaviour_hit_ratio knockout"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-09",
+    "claim_index": 241
   },
   {
     "spell": 707319,
@@ -2343,7 +2376,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "prove-08",
     "claim_index": 242
   },
   {
@@ -2362,9 +2395,9 @@
       "707319 behaviour_metric_delta attack_power"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "prove-08",
     "claim_index": 244
   },
   {
@@ -3111,9 +3144,14 @@
     "spell": 547205,
     "clause": "dealing Ranged Weapon Damage plus $s1 to each enemy.",
     "labels": [
-      "547205 effect_value #1"
+      "547205 effect_value #1",
+      "547205 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 321
   },
   {
     "spell": 547205,
@@ -3164,7 +3202,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "prove-06",
     "claim_index": 326
   },
   {
@@ -3174,12 +3212,13 @@
       "801434 effect_value e1 #1",
       "801434 aura_amount e1 #1",
       "801434 aura_duration_ms #2",
-      "801434 behaviour_metric_delta attack_power"
+      "801434 behaviour_metric_delta attack_power",
+      "801434 behaviour_metric_delta ranged_attack_power"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "prove-06",
     "claim_index": 327
   },
   {
@@ -3199,8 +3238,14 @@
   {
     "spell": 801435,
     "clause": "Damage caused will interrupt this effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801435 behaviour_metric_delta damage_breaks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 330
   },
   {
     "spell": 801435,
@@ -3633,8 +3678,14 @@
   {
     "spell": 805888,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805888 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 378
   },
   {
     "spell": 806342,
