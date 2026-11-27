@@ -5723,7 +5723,7 @@
       "learn": [
         573060
       ],
-      "force_crit": "melee",
+      "force_crit": "ranged",
       "phase_auras": [
         [
           573338,
@@ -5734,7 +5734,7 @@
       ],
       "wait_ms": 1500,
       "expire_ms": 7000,
-      "observe_source": "Forest Fighter 706282 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Falconstrike Summon 520588 (Effect[0] SPELL_EFFECT_SUMMON of creature 50393, DurationIndex 32 = 6000 ms; spell_proc row of rev_20260921_40_ranger_dead_procs.sql: ProcFlags 256, HitMask 2 critical); the talent 573060 is learned at the start in both phases, so a Falconstrike 806443 at the dummy (ready aura 573338 set on the caster, forced melee crit rating) summons its own War Falcon 520588 either way: the count reads 1 in the control phase (706282 not known) and 2 after 706282 is learned, with the critical strike forced in both phases by the melee crit rating (Falconstrike carries no SPELL_ATTR0_USES_RANGED_SLOT, so its crit roll uses the melee attack type: a forced ranged crit rating gave 0 critical Falconstrike hits in the prove-06 diagnostic, a forced melee one gave 1 then 2 in prove-07) (the first falcon's 6000 ms end is waited out by expire_ms 7000 between the phases). Reference search 2026-11-27: coa-history spell 706282: 0 events in 186 logs (a passive); the summon 520588 has 3854 SPELL_SUMMON events in 15 logs, in which an additional summon on a critical hit cannot be separated."
+      "observe_source": "Forest Fighter 706282 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Falconstrike Summon 520588 (Effect[0] SPELL_EFFECT_SUMMON of creature 50393, DurationIndex 32 = 6000 ms; spell_proc row of rev_20260921_40_ranger_dead_procs.sql: ProcFlags 256, HitMask 2 critical); the talent 573060 is learned at the start in both phases, so a Falconstrike 806443 at the dummy (ready aura 573338 set on the caster, forced ranged crit rating) summons its own War Falcon 520588 either way: the count reads 1 in the control phase (706282 not known) and 2 after 706282 is learned, with the critical strike forced in both phases by the ranged crit rating (Ranger ADR 0019: the contract gives every Falconstrike rank the bow and crossbow subclass mask, so the spell takes the ranged attack type and its crit roll reads the ranged crit chance; before it, the roll read the melee attack type) (the first falcon's 6000 ms end is waited out by expire_ms 7000 between the phases). Reference search 2026-11-27: coa-history spell 706282: 0 events in 186 logs (a passive); the summon 520588 has 3854 SPELL_SUMMON events in 15 logs, in which an additional summon on a critical hit cannot be separated."
     },
     {
       "spell": 573043,
@@ -6957,7 +6957,7 @@
       "learn": [
         573060
       ],
-      "force_crit": "melee",
+      "force_crit": "ranged",
       "phase_auras": [
         [
           573338,
@@ -6972,7 +6972,7 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "observe_source": "705071 Effect[2] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Plumes of War 705078 (Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 4 + 1 = +5% ($705078s1), StackAmount 5, DurationIndex 8 = 15000 ms); one Falconstrike 806443 (talent 573060 learned in both phases, ready aura 573338 set) is cast at the dummy under a forced melee crit rating: 705078 reads 0 stacks before the learn of 705071 (control) and 1 after."
+      "observe_source": "705071 Effect[2] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Plumes of War 705078 (Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 4 + 1 = +5% ($705078s1), StackAmount 5, DurationIndex 8 = 15000 ms); one Falconstrike 806443 (talent 573060 learned in both phases, ready aura 573338 set) is cast at the dummy under a forced ranged crit rating (the ranged attack type of Ranger ADR 0019): 705078 reads 0 stacks before the learn of 705071 (control) and 1 after."
     },
     {
       "kind": "metric_delta",
@@ -6992,7 +6992,7 @@
       "learn": [
         573060
       ],
-      "force_crit": "melee",
+      "force_crit": "ranged",
       "setup_casts": [
         806443,
         800086,
@@ -7020,7 +7020,7 @@
       },
       "before_expected": 0,
       "expected": 5,
-      "observe_source": "705078 StackAmount 5 (Spell.dbc, $705078u): six Falconstrikes 806443 (five setup casts, each followed by a Horn of War 800086 setup cast that restores the ready aura 573338 as the script does, AscensionRangerFalconstrike.cpp:79-83, 3500 ms apart (the Falconstrike category 194 recovers in 6000 ms), and the timed one) under a forced melee crit rating each add a stack with 705071 learned: the aura reads 5 stacks after the sixth, the cap; without 705071 (control) 0. A cap above 5 would read 6."
+      "observe_source": "705078 StackAmount 5 (Spell.dbc, $705078u): six Falconstrikes 806443 (five setup casts, each followed by a Horn of War 800086 setup cast that restores the ready aura 573338 as the script does, AscensionRangerFalconstrike.cpp:79-83, 3500 ms apart (the Falconstrike category 194 recovers in 6000 ms), and the timed one) under a forced ranged crit rating (the ranged attack type of Ranger ADR 0019) each add a stack with 705071 learned: the aura reads 5 stacks after the sixth, the cap; without 705071 (control) 0. A cap above 5 would read 6."
     },
     {
       "spell": 705071,

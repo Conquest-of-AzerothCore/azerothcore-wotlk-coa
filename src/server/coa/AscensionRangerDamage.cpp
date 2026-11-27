@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionRangerDamage.h"
+#include "ItemTemplate.h"
 #include "Log.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -39,6 +40,13 @@ constexpr std::array<FalconstrikeRank, 7> FALCONSTRIKE_RANKS = {{
     {806443, 3196}
 }};
 
+constexpr std::array<uint32, 8> FALCONSTRIKE_WEAPON_SPELLS = {
+    806345, 806437, 806438, 806439, 806440, 806441, 806442, 806443
+};
+constexpr int32 FALCONSTRIKE_MELEE_SUBCLASS_MASK = 41105;
+constexpr int32 FALCONSTRIKE_RANGED_SUBCLASS_MASK =
+    (1 << ITEM_SUBCLASS_WEAPON_BOW) | (1 << ITEM_SUBCLASS_WEAPON_CROSSBOW);
+
 void ApplyFalconstrikeWeaponContract(SpellInfo* spellInfo)
 {
     auto const rank = std::find_if(FALCONSTRIKE_RANKS.begin(), FALCONSTRIKE_RANKS.end(),
@@ -58,6 +66,22 @@ void ApplyFalconstrikeWeaponContract(SpellInfo* spellInfo)
         percent.BasePoints = FALCONSTRIKE_WEAPON_BASE_POINTS;
     else
         LOG_ERROR("coa", "Skipped unexpected Falconstrike weapon record {}", spellInfo->Id);
+}
+
+void ApplyFalconstrikeRangedWeaponContract(SpellInfo* spellInfo)
+{
+    if (std::find(FALCONSTRIKE_WEAPON_SPELLS.begin(), FALCONSTRIKE_WEAPON_SPELLS.end(), spellInfo->Id) ==
+        FALCONSTRIKE_WEAPON_SPELLS.end())
+        return;
+
+    if (spellInfo->EquippedItemSubClassMask & ITEM_SUBCLASS_MASK_WEAPON_RANGED)
+        return;
+
+    if (spellInfo->SpellFamilyName == RANGER_SPELL_FAMILY && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_RANGED &&
+        spellInfo->EquippedItemClass == -1 && spellInfo->EquippedItemSubClassMask == FALCONSTRIKE_MELEE_SUBCLASS_MASK)
+        spellInfo->EquippedItemSubClassMask = FALCONSTRIKE_RANGED_SUBCLASS_MASK;
+    else
+        LOG_ERROR("coa", "Skipped unexpected Falconstrike ranged weapon record {}", spellInfo->Id);
 }
 
 bool IsRustyShivContract(SpellInfo const* spellInfo)
@@ -219,6 +243,7 @@ void ApplyAscensionRangerDamageContracts(SpellInfo* spellInfo)
 
     ApplyWildStrikeOffHandContract(spellInfo);
     ApplyFalconstrikeWeaponContract(spellInfo);
+    ApplyFalconstrikeRangedWeaponContract(spellInfo);
 
     if (spellInfo->Id != SPELL_RANGER_RUSTY_SHIV ||
         spellInfo->SpellFamilyName != RANGER_SPELL_FAMILY)
