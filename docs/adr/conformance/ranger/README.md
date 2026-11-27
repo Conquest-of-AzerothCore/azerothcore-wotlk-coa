@@ -17,3 +17,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0009](0009-searing-quiver-fire-share-counts-the-tuning-once.md) | Searing Quiver's Fire Arrows deal 15% of the shot the Ranger dealt | accepted |
 | [0010](0010-headshots-only-stacks-from-ticks.md) | Headshots Only stacks only from periodic damage | accepted; no server change |
 | [0011](0011-lethal-cunning-advantage-on-elude-entry.md) | Lethal Cunning grants an Advantage stack on entering Elude | accepted |
+| [0012](0012-snatch-disarm-lasts-three-seconds.md) | Snatch's disarm lasts 3 seconds | accepted |

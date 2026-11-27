@@ -54,11 +54,14 @@ int main()
     SpellDurationEntry snatchDuration;
     snatchDuration.ID = 35;
     manager.rows[803115].DurationEntry = &snatchDuration;
+    SpellDurationEntry disarmDuration;
+    disarmDuration.ID = 27;
     SpellInfo snatch;
     snatch.Id = 803123;
     snatch.SpellFamilyName = 27;
+    snatch.DurationEntry = &disarmDuration;
     ApplyAscensionRangerTalentContracts(&snatch);
-    assert(snatch.DurationEntry == &snatchDuration);
+    assert(snatch.DurationEntry == &disarmDuration);
     SpellInfo info;
     info.Id = 802036;
     info.SpellFamilyName = 27;
