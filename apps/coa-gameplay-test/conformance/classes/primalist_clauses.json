@@ -34,11 +34,25 @@
   {
     "spell": 92149,
     "clause": "Empowers some of your abilities and increases your spell haste by $680441s1% for $680441d,",
-    "labels": [
-      "92149 effect_value 680441e0 #0",
-      "92149 spell_duration 680441 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "increases your spell haste by $680441s1%",
+        "labels": [
+          "92149 effect_value 680441e0 #0"
+        ]
+      },
+      {
+        "claim": "for $680441d",
+        "labels": [
+          "92149 spell_duration 680441 #1"
+        ]
+      },
+      {
+        "claim": "Empowers some of your abilities",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 92149,
@@ -64,19 +78,38 @@
   {
     "spell": 92150,
     "clause": "All melee damage, or healing done, now has a $92150h% chance to grant you Aftershock for $301086d.",
-    "labels": [
-      "92150 effect_value #0",
-      "92150 spell_duration 301086 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "All melee damage, or healing done, now has a $92150h% chance to grant you Aftershock",
+        "labels": [
+          "92150 effect_value #0"
+        ]
+      },
+      {
+        "claim": "for $301086d",
+        "labels": [
+          "92150 spell_duration 301086 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 92150,
     "clause": "Your next Geode Barrage or Earthquake within $301086d is now instant cast",
-    "labels": [
-      "92150 spell_duration 301086 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $301086d",
+        "labels": [
+          "92150 spell_duration 301086 #2"
+        ]
+      },
+      {
+        "claim": "Your next Geode Barrage or Earthquake is now instant cast",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 92150,
@@ -119,10 +152,23 @@
   {
     "spell": 300693,
     "clause": "Raise the earth in a line in front of you with molten fury, dealing ${$m1+0+$AP*.22+$STA*.5} Physical damage and granting you Thane's Rage and Aftershock.",
-    "labels": [
-      "300693 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Raise the earth in a line in front of you with molten fury, dealing ${$m1+0+$AP*.22+$STA*.5} Physical damage",
+        "labels": [
+          "300693 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and granting you Thane's Rage",
+        "labels": []
+      },
+      {
+        "claim": "and Aftershock.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 300693,
@@ -135,18 +181,36 @@
   {
     "spell": 300693,
     "clause": "and your Stamina by 10% of your Strength for $804124d.",
-    "labels": [
-      "300693 spell_duration 804124 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $804124d",
+        "labels": [
+          "300693 spell_duration 804124 #2"
+        ]
+      },
+      {
+        "claim": "and your Stamina by 10% of your Strength",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 300693,
     "clause": "Your next Geode Barrage or Earthquake within $301086d is now instant cast",
-    "labels": [
-      "300693 spell_duration 301086 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $301086d",
+        "labels": [
+          "300693 spell_duration 301086 #3"
+        ]
+      },
+      {
+        "claim": "Your next Geode Barrage or Earthquake is now instant cast",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 300693,
@@ -181,11 +245,21 @@
   {
     "spell": 300695,
     "clause": "and haste by ${$m2}% for $d,",
-    "labels": [
-      "300695 effect_value 806068e1 #1",
-      "300695 spell_duration 806068 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and haste by ${$m2}%",
+        "labels": [
+          "300695 effect_value 806068e1 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "300695 spell_duration 806068 #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 300695,
@@ -211,10 +285,19 @@
   {
     "spell": 300698,
     "clause": "Increases the damage dealt by Seismic abilities by $s2% and allows their periodic damage to critically strike.",
-    "labels": [
-      "300698 effect_value e1 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases the damage dealt by Seismic abilities by $s2%",
+        "labels": [
+          "300698 effect_value e1 #0"
+        ]
+      },
+      {
+        "claim": "and allows their periodic damage to critically strike.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 300728,
@@ -227,10 +310,19 @@
   {
     "spell": 300728,
     "clause": "and parry chance for $503716d.",
-    "labels": [
-      "300728 spell_duration 503716 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $503716d",
+        "labels": [
+          "300728 spell_duration 503716 #1"
+        ]
+      },
+      {
+        "claim": "and parry chance",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 300729,
@@ -257,10 +349,19 @@
   {
     "spell": 300731,
     "clause": "Critically healing an ally now increases your attack power by $300735s1% for your next 3 attacks.",
-    "labels": [
-      "300731 effect_value 300735e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Critically healing an ally now increases your attack power by $300735s1%",
+        "labels": [
+          "300731 effect_value 300735e0 #0"
+        ]
+      },
+      {
+        "claim": "for your next 3 attacks.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 300731,
@@ -273,11 +374,25 @@
   {
     "spell": 300733,
     "clause": "Effective healing now increases your melee haste and damage by $300737s1% for $300737d,",
-    "labels": [
-      "300733 effect_value 300737e0 #0",
-      "300733 spell_duration 300737 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Effective healing now increases your melee haste by $300737s1%",
+        "labels": [
+          "300733 effect_value 300737e0 #0"
+        ]
+      },
+      {
+        "claim": "for $300737d",
+        "labels": [
+          "300733 spell_duration 300737 #1"
+        ]
+      },
+      {
+        "claim": "and damage by $300737s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 300733,
@@ -290,11 +405,21 @@
   {
     "spell": 300738,
     "clause": "Hand of the Earthmother now increases the target's dodge chance by $300739s2% for $300739d.",
-    "labels": [
-      "300738 effect_value 300739e1 #0",
-      "300738 spell_duration 300739 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Hand of the Earthmother now increases the target's dodge chance by $300739s2%",
+        "labels": [
+          "300738 effect_value 300739e1 #0"
+        ]
+      },
+      {
+        "claim": "for $300739d",
+        "labels": [
+          "300738 spell_duration 300739 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 300740,
@@ -315,10 +440,19 @@
   {
     "spell": 300742,
     "clause": "Auto attacks now have a $h% chance to deal Weapon Damage",
-    "labels": [
-      "300742 effect_value #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Auto attacks now have a $h% chance",
+        "labels": [
+          "300742 effect_value #0"
+        ]
+      },
+      {
+        "claim": "to deal Weapon Damage",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 300742,
@@ -331,20 +465,44 @@
   {
     "spell": 300744,
     "clause": "Passing through allies with Primal Rush now heals up to $301203i of them for ${$301203m1+$301203ppl1+$AP*0.25+$SP*0.35} and grants a stack of Running on Instinct.",
-    "labels": [
-      "300744 effect_value #0",
-      "300744 effect_value 301203e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "heals up to $301203i of them",
+        "labels": [
+          "300744 effect_value #0"
+        ]
+      },
+      {
+        "claim": "Passing through allies with Primal Rush now heals them for ${$301203m1+$301203ppl1+$AP*0.25+$SP*0.35}",
+        "labels": [
+          "300744 effect_value 301203e0 #1"
+        ]
+      },
+      {
+        "claim": "and grants a stack of Running on Instinct.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 300744,
     "clause": "Damage of Wildclaw and Seismic spells is increased by $s1% for $d,",
-    "labels": [
-      "300744 effect_value 572029e0 #2",
-      "300744 spell_duration 572029 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Damage of Wildclaw and Seismic spells is increased by $s1%",
+        "labels": [
+          "300744 effect_value 572029e0 #2"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "300744 spell_duration 572029 #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 300744,
@@ -357,11 +515,21 @@
   {
     "spell": 300867,
     "clause": "Seismic Wave now increases the movement speed of affected allies by $300868s1% for $300868d.",
-    "labels": [
-      "300867 effect_value 300868e0 #0",
-      "300867 spell_duration 300868 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Seismic Wave now increases the movement speed of affected allies by $300868s1%",
+        "labels": [
+          "300867 effect_value 300868e0 #0"
+        ]
+      },
+      {
+        "claim": "for $300868d",
+        "labels": [
+          "300867 spell_duration 300868 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 301087,
@@ -426,11 +594,21 @@
   {
     "spell": 500294,
     "clause": "Totemic Smash and Rylak's Bite now causes enemies to bleed for ${$560313m1*$<scalingbp>+$AP*0.045} over $560313d,",
-    "labels": [
-      "500294 effect_value 560313e0 #0",
-      "500294 spell_duration 560313 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Totemic Smash and Rylak's Bite now causes enemies to bleed for ${$560313m1*$<scalingbp>+$AP*0.045}",
+        "labels": [
+          "500294 effect_value 560313e0 #0"
+        ]
+      },
+      {
+        "claim": "over $560313d",
+        "labels": [
+          "500294 spell_duration 560313 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 500294,
@@ -449,27 +627,54 @@
   {
     "spell": 502776,
     "clause": "Fling three stones at an enemy over $d,",
-    "labels": [
-      "502776 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "over $d",
+        "labels": [
+          "502776 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Fling three stones at an enemy",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 502776,
     "clause": "each dealing ${$m1+0+$spn*.36+$AP*.09} Physical Damage and generating Rage.",
-    "labels": [
-      "502776 effect_value e0 #1",
-      "502776 aura_amount e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "each dealing ${$m1+0+$spn*.36+$AP*.09} Physical Damage",
+        "labels": [
+          "502776 effect_value e0 #1",
+          "502776 aura_amount e0 #1"
+        ]
+      },
+      {
+        "claim": "and generating Rage.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 500615,
     "clause": "Cave in your target, interrupting spellcasting and preventing any spell in that school from being cast for $d.",
-    "labels": [
-      "500615 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "preventing any spell in that school from being cast for $d",
+        "labels": [
+          "500615 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Cave in your target, interrupting spellcasting",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 500615,
@@ -480,8 +685,17 @@
   {
     "spell": 500692,
     "clause": "Raise a boulder out of the ground and encase yourself within it, preventing you from attacking or casting spells.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Raise a boulder out of the ground and encase yourself within it, preventing you from attacking",
+        "labels": []
+      },
+      {
+        "claim": "or casting spells.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 500692,
@@ -503,18 +717,36 @@
   {
     "spell": 500692,
     "clause": "dealing ${$500693m1+$500693ppl1+$AP*.5+$SP*1} Physical damage to enemies you roll over, and you are immune to crowd control effects.",
-    "labels": [
-      "500692 effect_value 500693e0 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "dealing ${$500693m1+$500693ppl1+$AP*.5+$SP*1} Physical damage to enemies you roll over,",
+        "labels": [
+          "500692 effect_value 500693e0 #2"
+        ]
+      },
+      {
+        "claim": "and you are immune to crowd control effects.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 502724,
     "clause": "$?s92148[You and your pet r][R]ush forward $a2 yd through enemies in a line,",
-    "labels": [
-      "502724 effect_radius e1 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Rush forward $a2 yd through enemies in a line,",
+        "labels": [
+          "502724 effect_radius e1 #0"
+        ]
+      },
+      {
+        "claim": "$?s92148[You and your pet r][R]ush forward",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 502724,
@@ -535,10 +767,23 @@
   {
     "spell": 500764,
     "clause": "Command your pet to dash forward a short distance towards your target, interrupting spellcasting and preventing any spell in that school from being cast for $d.",
-    "labels": [
-      "500764 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "preventing any spell in that school from being cast for $d",
+        "labels": [
+          "500764 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Command your pet to dash forward a short distance towards your target,",
+        "labels": []
+      },
+      {
+        "claim": "interrupting spellcasting",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 500860,
@@ -580,17 +825,39 @@
   {
     "spell": 500937,
     "clause": "At the end of the duration, if you are within 5 yds of the target, you cast Totemic Smash against them for free.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "At the end of the duration, you cast Totemic Smash against them for free.",
+        "labels": []
+      },
+      {
+        "claim": "if you are within 5 yds of the target,",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 500939,
     "clause": "Increases your melee attack power, your melee haste, and your rage generated from auto attacks by $s2%.",
-    "labels": [
-      "500939 effect_value e1 #0",
-      "500939 aura_amount e1 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your rage generated from auto attacks by $s2%",
+        "labels": [
+          "500939 effect_value e1 #0",
+          "500939 aura_amount e1 #0"
+        ]
+      },
+      {
+        "claim": "Increases your melee attack power by $s2%",
+        "labels": []
+      },
+      {
+        "claim": "Increases your melee haste by $s2%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 500939,
@@ -601,20 +868,40 @@
   {
     "spell": 502732,
     "clause": "Command your pet to shred up to $i enemies within $504684a1 yds,",
-    "labels": [
-      "502732 effect_value #0",
-      "502732 effect_radius 504684e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Command your pet to shred up to $i enemies",
+        "labels": [
+          "502732 effect_value #0"
+        ]
+      },
+      {
+        "claim": "within $504684a1 yds",
+        "labels": [
+          "502732 effect_radius 504684e0 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 502732,
     "clause": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
-    "labels": [
-      "502732 effect_value 504684e0 #2",
-      "502732 spell_duration 504684 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage",
+        "labels": [
+          "502732 effect_value 504684e0 #2"
+        ]
+      },
+      {
+        "claim": "over $504684d",
+        "labels": [
+          "502732 spell_duration 504684 #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 500943,
@@ -637,12 +924,22 @@
   {
     "spell": 500943,
     "clause": "and causes you to regenerate $s3% of maximum health every $t3 sec.",
-    "labels": [
-      "500943 effect_value e2 #2",
-      "500943 aura_amount e2 #2",
-      "500943 aura_amplitude_ms #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and causes you to regenerate $s3% of maximum health",
+        "labels": [
+          "500943 effect_value e2 #2",
+          "500943 aura_amount e2 #2"
+        ]
+      },
+      {
+        "claim": "every $t3 sec",
+        "labels": [
+          "500943 aura_amplitude_ms #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 500943,
@@ -674,11 +971,21 @@
   {
     "spell": 503630,
     "clause": "Lasts for $n attacks or $d.",
-    "labels": [
-      "503630 aura_duration_ms #1",
-      "503630 effect_value #4"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "or $d",
+        "labels": [
+          "503630 aura_duration_ms #1"
+        ]
+      },
+      {
+        "claim": "Lasts for $n attacks",
+        "labels": [
+          "503630 effect_value #4"
+        ]
+      }
+    ]
   },
   {
     "spell": 503630,
@@ -705,8 +1012,17 @@
   {
     "spell": 503717,
     "clause": "Seismic Spike now causes your Wildclaws to strike up to 4 additional nearby targets, dealing reduced damage with each additional enemy struck.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Seismic Spike now causes your Wildclaws to strike up to 4 additional nearby targets,",
+        "labels": []
+      },
+      {
+        "claim": "dealing reduced damage with each additional enemy struck.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 503717,
@@ -727,11 +1043,21 @@
   {
     "spell": 503718,
     "clause": "Increases the critical strike chance of all party and raid members by $s1% for $d.",
-    "labels": [
-      "503718 effect_value 503719e0 #1",
-      "503718 spell_duration 503719 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases the critical strike chance of all party and raid members by $s1%",
+        "labels": [
+          "503718 effect_value 503719e0 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "503718 spell_duration 503719 #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 503718,
@@ -758,17 +1084,36 @@
   {
     "spell": 503721,
     "clause": "and are healed for ${$505208m1+$505208ppl1+$AP*.25} every $505208t1 sec,",
-    "labels": [
-      "503721 effect_value 505208e0 #2",
-      "503721 aura_amplitude_ms #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and are healed for ${$505208m1+$505208ppl1+$AP*.25}",
+        "labels": [
+          "503721 effect_value 505208e0 #2"
+        ]
+      },
+      {
+        "claim": "every $505208t1 sec",
+        "labels": [
+          "503721 aura_amplitude_ms #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 503721,
     "clause": "removing 1 poison and disease effect.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "removing 1 poison effect.",
+        "labels": []
+      },
+      {
+        "claim": "removing 1 disease effect.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 503721,
@@ -781,11 +1126,21 @@
   {
     "spell": 503721,
     "clause": "and take ${$504824m1+$504824ppl1+$AP*.45} Nature damage every $504824t2 sec",
-    "labels": [
-      "503721 effect_value 504824e0 #5",
-      "503721 aura_amplitude_ms #6"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and take ${$504824m1+$504824ppl1+$AP*.45} Nature damage",
+        "labels": [
+          "503721 effect_value 504824e0 #5"
+        ]
+      },
+      {
+        "claim": "every $504824t2 sec",
+        "labels": [
+          "503721 aura_amplitude_ms #6"
+        ]
+      }
+    ]
   },
   {
     "spell": 503721,
@@ -822,21 +1177,46 @@
   {
     "spell": 503736,
     "clause": "and ${$503735m3+$503735ppl3} mana every $503735t3 sec for $503735d.",
-    "labels": [
-      "503736 effect_value 503735e2 #3",
-      "503736 aura_amplitude_ms #4",
-      "503736 spell_duration 503735 #5"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and ${$503735m3+$503735ppl3} mana",
+        "labels": [
+          "503736 effect_value 503735e2 #3"
+        ]
+      },
+      {
+        "claim": "every $503735t3 sec",
+        "labels": [
+          "503736 aura_amplitude_ms #4"
+        ]
+      },
+      {
+        "claim": "for $503735d",
+        "labels": [
+          "503736 spell_duration 503735 #5"
+        ]
+      }
+    ]
   },
   {
     "spell": 504193,
     "clause": "You now passively generate $/10;s1 Rage every $t1 sec.",
-    "labels": [
-      "504193 effect_value e0 #0",
-      "504193 aura_amplitude_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "You now passively generate $/10;s1 Rage",
+        "labels": [
+          "504193 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "504193 aura_amplitude_ms #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 504196,
@@ -847,11 +1227,21 @@
   {
     "spell": 504196,
     "clause": "Restores ${$m1+0+$AP*0.1+$bh*0.1} health to allies in a $a1 yd radius around you.",
-    "labels": [
-      "504196 effect_radius 570051e0 #0",
-      "504196 effect_value #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "in a $a1 yd radius around you",
+        "labels": [
+          "504196 effect_radius 570051e0 #0"
+        ]
+      },
+      {
+        "claim": "Restores ${$m1+0+$AP*0.1+$bh*0.1} health to allies",
+        "labels": [
+          "504196 effect_value #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 504197,
@@ -888,11 +1278,25 @@
   {
     "spell": 504214,
     "clause": "and raid members by $504215s1% for $504215d.",
-    "labels": [
-      "504214 effect_value 504215e0 #1",
-      "504214 spell_duration 504215 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "increase the spell haste of party and raid members by $504215s1%",
+        "labels": [
+          "504214 effect_value 504215e0 #1"
+        ]
+      },
+      {
+        "claim": "for $504215d",
+        "labels": [
+          "504214 spell_duration 504215 #2"
+        ]
+      },
+      {
+        "claim": "increase the melee and ranged haste of party and raid members by $504215s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 504214,
@@ -927,10 +1331,19 @@
   {
     "spell": 504222,
     "clause": "Funnel nature's fury into yourself, transforming into an Ancient of War for $d.",
-    "labels": [
-      "504222 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "504222 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Funnel nature's fury into yourself, transforming into an Ancient of War",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 504222,
@@ -961,19 +1374,42 @@
   {
     "spell": 504223,
     "clause": "Increases your damage and healing done by $s1%.",
-    "labels": [
-      "504223 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your damage done by $s1%",
+        "labels": [
+          "504223 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your healing done by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 504226,
     "clause": "Your direct critical strikes now increase your and your pet's Armor penetration by $504225s1% for $504225d,",
-    "labels": [
-      "504226 effect_value 504225e0 #0",
-      "504226 spell_duration 504225 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Your direct critical strikes now increase your Armor penetration by $504225s1%",
+        "labels": [
+          "504226 effect_value 504225e0 #0"
+        ]
+      },
+      {
+        "claim": "for $504225d",
+        "labels": [
+          "504226 spell_duration 504225 #1"
+        ]
+      },
+      {
+        "claim": "and your pet's Armor penetration by $504225s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 504226,
@@ -986,12 +1422,43 @@
   {
     "spell": 504229,
     "clause": "Summon a Primal Totem that increases the primary stats of party and raid members by $806694s1% within $806694a1 yds for $d.",
-    "labels": [
-      "504229 effect_value 806694e0 #0",
-      "504229 effect_radius 806694e0 #1",
-      "504229 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "increases the primary stats of party and raid members by $806694s1%: Strength",
+        "labels": [
+          "504229 effect_value 806694e0 #0"
+        ]
+      },
+      {
+        "claim": "within $806694a1 yds",
+        "labels": [
+          "504229 effect_radius 806694e0 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "504229 aura_duration_ms #2"
+        ]
+      },
+      {
+        "claim": "increases the primary stats of party and raid members by $806694s1%: Agility",
+        "labels": []
+      },
+      {
+        "claim": "increases the primary stats of party and raid members by $806694s1%: Stamina",
+        "labels": []
+      },
+      {
+        "claim": "increases the primary stats of party and raid members by $806694s1%: Intellect",
+        "labels": []
+      },
+      {
+        "claim": "increases the primary stats of party and raid members by $806694s1%: Spirit",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 504446,
@@ -1018,11 +1485,25 @@
   {
     "spell": 504732,
     "clause": "Create thorns around an enemy, rooting them and dealing $o3 Nature Damage over $d.",
-    "labels": [
-      "504732 effect_value #1",
-      "504732 spell_duration 504784 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "dealing $o3 Nature Damage",
+        "labels": [
+          "504732 effect_value #1"
+        ]
+      },
+      {
+        "claim": "over $d",
+        "labels": [
+          "504732 spell_duration 504784 #2"
+        ]
+      },
+      {
+        "claim": "Create thorns around an enemy, rooting them",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 504732,
@@ -1033,11 +1514,24 @@
   {
     "spell": 504856,
     "clause": "Increases your chance to resist fear, charm, and sleep effects by $s1%",
-    "labels": [
-      "504856 effect_value e0 #0",
-      "504856 aura_amount e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your chance to resist charm effects by $s1%",
+        "labels": [
+          "504856 effect_value e0 #0",
+          "504856 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your chance to resist fear effects by $s1%",
+        "labels": []
+      },
+      {
+        "claim": "Increases your chance to resist sleep effects by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 504856,
@@ -1050,11 +1544,29 @@
   {
     "spell": 504856,
     "clause": "charm, and sleep effect from party members within $505217a1 yds every $505217t1 sec.",
-    "labels": [
-      "504856 effect_radius 505217e0 #2",
-      "504856 aura_amplitude_ms #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $505217a1 yds",
+        "labels": [
+          "504856 effect_radius 505217e0 #2"
+        ]
+      },
+      {
+        "claim": "every $505217t1 sec",
+        "labels": [
+          "504856 aura_amplitude_ms #3"
+        ]
+      },
+      {
+        "claim": "dispel charm effect from party members",
+        "labels": []
+      },
+      {
+        "claim": "dispel sleep effect from party members",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 504856,
@@ -1065,11 +1577,21 @@
   {
     "spell": 504874,
     "clause": "Damage dealt by your pet now reduces the enemies periodic healing received by $505226s1% for $505226d,",
-    "labels": [
-      "504874 effect_value 505226e0 #0",
-      "504874 spell_duration 505226 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Damage dealt by your pet now reduces the enemies periodic healing received by $505226s1%",
+        "labels": [
+          "504874 effect_value 505226e0 #0"
+        ]
+      },
+      {
+        "claim": "for $505226d",
+        "labels": [
+          "504874 spell_duration 505226 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 504874,
@@ -1098,29 +1620,58 @@
   {
     "spell": 504882,
     "clause": "Increases your damage and healing done by $s1%.",
-    "labels": [
-      "504882 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your damage done by $s1%",
+        "labels": [
+          "504882 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your healing done by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 520745,
     "clause": "Create an earthquake at the target location dealing ${$m1+0+$spn*0.3+$AP*.15} Nature damage every $T1 sec",
-    "labels": [
-      "520745 effect_value e0 #0",
-      "520745 aura_amount e0 #0",
-      "520745 aura_amplitude_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Create an earthquake at the target location dealing ${$m1+0+$spn*0.3+$AP*.15} Nature damage",
+        "labels": [
+          "520745 effect_value e0 #0",
+          "520745 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "every $T1 sec",
+        "labels": [
+          "520745 aura_amplitude_ms #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 520745,
     "clause": "and slowing movement speed by $520696s1% for $d.",
-    "labels": [
-      "520745 effect_value 520696e0 #2",
-      "520745 aura_duration_ms #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and slowing movement speed by $520696s1%",
+        "labels": [
+          "520745 effect_value 520696e0 #2"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "520745 aura_duration_ms #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 520745,
@@ -1137,20 +1688,44 @@
   {
     "spell": 520464,
     "clause": "your spells and abilities will increase your healing received by $520465s1% for $520465d.",
-    "labels": [
-      "520464 effect_value 520465e0 #0",
-      "520464 spell_duration 520465 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "your spells and abilities will increase your healing received by $520465s1%",
+        "labels": [
+          "520464 effect_value 520465e0 #0"
+        ]
+      },
+      {
+        "claim": "for $520465d",
+        "labels": [
+          "520464 spell_duration 520465 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 520466,
     "clause": "While active, dealing direct damage has a $h% chance to hurl 3 hammers over $520467d,",
-    "labels": [
-      "520466 effect_value #0",
-      "520466 spell_duration 520467 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "While active, dealing direct damage has a $h% chance",
+        "labels": [
+          "520466 effect_value #0"
+        ]
+      },
+      {
+        "claim": "over $520467d",
+        "labels": [
+          "520466 spell_duration 520467 #1"
+        ]
+      },
+      {
+        "claim": "to hurl 3 hammers",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 520466,
@@ -1185,10 +1760,19 @@
   {
     "spell": 520469,
     "clause": "and damage for $520729d,",
-    "labels": [
-      "520469 spell_duration 520729 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $520729d",
+        "labels": [
+          "520469 spell_duration 520729 #1"
+        ]
+      },
+      {
+        "claim": "and damage",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 520469,
@@ -1201,10 +1785,19 @@
   {
     "spell": 520841,
     "clause": "Bring the Earthmother's grace to an ally, removing $s1 poison and disease effect from them.",
-    "labels": [
-      "520841 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "removing $s1 disease effect from them",
+        "labels": [
+          "520841 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "removing $s1 poison effect from them",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 524677,
@@ -1217,8 +1810,17 @@
   {
     "spell": 524971,
     "clause": "Soothing Touch now dispels an additional poison and disease effect.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Soothing Touch now dispels an additional poison effect.",
+        "labels": []
+      },
+      {
+        "claim": "Soothing Touch now dispels an additional disease effect.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 537212,
@@ -1231,7 +1833,6 @@
   {
     "spell": 537218,
     "clause": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.",
-    "labels": [],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1242,14 +1843,21 @@
       "ruling": null,
       "spell": 537218,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "claims": [
+      {
+        "claim": "one-handed weapons grant Bestial Might",
+        "labels": []
+      },
+      {
+        "claim": "two-handed weapons grant Primal Might.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 537218,
     "clause": "While wielding a one-handed weapon, your Physical critical strikes enrage you and any active pet for $806070d,",
-    "labels": [
-      "537218 spell_duration 806070 #0"
-    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1260,14 +1868,23 @@
       "ruling": null,
       "spell": 537218,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "claims": [
+      {
+        "claim": "While wielding a one-handed weapon, your Physical critical strikes enrage you for $806070d,",
+        "labels": [
+          "537218 spell_duration 806070 #0"
+        ]
+      },
+      {
+        "claim": "and any active pet for $806070d,",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 537218,
     "clause": "increasing the haste of your next 2 attacks by $806070s1%",
-    "labels": [
-      "537218 effect_value 806070e0 #1"
-    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1278,14 +1895,23 @@
       "ruling": null,
       "spell": 537218,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "claims": [
+      {
+        "claim": "increasing your haste by $806070s1%",
+        "labels": [
+          "537218 effect_value 806070e0 #1"
+        ]
+      },
+      {
+        "claim": "for your next 2 attacks",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 537218,
     "clause": "and their next 2 attacks by $806071s1%.",
-    "labels": [
-      "537218 effect_value 806071e0 #2"
-    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1296,7 +1922,19 @@
       "ruling": null,
       "spell": 537218,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "claims": [
+      {
+        "claim": "increasing their haste by $806071s1%",
+        "labels": [
+          "537218 effect_value 806071e0 #2"
+        ]
+      },
+      {
+        "claim": "for their next 2 attacks",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 537218,
@@ -1319,10 +1957,6 @@
   {
     "spell": 537218,
     "clause": "you generate $/10;s3 Rage every $t3 sec,",
-    "labels": [
-      "537218 effect_value 704098e2 #4",
-      "537218 aura_amplitude_ms #5"
-    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1333,7 +1967,21 @@
       "ruling": null,
       "spell": 537218,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "claims": [
+      {
+        "claim": "you generate $/10;s3 Rage",
+        "labels": [
+          "537218 effect_value 704098e2 #4"
+        ]
+      },
+      {
+        "claim": "every $t3 sec",
+        "labels": [
+          "537218 aura_amplitude_ms #5"
+        ]
+      }
+    ]
   },
   {
     "spell": 537218,
@@ -1368,11 +2016,21 @@
   {
     "spell": 555723,
     "clause": "Seismic Crash now increases the chance for allies to hit with all spells against the enemy by $555724s1% for $555724d.",
-    "labels": [
-      "555723 effect_value 555724e0 #0",
-      "555723 spell_duration 555724 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Seismic Crash now increases the chance for allies to hit with all spells against the enemy by $555724s1%",
+        "labels": [
+          "555723 effect_value 555724e0 #0"
+        ]
+      },
+      {
+        "claim": "for $555724d",
+        "labels": [
+          "555723 spell_duration 555724 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 560055,
@@ -1399,10 +2057,19 @@
   {
     "spell": 560145,
     "clause": "Striking at least 5 enemies with Volcanic Blast now grants you Cracking the Earth for $560146d.",
-    "labels": [
-      "560145 spell_duration 560146 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $560146d",
+        "labels": [
+          "560145 spell_duration 560146 #0"
+        ]
+      },
+      {
+        "claim": "Striking at least 5 enemies with Volcanic Blast now grants you Cracking the Earth",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 560145,
@@ -1423,10 +2090,19 @@
   {
     "spell": 560147,
     "clause": "Increases your melee haste by $s1% and increases the threat generated by Geode Barrage and Geodes significantly.",
-    "labels": [
-      "560147 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your melee haste by $s1%",
+        "labels": [
+          "560147 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and increases the threat generated by Geode Barrage and Geodes significantly.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 560150,
@@ -1482,11 +2158,21 @@
   {
     "spell": 560157,
     "clause": "and reducing your Physical damage taken by $560179s2% for $560179d.",
-    "labels": [
-      "560157 effect_value 560179e1 #1",
-      "560157 spell_duration 560179 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and reducing your Physical damage taken by $560179s2%",
+        "labels": [
+          "560157 effect_value 560179e1 #1"
+        ]
+      },
+      {
+        "claim": "for $560179d",
+        "labels": [
+          "560157 spell_duration 560179 #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 560157,
@@ -1568,20 +2254,40 @@
   {
     "spell": 560182,
     "clause": "and damage dealt by Geode Barrage and Geodes now increases the chance for the enemy to be critically hit with spells by $504201s1% for $504201d.",
-    "labels": [
-      "560182 effect_value 504201e0 #1",
-      "560182 spell_duration 504201 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and damage dealt by Geode Barrage and Geodes now increases the chance for the enemy to be critically hit with spells by $504201s1%",
+        "labels": [
+          "560182 effect_value 504201e0 #1"
+        ]
+      },
+      {
+        "claim": "for $504201d",
+        "labels": [
+          "560182 spell_duration 504201 #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 560286,
     "clause": "Melee critical strikes now increase the effectiveness of bleed effects on the target by $560288s1% for $560288d.",
-    "labels": [
-      "560286 effect_value 560288e0 #0",
-      "560286 spell_duration 560288 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Melee critical strikes now increase the effectiveness of bleed effects on the target by $560288s1%",
+        "labels": [
+          "560286 effect_value 560288e0 #0"
+        ]
+      },
+      {
+        "claim": "for $560288d",
+        "labels": [
+          "560286 spell_duration 560288 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 560286,
@@ -1638,47 +2344,105 @@
   {
     "spell": 560510,
     "clause": "Damage dealt by Seismic Tremor now has a $h% chance to form a crag beneath your target that explodes after $302534d.",
-    "labels": [
-      "560510 effect_value #0",
-      "560510 spell_duration 302534 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Damage dealt by Seismic Tremor now has a $h% chance to form a crag beneath your target",
+        "labels": [
+          "560510 effect_value #0"
+        ]
+      },
+      {
+        "claim": "that explodes after $302534d",
+        "labels": [
+          "560510 spell_duration 302534 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 560510,
     "clause": "Deals ${$302590m1+$302590ppl1+$spn*1} Physical Damage to up to $302534i enemies within $302534a1 yds",
-    "labels": [
-      "560510 effect_value 302590e0 #2",
-      "560510 effect_value #3",
-      "560510 effect_radius 302534e0 #4"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Deals ${$302590m1+$302590ppl1+$spn*1} Physical Damage",
+        "labels": [
+          "560510 effect_value 302590e0 #2"
+        ]
+      },
+      {
+        "claim": "to up to $302534i enemies",
+        "labels": [
+          "560510 effect_value #3"
+        ]
+      },
+      {
+        "claim": "within $302534a1 yds",
+        "labels": [
+          "560510 effect_radius 302534e0 #4"
+        ]
+      }
+    ]
   },
   {
     "spell": 560510,
     "clause": "and increases the damage they take from your Earthquake by $302590s2% for $302590d.",
-    "labels": [
-      "560510 effect_value 302590e1 #5",
-      "560510 spell_duration 302590 #6"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and increases the damage they take from your Earthquake by $302590s2%",
+        "labels": [
+          "560510 effect_value 302590e1 #5"
+        ]
+      },
+      {
+        "claim": "for $302590d",
+        "labels": [
+          "560510 spell_duration 302590 #6"
+        ]
+      }
+    ]
   },
   {
     "spell": 560548,
     "clause": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
-    "labels": [
-      "560548 effect_value e1 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your critical strike chance by $s2%",
+        "labels": [
+          "560548 effect_value e1 #0"
+        ]
+      },
+      {
+        "claim": "and your citical strikes now grant allies Replenishment.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 560548,
     "clause": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
-    "labels": [
-      "560548 effect_value 1257670e0 #1",
-      "560548 spell_duration 1257669 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Replenishes $s1% of maximum mana",
+        "labels": [
+          "560548 effect_value 1257670e0 #1"
+        ]
+      },
+      {
+        "claim": "for $1257669d",
+        "labels": [
+          "560548 spell_duration 1257669 #2"
+        ]
+      },
+      {
+        "claim": "per 5 sec",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 561037,
@@ -1733,10 +2497,19 @@
   {
     "spell": 561193,
     "clause": "and your Stamina by 10% of your Strength for $804124d.",
-    "labels": [
-      "561193 spell_duration 804124 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $804124d",
+        "labels": [
+          "561193 spell_duration 804124 #1"
+        ]
+      },
+      {
+        "claim": "and your Stamina by 10% of your Strength",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 561208,
@@ -1772,10 +2545,23 @@
   {
     "spell": 570183,
     "clause": "Increases your parry, dodge, and haste rating by $s1% of your Strength",
-    "labels": [
-      "570183 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your parry rating by $s1% of your Strength",
+        "labels": [
+          "570183 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your dodge rating by $s1% of your Strength",
+        "labels": []
+      },
+      {
+        "claim": "Increases your haste rating by $s1% of your Strength",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 570183,
@@ -1804,11 +2590,21 @@
   {
     "spell": 570335,
     "clause": "Heal your pet for $o1 health over $d.",
-    "labels": [
-      "570335 effect_value #0",
-      "570335 aura_duration_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Heal your pet for $o1 health",
+        "labels": [
+          "570335 effect_value #0"
+        ]
+      },
+      {
+        "claim": "over $d",
+        "labels": [
+          "570335 aura_duration_ms #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 570755,
@@ -1822,21 +2618,52 @@
   {
     "spell": 570755,
     "clause": "all stats by $s2",
-    "labels": [
-      "570755 effect_value e1 #1",
-      "570755 aura_amount e1 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "all stats by $s2: Strength",
+        "labels": [
+          "570755 effect_value e1 #1",
+          "570755 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "all stats by $s2: Agility",
+        "labels": []
+      },
+      {
+        "claim": "all stats by $s2: Stamina",
+        "labels": []
+      },
+      {
+        "claim": "all stats by $s2: Intellect",
+        "labels": []
+      },
+      {
+        "claim": "all stats by $s2: Spirit",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 570755,
     "clause": "and all resistances by $s3 for $d.",
-    "labels": [
-      "570755 effect_value e2 #2",
-      "570755 aura_amount e2 #2",
-      "570755 aura_duration_ms #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and all resistances by $s3",
+        "labels": [
+          "570755 effect_value e2 #2",
+          "570755 aura_amount e2 #2"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "570755 aura_duration_ms #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 570756,
@@ -1850,21 +2677,52 @@
   {
     "spell": 570756,
     "clause": "all attributes by $s2",
-    "labels": [
-      "570756 effect_value e1 #1",
-      "570756 aura_amount e1 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "all attributes by $s2: Strength",
+        "labels": [
+          "570756 effect_value e1 #1",
+          "570756 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "all attributes by $s2: Agility",
+        "labels": []
+      },
+      {
+        "claim": "all attributes by $s2: Stamina",
+        "labels": []
+      },
+      {
+        "claim": "all attributes by $s2: Intellect",
+        "labels": []
+      },
+      {
+        "claim": "all attributes by $s2: Spirit",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 570756,
     "clause": "and all resistances by $s3 for $d.",
-    "labels": [
-      "570756 effect_value e2 #2",
-      "570756 aura_amount e2 #2",
-      "570756 aura_duration_ms #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and all resistances by $s3",
+        "labels": [
+          "570756 effect_value e2 #2",
+          "570756 aura_amount e2 #2"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "570756 aura_duration_ms #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 572815,
@@ -1910,16 +2768,34 @@
   {
     "spell": 573365,
     "clause": "You learn Beastmaster's Recall and Spirit Stable.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "You learn Beastmaster's Recall",
+        "labels": []
+      },
+      {
+        "claim": "and Spirit Stable.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 573365,
     "clause": "Your next Recall Animal Spirit within $d is instant cast",
-    "labels": [
-      "573365 spell_duration 573364 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $d",
+        "labels": [
+          "573365 spell_duration 573364 #0"
+        ]
+      },
+      {
+        "claim": "Your next Recall Animal Spirit is instant cast",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 573365,
@@ -1997,10 +2873,19 @@
   {
     "spell": 574323,
     "clause": "and cause your next cast within $562312d to be free of cost.",
-    "labels": [
-      "574323 spell_duration 562312 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $562312d",
+        "labels": [
+          "574323 spell_duration 562312 #1"
+        ]
+      },
+      {
+        "claim": "and cause your next cast to be free of cost.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 574326,
@@ -2063,12 +2948,22 @@
   {
     "spell": 680310,
     "clause": "Invokes an Instinct in all raid and party members, increasing attack power by $s1 for $d.",
-    "labels": [
-      "680310 effect_value e0 #0",
-      "680310 aura_amount e0 #0",
-      "680310 aura_duration_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Invokes an Instinct in all raid and party members, increasing attack power by $s1",
+        "labels": [
+          "680310 effect_value e0 #0",
+          "680310 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "680310 aura_duration_ms #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 680395,
@@ -2088,10 +2983,19 @@
   {
     "spell": 680395,
     "clause": "Your next Geode Barrage or Earthquake within $301086d is now instant cast",
-    "labels": [
-      "680395 spell_duration 301086 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $301086d",
+        "labels": [
+          "680395 spell_duration 301086 #1"
+        ]
+      },
+      {
+        "claim": "Your next Geode Barrage or Earthquake is now instant cast",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 680395,
@@ -2203,10 +3107,23 @@
   {
     "spell": 680412,
     "clause": "Damage dealt by Geode Barrage or Geodes now generates increased threat and have a $h% chance to add 1 charge to an active Rock Barrier",
-    "labels": [
-      "680412 effect_value #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Damage dealt by Geode Barrage or Geodes have a $h% chance",
+        "labels": [
+          "680412 effect_value #0"
+        ]
+      },
+      {
+        "claim": "Damage dealt by Geode Barrage or Geodes now generates increased threat",
+        "labels": []
+      },
+      {
+        "claim": "to add 1 charge to an active Rock Barrier",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 680412,
@@ -2235,10 +3152,19 @@
   {
     "spell": 680415,
     "clause": "Increases the effectiveness of Boon of the Turtle and Earth's Rage by $s1%.",
-    "labels": [
-      "680415 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases the effectiveness of Boon of the Turtle by $s1%",
+        "labels": [
+          "680415 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases the effectiveness of Earth's Rage by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 680419,
@@ -2251,27 +3177,59 @@
   {
     "spell": 680421,
     "clause": "Become an avatar of the earth, increasing your damage dealt and reducing your damage taken by $s1%,",
-    "labels": [
-      "680421 effect_value e0 #0",
-      "680421 aura_amount e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Become an avatar of the earth, increasing your damage dealt by $s1%",
+        "labels": [
+          "680421 effect_value e0 #0",
+          "680421 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "and reducing your damage taken by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 680421,
     "clause": "and increasing your melee haste by $s2% for $d.",
-    "labels": [
-      "680421 effect_value e1 #1",
-      "680421 aura_amount e1 #1",
-      "680421 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and increasing your melee haste by $s2%",
+        "labels": [
+          "680421 effect_value e1 #1",
+          "680421 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "680421 aura_duration_ms #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 680421,
     "clause": "Immune to stuns, roots, and snares for the duration.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Immune to stuns for the duration.",
+        "labels": []
+      },
+      {
+        "claim": "Immune to roots for the duration.",
+        "labels": []
+      },
+      {
+        "claim": "Immune to snares for the duration.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 680421,
@@ -2306,11 +3264,21 @@
   {
     "spell": 681114,
     "clause": "plus an additional $o2 over $d.",
-    "labels": [
-      "681114 effect_value #1",
-      "681114 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "plus an additional $o2",
+        "labels": [
+          "681114 effect_value #1"
+        ]
+      },
+      {
+        "claim": "over $d",
+        "labels": [
+          "681114 aura_duration_ms #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 681114,
@@ -2389,11 +3357,21 @@
   {
     "spell": 680452,
     "clause": "Increases the critical strike chance of your Seismic abilities and Lithic Lance by $s1% for $d.",
-    "labels": [
-      "680452 effect_value 578255e0 #0",
-      "680452 spell_duration 578255 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases the critical strike chance of your Seismic abilities and Lithic Lance by $s1%",
+        "labels": [
+          "680452 effect_value 578255e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "680452 spell_duration 578255 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 680453,
@@ -2460,9 +3438,6 @@
   {
     "spell": 680936,
     "clause": "Increases your Strength, Intellect and Stamina by $s1%.",
-    "labels": [
-      "680936 effect_value e0 #0"
-    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -2473,16 +3448,42 @@
       "ruling": null,
       "spell": 680936,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "claims": [
+      {
+        "claim": "Increases your Stamina by $s1%",
+        "labels": [
+          "680936 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your Intellect by $s1%",
+        "labels": []
+      },
+      {
+        "claim": "Increases your Strength by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 680964,
     "clause": "Your auto attacks have a $h% chance to deal $680949s1% Weapon Damage",
-    "labels": [
-      "680964 effect_value #0",
-      "680964 effect_value 680949e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Your auto attacks have a $h% chance",
+        "labels": [
+          "680964 effect_value #0"
+        ]
+      },
+      {
+        "claim": "to deal $680949s1% Weapon Damage",
+        "labels": [
+          "680964 effect_value 680949e0 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 680964,
@@ -2503,17 +3504,40 @@
   {
     "spell": 574162,
     "clause": "and reducing their Armor by $573070s1% for $/1000;S2 sec.",
-    "labels": [
-      "574162 effect_value 573070e0 #1",
-      "574162 effect_value e1 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and reducing their Armor by $573070s1%",
+        "labels": [
+          "574162 effect_value 573070e0 #1"
+        ]
+      },
+      {
+        "claim": "for $/1000;S2 sec",
+        "labels": [
+          "574162 effect_value e1 #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 574162,
     "clause": "Pierces through absorption, deflection, and reflection effects.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Pierces through absorption effects.",
+        "labels": []
+      },
+      {
+        "claim": "Pierces through deflection effects.",
+        "labels": []
+      },
+      {
+        "claim": "Pierces through reflection effects.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 574162,
@@ -2526,10 +3550,19 @@
   {
     "spell": 681424,
     "clause": "Throw a hammer at an enemy$?s680405[ and up to $x nearby enemies,][] dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
-    "labels": [
-      "681424 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Throw a hammer at an enemy dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
+        "labels": [
+          "681424 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "$?s680405[ and up to $x nearby enemies,][]",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 681424,
@@ -2542,8 +3575,17 @@
   {
     "spell": 681281,
     "clause": "Removes the reagent cost from Fae Dust and causes it to increase the target's stealth detection.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Removes the reagent cost from Fae Dust",
+        "labels": []
+      },
+      {
+        "claim": "and causes it to increase the target's stealth detection.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 681363,
@@ -2594,9 +3636,6 @@
   {
     "spell": 681477,
     "clause": "Increases your Strength, Intellect and Stamina by $s1%.",
-    "labels": [
-      "681477 effect_value e0 #0"
-    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -2607,7 +3646,23 @@
       "ruling": null,
       "spell": 681477,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "claims": [
+      {
+        "claim": "Increases your Stamina by $s1%",
+        "labels": [
+          "681477 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your Intellect by $s1%",
+        "labels": []
+      },
+      {
+        "claim": "Increases your Strength by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 681478,
@@ -2672,13 +3727,28 @@
   {
     "spell": 707735,
     "clause": "Bellow with the might of Ursoc, reduce attack power of enemies within $a1 yds by $S1 for $d.",
-    "labels": [
-      "707735 effect_radius e0 #0",
-      "707735 effect_value e0 #1",
-      "707735 aura_amount e0 #1",
-      "707735 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $a1 yds",
+        "labels": [
+          "707735 effect_radius e0 #0"
+        ]
+      },
+      {
+        "claim": "Bellow with the might of Ursoc, reduce attack power of enemies by $S1",
+        "labels": [
+          "707735 effect_value e0 #1",
+          "707735 aura_amount e0 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "707735 aura_duration_ms #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 704402,
@@ -2707,11 +3777,21 @@
   {
     "spell": 706138,
     "clause": "Damage and healing done by Seismic spells now has a $h% chance to reduce the cooldown of all Seismic spells by $/1000;681357s1 sec.",
-    "labels": [
-      "706138 effect_value #0",
-      "706138 effect_value 681357e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Damage and healing done by Seismic spells now has a $h% chance",
+        "labels": [
+          "706138 effect_value #0"
+        ]
+      },
+      {
+        "claim": "to reduce the cooldown of all Seismic spells by $/1000;681357s1 sec",
+        "labels": [
+          "706138 effect_value 681357e0 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 706148,
@@ -2730,10 +3810,19 @@
   {
     "spell": 706150,
     "clause": "Increases your healing done and received by $s1%.",
-    "labels": [
-      "706150 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your healing received by $s1%",
+        "labels": [
+          "706150 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your healing done by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706153,
@@ -2753,11 +3842,21 @@
   {
     "spell": 706159,
     "clause": "Generating Earthshaping now has a $h% chance to transform your next Geode Barrage within $807048d into Lithic Lance.",
-    "labels": [
-      "706159 effect_value #0",
-      "706159 spell_duration 807048 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Generating Earthshaping now has a $h% chance to transform your next Geode Barrage into Lithic Lance",
+        "labels": [
+          "706159 effect_value #0"
+        ]
+      },
+      {
+        "claim": "within $807048d",
+        "labels": [
+          "706159 spell_duration 807048 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 706159,
@@ -2776,8 +3875,17 @@
   {
     "spell": 706159,
     "clause": "and 2 stacks of Earthshaping$?s706208[, and reducing the cooldown of Terrasurge by $/1000;681354s1 sec][].",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and 2 stacks of Earthshaping",
+        "labels": []
+      },
+      {
+        "claim": "$?s706208[, and reducing the cooldown of Terrasurge by $/1000;681354s1 sec][]",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706159,
@@ -2788,8 +3896,21 @@
   {
     "spell": 706160,
     "clause": "Your Terrasurge now consumes all stacks of Earthshaping to refresh the duration of Golem Form and grant you Heavy Earth per each stack of Earthshaping consumed.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Your Terrasurge now consumes all stacks of Earthshaping",
+        "labels": []
+      },
+      {
+        "claim": "to refresh the duration of Golem Form",
+        "labels": []
+      },
+      {
+        "claim": "and grant you Heavy Earth per each stack of Earthshaping consumed.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706160,
@@ -2816,10 +3937,19 @@
   {
     "spell": 706161,
     "clause": "Increases your parry and dodge chance by $s1%",
-    "labels": [
-      "706161 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your dodge chance by $s1%",
+        "labels": [
+          "706161 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your parry chance by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706161,
@@ -2880,16 +4010,34 @@
   {
     "spell": 706174,
     "clause": "and causes Magma Geodes to deal $s2% more damage to enemies above 75% health.",
-    "labels": [
-      "706174 effect_value e1 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and causes Magma Geodes to deal $s2% more damage",
+        "labels": [
+          "706174 effect_value e1 #1"
+        ]
+      },
+      {
+        "claim": "to enemies above 75% health.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706176,
     "clause": "Your Savage Frenzy now transforms you into a fierce beast, freeing you of all movement impairing effects.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Your Savage Frenzy now transforms you into a fierce beast,",
+        "labels": []
+      },
+      {
+        "claim": "freeing you of all movement impairing effects.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706176,
@@ -2924,11 +4072,21 @@
   {
     "spell": 706201,
     "clause": "and haste by ${$m2}% for $d,",
-    "labels": [
-      "706201 effect_value 806068e1 #1",
-      "706201 spell_duration 806068 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and haste by ${$m2}%",
+        "labels": [
+          "706201 effect_value 806068e1 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "706201 spell_duration 806068 #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 706201,
@@ -2941,18 +4099,36 @@
   {
     "spell": 706203,
     "clause": "Increases the effectiveness of Boons and Instincts by $s1%.",
-    "labels": [
-      "706203 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases the effectiveness of Boons by $s1%",
+        "labels": [
+          "706203 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases the effectiveness of Instincts by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706204,
     "clause": "Increases the effectiveness of Boons and Instincts by $s1%.",
-    "labels": [
-      "706204 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases the effectiveness of Boons by $s1%",
+        "labels": [
+          "706204 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases the effectiveness of Instincts by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706208,
@@ -2963,8 +4139,17 @@
   {
     "spell": 706208,
     "clause": "Critically striking with Seismic Spike or Seismic Crash now generates an additional stack of Geomolding plus a stack of Earthshaping.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Critically striking with Seismic Spike or Seismic Crash now generates an additional stack of Geomolding",
+        "labels": []
+      },
+      {
+        "claim": "plus a stack of Earthshaping.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706208,
@@ -2977,11 +4162,21 @@
   {
     "spell": 706216,
     "clause": "Casting Seismic Wave now causes your next Hand of the Earthmother within $805463d to cost $805463s1% less Rage.",
-    "labels": [
-      "706216 spell_duration 805463 #0",
-      "706216 effect_value 805463e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $805463d",
+        "labels": [
+          "706216 spell_duration 805463 #0"
+        ]
+      },
+      {
+        "claim": "Casting Seismic Wave now causes your next Hand of the Earthmother to cost $805463s1% less Rage.",
+        "labels": [
+          "706216 effect_value 805463e0 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 706220,
@@ -3039,28 +4234,57 @@
   {
     "spell": 706340,
     "clause": "Increases the damage of Wildclaw and Rylak's Bite by $s1% for $d.",
-    "labels": [
-      "706340 effect_value 523524e0 #0",
-      "706340 spell_duration 523524 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases the damage of Wildclaw and Rylak's Bite by $s1%",
+        "labels": [
+          "706340 effect_value 523524e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "706340 spell_duration 523524 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 706340,
     "clause": "Reduces damage taken by $s1% for $d.",
-    "labels": [
-      "706340 effect_value 523523e0 #2",
-      "706340 spell_duration 523523 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Reduces damage taken by $s1%",
+        "labels": [
+          "706340 effect_value 523523e0 #2"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "706340 spell_duration 523523 #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 706340,
     "clause": "Regenerates $s1% missing health and mana.",
-    "labels": [
-      "706340 effect_value 523526e0 #4"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Regenerates $s1% missing mana",
+        "labels": [
+          "706340 effect_value 523526e0 #4"
+        ]
+      },
+      {
+        "claim": "Regenerates $s1% missing health",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706340,
@@ -3091,30 +4315,69 @@
   {
     "spell": 706494,
     "clause": "You and your pet rush towards an enemy and strike them, dealing $s2% Weapon Damage plus ${$m1+0}.",
-    "labels": [
-      "706494 effect_value e1 #0",
-      "706494 effect_value e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "dealing $s2% Weapon Damage",
+        "labels": [
+          "706494 effect_value e1 #0"
+        ]
+      },
+      {
+        "claim": "plus ${$m1+0}",
+        "labels": [
+          "706494 effect_value e0 #1"
+        ]
+      },
+      {
+        "claim": "You and your pet rush towards an enemy",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 706344,
     "clause": "Hand of the Earthmother now increases the Armor of yourself and your target by $706345s1% for $706345d.",
-    "labels": [
-      "706344 effect_value 706345e0 #0",
-      "706344 spell_duration 706345 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Hand of the Earthmother now increases the Armor of yourself and your target by $706345s1%",
+        "labels": [
+          "706344 effect_value 706345e0 #0"
+        ]
+      },
+      {
+        "claim": "for $706345d",
+        "labels": [
+          "706344 spell_duration 706345 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 706622,
     "clause": "Your Quake now creates a fissure beneath you that deals an additional ${$681089m1*$<scalingbp>+$AP*0.08} Nature damage every $681089t1 sec for $681089d.",
-    "labels": [
-      "706622 effect_value 681089e0 #0",
-      "706622 aura_amplitude_ms #1",
-      "706622 spell_duration 681089 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Your Quake now creates a fissure beneath you that deals an additional ${$681089m1*$<scalingbp>+$AP*0.08} Nature damage",
+        "labels": [
+          "706622 effect_value 681089e0 #0"
+        ]
+      },
+      {
+        "claim": "every $681089t1 sec",
+        "labels": [
+          "706622 aura_amplitude_ms #1"
+        ]
+      },
+      {
+        "claim": "for $681089d",
+        "labels": [
+          "706622 spell_duration 681089 #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 706633,
@@ -3149,11 +4412,21 @@
   {
     "spell": 707367,
     "clause": "Casting Primal Shred now empowers your pet, causing its auto attacks to strike up to $707369s1 nearby enemies for $707369d.",
-    "labels": [
-      "707367 effect_value 707369e0 #0",
-      "707367 spell_duration 707369 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Casting Primal Shred now empowers your pet, causing its auto attacks to strike up to $707369s1 nearby enemies",
+        "labels": [
+          "707367 effect_value 707369e0 #0"
+        ]
+      },
+      {
+        "claim": "for $707369d",
+        "labels": [
+          "707367 spell_duration 707369 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 707514,
@@ -3166,10 +4439,19 @@
   {
     "spell": 707560,
     "clause": "Your Geode Barrage now heals all allies within 20 yds equal to $s3% of the damage dealt.",
-    "labels": [
-      "707560 effect_value e2 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Your Geode Barrage now heals all allies equal to $s3% of the damage dealt.",
+        "labels": [
+          "707560 effect_value e2 #0"
+        ]
+      },
+      {
+        "claim": "within 20 yds",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 707616,
@@ -3181,36 +4463,72 @@
   {
     "spell": 707616,
     "clause": "Damage dealt by Geode Barrage or Geodes now has a $h% chance to grant you Earthen Avatar for 5 sec.",
-    "labels": [
-      "707616 effect_value #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Damage dealt by Geode Barrage or Geodes now has a $h% chance to grant you Earthen Avatar",
+        "labels": [
+          "707616 effect_value #0"
+        ]
+      },
+      {
+        "claim": "for 5 sec.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 707616,
     "clause": "If Earthen Avatar is already active triggering this effect will instead extend the duration by 5 sec.",
-    "labels": [
-      "707616 effect_value 680421e0 #1",
-      "707616 effect_value 680421e1 #2",
-      "707616 spell_duration 680421 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "@s:680421:0@ (Earthen Avatar inline reference)",
+        "labels": [
+          "707616 effect_value 680421e0 #1",
+          "707616 effect_value 680421e1 #2",
+          "707616 spell_duration 680421 #3"
+        ]
+      },
+      {
+        "claim": "If Earthen Avatar is already active triggering this effect will instead extend the duration by 5 sec.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 707807,
     "clause": "Increases your healing done and healing received from others by $s1%.",
-    "labels": [
-      "707807 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your healing received from others by $s1%",
+        "labels": [
+          "707807 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your healing done by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 707808,
     "clause": "Increases your parry and dodge chance by $s1%",
-    "labels": [
-      "707808 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your dodge chance by $s1%",
+        "labels": [
+          "707808 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your parry chance by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 707808,
@@ -3288,12 +4606,30 @@
   {
     "spell": 800094,
     "clause": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
-    "labels": [
-      "800094 effect_value e1 #1",
-      "800094 aura_amount e1 #1",
-      "800094 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "reduces the duration of root effects on you by $s2%",
+        "labels": [
+          "800094 effect_value e1 #1",
+          "800094 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "800094 aura_duration_ms #2"
+        ]
+      },
+      {
+        "claim": "reduces the duration of stun effects on you by $s2%",
+        "labels": []
+      },
+      {
+        "claim": "reduces the duration of incapacitate effects on you by $s2%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 800133,
@@ -3306,12 +4642,22 @@
   {
     "spell": 800133,
     "clause": "and granting you $s1% increased attack speed for $d.",
-    "labels": [
-      "800133 effect_value e0 #1",
-      "800133 aura_amount e0 #1",
-      "800133 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and granting you $s1% increased attack speed",
+        "labels": [
+          "800133 effect_value e0 #1",
+          "800133 aura_amount e0 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "800133 aura_duration_ms #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 502808,
@@ -3356,8 +4702,17 @@
   {
     "spell": 800141,
     "clause": "Periodic damage dealt by your Primailst spells or your pet now generates 2 Rage for you and 5 Focus for your pet.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Periodic damage dealt by your Primailst spells or your pet now generates 2 Rage for you",
+        "labels": []
+      },
+      {
+        "claim": "and 5 Focus for your pet.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 504570,
@@ -3370,19 +4725,38 @@
   {
     "spell": 504570,
     "clause": "and dealing ${$m3+0+$BH*0.2+$AP*.2} Nature damage to enemies within $a3 yds of them.",
-    "labels": [
-      "504570 effect_radius e2 #0",
-      "504570 effect_value #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $a3 yds of them",
+        "labels": [
+          "504570 effect_radius e2 #0"
+        ]
+      },
+      {
+        "claim": "and dealing ${$m3+0+$BH*0.2+$AP*.2} Nature damage to enemies",
+        "labels": [
+          "504570 effect_value #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 800145,
     "clause": "Summon a stone hand to grip the target, incapacitating them for $d (8 sec vs.",
-    "labels": [
-      "800145 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Summon a stone hand to grip the target, incapacitating them for $d",
+        "labels": [
+          "800145 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "(8 sec vs. players)",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 800145,
@@ -3399,38 +4773,82 @@
   {
     "spell": 800146,
     "clause": "Call upon the aggressive nature within, leading up to 3 enemies attacking the ally target to attack the Primalist instead for $680430d.",
-    "labels": [
-      "800146 spell_duration 680430 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $680430d",
+        "labels": [
+          "800146 spell_duration 680430 #0"
+        ]
+      },
+      {
+        "claim": "leading up to 3 enemies attacking the ally target to attack the Primalist instead",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 802557,
     "clause": "Smash an enemy for $s1% Weapon Damage plus ${$m3+0}.",
-    "labels": [
-      "802557 effect_value e0 #0",
-      "802557 effect_value e2 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Smash an enemy for $s1% Weapon Damage",
+        "labels": [
+          "802557 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "plus ${$m3+0}",
+        "labels": [
+          "802557 effect_value e2 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 802557,
     "clause": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
-    "labels": [
-      "802557 effect_value e1 #2",
-      "802557 effect_value #3",
-      "802557 effect_radius 500945e0 #4"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Deals an additional ${$m2+$AP*0.35} damage",
+        "labels": [
+          "802557 effect_value e1 #2"
+        ]
+      },
+      {
+        "claim": "to up to $500945i enemies",
+        "labels": [
+          "802557 effect_value #3"
+        ]
+      },
+      {
+        "claim": "within $500945a1 yds",
+        "labels": [
+          "802557 effect_radius 500945e0 #4"
+        ]
+      }
+    ]
   },
   {
     "spell": 800180,
     "clause": "Create a Sacred Grove in a $a2 yd radius around you for $800180d,",
-    "labels": [
-      "800180 effect_radius e1 #0",
-      "800180 aura_duration_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Create a Sacred Grove in a $a2 yd radius around you",
+        "labels": [
+          "800180 effect_radius e1 #0"
+        ]
+      },
+      {
+        "claim": "for $800180d",
+        "labels": [
+          "800180 aura_duration_ms #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 800180,
@@ -3443,11 +4861,21 @@
   {
     "spell": 800180,
     "clause": "While active, up to $i allies in the grove receive $800186s3% increased healing,",
-    "labels": [
-      "800180 effect_value #3",
-      "800180 effect_value 800186e2 #4"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "up to $i allies in the grove",
+        "labels": [
+          "800180 effect_value #3"
+        ]
+      },
+      {
+        "claim": "receive $800186s3% increased healing",
+        "labels": [
+          "800180 effect_value 800186e2 #4"
+        ]
+      }
+    ]
   },
   {
     "spell": 800180,
@@ -3460,28 +4888,60 @@
   {
     "spell": 800180,
     "clause": "Rage, and mana every $800186t1 sec.",
-    "labels": [
-      "800180 aura_amplitude_ms #6"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "every $800186t1 sec",
+        "labels": [
+          "800180 aura_amplitude_ms #6"
+        ]
+      },
+      {
+        "claim": "regain Rage",
+        "labels": []
+      },
+      {
+        "claim": "and mana",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 800181,
     "clause": "Ascend into a primal convergence, increasing the effectiveness of your Boons by $s1% for $d.",
-    "labels": [
-      "800181 effect_value e0 #0",
-      "800181 aura_amount e0 #0",
-      "800181 aura_duration_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Ascend into a primal convergence, increasing the effectiveness of your Boons by $s1%",
+        "labels": [
+          "800181 effect_value e0 #0",
+          "800181 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "800181 aura_duration_ms #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 800184,
     "clause": "Critical strikes with Primal Shred grant you and your pet Misha's Rage for $504227d,",
-    "labels": [
-      "800184 spell_duration 504227 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Critical strikes with Primal Shred grant you Misha's Rage for $504227d,",
+        "labels": [
+          "800184 spell_duration 504227 #0"
+        ]
+      },
+      {
+        "claim": "and your pet Misha's Rage for $504227d,",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 800184,
@@ -3494,11 +4954,25 @@
   {
     "spell": 800184,
     "clause": "Critical strikes with Rylak's Bite grant you and your pet Leokk's Fury, increasing melee haste by $560974s1% for $560974d,",
-    "labels": [
-      "800184 effect_value 560974e0 #2",
-      "800184 spell_duration 560974 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Critical strikes with Rylak's Bite grant you Leokk's Fury, increasing melee haste by $560974s1%",
+        "labels": [
+          "800184 effect_value 560974e0 #2"
+        ]
+      },
+      {
+        "claim": "for $560974d",
+        "labels": [
+          "800184 spell_duration 560974 #3"
+        ]
+      },
+      {
+        "claim": "and grant your pet Leokk's Fury, increasing melee haste by $560974s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 800184,
@@ -3511,11 +4985,25 @@
   {
     "spell": 800184,
     "clause": "Critical strikes with Wildclaw grant you and your pet Huffer's Speed, increasing movement speed by $560973s1% for $560973d,",
-    "labels": [
-      "800184 effect_value 560973e0 #5",
-      "800184 spell_duration 560973 #6"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Critical strikes with Wildclaw grant you Huffer's Speed, increasing movement speed by $560973s1%",
+        "labels": [
+          "800184 effect_value 560973e0 #5"
+        ]
+      },
+      {
+        "claim": "for $560973d",
+        "labels": [
+          "800184 spell_duration 560973 #6"
+        ]
+      },
+      {
+        "claim": "and grant your pet Huffer's Speed, increasing movement speed by $560973s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 800184,
@@ -3552,12 +5040,22 @@
   {
     "spell": 573349,
     "clause": "Invokes a savage instinct on a friendly target, increasing attack power by $s1 for $d.",
-    "labels": [
-      "573349 effect_value e0 #0",
-      "573349 aura_amount e0 #0",
-      "573349 aura_duration_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Invokes a savage instinct on a friendly target, increasing attack power by $s1",
+        "labels": [
+          "573349 effect_value e0 #0",
+          "573349 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "573349 aura_duration_ms #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 573349,
@@ -3598,11 +5096,21 @@
   {
     "spell": 802335,
     "clause": "Launch 1 Magma Geode at your target every $T1 sec for $d,",
-    "labels": [
-      "802335 aura_amplitude_ms #0",
-      "802335 aura_duration_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Launch 1 Magma Geode at your target every $T1 sec",
+        "labels": [
+          "802335 aura_amplitude_ms #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "802335 aura_duration_ms #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 802335,
@@ -3631,10 +5139,19 @@
   {
     "spell": 802595,
     "clause": "Damage dealt by Rylak's Bite now increases your pet's damage and critical strike chance by $802596s2%,",
-    "labels": [
-      "802595 effect_value 802596e1 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Damage dealt by Rylak's Bite now increases your pet's critical strike chance by $802596s2%",
+        "labels": [
+          "802595 effect_value 802596e1 #0"
+        ]
+      },
+      {
+        "claim": "and your pet's damage by $802596s2%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 802595,
@@ -3686,26 +5203,53 @@
   {
     "spell": 803829,
     "clause": "Stomp the ground and unleash a wave of earth and stone in a $a1 yd line that knocks all enemies to the side",
-    "labels": [
-      "803829 effect_radius e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Stomp the ground and unleash a wave of earth and stone in a $a1 yd line",
+        "labels": [
+          "803829 effect_radius e0 #0"
+        ]
+      },
+      {
+        "claim": "that knocks all enemies to the side",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 803829,
     "clause": "and deals ${$cond($gt($spfi, $spn), $m1+0+$spfi*1, $m1+0+$spn*1)} Fire damage, piercing absorption effects.",
-    "labels": [
-      "803829 effect_value e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and deals ${$cond($gt($spfi, $spn), $m1+0+$spfi*1, $m1+0+$spn*1)} Fire damage,",
+        "labels": [
+          "803829 effect_value e0 #1"
+        ]
+      },
+      {
+        "claim": "piercing absorption effects.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 803829,
     "clause": "Your next spell within $803299d is instant cast.",
-    "labels": [
-      "803829 spell_duration 803299 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $803299d",
+        "labels": [
+          "803829 spell_duration 803299 #2"
+        ]
+      },
+      {
+        "claim": "Your next spell is instant cast.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 802888,
@@ -3748,11 +5292,21 @@
   {
     "spell": 803347,
     "clause": "and increase the target's Physical damage taken by $572047s1% for $572047d.",
-    "labels": [
-      "803347 effect_value 572047e0 #2",
-      "803347 spell_duration 572047 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and increase the target's Physical damage taken by $572047s1%",
+        "labels": [
+          "803347 effect_value 572047e0 #2"
+        ]
+      },
+      {
+        "claim": "for $572047d",
+        "labels": [
+          "803347 spell_duration 572047 #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 803973,
@@ -3765,11 +5319,21 @@
   {
     "spell": 803973,
     "clause": "and damage up to $807651i nearby enemies equal to $s1% of the damage dealt.",
-    "labels": [
-      "803973 effect_value #1",
-      "803973 effect_value e0 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and damage up to $807651i nearby enemies",
+        "labels": [
+          "803973 effect_value #1"
+        ]
+      },
+      {
+        "claim": "equal to $s1% of the damage dealt",
+        "labels": [
+          "803973 effect_value e0 #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 505157,
@@ -3786,20 +5350,44 @@
   {
     "spell": 505157,
     "clause": "Stomp the ground, dealing Weapon Damage plus ${$m3+0+$spn*.2+$AP*.1} Nature damage to enemies within $a1 yds",
-    "labels": [
-      "505157 effect_value e2 #0",
-      "505157 effect_radius e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "plus ${$m3+0+$spn*.2+$AP*.1} Nature damage",
+        "labels": [
+          "505157 effect_value e2 #0"
+        ]
+      },
+      {
+        "claim": "to enemies within $a1 yds",
+        "labels": [
+          "505157 effect_radius e0 #1"
+        ]
+      },
+      {
+        "claim": "Stomp the ground, dealing Weapon Damage",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 505157,
     "clause": "and reduces their melee and ranged haste by $520463s1% for $520463d.",
-    "labels": [
-      "505157 effect_value 520463e0 #2",
-      "505157 spell_duration 520463 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and reduces their melee and ranged haste by $520463s1%",
+        "labels": [
+          "505157 effect_value 520463e0 #2"
+        ]
+      },
+      {
+        "claim": "for $520463d",
+        "labels": [
+          "505157 spell_duration 520463 #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 803980,
@@ -3813,11 +5401,21 @@
   {
     "spell": 803980,
     "clause": "repeating every $T1 sec for $d.",
-    "labels": [
-      "803980 aura_amplitude_ms #1",
-      "803980 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "repeating every $T1 sec",
+        "labels": [
+          "803980 aura_amplitude_ms #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "803980 aura_duration_ms #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 803980,
@@ -3831,10 +5429,23 @@
   {
     "spell": 803980,
     "clause": "mana, and Rage to you, repeating every $t2 sec.",
-    "labels": [
-      "803980 aura_amplitude_ms #4"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "repeating every $t2 sec",
+        "labels": [
+          "803980 aura_amplitude_ms #4"
+        ]
+      },
+      {
+        "claim": "restores missing mana to you",
+        "labels": []
+      },
+      {
+        "claim": "and Rage to you",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 503264,
@@ -3847,19 +5458,38 @@
   {
     "spell": 503264,
     "clause": "dealing ${(($d*1000/$T1)+1)*($m1+$SP*.20+$AP*0.06)} Physical damage over $d.",
-    "labels": [
-      "503264 effect_value #1",
-      "503264 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "dealing ${(($d*1000/$T1)+1)*($m1+$SP*.20+$AP*0.06)} Physical damage",
+        "labels": [
+          "503264 effect_value #1"
+        ]
+      },
+      {
+        "claim": "over $d",
+        "labels": [
+          "503264 aura_duration_ms #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 503264,
     "clause": "Generates$?s92149[ 2 stacks of Earthshaping. and][] $/10;681355s1 Rage.",
-    "labels": [
-      "503264 effect_value 681355e0 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Generates $/10;681355s1 Rage.",
+        "labels": [
+          "503264 effect_value 681355e0 #3"
+        ]
+      },
+      {
+        "claim": "$?s92149[ 2 stacks of Earthshaping. and][]",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 503264,
@@ -3872,8 +5502,17 @@
   {
     "spell": 582532,
     "clause": "Bring forth a massive stalagmite from the ground beneath an enemy and up to $?s706173[6][4] nearby enemies,",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Bring forth a massive stalagmite from the ground beneath an enemy and up to 4 nearby enemies,",
+        "labels": []
+      },
+      {
+        "claim": "$?s706173[6][] nearby enemies,",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 582532,
@@ -3908,11 +5547,20 @@
   {
     "spell": 804664,
     "clause": "Sprinkle an ally with Fae Dust,$?s681281[ increasing their stealth detection and][] reducing all Nature and Arcane damage they take by $s3%.",
-    "labels": [
-      "804664 effect_value e2 #0",
-      "804664 aura_amount e2 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Sprinkle an ally with Fae Dust, reducing all Nature and Arcane damage they take by $s3%.",
+        "labels": [
+          "804664 effect_value e2 #0",
+          "804664 aura_amount e2 #0"
+        ]
+      },
+      {
+        "claim": "$?s681281[ increasing their stealth detection and][]",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 804664,
@@ -3925,11 +5573,21 @@
   {
     "spell": 804705,
     "clause": "Allies within $a1 yds receive $s1% increased healing.",
-    "labels": [
-      "804705 effect_radius e0 #0",
-      "804705 effect_value e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "within $a1 yds",
+        "labels": [
+          "804705 effect_radius e0 #0"
+        ]
+      },
+      {
+        "claim": "Allies receive $s1% increased healing.",
+        "labels": [
+          "804705 effect_value e0 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 804705,
@@ -3948,19 +5606,49 @@
   {
     "spell": 805105,
     "clause": "Funnel nature's energies into yourself, transforming into an Ancient of Lore for $d.",
-    "labels": [
-      "805105 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "805105 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Funnel nature's energies into yourself, transforming into an Ancient of Lore",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 805105,
     "clause": "While active, your stats are increased by $s2%",
-    "labels": [
-      "805105 effect_value e1 #1",
-      "805105 aura_amount e1 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "While active, your stats are increased by $s2%: Strength",
+        "labels": [
+          "805105 effect_value e1 #1",
+          "805105 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "While active, your stats are increased by $s2%: Agility",
+        "labels": []
+      },
+      {
+        "claim": "While active, your stats are increased by $s2%: Stamina",
+        "labels": []
+      },
+      {
+        "claim": "While active, your stats are increased by $s2%: Intellect",
+        "labels": []
+      },
+      {
+        "claim": "While active, your stats are increased by $s2%: Spirit",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 805105,
@@ -3990,36 +5678,73 @@
   {
     "spell": 805107,
     "clause": "If used on an ally, $807858s2% of their damage taken is redirected to you for $807858d.",
-    "labels": [
-      "805107 effect_value 807858e1 #0",
-      "805107 spell_duration 807858 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "If used on an ally, $807858s2% of their damage taken is redirected to you",
+        "labels": [
+          "805107 effect_value 807858e1 #0"
+        ]
+      },
+      {
+        "claim": "for $807858d",
+        "labels": [
+          "805107 spell_duration 807858 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 805335,
     "clause": "Transform into a being made of stone and earth for $d,",
-    "labels": [
-      "805335 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "805335 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Transform into a being made of stone and earth",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 805335,
     "clause": "increasing your haste by $801615s2%",
-    "labels": [
-      "805335 effect_value 801615e1 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "increasing your melee haste by $801615s2%",
+        "labels": [
+          "805335 effect_value 801615e1 #1"
+        ]
+      },
+      {
+        "claim": "increasing your spell haste by $801615s2%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 805335,
     "clause": "and your Armor by $s2%, and allowing you to cast damaging spells while moving.",
-    "labels": [
-      "805335 effect_value e1 #2",
-      "805335 aura_amount e1 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and your Armor by $s2%,",
+        "labels": [
+          "805335 effect_value e1 #2",
+          "805335 aura_amount e1 #2"
+        ]
+      },
+      {
+        "claim": "and allowing you to cast damaging spells while moving.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 805336,
@@ -4038,12 +5763,26 @@
   {
     "spell": 807334,
     "clause": "increasing their attack or spell power by $s1 for $d.",
-    "labels": [
-      "807334 effect_value e0 #1",
-      "807334 aura_amount e0 #1",
-      "807334 aura_duration_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "increasing their attack power by $s1",
+        "labels": [
+          "807334 effect_value e0 #1",
+          "807334 aura_amount e0 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "807334 aura_duration_ms #2"
+        ]
+      },
+      {
+        "claim": "or spell power by $s1",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 807334,
@@ -4068,11 +5807,21 @@
   {
     "spell": 805445,
     "clause": "Damage dealt by Wildclaw now reduces the enemy's armor by $575848m1% for $575848d,",
-    "labels": [
-      "805445 effect_value 575848e0 #0",
-      "805445 spell_duration 575848 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Damage dealt by Wildclaw now reduces the enemy's armor by $575848m1%",
+        "labels": [
+          "805445 effect_value 575848e0 #0"
+        ]
+      },
+      {
+        "claim": "for $575848d",
+        "labels": [
+          "805445 spell_duration 575848 #1"
+        ]
+      }
+    ]
   },
   {
     "spell": 805445,
@@ -4085,20 +5834,40 @@
   {
     "spell": 572878,
     "clause": "Create a seismic wave of healing water around you, healing for ${$m1+0+$BH*.3+$AP*.28+$BH*.3} health to up to $i allies",
-    "labels": [
-      "572878 effect_value #0",
-      "572878 effect_value #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "to up to $i allies",
+        "labels": [
+          "572878 effect_value #0"
+        ]
+      },
+      {
+        "claim": "Create a seismic wave of healing water around you, healing for ${$m1+0+$BH*.3+$AP*.28+$BH*.3} health",
+        "labels": [
+          "572878 effect_value #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 572878,
     "clause": "and dealing ${$m2+0+$AP*0.28+$BH*.3} Nature damage to enemies in a $a1 yd radius.",
-    "labels": [
-      "572878 effect_radius e0 #1",
-      "572878 effect_value #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "in a $a1 yd radius",
+        "labels": [
+          "572878 effect_radius e0 #1"
+        ]
+      },
+      {
+        "claim": "and dealing ${$m2+0+$AP*0.28+$BH*.3} Nature damage to enemies",
+        "labels": [
+          "572878 effect_value #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 572878,
@@ -4143,16 +5912,46 @@
   {
     "spell": 805867,
     "clause": "Shifts a party member into the Emerald Dream for $d, making them immune to damage and unable to attack or cast spells.",
-    "labels": [
-      "805867 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Shifts a party member into the Emerald Dream for $d,",
+        "labels": [
+          "805867 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "making them immune to damage",
+        "labels": []
+      },
+      {
+        "claim": "unable to attack",
+        "labels": []
+      },
+      {
+        "claim": "or cast spells.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 805867,
     "clause": "While active, the target quickly regenerates health and mana and cannot be seen by other players or creatures.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "While active, the target quickly regenerates health",
+        "labels": []
+      },
+      {
+        "claim": "and mana",
+        "labels": []
+      },
+      {
+        "claim": "and cannot be seen by other players or creatures.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 805867,
@@ -4177,54 +5976,133 @@
   {
     "spell": 806143,
     "clause": "Encapsulate your body in amber, becoming immune to all Physical attacks and spells for $d,",
-    "labels": [
-      "806143 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "806143 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Encapsulate your body in amber, becoming immune to all Physical attacks and spells",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806143,
     "clause": "and healing you for ${$m2+0+$SP*.5} every $t2 sec, but making you unable to move or act.",
-    "labels": [
-      "806143 effect_value e1 #1",
-      "806143 aura_amount e1 #1",
-      "806143 aura_amplitude_ms #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and healing you for ${$m2+0+$SP*.5}",
+        "labels": [
+          "806143 effect_value e1 #1",
+          "806143 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "every $t2 sec",
+        "labels": [
+          "806143 aura_amplitude_ms #2"
+        ]
+      },
+      {
+        "claim": "but making you unable to move",
+        "labels": []
+      },
+      {
+        "claim": "or act.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806143,
     "clause": "Usable while stunned, feared, or polymorphed.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Usable while stunned.",
+        "labels": []
+      },
+      {
+        "claim": "Usable while feared.",
+        "labels": []
+      },
+      {
+        "claim": "Usable while polymorphed.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806185,
     "clause": "Move the earth, dealing ${$806186m2+$SP*.65+$AP*.17+$STA*1.25} Physical damage to up to $806186i enemies in a $807724R yd frontal cone,",
-    "labels": [
-      "806185 effect_value 806186e1 #0",
-      "806185 effect_value #1",
-      "806185 effect_value #7"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Move the earth, dealing ${$806186m2+$SP*.65+$AP*.17+$STA*1.25} Physical damage",
+        "labels": [
+          "806185 effect_value 806186e1 #0"
+        ]
+      },
+      {
+        "claim": "to up to $806186i enemies",
+        "labels": [
+          "806185 effect_value #1"
+        ]
+      },
+      {
+        "claim": "in a $807724R yd frontal cone",
+        "labels": [
+          "806185 effect_value #7"
+        ]
+      }
+    ]
   },
   {
     "spell": 806185,
     "clause": "pulling them toward you, repeating every $t1 sec for $d.",
-    "labels": [
-      "806185 aura_amplitude_ms #2",
-      "806185 aura_duration_ms #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "repeating every $t1 sec",
+        "labels": [
+          "806185 aura_amplitude_ms #2"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "806185 aura_duration_ms #3"
+        ]
+      },
+      {
+        "claim": "pulling them toward you",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806185,
     "clause": "Each time an enemy is pulled toward you, you gain $807434s1% reduced damage taken for $807434d,",
-    "labels": [
-      "806185 effect_value 807434e0 #4",
-      "806185 spell_duration 807434 #5"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Each time an enemy is pulled toward you, you gain $807434s1% reduced damage taken",
+        "labels": [
+          "806185 effect_value 807434e0 #4"
+        ]
+      },
+      {
+        "claim": "for $807434d",
+        "labels": [
+          "806185 spell_duration 807434 #5"
+        ]
+      }
+    ]
   },
   {
     "spell": 806185,
@@ -4245,22 +6123,57 @@
   {
     "spell": 806415,
     "clause": "Allies in the area are immune to grip and knockback effects.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Allies in the area are immune to grip effects.",
+        "labels": []
+      },
+      {
+        "claim": "Allies in the area are immune to knockback effects.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806415,
     "clause": "Enemies in the area are unable to leap, dash, or charge.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Enemies in the area are unable to leap.",
+        "labels": []
+      },
+      {
+        "claim": "Enemies in the area are unable to dash.",
+        "labels": []
+      },
+      {
+        "claim": "Enemies in the area are unable to charge.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806533,
     "clause": "Increases your critical strike chance and haste by $s1%.",
-    "labels": [
-      "806533 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Increases your critical strike chance by $s1%",
+        "labels": [
+          "806533 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your spell haste by $s1%",
+        "labels": []
+      },
+      {
+        "claim": "Increases your melee and ranged haste by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806536,
@@ -4287,10 +6200,19 @@
   {
     "spell": 806549,
     "clause": "Enrage you and your pet for $d,",
-    "labels": [
-      "806549 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Enrage you for $d,",
+        "labels": [
+          "806549 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "and your pet for $d,",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806549,
@@ -4304,19 +6226,37 @@
   {
     "spell": 806549,
     "clause": "and attack speed and movement speed by $s3%.",
-    "labels": [
-      "806549 effect_value e2 #2",
-      "806549 aura_amount e2 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and movement speed by $s3%",
+        "labels": [
+          "806549 effect_value e2 #2",
+          "806549 aura_amount e2 #2"
+        ]
+      },
+      {
+        "claim": "and attack speed by $s3%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806552,
     "clause": "Mark an enemy for $d, causing damage dealt by your pet's abilities to the target to add a stack of Bring Me Their Bones.",
-    "labels": [
-      "806552 aura_duration_ms #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Mark an enemy for $d,",
+        "labels": [
+          "806552 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "causing damage dealt by your pet's abilities to the target to add a stack of Bring Me Their Bones.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806552,
@@ -4327,20 +6267,44 @@
   {
     "spell": 806552,
     "clause": "your pet consumes this buff to deal ${$806553m1+$AP*0.5} damage to the target, ignoring Armor.",
-    "labels": [
-      "806552 effect_value 806553e0 #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "your pet consumes this buff to deal ${$806553m1+$AP*0.5} damage to the target,",
+        "labels": [
+          "806552 effect_value 806553e0 #1"
+        ]
+      },
+      {
+        "claim": "ignoring Armor.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 806559,
     "clause": "Your physical critical strikes now cause your pet's next attack to apply a bleed, dealing ${$806562m1+$806562ppl1+$AP*0.15} Physical damage every $806562t1 sec for $806562d.",
-    "labels": [
-      "806559 effect_value 806562e0 #0",
-      "806559 aura_amplitude_ms #1",
-      "806559 spell_duration 806562 #2"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Your physical critical strikes now cause your pet's next attack to apply a bleed, dealing ${$806562m1+$806562ppl1+$AP*0.15} Physical damage",
+        "labels": [
+          "806559 effect_value 806562e0 #0"
+        ]
+      },
+      {
+        "claim": "every $806562t1 sec",
+        "labels": [
+          "806559 aura_amplitude_ms #1"
+        ]
+      },
+      {
+        "claim": "for $806562d",
+        "labels": [
+          "806559 spell_duration 806562 #2"
+        ]
+      }
+    ]
   },
   {
     "spell": 806583,
@@ -4352,18 +6316,41 @@
   {
     "spell": 806583,
     "clause": "You are now immune to bleeds and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "You are now immune to bleeds",
+        "labels": []
+      },
+      {
+        "claim": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 807432,
     "clause": "Form mud and debris beneath an enemy, dismounting them, and slowing their movement speed by $s1% over $d.",
-    "labels": [
-      "807432 effect_value e0 #0",
-      "807432 aura_amount e0 #0",
-      "807432 aura_duration_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and slowing their movement speed by $s1%",
+        "labels": [
+          "807432 effect_value e0 #0",
+          "807432 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "over $d",
+        "labels": [
+          "807432 aura_duration_ms #1"
+        ]
+      },
+      {
+        "claim": "Form mud and debris beneath an enemy, dismounting them,",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 807432,
@@ -4382,10 +6369,23 @@
   {
     "spell": 807466,
     "clause": "Healing allies with Seismic Wave now heals them for an additional $s1% of the healing done every 3 sec for 9 sec.",
-    "labels": [
-      "807466 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Healing allies with Seismic Wave now heals them for an additional $s1% of the healing done",
+        "labels": [
+          "807466 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "every 3 sec",
+        "labels": []
+      },
+      {
+        "claim": "for 9 sec.",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 807467,
@@ -4430,21 +6430,45 @@
   {
     "spell": 807558,
     "clause": "and increases their Magic damage taken by $803514s2% for $803514d.",
-    "labels": [
-      "807558 effect_value 803514e1 #2",
-      "807558 spell_duration 803514 #3"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "and increases their Magic damage taken by $803514s2%",
+        "labels": [
+          "807558 effect_value 803514e1 #2"
+        ]
+      },
+      {
+        "claim": "for $803514d",
+        "labels": [
+          "807558 spell_duration 803514 #3"
+        ]
+      }
+    ]
   },
   {
     "spell": 807560,
     "clause": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
-    "labels": [
-      "807560 effect_value e0 #0",
-      "807560 aura_amount e0 #0",
-      "807560 aura_duration_ms #1"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Enrage all nearby allies, increasing their spell haste by $s1%",
+        "labels": [
+          "807560 effect_value e0 #0",
+          "807560 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "807560 aura_duration_ms #1"
+        ]
+      },
+      {
+        "claim": "increasing their melee and ranged haste by $s1%",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 807560,
