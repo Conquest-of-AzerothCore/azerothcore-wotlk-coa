@@ -2366,151 +2366,6 @@
       "observe_source": "704317 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, BasePoints 4 + 1 = 5 ($s2), MiscValue 1 (Agility), +5%. The caster live Agility (stat 1) around a timed self cast (Greatness 60235) before the passive is learned (control, reference stat 130) and after a real learn: ratio 1.05, band 0.01."
     },
     {
-      "spell": 801434,
-      "name": "Instinct (restores 40 Focus)",
-      "kind": "metric_delta",
-      "variant": "focus",
-      "label_suffix": "focus",
-      "quote": "Your instinct kicks in, instantly restoring $s1 Focus",
-      "trigger_spell": 801434,
-      "target": "caster",
-      "cast_in_before": false,
-      "disable_regeneration": true,
-      "metric": "power",
-      "fields": {
-        "power": 2
-      },
-      "before_expected": 0,
-      "expected": 40,
-      "phase_power": [
-        2,
-        0,
-        0
-      ],
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "$s1 = 40 (801434 Effect[0] SPELL_EFFECT_ENERGIZE, MiscValue 2 Focus, BasePoints 39 + 1 = 40). The caster Focus (power 2, regeneration off) is set to 0 before each phase and read before (no cast, the control) and after one real cast of Instinct 801434: 0 then 40.",
-      "phase_power_in_uncast_before": true
-    },
-    {
-      "spell": 801434,
-      "name": "Instinct (attack power +40% of Agility)",
-      "kind": "stat_gain",
-      "variant": "attack_power",
-      "label_suffix": "attack_power",
-      "quote": "and increasing your attack power by $s2% of your Agility for $d.",
-      "cast_spell": 801434,
-      "cast_target": "caster",
-      "metric": "attack_power",
-      "clear_auras": [
-        801434
-      ],
-      "wait_ms": 500,
-      "terms": [
-        {
-          "coefficient": 0.4,
-          "reads": [
-            {
-              "metric": "stat",
-              "stat": 1
-            }
-          ]
-        }
-      ],
-      "arms": [
-        {
-          "name": "reference"
-        },
-        {
-          "name": "agility",
-          "auras": [
-            [
-              58451,
-              1
-            ]
-          ]
-        }
-      ],
-      "observe_source": "$s2 = 40 (801434 Effect[1] aura 268 SPELL_AURA_MOD_ATTACK_POWER_OF_STAT_PERCENT, MiscValue 1 Agility, BasePoints 39 + 1 = 40). The caster melee attack power (Unit::GetTotalAttackPowerValue(BASE_ATTACK)) gains 40% of its live Agility after a real cast of Instinct, at the reference Agility (130) and with Agility raised by 58451 (same arms as Libram of Fervor 805423)."
-    },
-    {
-      "spell": 707319,
-      "name": "Instinctual Combatant (Instinct restores 40 extra Focus)",
-      "kind": "metric_delta",
-      "variant": "focus",
-      "label_suffix": "focus",
-      "quote": "Casting Instinct now also restores $s1 extra Focus",
-      "trigger_spell": 801434,
-      "gate_spell": 707319,
-      "target": "caster",
-      "disable_regeneration": true,
-      "metric": "power",
-      "fields": {
-        "power": 2
-      },
-      "before_expected": 40,
-      "expected": 80,
-      "phase_power": [
-        2,
-        0,
-        0
-      ],
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "$s1 = 40 (707319 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 3 SPELLMOD_EFFECT1, BasePoints 39 + 1 = +40 on Instinct 801434 Effect[0], which restores 40 Focus). The caster Focus (regeneration off) is set to 0 before each phase: one Instinct cast without 707319 reads 40 (control), one after a real learn reads 80."
-    },
-    {
-      "spell": 707319,
-      "name": "Instinctual Combatant (Instinct grants 10% more Agility as attack power)",
-      "kind": "stat_gain",
-      "variant": "attack_power",
-      "label_suffix": "attack_power",
-      "quote": "In addition, Instinct now grants you an additional $s2% of your Agility as melee attack power.",
-      "cast_spell": 801434,
-      "cast_target": "caster",
-      "metric": "attack_power",
-      "clear_auras": [
-        801434
-      ],
-      "wait_ms": 500,
-      "terms": [
-        {
-          "coefficient": 0.5,
-          "reads": [
-            {
-              "metric": "stat",
-              "stat": 1
-            }
-          ]
-        }
-      ],
-      "arms": [
-        {
-          "name": "control",
-          "gain": 52
-        },
-        {
-          "name": "learned",
-          "learn": [
-            707319
-          ]
-        },
-        {
-          "name": "learned_agility",
-          "learn": [
-            707319
-          ],
-          "auras": [
-            [
-              58451,
-              1
-            ]
-          ]
-        }
-      ],
-      "observe_source": "$s2 = 10 (707319 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 SPELLMOD_EFFECT2, BasePoints 9 + 1 = +10 on Instinct 801434 Effect[1], 40% of Agility): 50% with it. The caster melee attack power gains 40% of Agility 130 = 52 after an Instinct cast without 707319 (control arm), and 50% of the live Agility after a real learn, at the reference Agility and with Agility raised by 58451."
-    },
-    {
       "spell": 301249,
       "name": "Superb Shot (Auto Shot restores Focus)",
       "kind": "metric_delta",
@@ -3704,6 +3559,1234 @@
       "cast_spell": 800093,
       "cast_target": "dummy",
       "observe_source": "$800095d = SpellDuration.dbc index 1 = 10000 ms (Skewer 800095, Effect[0] aura 4 SPELL_AURA_DUMMY, applied through Skewer 800093 Effect[1] 64 SPELL_EFFECT_TRIGGER_SPELL on the enemies in front). The Polearm set is equipped (spell_weapon_sets 800093); a real cast at the dummy; the expiry pair times the mark from the cast."
+    },
+    {
+      "spell": 572113,
+      "name": "Precision Shot (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "inflicting ${$m1+$RAP*0.485} Physical damage.",
+      "expected": 1.423,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Precision Shot 572113 Effect[0] SCHOOL_DAMAGE 1003 + 1..54 (mean 1030.5, $m1) plus the spell_bonus_data row of its first rank 500075 with ap_bonus 0.485 on the ranged attack power (the $RAP*0.485 term; Unit::SpellDamageBonusDone, Unit.cpp:9958-9970, the ranged attack type for a ranged-slot spell of DmgClass ranged), int32 truncated. At the reference ranged attack power 240 (class file reference_stats) the term reads 116, at 1240 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) 601: 1631.5 / 1146.5 = 1.423 (+42.3%, band 2.1 points). The Advantage stack 804329 (the cast gate, CasterAuraSpell) is set in both arms before every trial: its damage bonus multiplies the whole hit alike, so the ratio does not depend on it; the armor and the class aura 887009 cancel alike. Non-critical hits of 572113 at the dummy 15 yd away (SpellRange 94 is 8 to 40 yd). Focus is set to 100 before each cast (cost 40)."
+    },
+    {
+      "spell": 561186,
+      "name": "Quills (damage, +1000 attack power)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "ap",
+      "label_suffix": "ap",
+      "quote": "dealing ${$m1+0+$AP*0.3} Ranged Physical damage.",
+      "expected": 2.791,
+      "observe_spell": 561186,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "expected_source": "Quills 561186 Effect[0] SCHOOL_DAMAGE 65 + 1..30 (mean 80.5, $m1) plus the spell_bonus_data row of its first rank 560966 with ap_bonus 0.3 (the $AP*0.3 term, data/sql/updates/pending_db_world/rev_20261004_04_class_mechanics_rank_procs.sql), int32 truncated. At the reference attack power 291 (class file reference_stats) the term reads 87, at 1291 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) 387: 467.5 / 167.5 = 2.791 (+179.1%, band 8.96 points). The Advantage stack 804329 (the cast gate, CasterAuraSpell) is set in both arms before every trial. Non-critical hits of 561186 at the dummy 3 yd away (the area around the caster). A reading with the ranged attack power term instead (240 to 1240) would give 452.5 / 152.5 = 2.967.",
+      "parts": 2
+    },
+    {
+      "spell": 547205,
+      "name": "Hunting Shot (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "dealing Ranged Weapon Damage plus $s1 to each enemy.",
+      "expected": 2.814,
+      "observe_spell": 547205,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Hunting Shot 547205 Effect[0] 121 NORMALIZED_WEAPON_DMG with BasePoints 30 + 1..3 (31 to 33, mean 32, the $s1 flat part): the Daggers set's bow 3027 (20.8 to 39.7, mean 30.25, normalized speed 2.8) plus ranged attack power / 14 x 2.8 = 0.2 x RAP (Unit::GetAPMultiplier) plus 32, at 100% weapon damage (the stock Spell::EffectWeaponDmg path; no script touches 547205). Reference ranged attack power 240: 30.25 + 48 + 32 = 110.25; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1240): 30.25 + 248 + 32 = 310.25: ratio 2.814 (+181.4%, band 9.07 points). A reading without the flat part would give 278.25 / 78.25 = 3.556. The armor and the class aura 887009 cancel alike. Non-critical hits of 547205 at the dummy 10 yd away (SpellRange 54 is 5 to 30 yd). Focus is set to 100 before each cast (cost 40)."
+    },
+    {
+      "spell": 801435,
+      "name": "Knockout (damage breaks the incapacitate)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage caused will interrupt this effect.",
+      "expected": 0,
+      "before_expected": 1,
+      "trigger_spell": 561186,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "target_entry": 6,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        801435
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 706762,
+        "caster": "caster"
+      },
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Knockout 801435 Effect[1] dummy: spell_ascension_ranger_knockout casts 706762 (Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 35) on the target (AscensionRangerTalents.cpp:277-281) and AscensionRangerTalents.cpp:564-565 adds AURA_INTERRUPT_FLAG_TAKE_DAMAGE to 706762. Both phases cast Knockout at the Kobold Vermin 6 dummy (Humanoid, the Brand of the Unworthy 501380 damage_breaks fixture) and read the aura 706762 of the caster on it 1500 ms later; the before phase casts no damage (control: present, 1) and the after phase casts Quills 561186 (a direct Physical hit on the target within its area around the caster) 1500 ms after the Knockout, so the aura is gone (0) at the read. Advantage 804329, Quills' cast gate (CasterAuraSpell), is set on the caster in both phases and Focus is set to 1000 before each cast."
+    },
+    {
+      "spell": 805888,
+      "name": "Battle Prowess (group stack cap with Clear Skies 500069)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 500069,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.01,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql:365-377 spell_group 2000183 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; SpellMgr.cpp:2203 aura 333) lists Battle Prowess 805888 (Effect[0] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, +1%, SPELL_EFFECT_APPLY_AREA_AURA_RAID on the caster) and Clear Skies 500069 (Effect[0] aura 333, +1%). spell_hit_chance is read baseline, after learning 805888 alone (+1.0) and after also learning 500069 (stays +1.0, not +2.0; relation additive, tolerance 0.01). 500069 is learned as fixture only (same entry shape as Blood Mage Invigorated Flesh 704632)."
+    },
+    {
+      "spell": 705094,
+      "name": "Defense of the Ancients (does not stack with Blood-Cursed Armor 685028)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 705094,
+      "learn": [
+        685028
+      ],
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "data/sql/updates/pending_db_world/rev_1789953857480777600.sql:4-20 spell_group 2000200 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, the raid armor group) lists Defense of the Ancients 705094 and Blood-Cursed Armor 685028, both passive Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID with aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (armor), BasePoints 389 with 25 per level (1140 at the reference level, the ally_armor entry). 685028 is learned as a fixture before both phases, so the caster's armor reads baseline + 1140 before; 705094 is learned between the phases: the gain must be 0 (not +1140), within 1. Greatness 60235 is the harmless timed self-cast in both phases (same entry shape as Blood Mage Blood-Cursed Armor 685028 no_stack). Control for 705094 landing: ally_armor (+1140 alone)."
+    },
+    {
+      "spell": 681539,
+      "name": "Wild Blessing (does not stack with Nature Resistance 10596)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 681539,
+      "learn": [
+        10596
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 32,
+      "expected_gain": 32,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wild Blessing 681539 Effect[2] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE, MiscValue 8 (Nature), BasePoints 61 + 1 = +62, TARGET_UNIT_CASTER_AREA_RAID (the ally_resist entry reads +62 alone). Nature Resistance 10596 is a passive Effect[0] 65 area aura, the same aura 143 with MiscValue 8, BasePoints 29 + 1 = +30; it is learned before both phases (learn) so the caster's Nature resistance reads base + 30 in the before phase, and one real Wild Blessing is cast in the after phase only. The exclusive aura type keeps the highest amount (Unit::GetMaxPositiveAuraModifierByMiscMask, Unit.cpp:7316), so the gain is 62 - 30 = 32; a stacked reading gains 62."
+    },
+    {
+      "spell": 801434,
+      "name": "Instinct (restores 40 Focus)",
+      "kind": "metric_delta",
+      "variant": "focus",
+      "label_suffix": "focus",
+      "quote": "instantly restoring $s1 Focus",
+      "trigger_spell": 801434,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "before_expected": 0,
+      "expected": 40,
+      "expected_gain": 40,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801434 Effect[0] 30 SPELL_EFFECT_ENERGIZE, MiscValue 2 (Focus), BasePoints 39 + 1 = 40 ($s1), TARGET_UNIT_CASTER. The caster's Focus is set to 0 in both phases (phase_power, regeneration off), one real Instinct is cast in the after phase: gain 40.",
+      "cast_in_before": false,
+      "phase_power_in_uncast_before": true
+    },
+    {
+      "spell": 801434,
+      "name": "Instinct (attack power +40% of Agility)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "increasing your attack power by $s2% of your Agility for $d.",
+      "trigger_spell": 801434,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 291,
+      "expected": 343,
+      "expected_gain": 52,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "801434 Effect[1] aura 268 SPELL_AURA_MOD_ATTACK_POWER_OF_STAT_PERCENT, MiscValue 1 (Agility), BasePoints 39 + 1 = 40 ($s2), TARGET_UNIT_CASTER. Reference Agility 130 (class file reference_stats stat 1): the caster's attack power before the cast (291, the control) and one second after one real Instinct: gain 0.40 x 130 = 52 within 1."
+    },
+    {
+      "spell": 801434,
+      "name": "Instinct (ranged attack power +40% of Agility)",
+      "kind": "metric_delta",
+      "variant": "ranged_attack_power",
+      "label_suffix": "ranged_attack_power",
+      "quote": "increasing your attack power by $s2% of your Agility for $d.",
+      "trigger_spell": 801434,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "ranged_attack_power",
+      "fields": {},
+      "before_expected": 240,
+      "expected": 292,
+      "expected_gain": 52,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "801434 Effect[2] aura 212 SPELL_AURA_MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT, MiscValue 1 (Agility), BasePoints 39 + 1 = 40 ($s2), TARGET_UNIT_CASTER. Reference Agility 130 and ranged attack power 240 (class file reference_stats): one second after one real Instinct the ranged attack power gains 0.40 x 130 = 52 within 1."
+    },
+    {
+      "spell": 706399,
+      "name": "Battle Screech (does not stack with Flourishing Growth 807334)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 706399,
+      "setup_casts": [
+        807334
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 456,
+      "expected": 456,
+      "expected_gain": 0,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Battle Screech 706399 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints 164 + 1 = +165 ($s1), TARGET_UNIT_CASTER_AREA_RAID (the ally_ap entry reads +165 alone). Flourishing Growth 807334 is another party and raid attack or spell power buff of the same shape (Effect[0] aura 344, BasePoints 164 + 1 = +165, no power cost, 10 s cooldown, tooltip 'Does not stack with similar effects.'); one real cast of it at the caster is made in both phases (setup, the before phase's only cast), so the caster's attack power reads 291 + 165 = 456 before; one real Battle Screech is then cast in the after phase only: with the amounts equal the gain must be 0, a stacked reading gains 165."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (Instinct restores 40 extra Focus)",
+      "kind": "metric_delta",
+      "variant": "focus",
+      "label_suffix": "focus",
+      "quote": "Casting Instinct now also restores $s1 extra Focus",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "before_expected": 40,
+      "expected": 80,
+      "expected_gain": 40,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707319 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 3 (SPELLMOD_EFFECT1), BasePoints 39 + 1 = +40 ($s1) on Instinct 801434, whose Effect[0] energizes 40 Focus. The caster's Focus is set to 0 before each cast (regeneration off); one real Instinct before the passive is learned (40, the control) and one after the learn (80): gain 40."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (Instinct grants 10% more of Agility as melee attack power)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Instinct now grants you an additional $s2% of your Agility as melee attack power.",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 343,
+      "expected": 356,
+      "expected_gain": 13,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "observe_source": "707319 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 9 + 1 = +10 ($s2) on Instinct 801434, whose Effect[1] aura 268 gives 40% of Agility as attack power (the Instinct attack_power entry: 291 + 52 = 343). Reference Agility 130: one second after one real Instinct before the passive is learned (343) and after it is learned (the 15 s Instinct aura expired in between, expire_ms 16000): 291 + 0.50 x 130 = 356, gain 13 within 1."
+    },
+    {
+      "spell": 706748,
+      "name": "'Tactical' Advantage (damage dealt to a target after Knockout, 15%)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "knockout",
+      "label_suffix": "knockout",
+      "quote": "Knockout and Bushwhack now increases your damage dealt against the target by $706749s1%",
+      "expected": 1.15,
+      "observe_spell": 561186,
+      "cast_power": 100,
+      "target_entry": 6,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 801435,
+            "target": "dummy",
+            "power": 100
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 801435,
+            "target": "dummy",
+            "power": 100
+          }
+        ],
+        "learn": [
+          706748
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "fixture": {
+        "attack_power": 10000
+      },
+      "expected_source": "706748 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 706749 (Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, MiscValue 127, BasePoints 14 + 1 = +15% ($706749s1)). Every trial casts Knockout 801435 at the Kobold Vermin 6 dummy (the Brand of the Unworthy fixture, which accepts the stun) and then Quills 561186, whose hit breaks the stun and takes the +15% when 706748 is learned (treatment) and not otherwise (control): expected mean ratio 1.15 (stated bonus +15%, band 2 points). Advantage 804329 is the Quills cast gate in both arms; attack power +10000 is a precondition fixture so that the weapon die is small against the hit (Quills 65 + 1..30 plus 0.3 x AP); armor and the class aura 887009 cancel. Non-critical hits of Quills."
+    },
+    {
+      "spell": 572732,
+      "name": "Quick Shot (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "Shoot an enemy, dealing $s2% Ranged Weapon Damage plus ${$m1+0}.",
+      "effect": 0,
+      "expected": 1.9938,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Quick Shot 572732 Effect[0] 121 NORMALIZED_WEAPON_DMG with BasePoints 122 + 1 = 123 flat ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE 89 + 1 = 90% ($s2). The percent multiplies the whole effect sum (the Studded Arrows 301359 hit_ratio reads 110/90 = 1.2222 on it). The Daggers set's bow 3027 (20.8 to 39.7, mean 30.25, normalized speed 2.8) plus ranged attack power / 14 x 2.8 = 0.2 x RAP plus 123. Reference ranged attack power 240: 30.25 + 48 + 123 = 201.25; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1240): 30.25 + 248 + 123 = 401.25: ratio 1.9938 (+99.38%). A reading without the flat part would give 278.25 / 78.25 = 3.556, and one without the AP term 1.0. The 90% and the armor and the class aura 887009 cancel alike in the ratio. Non-critical hits of 572732 at the dummy 10 yd away (SpellRange 54 is 5 to 30 yd). Same design as the Hunting Shot 547205 rap entry."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (Instinct grants 10% more Agility as attack power, contrast read)",
+      "kind": "metric_delta",
+      "variant": "attack_power_gain",
+      "label_suffix": "attack_power_gain",
+      "quote": "In addition, Instinct now grants you an additional $s2% of your Agility as melee attack power.",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "target": "caster",
+      "expire_ms": 16000,
+      "wait_ms": 1000,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 343,
+      "expected": 356,
+      "expected_gain": 13,
+      "tolerance": 1,
+      "observe_source": "$s2 = 10 (707319 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 SPELLMOD_EFFECT2, BasePoints 9 + 1 = +10 on Instinct 801434 Effect[1], 40% of Agility). Melee attack power after a real Instinct cast: 291 + 40% of Agility 130 (52) = 343 without 707319; with it learned and a second real cast (the first Instinct aura ended after 16000 ms) 50% of 130 = 65: 291 + 65 = 356, gain 13. Same read as the Assassin 803871 effectiveness entry; the stat_gain entry of this clause stays as a second label."
+    },
+    {
+      "spell": 500103,
+      "name": "Searing Quiver (shares a cooldown: refused right after another Quiver)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Quivers.:ext@",
+      "trigger_spell": 500103,
+      "gate_spell": 500103,
+      "setup_casts": [
+        800260
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500103
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "observe_source": "Searing Quiver 500103 (RecoveryTime 3000 ms, CategoryRecoveryTime 3000 ms in Spell.dbc, no Category). Before: the Quiver alone is cast and goes through (cast_failure 0). After: another Quiver 800260 is cast first, 1600 ms later (past the global cooldown) 500103 is cast again and must be refused with SPELL_FAILED_NOT_READY (67) while the 3000 ms shared cooldown runs (wait 3500 ms after the first phase so its own cooldown has ended)."
+    },
+    {
+      "spell": 800260,
+      "name": "Poison Quiver (shares a cooldown: refused right after another Quiver)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Quivers.:ext@",
+      "trigger_spell": 800260,
+      "gate_spell": 800260,
+      "setup_casts": [
+        500103
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800260
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "observe_source": "Poison Quiver 800260 (RecoveryTime 3000 ms, CategoryRecoveryTime 3000 ms in Spell.dbc, no Category). Before: the Quiver alone is cast and goes through (cast_failure 0). After: another Quiver 500103 is cast first, 1600 ms later (past the global cooldown) 800260 is cast again and must be refused with SPELL_FAILED_NOT_READY (67) while the 3000 ms shared cooldown runs (wait 3500 ms after the first phase so its own cooldown has ended)."
+    },
+    {
+      "spell": 800262,
+      "name": "Hunting Quiver (shares a cooldown: refused right after another Quiver)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Quivers.:ext@",
+      "trigger_spell": 800262,
+      "gate_spell": 800262,
+      "setup_casts": [
+        500103
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800262
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "observe_source": "Hunting Quiver 800262 (RecoveryTime 3000 ms, CategoryRecoveryTime 3000 ms in Spell.dbc, no Category). Before: the Quiver alone is cast and goes through (cast_failure 0). After: another Quiver 500103 is cast first, 1600 ms later (past the global cooldown) 800262 is cast again and must be refused with SPELL_FAILED_NOT_READY (67) while the 3000 ms shared cooldown runs (wait 3500 ms after the first phase so its own cooldown has ended)."
+    },
+    {
+      "spell": 801069,
+      "name": "Skirmisher's Quiver (shares a cooldown: refused right after another Quiver)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Quivers.:ext@",
+      "trigger_spell": 801069,
+      "gate_spell": 801069,
+      "setup_casts": [
+        500103
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801069
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "observe_source": "Skirmisher's Quiver 801069 (RecoveryTime 3000 ms, CategoryRecoveryTime 3000 ms in Spell.dbc, no Category). Before: the Quiver alone is cast and goes through (cast_failure 0). After: another Quiver 500103 is cast first, 1600 ms later (past the global cooldown) 801069 is cast again and must be refused with SPELL_FAILED_NOT_READY (67) while the 3000 ms shared cooldown runs (wait 3500 ms after the first phase so its own cooldown has ended)."
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (in_elude)",
+      "kind": "metric_delta",
+      "variant": "in_elude",
+      "label_suffix": "in_elude",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Masterful Archery 680469 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 2000 ($T1), triggers 573450 whose Effect[0] 64 casts 680471 (StackAmount 5, $u). Elude 801345 is set on the caster in both phases as the precondition 'While in Elude'; Instinct 801434 is the harmless self cast the scenario times from. The passive is learned between the phases, so its first tick comes 2000 ms after the learn and the reads at the end of the wait are against that. Read 2500 ms after the cast, 3000 ms after the learn: one tick (2000 ms) has passed, the second (4000 ms) has not: 1 stack; the before phase has no passive: 0.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (outside_elude)",
+      "kind": "metric_delta",
+      "variant": "outside_elude",
+      "label_suffix": "outside_elude",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Control of in_elude: the same entry without Elude set on the caster: the passive is learned and 3000 ms pass, and no stack is gained, so the stack comes from being in Elude and not from the passive alone."
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (stack_cap)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 13000,
+      "expire_ms": 500,
+      "observe_source": "Masterful Archery 680469 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 2000 ($T1), triggers 573450 whose Effect[0] 64 casts 680471 (StackAmount 5, $u). Elude 801345 is set on the caster in both phases as the precondition 'While in Elude'; Instinct 801434 is the harmless self cast the scenario times from. The passive is learned between the phases, so its first tick comes 2000 ms after the learn and the reads at the end of the wait are against that. Read 13000 ms after the cast, 13500 ms after the learn: six ticks (2000 to 12000 ms) have run and the aura stays at its StackAmount 5.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 680931,
+      "name": "Headshots Only (Precision Shot +30% at 3 stacks)",
+      "kind": "hit_ratio",
+      "variant": "three_stacks",
+      "label_suffix": "three_stacks",
+      "quote": "Periodic damage dealt with Serrated Shot and Toxic Dart now increases the damage of your next Precision Shot within $573202d by $573202s1%, stacking $573202u times.",
+      "effect": 0,
+      "expected": 1.3,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            573202,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 52,
+      "parts": 7,
+      "expected_source": "573202 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 9 + 1 = +10% per stack ($573202s1), StackAmount 10 ($573202u). The aura is set at 3 stacks on the caster in the treatment arm only: the damage of Precision Shot 572113 (SpellFamilyFlags matching is the aura's own SpellClassMask; the aura is the one the passive's ticks apply) goes up by 3 x 10% = +30%: expected mean ratio 1.30 (band 2 points). Non-critical hits at the dummy 15 yd away (outside the minimum range), as the New-Age Archery 704312 precision_shot entry."
+    },
+    {
+      "spell": 706281,
+      "name": "Archery Master (a critical Quick Shot generates an additional Advantage)",
+      "kind": "metric_delta",
+      "variant": "crit",
+      "label_suffix": "crit",
+      "quote": "Critical strikes with Quick Shot now generate an additional stack of Advantage.",
+      "trigger_spell": 572732,
+      "gate_spell": 706281,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "force_crit": "ranged",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Archery Master 706281 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, BasePoints 99 + 1 = 100%, triggers Generate 1 Advantage 805974 on a Quick Shot critical strike. Quick Shot 572732 generates 1 Advantage 804329 (infinite aura, StackAmount 5) on every cast. Forced ranged crit (ranged crit rating fixture) in both phases: one cast without the passive: 1 stack; the Advantage aura is infinite so the reads are cumulative: the cast after the learn adds 1 + 1 additional = 3 in all."
+    },
+    {
+      "spell": 706281,
+      "name": "Archery Master (a non-critical Quick Shot generates no additional Advantage)",
+      "kind": "metric_delta",
+      "variant": "no_crit",
+      "label_suffix": "no_crit",
+      "quote": "Critical strikes with Quick Shot now generate an additional stack of Advantage.",
+      "trigger_spell": 572732,
+      "gate_spell": 706281,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Archery Master 706281 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, BasePoints 99 + 1 = 100%, triggers Generate 1 Advantage 805974 on a Quick Shot critical strike. Quick Shot 572732 generates 1 Advantage 804329 (infinite aura, StackAmount 5) on every cast. Control of crit: no forced crit (the reference character's ranged crit chance reads 0%, so the hit is not critical): the cast after the learn adds only its own 1 Advantage: 1 + 1 = 2."
+    },
+    {
+      "spell": 705028,
+      "name": "Swiftshot (a Precision Shot hit applies the vulnerability)",
+      "kind": "metric_delta",
+      "variant": "applies_debuff",
+      "label_suffix": "applies_debuff",
+      "quote": "Damage dealt by Precision Shot now increases enemy Physical damage taken by $800578s1% for $800578d.",
+      "trigger_spell": 572113,
+      "gate_spell": 705028,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 800578,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 4000,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "ranger_swiftshot_hits (AscensionRangerTalents.cpp:517-532) casts Swiftshot Vulnerability 800578 (aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 1 Physical, BasePoints 3 + 1 = +4%, DurationIndex 29 = 12000 ms) on the target of a landed, damaging hit of the Precision Shot chain while the caster has 705028. Precision Shot 572113 at the dummy 15 yd away: the aura is absent on the dummy before the learn and present after (read 500 ms after the cast)."
+    },
+    {
+      "spell": 804178,
+      "name": "Strike Where It Hurts (crit)",
+      "kind": "metric_delta",
+      "variant": "crit",
+      "label_suffix": "crit",
+      "quote": "Your ability critical strikes now increase the damage the target takes from bleeds by $567588s1% for $567588d.",
+      "trigger_spell": 572732,
+      "gate_spell": 804178,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 567588,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "Strike Where It Hurts 804178 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 567588 (Effect[0] aura 255 SPELL_AURA_MOD_MECHANIC_DAMAGE_TAKEN_PERCENT, MiscValue 15 Bleed, BasePoints 29 + 1 = +30%, DurationIndex 8 = 15000 ms) on the target; Effect[0] aura 303 with MiscValue 18 is the tooltip's critical strike condition. Quick Shot 572732 at the dummy 10 yd away. With a forced ranged critical strike the aura is absent on the dummy before the learn and present after.",
+      "force_crit": "ranged"
+    },
+    {
+      "spell": 804178,
+      "name": "Strike Where It Hurts (no_crit)",
+      "kind": "metric_delta",
+      "variant": "no_crit",
+      "label_suffix": "no_crit",
+      "quote": "Your ability critical strikes now increase the damage the target takes from bleeds by $567588s1% for $567588d.",
+      "trigger_spell": 572732,
+      "gate_spell": 804178,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 567588,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "Strike Where It Hurts 804178 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 567588 (Effect[0] aura 255 SPELL_AURA_MOD_MECHANIC_DAMAGE_TAKEN_PERCENT, MiscValue 15 Bleed, BasePoints 29 + 1 = +30%, DurationIndex 8 = 15000 ms) on the target; Effect[0] aura 303 with MiscValue 18 is the tooltip's critical strike condition. Quick Shot 572732 at the dummy 10 yd away. Control: without the forced crit (reference ranged crit chance 0%) the passive is learned and the aura stays absent on the dummy, so the aura follows the critical strike."
+    },
+    {
+      "spell": 681292,
+      "name": "Light Arrows (Precision Shot far)",
+      "kind": "hit_ratio",
+      "variant": "far",
+      "label_suffix": "far",
+      "quote": "Increases the damage of Precision Shot by $s1% when used from 40 yds or further away from your target.",
+      "effect": 0,
+      "expected": 1.2,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "dummy_distance": 41,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "learn": [
+          681292
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "681292 Effect[0] aura 4 SPELL_AURA_DUMMY, BasePoints 19 + 1 = 20 ($s1); spell_ascension_ranger_light_arrows (AscensionRangerTalents.cpp:241-262) multiplies the hit damage by (100 + 20) / 100 when the caster's exact distance to the target is 40.0 or more at the start of the cast. Precision Shot 572113 has SpellRange 94: 8 to 40 yd. Non-critical hits without the passive (control) and with it learned. The dummy stands 41 yd away (inside the maximum range once its combat reach counts, at least 40 yd of exact distance): expected mean ratio 1.20 (band 2 points)."
+    },
+    {
+      "spell": 681292,
+      "name": "Light Arrows (Precision Shot near)",
+      "kind": "hit_ratio",
+      "variant": "near",
+      "label_suffix": "near",
+      "quote": "Increases the damage of Precision Shot by $s1% when used from 40 yds or further away from your target.",
+      "effect": 0,
+      "expected": 1.0,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "learn": [
+          681292
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "681292 Effect[0] aura 4 SPELL_AURA_DUMMY, BasePoints 19 + 1 = 20 ($s1); spell_ascension_ranger_light_arrows (AscensionRangerTalents.cpp:241-262) multiplies the hit damage by (100 + 20) / 100 when the caster's exact distance to the target is 40.0 or more at the start of the cast. Precision Shot 572113 has SpellRange 94: 8 to 40 yd. Non-critical hits without the passive (control) and with it learned. The dummy stands 15 yd away (outside the 8 yd minimum, under 40): no bonus, expected mean ratio 1.00 (band 2 points), so the +20% is the distance condition."
+    },
+    {
+      "spell": 706748,
+      "name": "'Tactical' Advantage (Knockout applies the damage debuff)",
+      "kind": "metric_delta",
+      "variant": "knockout_applies",
+      "label_suffix": "knockout_applies",
+      "quote": "Knockout and Bushwhack now increases your damage dealt against the target by $706749s1% for $706749d.",
+      "trigger_spell": 801435,
+      "gate_spell": 706748,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 706749,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "'Tactical' Advantage 706748 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 706749 (Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, MiscValue 127, BasePoints 14 + 1 = +15%, DurationIndex 31 = 8000 ms, $706749d) on the target of Knockout 801435. Knockout is cast at Kobold Vermin 6 (a Humanoid out of combat, as the Knockout damage_breaks entry): the aura is absent on the dummy before the learn and present, cast by the caster, after (read 500 ms after the cast)."
+    },
+    {
+      "spell": 560812,
+      "name": "An Arrow for Everything (Hunting Quiver +20% becomes +25% against a Beast)",
+      "kind": "hit_ratio",
+      "variant": "hunting_quiver",
+      "label_suffix": "hunting_quiver",
+      "quote": "Increases the effectiveness of Quivers by $s1%.",
+      "effect": 0,
+      "expected": 1.0417,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "learn": [
+        800262
+      ],
+      "control": {
+        "casts": [
+          {
+            "spell": 800262,
+            "target": "caster"
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560812
+        ],
+        "casts": [
+          {
+            "spell": 800262,
+            "target": "caster"
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "target_entry": 17525,
+      "expected_source": "560812 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 24 + 1 = +25% ($s1), applied to the Quivers' effects. Hunting Quiver 800262 Effect[0] aura 168 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS, Beast and Dragonkin, +20%: with 560812 learned the quiver cast gives 20 x 1.25 = +25% (the Hunting Quiver beast_damage entry reads +20% alone). Non-critical hits of Quick Shot 572732 at the Beast Bloodmyst Hatchling 17525 10 yd away, a real cast of Hunting Quiver before every hit in both arms and 560812 learned in the treatment arm only: expected mean ratio 1.25 / 1.20 = 1.0417 (+4.17%, band 2 points; a quiver unchanged by the passive reads 1.00, one doubled in effect 1.25)."
+    },
+    {
+      "spell": 706483,
+      "name": "Dastardly (critical damage, dummy at 99% health)",
+      "kind": "hit_ratio",
+      "variant": "above_80",
+      "label_suffix": "above_80",
+      "quote": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
+      "effect": 0,
+      "expected": 1.15,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "force_crit": "ranged",
+      "critical": true,
+      "control": {
+        "target_health_pct": 99
+      },
+      "treatment": {
+        "target_health_pct": 99,
+        "learn": [
+          706483
+        ]
+      },
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 99% health before every cast, without the passive (control) and with it learned: the condition 'above 80% health' holds: expected mean ratio 1.15 (band 2 points)."
+    },
+    {
+      "spell": 706483,
+      "name": "Dastardly (critical damage, dummy at 50% health)",
+      "kind": "hit_ratio",
+      "variant": "middle",
+      "label_suffix": "middle",
+      "quote": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
+      "effect": 0,
+      "expected": 1.0,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "force_crit": "ranged",
+      "critical": true,
+      "control": {
+        "target_health_pct": 50
+      },
+      "treatment": {
+        "target_health_pct": 50,
+        "learn": [
+          706483
+        ]
+      },
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 50% health before every cast, without the passive (control) and with it learned: neither condition holds, no bonus: expected mean ratio 1.00 (band 2 points)."
+    },
+    {
+      "spell": 706483,
+      "name": "Dastardly (critical damage, dummy at 10% health)",
+      "kind": "hit_ratio",
+      "variant": "below_20",
+      "label_suffix": "below_20",
+      "quote": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
+      "effect": 0,
+      "expected": 1.15,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "force_crit": "ranged",
+      "critical": true,
+      "control": {
+        "target_health_pct": 10
+      },
+      "treatment": {
+        "target_health_pct": 10,
+        "learn": [
+          706483
+        ]
+      },
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 10% health before every cast, without the passive (control) and with it learned: the condition 'below 20% health' holds: expected mean ratio 1.15 (band 2 points)."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (spell hit)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "In addition, increases your chance to hit by $s2%.",
+      "expected": 5,
+      "before_expected": 0,
+      "expected_gain": 5,
+      "tolerance": 0.0001,
+      "trigger_spell": 801434,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705047 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2), TARGET_UNIT_CASTER (the Witch Hunter My Trusty Arbalest 503682 spell_hit_chance entry reads the same aura). The caster live spell hit chance is read around an Instinct 801434 cast (self, instant) before the passive is learned (control, the reference character has no hit rating) and after: gain 5 points."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (melee hit)",
+      "kind": "metric_delta",
+      "variant": "melee_hit",
+      "label_suffix": "melee_hit",
+      "quote": "In addition, increases your chance to hit by $s2%.",
+      "expected": 5,
+      "before_expected": 0,
+      "expected_gain": 5,
+      "tolerance": 0.0001,
+      "trigger_spell": 801434,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705047 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2), TARGET_UNIT_CASTER (the Witch Hunter My Trusty Arbalest 503682 spell_hit_chance entry reads the same aura). The caster live melee hit chance is read around an Instinct 801434 cast (self, instant) before the passive is learned (control, the reference character has no hit rating) and after: gain 5 points."
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (does not stack with Greater Footpad's Adaptation 523513)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with other similar effects.",
+      "trigger_spell": 523493,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "setup_casts": [
+        523513
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 309,
+      "expected": 309,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260928_22_ranger_adaptation_exclusive.sql: spell_group 2100002 (stack_rule 4 SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST) lists 523489 (first rank of the Footpad's chain, so 523493 is covered) and Greater Footpad's Adaptation 523513, which grants the same armor 285 and 12 to every primary attribute (armor 309 on the ally with the 24 from Agility). Both phases cast Greater Footpad's 523513 first (setup cast, the ally is grouped and reads armor 309 before the trigger); the after phase then casts Footpad's 523493 at the ally: the armor must stay 309 (gain 0), not 618."
+    },
+    {
+      "spell": 520574,
+      "name": "Banditry rank 1 (Focus regeneration +15%)",
+      "kind": "metric_delta",
+      "variant": "focus_regen",
+      "label_suffix": "focus_regen",
+      "quote": "and Focus regeneration by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 520574,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 72,
+      "expected": 82.8,
+      "tolerance": 1.2,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520574 Effect[1] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT, EffectMiscValue 2 (Focus), BasePoints 14 + 1 = +15% ($s2). Player::Regenerate (Player.cpp:2045-2050) gives a Ranger LiveClassResourcePolicy::RangerFocusPerSecond 12 per second (LiveClassResourcePolicy.h:12) and multiplies it by the aura (Player.cpp:2064). Focus is set to 0 before each phase's cast of Greatness 60235 (a self buff, no Focus cost); 6000 ms later the read is 72 without the passive (control) and 82.8 with it learned, within 1.2 for the regeneration tick straddling the read."
+    },
+    {
+      "spell": 520879,
+      "name": "Banditry rank 2 (Focus regeneration +30%)",
+      "kind": "metric_delta",
+      "variant": "focus_regen",
+      "label_suffix": "focus_regen",
+      "quote": "and Focus regeneration by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 520879,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 72,
+      "expected": 93.6,
+      "tolerance": 1.2,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520879 Effect[1] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT, EffectMiscValue 2 (Focus), BasePoints 29 + 1 = +30% ($s2). Player::Regenerate (Player.cpp:2045-2050) gives a Ranger LiveClassResourcePolicy::RangerFocusPerSecond 12 per second (LiveClassResourcePolicy.h:12) and multiplies it by the aura (Player.cpp:2064). Focus is set to 0 before each phase's cast of Greatness 60235 (a self buff, no Focus cost); 6000 ms later the read is 72 without the passive (control) and 93.6 with it learned, within 1.2 for the regeneration tick straddling the read."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 680276,
+      "name": "Dirty Blades (70% of the auto attack damage as Nature damage)",
+      "variant": "nature_share",
+      "label_suffix": "nature_share",
+      "quote": "your melee auto attacks deal an additional $s1% of the damage dealt as Nature damage",
+      "learn": [
+        680276
+      ],
+      "gate_spell": 680276,
+      "gate_cast": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520571,
+        "target": "dummy"
+      },
+      "same_arm_ratio": {
+        "metric": "melee_damage_total",
+        "fields": {},
+        "ratio": 0.7,
+        "tolerance": 0.01,
+        "least": 100,
+        "source": "Tooltip 680276: an additional 70% of the damage dealt; Spell.dbc 680276 Effect[0] BasePoints 69 + DieSides 1 = 70"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Dirty Blades 680276 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 69 + 1 = 70 ($s1), triggers 520571 (aura_ascension_ranger_dirty_blades, AscensionRangerTalents.cpp:421-427): on a main-hand or off-hand melee auto attack hit the handler casts 520571 with base points 70% of the hit's damage (event.GetDamageInfo()->GetDamage()) at the target. The caster dual wields and auto attacks the dummy for 2 swing intervals before Dirty Blades (control: no 520571 damage) and after one real cast of 680276 (the gate_cast, the 4 s aura covers the 2 swing intervals): the 520571 damage over the main-hand plus off-hand melee damage of the same window must read 0.70. 823764 (beeg spellpen) removes the partial Nature resists of the dummy; the hit ignores caster modifiers (SPELL_ATTR3_IGNORE_CASTER_MODIFIERS, AscensionRangerTalents.cpp:560). Attack power +10000 is a precondition fixture so that the per-hit truncation of the 70% (or 77%/80%) share stays under 0.2%.",
+      "player_attack_power": 10000
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 680276,
+      "name": "Dirty Blades (maximum of 2 stacks of the healing reduction)",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking $520571u times.",
+      "learn": [
+        680276
+      ],
+      "gate_spell": 680276,
+      "gate_cast": true,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520571,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "Dirty Blades 680276 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 69 + 1 = 70 ($s1), triggers 520571 (aura_ascension_ranger_dirty_blades, AscensionRangerTalents.cpp:421-427): on a main-hand or off-hand melee auto attack hit the handler casts 520571 with base points 70% of the hit's damage (event.GetDamageInfo()->GetDamage()) at the target. 520571 has StackAmount 2 ($520571u, Spell.dbc) and applies aura 118 SPELL_AURA_MOD_HEALING_PCT to the target. The caster dual wields and auto attacks the dummy for 2 swing intervals (four hits, each casting 520571) without Dirty Blades (control: 0 stacks) and after a real cast of 680276: the stacks read 2 on the dummy, not 4."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 705087,
+      "name": "Pilfering (heals for 50% of Dirty Blades damage)",
+      "variant": "heal_share",
+      "label_suffix": "heal_share",
+      "quote": "and causes its damage dealt to heal you equal to $s2% of the value.",
+      "gate_spell": 705087,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680276,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 520880,
+        "target": "caster"
+      },
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 520571,
+          "target": "dummy"
+        },
+        "ratio": 0.5,
+        "tolerance": 0.01,
+        "least": 100,
+        "source": "Tooltip 705087: heal you equal to 50% of the value; Spell.dbc 705087 Effect[1] BasePoints 49 + 1 = 50"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Pilfering 705087 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) +10 on Dirty Blades 680276 (70 -> 80 percent); Effect[1] aura 354 BasePoints 49 + 1 = 50 ($s2) triggers 520880 (spell_ascension_ranger_dirty_blades::Heal, AscensionRangerTalents.cpp:449-466: heal = 50% of the 520571 hit's damage on the caster). With Dirty Blades set on the caster (health held at 50%, regeneration off) the 520880 heals of the caster over the 520571 damage on the dummy in the 2 swing intervals after the learn must read 0.50; before the learn no 520880 heal exists.",
+      "caster_health": [
+        5000,
+        10000
+      ]
     }
   ],
   "player_observations": [],

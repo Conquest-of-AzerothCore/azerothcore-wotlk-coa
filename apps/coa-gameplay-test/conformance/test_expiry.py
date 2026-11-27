@@ -620,10 +620,6 @@ class CastTimeAuraExpiryTest(unittest.TestCase):
             self.assertEqual(verdict.status, 'alert', (end, verdict.explanation))
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 SNATCH = 803115
 SNATCH_DISARM = 803123
 CUTTHROAT = 800359
@@ -668,3 +664,7 @@ class TriggeredAuraExpiryTest(unittest.TestCase):
             CLASS_FILE, triggered_entry(CUTTHROAT, CUTTHROAT_STUN, 1000, 'and stuns the target for $805958d.'))
         self.assertIsNone(scenario)
         self.assertEqual(expectation.check, 'unmodelled')
+
+
+if __name__ == '__main__':
+    unittest.main()
