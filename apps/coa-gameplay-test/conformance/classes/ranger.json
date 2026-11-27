@@ -1485,6 +1485,29 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "observe_source": "705094 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (physical, armor), SPELL_EFFECT_APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER; ${$m1} resolves to 1140 with the reference stats (packet). The grouped ally's armor before the passive is learned (the control) and after a real learn: gain 1140 within 0.5. Greatness 60235 is the harmless timed self-cast in both phases."
+    },
+    {
+      "spell": 504329,
+      "name": "Survival Kit (Survival Potion heals 10% of maximum health per tick)",
+      "kind": "metric_delta",
+      "variant": "tick_heal",
+      "label_suffix": "tick_heal",
+      "quote": "Your Survival Potion now also heals you for $504328s1% of your maximum health with each tick.",
+      "trigger_spell": 802839,
+      "gate_spell": 504329,
+      "target": "caster",
+      "caster_health_pct": 50,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504328,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1000,
+      "tolerance": 50,
+      "wait_ms": 3500,
+      "expire_ms": 9500,
+      "observe_source": "504329 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 504328 (Effect[0] aura 20 SPELL_AURA_OBS_MOD_HEALTH, EffectBasePoints 9 + 1 = 10 ($504328s1) percent of maximum health, EffectAmplitude 3000 ms). Survival Potion 802839 (RecoveryTime 60000, duration 9000 ms, tick every 3000 ms) is cast at the caster held at 50% of its 10000 health fixture (caster_health_pct): the heals of 504328 on the caster read 0 before the passive is learned (control, the potion drunk alone) and 1000 (10% of 10000, one tick by 3500 ms) after, within 50 (excludes 800 and 1200 and the 10% off figures 900 and 1100). The first potion's aura ends (9500 ms) before the second cast."
     }
   ],
   "player_observations": [],
