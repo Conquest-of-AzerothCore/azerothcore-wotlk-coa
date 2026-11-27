@@ -8220,6 +8220,686 @@
       ],
       "observe_source": "806978 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Fighting Dirty 684329 (Effect[0] aura 4 DUMMY, StackAmount 2, DurationIndex 9 = 30000 ms, $684329d); the second stack makes Playing Dirty 681787 (DurationIndex 8 = 15000 ms) and the Assault swap (AscensionRangerDirtyFighter.cpp). The talent is learned, one forced-critical Skullpiercer 802036 (ranged crit and hit rating forced) is cast at the dummy 10 yd away and the counter aura 684329 on the caster ends 30000 ms after the cast. Skullpiercer's CasterAuraSpell Advantage 804329 is set on the caster before the cast as a precondition fixture (the subject is the counter window, applied for real by the crit). This is the 684329 window half of claim 399 only: the 681787 window and the Assault arm are not measured. Skullpiercer travels (Speed 60), so the counter aura is applied at the hit: read_after_ms 400 (ADR 0880); the first prove read it 0 right after the cast.",
       "read_after_ms": 400
+    },
+    {
+      "spell": 520369,
+      "name": "Blur (dodge chance +4)",
+      "kind": "metric_delta",
+      "variant": "dodge",
+      "label_suffix": "dodge",
+      "quote": "Increases your chance to dodge and parry by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 520369,
+      "target": "caster",
+      "metric": "dodge_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520369 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT, BasePoints 3 + 1 = 4 ($s1; Spell.dbc, sp.py read 2026-11-27). The live dodge_chance of the caster is read before and after a real learn of Blur 520369: gain +4 points. Greatness 60235 (+300 Spirit) is the harmless timed self-cast of both phases."
+    },
+    {
+      "spell": 520369,
+      "name": "Blur (parry chance +4)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "Increases your chance to dodge and parry by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 520369,
+      "target": "caster",
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 9,
+      "expected": 13,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          681469,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "520369 Effect[1] aura 47 SPELL_AURA_MOD_PARRY_PERCENT, BasePoints 3 + 1 = 4 ($s1; Spell.dbc). The reference character cannot parry until a parry aura is applied (AuraEffect::HandleAuraModParryPercent), so Divine Right 681469 (Effect[1] aura 47 +4%, harness set_aura as a named precondition fixture in both phases, the Cultist Adaptive Combatant 300268 shape) unlocks CanParry and the 5% base parry: before 9, after a real learn of Blur 13, gain +4 (lot-b run read 0 -> 9 with the base parry unprimed)."
+    },
+    {
+      "spell": 560805,
+      "name": "Thalassian Brand (the marked target is always seen, client read)",
+      "kind": "detection",
+      "variant": "client",
+      "read": "client",
+      "quote": "The marked target can always be seen by the Ranger whether it stealths or turns invisible",
+      "reveal_aura": 560805,
+      "hide_auras": [
+        [
+          2144558,
+          "stealth"
+        ],
+        [
+          8149,
+          "invisibility"
+        ]
+      ],
+      "observe_source": "Same arms as the predicate entry of 560805 (Effect[2] aura 68 SPELL_AURA_MOD_STALKED, Unit::IsAlwaysDetectableFor, Unit.cpp:12358-12364), read as the server applies them: before each read the caster steps 3 yd aside and back so the server's own visibility update runs, and nearby_creature_at_client reads Player::HaveAtClient, the client-visible set (the Crusader's Brand 300513 client detection precedent, Templar)."
+    },
+    {
+      "spell": 92117,
+      "name": "Dream Flowers (a critical strike spawns a green Dream Flower)",
+      "kind": "metric_delta",
+      "variant": "crit_spawn",
+      "label_suffix": "crit_spawn",
+      "quote": "Your damaging critical strikes now spawn a green Dream Flower at a random location within 15 yds of you.",
+      "trigger_spell": 572732,
+      "gate_spell": 92117,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 454239
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "92117 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (trigger 561005); spell_proc row (rev_20260914_10_ranger_green_flowers.sql:30) ProcFlags 332116, HitMask 2 (critical), Cooldown 1000; aura_ascension_ranger_dream_flowers (AscensionRangerFlowers.cpp:190-208) casts 561005 at the caster on a damaging critical hit of an enemy and spell_ascension_ranger_green_flower summons creature 454239 while the caster holds 92117. Forced critical Quick Shot 572732 at the dummy 10 yd away: the owned Dream Flower count is 0 before the passive is learned and 1 after."
+    },
+    {
+      "spell": 92117,
+      "name": "Dream Flowers (one flower per second: four critical hits of one cast give one flower)",
+      "kind": "metric_delta",
+      "variant": "crit_once",
+      "label_suffix": "crit_once",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 524870,
+      "gate_spell": 92117,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "area_dummies": [
+        11,
+        12,
+        13
+      ],
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 454239
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "expire_ms": 1700,
+      "void_on_cast_failure": true,
+      "observe_source": "92117 spell_proc row Cooldown 1000 ms (rev_20260914_10_ranger_green_flowers.sql:30; the tooltip's 'once per sec'). Incendiary Shot 524870 (SCHOOL_DAMAGE at the target and up to 5 enemies within 6 yd, EffectRadiusIndex 193) strikes four dummies (the primary at 10 yd and three within 3 yd of it) in one cast; every hit is a forced critical strike, so four proc checks fall inside the same millisecond and only the first passes the 1000 ms cooldown: one owned Dream Flower, not four."
+    },
+    {
+      "spell": 520585,
+      "name": "Natural Disguise (stealth lasts 20 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "stealth_duration",
+      "label_suffix": "stealth_duration",
+      "quote": "and transforms them into a bush, stealthing them for $524613d.",
+      "expected_ms": 20000,
+      "applied_aura": 520585,
+      "target": "caster",
+      "cast_spell": 520585,
+      "cast_target": "caster",
+      "observe_source": "520585 Effect[0] aura 16 SPELL_AURA_MOD_STEALTH and Effect[1] aura 56 SPELL_AURA_TRANSFORM on TARGET_UNIT_CASTER_AREA_RAID (the caster is a member), DurationIndex 18 = 20000 ms (the same index as 524613 $524613d). A real cast of 520585 puts its aura on the caster: the readback reads its duration and the expiry pair times it present just before 20 s and absent just after."
+    },
+    {
+      "spell": 503103,
+      "name": "Assault (+50% damage against a bleeding target)",
+      "kind": "hit_ratio",
+      "variant": "bleeding",
+      "label_suffix": "bleeding",
+      "quote": "If the target is bleeding, this deals $92116s3% increased damage.",
+      "effect": 0,
+      "expected": 1.5,
+      "observe_spell": 503103,
+      "learn": [
+        503103
+      ],
+      "cast_power": 100,
+      "target_auras": [
+        [
+          504291,
+          1
+        ]
+      ],
+      "control": {
+        "target_health_pct": 10
+      },
+      "treatment": {
+        "learn": [
+          92116
+        ],
+        "target_health_pct": 10
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 120,
+      "min_trials": 120,
+      "void_on_cast_failure": true,
+      "observe_source": "92116 Ravager Effect[2] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20007, EffectMiscValueB 18 (AURA_STATE_BLEEDING), BasePoints 49 + 1 = 50 ($92116s3; Spell.dbc), applied by the class code (AscensionClassMechanics.cpp:166) to Assault 503103 against a bleeding target. Precondition fixture Mortal Wounds 504291 (Mechanic 15 MECHANIC_BLEED, target_aura of the Bloodmage Dark Hunt 705733 bleeding entry) on the dummy; Assault needs a target below 20% health, so the arms set the dummy to 10%. Non-critical Assault hits without Ravager (control) and with it learned (treatment): expected ratio 1.5 (+50%, band 2.5 points); every landed hit is a forced critical strike (melee critical rating fixture) so each arm keeps its hits."
+    },
+    {
+      "spell": 503103,
+      "name": "Assault (no bonus against a target that is not bleeding)",
+      "kind": "hit_ratio",
+      "variant": "not_bleeding",
+      "label_suffix": "not_bleeding",
+      "quote": "If the target is bleeding, this deals $92116s3% increased damage.",
+      "effect": 0,
+      "expected": 1.0,
+      "observe_spell": 503103,
+      "learn": [
+        503103
+      ],
+      "cast_power": 100,
+      "control": {
+        "target_health_pct": 10
+      },
+      "treatment": {
+        "learn": [
+          92116
+        ],
+        "target_health_pct": 10
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 120,
+      "min_trials": 120,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of the bleeding gate: the same forced-critical Assault hits (melee critical rating fixture, so every landed hit counts: about half of the plain casts were critical) at 10% target health with NO bleed aura on the dummy: ratio 1.0 (Ravager's +50% requires AURA_STATE_BLEEDING, 92116 Ravager Effect[2] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, EffectMiscValue 20007, EffectMiscValueB 18 (AURA_STATE_BLEEDING), BasePoints 49 + 1 = 50 ($92116s3)."
+    },
+    {
+      "spell": 570014,
+      "name": "Brutal Shot (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "dealing $s2% Ranged Weapon Damage plus ${$m1+0} to all targets in a $a1 yd line.",
+      "effect": 0,
+      "expected": 1.5288,
+      "observe_spell": 570014,
+      "learn": [
+        570014
+      ],
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "observe_source": "Brutal Shot 570014 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 299 + 1 = 300 ($m1, the flat part) and Effect[1] 31 WEAPON_PERCENT_DAMAGE 449 + 1 = 450% ($s2): the stock Spell::EffectWeaponDmg path totals (weapon + ranged attack power / 14 x 2.8 + 300) x 4.5 (the percent multiplies the whole sum). Daggers set bow 3027 mean 30.25, reference ranged attack power 240 (class file reference_stats): (30.25 + 48 + 300) x 4.5; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1240): (30.25 + 248 + 300) x 4.5; ratio 578.25 / 378.25 = 1.5288 (+52.9%, band 2.6 points). A reading without the flat part would give 278.25 / 78.25 = 3.556. Non-critical hits (Skirmish is not active) at the dummy 10 yd away; the armor and the class aura 887009 cancel alike. Focus set to 100 before each cast (cost 45)."
+    },
+    {
+      "spell": 520621,
+      "name": "Coordination (a Dragonhawk hit grants a stack)",
+      "kind": "metric_delta",
+      "variant": "stack_grant_dragonhawk",
+      "label_suffix": "stack_grant_dragonhawk",
+      "quote": "now grant you a stack of Coordination when they deal damage.",
+      "trigger_spell": 800086,
+      "learn": [
+        573056
+      ],
+      "gate_spell": 520621,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520622
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_at_most": 10,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Coordination 520621 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190) puts the proc 520622 on every summon of the caster; the Dragonhawk of Horn of War 800086 is one (the War Falcon arm is stack_grant). Horn of War cast with the dummy 10 yd away: no stack without the passive, 1 to 10 after."
+    },
+    {
+      "spell": 705074,
+      "name": "Phoenix Plumes (Skullpiercer 501721 with 5 Advantage restores 3% Focus)",
+      "kind": "metric_delta",
+      "variant": "focus_skullpiercer",
+      "label_suffix": "focus_skullpiercer",
+      "quote": "Your Skullpiercers and Woodland Arrows used with 5 stacks of Advantage now restore $520784s3% Focus",
+      "trigger_spell": 501721,
+      "gate_spell": 705074,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 520558
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0.5,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_only_after": true,
+      "wait_ms": 3500,
+      "expire_ms": 1700,
+      "observe_source": "HandleAscensionRangerPhoenixPlumes (AscensionRangerTalents.cpp:547-555) casts 520558 at the target when a spell of the chain of Skullpiercer 802036 or Woodland Arrow 806368 is cast with Phoenix Plumes 705074 and 5 Advantage stacks (HasFullAdvantage :235-239); 520558 Effect[1] is SPELL_EFFECT_ENERGIZE_PCT on TARGET_UNIT_CASTER, MiscValue 2 (Focus), BasePoints 2 + 1 = 3 ($520784s3, the same 3% in 520784 Effect[2]). Skullpiercer 501721 is cast at the dummy 10 yd away with 5 Advantage stacks (after_auras, a precondition fixture named here; the subject is the energize applied for real); the energize events of 520558 total 0 before the passive is learned and 3 (3% of the 100 maximum Focus) after. G-23: one effect (the chain check of the script) covers both chains; both are tested, which differ in shape (Skullpiercer a weapon strike, Woodland Arrow a ranged arrow)."
+    },
+    {
+      "spell": 705074,
+      "name": "Phoenix Plumes (Woodland Arrow 806448 with 5 Advantage restores 3% Focus)",
+      "kind": "metric_delta",
+      "variant": "focus_woodland",
+      "label_suffix": "focus_woodland",
+      "quote": "Your Skullpiercers and Woodland Arrows used with 5 stacks of Advantage now restore $520784s3% Focus",
+      "trigger_spell": 806448,
+      "gate_spell": 705074,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 520558
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0.5,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_only_after": true,
+      "wait_ms": 3500,
+      "expire_ms": 1700,
+      "observe_source": "HandleAscensionRangerPhoenixPlumes (AscensionRangerTalents.cpp:547-555) casts 520558 at the target when a spell of the chain of Skullpiercer 802036 or Woodland Arrow 806368 is cast with Phoenix Plumes 705074 and 5 Advantage stacks (HasFullAdvantage :235-239); 520558 Effect[1] is SPELL_EFFECT_ENERGIZE_PCT on TARGET_UNIT_CASTER, MiscValue 2 (Focus), BasePoints 2 + 1 = 3 ($520784s3, the same 3% in 520784 Effect[2]). Woodland Arrow 806448 is cast at the dummy 10 yd away with 5 Advantage stacks (after_auras, a precondition fixture named here; the subject is the energize applied for real); the energize events of 520558 total 0 before the passive is learned and 3 (3% of the 100 maximum Focus) after. G-23: one effect (the chain check of the script) covers both chains; both are tested, which differ in shape (Skullpiercer a weapon strike, Woodland Arrow a ranged arrow)."
+    },
+    {
+      "spell": 800088,
+      "quote": "While active, you generate 3 Focus every $t3 sec.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "cast_in_before": false,
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Horn of Perseverance (generates 3 Focus at the first tick)",
+      "kind": "metric_delta",
+      "variant": "focus_tick",
+      "label_suffix": "focus_tick",
+      "metric": "spell_energize_total",
+      "expected": 3,
+      "tolerance": 0.5,
+      "observe_source": "800088 Effect[2] aura 24 SPELL_AURA_PERIODIC_ENERGIZE on TARGET_UNIT_CASTER, MiscValue 2 (Focus), BasePoints 2 + 1 = 3, EffectAmplitude 1000 ($t3 = 1 sec; Spell.dbc). A real cast of Horn of Perseverance (the before phase withholds the cast, the control): the energize events of 800088 total 0 before and exactly 3 at 1100 ms: one tick of 3 Focus by 1100 ms (a period above 1100 ms or an amount other than 3 alerts)."
+    },
+    {
+      "spell": 800088,
+      "quote": "While active, you generate 3 Focus every $t3 sec.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "cast_in_before": false,
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "wait_ms": 1900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Horn of Perseverance (no second tick by 1900 ms)",
+      "kind": "metric_delta",
+      "variant": "focus_period",
+      "label_suffix": "focus_period",
+      "metric": "spell_energize_count",
+      "expected": 1,
+      "observe_source": "800088 Effect[2] aura 24 SPELL_AURA_PERIODIC_ENERGIZE on TARGET_UNIT_CASTER, MiscValue 2 (Focus), BasePoints 2 + 1 = 3, EffectAmplitude 1000 ($t3 = 1 sec; Spell.dbc). A real cast of Horn of Perseverance (the before phase withholds the cast, the control): the energize events of 800088 count 0 before and exactly 1 at 1900 ms: the second tick has not come, so the period is above 950 ms (with focus_tick, between 950 and 1100 ms around the stated 1 sec)."
+    },
+    {
+      "spell": 806360,
+      "quote": "While active, you generate $806360s3 Focus every $t3 sec.",
+      "trigger_spell": 806360,
+      "target": "caster",
+      "cast_in_before": false,
+      "fields": {
+        "spell": 806360
+      },
+      "before_expected": 0,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Horn of Alacrity (generates 3 Focus at the first tick)",
+      "kind": "metric_delta",
+      "variant": "focus_tick",
+      "label_suffix": "focus_tick",
+      "metric": "spell_energize_total",
+      "expected": 3,
+      "tolerance": 0.5,
+      "observe_source": "806360 Effect[2] aura 24 SPELL_AURA_PERIODIC_ENERGIZE on TARGET_UNIT_CASTER, MiscValue 2 (Focus), BasePoints 2 + 1 = 3, EffectAmplitude 1000 ($t3 = 1 sec; Spell.dbc). A real cast of Horn of Alacrity (the before phase withholds the cast, the control): the energize events of 806360 total 0 before and exactly 3 at 1100 ms: one tick of 3 Focus by 1100 ms (a period above 1100 ms or an amount other than 3 alerts)."
+    },
+    {
+      "spell": 806360,
+      "quote": "While active, you generate $806360s3 Focus every $t3 sec.",
+      "trigger_spell": 806360,
+      "target": "caster",
+      "cast_in_before": false,
+      "fields": {
+        "spell": 806360
+      },
+      "before_expected": 0,
+      "wait_ms": 1900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Horn of Alacrity (no second tick by 1900 ms)",
+      "kind": "metric_delta",
+      "variant": "focus_period",
+      "label_suffix": "focus_period",
+      "metric": "spell_energize_count",
+      "expected": 1,
+      "observe_source": "806360 Effect[2] aura 24 SPELL_AURA_PERIODIC_ENERGIZE on TARGET_UNIT_CASTER, MiscValue 2 (Focus), BasePoints 2 + 1 = 3, EffectAmplitude 1000 ($t3 = 1 sec; Spell.dbc). A real cast of Horn of Alacrity (the before phase withholds the cast, the control): the energize events of 806360 count 0 before and exactly 1 at 1900 ms: the second tick has not come, so the period is above 950 ms (with focus_tick, between 950 and 1100 ms around the stated 1 sec)."
+    },
+    {
+      "spell": 802839,
+      "quote": "and disease effect every $t1 sec for $d.",
+      "trigger_spell": 802839,
+      "target": "caster",
+      "cast_in_before": false,
+      "fields": {
+        "spell": 704341
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Survival Potion (first dispel tick by 3.1 s)",
+      "kind": "metric_delta",
+      "variant": "tick_first",
+      "label_suffix": "tick_first",
+      "metric": "spell_cast_count",
+      "expected": 1,
+      "wait_ms": 3100,
+      "observe_source": "802839 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL (704341, the dispel of one poison and one disease), EffectAmplitude 3000 ($t1 = 3 sec), DurationIndex 105 = 9000 ms ($d; Spell.dbc). A real Survival Potion (the before phase withholds the cast, the control): casts of 704341 count 0 before and exactly 1 at 3100 ms: the first tick is no later than 3.1 s (+3%, inside the G-19 band)."
+    },
+    {
+      "spell": 802839,
+      "quote": "and disease effect every $t1 sec for $d.",
+      "trigger_spell": 802839,
+      "target": "caster",
+      "cast_in_before": false,
+      "fields": {
+        "spell": 704341
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Survival Potion (no second tick by 5.9 s)",
+      "kind": "metric_delta",
+      "variant": "tick_second",
+      "label_suffix": "tick_second",
+      "metric": "spell_cast_count",
+      "expected": 1,
+      "wait_ms": 5900,
+      "observe_source": "802839 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL (704341, the dispel of one poison and one disease), EffectAmplitude 3000 ($t1 = 3 sec), DurationIndex 105 = 9000 ms ($d; Spell.dbc). A real Survival Potion (the before phase withholds the cast, the control): casts of 704341 count 0 before and still exactly 1 at 5900 ms: the second tick has not come, so the period is above 2.95 s (-2%)."
+    },
+    {
+      "spell": 802839,
+      "quote": "and disease effect every $t1 sec for $d.",
+      "trigger_spell": 802839,
+      "target": "caster",
+      "cast_in_before": false,
+      "fields": {
+        "spell": 704341
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Survival Potion (three ticks in 9 s)",
+      "kind": "metric_delta",
+      "variant": "tick_total",
+      "label_suffix": "tick_total",
+      "metric": "spell_cast_count",
+      "expected": 3,
+      "wait_ms": 9300,
+      "observe_source": "802839 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL (704341, the dispel of one poison and one disease), EffectAmplitude 3000 ($t1 = 3 sec), DurationIndex 105 = 9000 ms ($d; Spell.dbc). A real Survival Potion (the before phase withholds the cast, the control): casts of 704341 count 0 before and exactly 3 at 9300 ms: the aura runs 9 s with a 3 s period (ticks at 3, 6 and 9 s), and ends after the third."
+    },
+    {
+      "spell": 547205,
+      "name": "Hunting Shot (one enemy hit: one Advantage)",
+      "kind": "metric_delta",
+      "variant": "advantage_one",
+      "label_suffix": "advantage_one",
+      "quote": "Generates 1 stack of Advantage for each enemy hit.",
+      "trigger_spell": 547205,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Hunting Shot 547205 Effect[0] 121 NORMALIZED_WEAPON_DMG with EffectChainTarget 3 (the $x1 of 'ricochets between $x1 enemies'): the hit reaches the primary and two chained enemies. The Ranger resource table (AscensionCustomResourceData.h) maps the Advantage gain of a Ranger ability to Advantage 804329 (StackAmount 5, the Hunting Shot own Generates line); one dummy: 0 stacks before the cast (the control) and 1 after one real Hunting Shot."
+    },
+    {
+      "spell": 547205,
+      "name": "Hunting Shot (three enemies hit: three Advantage)",
+      "kind": "metric_delta",
+      "variant": "advantage_three",
+      "label_suffix": "advantage_three",
+      "quote": "Generates 1 stack of Advantage for each enemy hit.",
+      "trigger_spell": 547205,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "area_dummies": [
+        11,
+        12,
+        13
+      ],
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "observe_source": "Hunting Shot 547205 Effect[0] 121 NORMALIZED_WEAPON_DMG with EffectChainTarget 3 (the $x1 of 'ricochets between $x1 enemies'): the hit reaches the primary and two chained enemies. The Ranger resource table (AscensionCustomResourceData.h) maps the Advantage gain of a Ranger ability to Advantage 804329 (StackAmount 5, the Hunting Shot own Generates line); four dummies within the chain jump of one another (the primary at 10 yd, three more 1 to 3 yd behind it): the ricochet strikes three of them, so 0 stacks before and 3 after one real Hunting Shot (one per enemy hit, not four for the four dummies and not one for the cast)."
+    },
+    {
+      "spell": 707534,
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "trigger_spell": 561005,
+      "learn": [
+        92117
+      ],
+      "gate_spell": 707534,
+      "target": "caster",
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "name": "Highlander (a green Dream Flower spawn grants 1 stack)",
+      "kind": "metric_delta",
+      "variant": "stack_on_spawn",
+      "label_suffix": "stack_on_spawn",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707539
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "spell_ascension_ranger_green_flower::Summon (AscensionRangerFlowers.cpp:98-130) summons the green Dream Flower 454239 for a Ranger holding Dream Flowers 92117 and, while Highlander 707534 is held, casts Highlander 707539 (StackAmount 3) on the caster and, at the cap, removes the stacks and casts the ready aura 712427. The spawn is a real cast of Dream Flower 561005 at the caster (the Dream Flower pickup entries' spawn spell) with Dream Flowers 92117 learned in both phases; Highlander stacks 0 before the passive is learned and 1 after one spawn."
+    },
+    {
+      "spell": 707534,
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "trigger_spell": 561005,
+      "learn": [
+        92117
+      ],
+      "gate_spell": 707534,
+      "target": "caster",
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "name": "Highlander (three spawns ready the next Falconstrike)",
+      "kind": "metric_delta",
+      "variant": "ready_at_three",
+      "label_suffix": "ready_at_three",
+      "metric": "aura",
+      "fields": {
+        "spell": 712427
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "post_trigger_casts": {
+        "spell": 561005,
+        "count": 2,
+        "gap_ms": 1600
+      },
+      "observe_source": "spell_ascension_ranger_green_flower::Summon (AscensionRangerFlowers.cpp:98-130) summons the green Dream Flower 454239 for a Ranger holding Dream Flowers 92117 and, while Highlander 707534 is held, casts Highlander 707539 (StackAmount 3) on the caster and, at the cap, removes the stacks and casts the ready aura 712427. The spawn is a real cast of Dream Flower 561005 at the caster (the Dream Flower pickup entries' spawn spell) with Dream Flowers 92117 learned in both phases; the ready aura 712427 is absent before and present after three spawns (the trigger and two more, 1600 ms apart)."
+    },
+    {
+      "spell": 707534,
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "trigger_spell": 561005,
+      "learn": [
+        92117
+      ],
+      "gate_spell": 707534,
+      "target": "caster",
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "name": "Highlander (two spawns do not ready it)",
+      "kind": "metric_delta",
+      "variant": "not_ready_at_two",
+      "label_suffix": "not_ready_at_two",
+      "metric": "aura",
+      "fields": {
+        "spell": 712427
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "post_trigger_casts": {
+        "spell": 561005,
+        "count": 1,
+        "gap_ms": 1600
+      },
+      "observe_source": "spell_ascension_ranger_green_flower::Summon (AscensionRangerFlowers.cpp:98-130) summons the green Dream Flower 454239 for a Ranger holding Dream Flowers 92117 and, while Highlander 707534 is held, casts Highlander 707539 (StackAmount 3) on the caster and, at the cap, removes the stacks and casts the ready aura 712427. The spawn is a real cast of Dream Flower 561005 at the caster (the Dream Flower pickup entries' spawn spell) with Dream Flowers 92117 learned in both phases; control of the cap: after two spawns the ready aura 712427 is still absent (the cap is three stacks)."
+    },
+    {
+      "spell": 520925,
+      "name": "Petalkeeper (Woodland Arrow spawns a red Dream Flower for 30 s)",
+      "kind": "metric_delta",
+      "variant": "red_flower_lasts",
+      "label_suffix": "red_flower_lasts",
+      "quote": "Woodland Arrow now spawns a rare red Dream Flower at a random location near you for $521222d.",
+      "trigger_spell": 806448,
+      "gate_spell": 520925,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 454240
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "void_on_cast_failure": true,
+      "wait_ms": 31000,
+      "expire_ms": 500,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "expiry_wait_ms": 3000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          30600,
+          31900
+        ],
+        "expired": [
+          33600,
+          35500
+        ]
+      },
+      "observe_source": "ranger_petalkeeper_casts (AscensionRangerPetalkeeper.cpp:182-195) casts Spawn Red Dreamflower 521222 on a Ranger holding Petalkeeper 520925 when a spell with SpellFamilyFlags[2] & 8192 (Woodland Arrow 806448, flags[2] 8192) is cast; 521222 Effect[0] SPELL_EFFECT_SUMMON of creature 454240 (RadiusIndex 18, TARGET_DEST_CASTER_RANDOM), DurationIndex 9 = 30000 ms ($521222d). One real Woodland Arrow at the dummy 10 yd away: the owned red flower count is 0 before the passive is learned (control), 1 at game_time [30600, 31900] ms after the cast start and 0 at [33600, 35500] ms: Woodland Arrow has a 2000 ms cast (SpellCastTimes 5) and the flower is summoned at its end, so the 30 s life ($521222d) runs to 32000 ms after the cast start; the windows are that plus or minus the G-19 5% band (1500 ms). Prove-06 read it present at 32018 ms and gone by 36 s."
+    },
+    {
+      "spell": 800260,
+      "name": "Poison Quiver (the poison stacks 3 times)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacks $500104u times.",
+      "trigger_spell": 572732,
+      "setup_casts": [
+        800260,
+        572732,
+        572732,
+        572732
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500104
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 1500,
+      "expire_ms": 1700,
+      "void_on_cast_failure": true,
+      "observe_source": "HandleRangerQuiverHit (AscensionClassMechanics.cpp:923-942) casts Poison Quiver's poison 500104 (StackAmount 3, periodic damage) on the target for every hit of a ranged-class spell while the caster holds Poison Quiver 800260 Effect[1]. Before phase: one Quick Shot 572732 without the Quiver leaves no poison (0). After phase: the Quiver is cast at the caster, then three Quick Shots as setup casts and a fourth as the trigger: four hits, so the poison reads the cap of 3 stacks, not 4 (500104 StackAmount 3)."
     }
   ],
   "player_observations": [],
