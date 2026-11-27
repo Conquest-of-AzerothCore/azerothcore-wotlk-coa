@@ -931,14 +931,30 @@
   {
     "spell": 520925,
     "clause": "Critical strikes will apply a stack of Petals to red Dream Flowers.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520925 behaviour_metric_delta petals_critical",
+      "520925 behaviour_metric_delta petals_non_critical"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner6/prove-04",
+    "claim_index": 73,
+    "note": "Ranger ADR 0023: a forced-critical Woodland Arrow puts the Ranger's Petals 521220 on its red flower (1/1; prove-02 scale 1.1/1.1, one stack); control on a Blessed Resilience dummy, non-critical arrow: flower present, no Petals (0/0; scale 1.0/1.0)."
   },
   {
     "spell": 520925,
     "clause": "At 10 stacks,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520925 behaviour_metric_delta burst_ten",
+      "520925 behaviour_metric_delta no_burst_nine"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner6/prove-04",
+    "claim_index": 74,
+    "note": "Ranger ADR 0023: ten forced-critical hits (arrow + 9 Quick Shots, 3000 ms apart) then Horn of War: the grouped ally holds Red Dream 521451 (1/1); nine hits (arrow + 8): no burst (0/0). Same in owner6/prove-03."
   },
   {
     "spell": 520925,
@@ -960,9 +976,16 @@
     "spell": 520925,
     "clause": "for $521451d.",
     "labels": [
-      "520925 spell_duration 521451 #3"
+      "520925 spell_duration 521451 #3",
+      "520925 behaviour_metric_delta red_dream_held",
+      "520925 behaviour_metric_delta red_dream_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner6/prove-04",
+    "claim_index": 77,
+    "note": "Red Dream 521451 on the ally after the burst: held at 7600-7900 ms (1/1), gone at 8400-9200 ms (0/0), 8000 ms +-5%; data label ok in c0b."
   },
   {
     "spell": 523493,
@@ -3501,8 +3524,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07",
-    "claim_index": 279
+    "source_prove": "owner6/prove-03",
+    "claim_index": 279,
+    "note": "Re-proven after Ranger ADR 0022: cost_ally 27/27, cost_caster 27/27, duration_held 1/1 (also owner6/prove-01); data labels ok in c0b."
   },
   {
     "spell": 800088,
@@ -3510,18 +3534,25 @@
     "labels": [
       "800088 effect_radius e0 #2",
       "800088 behaviour_metric_delta radius_95",
+      "800088 behaviour_metric_delta radius_102_75",
+      "800088 behaviour_metric_delta radius_103_25",
       "800088 behaviour_metric_delta radius_105",
       "800088 behaviour_metric_delta radius_110",
       "800088 behaviour_metric_delta radius_125",
       "800088 behaviour_metric_delta radius_150",
       "800088 behaviour_metric_delta radius_raid_95",
-      "800088 behaviour_metric_delta radius_raid_110"
+      "800088 behaviour_metric_delta radius_raid_110",
+      "800088 behaviour_metric_delta chain_150",
+      "800088 behaviour_metric_delta chain_control_95",
+      "800088 behaviour_metric_delta trueshot_102_75",
+      "800088 behaviour_metric_delta trueshot_103_25"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07",
-    "claim_index": 280
+    "source_prove": "owner6/prove-03",
+    "claim_index": 280,
+    "note": "Ranger ADR 0022 (raid area aura on the caster). Edge 100 + 1.5 + 1.5 = 103.0 yd: lone ally 102.75 holds (1/1), 103.25 not (0/0), 95 holds, 105/110/125/150 not; raid subgroup 2 at 95 holds, 110 not; chain_150 (ally2 150 yd behind an ally at 95) 0/0, control chain_control_95 1/1; stock control Trueshot Aura 19506 (65, TargetA 1, radius 12): 102.75 holds, 103.25 not. Same in owner6/prove-01 (except Trueshot). Data label ok in c0b."
   },
   {
     "spell": 800088,
