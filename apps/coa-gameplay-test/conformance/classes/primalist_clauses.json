@@ -1568,18 +1568,21 @@
       {
         "claim": "Your direct critical strikes now increase your Armor penetration by $504225s1%",
         "labels": [
-          "504226 effect_value 504225e0 #0"
+          "504226 behaviour_metric_delta caster_arp"
         ]
       },
       {
         "claim": "for $504225d",
         "labels": [
-          "504226 spell_duration 504225 #1"
+          "504226 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "and your pet's Armor penetration by $504225s1%",
-        "labels": []
+        "labels": [
+          "504226 behaviour_metric_delta pet_arp_1stack",
+          "504226 behaviour_metric_delta pet_arp_3stacks"
+        ]
       }
     ]
   },
@@ -1587,7 +1590,7 @@
     "spell": 504226,
     "clause": "stacking $504225u times.",
     "labels": [
-      "504226 max_stacks 504225 #2"
+      "504226 behaviour_metric_delta max_stacks"
     ],
     "kind": "claim"
   },
@@ -1643,7 +1646,7 @@
   },
   {
     "spell": 504446,
-    "clause": "With every strike, the Earthmother\u2019s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+    "clause": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
     "labels": [
       "504446 effect_value e0 #0"
     ],
@@ -1774,13 +1777,14 @@
       {
         "claim": "Damage dealt by your pet now reduces the enemies periodic healing received by $505226s1%",
         "labels": [
-          "504874 effect_value 505226e0 #0"
+          "504874 behaviour_metric_delta hot_reduction_1stack",
+          "504874 behaviour_metric_delta hot_reduction_3stacks"
         ]
       },
       {
         "claim": "for $505226d",
         "labels": [
-          "504874 spell_duration 505226 #1"
+          "504874 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -1789,7 +1793,7 @@
     "spell": 504874,
     "clause": "stacking $505226u times.",
     "labels": [
-      "504874 max_stacks 505226 #2"
+      "504874 behaviour_metric_delta max_stacks"
     ],
     "kind": "claim"
   },
@@ -4476,11 +4480,15 @@
     "claims": [
       {
         "claim": "Your Savage Frenzy now transforms you into a fierce beast,",
-        "labels": []
+        "labels": [
+          "706176 behaviour_metric_delta transform"
+        ]
       },
       {
         "claim": "freeing you of all movement impairing effects.",
-        "labels": []
+        "labels": [
+          "706176 behaviour_metric_delta free_movement"
+        ]
       }
     ]
   },
@@ -4488,7 +4496,8 @@
     "spell": 706176,
     "clause": "In addition, increases the effectiveness of Savage Frenzy by $s2%,",
     "labels": [
-      "706176 effect_value e1 #0"
+      "706176 behaviour_metric_delta effectiveness_speed",
+      "706176 behaviour_metric_delta effectiveness_damage"
     ],
     "kind": "claim"
   },
@@ -4496,7 +4505,8 @@
     "spell": 706176,
     "clause": "and reduces its cooldown by $/1000;s3 sec.",
     "labels": [
-      "706176 effect_value e2 #1"
+      "706176 behaviour_metric_delta cooldown_still_cd",
+      "706176 behaviour_metric_delta cooldown_ready"
     ],
     "kind": "claim"
   },
@@ -5213,11 +5223,17 @@
     "claims": [
       {
         "claim": "Periodic damage dealt by your Primailst spells or your pet now generates 2 Rage for you",
-        "labels": []
+        "labels": [
+          "800141 behaviour_metric_delta owner_dot_rage",
+          "800141 behaviour_metric_delta pet_dot_rage_and_focus"
+        ]
       },
       {
         "claim": "and 5 Focus for your pet.",
-        "labels": []
+        "labels": [
+          "800141 behaviour_metric_delta owner_dot_pet_focus",
+          "800141 behaviour_metric_delta pet_dot_rage_and_focus"
+        ]
       }
     ]
   },
@@ -5457,12 +5473,16 @@
       {
         "claim": "Critical strikes with Primal Shred grant you Misha's Rage for $504227d,",
         "labels": [
-          "800184 spell_duration 504227 #0"
+          "800184 behaviour_metric_delta misha_caster_grant",
+          "800184 behaviour_metric_delta misha_caster_duration"
         ]
       },
       {
         "claim": "and your pet Misha's Rage for $504227d,",
-        "labels": []
+        "labels": [
+          "800184 behaviour_metric_delta misha_pet_grant",
+          "800184 behaviour_metric_delta misha_pet_duration"
+        ]
       }
     ]
   },
@@ -5470,7 +5490,8 @@
     "spell": 800184,
     "clause": "causing auto attacks to deal an additional ${$560975m1+$AP*0.125} Physical damage.",
     "labels": [
-      "800184 effect_value 560975e0 #1"
+      "800184 behaviour_metric_delta misha_damage_base",
+      "800184 behaviour_metric_delta misha_damage_ap"
     ],
     "kind": "claim"
   },
@@ -5482,18 +5503,20 @@
       {
         "claim": "Critical strikes with Rylak's Bite grant you Leokk's Fury, increasing melee haste by $560974s1%",
         "labels": [
-          "800184 effect_value 560974e0 #2"
+          "800184 behaviour_metric_delta leokk_caster_haste"
         ]
       },
       {
         "claim": "for $560974d",
         "labels": [
-          "800184 spell_duration 560974 #3"
+          "800184 behaviour_metric_delta leokk_duration"
         ]
       },
       {
         "claim": "and grant your pet Leokk's Fury, increasing melee haste by $560974s1%",
-        "labels": []
+        "labels": [
+          "800184 behaviour_metric_delta leokk_pet_haste"
+        ]
       }
     ]
   },
@@ -5501,7 +5524,7 @@
     "spell": 800184,
     "clause": "stacking $560974u times.",
     "labels": [
-      "800184 max_stacks 560974 #4"
+      "800184 behaviour_metric_delta leokk_max_stacks"
     ],
     "kind": "claim"
   },
@@ -5513,18 +5536,20 @@
       {
         "claim": "Critical strikes with Wildclaw grant you Huffer's Speed, increasing movement speed by $560973s1%",
         "labels": [
-          "800184 effect_value 560973e0 #5"
+          "800184 behaviour_metric_delta huffer_caster_speed"
         ]
       },
       {
         "claim": "for $560973d",
         "labels": [
-          "800184 spell_duration 560973 #6"
+          "800184 behaviour_metric_delta huffer_duration"
         ]
       },
       {
         "claim": "and grant your pet Huffer's Speed, increasing movement speed by $560973s1%",
-        "labels": []
+        "labels": [
+          "800184 behaviour_metric_delta huffer_pet_speed"
+        ]
       }
     ]
   },
@@ -5532,7 +5557,7 @@
     "spell": 800184,
     "clause": "stacking $560973u times.",
     "labels": [
-      "800184 max_stacks 560973 #7"
+      "800184 behaviour_metric_delta huffer_max_stacks"
     ],
     "kind": "claim"
   },
@@ -5592,7 +5617,13 @@
   {
     "spell": 801234,
     "clause": "When you cast a Boon, you cast the same Boon on your pet at 50% effectiveness.",
-    "labels": [],
+    "labels": [
+      "801234 behaviour_metric_delta hawk_pet_heal",
+      "801234 behaviour_metric_delta bear_pet_50pct",
+      "801234 behaviour_metric_delta wolf_pet_50pct",
+      "801234 behaviour_metric_delta turtle_pet",
+      "801234 behaviour_metric_delta lion_pet"
+    ],
     "kind": "claim"
   },
   {
@@ -5678,12 +5709,14 @@
       {
         "claim": "Damage dealt by Rylak's Bite now increases your pet's critical strike chance by $802596s2%",
         "labels": [
-          "802595 effect_value 802596e1 #0"
+          "802595 behaviour_metric_delta pet_crit"
         ]
       },
       {
         "claim": "and your pet's damage by $802596s2%",
-        "labels": []
+        "labels": [
+          "802595 behaviour_metric_delta pet_damage"
+        ]
       }
     ]
   },
@@ -5691,7 +5724,7 @@
     "spell": 802595,
     "clause": "stacking $802596u times,",
     "labels": [
-      "802595 max_stacks 802596 #1"
+      "802595 behaviour_metric_delta max_stacks"
     ],
     "kind": "claim"
   },
@@ -5699,7 +5732,7 @@
     "spell": 802595,
     "clause": "for $802596d.",
     "labels": [
-      "802595 spell_duration 802596 #2"
+      "802595 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -5829,7 +5862,7 @@
     "spell": 803347,
     "clause": "When you critically strike, your pet restores $803348s1 Focus.",
     "labels": [
-      "803347 effect_value 803348e0 #0"
+      "803347 behaviour_metric_delta owner_crit_pet_focus"
     ],
     "kind": "claim"
   },
@@ -5837,7 +5870,7 @@
     "spell": 803347,
     "clause": "When your pet critically strikes, you restore $803350s1% maximum mana",
     "labels": [
-      "803347 effect_value 803350e0 #1"
+      "803347 behaviour_metric_delta pet_crit_owner_mana"
     ],
     "kind": "claim"
   },
@@ -5849,13 +5882,13 @@
       {
         "claim": "and increase the target's Physical damage taken by $572047s1%",
         "labels": [
-          "803347 effect_value 572047e0 #2"
+          "803347 behaviour_metric_delta physical_damage_taken"
         ]
       },
       {
         "claim": "for $572047d",
         "labels": [
-          "803347 spell_duration 572047 #3"
+          "803347 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -6850,12 +6883,14 @@
       {
         "claim": "Enrage you for $d,",
         "labels": [
-          "806549 aura_duration_ms #0"
+          "806549 behaviour_metric_delta caster_duration"
         ]
       },
       {
         "claim": "and your pet for $d,",
-        "labels": []
+        "labels": [
+          "806549 behaviour_metric_delta pet_duration"
+        ]
       }
     ]
   },
@@ -6863,8 +6898,8 @@
     "spell": 806549,
     "clause": "increasing damage dealt by $s1%,",
     "labels": [
-      "806549 effect_value e0 #1",
-      "806549 aura_amount e0 #1"
+      "806549 behaviour_metric_delta caster_damage",
+      "806549 behaviour_metric_delta pet_damage"
     ],
     "kind": "claim"
   },
@@ -6876,13 +6911,16 @@
       {
         "claim": "and movement speed by $s3%",
         "labels": [
-          "806549 effect_value e2 #2",
-          "806549 aura_amount e2 #2"
+          "806549 behaviour_metric_delta caster_speed",
+          "806549 behaviour_metric_delta pet_speed"
         ]
       },
       {
         "claim": "and attack speed by $s3%",
-        "labels": []
+        "labels": [
+          "806549 behaviour_metric_delta caster_attack_speed",
+          "806549 behaviour_metric_delta pet_attack_speed"
+        ]
       }
     ]
   },
@@ -6894,19 +6932,24 @@
       {
         "claim": "Mark an enemy for $d,",
         "labels": [
-          "806552 aura_duration_ms #0"
+          "806552 behaviour_metric_delta mark_duration"
         ]
       },
       {
         "claim": "causing damage dealt by your pet's abilities to the target to add a stack of Bring Me Their Bones.",
-        "labels": []
+        "labels": [
+          "806552 behaviour_metric_delta pet_ability_stacks"
+        ]
       }
     ]
   },
   {
     "spell": 806552,
     "clause": "At 5 stacks,",
-    "labels": [],
+    "labels": [
+      "806552 behaviour_metric_delta threshold_4_no_burst",
+      "806552 behaviour_metric_delta threshold_5_consumes_burst"
+    ],
     "kind": "claim"
   },
   {
@@ -6917,12 +6960,15 @@
       {
         "claim": "your pet consumes this buff to deal ${$806553m1+$AP*0.5} damage to the target,",
         "labels": [
-          "806552 effect_value 806553e0 #1"
+          "806552 behaviour_metric_delta burst_damage_base",
+          "806552 behaviour_metric_delta burst_damage_ap"
         ]
       },
       {
         "claim": "ignoring Armor.",
-        "labels": []
+        "labels": [
+          "806552 behaviour_metric_delta ignore_armor"
+        ]
       }
     ]
   },
@@ -6934,19 +6980,21 @@
       {
         "claim": "Your physical critical strikes now cause your pet's next attack to apply a bleed, dealing ${$806562m1+$806562ppl1+$AP*0.15} Physical damage",
         "labels": [
-          "806559 effect_value 806562e0 #0"
+          "806559 behaviour_metric_delta bleed_damage_base",
+          "806559 behaviour_metric_delta bleed_damage_ap"
         ]
       },
       {
         "claim": "every $806562t1 sec",
         "labels": [
-          "806559 aura_amplitude_ms #1"
+          "806559 behaviour_metric_delta period_before",
+          "806559 behaviour_metric_delta period_after"
         ]
       },
       {
         "claim": "for $806562d",
         "labels": [
-          "806559 spell_duration 806562 #2"
+          "806559 behaviour_metric_delta duration"
         ]
       }
     ]
