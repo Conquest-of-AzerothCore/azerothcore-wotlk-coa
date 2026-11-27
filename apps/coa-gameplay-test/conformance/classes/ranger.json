@@ -7705,6 +7705,521 @@
       "expire_ms": 2000,
       "observe_source": "705026 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 10 SPELLMOD_CASTING_TIME, BasePoints -51 + 1 = -50% ($s1), EffectSpellClassMask word 2 134479872 = 134217728 | 262144, the Bushcraft abilities (SpellFamilyFlags[2] 262144), among them Cure Light Leather 804790 (CastingTimeIndex 4 = 1000 ms, reagent 2318 x1 supplied by the cast's own reagent fixture, creates item 2000155; Rider's Harness 803869 creates a unique-limited item and its second cast completed in neither arm, prove-12). 804790 is cast at the caster in both phases and its SPELL_GO count is read since each phase's own cast (phase_since): at 750 ms after the cast starts 0 without Camper (the 1000 ms cast is running) and 1 after a real learn (the cast completes at 500 ms); at 300 ms 0 in both (cast_not_early: excludes a cut of 70% or more); at 1500 ms 1 in both (cast_completes: the cast can complete). The 750 ms read puts the end of the cast between 300 and 750 ms, so the cut lies between 25% and 70%, which holds 50% and excludes 20% and 80%. The control cast is cut short by the learn (cast refusal 27), which is not a void reason here.",
       "phase_since": true
+    },
+    {
+      "spell": 705034,
+      "name": "Woodland Stalker (critical strike chance +20% in Elude)",
+      "kind": "metric_delta",
+      "variant": "in_elude",
+      "label_suffix": "in_elude",
+      "quote": "While in Elude, your critical strike chance is now increased by $s1%.",
+      "trigger_spell": 520578,
+      "gate_spell": 705034,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "705034 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 (SPELLMOD_EFFECT2), BasePoints 19 + 1 = 20 ($s1), class mask word 0 0x20000 = Elude SLS3 524969 (Effect[1] aura 350, base 0; linked to Elude 801345 by spell_linked_spell type 2, rev_20260928_07_ranger_pathfinder_elude.sql:6). Fix lane N18 (flow/fix/impl6): 24.32 in Elude with the passive, 4.32 outside it; the alert of the first entries came from the trigger cast Greatness 60235, which breaks Elude, so the trigger is Adrenaline Rush 520578 (Usable while stealthed, no crit effect, cast in both phases). Elude 801345 is set on the caster in both phases (phase_auras, a precondition fixture named here: the claim measured is the crit chance, not Elude); the caster's refreshed melee crit chance is read before the passive is learned (control) and after it, gain 20 expected. The elude_cast entry casts Elude for real."
+    },
+    {
+      "spell": 705034,
+      "name": "Woodland Stalker (no crit gain outside Elude)",
+      "kind": "metric_delta",
+      "variant": "outside_elude",
+      "label_suffix": "outside_elude",
+      "quote": "While in Elude, your critical strike chance is now increased by $s1%.",
+      "trigger_spell": 520578,
+      "gate_spell": 705034,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "observe_source": "705034 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 (SPELLMOD_EFFECT2), BasePoints 19 + 1 = 20 ($s1), class mask word 0 0x20000 = Elude SLS3 524969 (Effect[1] aura 350, base 0; linked to Elude 801345 by spell_linked_spell type 2, rev_20260928_07_ranger_pathfinder_elude.sql:6). Fix lane N18 (flow/fix/impl6): 24.32 in Elude with the passive, 4.32 outside it; the alert of the first entries came from the trigger cast Greatness 60235, which breaks Elude, so the trigger is Adrenaline Rush 520578 (Usable while stealthed, no crit effect, cast in both phases). No Elude is set in either phase: the refreshed melee crit chance gain stays 0 (the control of the in_elude entry)."
+    },
+    {
+      "spell": 705034,
+      "name": "Woodland Stalker (critical strike chance +20% after a real Elude cast)",
+      "kind": "metric_delta",
+      "variant": "elude_cast",
+      "label_suffix": "elude_cast",
+      "quote": "While in Elude, your critical strike chance is now increased by $s1%.",
+      "trigger_spell": 801345,
+      "gate_spell": 705034,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "void_on_cast_failure": true,
+      "observe_source": "705034 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 (SPELLMOD_EFFECT2), BasePoints 19 + 1 = 20 ($s1), class mask word 0 0x20000 = Elude SLS3 524969 (Effect[1] aura 350, base 0; linked to Elude 801345 by spell_linked_spell type 2, rev_20260928_07_ranger_pathfinder_elude.sql:6). Fix lane N18 (flow/fix/impl6): 24.32 in Elude with the passive, 4.32 outside it; the alert of the first entries came from the trigger cast Greatness 60235, which breaks Elude, so the trigger is Adrenaline Rush 520578 (Usable while stealthed, no crit effect, cast in both phases). Here Elude 801345 itself is the trigger, cast for real in both phases (no harness-set aura): the refreshed melee crit chance is read before the learn (control, SLS3 amount 0) and 500 ms after the cast with the passive learned, gain 20 expected."
+    },
+    {
+      "spell": 806924,
+      "name": "Emerald Arrow (the flare ticks once per Advantage stack: 2 s per stack)",
+      "kind": "metric_delta",
+      "variant": "flare_ticks",
+      "label_suffix": "flare_ticks",
+      "quote": "lasting $/1000;801700s1 sec for each stack of Advantage",
+      "trigger_spell": 806924,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801935,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 6,
+      "tolerance": 0.01,
+      "wait_ms": 17000,
+      "expire_ms": 3000,
+      "observe_source": "801700 Effect[0] BasePoints 1999 + 1 = 2000 ($/1000;801700s1 = 2 sec): ranger_secondary_hits casts the flare 801935 at the target position with 2000 ms times the Advantage stacks (AscensionRangerSecondary.cpp:60-88); 801935 Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, so a flare of 2 s per stack ticks once per stack. Emerald Arrow is cast at the dummy 10 yd away with the automatic one stack of Advantage (before phase, the control) and with 5 stacks set by after_auras (after phase), a precondition fixture named here: the subject is the flare duration, applied for real by the cast (ADR 1346 keeps the count for the cast). The dummy's applied damage events of 801935 are counted 17000 ms after each cast (cumulative): 1 tick with one stack, then 5 more with five (gain 5, 6 in total). Tool lane 6 read 1 then +5. The first prove read the flare aura 4600 ms after the cast and found it absent in both phases: Emerald Arrow lands after its 4000 ms cast and the flare aura is read too early. 823764 (spell penetration) keeps the Nature flare from being resisted. expire_ms 3000 lets the first flare end.",
+      "expected_gain": 5,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705074,
+      "quote": "and summon a War Falcon for $520558d.",
+      "trigger_spell": 501721,
+      "gate_spell": 705074,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50393
+      },
+      "before_expected": 0,
+      "void_on_cast_failure": true,
+      "name": "Phoenix Plumes (War Falcon at 5 Advantage stacks lasts 6 s)",
+      "kind": "metric_delta",
+      "variant": "falcon_lasts",
+      "label_suffix": "falcon_lasts",
+      "after_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5500,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5200,
+          5900
+        ],
+        "expired": [
+          6300,
+          7000
+        ]
+      },
+      "observe_source": "Phoenix Plumes 705074: HandleAscensionRangerPhoenixPlumes (AscensionRangerTalents.cpp:547-555) casts 520558 when a Skullpiercer is cast with 5 stacks of Advantage (HasFullAdvantage :235-239); 520558 Effect[0] SUMMON of creature 50393 (War Falcon), DurationIndex 32 = 6000 ms ($520558d). Skullpiercer 501721 is cast at the dummy 10 yd away with 5 Advantage stacks (after_auras, a precondition fixture named here; ADR 1346 keeps the count for the cast, the subject is the falcon applied for real). The owned War Falcon count is 0 before the cast (control) and 1 at game_time [5200, 5900] ms after the cast, then 0 at [6300, 7000] ms (G-19 band 10% around 6000 ms). Fix lane N21 (flow/fix/impl6) and tool lane 6: 1 falcon from 515 ms to 5663 ms, none from 6178 ms. Reference search 2026-11-27: coa-history 520558 (b3): 1490 SPELL_SUMMON events by players in 8 logs, aggregates only (no lifetime).",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 705074,
+      "quote": "and summon a War Falcon for $520558d.",
+      "trigger_spell": 501721,
+      "gate_spell": 705074,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50393
+      },
+      "before_expected": 0,
+      "void_on_cast_failure": true,
+      "name": "Phoenix Plumes (no War Falcon at 1 Advantage stack)",
+      "kind": "metric_delta",
+      "variant": "falcon_one_stack",
+      "label_suffix": "falcon_one_stack",
+      "expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 7000,
+      "observe_source": "Control of falcon_lasts: the same Skullpiercer 501721 cast with Phoenix Plumes learned but one stack of Advantage (the automatic precondition fixture of the cast, CasterAuraSpell 804329) summons no War Falcon: HasFullAdvantage needs 5 stacks (AscensionRangerTalents.cpp:235-239). Fix lane N21: none in 10 s at 1 stack."
+    },
+    {
+      "spell": 575836,
+      "name": "Serrated Shot (4 s plus 4 s per Advantage stack)",
+      "kind": "metric_delta",
+      "variant": "stack_duration",
+      "label_suffix": "stack_duration",
+      "quote": "Duration increased by $/1000;804329s2 sec per stack of Advantage.",
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "after_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 575836,
+        "caster": "caster"
+      },
+      "before_expected": 7500,
+      "expected": 23500,
+      "tolerance": 500,
+      "wait_ms": 500,
+      "expire_ms": 25000,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 PERIODIC_DAMAGE, DurationIndex 35 = 4000 ms ($d); 804329 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) BasePoints 3999 + 1 = +4000 ms per stack on class mask word 2 0x80 = 575836's SpellFamilyFlags[2] ($/1000;804329s2 = 4 sec). The spell needs Advantage (CasterAuraSpell 804329; a cast without it fails 22), so the bare 4 s of $d cannot occur: one stack gives 4000 + 4000 = 8000 ms (before phase, the automatic fixture: remaining 7500 within 500 at 500 ms after the cast), five stacks 4000 + 5 x 4000 = 24000 ms (after phase, after_auras: remaining 23500 within 500). The 5 stacks are a precondition fixture named here (the subject is the bleed duration, applied for real). ADR 1346 keeps the count for the cast. Fix lane N22 (flow/fix/impl6) read 7488 and 23491 ms; tool lane 6 read 7495 and 23494 ms. expire_ms 25000 ends the 24000 ms bleed before the next arm."
+    },
+    {
+      "spell": 570014,
+      "name": "Brutal Shot (guaranteed critical strike while Skirmish is active)",
+      "kind": "crit_rate",
+      "variant": "skirmish_crit",
+      "label_suffix": "skirmish_crit",
+      "quote": "While Skirmish is active this ability is guaranteed to critically strike.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 570014,
+      "learn": [
+        570014
+      ],
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            802039,
+            1
+          ]
+        ],
+        "refresh": true
+      },
+      "trials": 300,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "observe_source": "Brutal Shot 570014 (Effect[0] 121 and Effect[1] 31 damage, ranged slot, RecoveryTime 25000). Skirmish 802039 is set on the caster before every cast of the treatment arm (a precondition fixture, the clause names the state); the control arm casts without it. The treatment arm's critical share must reach 100 within the band and the control arm's upper bound lie under it; the reference character has no natural ranged critical chance, so any critical hit of the control arm is a natural one (read as the control share). ADR 1342 (fix note N13): Skirmish 802039 has no duration, and the harness set_aura gives it a 60000 ms maximum, so the treatment arm removes and sets it again before every cast (refresh true) and each cast starts a fresh 60 s; the earlier 264 of 281 read came from one cast in 17 without the aura."
+    },
+    {
+      "spell": 561005,
+      "kind": "owned_spawn_pickup",
+      "spawn_spell": 561005,
+      "entry": 454239,
+      "periodic_spell": 561006,
+      "inside_yd": 1.0,
+      "beyond_yd": 3.0,
+      "caster_yd": 6.0,
+      "reach_sum": 3.5,
+      "reach_source": "Model 100003 CombatReach 2.0 (creature_model_info, rev_20260909_00_witch_doctor_completion.sql:618; flower 454239 uses display 100003, rev_20260914_10_ranger_green_flowers.sql:9) plus the player DEFAULT_COMBAT_REACH 1.5 (Player.h:1110)",
+      "name": "Dream Flower pickup (92117)",
+      "quote": "When an ally runs over the flower, they consume it to heal for $561007s2% maximum health",
+      "measure": "heal",
+      "owner_aura": 92117,
+      "label_suffix": "pickup_heal",
+      "variant": "pickup-heal"
+    },
+    {
+      "spell": 561005,
+      "kind": "owned_spawn_pickup",
+      "spawn_spell": 561005,
+      "entry": 454239,
+      "periodic_spell": 561006,
+      "inside_yd": 1.0,
+      "beyond_yd": 3.0,
+      "caster_yd": 6.0,
+      "reach_sum": 3.5,
+      "reach_source": "Model 100003 CombatReach 2.0 (creature_model_info, rev_20260909_00_witch_doctor_completion.sql:618; flower 454239 uses display 100003, rev_20260914_10_ranger_green_flowers.sql:9) plus the player DEFAULT_COMBAT_REACH 1.5 (Player.h:1110)",
+      "name": "Dream Flower pickup (92117)",
+      "quote": "and gain $561007s1% increased movement speed for $561007d.",
+      "measure": "speed",
+      "owner_aura": 92117,
+      "label_suffix": "pickup_speed",
+      "variant": "pickup-speed"
+    },
+    {
+      "spell": 561005,
+      "kind": "owned_spawn_pickup",
+      "spawn_spell": 561005,
+      "entry": 454239,
+      "periodic_spell": 561006,
+      "inside_yd": 1.0,
+      "beyond_yd": 3.0,
+      "caster_yd": 6.0,
+      "reach_sum": 3.5,
+      "reach_source": "Model 100003 CombatReach 2.0 (creature_model_info, rev_20260909_00_witch_doctor_completion.sql:618; flower 454239 uses display 100003, rev_20260914_10_ranger_green_flowers.sql:9) plus the player DEFAULT_COMBAT_REACH 1.5 (Player.h:1110)",
+      "name": "Dream Flower pickup (800150)",
+      "quote": "When an ally runs over the flower, they consume it to heal for $561007s2% maximum health",
+      "measure": "heal",
+      "owner_aura": 800150,
+      "label_suffix": "herald_pickup_heal",
+      "variant": "herald-pickup-heal"
+    },
+    {
+      "spell": 561005,
+      "kind": "owned_spawn_pickup",
+      "spawn_spell": 561005,
+      "entry": 454239,
+      "periodic_spell": 561006,
+      "inside_yd": 1.0,
+      "beyond_yd": 3.0,
+      "caster_yd": 6.0,
+      "reach_sum": 3.5,
+      "reach_source": "Model 100003 CombatReach 2.0 (creature_model_info, rev_20260909_00_witch_doctor_completion.sql:618; flower 454239 uses display 100003, rev_20260914_10_ranger_green_flowers.sql:9) plus the player DEFAULT_COMBAT_REACH 1.5 (Player.h:1110)",
+      "name": "Dream Flower pickup (800150)",
+      "quote": "and gain $561007s1% increased movement speed for $561007d.",
+      "measure": "speed",
+      "owner_aura": 800150,
+      "label_suffix": "herald_pickup_speed",
+      "variant": "herald-pickup-speed"
+    },
+    {
+      "spell": 573060,
+      "kind": "counter_transform",
+      "name": "Falconstrike counter",
+      "quote": "Every 5th Quick Shot within $573248d transforms into Falconstrike.",
+      "counted_spell": 572732,
+      "replaced_spell": 572732,
+      "replacement": 806443,
+      "transforms": "itself",
+      "dummy_distance": 10,
+      "variant": "falconstrike"
+    },
+    {
+      "spell": 806978,
+      "kind": "counter_transform",
+      "name": "Dirty Fighter counter",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d now transforms your next Assault within $681787d into Sucker Punch.",
+      "counted_spell": 802036,
+      "replaced_spell": 803108,
+      "replacement": 681235,
+      "transforms": "next",
+      "force_crit": "ranged",
+      "variant": "dirty-fighter"
+    },
+    {
+      "spell": 705072,
+      "name": "Razorquills (Enchanted Flare ticks every 1600 ms)",
+      "kind": "metric_delta",
+      "variant": "flare_period",
+      "label_suffix": "flare_period",
+      "quote": "Increases the tick rate of Toxic Dart and Emerald Arrows by $s1%.",
+      "trigger_spell": 806924,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 801935,
+        "target": "dummy",
+        "since_spell": 806924
+      },
+      "before_expected": 2000,
+      "expected": 1600,
+      "tolerance": 100,
+      "wait_ms": 14500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Enchanted Flare 801935 (a different shape from the Toxic Dart and Serrated Shot arms: Effect[0] 27 PERSISTENT_AREA_AURA with aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, SpellFamilyFlags[2] 64) is cast by ranger_secondary_hits from the hit of Emerald Arrow 806924 at the target position with a duration of 2000 ms times the Advantage stacks (AscensionRangerSecondary.cpp:60-88) and is scripted (UseRangedAttackPowerForDamage, :122-123). Razorquills 705072 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME BasePoints -21 + 1 = -20% ($s1 = 20), class mask words 0 32768 and 2 64: 801935 is the one other periodic spell under the mask besides Toxic Dart (scan of Spell.dbc family 27, fix lane M-r7-7). Emerald Arrow (4000 ms cast, flare about 4400 ms after the cast start) is cast at the dummy 10 yd away with 5 stacks of Advantage (phase_auras, a precondition fixture named here: the subject is the flare tick rate; ADR 1346 keeps the count for the cast) so the flare lasts about 10000 ms; 823764 keeps the Nature arrow from being resisted. The median interval of the caster's spell_damage events of 801935 on the dummy since the cast is read at 14500 ms: 2000 ms without the passive (before phase, the control) and 2000 x 0.8 = 1600 ms after it (the data reading, as for the Toxic Dart arms; the tooltip's rate reading 2000 / 1.2 = 1667 is 67 ms away and the tolerance is 100 ms). expire_ms 2000 lets the first flare end before the second cast."
+    },
+    {
+      "spell": 705055,
+      "name": "Lethal Wounds (Enchanted Flare ticks every 1600 ms)",
+      "kind": "metric_delta",
+      "variant": "flare_period",
+      "label_suffix": "flare_period",
+      "quote": "Increases the tick rate of your periodic damage effects by $s1%.",
+      "trigger_spell": 806924,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 801935,
+        "target": "dummy",
+        "since_spell": 806924
+      },
+      "before_expected": 2000,
+      "expected": 1600,
+      "tolerance": 100,
+      "wait_ms": 14500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Enchanted Flare 801935 (a different shape from the Toxic Dart and Serrated Shot arms: Effect[0] 27 PERSISTENT_AREA_AURA with aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, SpellFamilyFlags[2] 64) is cast by ranger_secondary_hits from the hit of Emerald Arrow 806924 at the target position with a duration of 2000 ms times the Advantage stacks (AscensionRangerSecondary.cpp:60-88) and is scripted (UseRangedAttackPowerForDamage, :122-123). Lethal Wounds 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -20% ($s1 = 20), class mask [134316032, 3321889792, 2147484896]: word 2 holds 64 = 801935's SpellFamilyFlags[2] (mentor M-r7-7: claim 213 needs the scripted periodic spells under the mask, Enchanted Flare and Quel'dorei Poison). Emerald Arrow (4000 ms cast, flare about 4400 ms after the cast start) is cast at the dummy 10 yd away with 5 stacks of Advantage (phase_auras, a precondition fixture named here: the subject is the flare tick rate; ADR 1346 keeps the count for the cast) so the flare lasts about 10000 ms; 823764 keeps the Nature arrow from being resisted. The median interval of the caster's spell_damage events of 801935 on the dummy since the cast is read at 14500 ms: 2000 ms without the passive (before phase, the control) and 2000 x 0.8 = 1600 ms after it (the data reading, as for the Toxic Dart arms; the tooltip's rate reading 2000 / 1.2 = 1667 is 67 ms away and the tolerance is 100 ms). expire_ms 2000 lets the first flare end before the second cast."
+    },
+    {
+      "spell": 705055,
+      "name": "Lethal Wounds (control: Quel'dorei Poison ticks every 2000 ms)",
+      "kind": "hit_period",
+      "variant": "quel_dorei_control",
+      "label_suffix": "quel_dorei_control",
+      "quote": "Increases the tick rate of your periodic damage effects",
+      "trigger_spell": 806448,
+      "hit_spell": 586212,
+      "expected_ms": 2000,
+      "window": [
+        0,
+        12500
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ],
+        [
+          804329,
+          "caster"
+        ]
+      ],
+      "poll_ms": 20,
+      "dummy_distance": 15,
+      "learn": [
+        560802
+      ],
+      "observe_source": "Quel'dorei Poison 586212 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 31 = 8000 ms, SpellFamilyFlags[2] 1024, scripted: UseRangedAttackPowerForDamage, AscensionRangerSecondary.cpp:122-123) is applied by the passive 560802 (aura 42 PROC_TRIGGER_SPELL) on the damage of Woodland Arrow 806448 (the tick_rap entry of 560802 casts it the same way). Lethal Wounds 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -20% ($s1 = 20), class mask word 2 holds 1024 = 586212's SpellFamilyFlags[2]. 560802 is learned in both arms (the poison is the shape under test, a precondition); control: 705055 is not learned, the poison ticks every 2000 ms. The hits of 586212 on the dummy 15 yd away are polled with game-time stamps and (last - first) / (hits - 1) is the period; 823764 keeps the poison from being resisted. Advantage 804329 (one stack) is set on the caster before the cast as a precondition fixture: Woodland Arrow's CasterAuraSpell, without which the first prove's cast was refused and no poison was applied (0 hits of 586212 in the window, unmeasured); the poison tick period is the subject, applied for real by the arrow's damage. The poison lands about 3600 ms after the cast starts (Woodland Arrow's cast time plus flight), so the poll window is [0, 12500] ms at 20 ms: the second prove read only 2 ticks in [0, 7500] (unmeasured, at least 3 needed)."
+    },
+    {
+      "spell": 705055,
+      "name": "Lethal Wounds (Quel'dorei Poison ticks every 1600 ms)",
+      "kind": "hit_period",
+      "variant": "quel_dorei",
+      "label_suffix": "quel_dorei",
+      "quote": "Increases the tick rate of your periodic damage effects",
+      "trigger_spell": 806448,
+      "hit_spell": 586212,
+      "expected_ms": 1600,
+      "window": [
+        0,
+        12500
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ],
+        [
+          804329,
+          "caster"
+        ]
+      ],
+      "poll_ms": 20,
+      "dummy_distance": 15,
+      "learn": [
+        560802,
+        705055
+      ],
+      "observe_source": "Quel'dorei Poison 586212 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000, DurationIndex 31 = 8000 ms, SpellFamilyFlags[2] 1024, scripted: UseRangedAttackPowerForDamage, AscensionRangerSecondary.cpp:122-123) is applied by the passive 560802 (aura 42 PROC_TRIGGER_SPELL) on the damage of Woodland Arrow 806448 (the tick_rap entry of 560802 casts it the same way). Lethal Wounds 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -20% ($s1 = 20), class mask word 2 holds 1024 = 586212's SpellFamilyFlags[2]. 560802 is learned in both arms (the poison is the shape under test, a precondition); treatment: 705055 is learned, 2000 x 0.8 = 1600 ms (the data reading, as for Toxic Dart; the tooltip reading 1667 is 67 ms away). The hits of 586212 on the dummy 15 yd away are polled with game-time stamps and (last - first) / (hits - 1) is the period; 823764 keeps the poison from being resisted. Advantage 804329 (one stack) is set on the caster before the cast as a precondition fixture: Woodland Arrow's CasterAuraSpell, without which the first prove's cast was refused and no poison was applied (0 hits of 586212 in the window, unmeasured); the poison tick period is the subject, applied for real by the arrow's damage. The poison lands about 3600 ms after the cast starts (Woodland Arrow's cast time plus flight), so the poll window is [0, 12500] ms at 20 ms: the second prove read only 2 ticks in [0, 7500] (unmeasured, at least 3 needed)."
+    },
+    {
+      "spell": 573060,
+      "name": "Falconstrike (the Quick Shot counter lasts 15 s)",
+      "kind": "cast_applies_aura",
+      "variant": "counter_window",
+      "label_suffix": "counter_window",
+      "quote": "Every 5th Quick Shot within $573248d transforms into Falconstrike.",
+      "expected_ms": 15000,
+      "applied_aura": 573248,
+      "target": "caster",
+      "dummy_distance": 10,
+      "cast_spell": 572732,
+      "cast_target": "dummy",
+      "observe_source": "573060 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers the counter 573248 (Effect[0] aura 4 DUMMY, StackAmount 5, DurationIndex 8 = 15000 ms, $573248d) on a Quick Shot 572732 (AscensionRangerFalconstrike.cpp SPELL_FALCONSTRIKE_COUNTER). The talent is learned, one real Quick Shot is cast at the dummy 10 yd away and the counter aura 573248 on the caster ends 15000 ms after the cast (the expiry pair: present just before, absent just after). The counter_transform entry holds the 4-cast swap; this is the window half of claim 154 only."
+    },
+    {
+      "spell": 806978,
+      "name": "Dirty Fighter (the critical strike counter lasts 30 s)",
+      "kind": "cast_applies_aura",
+      "variant": "counter_window",
+      "label_suffix": "counter_window",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "expected_ms": 30000,
+      "applied_aura": 684329,
+      "target": "caster",
+      "dummy_distance": 10,
+      "cast_spell": 802036,
+      "cast_target": "dummy",
+      "force_crit": "ranged",
+      "caster_auras": [
+        804329
+      ],
+      "observe_source": "806978 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Fighting Dirty 684329 (Effect[0] aura 4 DUMMY, StackAmount 2, DurationIndex 9 = 30000 ms, $684329d); the second stack makes Playing Dirty 681787 (DurationIndex 8 = 15000 ms) and the Assault swap (AscensionRangerDirtyFighter.cpp). The talent is learned, one forced-critical Skullpiercer 802036 (ranged crit and hit rating forced) is cast at the dummy 10 yd away and the counter aura 684329 on the caster ends 30000 ms after the cast. Skullpiercer's CasterAuraSpell Advantage 804329 is set on the caster before the cast as a precondition fixture (the subject is the counter window, applied for real by the crit). This is the 684329 window half of claim 399 only: the 681787 window and the Assault arm are not measured. Skullpiercer travels (Speed 60), so the counter aura is applied at the hit: read_after_ms 400 (ADR 0880); the first prove read it 0 right after the cast.",
+      "read_after_ms": 400
     }
   ],
   "player_observations": [],
