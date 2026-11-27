@@ -1145,7 +1145,7 @@ dash. Reachwalker 705135 (Chaos Rush before Felhoof Charge) uses it.
 `rooted_dummy` (`true`, dummy target only) roots the dummy once before the first arm with Self Root Forever 42716
 (`set_aura` with the dummy as target and caster, as `aggro_redirect`'s `rooted`). `Spell::EffectKnockBack` skips a
 rooted target, so a gated spell that knocks the dummy back leaves it in range for the next attempt. Ranger Snapseed
-804027 (Effect[2] triggers the knockback 807167) uses it.
+804027 (Effect[2] triggers the knockback 807167) uses it (ADR 1331).
 
 `forced_roll` (a talent id, ADR 0545) adds the forcing fixture of mentor ruling N-a1 to a cost gate whose opening
 needs a proc: a SPELLMOD_CHANCE_OF_SUCCESS +1000% spell modifier mutant on that talent right after the learns, so its
@@ -1452,9 +1452,9 @@ itself (`expiry.act_anchored_arm`): the before reading `floor(shift) - 26` ms be
 it (`expiry.act_margins_of`), which leaves a judgeable pair down to about 2.54 s. Beckon 804914's 3000 ms taunt is
 read on the dummy 2876 ms and 3026 ms after the cast. The same holds for an aura the instant cast spell triggers
 through `SPELL_EFFECT_TRIGGER_SPELL` (64) when the triggered spell has cast time 0 and Speed 0: the trigger runs at
-launch (`Spell::EffectTriggerSpell` handles only the launch modes), whatever the cast spell's own Speed. Ranger Snatch
-803115 triggers its 4000 ms disarm 803123 and is read 174 ms before and 26 ms after the end; Cutthroat 800359's
-1000 ms stun 805958 stays `unmodelled` (a 50 ms shift is two steps).
+launch (`Spell::EffectTriggerSpell` handles only the launch modes), whatever the cast spell's own Speed (ADR 1332).
+Ranger Snatch 803115 triggers its 4000 ms disarm 803123 and is read 174 ms before and 26 ms after the end;
+Cutthroat 800359's 1000 ms stun 805958 stays `unmodelled` (a 50 ms shift is two steps).
 An aura that travels to its target after the cast (`Speed` above 0) sets `read_after_ms` on the entry (ADR 0880):
 `cast_applies_aura` waits that long, above 0 and below the cast spell's cast time plus the 500 ms band (ADR 0973),
 before its after read, and the single-arm expiry polls the aura right after the cast, times the pair from that poll
