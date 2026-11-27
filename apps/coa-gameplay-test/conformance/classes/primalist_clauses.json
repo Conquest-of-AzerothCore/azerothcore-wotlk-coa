@@ -28,7 +28,13 @@
   {
     "spell": 92149,
     "clause": "Casting Geode Barrage and your Seismic abilities now generate Earthshaping.",
-    "labels": [],
+    "labels": [
+      "92149 behaviour_metric_delta gen_geode_barrage",
+      "92149 behaviour_metric_delta gen_seismic_spike",
+      "92149 behaviour_metric_delta gen_seismic_tremor",
+      "92149 behaviour_metric_delta gen_seismic_grasp",
+      "92149 behaviour_metric_delta gen_seismic_crash"
+    ],
     "kind": "claim"
   },
   {
@@ -39,18 +45,22 @@
       {
         "claim": "increases your spell haste by $680441s1%",
         "labels": [
-          "92149 effect_value 680441e0 #0"
+          "92149 behaviour_metric_delta spell_haste_1",
+          "92149 behaviour_metric_delta spell_haste_2"
         ]
       },
       {
         "claim": "for $680441d",
         "labels": [
-          "92149 spell_duration 680441 #1"
+          "92149 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Empowers some of your abilities",
-        "labels": []
+        "labels": [
+          "92149 behaviour_hit_ratio empowers_terrasurge",
+          "92149 behaviour_hit_ratio empowers_stoneshard"
+        ]
       }
     ]
   },
@@ -58,14 +68,16 @@
     "spell": 92149,
     "clause": "stacking $680441u times.",
     "labels": [
-      "92149 max_stacks 680441 #2"
+      "92149 behaviour_metric_delta max_stacks"
     ],
     "kind": "claim"
   },
   {
     "spell": 92149,
     "clause": "Additional applications do not refresh duration.",
-    "labels": [],
+    "labels": [
+      "92149 behaviour_metric_delta no_refresh"
+    ],
     "kind": "claim"
   },
   {
@@ -3312,7 +3324,8 @@
     "spell": 680439,
     "clause": "Each stack of Earthshaping now increases your critical damage dealt by $s1%.",
     "labels": [
-      "680439 effect_value e0 #0"
+      "680439 behaviour_hit_ratio crit_dmg_1stack",
+      "680439 behaviour_hit_ratio crit_dmg_4stacks"
     ],
     "kind": "claim"
   },
@@ -3375,7 +3388,10 @@
     "spell": 680444,
     "clause": "Generating Earthshaping or casting Stoneshard now has a $h% chance to reset the cooldown of your Seismic abilities.",
     "labels": [
-      "680444 effect_value #0"
+      "680444 behaviour_metric_delta stoneshard_proc_rate",
+      "680444 behaviour_metric_delta earthshaping_reset_rate",
+      "680444 behaviour_metric_delta resets_seismic_tremor_cd",
+      "680444 behaviour_metric_delta resets_seismic_grasp_cd"
     ],
     "kind": "claim"
   },
@@ -3391,7 +3407,9 @@
     "spell": 681536,
     "clause": "Launch a sharpened stone at an enemy dealing ${$m1+0+$spn*1+$AP*.1} Physical damage.",
     "labels": [
-      "681536 effect_value e0 #0"
+      "681536 behaviour_metric_delta damage_base",
+      "681536 behaviour_metric_delta damage_sp",
+      "681536 behaviour_metric_delta damage_ap"
     ],
     "kind": "claim"
   },
@@ -3399,7 +3417,8 @@
     "spell": 681536,
     "clause": "Deals $680846s2% additional damage for each Earthshaping stack.",
     "labels": [
-      "681536 effect_value 680846e1 #1"
+      "681536 behaviour_hit_ratio earthshaping_4stacks",
+      "681536 behaviour_hit_ratio earthshaping_10stacks"
     ],
     "kind": "claim"
   },
@@ -3414,7 +3433,10 @@
   {
     "spell": 680452,
     "clause": "Generating Earthshaping while at or above 10 stacks now grants Dream.",
-    "labels": [],
+    "labels": [
+      "680452 behaviour_metric_delta grant_at_10",
+      "680452 behaviour_metric_delta threshold_below_10"
+    ],
     "kind": "claim"
   },
   {
@@ -3425,13 +3447,16 @@
       {
         "claim": "Increases the critical strike chance of your Seismic abilities and Lithic Lance by $s1%",
         "labels": [
-          "680452 effect_value 578255e0 #0"
+          "680452 behaviour_metric_delta seismic_spike_crit",
+          "680452 behaviour_metric_delta seismic_tremor_crit",
+          "680452 behaviour_metric_delta lithic_lance_crit",
+          "680452 behaviour_metric_delta stoneshard_scope_control"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "680452 spell_duration 578255 #1"
+          "680452 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -3564,7 +3589,8 @@
     "spell": 574162,
     "clause": "Unleash a massive globule of earth at an enemy, dealing ${$m1+0+$spn*1.3} Physical damage",
     "labels": [
-      "574162 effect_value e0 #0"
+      "574162 behaviour_metric_delta damage_base",
+      "574162 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim"
   },
@@ -3576,13 +3602,13 @@
       {
         "claim": "and reducing their Armor by $573070s1%",
         "labels": [
-          "574162 effect_value 573070e0 #1"
+          "574162 behaviour_metric_delta armor_reduction"
         ]
       },
       {
         "claim": "for $/1000;S2 sec",
         "labels": [
-          "574162 effect_value e1 #2"
+          "574162 behaviour_metric_delta armor_duration"
         ]
       }
     ]
@@ -3594,15 +3620,24 @@
     "claims": [
       {
         "claim": "Pierces through absorption effects.",
-        "labels": []
+        "labels": [
+          "574162 behaviour_metric_delta pierce_absorb",
+          "574162 behaviour_metric_delta absorb_control_stoneshard"
+        ]
       },
       {
         "claim": "Pierces through deflection effects.",
-        "labels": []
+        "labels": [
+          "574162 behaviour_metric_delta pierce_deflect",
+          "574162 behaviour_metric_delta deflect_control_stoneshard"
+        ]
       },
       {
         "claim": "Pierces through reflection effects.",
-        "labels": []
+        "labels": [
+          "574162 behaviour_metric_delta pierce_reflect",
+          "574162 behaviour_metric_delta reflect_control_stoneshard"
+        ]
       }
     ]
   },
@@ -3610,7 +3645,8 @@
     "spell": 574162,
     "clause": "Deals $680441s2% additional damage for each Earthshaping stack.",
     "labels": [
-      "574162 effect_value 680441e1 #3"
+      "574162 behaviour_hit_ratio earthshaping_1stack",
+      "574162 behaviour_hit_ratio earthshaping_5stacks"
     ],
     "kind": "claim"
   },
@@ -3924,13 +3960,15 @@
       {
         "claim": "Generating Earthshaping now has a $h% chance to transform your next Geode Barrage into Lithic Lance",
         "labels": [
-          "706159 effect_value #0"
+          "706159 behaviour_metric_delta proc_rate",
+          "706159 behaviour_metric_delta transform",
+          "706159 behaviour_metric_delta consume_next"
         ]
       },
       {
         "claim": "within $807048d",
         "labels": [
-          "706159 spell_duration 807048 #1"
+          "706159 behaviour_metric_delta ready_duration"
         ]
       }
     ]
@@ -3939,14 +3977,17 @@
     "spell": 706159,
     "clause": "Launch a beam of earthen energy at an enemy, dealing ${$m1+$ppl1+$spn*1.8} Physical damage,",
     "labels": [
-      "706159 effect_value 681251e0 #2"
+      "706159 behaviour_metric_delta damage_base",
+      "706159 behaviour_metric_delta damage_sp"
     ],
     "kind": "claim"
   },
   {
     "spell": 706159,
     "clause": "generating 20 Rage",
-    "labels": [],
+    "labels": [
+      "706159 behaviour_metric_delta rage_gain"
+    ],
     "kind": "claim"
   },
   {
@@ -3956,18 +3997,26 @@
     "claims": [
       {
         "claim": "and 2 stacks of Earthshaping",
-        "labels": []
+        "labels": [
+          "706159 behaviour_metric_delta earthshaping_stacks"
+        ]
       },
       {
         "claim": "$?s706208[, and reducing the cooldown of Terrasurge by $/1000;681354s1 sec][]",
-        "labels": []
+        "labels": [
+          "706159 behaviour_metric_delta rupturer_cdr_ready",
+          "706159 behaviour_metric_delta rupturer_cdr_bound"
+        ]
       }
     ]
   },
   {
     "spell": 706159,
     "clause": "Scales with modifiers to Geode Barrage.",
-    "labels": [],
+    "labels": [
+      "706159 behaviour_hit_ratio scales_one_with_earth",
+      "706159 behaviour_hit_ratio scales_stone_tosser"
+    ],
     "kind": "claim"
   },
   {
@@ -3977,15 +4026,23 @@
     "claims": [
       {
         "claim": "Your Terrasurge now consumes all stacks of Earthshaping",
-        "labels": []
+        "labels": [
+          "706160 behaviour_metric_delta consumes_earthshaping"
+        ]
       },
       {
         "claim": "to refresh the duration of Golem Form",
-        "labels": []
+        "labels": [
+          "706160 behaviour_metric_delta refreshes_golem_form_alive",
+          "706160 behaviour_metric_delta refreshes_golem_form_expired"
+        ]
       },
       {
         "claim": "and grant you Heavy Earth per each stack of Earthshaping consumed.",
-        "labels": []
+        "labels": [
+          "706160 behaviour_metric_delta heavy_earth_grant",
+          "706160 behaviour_metric_delta heavy_earth_stacks_per_consumed"
+        ]
       }
     ]
   },
@@ -3993,7 +4050,9 @@
     "spell": 706160,
     "clause": "Each stack of Earthshaping consumed grants you $s1% additional damage dealt with Stoneshard and Geode Barrage as Nature Damage while this is active.",
     "labels": [
-      "706160 effect_value 560142e0 #0"
+      "706160 behaviour_metric_delta nature_echo_stoneshard_2",
+      "706160 behaviour_metric_delta nature_echo_stoneshard_6",
+      "706160 behaviour_metric_delta nature_echo_geode_4"
     ],
     "kind": "claim"
   },
@@ -4001,14 +4060,16 @@
     "spell": 706160,
     "clause": "Lasts $d.",
     "labels": [
-      "706160 spell_duration 560142 #1"
+      "706160 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
   {
     "spell": 706160,
     "clause": "While active you cannot generate Earthshaping.",
-    "labels": [],
+    "labels": [
+      "706160 behaviour_metric_delta blocks_earthshaping"
+    ],
     "kind": "claim"
   },
   {
@@ -5781,12 +5842,14 @@
       {
         "claim": "for $d",
         "labels": [
-          "805335 aura_duration_ms #0"
+          "805335 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Transform into a being made of stone and earth",
-        "labels": []
+        "labels": [
+          "805335 behaviour_metric_delta transform_display"
+        ]
       }
     ]
   },
@@ -5798,12 +5861,14 @@
       {
         "claim": "increasing your melee haste by $801615s2%",
         "labels": [
-          "805335 effect_value 801615e1 #1"
+          "805335 behaviour_metric_delta melee_haste"
         ]
       },
       {
         "claim": "increasing your spell haste by $801615s2%",
-        "labels": []
+        "labels": [
+          "805335 behaviour_metric_delta spell_haste"
+        ]
       }
     ]
   },
@@ -5815,20 +5880,26 @@
       {
         "claim": "and your Armor by $s2%,",
         "labels": [
-          "805335 effect_value e1 #2",
-          "805335 aura_amount e1 #2"
+          "805335 behaviour_metric_delta armor"
         ]
       },
       {
         "claim": "and allowing you to cast damaging spells while moving.",
-        "labels": []
+        "labels": [
+          "805335 behaviour_metric_delta moving_cast_stoneshard",
+          "805335 behaviour_metric_delta moving_cast_terrasurge",
+          "805335 behaviour_metric_delta moving_cast_non_damage_control"
+        ]
       }
     ]
   },
   {
     "spell": 805336,
     "clause": "Your Terrasurge will now always critically strike against targets affected by your Seismic Tremor.",
-    "labels": [],
+    "labels": [
+      "805336 behaviour_metric_delta crit_with_tremor",
+      "805336 behaviour_metric_delta crit_without_tremor"
+    ],
     "kind": "claim"
   },
   {
