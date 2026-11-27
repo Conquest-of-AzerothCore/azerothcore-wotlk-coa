@@ -3165,7 +3165,7 @@
         "opcode": 591
       },
       "void_on_cast_failure": true,
-      "observe_source": "500935 Effect[1] aura 15 SPELL_AURA_DAMAGE_SHIELD, BasePoints 3, DieSides 0, BaseLevel 4, RealPointsPerLevel 0.75 (level 60 base = 3 + int32(56*0.75) = 45 Nature; SchoolMask 8; Spell.dbc). Unit::DealDamageShieldDamage (Unit.cpp:2341-2393) emits SMSG_SPELLDAMAGESHIELD (opcode 591, spell id at u32 index 4, damage at index 5; Bloodmage 501667 / Necromancer 501965 precedent). Hostile striker casts melee Strike 11976 8 times 300 ms apart in both phases with 823764 preventing partial resist: 0 packets before (control without 500935), >= 1 after real cast of 500935. Reference search 2026-11-27: coa-history 500935 has 2679 DAMAGE_SHIELD events across 17 logs."
+      "observe_source": "500935 Effect[1] aura 15 SPELL_AURA_DAMAGE_SHIELD, BasePoints 3, DieSides 0, BaseLevel 4, RealPointsPerLevel 0.75 (level 60 base = 3 + int32(56*0.75) = 45 Nature; SchoolMask 8; Spell.dbc). Unit::DealDamageShieldDamage (Unit.cpp:2341-2393) emits SMSG_SPELLDAMAGESHIELD (opcode 591, spell id at u32 index 4, damage at index 5; Bloodmage 501667 / Necromancer 501965 precedent). Hostile striker casts melee Strike 11976 8 times 300 ms apart in both phases with 823764 preventing partial resist: 0 packets before (control without 500935), >= 1 after real cast of 500935. Residual false-fail sizing: 8 strikes of 11976 + white swings against ~21% total melee avoidance (~10.9% dodge + ~5% parry + ~5% miss) gives P(0 hits) <= 0.21^8 ~= 3.8e-6 << 0.1%. Reference search 2026-11-27: coa-history 500935 has 2679 DAMAGE_SHIELD events across 17 logs."
     },
     {
       "spell": 500935,
@@ -3348,7 +3348,8 @@
       "tolerance": 0.015,
       "wait_ms": 110000,
       "expire_ms": 1500,
-      "observe_source": "$s2 = 10 (Spell.dbc 500939 Effect[1] aura 213 SPELL_AURA_MOD_RAGE_FROM_DAMAGE_DEALT, BasePoints 9 + DieSides 1 = +10%; Unit::RewardRage at Unit.cpp:17780-17811). At level 60 (rageconversion = 230.6) with base Wildwalker AP 126 and 2H War Maul 2533 (3300 ms before, 3000 ms after) under force_crit melee, crit melee damage is ~135 (~4.4 rageFromDamageDealt), so std::min((rageFromDamageDealt + weaponSpeedHitFactor)/2, rageFromDamageDealt*2) hits the 2*rageFromDamageDealt clamp in both phases (weaponSpeedHitFactor is 22 before, 20 after, both > 3*4.4), cancelling both AP (+10%) and haste (+10%) completely: raw Rage per damage is 150/230.6 = 0.6505 before and 0.6505 * 1.10 = 0.7155 after (exact ratio 1.10, tol 0.015 excludes 1.00 and 1.20). Caster spawns at 1000 Rage; wait_ms 110000 drains Rage to 0 out of combat before the before phase while combat with the stationary dummy keeps Rage undecayed between phases (Bloodmage 572800 precedent); gate_cast casts 500939 (mana cost, zero Rage touched) between the two 2-swing phases (total Rage ~480-560, below 1000 cap). Reference search 2026-11-27: see attack_power."
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 10 (Spell.dbc 500939 Effect[1] aura 213 SPELL_AURA_MOD_RAGE_FROM_DAMAGE_DEALT, BasePoints 9 + DieSides 1 = +10%; Unit::RewardRage at Unit.cpp:17780-17811). At level 60 (rageconversion = 230.6) with base Wildwalker AP 126 and 2H War Maul 2533 (3300 ms before, 3000 ms after) under force_crit melee, measured runs record 412-434 melee damage (267-280 Rage) over 2 swings in before and 560-646 melee damage (399-459 Rage) over 3 swings in after (+10% melee haste fits a 3rd swing in 6600 ms, which ratio_to_metric with increments: true cancels cleanly), yielding raw Rage per damage ~0.645-0.648 before and ~0.711-0.713 after (exact ratio 1.10, tol 0.015 excludes 1.00 and 1.20; cumulative Rage 679-726 < 1000 cap). Caster spawns at 1000 Rage; wait_ms 110000 drains Rage to 0 out of combat before the before phase while combat with the stationary dummy keeps Rage undecayed between phases (Bloodmage 572800 precedent); gate_cast casts 500939 (mana cost, zero Rage touched) between phases with void_on_cast_failure true. Reference search 2026-11-27: see attack_power."
     },
     {
       "spell": 500943,
@@ -3708,7 +3709,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$853226s1 = 1 (rev_1789879777708923900.sql spell_linked_spell 504856->505217 type 2; Spell.dbc 505217 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL Amplitude 3000 ms AttributesEx5 0x20 triggers 853226; 853226 Effect[0] SPELL_EFFECT_DISPEL_MECHANIC MiscValue 5 MECHANIC_FEAR BasePoints 0 + DieSides 1 = 1, TARGET_UNIT_SRC_AREA_PARTY Radius 30 yd). Grouped ally holds two stationary Mechanic-5 Fear debuffs from hostile dummy: Presence of Death 3109 (Dur 10000 ms, Aura 12 stun) and Intimidating Shout 65931 (Dur 8000 ms, Aura 12 stun). Uncast control (control_wait true, 3400 ms) keeps both debuffs (sum 2); treatment casts 504856 for real and after 1 pulse (wait_ms 3400, game_time [3100, 3800] ms) should read sum 1 (1 fear dispelled per pulse). KNOWN SERVER DEFECT: Spell::EffectDispelMechanic (src/server/game/Spells/SpellEffects.cpp:6306) checks raw m_spellInfo->Effects[effIndex].BasePoints == 1 instead of resolved damage/CalcValue(), so 853226 (BasePoints 0, DieSides 1 -> CalcValue 1) never breaks and removes ALL matching Fear auras (reads 0 instead of 1 -> genuine ALERT). Reference search 2026-11-27: see charm_resist."
+      "observe_source": "$853226s1 = 1 (rev_1789879777708923900.sql spell_linked_spell 504856->505217 type 2; Spell.dbc 505217 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL Amplitude 3000 ms AttributesEx5 0x20 triggers 853226; 853226 Effect[1] = 108 SPELL_EFFECT_DISPEL_MECHANIC MiscValue 5 MECHANIC_FEAR BasePoints 0 + DieSides 1 = 1, TARGET_UNIT_SRC_AREA_PARTY Radius 30 yd; Effect[0] is MiscValue 1 MECHANIC_CHARM and Effect[2] is MiscValue 10 MECHANIC_SLEEP). Grouped ally holds two stationary Mechanic-5 Fear debuffs from hostile dummy: Presence of Death 3109 (Dur 10000 ms, Aura 12 stun) and Intimidating Shout 65931 (Dur 8000 ms, Aura 12 stun). Uncast control (control_wait true, 3400 ms) keeps both debuffs (sum 2); treatment casts 504856 for real and after 1 pulse (wait_ms 3400, game_time [3100, 3800] ms) should read sum 1 (1 fear dispelled per pulse). KNOWN SERVER DEFECT: Spell::EffectDispelMechanic (src/server/game/Spells/SpellEffects.cpp:6306) checks raw m_spellInfo->Effects[effIndex].BasePoints == 1 instead of resolved damage/CalcValue(), so 853226 (BasePoints 0, DieSides 1 -> CalcValue 1) never breaks and removes ALL matching Fear auras (reads 0 instead of 1 -> genuine ALERT). Reference search 2026-11-27: see charm_resist."
     },
     {
       "spell": 504856,
@@ -3750,7 +3751,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 853226 Effect[1] SPELL_EFFECT_DISPEL_MECHANIC MiscValue 1 MECHANIC_CHARM BasePoints 0 + DieSides 1 = 1, triggered by 505217 every 3000 ms while 504856 is active. Grouped ally holds stationary Mechanic-1 Charm debuff Seduction 6358 (Dur 15000 ms, Aura 12 stun) from dummy: uncast control keeps 1 at 3400 ms; real cast of 504856 dispels it to 0 at wait_ms 3400 (game_time [3100, 3800] ms). Reference search 2026-11-27: see charm_resist."
+      "observe_source": "Spell.dbc 853226 Effect[0] = 108 SPELL_EFFECT_DISPEL_MECHANIC MiscValue 1 MECHANIC_CHARM BasePoints 0 + DieSides 1 = 1 (Effect[1] is MiscValue 5 MECHANIC_FEAR, Effect[2] is MiscValue 10 MECHANIC_SLEEP), triggered by 505217 every 3000 ms while 504856 is active. Grouped ally holds stationary Mechanic-1 Charm debuff Seduction 6358 (Dur 15000 ms, Aura 12 stun) from dummy: uncast control keeps 1 at 3400 ms; real cast of 504856 dispels it to 0 at wait_ms 3400 (game_time [3100, 3800] ms). Reference search 2026-11-27: see charm_resist."
     },
     {
       "spell": 504856,
@@ -3792,7 +3793,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 853226 Effect[2] SPELL_EFFECT_DISPEL_MECHANIC MiscValue 10 MECHANIC_SLEEP BasePoints 0 + DieSides 1 = 1, triggered by 505217 every 3000 ms while 504856 is active. Grouped ally holds stationary Mechanic-10 Sleep debuff Sleep 9159 (Dur 10000 ms, Aura 12 stun) from dummy: uncast control keeps 1 at 3400 ms; real cast of 504856 dispels it to 0 at wait_ms 3400 (game_time [3100, 3800] ms). Reference search 2026-11-27: see charm_resist."
+      "observe_source": "Spell.dbc 853226 Effect[2] = 108 SPELL_EFFECT_DISPEL_MECHANIC MiscValue 10 MECHANIC_SLEEP BasePoints 0 + DieSides 1 = 1, triggered by 505217 every 3000 ms while 504856 is active. Grouped ally holds stationary Mechanic-10 Sleep debuff Sleep 9159 (Dur 10000 ms, Aura 12 stun) from dummy: uncast control keeps 1 at 3400 ms; real cast of 504856 dispels it to 0 at wait_ms 3400 (game_time [3100, 3800] ms). Reference search 2026-11-27: see charm_resist."
     },
     {
       "spell": 504856,
@@ -3855,11 +3856,37 @@
             "expected": 1,
             "tolerance": 0,
             "source": "ally2 stands at 31 yd, beyond 853226's exact 30.0 yd TARGET_UNIT_SRC_AREA_PARTY radius between players (Spell.cpp:9475-9490 adds no combat reach for player targets), so 6358 stays 1 in both phases."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 29,
+            "expected": 29,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 29 yd along x from the shared spawn, dz 0; the caster stays."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 31,
+            "expected": 31,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 31 yd along x from the shared spawn, dz 0; the caster stays."
           }
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$505217a1 = 30 yd (Spell.dbc 505217 EffectRadiusIndex[0] 10 = 30 yd, 853226 EffectRadiusIndex[0..2] 10 = 30 yd, TARGET_UNIT_SRC_AREA_PARTY). Spell.cpp:9475-9490 checks GetExactDist <= 30.0 with no combat reach added for player targets. ally stands 29 yd from caster (dispelled 1 -> 0 at 3400 ms); ally2 stands 31 yd from caster (stays 1 -> 1), bracketing the 30 yd edge within +-1 yd. Reference search 2026-11-27: see charm_resist."
+      "observe_source": "$505217a1 = 30 yd (Spell.dbc 505217 EffectRadiusIndex[0] 10 = 30 yd, 853226 EffectRadiusIndex[0..2] 10 = 30 yd, TARGET_UNIT_SRC_AREA_PARTY). Spell.cpp:9475-9490 checks GetExactDist <= 30.0 with no combat reach added for player targets. ally_offsets relocates ally (29 yd) and ally2 (31 yd) along x from the shared spawn on flat ground (dz = 0 premise, so 3D distance equals 2D distance), verified by ally_arm distance_2d arms against caster (tol 0.25): ally at 29 yd is dispelled 1 -> 0 at 3400 ms; ally2 at 31 yd stays 1 -> 1, bracketing the 30 yd edge within +-1 yd. Reference search 2026-11-27: see charm_resist."
     },
     {
       "spell": 504856,
@@ -3880,12 +3907,12 @@
       "before_expected": 1,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 2700,
+      "wait_ms": 2820,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          2500,
-          2900
+          2750,
+          2950
         ]
       },
       "ally_arm": {
@@ -3901,11 +3928,11 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$505217t1 = 3 sec (Spell.dbc 505217 Effect[0] Amplitude 3000 ms, AttributesEx5 0x20 without 0x200 initial tick). Lower bracket: real cast of 504856 read at wait_ms 2700 (game_time [2500, 2900] ms, before 3000 ms) leaves 6358 on ally (1 -> 1). Reference search 2026-11-27: see charm_resist."
+      "observe_source": "$505217t1 = 3 sec (Spell.dbc 505217 Effect[0] Amplitude 3000 ms, AttributesEx5 0x20 without 0x200 initial tick). Lower bracket: real cast of 504856 read at wait_ms 2820 (game_time [2750, 2950] ms, strictly > 2700 ms = -10% and < 3000 ms) leaves 6358 on ally (1 -> 1). Reference search 2026-11-27: see charm_resist."
     },
     {
       "spell": 504856,
-      "name": "Boon of the Lion (first dispel pulse arrives by 3.3 sec)",
+      "name": "Boon of the Lion (first dispel pulse arrives by 3.15 sec)",
       "kind": "metric_delta",
       "variant": "dispel_period_upper",
       "label_suffix": "dispel_period_upper",
@@ -3922,12 +3949,12 @@
       "before_expected": 1,
       "expected": 0,
       "tolerance": 0,
-      "wait_ms": 3300,
+      "wait_ms": 3150,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          3100,
-          3500
+          3050,
+          3250
         ]
       },
       "ally_arm": {
@@ -3943,7 +3970,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$505217t1 = 3 sec (Spell.dbc 505217 Effect[0] Amplitude 3000 ms). Upper bracket: real cast of 504856 read at wait_ms 3300 (game_time [3100, 3500] ms, right after 3000 ms) dispels 6358 on ally (1 -> 0). Combined with dispel_period_lower [2500, 2900] -> 1 and dispel_period_second [6100, 6800] -> 0, proves recurring 3000 ms cadence. Reference search 2026-11-27: see charm_resist."
+      "observe_source": "$505217t1 = 3 sec (Spell.dbc 505217 Effect[0] Amplitude 3000 ms). Upper bracket: real cast of 504856 read at wait_ms 3150 (game_time [3050, 3250] ms, strictly > 3000 ms and < 3300 ms = +10%) dispels 6358 on ally (1 -> 0). Combined with dispel_period_lower [2750, 2950] -> 1 (> 2700 ms) and dispel_period_second [6100, 6550] -> 0 (< 6600 ms), strictly excludes +-10% off 3000 ms and proves recurring 3000 ms cadence. Reference search 2026-11-27: see charm_resist."
     },
     {
       "spell": 504856,
@@ -3976,11 +4003,11 @@
       "game_time": {
         "after": [
           6100,
-          6800
+          6550
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$505217t1 = 3 sec (Spell.dbc 505217 Amplitude 3000 ms). Intimidating Shout 65931 (Mechanic 5 Fear, Aura 12 stun, Dur 8000 ms, DmgClass 0 SPELL_DAMAGE_CLASS_NONE so Unit::SpellHitResult at Unit.cpp:4155-4165 returns SPELL_MISS_NONE and bypasses 504856's magic-class fear resist deterministically) is applied by striker at after_trigger_ms 3500 (strictly after the 1st pulse at 3000 ms). Uncast control keeps 65931 (1); after expire_ms 8500 lets the control debuff expire, treatment casts 504856, receives 65931 at 3500 ms, and waits 2700 ms (read at ~6400 ms, game_time [6100, 6800] ms): the 2nd pulse at 6000 ms dispels 65931 to 0, proving true recurring 3000 ms periodicity independent of the dispel count-cap bug. Reference search 2026-11-27: see charm_resist."
+      "observe_source": "$505217t1 = 3 sec (Spell.dbc 505217 Amplitude 3000 ms). Intimidating Shout 65931 (Mechanic 5 Fear, Aura 12 stun, Dur 8000 ms, DmgClass 0 SPELL_DAMAGE_CLASS_NONE so Unit::SpellHitResult at Unit.cpp:4155-4165 returns SPELL_MISS_NONE and bypasses 504856's magic-class fear resist deterministically) is applied by striker at after_trigger_ms 3500 (strictly after the 1st pulse at 3000 ms). Uncast control keeps 65931 (1); after expire_ms 8500 lets the control debuff expire, treatment casts 504856, receives 65931 at 3500 ms, and waits 2700 ms (read at ~6420 ms, game_time [6100, 6550] ms, strictly < 6600 ms = +10%): the 2nd pulse at 6000 ms dispels 65931 to 0, proving true recurring 3000 ms periodicity independent of the dispel count-cap bug. Reference search 2026-11-27: see charm_resist."
     },
     {
       "spell": 800137,
@@ -4086,7 +4113,7 @@
           ]
         }
       ],
-      "observe_source": "$s1 = 100 (Spell.dbc 800181 Effect[0] aura 108 BasePoints 99 + DieSides 1 = +100%; instant, 33% base mana, DurationIndex 9 = 30000 ms, RecoveryTime 180000 ms). AscensionPrimalistBoons.cpp:58-62 (DoEffectCalcAmount calls AddPct(amount, convergence->GetAmount())) and :123-138 (Refresh recalculates active Boons on apply/remove). Light of the Naaru 41394 (fixed 1100 Holy magic) strikes control (real cast 500935 alone -> -10% = 990) vs treatment (real casts 500935 + 800181 -> -20% = 880): ratio 880 / 990 = 0.888889 (-11.11% change, G-19 band +-2 pts -> [0.8689, 0.9089], excludes 1.00 no boost and 0.7778 +200% boost). Reference search 2026-11-27: coa-history 800181 has 180 casts across 34 logs; bindmysoul/coabuildhub match tooltip."
+      "observe_source": "$s1 = 100 (Spell.dbc 800181 Effect[0] aura 108 BasePoints 99 + DieSides 1 = +100%; instant, 33% base mana, DurationIndex 9 = 30000 ms, RecoveryTime 180000 ms). AscensionPrimalistBoons.cpp:58-62 (DoEffectCalcAmount calls AddPct(amount, convergence->GetAmount())) and :123-138 (Refresh recalculates active Boons on apply/remove). G-23 split: tests 2 of 5 Boons with distinct shapes (damage-taken modifier -10% -> -20% on 500935 and periodic max-HP heal 1% -> 2% on 500943), backed by the single shared aura_ascension_primalist_boon handler at AscensionPrimalistBoons.cpp:48-109 which scales all 5 Boons identically with no per-Boon convergence branch (AfterEffectRemove reversion at :146-147 is not separately verified). Light of the Naaru 41394 (fixed 1100 Holy magic) strikes control (real cast 500935 alone -> -10% = 990) vs treatment (real casts 500935 + 800181 -> -20% = 880): ratio 880 / 990 = 0.888889 (-11.11% change, G-19 band +-2 pts -> [0.8689, 0.9089], excludes 1.00 no boost and 0.7778 +200% boost). Reference search 2026-11-27: coa-history 800181 has 180 casts across 34 logs; bindmysoul/coabuildhub match tooltip."
     },
     {
       "spell": 800181,
@@ -4119,7 +4146,7 @@
       "wait_ms": 5500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$s1 = 100 (Spell.dbc 800181 +100% Boon effectiveness; AscensionPrimalistBoons.cpp:58-62 doubles 500943 Effect[2] from 1% to 2% max HP). Caster is held at 5000/10000 HP with regeneration disabled: before phase casts 500943 alone and waits 5500 ms -> 1 tick of 997800 = 100; after phase casts 800181 (setup_wait_ms 1100, elapsed 7100 ms < 10000 ms so no extra tick before refresh) then refreshes 500943 and waits 5500 ms -> 1 boosted tick of 997800 = +200 -> cumulative 300 (strictly excludes 200 = no boost). Reference search 2026-11-27: see boon_turtle_effectiveness."
+      "observe_source": "$s1 = 100 (Spell.dbc 800181 +100% Boon effectiveness; AscensionPrimalistBoons.cpp:58-62 doubles 500943 Effect[2] from 1% to 2% max HP; second Boon in G-23 2-of-5 Boons split across single shared aura_ascension_primalist_boon handler at :48-109, see boon_turtle_effectiveness). Caster is held at 5000/10000 HP with regeneration disabled: before phase casts 500943 alone and waits 5500 ms -> 1 tick of 997800 = 100; after phase casts 800181 (setup_wait_ms 1100, elapsed 7100 ms < 10000 ms so no extra tick before refresh) then refreshes 500943 and waits 5500 ms -> 1 boosted tick of 997800 = +200 -> cumulative 300 (strictly excludes 200 = no boost). Reference search 2026-11-27: see boon_turtle_effectiveness."
     },
     {
       "spell": 800181,
@@ -4273,7 +4300,7 @@
           }
         ]
       },
-      "observe_source": "AscensionPrimalistSecondary.cpp:74-78 gates 555732 on caster->HasAura(500939) && caster->HasAura(704099). With 704099 learned throughout: before phase casts Wildclaw 520566 without Boon of the Bear -> 0 hits of 555732 (ally_arm confirms Wildclaw hit); after phase casts real Boon of the Bear 500939 then Wildclaw 520566 -> 1 hit of 555732. Reference search 2026-11-27: see extra_strike_ratio."
+      "observe_source": "AscensionPrimalistSecondary.cpp:86-90 gates 555732 on !owner->HasAura(SPELL_BOON_OF_THE_BEAR, owner->GetGUID()) and owner->GetAuraEffect(SPELL_TOTEM_WARRIOR, EFFECT_0). With 704099 learned throughout: before phase casts Wildclaw 520566 without Boon of the Bear -> 0 hits of 555732 (ally_arm confirms Wildclaw hit); after phase casts real Boon of the Bear 500939 then Wildclaw 520566 -> 1 hit of 555732. Reference search 2026-11-27: see extra_strike_ratio."
     },
     {
       "spell": 706340,
@@ -4451,16 +4478,16 @@
       "expire_ms": 500,
       "game_time": {
         "after": [
-          7100,
+          7250,
           7800
         ],
         "expired": [
           8200,
-          9000
+          8750
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$d = 8 sec (Spell.dbc 523524 DurationIndex 31 = 8000 ms). With 706340 learned: uncast control reads 523524 = 0; after real Boon of the Bear 500939 + Totemic Smash 802557, reads 1 at wait_ms 7400 (game_time [7100, 7800] ms) and 0 at +1200 ms expiry (game_time [8200, 9000] ms), bracketing 8000 ms within +-10%. Reference search 2026-11-27: see no_boon_control."
+      "observe_source": "$d = 8 sec (Spell.dbc 523524 DurationIndex 31 = 8000 ms). With 706340 learned: uncast control reads 523524 = 0; after real Boon of the Bear 500939 + Totemic Smash 802557, reads 1 at wait_ms 7400 (game_time [7250, 7800] ms, strictly > 7200 ms = -10%) and 0 at +1200 ms expiry (game_time [8200, 8750] ms, strictly < 8800 ms = +10%), bracketing 8000 ms strictly within +-10%. Reference search 2026-11-27: see no_boon_control."
     },
     {
       "spell": 706340,
@@ -4536,7 +4563,7 @@
           ]
         }
       ],
-      "observe_source": "$s1 = 10 (Spell.dbc 523523 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 all schools, BasePoints -11 + DieSides 1 = -10%, DurationIndex 31 = 8000 ms). Both arms cast permanent Boon of the Turtle 500935 once in opening_casts and real Totemic Smash 802557 (Rage, cast_power 1000) at dummy before each 41394 strike: control (no 706340) takes 1100*0.90 = 990; treatment (706340 learned -> procs 523523) takes 1100*0.90*0.90 = 891 -> exact ratio 891 / 990 = 0.90 (G-19 band [0.88, 0.92]). Reference search 2026-11-27: see no_boon_control."
+      "observe_source": "$s1 = 10 (Spell.dbc 523523 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 all schools, BasePoints -11 + DieSides 1 = -10%, DurationIndex 31 = 8000 ms). Both arms cast permanent Boon of the Turtle 500935 once in opening_casts and real Totemic Smash 802557 (Rage, cast_power 1000) at dummy before each 41394 strike: control (no 706340) takes 1100*0.90 = 990; treatment (706340 learned -> procs 523523) takes int32(1100.0f * (1.0f * 0.9f * 0.9f)) = int32(1100.0f * 0.80999994f) = 890 (float32 multiplication in Unit::SpellDamageBonusTaken, Unit.cpp:10117) -> ratio 890 / 990 = 0.89899 (within G-19 band [0.88, 0.92]). Reference search 2026-11-27: see no_boon_control."
     },
     {
       "spell": 706340,
@@ -4570,16 +4597,16 @@
       "expire_ms": 500,
       "game_time": {
         "after": [
-          7100,
+          7250,
           7800
         ],
         "expired": [
           8200,
-          9000
+          8750
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$d = 8 sec (Spell.dbc 523523 DurationIndex 31 = 8000 ms). With 706340 learned: uncast control reads 523523 = 0; after real Boon of the Turtle 500935 + Totemic Smash 802557, reads 1 at wait_ms 7400 (game_time [7100, 7800] ms) and 0 at +1200 ms expiry (game_time [8200, 9000] ms), bracketing 8000 ms within +-10%. Reference search 2026-11-27: see no_boon_control."
+      "observe_source": "$d = 8 sec (Spell.dbc 523523 DurationIndex 31 = 8000 ms). With 706340 learned: uncast control reads 523523 = 0; after real Boon of the Turtle 500935 + Totemic Smash 802557, reads 1 at wait_ms 7400 (game_time [7250, 7800] ms, strictly > 7200 ms = -10%) and 0 at +1200 ms expiry (game_time [8200, 8750] ms, strictly < 8800 ms = +10%), bracketing 8000 ms strictly within +-10%. Reference search 2026-11-27: see no_boon_control."
     },
     {
       "spell": 706340,
@@ -4930,10 +4957,9 @@
       "fields": {
         "stat": 4
       },
-      "before_expected": 108.0,
-      "expected": 129.6,
-      "expected_ratio": 1.2,
-      "tolerance": 0.005,
+      "before_expected": 108.15,
+      "expected": 129.78,
+      "tolerance": 0.05,
       "wait_ms": 1500,
       "expire_ms": 500,
       "ally_arm": {
@@ -4956,7 +4982,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$806694s1 = 20 (Spell.dbc 806694 aura 137 MiscValue -1 +20%). Unit::GetTotalAuraMultiplier (Unit.cpp:7111-7129) multiplies 806694 +20% with Human racial The Human Spirit 20598 +3% (base 105 * 1.03 = 108.15 -> 108.15 * 1.20 = 129.78, exact ratio 1.20, tol 0.005). Reference search 2026-11-27: see strength."
+      "observe_source": "$806694s1 = 20 (Spell.dbc 806694 aura 137 MiscValue -1 +20%). Unit::GetTotalAuraMultiplier (Unit.cpp:7111-7129) multiplies 806694 +20% with Human racial The Human Spirit 20598 +3% (base 105 * 1.03 = 108.15 -> 108.15 * 1.20 = 129.78, tol 0.05 excluding +-1%; IEEE-754 float32 108.15f = 108.149994). Reference search 2026-11-27: see strength."
     },
     {
       "spell": 504229,
@@ -4978,7 +5004,7 @@
       "wait_ms": 2000,
       "settle_ms": 1000,
       "cell_search": true,
-      "observe_source": "$806694a1 = 40 yd (Spell.dbc 806694 EffectRadiusIndex[0] 11 = 40 yd; SpellAuras.cpp:2934-2944 UnitAura::FillTargetMap uses AnyGroupedUnitInObjectRangeCheck + Cell::VisitObjects with radius + combat reaches). Two grouped allies are placed 0.5 yd inside and 0.5 yd beyond the 40 yd edge from summoned totem 224861: inside holds aura 806694, beyond does not. Reference search 2026-11-27: see strength."
+      "observe_source": "$806694a1 = 40 yd (Spell.dbc 806694 EffectRadiusIndex[0] 23 = 40.0 yd; SpellAuras.cpp:2934-2944 UnitAura::FillTargetMap uses AnyGroupedUnitInObjectRangeCheck + Cell::VisitObjects with radius + combat reaches). Two grouped allies are placed 0.5 yd inside and 0.5 yd beyond the 40 yd edge from summoned totem 224861: inside holds aura 806694, beyond does not. Reference search 2026-11-27: see strength."
     },
     {
       "spell": 504229,

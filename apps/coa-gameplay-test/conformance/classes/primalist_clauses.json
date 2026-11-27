@@ -3793,11 +3793,20 @@
   {
     "spell": 704099,
     "clause": "While you have Boon of the Bear active, Wildclaw will now strike an additional time for $s1% of the damage dealt with both weapons.",
-    "labels": [
-      "704099 behaviour_metric_delta extra_strike_ratio",
-      "704099 behaviour_metric_delta requires_bear"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "While you have Boon of the Bear active, Wildclaw will now strike an additional time for $s1% of the damage dealt",
+        "labels": [
+          "704099 behaviour_metric_delta extra_strike_ratio",
+          "704099 behaviour_metric_delta requires_bear"
+        ]
+      },
+      {
+        "claim": "with both weapons",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 707735,
