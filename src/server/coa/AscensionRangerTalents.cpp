@@ -2,8 +2,10 @@
 #include "AscensionRangerTalents.h"
 #include "CellImpl.h"
 #include "Creature.h"
+#include "DBCStructure.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
+#include "Log.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -31,6 +33,7 @@ enum RangerTalentSpells : uint32
     SPELL_ADVANTAGE = 804329,
     SPELL_EXTEND_DIRTY_BLADES = 524653,
     SPELL_HORN_OF_WAR = 800086,
+    SPELL_HORN_OF_PERSEVERANCE = 800088,
     SPELL_PHOENIX_PLUMES = 705074,
     SPELL_PHOENIX_PLUMES_WAR_FALCON = 520558,
     SPELL_SWIFTSHOT = 705028,
@@ -78,6 +81,7 @@ constexpr std::array<WingmanCompanion, 3> WingmanCompanions =
 }};
 
 constexpr uint8 RANGER_ADVANTAGE_MAX_STACKS = 5;
+constexpr uint32 SPELL_RADIUS_100_YARDS = 12;
 constexpr int32 WINGMAN_REFRESH_MS = 500;
 
 template <typename Visitor>
@@ -577,6 +581,22 @@ public:
         player->CastSpell(target, SPELL_SWIFTSHOT_VULNERABILITY, true);
     }
 };
+
+void ApplyHornOfPerseveranceRaidAura(SpellInfo* info)
+{
+    SpellEffectInfo& costAura = info->Effects[EFFECT_0];
+    if (info->SpellFamilyName == 27 && costAura.Effect == SPELL_EFFECT_APPLY_AREA_AURA_PARTY &&
+        costAura.ApplyAuraName == SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT &&
+        costAura.TargetA.GetTarget() == TARGET_UNIT_CASTER_AREA_RAID && costAura.RadiusEntry &&
+        costAura.RadiusEntry->ID == SPELL_RADIUS_100_YARDS)
+    {
+        costAura.Effect = SPELL_EFFECT_APPLY_AREA_AURA_RAID;
+        costAura.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+        costAura.TargetB = SpellImplicitTargetInfo();
+    }
+    else
+        LOG_ERROR("coa", "Skipped unexpected Horn of Perseverance record {}", info->Id);
+}
 }
 
 void HandleAscensionRangerStonemason(Spell* spell, Player* player)
@@ -611,6 +631,8 @@ void ApplyAscensionRangerTalentContracts(SpellInfo* info)
         info->AuraInterruptFlags |= AURA_INTERRUPT_FLAG_TAKE_DAMAGE;
     if (info->Id == SPELL_HORN_OF_WAR && info->SpellFamilyName == 27)
         info->Effects[EFFECT_1].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+    if (info->Id == SPELL_HORN_OF_PERSEVERANCE)
+        ApplyHornOfPerseveranceRaidAura(info);
 }
 
 void AddSC_AscensionRangerTalents()
