@@ -3033,6 +3033,1056 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "$s1 = 20 (707811 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE MiscValue 7, BasePoints 19 + DieSides 1 = +20%, mask [2] 0x10 matching Totemic Smash 802557; Spell.dbc). Reads live spell_done_crit_chance of 802557 against dummy before (control) and after a real learn of 707811 (+20.0000, tolerance 0.0001 excludes 0, +40, and +-10% off 20). Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 300688,
+      "name": "Primal Resurgence (Seismic Crash +10 Rage)",
+      "kind": "metric_delta",
+      "variant": "crash_rage",
+      "label_suffix": "crash_rage",
+      "quote": "Seismic Crash now generates an additional $/10;s1 Rage",
+      "trigger_spell": 503264,
+      "gate_spell": 300688,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681355,
+        "power": 1
+      },
+      "phase_since": true,
+      "before_expected": 200,
+      "expected": 300,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300688 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 3 (SPELLMOD_EFFECT1), EffectBasePoints[0] 99 + EffectDieSides[0] 1 = +100 internal Rage (+10 displayed, $/10;s1), EffectSpellClassMask[2] 0x8000 matching Energize 20 Rage 681355 (SpellFamilyFlags[2] 0x8000, Effect[0] SPELL_EFFECT_ENERGIZE PowerType 1 BasePoints 199 + 1 = 200; cast on Seismic Crash 503264 by AscensionPrimalistSeismicResources.cpp:40-41). Reads phase_since spell_energize_total of 681355 (power 1) 500 ms after casting 503264 at dummy: 200 without 300688 (control), 300 after real learn (tolerance 0; excludes 200 unmodified and 400 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 300688 matches verbatim."
+    },
+    {
+      "spell": 300688,
+      "name": "Primal Resurgence (Seismic Spike +3 Rage)",
+      "kind": "metric_delta",
+      "variant": "spike_rage",
+      "label_suffix": "spike_rage",
+      "quote": "and Seismic Spike now generates $/10;s2 additional Rage.",
+      "trigger_spell": 582532,
+      "gate_spell": 300688,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681356,
+        "power": 1
+      },
+      "phase_since": true,
+      "before_expected": 40,
+      "expected": 70,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300688 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 3 (SPELLMOD_EFFECT1), EffectBasePoints[1] 29 + EffectDieSides[1] 1 = +30 internal Rage (+3 displayed, $/10;s2), EffectSpellClassMask[4] 0x8000000 matching Seismic Spike energize 681356 (SpellFamilyFlags[1] 0x8000000, Effect[0] SPELL_EFFECT_ENERGIZE PowerType 1 BasePoints 39 + 1 = 40; cast per hit of Seismic Spike 582532 by AscensionPrimalistSeismicResources.cpp:52-55). Reads phase_since spell_energize_total of 681356 (power 1) 500 ms after casting 582532 at one dummy: 40 without 300688 (control), 70 after real learn (tolerance 0; excludes 40 unmodified and 100 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 300688 matches verbatim."
+    },
+    {
+      "spell": 301280,
+      "name": "Wild Rage (Rylak's Bite free Rage cost)",
+      "kind": "cost_gate",
+      "variant": "rage_cost",
+      "label_suffix": "rage_cost",
+      "quote": "Removes the Rage cost of Rylak's Bite.",
+      "gated_spell": 706494,
+      "resource": "power",
+      "reduction": 200,
+      "target": "dummy",
+      "observe_source": "301280 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 14 (SPELLMOD_COST), EffectBasePoints[0] -101 + EffectDieSides[0] 1 = -100%, EffectSpellClassMask[2] 0x40 matching Rylak's Bite 706494 (SpellFamilyFlags[2] 0x40, PowerType 1 Rage, ManaCost 200 = 20 Rage; Spell.dbc). cost_gate attempts 706494 at 0 Rage (regeneration off): refused SPELL_FAILED_NO_POWER (85) without 301280 (control), succeeds (0) after real learn of 301280 (no beyond arm at 0 cost, ADR 0185). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 301280 matches verbatim."
+    },
+    {
+      "spell": 301299,
+      "name": "Verdant Warrior R1 (Wildclaw +15% damage)",
+      "kind": "hit_ratio",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases the damage of Wildclaw by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 520566,
+      "learn": [
+        520566
+      ],
+      "cast_power": 1000,
+      "control": {},
+      "treatment": {
+        "learn": [
+          301299
+        ]
+      },
+      "critical": false,
+      "trials": 80,
+      "min_trials": 80,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "301299 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 0 (SPELLMOD_DAMAGE), EffectBasePoints[0] 14 + EffectDieSides[0] 1 = +15% ($s1%), EffectSpellClassMask[0] 0x80001 matching Wildclaw 520566 (and EffectSpellClassMask[1] 0x2 matching Wildclaw Offhand 504240, not cast under the 2H Grovekeeper weapon set) (SpellFamilyFlags[0] 0x80001, DmgClass 2 melee, 100% weapon damage + 123, PowerType 1 ManaCost 300; Spell.dbc). Grovekeeper weapon set (War Maul 2533, 84.53-119.41, 3300 ms, norm 3.3) with precondition fixture attack_power +20000 in both arms shrinks relative weapon-roll spread to <1% so 80 non-critical trials per arm achieve half-width well below half the 2-point G-19 band (13..17%, excluding 0% no-effect and +30% doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 301299 matches verbatim."
+    },
+    {
+      "spell": 573132,
+      "name": "Verdant Warrior R2 (Wildclaw +30% damage)",
+      "kind": "hit_ratio",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases the damage of Wildclaw by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 520566,
+      "learn": [
+        520566
+      ],
+      "cast_power": 1000,
+      "control": {},
+      "treatment": {
+        "learn": [
+          573132
+        ]
+      },
+      "critical": false,
+      "trials": 80,
+      "min_trials": 80,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "573132 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 0 (SPELLMOD_DAMAGE), EffectBasePoints[0] 29 + EffectDieSides[0] 1 = +30% ($s1%), EffectSpellClassMask[0] 0x80001 matching Wildclaw 520566 (and EffectSpellClassMask[1] 0x2 matching Wildclaw Offhand 504240, not cast under the 2H Grovekeeper weapon set) (SpellFamilyFlags[0] 0x80001, DmgClass 2 melee, 100% weapon damage + 123, PowerType 1 ManaCost 300; Spell.dbc). Grovekeeper weapon set (War Maul 2533) with precondition fixture attack_power +20000 in both arms keeps non-critical roll spread <1%, giving 80 trials per arm a half-width well below half the 2-point G-19 band (28..32%, excluding 0% and +60%). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json has no entry for Rank 2 573132 (Rank 1 301299 present)."
+    },
+    {
+      "spell": 504219,
+      "name": "Therazane's Gift (Therazane's Rage +5 Rage)",
+      "kind": "metric_delta",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "Therazane's Rage now generates an additional $/10;s1 Rage",
+      "trigger_spell": 503736,
+      "gate_spell": 504219,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 503736,
+        "power": 1
+      },
+      "phase_since": true,
+      "before_expected": 200,
+      "expected": 250,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504219 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 3 (SPELLMOD_EFFECT1), EffectBasePoints[0] 49 + EffectDieSides[0] 1 = +50 internal Rage (+5 displayed, $/10;s1), EffectSpellClassMask[0] 0x100 matching Therazane's Rage 503736 (SpellFamilyFlags[0] 0x100, Effect[0] SPELL_EFFECT_ENERGIZE PowerType 1 BasePoints 199 + 1 = 200; Spell.dbc). Reads phase_since spell_energize_total of 503736 (power 1) 500 ms after cast: 200 without 504219 (control), 250 after real learn (tolerance 0; excludes 200 unmodified and 300 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 504219 matches verbatim."
+    },
+    {
+      "spell": 504219,
+      "name": "Therazane's Gift (Therazane's Rage +5% mana)",
+      "kind": "metric_delta",
+      "variant": "mana",
+      "label_suffix": "mana",
+      "quote": "and $s2% additional mana.",
+      "trigger_spell": 503736,
+      "gate_spell": 504219,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 503736,
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0.1,
+      "expected": 0.25,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504219 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 23 (SPELLMOD_EFFECT3), EffectBasePoints[1] 4 + EffectDieSides[1] 1 = +5% ($s2%), EffectSpellClassMask[3] 0x100 matching Therazane's Rage 503736 (SpellFamilyFlags[0] 0x100, Effect[2] SPELL_EFFECT_ENERGIZE_PCT PowerType 0 BasePoints 9 + 1 = 10% max mana; Spell.dbc). Reads cumulative spell_energize_total of 503736 (power 0) divided by caster max_power (power 0, 2489 at level 60) via ratio_to_metric: 0.10 (248/2489) without 504219 (control), 0.25 ((248+373)/2489, +0.15 gain) after real learn (tolerance 0.002 absorbs integer truncation while excluding 0.20 unmodified and 0.30 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 504219 matches verbatim."
+    },
+    {
+      "spell": 504220,
+      "name": "Spiritual Warrior (Spirit Charge +25% crit chance)",
+      "kind": "metric_delta",
+      "variant": "crit_gain",
+      "label_suffix": "crit_gain",
+      "quote": "Increases the critical strike chance of Spirit Charge by $s1%.",
+      "trigger_spell": 503736,
+      "gate_spell": 504220,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 504570,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "expected_gain": 25,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "504220 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 7 (SPELLMOD_CRITICAL_CHANCE), EffectBasePoints[0] 24 + EffectDieSides[0] 1 = +25% ($s1%), EffectSpellClassMask[1] 0x20000 matching Spirit Charge 504570 (SpellFamilyFlags[1] 0x20000; Spell.dbc). Reads live Unit::SpellDoneCritChance (spell_done_crit_chance on 504570) before (control) and after a real learn of 504220: expected_gain +25.0 points within 0.01 (excludes 0 unmodified and +50 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 504220 matches verbatim."
+    },
+    {
+      "spell": 524677,
+      "name": "Wild At Heart (Cat-133 GCD clear at 1000 ms after Wildclaw under -0.25s GCD)",
+      "kind": "metric_delta",
+      "variant": "gcd_ready",
+      "label_suffix": "gcd_ready",
+      "quote": "Reduces the global cooldown of Wildclaw by 0.$/10;s1 sec.",
+      "trigger_spell": 520566,
+      "gate_spell": 524677,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 707735,
+          "target": "dummy",
+          "delay_ms": 1000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "phase_since": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 707735
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1,
+      "expire_ms": 1500,
+      "observe_source": "524677 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 21 (SPELLMOD_GLOBAL_COOLDOWN), EffectBasePoints[0] -251 + EffectDieSides[0] 1 = -250 ms (-0.25 sec, 0.$/10;s1), EffectSpellClassMask[0] 0x80001 matching Wildclaw 520566 (SpellFamilyFlags[0] 0x80001, DmgClass 2 melee, StartRecoveryTime 1250 ms, StartRecoveryCategory 133, RecoveryTime 0, PowerType 1 ManaCost 300; Spell.dbc). Base GCD triggered by Wildclaw on StartRecoveryCategory 133 is 1250 ms; with 524677 learned, it is 1000 ms (= MIN_GCD, Spell.cpp:9275). Casts 520566 at dummy with 1000 Rage (regeneration off) and probes Cat-133 GCD with Ursoc's Bellow 707735 (0 ms CD, StartRecoveryCategory 133, 150 Rage) at delay_ms 1000 (read after wait_ms 1, game_time [1000, 1024] ms < 1025 ms = 1250 - 0.9*250 ms, excluding -10% of the -250 ms reduction even under SpellQueueWindow): control reads 0 (blocked by 1250 ms GCD), treatment reads 1 (phase_since spell_cast_count of 707735). Paired with gcd_early_blocked at delay_ms 950 (game_time [950, 995] ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 524677 matches ('by 0.-25 sec').",
+      "game_time": {
+        "after": [
+          1000,
+          1024
+        ]
+      },
+      "learn": [
+        707735
+      ]
+    },
+    {
+      "spell": 524677,
+      "name": "Wild At Heart (Cat-133 GCD still active at 950 ms after Wildclaw)",
+      "kind": "metric_delta",
+      "variant": "gcd_early_blocked",
+      "label_suffix": "gcd_early_blocked",
+      "quote": "Reduces the global cooldown of Wildclaw by 0.$/10;s1 sec.",
+      "trigger_spell": 520566,
+      "gate_spell": 524677,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 707735,
+          "target": "dummy",
+          "delay_ms": 950,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "phase_since": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 707735
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 10,
+      "expire_ms": 1500,
+      "observe_source": "Lower-bound companion to 524677 gcd_ready: with -250 ms GCD reduction, Wildclaw 520566's 1250 ms StartRecoveryCategory 133 GCD becomes 1000 ms (= MIN_GCD). Probing with Ursoc's Bellow 707735 (0 ms CD, Cat 133, 150 Rage) at delay_ms 950 and reading after wait_ms 10 (game_time [950, 995] ms, strictly > 900 ms = -10% of 1000 ms and < 1000 ms) reads 0 in both control and treatment (phase_since spell_cast_count of 707735), bracketing Wildclaw's reduced GCD inside [950, 1024] ms (excluding 10% off both the -250 ms reduction and the 1000 ms resulting GCD). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 524677 matches ('by 0.-25 sec').",
+      "game_time": {
+        "after": [
+          950,
+          995
+        ]
+      },
+      "learn": [
+        707735
+      ]
+    },
+    {
+      "spell": 560147,
+      "name": "Earthbreaker (+10% melee haste)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "Increases your melee haste by $s1%",
+      "trigger_spell": 503736,
+      "gate_spell": 560147,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2400,
+      "expected": 2181.8182,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560147 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, EffectBasePoints[0] 9 + EffectDieSides[0] 1 = +10% ($s1%; Spell.dbc). Mountain King weapon set equips dual Hammer 2028 (speed_ms 2400). Reads live main-hand attack_time_ms before (control: 2400 ms) and after a real learn of 560147: 2400 / 1.10 = 2181.8182 ms (tolerance 2 ms; excludes 2400 unmodified and 2000 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560147 states 'Increases your melee haste by 10%.' (older snapshot omitting the threat clause; server Spell.dbc prevails per G-9)."
+    },
+    {
+      "spell": 560147,
+      "name": "Earthbreaker (Geode threat control without passive)",
+      "kind": "threat_slope",
+      "variant": "geode_threat_control",
+      "label_suffix": "geode_threat_control",
+      "quote": "and increases the threat generated by Geode Barrage and Geodes significantly.",
+      "hit_spell": 804002,
+      "expected_slope": 1.0,
+      "flat": 16,
+      "settle_ms": 500,
+      "observe_source": "Control arm for 560147 Geode threat modifier: casts Geode 804002 (SpellFamilyFlags[1] 0x20, SpellLevel 16, Speed 30 yd/s, no SPELL_EFFECT_THREAT) at a fresh dummy without 560147 learned; Spell.cpp:5748-5749 adds SpellLevel 16 initial threat unmodified, so (threat - 16) / health_lost must equal 1.000 within 0.001 (500 ms settle covers 3 yd / 30 yd/s missile travel). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub 560147 is an older snapshot omitting the threat clause (G-9)."
+    },
+    {
+      "spell": 560147,
+      "name": "Earthbreaker (Geode +25% threat with passive)",
+      "kind": "threat_slope",
+      "variant": "geode_threat",
+      "label_suffix": "geode_threat",
+      "quote": "and increases the threat generated by Geode Barrage and Geodes significantly.",
+      "hit_spell": 804002,
+      "learn": [
+        560147
+      ],
+      "expected_slope": 1.25,
+      "flat": 16,
+      "settle_ms": 500,
+      "observe_source": "560147 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 2 (SPELLMOD_THREAT), EffectBasePoints[1] 24 + EffectDieSides[1] 1 = +25%, EffectSpellClassMask[3..4] (0x1000, 0x20, 0) matching Geode Barrage damage 803138 (0x1000) and Geode 804002 (0x20; Spell.dbc). Casts Geode 804002 at a fresh dummy after a real learn of 560147: (threat - 16) / health_lost must equal 1.250 within 0.001 (control arm without 560147 reads 1.000; excludes 1.000 unmodified and 1.500 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub 560147 is an older snapshot omitting the threat clause (G-9)."
+    },
+    {
+      "spell": 560147,
+      "name": "Earthbreaker (Geode Barrage +25% threat_per_damage)",
+      "kind": "metric_delta",
+      "variant": "barrage_threat",
+      "label_suffix": "barrage_threat",
+      "quote": "and increases the threat generated by Geode Barrage and Geodes significantly.",
+      "trigger_spell": 502776,
+      "gate_spell": 560147,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 1.0075,
+      "expected": 1.1325,
+      "tolerance": 0.01,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560147 Effect[1] aura 108 SPELLMOD_THREAT +25% on EffectSpellClassMask[3] 0x1000 matching Geode Barrage stone 803138 (triggered 3x by Geode Barrage 502776, direct_bonus 0.36). Each stone also triggers 802885 Rage Generation (random 30..80 Rage -> 15..40 flat Rage threat), so precondition fixture player_spell_power 20000 (plus 823764 spellpen and 16255 -100% crit) scales each 3-stone cast to ~19k damage so flat+Rage threat is ~0.0075 of damage. Reads dummy threat_per_damage after control cast (~1.0075) and cumulative after learning 560147 (~(1.0075+1.2575)/2 = 1.1325, tolerance 0.01; excludes 1.0075 unmodified and 1.2575 doubled). Reference search 2026-11-27: coa-history (186 logs, positive control 803138 16671 hits): 0 events for passive 560147; coabuildhub 560147 omits threat clause (older snapshot, server Spell.dbc prevails per G-9)."
+    },
+    {
+      "spell": 560150,
+      "name": "Earthmaker (Seismic Spike damage cuts Earthen Avatar CD by 1s)",
+      "kind": "cost_gate",
+      "variant": "earthen_avatar_seismic",
+      "label_suffix": "earthen_avatar_seismic",
+      "quote": "Damage dealt by Seismic abilities and Quake now reduces the cooldown of Earthen Avatar by $/1000;560151s1 sec.",
+      "gated_spell": 680421,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "caster",
+      "after_casts": [
+        [
+          582532,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1500,
+      "margin_ms": 80,
+      "observe_source": "560150 Effect[0] aura 42 PROC_TRIGGER_SPELL 560151 (Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -1001 + 1 = -1000 ms, MiscValue 680421 Earthen Avatar; Spell.dbc; rev_1789891616143328000.sql spell_proc Chance 100 mask (0x10, 0x400000, 0x40500) + aura_ascension_earthmaker AscensionPrimalistTalents.cpp:198-214). Earthen Avatar 680421 has 180000 ms RecoveryTime: priming cast at t=0, Seismic Spike 582532 cast at dummy at t=1500 ms deals 1 direct hit (-1000 ms). margin_ms 80 (< 100 ms = 10% of 1000 ms) attempts 680421 at 179080 ms (refused without 560150, succeeds with 560150) and 178920 ms (refused with 560150, excluding 10% off on both sides). Paired with earthen_avatar_quake.  G-23 subset split: 2 of 4 damaging masked spells tested in game (Seismic Spike 582532 and Quake 505157; Seismic Crash 503264 and Seismic Smash 300693 share the same rev_1789891616143328000.sql spell_proc mask (0x10, 0x400000, 0x40500) and aura_ascension_earthmaker handler; Seismic Grasp 807432 deals no damage; Seismic Wave 572878 and Seismic Tremor 681114 are absent from the DBC/SQL masks). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560150 matches ('by -1 sec').",
+      "cast_power": 2000
+    },
+    {
+      "spell": 560150,
+      "name": "Earthmaker (Quake damage cuts Earthen Avatar CD by 1s)",
+      "kind": "cost_gate",
+      "variant": "earthen_avatar_quake",
+      "label_suffix": "earthen_avatar_quake",
+      "quote": "Damage dealt by Seismic abilities and Quake now reduces the cooldown of Earthen Avatar by $/1000;560151s1 sec.",
+      "gated_spell": 680421,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "caster",
+      "after_casts": [
+        [
+          505157,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1500,
+      "margin_ms": 80,
+      "observe_source": "Quake arm of 560150 Earthen Avatar cooldown cut: rev_1789891616143328000.sql includes SpellFamilyMask2 0x100 matching Quake 505157 (SpellFamilyFlags[2] 0x100). Priming cast of Earthen Avatar 680421 (180000 ms CD) at t=0, Quake 505157 cast at dummy at t=1500 ms reduces CD by 1000 ms; margin_ms 80 (< 10% of 1000 ms) brackets [178920, 179080] ms.  G-23 subset split: 2 of 4 damaging masked spells tested in game (Seismic Spike 582532 and Quake 505157; Seismic Crash 503264 and Seismic Smash 300693 share the same rev_1789891616143328000.sql spell_proc mask (0x10, 0x400000, 0x40500) and aura_ascension_earthmaker handler; Seismic Grasp 807432 deals no damage; Seismic Wave 572878 and Seismic Tremor 681114 are absent from the DBC/SQL masks). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560150 matches ('by -1 sec').",
+      "cast_power": 2000
+    },
+    {
+      "spell": 560150,
+      "name": "Earthmaker (Seismic Spike cooldown -3s)",
+      "kind": "cost_gate",
+      "variant": "seismic_cooldown_spike",
+      "label_suffix": "seismic_cooldown_spike",
+      "quote": "Additionally, the cooldown of Seismic abilities is reduced by $/1000;s2 sec.",
+      "gated_spell": 582532,
+      "resource": "cooldown",
+      "reduction": 3000,
+      "target": "dummy",
+      "margin_ms": 250,
+      "observe_source": "560150 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 11 (SPELLMOD_COOLDOWN), EffectBasePoints[1] -3001 + EffectDieSides[1] 1 = -3000 ms ($/1000;s2 = 3 sec), EffectSpellClassMask[3..5] (0x10, 0x400000, 0x40400) matching Seismic Spike 582532 (8000 ms RecoveryTime/CategoryRecoveryTime cat 89), Seismic Crash 503264, Seismic Smash 300693, and Seismic Grasp 807432 (Spell.dbc). cost_gate on 582532 with margin_ms 250 (< 300 ms = 10% of 3000 ms): refused at 5250 ms without 560150 (control), succeeds at 5250 ms with 560150, refused at 4750 ms (beyond). Paired with seismic_cooldown_crash.  G-23 subset split: 2 of 4 masked Seismic spells tested in game (Seismic Spike 582532 direct AoE and Seismic Crash 503264 DoT; Seismic Smash 300693 and Seismic Grasp 807432 share the same Effect[1] class mask (0x10, 0x400000, 0x40400); Seismic Wave 572878 and Seismic Tremor 681114 are absent from the DBC mask). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560150 matches ('by -3 sec').",
+      "cast_power": 2000
+    },
+    {
+      "spell": 560150,
+      "name": "Earthmaker (Seismic Crash cooldown -3s)",
+      "kind": "cost_gate",
+      "variant": "seismic_cooldown_crash",
+      "label_suffix": "seismic_cooldown_crash",
+      "quote": "Additionally, the cooldown of Seismic abilities is reduced by $/1000;s2 sec.",
+      "gated_spell": 503264,
+      "resource": "cooldown",
+      "reduction": 3000,
+      "target": "dummy",
+      "margin_ms": 250,
+      "observe_source": "Second Seismic family member for 560150 Effect[1] (-3000 ms SPELLMOD_COOLDOWN): Seismic Crash 503264 (SpellFamilyFlags[1] 0x400000, 8000 ms RecoveryTime/CategoryRecoveryTime cat 89 -> 5000 ms). margin_ms 250 (< 10% of 3000 ms) brackets [4750, 5250] ms.  G-23 subset split: 2 of 4 masked Seismic spells tested in game (Seismic Spike 582532 direct AoE and Seismic Crash 503264 DoT; Seismic Smash 300693 and Seismic Grasp 807432 share the same Effect[1] class mask (0x10, 0x400000, 0x40400); Seismic Wave 572878 and Seismic Tremor 681114 are absent from the DBC mask). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560150 matches ('by -3 sec').",
+      "cast_power": 2000
+    },
+    {
+      "spell": 560481,
+      "name": "Cragforming (Earth's Embrace aura held at 11700 ms)",
+      "kind": "metric_delta",
+      "variant": "duration_held",
+      "label_suffix": "duration_held",
+      "quote": "Increases the duration of Earth's Embrace by $/1000;s1 sec.",
+      "trigger_spell": 806143,
+      "gate_spell": 560481,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 806143
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 11700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11650,
+          11900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560481 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 1 (SPELLMOD_DURATION), EffectBasePoints[0] 3999 + EffectDieSides[0] 1 = +4000 ms ($/1000;s1 = 4 sec), EffectSpellClassMask[1] 0x10000000 matching Earth's Embrace 806143 (SpellFamilyFlags[1] 0x10000000, DurationIndex 31 = 8000 ms; Spell.dbc). Extended duration is 12000 ms (10% of 4000 ms increase = 400 ms -> [11600, 12400] ms). At wait_ms 11700 (game_time [11650, 11900]), aura 806143 is gone (0) in control (8000 ms expired) and present (1) after real learn of 560481. Paired with duration_gone at 12250 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560481 matches verbatim."
+    },
+    {
+      "spell": 560481,
+      "name": "Cragforming (Earth's Embrace aura gone at 12250 ms)",
+      "kind": "metric_delta",
+      "variant": "duration_gone",
+      "label_suffix": "duration_gone",
+      "quote": "Increases the duration of Earth's Embrace by $/1000;s1 sec.",
+      "trigger_spell": 806143,
+      "gate_spell": 560481,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 806143
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 12250,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          12200,
+          12390
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bracket for 560481 (+4000 ms duration on Earth's Embrace 806143, 8000 ms -> 12000 ms): at wait_ms 12250 (game_time [12200, 12390], below 12400 = 8000 + 1.1*4000), aura 806143 is gone (0) both without and with 560481 learned. Together with duration_held, brackets duration inside [11650, 12390] ms, excluding 10% off on both sides of the 4 s increase and the 12 s total. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560481 matches verbatim."
+    },
+    {
+      "spell": 560505,
+      "name": "Improved Ursoc's Bellow (Ursoc's Bellow +40% AP reduction)",
+      "kind": "effectiveness_delta",
+      "variant": "ursocs_bellow_ap",
+      "label_suffix": "ursocs_bellow_ap",
+      "quote": "Increases the effectiveness of Ursoc's Bellow by $s1%.",
+      "trigger_spell": 707735,
+      "gate_spell": 560505,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          35785,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 866,
+      "expected": 806,
+      "expected_gain": -60,
+      "tolerance": 0.5,
+      "wait_ms": 1000,
+      "expire_ms": 31000,
+      "void_on_cast_failure": true,
+      "observe_source": "560505 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 3 (SPELLMOD_EFFECT1), EffectBasePoints[0] 39 + EffectDieSides[0] 1 = +40% ($s1%), EffectSpellClassMask[1] 0x800000 matching Ursoc's Bellow 707735 (SpellFamilyFlags[1] 0x800000, BaseLevel 48, MaxLevel 62, Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER BasePoints -141 + DieSides 1 + RealPointsPerLevel -1.0 * (60 - 48) = -152 AP for 30 s, 10 yd AoE, PowerType 1 ManaCost 150; Spell.dbc). effectiveness_delta (ADR 1300) casts 707735 in both phases on dummy (precondition fixture Attack Power 980 spell 35785 on dummy prevents 0 clamp) with 560505 learned between and 31000 ms expiry wait: level-60 dummy has 38 base AP (38 + 980 = 1018), so dummy attack_power reads 1018 - 152 = 866 without 560505 and 1018 + int32(-152 * 1.40) = 1018 - 212 = 806 with 560505 (expected_gain -60 within 0.5; excludes 0 unmodified and -121 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560505 matches verbatim."
+    },
+    {
+      "spell": 560508,
+      "name": "Earth Destroyer (Mountain Fury cooldown -20s)",
+      "kind": "cost_gate",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Reduces the cooldown of Mountain Fury by $/1000;s2 sec",
+      "gated_spell": 806185,
+      "resource": "cooldown",
+      "reduction": 20000,
+      "target": "caster",
+      "cast_power": 1000,
+      "margin_ms": 1000,
+      "observe_source": "560508 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 11 (SPELLMOD_COOLDOWN), EffectBasePoints[1] -20001 + EffectDieSides[1] 1 = -20000 ms ($/1000;s2 = 20 sec), EffectSpellClassMask[5] 0x200 matching Mountain Fury 806185 (SpellFamilyFlags[2] 0x200, RecoveryTime 45000 ms, PowerType 1 ManaCost 300; Spell.dbc). Reduced cooldown is 25000 ms (10% of 20000 ms = 2000 ms). cost_gate with margin_ms 1000 attempts 806185 at 26000 ms (refused without 560508, succeeds with 560508) and 24000 ms (refused beyond), excluding 10% off on both sides. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560508 matches ('by -20 sec')."
+    },
+    {
+      "spell": 560508,
+      "name": "Earth Destroyer (Mountain Fury aura held at 7700 ms)",
+      "kind": "metric_delta",
+      "variant": "duration_held",
+      "label_suffix": "duration_held",
+      "quote": "and increases the duration by $/1000;s1 sec.",
+      "trigger_spell": 806185,
+      "gate_spell": 560508,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 806185
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7650,
+          7900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560508 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 1 (SPELLMOD_DURATION), EffectBasePoints[0] 3999 + EffectDieSides[0] 1 = +4000 ms ($/1000;s1 = 4 sec), EffectSpellClassMask[2] 0x200 matching Mountain Fury 806185 (SpellFamilyFlags[2] 0x200, DurationIndex 35 = 4000 ms; Spell.dbc). Extended duration is 8000 ms (10% of 4000 ms increase = 400 ms -> [7600, 8400] ms). At wait_ms 7700 (game_time [7650, 7900]), aura 806185 is gone (0) in control (4000 ms expired) and present (1) after real learn of 560508. Paired with duration_gone at 8250 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560508 matches verbatim."
+    },
+    {
+      "spell": 560508,
+      "name": "Earth Destroyer (Mountain Fury aura gone at 8250 ms)",
+      "kind": "metric_delta",
+      "variant": "duration_gone",
+      "label_suffix": "duration_gone",
+      "quote": "and increases the duration by $/1000;s1 sec.",
+      "trigger_spell": 806185,
+      "gate_spell": 560508,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 806185
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 8250,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          8200,
+          8390
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bracket for 560508 (+4000 ms duration on Mountain Fury 806185, 4000 ms -> 8000 ms): at wait_ms 8250 (game_time [8200, 8390], below 8400 = 4000 + 1.1*4000), aura 806185 is gone (0) both without and with 560508 learned. With duration_held, brackets extended duration inside [7650, 8390] ms, excluding 10% off on both sides of both the 4 s increase and the 8 s total. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 560508 matches verbatim."
+    },
+    {
+      "spell": 561190,
+      "name": "Everlasting Rage (Seismic Tremor aura held at 29500 ms)",
+      "kind": "metric_delta",
+      "variant": "duration_held",
+      "label_suffix": "duration_held",
+      "quote": "Increases the duration of Seismic Tremor by $/1000;s1 sec",
+      "trigger_spell": 681114,
+      "gate_spell": 561190,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 681114
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 29750,
+      "expire_ms": 1000,
+      "game_time": {
+        "after": [
+          29700,
+          30000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "561190 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 1 (SPELLMOD_DURATION), EffectBasePoints[0] 5999 + EffectDieSides[0] 1 = +6000 ms ($/1000;s1 = 6 sec), EffectSpellClassMask[0] 0x40 matching Seismic Tremor 681114 (SpellFamilyFlags[0] 0x40, DurationIndex 106 = 24000 ms, Speed 30 yd/s, measured projectile flight +170 ms -> aura expires at t_cast + 30170 ms; Spell.dbc). Extended aura lifetime is 30000 ms (-10% of 6000 ms increase = 29400 ms -> t_cast + 29570 ms). Precondition fixture 823764 removes partial resists. At wait_ms 29750 (game_time [29700, 30000], active aura lifetime ~29580 ms > 29400 ms and safely < 30170 ms), aura 681114 on dummy is gone (0) in control (24000 ms expired) and present (1) after real learn of 561190. Paired with duration_gone at 30400 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 561190 states 5 sec (older patch state; server Spell.dbc states 6 sec and prevails per G-9)."
+    },
+    {
+      "spell": 561190,
+      "name": "Everlasting Rage (Seismic Tremor aura gone at 30400 ms)",
+      "kind": "metric_delta",
+      "variant": "duration_gone",
+      "label_suffix": "duration_gone",
+      "quote": "Increases the duration of Seismic Tremor by $/1000;s1 sec",
+      "trigger_spell": 681114,
+      "gate_spell": 561190,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 681114
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 30400,
+      "expire_ms": 1000,
+      "game_time": {
+        "after": [
+          30350,
+          30550
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bracket for 561190 (+6000 ms duration on Seismic Tremor 681114, 24000 ms -> 30000 ms, +170 ms projectile flight -> expires at t_cast + 30170 ms): at wait_ms 30400 (game_time [30350, 30550], active lifetime <= 30380 ms < 30600 = 24000 + 1.1*6000), aura 681114 on dummy is gone (0) both without and with 561190 learned. With duration_held (game_time [29700, 30000]), brackets aura lifetime inside [29530, 30380] ms, excluding 10% off on both sides of both the 6 s increase and the 30 s total. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub 561190 states 5 sec (older patch state, G-9)."
+    },
+    {
+      "spell": 561190,
+      "name": "Everlasting Rage (control: Seismic Tremor ticks every 3000 ms)",
+      "kind": "hit_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "and its tick rate by $s2%.",
+      "trigger_spell": 681114,
+      "hit_spell": 681114,
+      "expected_ms": 3000,
+      "window": [
+        0,
+        16000
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 25,
+      "observe_source": "Control arm for 561190 tick rate modifier: Seismic Tremor 681114 Effect[1] aura 3 SPELL_AURA_PERIODIC_DAMAGE has EffectAmplitude[1] 3000 ms (Spell.dbc); its Effect[0] direct-hit projectile lands at ~177 ms after cast. Polls 681114 spell_damage_count on dummy over [0, 16000] ms (poll_ms 25; first poll reads 0 before projectile lands, followed by hits at ~177, 3177, 6177, 9177, 12177 ms) without 561190 learned: mean interval must equal 3000 ms within G-19 band (2850..3150 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits): 0 events for passive 561190; coabuildhub 561190 matches tick rate -10%."
+    },
+    {
+      "spell": 561190,
+      "name": "Everlasting Rage (Seismic Tremor ticks every 2700 ms)",
+      "kind": "hit_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "and its tick rate by $s2%.",
+      "trigger_spell": 681114,
+      "hit_spell": 681114,
+      "learn": [
+        561190
+      ],
+      "expected_ms": 2700,
+      "window": [
+        0,
+        14500
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 25,
+      "observe_source": "561190 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 19 (SPELLMOD_ACTIVATION_TIME), EffectBasePoints[1] -11 + EffectDieSides[1] 1 = -10% ($s2%), EffectSpellClassMask[3] 0x40 matching Seismic Tremor 681114 (EffectAmplitude[1] 3000 ms * 0.90 = 2700 ms; Spell.dbc). With 561190 learned, polls 681114 hits on dummy over [0, 14500] ms (poll_ms 25; first poll reads 0 before ~177 ms projectile, followed by hits at ~177, 2877, 5577, 8277, 10977 ms): mean tick period must equal 2700 ms within G-19 band (2565..2835 ms, excluding 3000 ms control and 2400 ms doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264, 520566): 0 events for passive 561190; coabuildhub 561190 matches tick rate -10%."
+    },
+    {
+      "spell": 561208,
+      "name": "Hand of a God (Hand of the Earthmother -5 Rage cost)",
+      "kind": "cost_gate",
+      "variant": "rage_cost",
+      "label_suffix": "rage_cost",
+      "quote": "Reduces the Rage cost of Hand of the Earthmother by $/10;s1.",
+      "gated_spell": 502808,
+      "resource": "power",
+      "reduction": 50,
+      "target": "caster",
+      "observe_source": "561208 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 14 (SPELLMOD_COST), EffectBasePoints[0] -51 + EffectDieSides[0] 1 = -50 internal Rage (-5 displayed, $/10;s1), EffectSpellClassMask[1] 0x108 matching Hand of the Earthmother 502808 (SpellFamilyFlags[1] 0x8, PowerType 1 Rage, ManaCost 350 = 35 Rage; Spell.dbc). cost_gate (regeneration off) attempts 502808 at 300 Rage (refused 85 without 561208, succeeds 0 after real learn) and 299 Rage (beyond: refused 85). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 561208 matches ('by -5')."
+    },
+    {
+      "spell": 574313,
+      "name": "Crashing Out (Seismic Crash +30% damage)",
+      "kind": "hit_ratio",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases the damage of Seismic Crash by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 503264,
+      "learn": [
+        503264
+      ],
+      "cast_wait_ms": 1500,
+      "cast_power": 2000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          574313
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "min_trials": 40,
+      "expected_source": "574313 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 (SPELLMOD_DOT), EffectBasePoints[0] 29 + EffectDieSides[0] 1 = +30% ($s1%), EffectSpellClassMask[1] 0x400000 matching Seismic Crash 503264 (SpellFamilyFlags[1] 0x400000, Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 387 + DieSides 1 = 388 fixed damage per 250 ms tick over 1000 ms, DmgClass 1 Physical; Spell.dbc). Precondition fixture 823764 removes partial resists; cast_wait_ms 1500 lets all ticks of each cast finish. Deterministic non-critical ticks give 40 trials per arm near-zero variance, well inside G-19 band (28..32%, excluding 0% unmodified and +60% doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 574313 matches verbatim."
+    },
+    {
+      "spell": 574326,
+      "name": "Tears of the Earthmother (Seismic Spike +4 targets hit)",
+      "kind": "metric_delta",
+      "variant": "target_count",
+      "label_suffix": "target_count",
+      "quote": "Increases the amount of targets hit by Seismic Spike by $s1.",
+      "trigger_spell": 582532,
+      "gate_spell": 574326,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8,
+        4.0,
+        4.2,
+        4.4,
+        4.6,
+        4.8
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 5,
+      "expected": 14,
+      "expected_gain": 9,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "574326 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 17 (SPELLMOD_JUMP_TARGETS), EffectBasePoints[0] 3 + EffectDieSides[0] 1 = +4 ($s1), EffectSpellClassMask[0] 0x10 matching Seismic Spike 582532 (SpellFamilyFlags[0] 0x10, Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE ChainTarget 5, Radius 8 yd, TargetA TARGET_UNIT_TARGET_ENEMY; Spell.dbc; Spell.cpp:1930-1944 applies SPELLMOD_JUMP_TARGETS to ChainTarget). Places primary dummy at 3 yd plus 9 area_dummies at 3.2..4.8 yd (10 total inside 8 yd, leaving 1 headroom dummy beyond 9). Reads area_sum spell_damage_count of 582532 across all 10 dummies: 5 hits in control before 574326, +9 hits = 14 cumulative after real learn (tolerance 0; excludes 5 unmodified and 10 over-cap). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 574326 matches verbatim."
+    },
+    {
+      "spell": 680413,
+      "name": "Seismically Efficient (Seismic Crash +5 Rage)",
+      "kind": "metric_delta",
+      "variant": "crash_rage",
+      "label_suffix": "crash_rage",
+      "quote": "Increases the Rage generated from Seismic Crash by $/10;s2",
+      "trigger_spell": 503264,
+      "gate_spell": 680413,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681355,
+        "power": 1
+      },
+      "phase_since": true,
+      "before_expected": 200,
+      "expected": 250,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680413 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 3 (SPELLMOD_EFFECT1), EffectBasePoints[1] 49 + EffectDieSides[1] 1 = +50 internal Rage (+5 displayed, $/10;s2), EffectSpellClassMask[5] 0x8000 matching Energize 20 Rage 681355 (cast on Seismic Crash 503264 by AscensionPrimalistSeismicResources.cpp:40-41, base 200 internal Rage). Reads phase_since spell_energize_total of 681355 (power 1) 500 ms after casting 503264 at dummy: 200 without 680413 (control), 250 after real learn (tolerance 0; excludes 200 unmodified and 300 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 680413 matches verbatim."
+    },
+    {
+      "spell": 680413,
+      "name": "Seismically Efficient (Seismic Spike +2 Rage)",
+      "kind": "metric_delta",
+      "variant": "spike_rage",
+      "label_suffix": "spike_rage",
+      "quote": "and Seismic Spike by $/10;s1.",
+      "trigger_spell": 582532,
+      "gate_spell": 680413,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681356,
+        "power": 1
+      },
+      "phase_since": true,
+      "before_expected": 40,
+      "expected": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680413 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 3 (SPELLMOD_EFFECT1), EffectBasePoints[0] 19 + EffectDieSides[0] 1 = +20 internal Rage (+2 displayed, $/10;s1), EffectSpellClassMask[1] 0x8000000 matching Seismic Spike energize 681356 (cast per hit of Seismic Spike 582532 by AscensionPrimalistSeismicResources.cpp:52-55, base 40 internal Rage). Reads phase_since spell_energize_total of 681356 (power 1) 500 ms after casting 582532 at one dummy: 40 without 680413 (control), 60 after real learn (tolerance 0; excludes 40 unmodified and 80 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 680413 matches verbatim."
+    },
+    {
+      "spell": 680415,
+      "name": "Stonebound (Boon of the Turtle +50% damage reduction: -10% -> -15%)",
+      "kind": "taken_hit",
+      "variant": "turtle_damage_taken",
+      "label_suffix": "turtle_damage_taken",
+      "judge": "damage_ratio",
+      "expected": 0.944444,
+      "quote": "Increases the effectiveness of Boon of the Turtle and Earth's Rage by $s1%.",
+      "strike_spell": 41394,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 50,
+      "arms": [
+        {
+          "name": "control",
+          "learn": [
+            500935
+          ],
+          "opening_casts": [
+            [
+              500935,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 1
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            680415,
+            500939
+          ],
+          "opening_casts": [
+            [
+              500939,
+              "caster"
+            ],
+            [
+              500935,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "680415 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 8 (SPELLMOD_ALL_EFFECTS), EffectBasePoints[0] 49 + EffectDieSides[0] 1 = +50% ($s1%), EffectSpellClassMask[0] 0x2000000 matching Boon of the Turtle 500935 (SpellFamilyFlags[0] 0x3000000, Effect[2] aura 87 MOD_DAMAGE_PERCENT_TAKEN BasePoints -11 + 1 = -10% all schools; Spell.dbc). Striker casts Light of the Naaru 41394 (fixed 1100 Holy, striker_spell_hit true): control arm has 500935 active (-10% -> 990 damage), treatment arm learns 680415 and casts fresh 500935 (-15% -> 935 damage). Ratio 935/990 = 0.944444 (-5.556%, G-19 band -7.556..-3.556%, excluding 0% unmodified and -11.11% doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 680415 matches verbatim."
+    },
+    {
+      "spell": 680415,
+      "name": "Stonebound (Boon of the Turtle +50% Nature thorns damage: 38 -> 56 under -15% class tuning)",
+      "kind": "metric_delta",
+      "variant": "turtle_thorns_damage",
+      "label_suffix": "turtle_thorns_damage",
+      "quote": "Increases the effectiveness of Boon of the Turtle and Earth's Rage by $s1%.",
+      "trigger_spell": 503736,
+      "gate_spell": 680415,
+      "target": "caster",
+      "setup_casts": [
+        500935
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "after_auras": [
+        [
+          500935,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 8,
+        "wait_ms": 300
+      },
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 591,
+        "index": 5
+      },
+      "before_expected": 38,
+      "expected": 56,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680415 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 8 (SPELLMOD_ALL_EFFECTS), EffectBasePoints[0] 49 + EffectDieSides[0] 1 = +50% ($s1%), EffectSpellClassMask[0] 0x2000000 matching Boon of the Turtle 500935 Effect[1] aura 15 SPELL_AURA_DAMAGE_SHIELD (BasePoints 3, DieSides 0, BaseLevel 4, RealPointsPerLevel 0.75 -> 3 + int32(56 * 0.75) = 45 base aura_amount at level 60; with +50%: int32(45 * 1.50) = 67; Spell.dbc). Unit::DealDamageShieldDamage applies SpellDamageBonusDone -> Primalist class tuning aura 887019 (AscensionClassTuning.h:40; Spell.dbc BaseLevel 10, MaxLevel 60, Effect[0] aura 341 bp -1 + die 1 + int32(50 * -0.3) = -15% PvE damage done, 0.85x): uint32(45 * 0.85) = 38 before and uint32(67 * 0.85) = 56 after, emitted in SMSG_SPELLDAMAGESHIELD (opcode 591, damage word at u32 index 5, Bloodmage Bloodthorns 501667 precedent). Precondition fixture 823764 prevents partial Nature resist; after_auras clears control 500935 so setup_casts casts a fresh 500935 after real learn of 680415; striker casts Strike 11976 8 times (300 ms apart) in each phase: server_packet_u32 reads 38 before (control) and 56 after (tolerance 0; excludes 38 unmodified and 76 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 680415 matches verbatim."
+    },
+    {
+      "spell": 680415,
+      "name": "Stonebound (Earth's Rage +50% run speed: +4% -> +6%)",
+      "kind": "effectiveness_delta",
+      "variant": "earths_rage_speed",
+      "label_suffix": "earths_rage_speed",
+      "quote": "Increases the effectiveness of Boon of the Turtle and Earth's Rage by $s1%.",
+      "learn": [
+        300695
+      ],
+      "trigger_spell": 505157,
+      "gate_spell": 680415,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "after_auras": [
+        [
+          806068,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.04,
+      "expected": 1.06,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680415 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 8 (SPELLMOD_ALL_EFFECTS), EffectBasePoints[1] 49 + EffectDieSides[1] 1 = +50% ($s1%), EffectSpellClassMask[4] 0x4 matching Earth's Rage 806068 (SpellFamilyFlags[1] 0x4, Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 3 + 1 = +4% for 8 s; triggered on Quake 505157 damage by Blessed by the Earth 300695, AscensionPrimalistMountain.cpp:20-36). effectiveness_delta casts Quake 505157 at dummy in both phases (clearing 806068 via after_auras before treatment), learning 680415 between: caster run_speed_rate reads 1.04 without 680415 (control) and 1.06 after real learn (tolerance 0.001; excludes 1.04 unmodified and 1.08 doubled). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 680415 matches verbatim."
+    },
+    {
+      "spell": 680415,
+      "name": "Stonebound (Earth's Rage +50% melee haste: +3% -> +4%)",
+      "kind": "metric_delta",
+      "variant": "earths_rage_haste",
+      "label_suffix": "earths_rage_haste",
+      "quote": "Increases the effectiveness of Boon of the Turtle and Earth's Rage by $s1%.",
+      "learn": [
+        300695
+      ],
+      "trigger_spell": 505157,
+      "gate_spell": 680415,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "after_auras": [
+        [
+          806068,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2330.097,
+      "expected": 2307.692,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680415 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 8 (SPELLMOD_ALL_EFFECTS), EffectBasePoints[1] 49 + EffectDieSides[1] 1 = +50% ($s1%), EffectSpellClassMask[4] 0x4 matching Earth's Rage 806068 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE (BasePoints 2 + DieSides 1 = +3%; with +50%: int32(3 * 1.50) = +4%; triggered on Quake 505157 damage by Blessed by the Earth 300695, AscensionPrimalistMountain.cpp:20-36; Spell.dbc). Mountain King weapon set equips Hammer 2028 (2400 ms base speed): casts Quake 505157 at dummy in both phases (clearing 806068 via after_auras before treatment), learning 680415 between: main-hand attack_time_ms reads 2400 / 1.03 = 2330.097 ms without 680415 (control) and 2400 / 1.04 = 2307.692 ms after real learn (tolerance 2 ms; excludes 2330.10 unmodified, 2285.71 +5%, and 2264.15 doubled). Companion to earths_rage_speed (G-14/G-16). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 680415 matches verbatim."
     }
   ],
   "player_observations": [],
