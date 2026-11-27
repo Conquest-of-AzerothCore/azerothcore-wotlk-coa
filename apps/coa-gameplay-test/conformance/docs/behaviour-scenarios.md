@@ -783,7 +783,9 @@ refuse, such as stealth: `Spell::prepare` removes the `AURA_INTERRUPT_FLAG_CAST`
 `SPELL_ATTR1_ALLOW_WHILE_STEALTHED` ("Does not break stealth"). The caster sets `state_aura` on itself, casts
 `control_spell` on itself (`<spell> cast_state control` 0, `control_state` 0: the state is gone), sets the state
 again after the global cooldown and casts `spell` on itself (`allowed` 0, `kept` 1). A control spell with the
-attribute is refused at generation. Reading "Usable while stealthed" as "does not break stealth" is the attribute's
+attribute is refused at generation, and so is a tested `spell` that is `state_aura`, applies aura 16 or 36, or reaches
+either through a trigger-spell effect (64, 142): its `kept` reading would be 1 without keeping anything (mentor
+M-r6-6). Reading "Usable while stealthed" as "does not break stealth" is the attribute's
 meaning, not a refusal; a hostile cast leaves this form out (Ranger Precision Shot 572113 has the attribute and still
 ends Elude 801345 when it hits).
 
@@ -2305,6 +2307,8 @@ every module imports, names its kind and has a test file); its page is `docs/kin
 - [`cooldown_reset_rate`](kinds/cooldown_reset_rate.md): a talent's chance to reset a cooldown, from the
   clear-cooldown packets per trigger hit (ADR 0603)
 - [`corpse_per_raise`](kinds/corpse_per_raise.md): the corpses a periodic raise leaves, against the raises (ADR 0595)
+- [`counter_transform`](kinds/counter_transform.md): a spell replaced after the stated count of casts or critical
+  strikes, against a control without the talent, and cleared once cast (ADR 1341, provisional)
 - [`disease_copy`](kinds/disease_copy.md): a disease copied by a snapshot ability, its amount and duration kept against
   a fresh cast after a spell power raise (ADR 0622)
 - [`effectiveness_delta`](kinds/effectiveness_delta.md): an effect cast without and with the modifier that raises its
@@ -2334,6 +2338,9 @@ every module imports, names its kind and has a test file); its page is `docs/kin
   0384)
 - [`offensive_dispel_resist_rate`](kinds/offensive_dispel_resist_rate.md): survival rate of a positive Magic buff on the
   caster or a grouped ally under enemy dispels through `Aura::CalcDispelChance` (ADR 1294, provisional)
+- [`owned_spawn_pickup`](kinds/owned_spawn_pickup.md): an owned creature consumed by a grouped ally placed inside its
+  pickup radius and left alone by the same ally beyond it, with the pickup's heal or speed and duration (ADR 1340,
+  provisional)
 - [`parried_restore`](kinds/parried_restore.md): a restore of a percent of the missing health and Rage per
   parried swing, one swing per cycle at a set state (ADR 0801; judged window ADR 0850)
 - [`power_term_direction`](kinds/power_term_direction.md): the direction of a power term without a figure, from four

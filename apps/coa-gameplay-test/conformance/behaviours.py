@@ -5517,6 +5517,23 @@ class CastStateSpec:
 
 
 ALLOW_WHILE_STEALTHED_ATTRIBUTE_EX = 0x20
+STEALTH_STATE_AURAS = frozenset({16, 36})
+
+
+def own_state_source(records: Records, spell: int, state_aura: int, seen: frozenset = frozenset()) -> str | None:
+    if spell == state_aura:
+        return f'{spell} is {state_aura} itself'
+    for effect in range(3):
+        aura = records.field('Spell', spell, f'EffectApplyAuraName[{effect}]')
+        if aura in STEALTH_STATE_AURAS:
+            return f'{spell} effect {effect} applies aura {aura}'
+        triggered = records.field('Spell', spell, f'EffectTriggerSpell[{effect}]')
+        if (records.field('Spell', spell, f'Effect[{effect}]') in STAT_GAIN_TRIGGER_EFFECTS and triggered
+                and triggered not in seen):
+            found = own_state_source(records, triggered, state_aura, seen | {spell})
+            if found:
+                return f'{spell} effect {effect} triggers {triggered}: {found}'
+    return None
 
 
 def cast_state_label(spell: int, moment: str) -> str:
@@ -5535,6 +5552,10 @@ def cast_state_kept_scenario(class_file: dict, spec: CastStateSpec, records: Rec
     if records.field('Spell', spec.control_spell, 'AttributesEx') & ALLOW_WHILE_STEALTHED_ATTRIBUTE_EX:
         raise ValueError(f'{spec.spell} cast_state kept control {spec.control_spell} carries '
                          f'SPELL_ATTR1_ALLOW_WHILE_STEALTHED, so its cast cannot remove {spec.state_aura}')
+    own = own_state_source(records, spec.spell, spec.state_aura)
+    if own:
+        raise ValueError(f'{spec.spell} cast_state kept reads {spec.state_aura} after the spell\'s own cast, but '
+                         f'{own}, so the state would read present without being kept')
     labels = {moment: cast_state_label(spec.spell, moment)
               for moment in ('control', 'control_state', 'allowed', 'kept')}
     state = {'action': 'set_aura', 'actor': CASTER, 'spell': spec.state_aura, 'stacks': 1}

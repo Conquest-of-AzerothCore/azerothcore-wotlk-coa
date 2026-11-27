@@ -24,6 +24,9 @@ Falcon Scout 561395 (attribute, cast on the caster) keep it; all five casts read
   (cast 0, state 1). Four exact readings, the existing `behaviour_cast_condition` check.
 - A control spell carrying the attribute is refused at generation; `kept` and `blocked_result` together, or neither,
   are refused.
+- A tested spell that is the state aura, applies aura 16 (stealth) or 36 (shapeshift), or reaches either through a
+  trigger-spell effect (64, 142) is refused at generation: it would read `kept` 1 trivially (mentor M-r6-6 Minor).
+  Guise 520753, Adrenaline Rush 520578 and Falcon Scout 561395 pass this check.
 
 ## Consequences
 
