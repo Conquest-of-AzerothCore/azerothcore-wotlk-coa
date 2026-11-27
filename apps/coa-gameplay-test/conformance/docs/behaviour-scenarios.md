@@ -1972,9 +1972,10 @@ its auras (`set_aura` with `stacks` 0) right before setting them for every cast.
 without a duration 60 s once and never refreshes an existing one, so an aura such as Skirmish 802039 would otherwise
 vanish for one cast in every 17th cycle (Brutal Shot 570014 `skirmish_crit`, fix note N13). Other kinds refuse the field.
 
-An arm's observed spell with a `TargetAuraState` gets the DBC's own fixture once at the arm's start
-(`required_target_health_steps`: `set_health_pct` 15 and a 1000 ms wait for state 2, 30 for state 13, Frost Nova for
-the frozen state; ADR 1355, provisional), and the contract names it. Without it, Assault 503103 (TargetAuraState 2) was
+An observed spell with a `TargetAuraState` gets the DBC's own fixture once, at the start of the first arm that
+observes it, and never again (`required_target_health_steps`: `set_health_pct` 15 and a 1000 ms wait for state 2, 30
+for state 13, Frost Nova for the frozen state; the harness refuses a `set_health_pct` that raises health; arms needing
+different fixtures are refused; ADR 1355, provisional), and the contract names it. Without it, Assault 503103 (TargetAuraState 2) was
 refused 111 on every cast (Instinctual Combatant 707319 `assault_first`). `crit_rate` refuses `target_auras`: it set
 none before, so the field was silently ignored.
 

@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 
 from behaviours import behaviour_scenario
 from compare import Verdict, judge_behaviour
@@ -30,28 +31,30 @@ class CritRateTargetStateTests(unittest.TestCase):
         run.validate(scenario, run.SIMULATED_CLOCK)
         return scenario, expectations
 
-    def test_each_arm_first_brings_the_dummy_below_the_observed_spell_health_state(self):
+    def test_the_dummy_is_brought_below_the_observed_spell_health_state_once_before_the_first_arm(self):
         scenario, _ = self.built(ENTRY)
         steps = scenario['steps']
         assaults = [index for index, step in enumerate(steps)
                     if step['action'] == 'cast' and step['spell'] == ASSAULT]
         healths = health_steps(steps)
         self.assertEqual(len(assaults), 2 * TRIALS)
-        self.assertEqual(len(healths), 2)
+        self.assertEqual(len(healths), 1)
         self.assertLess(healths[0], assaults[0])
-        self.assertGreater(healths[1], assaults[TRIALS - 1])
-        self.assertLess(healths[1], assaults[TRIALS])
-        for index in healths:
-            self.assertEqual(steps[index + 1], {'action': 'wait', 'ms': 1000})
-        self.assertIn(f'the control arm first brings the dummy to the fixture of {ASSAULT}\'s own TargetAuraState 2 '
-                      f'once', scenario['contract'])
-        self.assertIn('the treatment arm first brings', scenario['contract'])
+        self.assertEqual(steps[healths[0] + 1], {'action': 'wait', 'ms': 1000})
+        self.assertIn(f'the dummy is brought to the fixture of {ASSAULT}\'s own TargetAuraState 2 once, at the start '
+                      f'of the control arm', scenario['contract'])
 
     def test_an_observed_spell_without_a_target_state_gets_no_health_step(self):
         scenario, _ = self.built(REFRESH_ENTRY)
         self.assertEqual(health_steps(scenario['steps']), [])
         self.assertFalse([step for step in scenario['steps'] if step['action'] == 'set_health_pct'])
         self.assertNotIn('TargetAuraState', scenario['contract'])
+
+    def test_arms_needing_different_fixtures_are_refused(self):
+        fixtures = [[HEALTH], [{**HEALTH, 'pct': 30}]]
+        with mock.patch('behaviours.required_target_health_steps', side_effect=fixtures):
+            with self.assertRaisesRegex(ValueError, 'different TargetAuraState fixtures'):
+                behaviour_scenario(load_fixture_class_file(23), ENTRY)
 
     def test_target_auras_are_refused(self):
         with self.assertRaises(ValueError):

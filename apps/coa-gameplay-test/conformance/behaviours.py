@@ -7706,6 +7706,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
     reads = {}
     arm_learned = tuple(dict.fromkeys((*spec.control.learn, *spec.treatment.learn)))
     knows = {}
+    held_state = []
     for name in HIT_RATIO_ARMS:
         arm = getattr(spec, name)
         marks = reads[name] = crit_rate_reads(spec, name)
@@ -7716,7 +7717,13 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                     measurement(marks[mark]['crits'], spec.caster, 'spell_damage_count', **fields, critical=True)]
 
         steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in arm.learn]
-        steps += required_target_health_steps(facts_of(records, observed[name]), spec.target)
+        state_steps = required_target_health_steps(facts_of(records, observed[name]), spec.target)
+        if state_steps and state_steps != held_state:
+            if held_state:
+                raise ValueError(f'{spec.spell} crit_rate arms observe spells with different TargetAuraState '
+                                 f'fixtures; set_health_pct cannot raise the dummy\'s health between arms')
+            steps += state_steps
+            held_state = state_steps
         for spell in arm_learned:
             label = knows.setdefault(name, {})[str(spell)] = crit_rate_knows_label(spec, name, spell)
             steps.append(measurement(label, CASTER, 'knows_spell', spell=spell))
@@ -7790,10 +7797,14 @@ def crit_rate_learn_contract(spec: HitRatioSpec, distance: float | None) -> str:
 
 
 def crit_rate_target_state_contract(records: Records, spec: HitRatioSpec, observed: dict[str, int]) -> str:
-    parts = [f'the {name} arm first brings the {spec.target} to the fixture of {spell}\'s own TargetAuraState '
-             f'{facts_of(records, spell).target_aura_state} once'
-             for name, spell in observed.items() if facts_of(records, spell).target_aura_state]
-    return '; ' + '; '.join(parts) if parts else ''
+    stated = next(((name, spell) for name, spell in observed.items() if facts_of(records, spell).target_aura_state),
+                  None)
+    if stated is None:
+        return ''
+    name, spell = stated
+    return (f'; the {spec.target} is brought to the fixture of {spell}\'s own TargetAuraState '
+            f'{facts_of(records, spell).target_aura_state} once, at the start of the {name} arm, and is not set again '
+            f'(set_health_pct cannot raise health)')
 
 
 def crit_rate_arm_contract(observed: dict[str, int], waits: dict[str, int], common: int,
