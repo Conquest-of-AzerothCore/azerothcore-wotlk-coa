@@ -10292,6 +10292,766 @@
         ]
       },
       "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 707850 learned: no poison on the dummy: expected mean ratio 1.0, so the bonus of the poisoned entry comes from the Poisoned state."
+    },
+    {
+      "spell": 803113,
+      "kind": "hit_ratio",
+      "effect": 1,
+      "observe_spell": 575836,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          803113
+        ]
+      },
+      "critical": false,
+      "trials": 30,
+      "parts": 3,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "cast_wait_ms": 5000,
+      "warmup": [
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721
+      ],
+      "warmup_power": 100,
+      "name": "Trueshot Lodge Training (bleed +25% with a polearm, Polearm set)",
+      "variant": "bleed_polearm",
+      "label_suffix": "bleed_polearm",
+      "quote": "While wielding a polearm, the damage of your bleed effects is increased by $s2%.",
+      "expected": 1.25,
+      "expected_source": "803113 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE every 10000 ms (EffectBasePoints 24/49 + 1 = 25, $s2) triggers 803854 (EquippedItemClass 2, EquippedItemSubClassMask 64 = polearm, DurationIndex 38 = 11000 ms, Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER EffectMiscValue 22 SPELLMOD_DOT, EffectSpellClassMask[1] 4096 and [2] 2147483776 = 2147483648 | 128, 128 = Serrated Shot SpellFamilyFlags[2]); the value of the periodic effect becomes the modifier. The periodic ticks of Serrated Shot 575836 (the bleed of Improved Serrated Shot 707888's entry) at the dummy 10 yd away without the passive (control) and with 803113 learned. Each arm first casts Skullpiercer eight times (warmup, not read) so more than 10000 ms pass after the learn and the 803854 trigger has fired before the first read. Polearm set 15811 (class file spell_weapon_sets 803113) with the bow 3027: expected mean ratio 1.25 (band 2 points)."
+    },
+    {
+      "spell": 803113,
+      "kind": "hit_ratio",
+      "effect": 1,
+      "observe_spell": 575836,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          803113
+        ]
+      },
+      "critical": false,
+      "trials": 30,
+      "parts": 3,
+      "dummy_distance": 10,
+      "cast_wait_ms": 5000,
+      "warmup": [
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721
+      ],
+      "warmup_power": 100,
+      "name": "Trueshot Lodge Training (no bleed bonus without a polearm, Daggers set)",
+      "variant": "bleed_daggers",
+      "label_suffix": "bleed_daggers",
+      "weapon_set": "Daggers",
+      "quote": "While wielding a polearm, the damage of your bleed effects is increased by $s2%.",
+      "expected": 1.0,
+      "expected_source": "803113 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE every 10000 ms (EffectBasePoints 24/49 + 1 = 25, $s2) triggers 803854 (EquippedItemClass 2, EquippedItemSubClassMask 64 = polearm, DurationIndex 38 = 11000 ms, Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER EffectMiscValue 22 SPELLMOD_DOT, EffectSpellClassMask[1] 4096 and [2] 2147483776 = 2147483648 | 128, 128 = Serrated Shot SpellFamilyFlags[2]); the value of the periodic effect becomes the modifier. The periodic ticks of Serrated Shot 575836 (the bleed of Improved Serrated Shot 707888's entry) at the dummy 10 yd away without the passive (control) and with 803113 learned. Each arm first casts Skullpiercer eight times (warmup, not read) so more than 10000 ms pass after the learn and the 803854 trigger has fired before the first read. Daggers set (weapon_set field, the control arm of the polearm clause: daggers and the bow, no polearm): expected mean ratio 1.0, the 803854 modifier needs a polearm. Pairs with bleed_polearm on the spell's own set. The Daggers arm refuses the passive's own periodic trigger 803854 (equipped item) every 10000 ms: the refusal is expected here and does not void the trial (prove-01: 21 x 803854 reason 27 per scenario, no other refusal)."
+    },
+    {
+      "spell": 803855,
+      "kind": "hit_ratio",
+      "effect": 1,
+      "observe_spell": 575836,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          803855
+        ]
+      },
+      "critical": false,
+      "trials": 30,
+      "parts": 3,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "cast_wait_ms": 5000,
+      "warmup": [
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721
+      ],
+      "warmup_power": 100,
+      "name": "Trueshot Lodge Training (bleed +50% with a polearm, Polearm set)",
+      "variant": "bleed_polearm",
+      "label_suffix": "bleed_polearm",
+      "quote": "While wielding a polearm, the damage of your bleed effects is increased by $s2%.",
+      "expected": 1.5,
+      "expected_source": "803855 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE every 10000 ms (EffectBasePoints 24/49 + 1 = 50, $s2) triggers 803854 (EquippedItemClass 2, EquippedItemSubClassMask 64 = polearm, DurationIndex 38 = 11000 ms, Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER EffectMiscValue 22 SPELLMOD_DOT, EffectSpellClassMask[1] 4096 and [2] 2147483776 = 2147483648 | 128, 128 = Serrated Shot SpellFamilyFlags[2]); the value of the periodic effect becomes the modifier. The periodic ticks of Serrated Shot 575836 (the bleed of Improved Serrated Shot 707888's entry) at the dummy 10 yd away without the passive (control) and with 803855 learned. Each arm first casts Skullpiercer eight times (warmup, not read) so more than 10000 ms pass after the learn and the 803854 trigger has fired before the first read. Polearm set 15811 (class file spell_weapon_sets 803855) with the bow 3027: expected mean ratio 1.5 (band 2 points)."
+    },
+    {
+      "spell": 803855,
+      "kind": "hit_ratio",
+      "effect": 1,
+      "observe_spell": 575836,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          803855
+        ]
+      },
+      "critical": false,
+      "trials": 30,
+      "parts": 3,
+      "dummy_distance": 10,
+      "cast_wait_ms": 5000,
+      "warmup": [
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721
+      ],
+      "warmup_power": 100,
+      "name": "Trueshot Lodge Training (no bleed bonus without a polearm, Daggers set)",
+      "variant": "bleed_daggers",
+      "label_suffix": "bleed_daggers",
+      "weapon_set": "Daggers",
+      "quote": "While wielding a polearm, the damage of your bleed effects is increased by $s2%.",
+      "expected": 1.0,
+      "expected_source": "803855 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE every 10000 ms (EffectBasePoints 24/49 + 1 = 50, $s2) triggers 803854 (EquippedItemClass 2, EquippedItemSubClassMask 64 = polearm, DurationIndex 38 = 11000 ms, Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER EffectMiscValue 22 SPELLMOD_DOT, EffectSpellClassMask[1] 4096 and [2] 2147483776 = 2147483648 | 128, 128 = Serrated Shot SpellFamilyFlags[2]); the value of the periodic effect becomes the modifier. The periodic ticks of Serrated Shot 575836 (the bleed of Improved Serrated Shot 707888's entry) at the dummy 10 yd away without the passive (control) and with 803855 learned. Each arm first casts Skullpiercer eight times (warmup, not read) so more than 10000 ms pass after the learn and the 803854 trigger has fired before the first read. Daggers set (weapon_set field, the control arm of the polearm clause: daggers and the bow, no polearm): expected mean ratio 1.0, the 803854 modifier needs a polearm. Pairs with bleed_polearm on the spell's own set. The Daggers arm refuses the passive's own periodic trigger 803854 (equipped item) every 10000 ms: the refusal is expected here and does not void the trial (prove-01: 21 x 803854 reason 27 per scenario, no other refusal)."
+    },
+    {
+      "spell": 501732,
+      "kind": "metric_delta",
+      "trigger_spell": 501732,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560962,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Wild Strike (dual wielding: one off-hand hit, Daggers set)",
+      "variant": "off_hand_dual",
+      "label_suffix": "off_hand_dual",
+      "quote": "If dual wielding, deals additional Weapon Damage with your off-hand weapon.",
+      "expected": 1,
+      "observe_source": "Wild Strike 501732 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 560962 Wild Strike (Off Hand): AttributesEx3 SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON, Effect[0] NORMALIZED_WEAPON_DMG (the off-hand weapon damage; ApplyWildStrikeOffHandContract sets its flat points to 0, AscensionRangerDamage.cpp:198-215). Count of 560962 hits on the dummy after one Wild Strike 501732 at the dummy. Reference character on the Daggers set (dagger 2534 in both hands, the spell's own default set): one off-hand hit.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 501732,
+      "kind": "metric_delta",
+      "trigger_spell": 501732,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560962,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Wild Strike (single weapon: no off-hand hit, Polearm set)",
+      "variant": "off_hand_polearm",
+      "label_suffix": "off_hand_polearm",
+      "weapon_set": "Polearm",
+      "quote": "If dual wielding, deals additional Weapon Damage with your off-hand weapon.",
+      "expected": 0,
+      "observe_source": "Wild Strike 501732 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 560962 Wild Strike (Off Hand): AttributesEx3 SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON, Effect[0] NORMALIZED_WEAPON_DMG (the off-hand weapon damage; ApplyWildStrikeOffHandContract sets its flat points to 0, AscensionRangerDamage.cpp:198-215). Count of 560962 hits on the dummy after one Wild Strike 501732 at the dummy. Control arm of the clause on the Polearm set (15811 two-handed, no off-hand): no off-hand hit. Pairs with off_hand_dual on the spell's own Daggers set.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (the first Skullpiercer after Instinct is critical)",
+      "kind": "crit_rate",
+      "variant": "skullpiercer_first",
+      "label_suffix": "skullpiercer_first",
+      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+      "expected": 100,
+      "observe_spell": 501721,
+      "control": {
+        "casts": [
+          801434
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707319
+        ],
+        "casts": [
+          801434
+        ]
+      },
+      "trials": 160,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "treatment_share": 100,
+      "observe_source": "707319 Effect[2] aura 42 PROC_TRIGGER_SPELL triggers Instinctual Combatant 520572 (DurationIndex 18 = 20000 ms, ProcCharges 3 set by ApplyRangerInstinctualCombatantContract, AscensionClassMechanics.cpp:675-700; Effect[1] aura 107 SPELLMOD_CRITICAL_CHANCE +100 on Skullpiercer (SpellFamilyFlags[1] 134217728) and Assault (32768)) when Instinct 801434 is cast. Every trial casts Instinct, then the listed Skullpiercers, then counts the observed cast: the first Skullpiercer after Instinct is critical. The reference character has no natural ranged critical chance, so the control arm (the same casts without 707319) reads the natural share.",
+      "effect": 2
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (the third Skullpiercer after Instinct is critical)",
+      "kind": "crit_rate",
+      "variant": "skullpiercer_third",
+      "label_suffix": "skullpiercer_third",
+      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+      "expected": 100,
+      "observe_spell": 501721,
+      "control": {
+        "casts": [
+          801434,
+          501721,
+          501721
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707319
+        ],
+        "casts": [
+          801434,
+          501721,
+          501721
+        ]
+      },
+      "trials": 160,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "treatment_share": 100,
+      "observe_source": "707319 Effect[2] aura 42 PROC_TRIGGER_SPELL triggers Instinctual Combatant 520572 (DurationIndex 18 = 20000 ms, ProcCharges 3 set by ApplyRangerInstinctualCombatantContract, AscensionClassMechanics.cpp:675-700; Effect[1] aura 107 SPELLMOD_CRITICAL_CHANCE +100 on Skullpiercer (SpellFamilyFlags[1] 134217728) and Assault (32768)) when Instinct 801434 is cast. Every trial casts Instinct, then the listed Skullpiercers, then counts the observed cast: the third Skullpiercer after Instinct is critical. The reference character has no natural ranged critical chance, so the control arm (the same casts without 707319) reads the natural share.",
+      "effect": 2
+    },
+    {
+      "spell": 804725,
+      "name": "Crippling Shot (mounting)",
+      "kind": "mount_block",
+      "quote": "and knocking them off their mounts, making them unable to mount again for $d.",
+      "mount_spell": 458,
+      "observe_source": "Crippling Shot 804725 Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY, MiscValue 21 (MECHANIC_MOUNT) on the enemy target. The unit holding 804725 is the caster of the entry (set by itself at the open-world outdoor site, as Crusader's Brand 300513): the mount cast is expected refused and to leave no mount, the same cast without the aura mounts (control), and the aura set on the mounted caster dismounts it. The mount cast is refused 146 SPELL_FAILED_DAMAGE_IMMUNE: Brown Horse 458 has Mechanic 21 and is self-cast, and Spell::CheckCast returns 146 for a self-cast spell whose Mechanic the caster is immune to (Spell.cpp:6288-6293); status3 list B prove-03 read 146.",
+      "blocked_result": 146
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (Skullpiercer costs 10% less for a party member in range)",
+      "kind": "metric_delta",
+      "variant": "cost_ally",
+      "label_suffix": "cost_ally",
+      "quote": "Emanate an aura for $d that reduces the resource costs of spells by $s1% for party",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501721
+      },
+      "before_expected": 30,
+      "expected": 27,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Horn of Perseverance 800088 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, EffectMiscValue 127 (all schools), EffectBasePoints -11 + 1 = -10% ($s1), EffectApplyAuraName on SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) with TargetA 56 TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 12 = 100 yd. Skullpiercer 501721 ManaCost 30 (PowerType 2 Focus): the cost the harness reads with the grouped ally's own auras (SpellInfo::CalcPowerCost, CoAGameplayTest.cpp:3925-3930) before the Horn (30) and 1500 ms after the caster casts it (27 = 30 x 0.9)."
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (Skullpiercer costs 10% less for the caster)",
+      "kind": "metric_delta",
+      "variant": "cost_caster",
+      "label_suffix": "cost_caster",
+      "quote": "Emanate an aura for $d that reduces the resource costs of spells by $s1% for party",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501721
+      },
+      "before_expected": 30,
+      "expected": 27,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Horn of Perseverance 800088 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, EffectMiscValue 127 (all schools), EffectBasePoints -11 + 1 = -10% ($s1), EffectApplyAuraName on SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) with TargetA 56 TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 12 = 100 yd. Skullpiercer 501721 ManaCost 30: the caster's cost before the Horn (30) and 1500 ms after the cast (27)."
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (lone ally at 95 yd holds the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_95",
+      "label_suffix": "radius_95",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 95,
+            "expected": 95,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 95 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 95
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 95 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (lone ally at 105 yd does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_105",
+      "label_suffix": "radius_105",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 105,
+            "expected": 105,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 105 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 105
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 105 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (lone ally at 110 yd does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_110",
+      "label_suffix": "radius_110",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 110,
+            "expected": 110,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 110 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 110
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 110 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (lone ally at 125 yd does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_125",
+      "label_suffix": "radius_125",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 125,
+            "expected": 125,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 125 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 125
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 125 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (lone ally at 150 yd does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_150",
+      "label_suffix": "radius_150",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 150,
+            "expected": 150,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: the ally stands at 150 yd from the caster (dz 0)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 150
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: the aura reaches party members within $a1 = 100 yd (800088 Effect[0] 35 APPLY_AREA_AURA_PARTY, EffectRadiusIndex 12, SpellRadius 12 = 100.0 min and max, set 4e4ed9ba). Lone grouped ally at 150 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast. "
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (raid member in subgroup 2 at 95 yd holds the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_raid_95",
+      "label_suffix": "radius_raid_95",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Horn of Perseverance 800088 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID: SpellInfo.cpp:273 (TARGET_CHECK_RAID) and Spell.cpp:1396-1425 (SelectImplicitAreaTargets adds every raid member within the radius as a unit target, AddUnitTarget); no script filter is registered for 800088 (src/server/coa has no 800088 handler, grep)",
+        "arms": [
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 95,
+            "expected": 95,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: ally5 stands at 95 yd from the caster (dz 0)",
+            "reach_source": "Horn of Perseverance 800088 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID: SpellInfo.cpp:273 (TARGET_CHECK_RAID) and Spell.cpp:1396-1425 (SelectImplicitAreaTargets adds every raid member within the radius as a unit target, AddUnitTarget); no script filter is registered for 800088 (src/server/coa has no 800088 handler, grep)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally5": 95
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: party and raid members within $a1 = 100 yd. 800088 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) with TargetA 56 TARGET_UNIT_CASTER_AREA_RAID (SpellInfo.cpp:273, TARGET_CHECK_RAID), so Spell::SelectImplicitAreaTargets (Spell.cpp:1396-1425) selects raid members within the radius (EffectRadiusIndex 12 = 100 yd) whatever their subgroup and each receives the aura. ally5 stands in raid subgroup 2 (the first four allies fill the caster's party); it is 95 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast."
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (raid member in subgroup 2 at 110 yd does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "radius_raid_110",
+      "label_suffix": "radius_raid_110",
+      "quote": "and raid members within $a1 yds.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Horn of Perseverance 800088 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID: SpellInfo.cpp:273 (TARGET_CHECK_RAID) and Spell.cpp:1396-1425 (SelectImplicitAreaTargets adds every raid member within the radius as a unit target, AddUnitTarget); no script filter is registered for 800088 (src/server/coa has no 800088 handler, grep)",
+        "arms": [
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 110,
+            "expected": 110,
+            "tolerance": 0.2,
+            "precondition": true,
+            "source": "Precondition: ally5 stands at 110 yd from the caster (dz 0)",
+            "reach_source": "Horn of Perseverance 800088 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID: SpellInfo.cpp:273 (TARGET_CHECK_RAID) and Spell.cpp:1396-1425 (SelectImplicitAreaTargets adds every raid member within the radius as a unit target, AddUnitTarget); no script filter is registered for 800088 (src/server/coa has no 800088 handler, grep)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally5": 110
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip: party and raid members within $a1 = 100 yd. 800088 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_PARTY (35) with TargetA 56 TARGET_UNIT_CASTER_AREA_RAID (SpellInfo.cpp:273, TARGET_CHECK_RAID), so Spell::SelectImplicitAreaTargets (Spell.cpp:1396-1425) selects raid members within the radius (EffectRadiusIndex 12 = 100 yd) whatever their subgroup and each receives the aura. ally5 stands in raid subgroup 2 (the first four allies fill the caster's party); it is 110 yd from the caster (dz 0, distance_2d precondition) 1500 ms after the cast."
+    },
+    {
+      "spell": 707319,
+      "kind": "metric_delta",
+      "trigger_spell": 801434,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 520572
+      },
+      "before_expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "effect": 2,
+      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+      "name": "Instinctual Combatant (three charges of the guarantee after Instinct)",
+      "variant": "charges_after_instinct",
+      "label_suffix": "charges_after_instinct",
+      "expected": 3,
+      "observe_source": "Instinctual Combatant 707319 Effect[2] aura 42 triggers 520572 (ProcCharges 3, set by ApplyRangerInstinctualCombatantContract, AscensionClassMechanics.cpp:675-700) when Instinct 801434 is cast; the charges of 520572 on the caster are read with aura_charges (0 when the aura is absent) after Instinct and after n Skullpiercers 501721 cast at the dummy 1700 ms apart (after_trigger_casts); prove-02 and prove-03 read 3 after Instinct and no aura after three Skullpiercers."
+    },
+    {
+      "spell": 707319,
+      "kind": "metric_delta",
+      "trigger_spell": 801434,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 520572
+      },
+      "before_expected": 0,
+      "wait_ms": 1700,
+      "expire_ms": 500,
+      "effect": 2,
+      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+      "name": "Instinctual Combatant (one charge left after 2 Skullpiercers)",
+      "variant": "charges_after_two",
+      "label_suffix": "charges_after_two",
+      "expected": 1,
+      "learn": [
+        501721
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501721,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 501721,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "Instinctual Combatant 707319 Effect[2] aura 42 triggers 520572 (ProcCharges 3, set by ApplyRangerInstinctualCombatantContract, AscensionClassMechanics.cpp:675-700) when Instinct 801434 is cast; the charges of 520572 on the caster are read with aura_charges (0 when the aura is absent) after Instinct and after n Skullpiercers 501721 cast at the dummy 1700 ms apart (after_trigger_casts); prove-02 and prove-03 read 3 after Instinct and no aura after three Skullpiercers."
+    },
+    {
+      "spell": 707319,
+      "kind": "metric_delta",
+      "trigger_spell": 801434,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 520572
+      },
+      "before_expected": 0,
+      "wait_ms": 1700,
+      "expire_ms": 500,
+      "effect": 2,
+      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+      "name": "Instinctual Combatant (no charge left after 3 Skullpiercers)",
+      "variant": "charges_after_three",
+      "label_suffix": "charges_after_three",
+      "expected": 0,
+      "learn": [
+        501721
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501721,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 501721,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 501721,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "Instinctual Combatant 707319 Effect[2] aura 42 triggers 520572 (ProcCharges 3, set by ApplyRangerInstinctualCombatantContract, AscensionClassMechanics.cpp:675-700) when Instinct 801434 is cast; the charges of 520572 on the caster are read with aura_charges (0 when the aura is absent) after Instinct and after n Skullpiercers 501721 cast at the dummy 1700 ms apart (after_trigger_casts); prove-02 and prove-03 read 3 after Instinct and no aura after three Skullpiercers."
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (the aura lasts 30 s: held at 28.6 s, gone by 31.6 s)",
+      "kind": "metric_delta",
+      "variant": "duration_held",
+      "label_suffix": "duration_held",
+      "quote": "Emanate an aura for $d that reduces the resource costs of spells by $s1% for party",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 28600,
+      "expiry_wait_ms": 3000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          28500,
+          29000
+        ],
+        "expired": [
+          31500,
+          32500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "800088 DurationIndex 9 = 30000 ms ($d, SpellDuration.dbc); Effect[0] aura 72 and Effect[2] aura 24 live on the caster's own aura 800088. One real cast: the aura is on the caster when read 28500 to 29000 ms after the cast (game time) and gone when read 31500 to 32500 ms after it, the 30000 ms +-5% (G-19) window. Control (before): no cast, absent."
     }
   ],
   "player_observations": [],
