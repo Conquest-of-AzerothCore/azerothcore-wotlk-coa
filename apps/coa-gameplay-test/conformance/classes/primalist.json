@@ -27236,7 +27236,7 @@
           "quote": "Cannot be cast when in combat."
         }
       ],
-      "observe_source": "Return to Life 803610 (Spell.dbc): Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, BasePoints 819 + DieSides 1 = 820 health ($s1), EffectMiscValue[0] = 1030 mana ($q1); Attributes 268435456 = SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (0x10000000), refused in combat by Spell::CheckCast (Spell.cpp:5942-5943) with SPELL_FAILED_AFFECTING_COMBAT (1); cast time 10000 ms, ManaCostPercentage 60. Out-of-combat arm completes the 10 s cast, ally accepts CMSG_RESURRECT_RESPONSE (after unoffered accept control stays dead) and revives with exact 820 health and 1030 mana; in-combat arm engages dummy via instant Seismic Tremor 681114 (12% base mana, 24 s DoT), confirms combat 1, and verifies cast_failure 1 and alive 0. Reference search 2026-11-27: coa-history 803610 has 1 cast start / 1 resurrect in 1 log; coabuildhub lists 801794 (R1) verbatim; sidekick lists Return to Life. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+      "observe_source": "Return to Life 803610 (Spell.dbc): Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, BasePoints 819 + DieSides 1 = 820 health ($s1), EffectMiscValue[0] = 1030 mana ($q1); Attributes 268435456 = SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (0x10000000), refused in combat by Spell::CheckCast (Spell.cpp:5954-5955) with SPELL_FAILED_AFFECTING_COMBAT (1); cast time 10000 ms, ManaCostPercentage 60. Out-of-combat arm completes the 10 s cast, ally accepts CMSG_RESURRECT_RESPONSE (after unoffered accept control stays dead) and revives with exact 820 health and 1030 mana; in-combat arm engages dummy via instant Seismic Tremor 681114 (12% base mana, 24 s DoT), confirms combat 1, and verifies cast_failure 1 and alive 0. Reference search 2026-11-27: coa-history 803610 has 1 cast start / 1 resurrect in 1 log; coabuildhub lists 801794 (R1) verbatim; sidekick lists Return to Life. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
     },
     {
       "spell": 680446,
@@ -27472,7 +27472,7 @@
           }
         ]
       },
-      "observe_source": "500692 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL (amplitude 500 ms) triggers 500693 (SchoolMask 1 Physical, DmgClass 2 MELEE, Effect[0] BasePoints 0 + DieSides 1 = 1, RealPointsPerLevel 0, radius 4 yd; rev_20260917_73_primalist_boulder_dash_coefficients.sql sets spell_bonus_data direct_bonus=1.0, ap_bonus=0.5). Anti-crit: Blessed Resilience 33143 (-1000% attacker weapon+spell crit) on dummy (never 984954, whose e0 grants +101% weapon crit on DmgClass MELEE). At level-60 reference stats (AP 126, SP 0), raw = 1 + 0 + 126*0.5 = 64; after Primalist class tuning 887019 (-15%, 0.85x) and dummy 36 armor (528..562 -> 0.9073..0.9124 kept): 64 * 0.85 * [0.9073, 0.9124] = [49.4, 49.6] (expected 50, tol 3 -> [47, 53]). Reference search 2026-11-27: see no_attack."
+      "observe_source": "500692 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL (amplitude 500 ms) triggers 500693 (SchoolMask 1 Physical, DmgClass 2 MELEE, Effect[0] BasePoints 0 + DieSides 1 = 1, RealPointsPerLevel 0, radius 4 yd; rev_20260917_73_primalist_boulder_dash_coefficients.sql sets spell_bonus_data direct_bonus=1.0, ap_bonus=0.5). Anti-crit: Blessed Resilience 33143 (-1000% attacker weapon+spell crit) on dummy (never 984954, whose e0 grants +101% weapon crit on DmgClass MELEE). At level-60 reference stats (AP 126, SP 0), raw = 1 + 0 + 126*0.5 = 64; after Primalist class tuning 887019 (-15%, 0.85x) and dummy 36 armor (fixed 528 -> 528/(528+5500) = 0.912409x kept): 64 * 0.85 * 0.912409 = 49.64 (expected 50, tol 3 -> [47, 53]). Reference search 2026-11-27: see no_attack."
     },
     {
       "spell": 500692,
@@ -27540,7 +27540,7 @@
           }
         ]
       },
-      "observe_source": "Same as damage_base with +2000 AP (total AP 2126, SP 0; spell_bonus_data ap_bonus=0.5). Raw = 1 + 2126*0.5 = 1064; after 887019 (0.85x) and dummy armor (0.9073..0.9124): 1064 * 0.85 * [0.9073, 0.9124] = [820.6, 825.2] (expected 823, tol 8 -> [815, 831], excluding 0x AP ~50 and 2x AP ~1596). Anti-crit: 33143 on dummy. Reference search 2026-11-27: see no_attack."
+      "observe_source": "Same as damage_base with +2000 AP (total AP 2126, SP 0; spell_bonus_data ap_bonus=0.5). Raw = 1 + 2126*0.5 = 1064; after 887019 (0.85x) and dummy 36 armor (fixed 528 -> 0.912409x kept): 1064 * 0.85 * 0.912409 = 825.18 (expected 823, tol 8 -> [815, 831], excluding 0x AP ~50 and 2x AP ~1596). Anti-crit: 33143 on dummy. Reference search 2026-11-27: see no_attack."
     },
     {
       "spell": 500692,
@@ -27613,7 +27613,7 @@
           }
         ]
       },
-      "observe_source": "Tooltip promises +$SP*1 on Physical spell 500693 (rev_20260917_73_primalist_boulder_dash_coefficients.sql direct_bonus=1.0). Under real Magic SP aura 1175473 (+861 Magic SP, MiscValue 126) and AP 126, tooltip raw = 1 + 63 + 861 = 925; after 887019 (0.85x) and dummy armor (0.9073..0.9124): [713.4, 717.4] (expected 715, tol 8 -> [707, 723]). Expected SERVER DEFECT ALERT: 500693 has SchoolMask 1 Physical and DmgClass 2 MELEE, and Unit.cpp:9907-9919 only remaps Physical->Nature SP for DmgClass MAGIC + a hardcoded list that omits 500693, so real Magic SP contributes 0 (~50 measured). Anti-crit: 33143 on dummy. Reference search 2026-11-27: see no_attack."
+      "observe_source": "Tooltip promises +$SP*1 on Physical spell 500693 (rev_20260917_73_primalist_boulder_dash_coefficients.sql direct_bonus=1.0). Under real Magic SP aura 1175473 (+861 Magic SP, MiscValue 126) and AP 126, tooltip raw = 1 + 63 + 861 = 925; after 887019 (0.85x) and dummy 36 armor (fixed 528 -> 0.912409x kept): 925 * 0.85 * 0.912409 = 717.35 (expected 715, tol 8 -> [707, 723]). Expected SERVER DEFECT ALERT: 500693 has SchoolMask 1 Physical and DmgClass 2 MELEE, and Unit.cpp:9907-9919 only remaps Physical->Nature SP for DmgClass MAGIC + a hardcoded list that omits 500693, so real Magic SP contributes 0 (~50 measured). Anti-crit: 33143 on dummy. Reference search 2026-11-27: see no_attack."
     },
     {
       "spell": 500692,
@@ -28135,7 +28135,7 @@
           }
         ]
       },
-      "observe_source": "$807120s2 = -80% (Spell.dbc 807120 Effect[1] aura 107 SPELLMOD_EFFECT2? BasePoints -81 + DieSides 1 = -80 modifying 706148 E0 aura 108 SPELLMOD_COOLDOWN on Seismic SpellFamilyFlags[0] 16|64; AscensionPrimalistGroveTender.cpp:21-25 adds bit 64). Seismic Spike 804433 has 8000 ms CD (GCD 1250 ms); 80% reduction yields 1600 ms (+/-10% = [1440, 1760] ms). Standing inside Bramblepatch (807120 == 1), recasting 804433 at 1750 ms fails with SPELL_FAILED_NOT_READY (67) without 706148 and succeeds (0) with 706148 (excluding CD >= 1760 ms = +10%). Reference search 2026-11-27: coa-history 0 events (passive); bindmysoul 31-84-7-6b and coabuildhub match verbatim; sidekick lists Grove Tender. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+      "observe_source": "$807120s2 = -80% (Spell.dbc 807120 Effect[1] aura 107 SPELLMOD_EFFECT1 (EffectMiscValue 3, SpellDefines.h:79) BasePoints -81 + DieSides 1 = -80 modifying 706148 E0 aura 108 SPELLMOD_COOLDOWN on Seismic SpellFamilyFlags[0] 16|64; AscensionPrimalistGroveTender.cpp:21-25 adds bit 64). Seismic Spike 804433 has 8000 ms CD (GCD 1250 ms); 80% reduction yields 1600 ms (+/-10% = [1440, 1760] ms). Standing inside Bramblepatch (807120 == 1), recasting 804433 at 1750 ms fails with SPELL_FAILED_NOT_READY (67) without 706148 and succeeds (0) with 706148 (excluding CD >= 1760 ms = +10%). Reference search 2026-11-27: coa-history 0 events (passive); bindmysoul 31-84-7-6b and coabuildhub match verbatim; sidekick lists Grove Tender. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
     },
     {
       "spell": 706148,
@@ -28453,14 +28453,14 @@
       "fields": {
         "opcode": 239
       },
-      "before_expected": 1,
-      "expected": 1,
+      "before_expected": 2,
+      "expected": 2,
       "expected_gain": 0,
       "tolerance": 0,
       "wait_ms": 400,
       "expire_ms": 3000,
       "void_on_cast_failure": true,
-      "observe_source": "AscensionPrimalistBramblepatch.cpp:31-36 rewrites 807120 Effect[0] to SPELL_AURA_EFFECT_IMMUNITY MiscValue 144 = SPELL_EFFECT_KNOCK_BACK_DEST. Area spell 807010 (Effect[1]=144 KNOCK_BACK_DEST, Radius 15 yd, SpellVisual 18370; expire_ms 3000 clears its 2000 ms E0 silence before treatment) sends SMSG_MOVE_KNOCK_BACK (opcode 239) in control (1) and zero additional times while ally is inside Bramblepatch (1 -> 1, expected_gain 0). Reference search 2026-11-27: see duration."
+      "observe_source": "AscensionPrimalistBramblepatch.cpp:31-36 rewrites 807120 Effect[0] to SPELL_AURA_EFFECT_IMMUNITY MiscValue 144 = SPELL_EFFECT_KNOCK_BACK_DEST. Area spell 807010 (Effect[1]=144 KNOCK_BACK_DEST, Radius 15 yd, TARGET_UNIT_SRC_AREA_ENEMY, SpellVisual 18370; expire_ms 3000 clears its 2000 ms E0 silence before treatment) hits ally (at 0 yd) on both striker casts in control (2 SMSG_MOVE_KNOCK_BACK opcode 239 packets) and zero additional times while ally is inside Bramblepatch (2 -> 2, expected_gain 0). Reference search 2026-11-27: see duration."
     },
     {
       "spell": 806415,
@@ -28805,7 +28805,7 @@
       "wait_ms": 50,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Physical companion to immune_damage_magic (805867 E2 SCHOOL_IMMUNITY MiscValue 127 includes bit 1 Physical). Striker with phase 1|2 aura 51852 casts 1000 Physical spell 92559 (DmgClass 0) at ally (10000/10000 HP, anti-crit 33143): SPELL_GO lands in both phases, ally (armor 114 -> 2.3% reduction -> 977 dmg) drops to 9023 HP in control and takes 0 damage (health 10000) under Dreamslip. Reference search 2026-11-27: see duration."
+      "observe_source": "Physical companion to immune_damage_magic (805867 E2 SCHOOL_IMMUNITY MiscValue 127 includes bit 1 Physical). Striker with phase 1|2 aura 51852 casts 1000 Physical spell 92559 (DmgClass 0) at ally (10000/10000 HP, anti-crit 33143): SPELL_GO lands in both phases, ally (armor 114, 114/(114+5500)=2.03% -> 980 dmg theoretical, measured 977 dmg / 9023 HP) drops to 9023 HP in control and takes 0 damage (health 10000) under Dreamslip. Reference search 2026-11-27: see duration."
     },
     {
       "spell": 805867,
@@ -28916,7 +28916,7 @@
       "wait_ms": 17500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Rapid Regeneration 804315 Effect[1] SPELL_EFFECT_ENERGIZE_PCT BasePoints 1 + DieSides 1 = 2% max mana per 500 ms tick over 15000 ms (30 ticks = 60% max mana). With ally mana set to 0 and regeneration off, timed no-cast control reads power/max_power = 0.0; after Dreamslip completes, reads 0.60 (tol 0.02 covers integer truncation over 30 ticks and excludes 0x and 2x). Reference search 2026-11-27: see duration."
+      "observe_source": "Rapid Regeneration 804315 Effect[1] SPELL_EFFECT_ENERGIZE_PCT BasePoints 1 + DieSides 1 = 2% max mana per 500 ms tick over 15000 ms (30 ticks = 60% max mana). With ally mana set to 0 and regeneration off, timed no-cast control reads power/max_power = 0.0; after Dreamslip completes, reads 30 * floor(2489 * 0.02) / 2489 = 1470 / 2489 = 0.5906 (tol 0.005 covers integer truncation over 30 ticks and excludes 0x and 2x). Reference search 2026-11-27: see duration."
     },
     {
       "spell": 805867,
@@ -29112,7 +29112,7 @@
       "tolerance": 0,
       "wait_ms": 2500,
       "expire_ms": 17000,
-      "observe_source": "Spell.dbc 805867 AttributesEx 525312 includes SPELL_ATTR1_EXCLUDE_CASTER (0x80000), refusing self-cast in Spell::CheckCast with SPELL_FAILED_BAD_TARGETS (12). Control casts 805867 on grouped ally (cast_failure 0, ally aura 1); after 16000 ms expiry, treatment casts 805867 on ally then attempts self-cast on caster 2500 ms later (cast_failure 12, caster aura 0). Reference search 2026-11-27: see duration."
+      "observe_source": "Spell.dbc 805867 AttributesEx 525312 includes SPELL_ATTR1_EXCLUDE_CASTER (0x80000), refusing self-cast in Spell::CheckCast with SPELL_FAILED_BAD_TARGETS (12). Control casts 805867 on grouped ally (cast_failure 0, ally aura 1); after 17000 ms expiry, treatment casts 805867 on ally then attempts self-cast on caster 2500 ms later (cast_failure 12, caster aura 0). Reference search 2026-11-27: see duration."
     },
     {
       "spell": 803980,
@@ -29159,7 +29159,7 @@
       "tolerance": 0,
       "wait_ms": 200,
       "expire_ms": 12000,
-      "observe_source": "aura_ascension_wildheart::Reduce (AscensionPrimalistWildheart.cpp:78-99) reduces remaining cooldown of each non-damaging spell (excluding self) by floor(rem * 5 / 100) every 1500 ms for 15000 ms with AttributesEx5=512 SPELL_ATTR5_START_PERIODIC_AT_APPLY (11 ticks at t=0..15000 ms). Therazane's Rage 503736 (30000 ms CD, 0 cost, instant, non-damaging) cast 1000 ms before 803980 starts at 29000 ms rem; 11 compound 5% cuts leave 5063 ms at t=15000 -> ready at 20063 ms after 803980 cast (vs 20733 ms at 4.5% = -10%, 19434 ms at 5.5% = +10%, 29000 ms at 0%). Recasting 503736 at 20450 ms fails (67) in control without 803980 and succeeds (0) with 803980 (excluding -10% = 4.5%). Reference search 2026-11-27: coa-history 803980 has 9 casts / 9 applies across 3 logs; bindmysoul 31-87-6-9 and coabuildhub match verbatim; sidekick lists Wildheart. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
+      "observe_source": "aura_ascension_wildheart::Reduce (AscensionPrimalistWildheart.cpp:78-99) reduces remaining cooldown of each non-damaging spell (excluding self) by floor(rem * 5 / 100) every 1500 ms for 15000 ms with AttributesEx5=512 SPELL_ATTR5_EXTRA_INITIAL_PERIOD (SpellAuraEffects.cpp:7458-7461) (11 ticks at t=0..15000 ms). Therazane's Rage 503736 (30000 ms CD, 0 cost, instant, non-damaging) cast 1000 ms before 803980 starts at 29000 ms rem; 11 compound 5% cuts leave 5063 ms at t=15000 -> ready at 20063 ms after 803980 cast (vs 20733 ms at 4.5% = -10%, 19434 ms at 5.5% = +10%, 29000 ms at 0%). Recasting 503736 at 20450 ms fails (67) in control without 803980 and succeeds (0) with 803980 (excluding -10% = 4.5%). Reference search 2026-11-27: coa-history 803980 has 9 casts / 9 applies across 3 logs; bindmysoul 31-87-6-9 and coabuildhub match verbatim; sidekick lists Wildheart. Installed /srv/coa/server-data/dbc/Spell.dbc governs."
     },
     {
       "spell": 803980,
@@ -29206,7 +29206,25 @@
       "tolerance": 0,
       "wait_ms": 200,
       "expire_ms": 12000,
-      "observe_source": "Lower bound companion to cd_open_after: at 19700 ms after 803980 cast (> 19434 ms = +10% = 5.5%/tick, < 20063 ms true ready time), 503736 is still on cooldown (SPELL_FAILED_NOT_READY = 67) in both phases, excluding >= 5.5%/tick (+10%) or 10%/tick (2x). Reference search 2026-11-27: see cd_open_after."
+      "observe_source": "Lower bound companion to cd_open_after: at 19700 ms after 803980 cast (> 19434 ms = +10% = 5.5%/tick, < 20063 ms true ready time), 503736 is still on cooldown (SPELL_FAILED_NOT_READY = 67) in both phases, excluding >= 5.5%/tick (+10%) or 10%/tick (2x). Companion ally_arm asserts caster.spell_cast_count(803980) 0 -> 1 (tol 0) so a refused 803980 cast cannot silently pass 67 -> 67. Reference search 2026-11-27: see cd_open_after.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 803980
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "positive witness that Wildheart 803980 actually cast in treatment (0 before, 1 after)"
+          }
+        ]
+      }
     },
     {
       "spell": 803980,
@@ -29253,7 +29271,25 @@
       "tolerance": 0,
       "wait_ms": 200,
       "expire_ms": 5000,
-      "observe_source": "Non-damaging filter control (DealsDamage in AscensionPrimalistWildheart.cpp:23-66,88): Eruption 802335 (30000 ms CD, periodic trigger -> 803140 Firestorm damage) cast 1500 ms before 803980 would be ready at ~20600 ms if cut, but remains locked at 26500 ms after 803980 (28000 ms < 30000 ms; cast_failure 67 -> 67). Reference search 2026-11-27: see cd_open_after."
+      "observe_source": "Non-damaging filter control (DealsDamage in AscensionPrimalistWildheart.cpp:23-66,88): Eruption 802335 (30000 ms CD, periodic trigger -> 803140 Firestorm damage) cast 1500 ms before 803980 would be ready at 19780 ms after 803980 (11 ticks of 5%) if cut, but remains locked at 26500 ms after 803980 (28000 ms < 30000 ms; cast_failure 67 -> 67). Companion ally_arm asserts caster.spell_cast_count(803980) 0 -> 1 (tol 0) so a refused 803980 cast cannot silently pass 67 -> 67. Reference search 2026-11-27: see cd_open_after.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 803980
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "positive witness that Wildheart 803980 actually cast in treatment (0 before, 1 after)"
+          }
+        ]
+      }
     },
     {
       "spell": 803980,
@@ -29286,7 +29322,7 @@
       "tolerance": 0,
       "wait_ms": 200,
       "expire_ms": 500,
-      "observe_source": "Self-exclusion control ('all other', id != Wildheart at AscensionPrimalistWildheart.cpp:87): Wildheart 803980 has a 300000 ms CD. If Wildheart reduced its own CD by 5% over 10 ticks, remaining CD would drop to ~181000 ms (ready well before 250000 ms); excluding self keeps 803980 locked at 250000 ms (cast_failure 67, accelerated clock). Reference search 2026-11-27: see cd_open_after."
+      "observe_source": "Self-exclusion control ('all other', id != Wildheart at AscensionPrimalistWildheart.cpp:87): Wildheart 803980 has a 300000 ms CD. If Wildheart reduced its own CD by 5% over 11 ticks (AttributesEx5=512 SPELL_ATTR5_EXTRA_INITIAL_PERIOD), ready time would drop to 174207 ms (ready well before 250000 ms); excluding self keeps 803980 locked at 250000 ms (cast_failure 67, accelerated clock). Reference search 2026-11-27: see cd_open_after."
     },
     {
       "spell": 803980,
@@ -29360,7 +29396,7 @@
           }
         ]
       },
-      "observe_source": "$s2 = 5% (Spell.dbc 803980 E1 BasePoints 4 + DieSides 1 = 5; spell_linked_spell triggers 810040 immediately on cast; spell_ascension_wildheart_recovery at AscensionPrimalistWildheart.cpp:134-145 computes floor((max - current) * 5 / 100); :126 sets SPELL_ATTR2_CANT_CRIT on 810040). At 5000/20000 HP (15000 missing), restores exact 750 health (spell_heal_total 750, health 5000 -> 5750, count 1). Reference search 2026-11-27: see cd_open_after."
+      "observe_source": "$s2 = 5% (Spell.dbc 803980 E1 BasePoints 4 + DieSides 1 = 5; AttributesEx5=512 SPELL_ATTR5_EXTRA_INITIAL_PERIOD (SpellAuraEffects.cpp:7458-7461) fires an initial t=0 tick of 810040 on apply; spell_ascension_wildheart_recovery at AscensionPrimalistWildheart.cpp:134-145 computes floor((max - current) * 5 / 100); :126 sets SPELL_ATTR2_CANT_CRIT on 810040). At 5000/20000 HP (15000 missing), restores exact 750 health (spell_heal_total 750, health 5000 -> 5750, count 1). Reference search 2026-11-27: see cd_open_after."
     },
     {
       "spell": 803980,
@@ -29457,7 +29493,7 @@
           }
         ]
       },
-      "observe_source": "$t2 = 3000 ms (Spell.dbc 803980 EffectAmplitude[1] = 3000 ms over 15000 ms duration, plus 1 instant cast via spell_linked_spell -> 6 total 810040 heals separated by 3000 ms). Measured event_interval_median_ms expected 3000, tol 150 -> [2850, 3150] ms, excluding +/-10% [2700, 3300] ms. Reference search 2026-11-27: see cd_open_after."
+      "observe_source": "$t2 = 3000 ms (Spell.dbc 803980 EffectAmplitude[1] = 3000 ms over 15000 ms duration, plus initial t=0 tick via AttributesEx5=512 SPELL_ATTR5_EXTRA_INITIAL_PERIOD (SpellAuraEffects.cpp:7458-7461) -> 6 total 810040 heals separated by 3000 ms). Measured event_interval_median_ms expected 3000, tol 150 -> [2850, 3150] ms, excluding +/-10% [2700, 3300] ms. Reference search 2026-11-27: see cd_open_after."
     },
     {
       "spell": 803980,
@@ -29483,7 +29519,7 @@
       "wait_ms": 200,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "810040 Effect[1] restores floor((max_mana - current_mana) * 5 / 100) (AscensionPrimalistWildheart.cpp:140-144). 803980 costs 100 + floor(15% * 1268) = 290 mana; starting at 1000 mana leaves 710 mana out of 2488 max mana -> 1778 missing -> floor(1778 * 5 / 100) = 88 mana (tol 1 -> [87, 89], excluding 0x = 0, 2x = 176, and +/-10% [79.2, 96.8]). Reference search 2026-11-27: see cd_open_after."
+      "observe_source": "810040 Effect[1] restores floor((max_mana - current_mana) * 5 / 100) (AscensionPrimalistWildheart.cpp:140-144). 803980 costs 100 + floor(15% * 1268) = 290 mana; starting at 1000 mana leaves 710 mana out of 2489 max mana -> 1779 missing -> floor(1779 * 5 / 100) = 88 mana (tol 1 -> [87, 89], excluding 0x = 0, 2x = 176, and +/-10% [79.2, 96.8]). Reference search 2026-11-27: see cd_open_after."
     },
     {
       "spell": 803980,
@@ -29509,7 +29545,7 @@
       "wait_ms": 200,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Missing-mana scaling control: starting at 2000 mana leaves 1710 mana out of 2488 max mana -> 778 missing -> floor(778 * 5 / 100) = 38 mana (tol 1 -> [37, 39], proving scaling on missing mana rather than 5% of max mana = 124). Reference search 2026-11-27: see cd_open_after."
+      "observe_source": "Missing-mana scaling control: starting at 2000 mana leaves 1710 mana out of 2489 max mana -> 779 missing -> floor(779 * 5 / 100) = 38 mana (tol 1 -> [37, 39], proving scaling on missing mana rather than 5% of max mana = 124). Reference search 2026-11-27: see cd_open_after."
     },
     {
       "spell": 803980,
