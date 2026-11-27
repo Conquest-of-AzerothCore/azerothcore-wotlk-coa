@@ -2843,7 +2843,7 @@
     "spell": 574314,
     "clause": "Increases your maximum Rage by $/10;s1",
     "labels": [
-      "574314 effect_value e0 #0"
+      "574314 behaviour_metric_delta max_rage"
     ],
     "kind": "claim"
   },
@@ -2851,7 +2851,7 @@
     "spell": 574314,
     "clause": "and reduces spell pushback suffered from damaging attacks by $s2%.",
     "labels": [
-      "574314 effect_value e1 #1"
+      "574314 behaviour_metric_delta pushback"
     ],
     "kind": "claim"
   },
@@ -2899,7 +2899,7 @@
     "spell": 574361,
     "clause": "Increases your maximum Rage by $/10;s1",
     "labels": [
-      "574361 effect_value e0 #0"
+      "574361 behaviour_metric_delta max_rage"
     ],
     "kind": "claim"
   },
@@ -2907,7 +2907,7 @@
     "spell": 574361,
     "clause": "and reduces spell pushback suffered from damaging attacks by $s2%.",
     "labels": [
-      "574361 effect_value e1 #1"
+      "574361 behaviour_metric_delta pushback"
     ],
     "kind": "claim"
   },
@@ -3009,14 +3009,16 @@
     "spell": 680404,
     "clause": "Increases your Stamina by $s1%",
     "labels": [
-      "680404 effect_value e0 #0"
+      "680404 behaviour_metric_delta stamina"
     ],
     "kind": "claim"
   },
   {
     "spell": 680404,
     "clause": "and causes Earth's Rage to stack 1 additional time.",
-    "labels": [],
+    "labels": [
+      "680404 behaviour_metric_delta earths_rage_stacks"
+    ],
     "kind": "claim"
   },
   {
@@ -3068,7 +3070,7 @@
     "spell": 680408,
     "clause": "Increases the Armor provided by Rock Barrier by $s2%",
     "labels": [
-      "680408 effect_value e1 #0"
+      "680408 behaviour_metric_delta barrier_armor"
     ],
     "kind": "claim"
   },
@@ -3076,7 +3078,11 @@
     "spell": 680408,
     "clause": "and it now reduces the cost of your spells and abilities by $s1% for the duration.",
     "labels": [
-      "680408 effect_value e0 #1"
+      "680408 cost_gate 681424 barrier_cost without",
+      "680408 cost_gate 681424 barrier_cost with",
+      "680408 cost_gate 681424 barrier_cost beyond",
+      "680408 cost_gate 681424 barrier_cost held",
+      "680408 cost_gate 681424 barrier_cost expired"
     ],
     "kind": "claim"
   },
@@ -3092,7 +3098,7 @@
     "spell": 680409,
     "clause": "and increases your expertise by $s2.",
     "labels": [
-      "680409 effect_value e1 #1"
+      "680409 behaviour_metric_delta expertise"
     ],
     "kind": "claim"
   },
@@ -3241,7 +3247,8 @@
     "spell": 680424,
     "clause": "Increases the effectiveness of Earthen Avatar by $s2%.",
     "labels": [
-      "680424 effect_value e1 #0"
+      "680424 behaviour_hit_ratio avatar_damage_done",
+      "680424 behaviour_hit_ratio avatar_damage_taken"
     ],
     "kind": "claim"
   },
@@ -3377,7 +3384,8 @@
     "spell": 680453,
     "clause": "Increases the range of your Geomancy spells by $s1%",
     "labels": [
-      "680453 effect_value e0 #0"
+      "680453 behaviour_metric_delta geomancy_range_extended",
+      "680453 behaviour_metric_delta geomancy_range_capped"
     ],
     "kind": "claim"
   },
@@ -3385,7 +3393,8 @@
     "spell": 680453,
     "clause": "and of Seismic spells by $s2 yds.",
     "labels": [
-      "680453 effect_value e1 #1"
+      "680453 behaviour_metric_delta seismic_range_extended",
+      "680453 behaviour_metric_delta seismic_range_capped"
     ],
     "kind": "claim"
   },
@@ -3393,7 +3402,8 @@
     "spell": 680458,
     "clause": "Increases the range of your Geomancy spells by $s1%",
     "labels": [
-      "680458 effect_value e0 #0"
+      "680458 behaviour_metric_delta geomancy_range_extended",
+      "680458 behaviour_metric_delta geomancy_range_capped"
     ],
     "kind": "claim"
   },
@@ -3401,7 +3411,8 @@
     "spell": 680458,
     "clause": "and of Seismic spells by $s2 yds.",
     "labels": [
-      "680458 effect_value e1 #1"
+      "680458 behaviour_metric_delta seismic_range_extended",
+      "680458 behaviour_metric_delta seismic_range_capped"
     ],
     "kind": "claim"
   },
@@ -3591,7 +3602,7 @@
     "spell": 681363,
     "clause": "Increases the amount of charges of Rock Barrier by $s1.",
     "labels": [
-      "681363 effect_value e0 #0"
+      "681363 behaviour_metric_delta barrier_charges"
     ],
     "kind": "claim"
   },
@@ -3621,7 +3632,7 @@
     "spell": 681375,
     "clause": "and increases your expertise by $s2.",
     "labels": [
-      "681375 effect_value e1 #1"
+      "681375 behaviour_metric_delta expertise"
     ],
     "kind": "claim"
   },
@@ -3629,7 +3640,7 @@
     "spell": 681435,
     "clause": "Your Mountain Hammer now strikes up to $s1 enemies.",
     "labels": [
-      "681435 effect_value e0 #0"
+      "681435 behaviour_count"
     ],
     "kind": "claim"
   },
@@ -3668,7 +3679,7 @@
     "spell": 681478,
     "clause": "Increases the range of Primal Rush by $s2 yds.",
     "labels": [
-      "681478 effect_value e1 #0"
+      "681478 behaviour_metric_delta primal_rush_range"
     ],
     "kind": "claim"
   },
@@ -3676,14 +3687,16 @@
     "spell": 681479,
     "clause": "Increases your Stamina by $s1%",
     "labels": [
-      "681479 effect_value e0 #0"
+      "681479 behaviour_metric_delta stamina"
     ],
     "kind": "claim"
   },
   {
     "spell": 681479,
     "clause": "and causes Earth's Rage to stack 1 additional times.",
-    "labels": [],
+    "labels": [
+      "681479 behaviour_metric_delta earths_rage_stacks"
+    ],
     "kind": "claim"
   },
   {
@@ -3697,7 +3710,11 @@
   {
     "spell": 681494,
     "clause": "Reduces the cast time of Geode Barrage and Stoneshard by 0.3 sec.",
-    "labels": [],
+    "labels": [
+      "681494 behaviour_metric_delta geode_barrage",
+      "681494 behaviour_metric_delta stoneshard",
+      "681494 behaviour_metric_delta earthquake_control"
+    ],
     "kind": "claim"
   },
   {
@@ -3770,7 +3787,9 @@
     "spell": 706137,
     "clause": "Reduces the cooldown of Bramblepatch by $/1000;s1 sec.",
     "labels": [
-      "706137 effect_value e0 #0"
+      "706137 cost_gate 806415 bramblepatch_cd without",
+      "706137 cost_gate 806415 bramblepatch_cd with",
+      "706137 cost_gate 806415 bramblepatch_cd beyond"
     ],
     "kind": "claim"
   },
@@ -3815,12 +3834,14 @@
       {
         "claim": "Increases your healing received by $s1%",
         "labels": [
-          "706150 effect_value e0 #0"
+          "706150 behaviour_hit_ratio healing_received"
         ]
       },
       {
         "claim": "Increases your healing done by $s1%",
-        "labels": []
+        "labels": [
+          "706150 behaviour_hit_ratio healing_done"
+        ]
       }
     ]
   },
@@ -3828,7 +3849,7 @@
     "spell": 706153,
     "clause": "Increases the critical strike chance of Totemic Smash by $s1%.",
     "labels": [
-      "706153 effect_value e0 #0"
+      "706153 behaviour_metric_delta totemic_smash_crit"
     ],
     "kind": "claim"
   },
@@ -4574,7 +4595,7 @@
     "spell": 707811,
     "clause": "Increases the critical strike chance of Totemic Smash by $s1%.",
     "labels": [
-      "707811 effect_value e0 #0"
+      "707811 behaviour_metric_delta totemic_smash_crit"
     ],
     "kind": "claim"
   },
