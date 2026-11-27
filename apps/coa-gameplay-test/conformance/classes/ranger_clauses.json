@@ -1925,9 +1925,14 @@
     "spell": 573060,
     "clause": "Call a cast of falcons to strike an enemy, dealing 121% Ranged Weapon Damage plus ${$m1+0} Nature damage",
     "labels": [
-      "573060 effect_value 806345e0 #1"
+      "573060 effect_value 806345e0 #1",
+      "573060 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner4/prove-03",
+    "claim_index": 158
   },
   {
     "spell": 573060,
