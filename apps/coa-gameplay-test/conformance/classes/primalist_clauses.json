@@ -138,7 +138,9 @@
   {
     "spell": 300690,
     "clause": "Casting Totemic Smash now refreshes a charge of Rylak's Bite.",
-    "labels": [],
+    "labels": [
+      "300690 behaviour_metric_delta charge_refresh"
+    ],
     "kind": "claim"
   },
   {
@@ -1468,7 +1470,7 @@
   },
   {
     "spell": 504446,
-    "clause": "With every strike, the Earthmother\u2019s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+    "clause": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
     "labels": [
       "504446 effect_value e0 #0"
     ],
@@ -2225,7 +2227,7 @@
     "spell": 560169,
     "clause": "Periodic damage dealt by Seismic Tremor now grants Geomolding for $560170d.",
     "labels": [
-      "560169 spell_duration 560170 #0"
+      "560169 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -2233,7 +2235,7 @@
     "spell": 560169,
     "clause": "Your next Terrasurge costs $/10;S1 additional Rage",
     "labels": [
-      "560169 effect_value 560170e0 #1"
+      "560169 behaviour_metric_delta terrasurge_cost"
     ],
     "kind": "claim"
   },
@@ -2241,7 +2243,7 @@
     "spell": 560169,
     "clause": "and deals $S2% increased damage.",
     "labels": [
-      "560169 effect_value 560170e1 #2"
+      "560169 behaviour_metric_delta terrasurge_damage"
     ],
     "kind": "claim"
   },
@@ -2249,7 +2251,7 @@
     "spell": 560169,
     "clause": "Stacks $u times.",
     "labels": [
-      "560169 max_stacks 560170 #3"
+      "560169 behaviour_metric_delta max_stacks"
     ],
     "kind": "claim"
   },
@@ -2257,7 +2259,8 @@
     "spell": 560182,
     "clause": "Increases your critical strike chance by $s1%",
     "labels": [
-      "560182 effect_value e0 #0"
+      "560182 behaviour_metric_delta melee_crit",
+      "560182 behaviour_metric_delta spell_crit"
     ],
     "kind": "claim"
   },
@@ -2269,16 +2272,19 @@
       {
         "claim": "and damage dealt by Geode Barrage and Geodes now increases the chance for the enemy to be critically hit with spells by $504201s1%",
         "labels": [
-          "560182 effect_value 504201e0 #1"
+          "560182 behaviour_metric_delta geode_barrage_crit_taken",
+          "560182 behaviour_metric_delta geode_crit_taken"
         ]
       },
       {
         "claim": "for $504201d",
         "labels": [
-          "560182 spell_duration 504201 #2"
+          "560182 behaviour_metric_delta duration"
         ]
       }
-    ]
+    ],
+    "promise_of": "Increases your critical strike chance by $s1%",
+    "reason": "Behaviour by promise_of (ADR 0707): \"increases the chance for the enemy to be critically hit with spells\" is the passive-voice continuation of the same tooltip sentence (\"Increases your critical strike chance by $s1%\"); coverage.CRIT_WORDS does not match passive \"chance for ... to be critically hit\", so promise_of carries the crit promise words from row 0 for spell_taken_crit_chance (geode_barrage_crit_taken and geode_crit_taken, both 2.7639 -> 8.7639, +6.0000)."
   },
   {
     "spell": 560286,
@@ -2288,13 +2294,13 @@
       {
         "claim": "Melee critical strikes now increase the effectiveness of bleed effects on the target by $560288s1%",
         "labels": [
-          "560286 effect_value 560288e0 #0"
+          "560286 behaviour_hit_ratio bleed_damage"
         ]
       },
       {
         "claim": "for $560288d",
         "labels": [
-          "560286 spell_duration 560288 #1"
+          "560286 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -2302,7 +2308,9 @@
   {
     "spell": 560286,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "560286 behaviour_metric_delta no_stack"
+    ],
     "kind": "claim"
   },
   {
@@ -2487,7 +2495,9 @@
   {
     "spell": 561191,
     "clause": "Casting Boulder Dash now instantly generates 50 Rage.",
-    "labels": [],
+    "labels": [
+      "561191 behaviour_metric_delta rage_gain"
+    ],
     "kind": "claim"
   },
   {
@@ -3138,16 +3148,23 @@
       {
         "claim": "Damage dealt by Geode Barrage or Geodes have a $h% chance",
         "labels": [
-          "680412 effect_value #0"
+          "680412 proc_rate"
         ]
       },
       {
         "claim": "Damage dealt by Geode Barrage or Geodes now generates increased threat",
-        "labels": []
+        "labels": [
+          "680412 behaviour_metric_delta threat_geode_control",
+          "680412 behaviour_metric_delta threat_geode",
+          "680412 behaviour_metric_delta threat_geode_barrage_control",
+          "680412 behaviour_metric_delta threat_geode_barrage"
+        ]
       },
       {
         "claim": "to add 1 charge to an active Rock Barrier",
-        "labels": []
+        "labels": [
+          "680412 behaviour_metric_delta barrier_charge"
+        ]
       }
     ]
   },
@@ -3155,7 +3172,8 @@
     "spell": 680412,
     "clause": "and extend its duration by $/1000;520134s2 sec.",
     "labels": [
-      "680412 effect_value 520134e1 #1"
+      "680412 behaviour_metric_delta barrier_extend_held",
+      "680412 behaviour_metric_delta barrier_extend_gone"
     ],
     "kind": "claim"
   },
@@ -3506,7 +3524,7 @@
       {
         "claim": "to deal $680949s1% Weapon Damage",
         "labels": [
-          "680964 effect_value 680949e0 #1"
+          "680964 behaviour_metric_delta weapon_damage"
         ]
       }
     ]
@@ -3780,7 +3798,8 @@
     "spell": 704402,
     "clause": "Increases the damage of Stoneshard and Geode Barrage by $s2%",
     "labels": [
-      "704402 effect_value e1 #0"
+      "704402 behaviour_hit_ratio stoneshard",
+      "704402 behaviour_hit_ratio geode_barrage"
     ],
     "kind": "claim"
   },
@@ -3788,7 +3807,7 @@
     "spell": 704402,
     "clause": "and Stoneshard now restores $524366s1% of your maximum mana.",
     "labels": [
-      "704402 effect_value 524366e0 #1"
+      "704402 behaviour_metric_delta mana_restore"
     ],
     "kind": "claim"
   },
@@ -4022,7 +4041,8 @@
     "spell": 706171,
     "clause": "Critical strikes with abilities that deal Physical damage now generate $/10;560970s1 Rage.",
     "labels": [
-      "706171 effect_value 560970e0 #0"
+      "706171 behaviour_metric_delta crit_rage",
+      "706171 behaviour_metric_delta non_crit_zero"
     ],
     "kind": "claim"
   },
@@ -4389,19 +4409,20 @@
       {
         "claim": "Your Quake now creates a fissure beneath you that deals an additional ${$681089m1*$<scalingbp>+$AP*0.08} Nature damage",
         "labels": [
-          "706622 effect_value 681089e0 #0"
+          "706622 behaviour_metric_delta base_damage",
+          "706622 behaviour_metric_delta ap_scaling"
         ]
       },
       {
         "claim": "every $681089t1 sec",
         "labels": [
-          "706622 aura_amplitude_ms #1"
+          "706622 behaviour_metric_delta tick_period"
         ]
       },
       {
         "claim": "for $681089d",
         "labels": [
-          "706622 spell_duration 681089 #2"
+          "706622 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -4410,21 +4431,25 @@
     "spell": 706633,
     "clause": "Increases the attack power of party and raid members by $s1%.",
     "labels": [
-      "706633 effect_value e0 #0"
+      "706633 behaviour_party_stat_ratio party_ap",
+      "706633 behaviour_party_stat_ratio party_rap"
     ],
     "kind": "claim"
   },
   {
     "spell": 706633,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "706633 behaviour_group_stack_cap"
+    ],
     "kind": "claim"
   },
   {
     "spell": 706633,
     "clause": "In addition, increases your critical strike chance by $s3%.",
     "labels": [
-      "706633 effect_value e2 #1"
+      "706633 behaviour_metric_delta melee_crit",
+      "706633 behaviour_metric_delta spell_crit"
     ],
     "kind": "claim"
   },
@@ -5045,7 +5070,7 @@
     "spell": 800185,
     "clause": "Direct damage dealt now has a $h% chance to launch a Geode at the enemy.",
     "labels": [
-      "800185 effect_value #0"
+      "800185 proc_rate"
     ],
     "kind": "claim"
   },
@@ -5053,7 +5078,9 @@
     "spell": 800185,
     "clause": "Hurl an enchanted stone at the target, dealing ${$m1*$<scalingbp>+$SP*0.349+$AP*.085} Physical Damage",
     "labels": [
-      "800185 effect_value 804002e0 #1"
+      "800185 behaviour_metric_delta geode_base_damage",
+      "800185 behaviour_metric_delta geode_sp_damage",
+      "800185 behaviour_metric_delta geode_ap_damage"
     ],
     "kind": "claim"
   },
@@ -5061,7 +5088,7 @@
     "spell": 800185,
     "clause": "and generating $/10;s2 Rage.",
     "labels": [
-      "800185 effect_value 804002e1 #2"
+      "800185 behaviour_metric_delta geode_rage"
     ],
     "kind": "claim"
   },
@@ -5909,7 +5936,8 @@
     "spell": 805643,
     "clause": "Avoiding an attack grants a stack of Mountain Mover for $805644d,",
     "labels": [
-      "805643 spell_duration 805644 #0"
+      "805643 behaviour_metric_delta duration_held",
+      "805643 behaviour_metric_delta duration_gone"
     ],
     "kind": "claim"
   },
@@ -5917,7 +5945,7 @@
     "spell": 805643,
     "clause": "stacking $805644u times.",
     "labels": [
-      "805643 max_stacks 805644 #1"
+      "805643 behaviour_metric_delta max_stacks"
     ],
     "kind": "claim"
   },
@@ -5925,7 +5953,7 @@
     "spell": 805643,
     "clause": "Wildclaw consumes Mountain Mover stacks to cost $805644s1% less Rage",
     "labels": [
-      "805643 effect_value 805644e0 #2"
+      "805643 behaviour_metric_delta wildclaw_cost"
     ],
     "kind": "claim"
   },
@@ -5933,7 +5961,7 @@
     "spell": 805643,
     "clause": "and deal $805644s3% more damage per stack.",
     "labels": [
-      "805643 effect_value 805644e2 #3"
+      "805643 behaviour_hit_ratio wildclaw_damage"
     ],
     "kind": "claim"
   },

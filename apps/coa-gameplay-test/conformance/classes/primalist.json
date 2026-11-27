@@ -251,7 +251,204 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 680412,
+      "name": "Fury of the Earthmother (Geode 804002 15% chance)",
+      "tooltip": "Damage dealt by |cffffffffGeode Barrage|r or |CffffffffGeodes|r now generates increased threat and have a $h% chance to add 1 charge to an active |cffffffffRock Barrier|r and extend its duration by $/1000;520134s2 sec.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 804002
+      },
+      "attempt_auras": [
+        {
+          "spell": 503630,
+          "stacks": 1,
+          "source": "Rock Barrier 503630 set on caster as precondition fixture: aura_ascension_fury_of_earthmother::Check (AscensionPrimalistBarrier.cpp:109) requires an active Rock Barrier on the caster."
+        }
+      ],
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Damage dealt by Geode Barrage or Geodes",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 520134,
+      "events_per_proc": 1,
+      "proc_spell_source": "680412 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 520134 (Fury of the Earthmother Gen; Spell.dbc).",
+      "handler": "Native spell_proc row rev_1789891614946235900.sql:7 (SpellId 680412, SpellFamilyName 37, Mask0 4096 Geode Barrage bolt 803138, Mask1 32 Geode 804002, ProcFlags 65536, SpellTypeMask 1, SpellPhaseMask 2 HIT, HitMask 3, AttributesMask 2, DisableEffectsMask 1, Chance 15, Cooldown 0) + aura_ascension_fury_of_earthmother (AscensionPrimalistBarrier.cpp:99-116, checks active Rock Barrier 503630). Sized with residual_target 0.001, min_detectable 5 points (band 2 points on 15%). Reference search 2026-11-27: coa-history 680412/520134: 0 events in 186 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "680412": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "680412": {
+          "SpellFamilyName": 37,
+          "SpellFamilyMask0": 4096,
+          "SpellFamilyMask1": 32,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 65536,
+          "SpellTypeMask": 1,
+          "SpellPhaseMask": 2,
+          "HitMask": 3,
+          "AttributesMask": 2,
+          "DisableEffectsMask": 1,
+          "Chance": 15,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 680419,
+      "name": "Quakeformer (Wildclaw 520566 25% chance)",
+      "tooltip": "Casting |cffffffffWildclaw|r and |cffffffffSeismic|r abilities now has a $h% chance to refresh a charge of |cffffffffQuake|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 520566
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Casting Wildclaw",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 680420,
+      "events_per_proc": 1,
+      "proc_spell_source": "680419 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 680420 (Quakeformer charge restore cat 34; Spell.dbc).",
+      "handler": "Native spell_proc row rev_1789943655491526200.sql:7 (SpellId 680419, SpellFamilyName 37, Mask0 81 Wildclaw 1 + Seismic Spike 16 + Seismic Tremor 64, Mask1 4194304 Seismic Crash, Mask2 262144 Seismic Grasp, ProcFlags 69904, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 25, Cooldown 0). Trigger: Wildclaw 520566 (trial_casts true, rolls once per completed cast). Sized with residual_target 0.001, min_detectable 5 points (band 2 points on 25%). Paired with Seismic Grasp 807432 entry and quake_charge_refresh behaviour entry. Reference search 2026-11-27: coa-history 680419/680420: 0 events in 186 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "680419": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "680419": {
+          "SpellFamilyName": 37,
+          "SpellFamilyMask0": 81,
+          "SpellFamilyMask1": 4194304,
+          "SpellFamilyMask2": 262144,
+          "ProcFlags": 69904,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 25,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 680419,
+      "name": "Quakeformer (Seismic Grasp 807432 25% chance)",
+      "tooltip": "Casting |cffffffffWildclaw|r and |cffffffffSeismic|r abilities now has a $h% chance to refresh a charge of |cffffffffQuake|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 807432
+      },
+      "trial_casts": true,
+      "attempt_auras": [
+        {
+          "spell": 680486,
+          "stacks": 1,
+          "source": "The End Is Near 680486 (-101% power cost) precondition fixture so Seismic Grasp 807432 (18% base mana cost) never runs out of mana across pooled proc trials."
+        }
+      ],
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "and Seismic abilities",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 680420,
+      "events_per_proc": 1,
+      "proc_spell_source": "680419 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 680420 (Spell.dbc).",
+      "handler": "Same spell_proc row rev_1789943655491526200.sql:7 (Mask2 262144 matches Seismic Grasp 807432, non-damaging Seismic ability, 18% base mana cost covered by attempt_auras 680486, trial_casts true). Sized with residual_target 0.001, min_detectable 5 points (band 2 points on 25%). Paired with Wildclaw 520566 entry. Reference search 2026-11-27: see Wildclaw entry.",
+      "dbc": {
+        "680419": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "680419": {
+          "SpellFamilyName": 37,
+          "SpellFamilyMask0": 81,
+          "SpellFamilyMask1": 4194304,
+          "SpellFamilyMask2": 262144,
+          "ProcFlags": 69904,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 25,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 800185,
+      "name": "Primal Shaman's Mask (10% chance on direct damage to launch Geode 804002)",
+      "tooltip": "Direct damage dealt now has a $h% chance to launch a |cffffffffGeode|r at the enemy@s:804002:0@.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 803138
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 804002,
+      "events_per_proc": 1,
+      "proc_spell_source": "800185 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 804002 (Geode; Spell.dbc).",
+      "handler": "Native spell_proc row rev_1789904501542635600.sql:7 (SpellId 800185, ProcFlags 69972 direct melee/ranged/magic damage, SpellTypeMask 1, SpellPhaseMask 2 HIT, HitMask 3, AttributesMask 2 TRIGGERED_CAN_PROC, Chance 10, Cooldown 0) + aura_ascension_primalist_direct_damage (AscensionPrimalistGuidance.cpp:40-63, excludes DOT). Trigger: Geode Barrage bolt 803138 (instant, 0 cost, 0 CD, direct magic-class Physical hit; Spell.dbc + rev_1789872809143865700.sql; avoids Geomancy starter off-hand double-swing confounding melee-only hand-0 count). Sized with residual_target 0.001, min_detectable 5 points (band 2 points on 10%). Reference search 2026-11-27: coa-history 800185 0 events, 804002 6030 SPELL_DAMAGE events across 13 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "800185": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "800185": {
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 69972,
+          "SpellTypeMask": 1,
+          "SpellPhaseMask": 2,
+          "HitMask": 3,
+          "AttributesMask": 2,
+          "DisableEffectsMask": 0,
+          "Chance": 10,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
@@ -2227,6 +2424,1789 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "806533 Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 2 + DieSides 1 = +3% ($s1 = 3; Spell.dbc). Ranged attack time (hand 2) before vs after real learn: ratio 1 / 1.03 = 0.970874 +- 0.001 (excludes 1.000 and 0.9434). Reference search 2026-11-27: coa-history 0 events in 186 logs (passive leaves no combat-log event; Primalist positive controls: 502724 Primal Rush 73 events, 502808 Hand of the Earthmother 45, 681424 Mountain Hammer 20); bindmysoul talents.normalized.json and advancement.tsv carry no Primalist rows for this spell; coabuildhub spells_master_index.json 806533 matches verbatim. Expected values come strictly from /srv/coa/server-data/dbc/Spell.dbc and tooltip."
+    },
+    {
+      "spell": 300690,
+      "name": "Primal Rage (Totemic Smash refreshes 1 charge of Rylak's Bite)",
+      "kind": "metric_delta",
+      "variant": "charge_refresh",
+      "label_suffix": "charge_refresh",
+      "quote": "Casting Totemic Smash now refreshes a charge of Rylak's Bite.",
+      "trigger_spell": 802557,
+      "gate_spell": 300690,
+      "target": "dummy",
+      "learn": [
+        706494
+      ],
+      "setup_casts": [
+        706494,
+        706494
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          680486,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 706494,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 706494,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706494,
+        "target": "dummy"
+      },
+      "before_expected": 2,
+      "expected": 5,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11500,
+      "observe_source": "Primal Rage 300690 Effect[0] aura 42 PROC_TRIGGER_SPELL -> 520048 Effect[2] 187 SPELL_EFFECT_ASCENSION_RESTORE_SPELL_CHARGES MiscValue 92 (SpellChargesCategory.dbc cat 92: Rylak's Bite 706494 max 2 charges, 10000 ms recovery; Spell.dbc + rev_1789925440414297900.sql spell_proc 300690 SpellFamilyName 37 Mask2 16 Totemic Smash 802557, ProcFlags 16, SpellPhaseMask 1 CAST, Chance 100; SpellEffects.cpp:1152-1161). Wildwalker 2533 War Maul satisfies Totemic Smash EquippedItemSubClassMask 1378 and Rylak's Bite 173555. Each phase casts Rylak's Bite 706494 twice (exhausting both charges in 3200 ms), refills Rage to 1000, casts Totemic Smash 802557 (350 Rage), then attempts two over-casts of 706494 with reset_cooldown false (total 6400 ms < 10000 ms recharge; 11500 ms expire_ms between phases fully recharges pool). Control (before learn): 2 setup hits, 0 over-casts succeed (count 2). Treatment (after real learn of 300690): 2 setup hits + exactly 1 refreshed charge succeeds while 2nd over-cast fails (cumulative 5, gain 3, tol 0, excludes 0 and 2 charges refreshed). Reference search 2026-11-27: coa-history 300690/520048: 0 events in 186 logs (passive); bindmysoul talents.normalized.json and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560169,
+      "name": "Geomolding (560170 lasts 30000 ms from last Seismic Tremor tick)",
+      "kind": "last_application_expiry",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Periodic damage dealt by Seismic Tremor now grants Geomolding for $560170d.",
+      "gate_spell": 560169,
+      "trigger_spell": 681114,
+      "trigger_power": 2400,
+      "aura": 560170,
+      "caster": true,
+      "expected_ms": 30000,
+      "control_window_ms": 4000,
+      "window_ms": 58000,
+      "poll_ms": 200,
+      "poll_before_cast": true,
+      "observe_source": "$560170d = 30000 ms (Spell.dbc 560170 DurationIndex 9 = 30000 ms; 560169 Effect[0] aura 42 -> 560170; rev_1789904508989061800.sql spell_proc 560169 Mask0 64 Seismic Tremor 681114, ProcFlags 262144 DONE_PERIODIC, SpellTypeMask 1, SpellPhaseMask 2, HitMask 3, Chance 100). Seismic Tremor 681114 ticks every 3000 ms over 24000 ms (8 ticks); control polls 4000 ms (past first tick, 0 applies); treatment polls 58000 ms every 200 ms, bracketing 560170 expiry from the last tick at 24000 ms inside G-19 +-5% band [28500, 31500] ms (excludes 27000 and 33000 ms). Reference search 2026-11-27: coa-history 560169/560170: 0 events in 186 logs; bindmysoul snapshot shows older 15s/2 Rage/3% state (G-9 older reference); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560169,
+      "name": "Geomolding (Terrasurge costs +3 Rage per stack = +24 Rage at 8 stacks and consumes)",
+      "kind": "metric_delta",
+      "variant": "terrasurge_cost",
+      "label_suffix": "terrasurge_cost",
+      "quote": "@s:560170:0@",
+      "trigger_spell": 681114,
+      "gate_spell": 560169,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        574162
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 574162,
+          "target": "dummy",
+          "delay_ms": 24500,
+          "in_before": true
+        }
+      ],
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 550,
+      "expected": 310,
+      "expected_gain": -240,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 560170
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Terrasurge 574162 consumes Geomolding 560170 ('Your next Terrasurge', rev_1789904508989061800.sql spell_proc 560170 Charges 1, AttributesMask 8 REQ_SPELLMOD)."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;S1 = 3 Rage = 30 raw Rage per stack (Spell.dbc 560170 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 14 SPELLMOD_COST BasePoints 29 + DieSides 1 = +30 raw Rage on EffectSpellClassMask 8 Terrasurge 574162). Seismic Tremor 681114 (costs Mana, does not touch Rage; 8 ticks over 24000 ms, after_trigger_casts delay_ms 24500 finishes all ticks cleanly before cast) grants 0 stacks in control and 8 stacks of 560170 in treatment. With Rage held at 1000 (phase_power [1, 1000, 1000], disable_regeneration true), Terrasurge 574162 (base cost 450 raw Rage, 2500 ms cast, wait_ms 3000) leaves 550 raw Rage in control vs 1000 - (450 + 8*30) = 310 raw Rage in treatment (delta -240, tol 0, excludes 0 and double -480); companion arm confirms 560170 stacks drop to 0 after cast. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 560169,
+      "name": "Geomolding (Terrasurge deals +10% damage per stack = +80% at 8 stacks)",
+      "kind": "metric_delta",
+      "variant": "terrasurge_damage",
+      "label_suffix": "terrasurge_damage",
+      "quote": "@s:560170:0@",
+      "trigger_spell": 681114,
+      "gate_spell": 560169,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        574162
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 574162,
+          "target": "dummy",
+          "delay_ms": 24500,
+          "in_before": true
+        }
+      ],
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "phase_since": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574162,
+        "target": "dummy"
+      },
+      "before_expected": 24000,
+      "expected": 43200,
+      "expected_ratio": 1.8,
+      "tolerance": 0.02,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$S2 = 10% per stack (Spell.dbc 560170 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 0 SPELLMOD_DAMAGE BasePoints 9 + DieSides 1 = +10% per stack on EffectSpellClassMask 8 Terrasurge 574162). Seismic Tremor 681114 completes 8 ticks during after_trigger_casts delay_ms 24500 -> 0 stacks in control vs 8 real stacks (+80%) in treatment (phase_power [1, 1000, 1000], disable_regeneration true). Terrasurge 574162 (2400..2649 base + 1.3 * 20000 SP via rev_1789922390770829400.sql = 28400..28649 times Primalist class tuning 887019 -15% PvE damage done per AscensionClassTuning.h:40 -> ~24140..24351, floor 24000, non-crit via 33143 on dummy, unmitigated Physical via 673 -528 zero dummy armor, phase_since true): expected ratio 1.80 (tol 0.02 -> 1.78..1.82, strictly excludes 1.00, 1.70, 1.90, and 2.60). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 560169,
+      "name": "Geomolding (560170 caps at 10 stacks after 12 Seismic Tremor ticks)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "@s:560170:0@",
+      "trigger_spell": 681114,
+      "gate_spell": 560169,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        681114
+      ],
+      "setup_wait_ms": 12500,
+      "trigger_reset_after_setup": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560170
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 24500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$u = 10 (Spell.dbc 560170 StackAmount 10, DurationIndex 9 = 30000 ms). Two real Seismic Tremor 681114 casts (setup cast ticks 4 times in 12500 ms, then trigger cast ticks 8 times in 24500 ms = 12 total periodic ticks >= 11, each refreshing duration): reads aura_stacks of 560170 on caster = 0 before learning 560169 (control) and exactly 10 after real learn of 560169 (tol 0, excludes 9 and 11). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 560182,
+      "name": "Earth Pummeling (melee critical strike chance +3%)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 560182,
+      "target": "caster",
+      "crit_field_refresh": true,
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 3 (Spell.dbc 560182 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 + DieSides 1 = +3%; Geomancy weapon set). Reads live melee_crit_chance before and after real learn of 560182: expected_gain +3.0 +- 0.001 (excludes 0 and +6). Paired with spell_crit. Reference search 2026-11-27: coa-history 560182/504201: 0 events in 186 logs (passive/DO_NOT_LOG); bindmysoul talents.normalized.json omits earlier +3% personal crit part (G-9 older reference); coabuildhub spells_master_index.json and installed /srv/coa/server-data/dbc Spell.dbc govern."
+    },
+    {
+      "spell": 560182,
+      "name": "Earth Pummeling (spell critical strike chance +3%)",
+      "kind": "metric_delta",
+      "variant": "spell_crit",
+      "label_suffix": "spell_crit",
+      "quote": "Increases your critical strike chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 560182,
+      "target": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 3 (Spell.dbc 560182 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 + DieSides 1 = +3%; Geomancy weapon set). Reads live Nature spell_crit_chance (school 3) before and after real learn of 560182: expected_gain +3.0 +- 0.001 (excludes 0 and +6). Paired with melee_crit. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560182,
+      "name": "Earth Pummeling (Geode Barrage increases enemy spell crit taken by 3% + 3% personal = +6%)",
+      "kind": "metric_delta",
+      "variant": "geode_barrage_crit_taken",
+      "label_suffix": "geode_barrage_crit_taken",
+      "quote": "and damage dealt by Geode Barrage and Geodes now increases the chance for the enemy to be critically hit with spells by $504201s1%",
+      "trigger_spell": 502776,
+      "gate_spell": 560182,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 572878,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 0.001,
+      "wait_ms": 4200,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "$504201s1 = 3 (Spell.dbc 560182 Effect[0] aura 290 +3% personal crit + Effect[1] aura 42 -> 504201 Effect[0] aura 197 SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE MiscValue 126 magic schools BasePoints 2 + DieSides 1 = +3% spell crit taken; rev_1789922394410628300.sql spell_proc 560182 Mask0 4096 Geode Barrage bolt 803138, Mask1 32 Geode 804002, Chance 100 + aura_ascension_primalist_direct_damage in AscensionPrimalistGuidance.cpp:40-63). Casts Geode Barrage 502776 (2500 ms cast + 1000 ms channel firing 803138 bolts, wait_ms 4200 > 3500 ms + flight) at dummy and reads spell_taken_crit_chance (SpellDoneCritChance + SpellTakenCritChance, CoAGameplayTest.cpp:5268-5282) of direct Nature magic spell Seismic Wave 572878 (SchoolMask 8, DmgClass 1 Magic, Effect[1] SCHOOL_DAMAGE) against dummy: +3% personal (560182 e0, proven separately by spell_crit) + +3% target debuff (504201 e0) = expected_gain +6.0 +- 0.001 (excludes +3.0 debuff-absent and +9.0 double debuff). Paired with geode_crit_taken. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560182,
+      "name": "Earth Pummeling (Geode increases enemy spell crit taken by 3% + 3% personal = +6%)",
+      "kind": "metric_delta",
+      "variant": "geode_crit_taken",
+      "label_suffix": "geode_crit_taken",
+      "quote": "and damage dealt by Geode Barrage and Geodes now increases the chance for the enemy to be critically hit with spells by $504201s1%",
+      "trigger_spell": 804002,
+      "gate_spell": 560182,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 572878,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "$504201s1 = 3 (Spell.dbc 560182 Effect[0] +3% personal crit + Effect[1] -> 504201 +3% magic crit taken via Mask1 32 Geode 804002 in rev_1789922394410628300.sql). Casts Geode 804002 (instant, Speed 30 yd/s, wait_ms 1000) at dummy and reads spell_taken_crit_chance of direct Nature magic spell Seismic Wave 572878: expected_gain +6.0 +- 0.001 (+3% personal + +3% target debuff 504201; excludes +3.0 and +9.0). Paired with geode_barrage_crit_taken. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560182,
+      "name": "Earth Pummeling (504201 debuff lasts 12000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $504201d",
+      "gate_spell": 560182,
+      "trigger_spell": 502776,
+      "trigger_power": 2400,
+      "aura": 504201,
+      "expected_ms": 12000,
+      "control_window_ms": 4500,
+      "window_ms": 18000,
+      "poll_ms": 100,
+      "poll_before_cast": true,
+      "observe_source": "$504201d = 12000 ms (Spell.dbc 504201 DurationIndex 29 = 12000 ms). Casts Geode Barrage 502776 (2500 ms cast + 1000 ms channel firing 803138 bolts) at dummy; control polls 4500 ms (0 applies); treatment polls 18000 ms every 100 ms, bracketing 504201 expiry from the last bolt hit inside G-19 +-5% band [11400, 12600] ms (excludes 10800 and 13200 ms). Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560286,
+      "name": "Lacerations (+30% bleed damage taken on target via 560288)",
+      "kind": "hit_ratio",
+      "variant": "bleed_damage",
+      "label_suffix": "bleed_damage",
+      "quote": "Melee critical strikes now increase the effectiveness of bleed effects on the target by $560288s1%",
+      "expected": 1.3,
+      "cast_spell": 802557,
+      "observe_spell": 560313,
+      "learn": [
+        500294,
+        802557
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "attack_power": 30000
+      },
+      "force_crit": "melee",
+      "cast_wait_ms": 3500,
+      "clear_observed": true,
+      "control": {},
+      "treatment": {
+        "learn": [
+          560286
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "$560288s1 = 30 (Spell.dbc 560288 Effect[0] aura 255 SPELL_AURA_MOD_MECHANIC_DAMAGE_TAKEN_PERCENT, MiscValue 15 MECHANIC_BLEED, BasePoints 29 + DieSides 1 = +30%; rev_1789936973624039100.sql spell_proc 560286 ProcFlags 20, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 CRIT, Chance 100 + aura_ascension_primalist_direct_damage in AscensionPrimalistGuidance.cpp:40-63). Both arms learn Torn to Shreds 500294 and cast Totemic Smash 802557 (force_crit 'melee', 350 Rage, cast_power 1000), applying bleed 560313 (Mechanic 15 Bleed, BasePoints 154 + DieSides 1 = zero dice variance, Amplitude 3000 ms, cast_wait_ms 3500 for 1 tick, cleared after read); treatment also learns 560286 so the melee crit applies Lacerations 560288: expected ratio 1.30 (+30%, G-19 +-2 pt band [28%, 32%], excludes 0% and +60%). Reference search 2026-11-27: coa-history 560286/560288: 0 events in 186 logs (passive/DO_NOT_LOG); bindmysoul talents.normalized.json and coabuildhub spells_master_index.json match verbatim ('30% for 15 seconds. Does not stack with similar effects.')."
+    },
+    {
+      "spell": 560286,
+      "name": "Lacerations (560288 debuff lasts 15000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $560288d",
+      "gate_spell": 560286,
+      "trigger_spell": 802557,
+      "trigger_power": 1000,
+      "aura": 560288,
+      "force_crit": "melee",
+      "expected_ms": 15000,
+      "control_window_ms": 500,
+      "window_ms": 17000,
+      "poll_ms": 50,
+      "poll_before_cast": true,
+      "observe_source": "$560288d = 15000 ms (Spell.dbc 560288 DurationIndex 8 = 15000 ms). Totemic Smash 802557 with force_crit 'melee' applies 560288 on dummy when 560286 is learned (0 in control), polled every 50 ms inside G-19 +-5% band [14250, 15750] ms (excludes 13500 and 16500 ms). Reference search 2026-11-27: see bleed_damage."
+    },
+    {
+      "spell": 560286,
+      "name": "Lacerations (does not stack with Mangle Cat 33876 in spell_group 1033)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 802557,
+      "gate_spell": 560286,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        500294
+      ],
+      "cast_power": 1000,
+      "player_attack_power": 30000,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          33876,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_since": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560313,
+        "target": "dummy"
+      },
+      "before_expected": 410,
+      "expected": 410,
+      "expected_ratio": 1.0,
+      "tolerance": 0.02,
+      "wait_ms": 3500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "rev_1789936973624039100.sql inserts (1033, 560288) into spell_group 1033 (stack_rule 1 SPELL_GROUP_STACK_RULE_EXCLUSIVE 'Bleed Debuffs', base spell_group_stack_rules.sql:59) alongside Mangle (Cat) 33876 (Effect[1] aura 255 MiscValue 15 MECHANIC_BLEED +30%). Both phases set Mangle (Cat) 33876 on dummy (precondition fixture), add player_attack_power 30000 (total AP 30126; rev_1789913112885178100.sql:12 ap_dot_bonus 0.01125 -> (38.75 + 30126*0.01125) * 0.85 class tuning 887019 * 1.30 Mangle = ~417 per tick, avoiding low-value truncation), and learn Torn to Shreds 500294, then cast Totemic Smash 802557 (force_crit 'melee', 33143 prevents bleed tick crit; phase_since true, expire_ms 16000 > 12000 ms bleed duration): bleed 560313 single-tick damage stays identical with 560286 learned (ratio 1.00 +- 0.02, strictly excluding additive +60% ratio 1.231 and multiplicative +69% ratio 1.300; bleed_damage proves 560286 alone gives 1.30). Reference search 2026-11-27: see bleed_damage."
+    },
+    {
+      "spell": 561191,
+      "name": "Rage Rolling (Boulder Dash instantly generates 50 Rage = 500 raw)",
+      "kind": "metric_delta",
+      "variant": "rage_gain",
+      "label_suffix": "rage_gain",
+      "quote": "Casting Boulder Dash now instantly generates 50 Rage.",
+      "trigger_spell": 500692,
+      "gate_spell": 561191,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 521230,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 1
+            },
+            "before_expected": 0,
+            "expected": 500,
+            "tolerance": 0,
+            "source": "Confirms live caster Rage pool rises from 0 to 500 raw (50 displayed) with regeneration disabled."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "50 Rage = 500 raw Rage (Spell.dbc 561191 Effect[0] aura 42 -> 521230 Energize +50 Rage, Effect[0] 30 SPELL_EFFECT_ENERGIZE MiscValue 1 Rage, BasePoints 499 + DieSides 1 = 500 raw Rage; rev_1789877435144786300.sql spell_proc 561191 SpellFamilyName 37 Mask2 536870912 Boulder Dash 500692, ProcFlags 81920, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 100). Both phases zero Rage with disable_regeneration true and cast Boulder Dash 500692 (costs 35% Mana, instant, 10000 ms duration, expire_ms 11000 between phases): spell_energize_total(521230, power 1) and live power(1) read 0 before learn (control) and exactly 500 after real learn of 561191 (tol 0, excludes 0 and 1000). Reference search 2026-11-27: coa-history 561191/521230: 0 events in 186 logs; bindmysoul talents.normalized.json and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680412,
+      "name": "Fury of the Earthmother (control: Geode threat_per_damage without 680412 is 1.00)",
+      "kind": "metric_delta",
+      "variant": "threat_geode_control",
+      "label_suffix": "threat_geode_control",
+      "quote": "Damage dealt by Geode Barrage or Geodes now generates increased threat",
+      "trigger_spell": 804002,
+      "gate_spell": 804002,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": 20000,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "tolerance": 0.02,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Unlearned control arm for Fury of the Earthmother 680412 threat_geode: casts Geode 804002 (SpellLevel 16, SchoolMask 1 Physical, DmgClass 1, non-crit 33143, zero dummy armor 673 -528, player_spell_power 20000 -> ~6087 damage after 887019 -15% tuning, Rage capped at 1000 with disable_regeneration true) without 680412 learned. Dummy threat_per_damage reads 0 before cast and (D + 16)/D = 1.0026 (expected 1.00 +- 0.02, excludes 1.25). Paired with threat_geode. Reference search 2026-11-27: coa-history 680412/520134: 0 events in 186 logs; bindmysoul talents.normalized.json and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680412,
+      "name": "Fury of the Earthmother (Geode threat_per_damage with 680412 is 1.25)",
+      "kind": "metric_delta",
+      "variant": "threat_geode",
+      "label_suffix": "threat_geode",
+      "quote": "Damage dealt by Geode Barrage or Geodes now generates increased threat",
+      "trigger_spell": 804002,
+      "gate_spell": 680412,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": 20000,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.25,
+      "tolerance": 0.02,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Fury of the Earthmother 680412 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 2 SPELLMOD_THREAT BasePoints 24 + DieSides 1 = +25% on EffectSpellClassMask [4096, 32, 0] (803138 Geode Barrage bolt and 804002 Geode; Spell.dbc, ThreatManager.cpp:713). Casts Geode 804002 (non-crit 33143, zero dummy armor 673 -528, player_spell_power 20000 -> ~6087 damage after 887019 -15% tuning, Rage capped at 1000) after real learn of 680412: dummy threat_per_damage reads 0 before cast and (1.25*D + 16)/D = 1.2526 (expected 1.25 +- 0.02, strictly excludes 1.00 and 1.50). Paired with threat_geode_control and threat_geode_barrage. Reference search 2026-11-27: see threat_geode_control."
+    },
+    {
+      "spell": 680412,
+      "name": "Fury of the Earthmother (control: Geode Barrage threat_per_damage without 680412 is 1.00)",
+      "kind": "metric_delta",
+      "variant": "threat_geode_barrage_control",
+      "label_suffix": "threat_geode_barrage_control",
+      "quote": "Damage dealt by Geode Barrage or Geodes now generates increased threat",
+      "trigger_spell": 502776,
+      "gate_spell": 502776,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "tolerance": 0.02,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Unlearned control arm for Fury of the Earthmother 680412 threat_geode_barrage: casts Geode Barrage 502776 (firing 803138 bolts, SpellLevel 60, non-crit 33143, zero dummy armor 673 -528, player_spell_power 20000 -> ~19000+ damage) without 680412 learned. Dummy threat_per_damage reads 0 before cast and (D + 60)/D ~ 1.003 (expected 1.00 +- 0.02, excludes 1.25). Paired with threat_geode_barrage. Reference search 2026-11-27: see threat_geode_control."
+    },
+    {
+      "spell": 680412,
+      "name": "Fury of the Earthmother (Geode Barrage threat_per_damage with 680412 is 1.25)",
+      "kind": "metric_delta",
+      "variant": "threat_geode_barrage",
+      "label_suffix": "threat_geode_barrage",
+      "quote": "Damage dealt by Geode Barrage or Geodes now generates increased threat",
+      "trigger_spell": 502776,
+      "gate_spell": 680412,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.25,
+      "tolerance": 0.02,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Fury of the Earthmother 680412 Effect[0] aura 108 SPELLMOD_THREAT +25% on EffectSpellClassMask[0] 4096 (Geode Barrage bolt 803138; Spell.dbc, ThreatManager.cpp:713). Casts Geode Barrage 502776 (2500 ms cast + 1000 ms channel, wait_ms 4200, non-crit 33143, zero dummy armor 673 -528, player_spell_power 20000 -> ~19000+ damage) after real learn of 680412: dummy threat_per_damage reads 0 before cast and (1.25*D + 60)/D ~ 1.253 (expected 1.25 +- 0.02, strictly excludes 1.00 and 1.50). Paired with threat_geode_barrage_control and threat_geode. Reference search 2026-11-27: see threat_geode_control."
+    },
+    {
+      "spell": 680412,
+      "name": "Fury of the Earthmother (adds exactly 1 charge to an active Rock Barrier)",
+      "kind": "metric_delta",
+      "variant": "barrier_charge",
+      "label_suffix": "barrier_charge",
+      "quote": "to add 1 charge to an active Rock Barrier",
+      "trigger_spell": 60235,
+      "gate_spell": 680412,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "setup_casts": [
+        503630,
+        804002
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "forced_roll": {
+        "talent": 680412,
+        "release_after_setup": 1
+      },
+      "dummy_casts_at_caster": {
+        "spell": 1573648,
+        "casts": 1,
+        "gap_ms": 6000,
+        "lead_ms": 200
+      },
+      "phase_since": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 804002
+      },
+      "before_expected": 10,
+      "expected": 11,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 12000,
+      "game_time": {
+        "after": [
+          5800,
+          6800
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 503630
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Rock Barrier 503630 is fully exhausted by charge consumption in both phases within 9600 ms (< 10000 ms baseline duration), ruling out duration expiry."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "680412 Effect[1] aura 42 -> 520134 Effect[0] 171 SPELL_EFFECT_ASCENSION_MODIFY_AURA_CHARGES MiscValue 503630 BasePoints 1 (+1 charge without die roll, SpellEffects.cpp:935-956; rev_1789891614946235900.sql spell_proc 680412 Mask0 4096, Mask1 32, Chance 15 + aura_ascension_fury_of_earthmother AscensionPrimalistBarrier.cpp:99-116). Rock Barrier 503630 (ProcCharges 10, Duration 10000 ms, rev_20260930_46_primalist_rock_barrier_geode.sql ProcFlags 1048576 TAKEN_DAMAGE, AttributesMask 0 -> Geode 804002) consumes 1 charge and launches 1 Geode per untriggered damage tick until charges reach 0. Each phase casts 503630 (10 charges) then 804002 (setup_wait_ms 1600; in treatment, forced_roll +1000% procs 520134 once then release_after_setup 1 unlearns 680412 and removes mutant so barrier Geodes cannot re-proc 680412), then dummy casts untriggered Lunar Fury 1573648 (Spell.dbc: instant, NO_ATTACK_MISS, 500 ms periodic Arcane ticks over 9000 ms; 12 ticks land inside gap_ms 6000 + lead_ms 200 + wait_ms 200 = 6400 ms, total ~9600 ms < 10000 ms baseline duration, guarded by game_time after [5800, 6800] ms from trigger 60235): phase_since (snapshotted after setup casts) spell_cast_count(804002) reads 10 barrier procs in control vs 11 barrier procs in treatment (expected_gain 1, tol 0, excludes +0 and +2), and companion arm confirms aura 503630 is 0 in both phases before 10000 ms expiry. Reference search 2026-11-27: see threat_geode_control."
+    },
+    {
+      "spell": 680412,
+      "name": "Fury of the Earthmother (3 procs extend Rock Barrier duration from 10s to 13s: held at 12.75s)",
+      "kind": "metric_delta",
+      "variant": "barrier_extend_held",
+      "label_suffix": "barrier_extend_held",
+      "quote": "and extend its duration by $/1000;520134s2 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 680412,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "setup_casts": [
+        503630,
+        804002,
+        804002,
+        804002
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "forced_roll": {
+        "talent": 680412,
+        "release_after_setup": 3
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 503630,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 6250,
+      "expire_ms": 15000,
+      "game_time": {
+        "after": [
+          6150,
+          6450
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$/1000;520134s2 = 1000 ms (1 sec; Spell.dbc 520134 Effect[1] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION MiscValue 503630 BasePoints 999 + DieSides 1 = +1000 ms, SpellEffects.cpp:909-930). Rock Barrier 503630 base duration is 10000 ms (DurationIndex 1). Each phase casts 503630 at t=0 then three Geodes 804002 at 1600 ms spacing (setup total 6400 ms; in treatment forced_roll triggers 520134 3 times = +3000 ms -> 13000 ms total, then release_after_setup 3 removes mutant), then casts 60235 and waits 6250 ms (total ~12650..12850 ms from 503630 cast): control (10000 ms) reads aura 503630 = 0 (expired), treatment (13000 ms) reads aura 503630 = 1 (held past 12700 ms = 10000 + 3*900 ms, excluding 10% short extension). Paired with barrier_extend_gone. Reference search 2026-11-27: see threat_geode."
+    },
+    {
+      "spell": 680412,
+      "name": "Fury of the Earthmother (3 procs extend Rock Barrier duration from 10s to 13s: gone at 13.35s)",
+      "kind": "metric_delta",
+      "variant": "barrier_extend_gone",
+      "label_suffix": "barrier_extend_gone",
+      "quote": "and extend its duration by $/1000;520134s2 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 680412,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "setup_casts": [
+        503630,
+        804002,
+        804002,
+        804002
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "forced_roll": {
+        "talent": 680412,
+        "release_after_setup": 3
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 503630,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6250,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          6150,
+          6450
+        ],
+        "expired": [
+          6750,
+          7050
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper-bound companion to barrier_extend_held ($/1000;520134s2 = 1000 ms per proc, 3 procs = 13000 ms total). With 680412 known from start, uncast control reads 0; after 503630 + three forced 804002 casts (6400 ms setup), reads aura 503630 = 1 at +6250 ms (~12650..12850 ms) and 0 at +6850 ms (~13250..13450 ms, excluding 10% long extension at 13300+ ms). Reference search 2026-11-27: see threat_geode."
+    },
+    {
+      "spell": 680419,
+      "name": "Quakeformer (Wildclaw refreshes exactly 1 charge of Quake under forced roll)",
+      "kind": "metric_delta",
+      "variant": "quake_charge_refresh",
+      "label_suffix": "quake_charge_refresh",
+      "quote": "Casting Wildclaw and Seismic abilities now has a $h% chance to refresh a charge of Quake.",
+      "trigger_spell": 520566,
+      "gate_spell": 680419,
+      "target": "dummy",
+      "learn": [
+        505157
+      ],
+      "setup_casts": [
+        505157,
+        505157
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "forced_roll": 680419,
+      "after_trigger_casts": [
+        {
+          "spell": 505157,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 505157,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 505157,
+        "target": "dummy"
+      },
+      "before_expected": 2,
+      "expected": 5,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "observe_source": "Quakeformer 680419 Effect[0] aura 42 -> 680420 Effect[0] 187 SPELL_EFFECT_ASCENSION_RESTORE_SPELL_CHARGES MiscValue 34 (SpellChargesCategory.dbc cat 34: Quake 505157 max 2 charges, 8000 ms recovery; rev_1789943655491526200.sql spell_proc 680419 Mask0 81, Mask1 4194304, Mask2 262144, ProcFlags 69904, SpellPhaseMask 1 CAST, Chance 25). Each phase exhausts both Quake 505157 charges (2 casts, 3200 ms), casts Wildclaw 520566 (forced_roll +1000% -> 25%x11 = 275% in treatment), then attempts two over-casts of 505157 with reset_cooldown false (total 6400 ms < 8000 ms recharge; 10000 ms expire_ms fully recharges between phases): control 2 hits, treatment 2 + 1 = 3 more (cumulative 5, gain 3, tol 0, excludes 0 and 2 charges refreshed). Paired with proc_rate entries for 25% chance. Reference search 2026-11-27: coa-history 680419/680420: 0 events in 186 logs; bindmysoul talents.normalized.json and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680419,
+      "name": "Quakeformer (Seismic Smash 300693 refreshes 1 charge of Quake under forced roll)",
+      "kind": "metric_delta",
+      "variant": "seismic_smash_charge_refresh",
+      "label_suffix": "seismic_smash_charge_refresh",
+      "quote": "Casting Wildclaw and Seismic abilities now has a $h% chance to refresh a charge of Quake.",
+      "trigger_spell": 300693,
+      "gate_spell": 680419,
+      "target": "dummy",
+      "learn": [
+        505157
+      ],
+      "setup_casts": [
+        505157,
+        505157
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "forced_roll": 680419,
+      "after_trigger_casts": [
+        {
+          "spell": 505157,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 505157,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 505157,
+        "target": "dummy"
+      },
+      "before_expected": 2,
+      "expected": 5,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "observe_source": "Tests Mountain King spec ability Seismic Smash 300693 (SpellFamilyFlags (4, 0, 1024), skill line 112) against Quakeformer 680419 ('Casting Wildclaw and Seismic abilities now has a $h% chance to refresh a charge of Quake'). Same charge-exhaustion protocol as quake_charge_refresh: expects gain 3 (2 setup + 1 refreshed Quake cast) under forced_roll 680419; rev_1789943655491526200.sql spell_proc Mask0 81 / Mask1 4194304 / Mask2 262144 omits 300693's flags (4, 0, 1024). Reference search 2026-11-27: see quake_charge_refresh."
+    },
+    {
+      "spell": 680964,
+      "name": "Bash (680949 deals 100% main-hand Weapon Damage per landed swing)",
+      "kind": "metric_delta",
+      "variant": "weapon_damage",
+      "label_suffix": "weapon_damage",
+      "quote": "to deal $680949s1% Weapon Damage",
+      "trigger_spell": 680964,
+      "gate_spell": 680964,
+      "gate_cast": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "forced_roll": 680964,
+      "player_attack_power": 7000,
+      "phase_auras": [
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680949,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_count",
+        "fields": {
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 968.04,
+      "tolerance": 8.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$680949s1 = 100 (Spell.dbc 680949 Effect[0] 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 99 + DieSides 1 = 100% unnormalized MH weapon damage; Mountain King weapon set dual 2028 Hammer 19.98..33.3, speed 2400 ms; rev_1789883421155102600.sql spell_proc 680964 ProcFlags 4 DONE_MELEE_AUTO_ATTACK, HitMask 3, Chance 30). With player_attack_power 7000 added to reference AP 126 (total AP 7126 -> 7126 / 14 * 2.4 = 1221.60 AP bonus), 100% MH weapon damage is 1241.58..1254.90 (mean 1248.24; non-crit via 64481 on caster), multiplied by Primalist class tuning 887019 -15% PvE damage done (AscensionClassTuning.h:40 -> 0.85x) and dummy level-60 base armor 528 (reduction 528 / (528 + 5500) = 8.7591% -> 0.912409x): 962.88..973.21 (expected 968.04 +- 8.0, excludes 50% = 484, 90% = 871, 110% = 1065, and 200% = 1936). Control swings 1 interval without Bash cast (0 damage / swings = 0); treatment learns and casts Bash 680964 (gate_cast true) and swings 1 interval under forced_roll 680964 (every landed swing procs 680949). Reference search 2026-11-27: coa-history 680964 32 casts in 10 logs, 680949 5931 SPELL_DAMAGE events in 14 logs (mean 523.0), 681377 1409 SPELL_AURA_APPLIED in 13 logs; bindmysoul snapshot shows older 50% Weapon Damage state (G-9 older reference); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704402,
+      "name": "One With The Earth (Stoneshard damage +25%)",
+      "kind": "hit_ratio",
+      "variant": "stoneshard",
+      "label_suffix": "stoneshard",
+      "quote": "Increases the damage of Stoneshard and Geode Barrage by $s2%",
+      "expected": 1.25,
+      "observe_spell": 681536,
+      "learn": [
+        681536
+      ],
+      "cast_power": 1000,
+      "control": {},
+      "treatment": {
+        "learn": [
+          704402
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 25 (Spell.dbc 704402 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 0 SPELLMOD_DAMAGE BasePoints 24 + DieSides 1 = +25% on EffectSpellClassMask [4096, 512, 0] matching Stoneshard 681536 Flags[1]=512 and Geode Barrage bolt 803138 Flags[0]=4096; Geomancy set 2028 Hammer subclass 4 satisfies 704402 EquippedItemSubClassMask 34961). Casts Stoneshard 681536 (400 Rage, cast_power 1000, 2000 ms cast) 20 non-crit trials per arm without vs with real learn of 704402: expected ratio 1.25 (+25%, G-19 band +23% to +27%, excludes 0% and +50%). Paired with geode_barrage. Reference search 2026-11-27: coa-history 704402/524366: 0 events in 186 logs; bindmysoul snapshot shows older 20% state (G-9 older reference); coabuildhub spells_master_index.json and installed /srv/coa/server-data/dbc Spell.dbc govern."
+    },
+    {
+      "spell": 704402,
+      "name": "One With The Earth (Geode Barrage damage +25%)",
+      "kind": "hit_ratio",
+      "variant": "geode_barrage",
+      "label_suffix": "geode_barrage",
+      "quote": "Increases the damage of Stoneshard and Geode Barrage by $s2%",
+      "expected": 1.25,
+      "cast_spell": 502776,
+      "observe_spell": 803138,
+      "learn": [
+        502776
+      ],
+      "fixture": {
+        "spell_power": 5000
+      },
+      "cast_wait_ms": 4200,
+      "control": {
+        "auras": [
+          [
+            680486,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          704402
+        ],
+        "auras": [
+          [
+            680486,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 25 (Spell.dbc 704402 Effect[1] aura 108 SPELLMOD_DAMAGE +25% on EffectSpellClassMask[0] 4096 Geode Barrage bolt 803138; Geomancy set 2028 Hammer satisfies EquippedItemSubClassMask 34961). Casts Geode Barrage 502776 (2500 ms cast + 1000 ms channel firing 803138 bolts, cast_wait_ms 4200) 20 trials per arm without vs with real learn of 704402: expected ratio 1.25 (+25%, G-19 band +23% to +27%, excludes 0% and +50%). Paired with stoneshard. Reference search 2026-11-27: see stoneshard."
+    },
+    {
+      "spell": 704402,
+      "name": "One With The Earth (Stoneshard restores 4% of maximum mana)",
+      "kind": "metric_delta",
+      "variant": "mana_restore",
+      "label_suffix": "mana_restore",
+      "quote": "and Stoneshard now restores $524366s1% of your maximum mana.",
+      "trigger_spell": 681536,
+      "gate_spell": 704402,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 524366,
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.04,
+      "tolerance": 0.001,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$524366s1 = 4 (Spell.dbc 704402 Effect[0] aura 42 -> 524366 Energize 4%, Effect[0] 137 SPELL_EFFECT_ENERGIZE_PCT MiscValue 0 Mana BasePoints 3 + DieSides 1 = 4% max mana; rev_1789898499705780100.sql spell_proc 704402 Mask1 512 Stoneshard 681536, ProcFlags 65536, SpellPhaseMask 4 FINISH, DisableEffectsMask 2, Chance 100). Both phases set Mana to 0 (disable_regeneration true) and Rage to 1000 (Stoneshard 681536 costs 400 Rage, 2000 ms cast, wait_ms 2600): spell_energize_total(524366, power 0) / max_power(0) reads 0 before learn (control) and 0.04 after real learn of 704402 (tol 0.001 absorbs integer floor of 1 mana while excluding 0.036 and 0.044, 0, and 0.08). Reference search 2026-11-27: see stoneshard."
+    },
+    {
+      "spell": 706171,
+      "name": "Primal Strikes (Physical ability crit generates 3 Rage = 30 raw)",
+      "kind": "metric_delta",
+      "variant": "crit_rage",
+      "label_suffix": "crit_rage",
+      "quote": "Critical strikes with abilities that deal Physical damage now generate $/10;560970s1 Rage.",
+      "trigger_spell": 706494,
+      "gate_spell": 706171,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 500,
+      "disable_regeneration": true,
+      "force_crit": "melee",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560970,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;560970s1 = 3 Rage = 30 raw Rage (Spell.dbc 706171 Effect[0] aura 42 -> 560970 Primal Strike, Effect[0] 30 SPELL_EFFECT_ENERGIZE MiscValue 1 Rage BasePoints 29 + DieSides 1 = 30 raw Rage; rev_1789946743556629100.sql spell_proc 706171 SchoolMask 1 Physical, ProcFlags 332048, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 CRIT, Chance 100 + aura_ascension_primal_strikes in AscensionPrimalistPrimalStrikes.cpp:10-26). Casts single-hit Physical melee ability Rylak's Bite 706494 (200 Rage, cast_power 500, disable_regeneration true, force_crit 'melee') at dummy: spell_energize_total(560970, power 1) reads 0 before learn (control) and exactly 30 after real learn of 706171 (tol 0, excludes 0 and 60). Paired with non_crit_zero scope control. Reference search 2026-11-27: coa-history 706171 0 events (passive), 560970 1572 SPELL_ENERGIZE events across 10 logs (min=3, max=3, mean=3.0 displayed Rage); bindmysoul, advancement.tsv, and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706171,
+      "name": "Primal Strikes (control: non-crit Physical ability generates 0 Rage)",
+      "kind": "metric_delta",
+      "variant": "non_crit_zero",
+      "label_suffix": "non_crit_zero",
+      "quote": "Critical strikes with abilities that deal Physical damage now generate $/10;560970s1 Rage.",
+      "trigger_spell": 706494,
+      "gate_spell": 706171,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 560970,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Scope control for Primal Strikes 706171 ('Critical strikes'): same Rylak's Bite 706494 cast with 64481 (-100% weapon crit) on caster so hit is non-critical: spell_energize_total(560970, power 1) remains 0 both before and after learning 706171. Reference search 2026-11-27: see crit_rage."
+    },
+    {
+      "spell": 706622,
+      "name": "Raging Earth (681089 base Nature periodic damage at reference AP 126)",
+      "kind": "metric_delta",
+      "variant": "base_damage",
+      "label_suffix": "base_damage",
+      "quote": "Your Quake now creates a fissure beneath you that deals an additional ${$681089m1*$<scalingbp>+$AP*0.08} Nature damage",
+      "trigger_spell": 505157,
+      "gate_spell": 706622,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681089,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 461,
+      "tolerance": 4,
+      "wait_ms": 6800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681089,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 periodic ticks of 681089 (Amplitude 2000 ms over Duration 6000 ms)."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "${$681089m1*$<scalingbp>+$AP*0.08} = 180.91..181.89 per tick before class tuning at level-60 reference AP 126.0 (Spell.dbc 681089 Effect[0] 27 PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 172 + DieSides 2 = 173..174, SchoolMask 8 Nature, Radius 5 yd, Amplitude 2000 ms, Duration 6000 ms; AscensionScalingBaseData.h:170 {681089, 1} scalingbp(60) = 0.9874309669 -> 170.83..171.81 + 126*0.08 = 180.91..181.89; rev_1789895382365876800.sql spell_proc 706622 Mask2 256 Quake 505157, Chance 100 + spell_bonus_data 681089 ap_dot_bonus = 0.08). Multiplied by Primalist class tuning 887019 -15% PvE damage done (AscensionClassTuning.h:40 -> 0.85x): floor(180.91..181.89 * 0.85) = 153..154 per tick x 3 ticks = 459..462 (expected 461 +- 4, excludes 0, +-10%, and double 922; companion arm verifies exact count 3; 823764 no resist, 33143 no crit). Paired with ap_scaling. Reference search 2026-11-27: coa-history 706622 0 events, 681089 1993 SPELL_PERIODIC_DAMAGE events across 6 logs (min 42, max 249, mean 55.0 at lower levels); bindmysoul shows older base 73 + 8% AP (G-9 older reference); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706622,
+      "name": "Raging Earth (681089 AP scaling 0.08 per tick at +2000 AP = 2126 total)",
+      "kind": "metric_delta",
+      "variant": "ap_scaling",
+      "label_suffix": "ap_scaling",
+      "quote": "Your Quake now creates a fissure beneath you that deals an additional ${$681089m1*$<scalingbp>+$AP*0.08} Nature damage",
+      "trigger_spell": 505157,
+      "gate_spell": 706622,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681089,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 869,
+      "tolerance": 5,
+      "wait_ms": 6800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling check for Raging Earth 681089 (spell_bonus_data ap_dot_bonus = 0.08 in rev_1789895382365876800.sql). With player_attack_power 2000 added to reference AP 126 (total AP 2126): (173..174 * 0.9874309669 + 2126 * 0.08) * 0.85 class tuning 887019 (AscensionClassTuning.h:40) = (170.83..171.81 + 170.08) * 0.85 = 289.77..290.61 -> 289..290 per tick x 3 ticks = 867..870 (expected 869 +- 5, strictly excludes 0% AP = 459 and 16% AP = 1279). Reference search 2026-11-27: see base_damage."
+    },
+    {
+      "spell": 706622,
+      "name": "Raging Earth (681089 ticks every 2000 ms)",
+      "kind": "hit_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $681089t1 sec",
+      "learn": [
+        706622
+      ],
+      "trigger_spell": 505157,
+      "hit_spell": 681089,
+      "expected_ms": 2000,
+      "window": [
+        1500,
+        6800
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 1,
+      "observe_source": "$681089t1 = 2000 ms (Spell.dbc 681089 EffectAmplitude 2000 ms, DurationIndex 32 = 6000 ms). With 706622 learned, Quake 505157 spawns Raging Earth fissure 681089 ticking 3 times at 2000, 4000, 6000 ms inside [1500, 6800] ms (G-19 +-5% band [1900, 2100] ms; base_damage proves control without 706622 has 0 hits). Reference search 2026-11-27: see base_damage."
+    },
+    {
+      "spell": 706622,
+      "name": "Raging Earth (681089 fissure lasts 6000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $681089d",
+      "gate_spell": 706622,
+      "trigger_spell": 505157,
+      "trigger_power": 2400,
+      "aura": 681089,
+      "expected_ms": 6000,
+      "control_window_ms": 1000,
+      "window_ms": 8000,
+      "poll_ms": 50,
+      "poll_before_cast": true,
+      "observe_source": "$681089d = 6000 ms (Spell.dbc 681089 DurationIndex 32 = 6000 ms, Effect 27 PERSISTENT_AREA_AURA). Quake 505157 creates 681089 DynObj applying persistent area aura 681089 on dummy at cast time when 706622 is learned (0 in control), polled every 50 ms over 8000 ms inside G-19 +-5% band [5700, 6300] ms (excludes 5400 and 6600 ms). Reference search 2026-11-27: see base_damage."
+    },
+    {
+      "spell": 706633,
+      "name": "Killer's Path (party/raid melee attack power +5%)",
+      "kind": "party_stat_ratio",
+      "variant": "party_ap",
+      "label_suffix": "party_ap",
+      "raid": true,
+      "quote": "Increases the attack power of party and raid members by $s1%.",
+      "expected": 1.05,
+      "metric": "attack_power",
+      "radius_reason": "$s1 = 5 (Spell.dbc 706633 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 4 + DieSides 1 = +5%, EffectRadiusIndex 287 = 100 yd; no distance token in tooltip). Grouped raid ally outside caster subgroup reads attack_power before and after real learn of 706633. Reference search 2026-11-27: coa-history 706633: 0 events in 186 logs (passive); bindmysoul talents.normalized.json and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706633,
+      "name": "Killer's Path (party/raid ranged attack power +5%)",
+      "kind": "party_stat_ratio",
+      "variant": "party_rap",
+      "label_suffix": "party_rap",
+      "raid": true,
+      "quote": "Increases the attack power of party and raid members by $s1%.",
+      "expected": 1.05,
+      "metric": "ranged_attack_power",
+      "radius_reason": "$s1 = 5 (Spell.dbc 706633 Effect[1] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 167 SPELL_AURA_MOD_RANGED_ATTACK_POWER_PCT, BasePoints 4 + DieSides 1 = +5%, EffectRadiusIndex 287 = 100 yd). Grouped raid ally outside caster subgroup reads ranged_attack_power before and after real learn of 706633. Reference search 2026-11-27: see party_ap."
+    },
+    {
+      "spell": 706633,
+      "name": "Killer's Path (group stack cap with Unleashed Rage 30802)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 30802,
+      "partner_effect": 1,
+      "metric": "attack_power",
+      "fields": {},
+      "observe_source": "pending_db_world/rev_20260908_05_guardian_completion.sql:303 spell_group 2000180 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) groups 706633 (+5%, Effect[0] aura 166) with 30802 Unleashed Rage (+4%, Effect[1] aura 166). Attack power is read baseline, after learning 706633 alone (+5%), and after also learning 30802: combined reading stays at +5% (not +9%). Reference search 2026-11-27: see party_ap."
+    },
+    {
+      "spell": 706633,
+      "name": "Killer's Path (melee critical strike chance +3%)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "In addition, increases your critical strike chance by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706633,
+      "target": "caster",
+      "crit_field_refresh": true,
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s3 = 3 (Spell.dbc 706633 Effect[2] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 2 + DieSides 1 = +3%; Wildwalker weapon set). Reads live melee_crit_chance before and after real learn of 706633: expected_gain +3.0 +- 0.001 (excludes 0 and +6). Paired with spell_crit. Reference search 2026-11-27: see party_ap."
+    },
+    {
+      "spell": 706633,
+      "name": "Killer's Path (spell critical strike chance +3%)",
+      "kind": "metric_delta",
+      "variant": "spell_crit",
+      "label_suffix": "spell_crit",
+      "quote": "In addition, increases your critical strike chance by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706633,
+      "target": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s3 = 3 (Spell.dbc 706633 Effect[2] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 2 + DieSides 1 = +3%). Reads live Nature spell_crit_chance (school 3) before and after real learn of 706633: expected_gain +3.0 +- 0.001 (excludes 0 and +6). Paired with melee_crit. Reference search 2026-11-27: see party_ap."
+    },
+    {
+      "spell": 800185,
+      "name": "Primal Shaman's Mask (Geode 804002 base Physical damage at reference stats)",
+      "kind": "metric_delta",
+      "variant": "geode_base_damage",
+      "label_suffix": "geode_base_damage",
+      "quote": "@s:804002:0@",
+      "trigger_spell": 681536,
+      "gate_spell": 800185,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "forced_roll": 800185,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 154,
+      "tolerance": 3,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$m1*$<scalingbp>+$SP*0.349+$AP*.085} = 181.54..182.52 before class tuning at reference stats SP 0, AP 126.0 (Spell.dbc 804002 Effect[0] 2 SCHOOL_DAMAGE BasePoints 172 + DieSides 2 = 173..174, SchoolMask 1 Physical, DmgClass 1, Speed 30 yd/s; AscensionScalingBaseData.h:204 {804002, 1} scalingbp(60) = 0.9874309669 -> 170.83..171.81 + 126*0.085 = 181.54..182.52; rev_1789898501007536500.sql spell_bonus_data 804002 direct_bonus 0.349, ap_bonus 0.085; rev_1789904501542635600.sql spell_proc 800185 ProcFlags 69972, Chance 10 + aura_ascension_primalist_direct_damage). Multiplied by Primalist class tuning 887019 -15% PvE damage done (AscensionClassTuning.h:40 -> 0.85x): 153..155 unmitigated Physical (zero dummy armor 673 -528, non-crit 33143). Casts Stoneshard 681536 (2000 ms cast, wait_ms 2800) with forced_roll 800185: 0 before learn (control), 154 +- 3 after real learn (excludes 0, +-10%, and double 308). Paired with geode_sp_damage and geode_ap_damage. Reference search 2026-11-27: coa-history 800185 0 events, 804002 6030 SPELL_DAMAGE events across 13 logs (mean 1198.0), 804099 40278 SPELL_ENERGIZE events; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800185,
+      "name": "Primal Shaman's Mask (Geode 804002 SP scaling 0.349 at 2000 SP)",
+      "kind": "metric_delta",
+      "variant": "geode_sp_damage",
+      "label_suffix": "geode_sp_damage",
+      "quote": "@s:804002:0@",
+      "trigger_spell": 681536,
+      "gate_spell": 800185,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_spell_power": 2000,
+      "forced_roll": 800185,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 748,
+      "tolerance": 4,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SP scaling check for Geode 804002 (direct_bonus 0.349 in rev_1789898501007536500.sql). At player_spell_power 2000 and reference AP 126: (173..174*0.987431 + 2000*0.349 + 126*0.085) * 0.85 class tuning 887019 (AscensionClassTuning.h:40) = 879.54..880.52 * 0.85 = 747.6..748.4 unmitigated Physical (zero dummy armor 673 -528, non-crit 33143): expected 748 +- 4 (excludes 0 SP = 154 and 2x SP = 1341). Reference search 2026-11-27: see geode_base_damage."
+    },
+    {
+      "spell": 800185,
+      "name": "Primal Shaman's Mask (Geode 804002 AP scaling 0.085 at +2000 AP = 2126 total)",
+      "kind": "metric_delta",
+      "variant": "geode_ap_damage",
+      "label_suffix": "geode_ap_damage",
+      "quote": "@s:804002:0@",
+      "trigger_spell": 681536,
+      "gate_spell": 800185,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_attack_power": 2000,
+      "forced_roll": 800185,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 298,
+      "tolerance": 4,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling check for Geode 804002 (ap_bonus 0.085 in rev_1789898501007536500.sql). With player_attack_power 2000 added to reference AP 126 (total AP 2126) and SP 0: (173..174*0.987431 + 2126*0.085) * 0.85 class tuning 887019 (AscensionClassTuning.h:40) = 351.54..352.52 * 0.85 = 297..299 unmitigated Physical (zero dummy armor 673 -528, non-crit 33143): expected 298 +- 4 (excludes 0 AP = 145 and 2x AP = 452). Reference search 2026-11-27: see geode_base_damage."
+    },
+    {
+      "spell": 800185,
+      "name": "Primal Shaman's Mask (Geode 804002 generates 5 Rage = 50 raw via 804099)",
+      "kind": "metric_delta",
+      "variant": "geode_rage",
+      "label_suffix": "geode_rage",
+      "quote": "@s:804002:0@",
+      "trigger_spell": 681536,
+      "gate_spell": 800185,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "forced_roll": 800185,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804099,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;s2 = 5 Rage = 50 raw Rage (Spell.dbc 804002 Effect[1] 142 TRIGGER_SPELL_WITH_VALUE BasePoints 49 + DieSides 1 = 50 -> 804099 Rage Generation Effect[0] 30 SPELL_EFFECT_ENERGIZE MiscValue 1 Rage). Casts Stoneshard 681536 (400 Rage, cast_power 1000, disable_regeneration true, 2000 ms cast, wait_ms 2800) with forced_roll 800185: spell_energize_total(804099, power 1) reads 0 before learn (control) and exactly 50 after real learn of 800185 (tol 0, excludes 0 and 100). Reference search 2026-11-27: see geode_base_damage."
+    },
+    {
+      "spell": 805643,
+      "name": "Mountain Mover (avoiding an attack grants 805644 held at 9.4s of 10s)",
+      "kind": "metric_delta",
+      "variant": "duration_held",
+      "label_suffix": "duration_held",
+      "quote": "Avoiding an attack grants a stack of Mountain Mover for $805644d,",
+      "trigger_spell": 60235,
+      "gate_spell": 805643,
+      "target": "caster",
+      "measure_actor": "caster",
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 400
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805644,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9100,
+      "expire_ms": 11000,
+      "game_time": {
+        "after": [
+          9000,
+          9300
+        ]
+      },
+      "apply_stamp": {
+        "aura": 805644,
+        "window": [
+          9050,
+          9950
+        ],
+        "source": "805644 DurationIndex 1 = 10000 ms (Spell.dbc); held inside 9050..9950 ms excludes 9000 ms (-10%)."
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$805644d = 10000 ms (Spell.dbc 805644 DurationIndex 1 = 10000 ms; 805643 Effect[2] aura 42 -> 805644; rev_1789904503976597800.sql spell_proc 805643 ProcFlags 680, HitMask 52 MISS|DODGE|PARRY, DisableEffectsMask 3, Chance 100). Striker casts melee Strike 11976 once with caster_avoidance dodge 100 / parry 0 in both phases: control (805643 unlearned) reads aura 805644 = 0; treatment (real learn) reads aura 805644 = 1 with apply_stamp bracketing age inside [9050, 9950] ms (excluding 9000 ms, 10% short). Paired with duration_gone. Reference search 2026-11-27: coa-history 805643 0 events, 805644 739 SPELL_AURA_APPLIED / 739 REMOVED / 347 APPLIED_DOSE across 7 logs; bindmysoul shows older text without +5% damage part (G-9 older reference); coabuildhub and installed /srv/coa/server-data/dbc Spell.dbc govern."
+    },
+    {
+      "spell": 805643,
+      "name": "Mountain Mover (805644 expires cleanly by 10.6s of 10s)",
+      "kind": "metric_delta",
+      "variant": "duration_gone",
+      "label_suffix": "duration_gone",
+      "quote": "Avoiding an attack grants a stack of Mountain Mover for $805644d,",
+      "trigger_spell": 60235,
+      "gate_spell": 805643,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 400
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805644,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9100,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9000,
+          9300
+        ],
+        "expired": [
+          10000,
+          10400
+        ]
+      },
+      "apply_stamp": {
+        "aura": 805644,
+        "window": [
+          9050,
+          9950
+        ],
+        "source": "805644 DurationIndex 1 = 10000 ms; held in 9050..9950 ms and gone 1000 ms later (< 10950 ms, excludes +10% 11000 ms)."
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper-bound companion to duration_held ($805644d = 10000 ms). With 805643 known from start, unstruck control reads 0; after 1 dodged Strike 11976, reads aura 805644 = 1 inside [9050, 9950] ms and 0 after +1000 ms expiry_wait_ms (total age ~10450..10850 ms < 11000 ms, excluding +10% long). Reference search 2026-11-27: see duration_held."
+    },
+    {
+      "spell": 805643,
+      "name": "Mountain Mover (805644 stacks cap at 5 after 7 avoided attacks)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking $805644u times.",
+      "trigger_spell": 60235,
+      "gate_spell": 805643,
+      "target": "caster",
+      "measure_actor": "caster",
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 7,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805644
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "$805644u = 5 (Spell.dbc 805644 StackAmount 5, DurationIndex 1 = 10000 ms). Striker casts melee Strike 11976 seven times 300 ms apart (2100 ms < 10000 ms) with caster_avoidance dodge 100 / parry 0 in both phases: aura_stacks(805644) reads 0 before learn (control) and exactly 5 after real learn of 805643 (tol 0, excludes 4 and 6). Reference search 2026-11-27: see duration_held."
+    },
+    {
+      "spell": 805643,
+      "name": "Mountain Mover (Wildclaw consumes 5 stacks to cost 50% less Rage = 150 vs 300)",
+      "kind": "metric_delta",
+      "variant": "wildclaw_cost",
+      "label_suffix": "wildclaw_cost",
+      "quote": "Wildclaw consumes Mountain Mover stacks to cost $805644s1% less Rage",
+      "trigger_spell": 520566,
+      "gate_spell": 805643,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 5,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 700,
+      "expected": 850,
+      "expected_gain": 150,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 805644
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 consumes all Mountain Mover 805644 stacks (rev_1789904503976597800.sql spell_proc 805644 Mask0 1, Charges 1, AttributesMask 8)."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$805644s1 = 10% less Rage per stack (Spell.dbc 805644 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 14 SPELLMOD_COST BasePoints -11 + DieSides 1 = -10% per stack on EffectSpellClassMask 1 Wildclaw 520566, base cost 300 raw Rage). Both phases hold Rage at 1000 (disable_regeneration true), dodge 5 Strikes 11976 (0 stacks in control, 5 real stacks = -50% cost in treatment), then cast Wildclaw 520566 at dummy: remaining Rage reads 700 in control (spent 300) vs 850 in treatment (spent 150, gain +150, tol 0, excludes 0% = 700 and 100% = 1000); companion arm confirms 805644 stacks drop to 0 after Wildclaw. Reference search 2026-11-27: see duration_held."
+    },
+    {
+      "spell": 805643,
+      "name": "Mountain Mover (Wildclaw deals +5% damage per stack = +25% at 5 avoided stacks)",
+      "kind": "hit_ratio",
+      "variant": "wildclaw_damage",
+      "label_suffix": "wildclaw_damage",
+      "quote": "and deal $805644s3% more damage per stack.",
+      "expected": 1.25,
+      "observe_spell": 520566,
+      "learn": [
+        520566
+      ],
+      "target": "striker",
+      "cast_power": 1000,
+      "fixture": {
+        "attack_power": 10000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          805643
+        ]
+      },
+      "avoided_grant": {
+        "proc_aura": 805644,
+        "striker_entry": 36,
+        "strikers": 6,
+        "striker_auras": [
+          42716,
+          62531,
+          2116852
+        ],
+        "swing_ms": 500,
+        "grant_ms": 2000,
+        "lead_ms": 1000
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "$805644s3 = 5% more damage per stack (Spell.dbc 805644 Effect[2] aura 108 ADD_PCT_MODIFIER MiscValue 0 SPELLMOD_DAMAGE BasePoints 4 + DieSides 1 = +5% per stack on EffectSpellClassMask 1 Wildclaw 520566). Earned via real avoided_grant (6 stationary strikers 36 with 42716/62531/2116852, dodge 100 / parry 0 for 2000 ms + 1000 ms lead -> >= 12 dodges per trial, capping 805644 at 5 stacks = +25% before every treatment Wildclaw cast; read present in treatment and absent in control, else void). At attack_power 10000, 20 non-crit trials of Wildclaw 520566 (cast_power 1000) at striker measure ratio 1.25 (+25%, G-19 band +23% to +27%, excludes 0% and +50%). Reference search 2026-11-27: see duration_held."
     }
   ],
   "player_observations": [],
