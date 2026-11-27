@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "name": "Ranger Lethal Cunning grants an Advantage stack on entering Elude, then every 5 sec (704320)",
+  "contract": "Ranger ADR 0011 regression (owner ruling Q-rg-17 at_entry). Lethal Cunning 704320 reads 'Entering Elude generates 1 stack of Advantage and $704321s2 Focus every $704321t1 sec for $704321d.' The Elude aura hook casts 704321, whose aura 23 triggers Advantage buffer 524860 (which triggers Advantage 804329) every 5000 ms with no initial tick, so the first stack came at 5 sec (flow/la Q-la-2). The hook now also casts 524860 once on entering Elude; the 5 sec period and its Focus are unchanged. Two level-60 Rangers enter Elude with a real cast: cunning (talent learned) reads 1 Advantage at entry, still 1 at 4 sec, 2 at 5.5 sec and 3 at 10.5 sec; control (no talent) reads 0 at each point. Before the fix the cunning arm read 0 at entry and 1 at 5.5 sec. Run 20261127-211959 read 1, 1, 2, 3 and 0, 0, 0, 0.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "cunning",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "control",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "cunning",
+      "spell": 801345
+    },
+    {
+      "action": "learn",
+      "actor": "cunning",
+      "spell": 704320
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Lethal Cunning is active",
+      "actor": "cunning",
+      "metric": "aura",
+      "spell": 704320,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Advantage before Elude (cunning)",
+      "actor": "cunning",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Enter Elude (cunning)",
+      "actor": "cunning",
+      "spell": 801345
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: in Elude (cunning)",
+      "actor": "cunning",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Q-rg-17: one Advantage stack on entering Elude (cunning)",
+      "actor": "cunning",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "No further stack before the first 5 sec period (cunning)",
+      "actor": "cunning",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "A second stack at 5 sec (cunning)",
+      "actor": "cunning",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "A third stack at 10 sec (cunning)",
+      "actor": "cunning",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: still in Elude (cunning)",
+      "actor": "cunning",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 801345
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Lethal Cunning on the control",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 704320,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Advantage before Elude (control)",
+      "actor": "control",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Enter Elude (control)",
+      "actor": "control",
+      "spell": 801345
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: in Elude (control)",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Q-rg-17: one Advantage stack on entering Elude (control)",
+      "actor": "control",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "No further stack before the first 5 sec period (control)",
+      "actor": "control",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "A second stack at 5 sec (control)",
+      "actor": "control",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "A third stack at 10 sec (control)",
+      "actor": "control",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: still in Elude (control)",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1
+    }
+  ]
+}
