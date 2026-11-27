@@ -10292,6 +10292,875 @@
         ]
       },
       "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 707850 learned: no poison on the dummy: expected mean ratio 1.0, so the bonus of the poisoned entry comes from the Poisoned state."
+    },
+    {
+      "spell": 806448,
+      "name": "Woodland Arrow (damage grows with Advantage: 2 stacks against 1)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "advantage_damage",
+      "label_suffix": "advantage_damage",
+      "quote": "Damage and cooldown reduction increased for each stack of Advantage.",
+      "expected": 1.2308,
+      "observe_spell": 806448,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            2
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 74,
+      "parts": 5,
+      "expected_source": "Advantage 804329 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 29 + 1 = +30% per stack, EffectSpellClassMask word 2 8192 = the SpellFamilyFlags[2] of Woodland Arrow 806448 (StackAmount 5, Spell.dbc); the pct modifier scales with the stacks. The cast requires at least one stack (the control cannot cast at 0), so the control carries 1 stack (+30%) and the treatment 2 stacks (+60%): a non-critical Woodland Arrow reads x1.6/1.3 = 1.2308 (tool8 notes, behaviours.py required-aura step keeps the entry stacks, ADR 1346). The armor and the class aura 887009 cancel alike. Focus is set to 100 before each cast."
+    },
+    {
+      "spell": 520834,
+      "name": "Scavenger (Snapseed cooldown -5 sec)",
+      "kind": "cost_gate",
+      "variant": "snapseed",
+      "label_suffix": "snapseed",
+      "quote": "Increases the duration of Battle Screech and reduces the cooldown of Snapseed by $/1000;s1 sec.",
+      "gated_spell": 804027,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "rooted_dummy": true,
+      "dummy_distance": 4,
+      "observe_source": "520834 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 11 SPELLMOD_COOLDOWN, EffectBasePoints[1] -5001 + 1 = -5000 ms ($/1000;s1 = 5), EffectSpellClassMask[1] word 1 16 = SpellFamilyFlags[1] 16 of Snapseed 804027 (RecoveryTime 20000, Spell.dbc), which goes from 20000 ms to 15000 ms. The dummy is rooted so the knockback of Snapseed (807167) leaves it in range (ADR 1331); margin 500 ms is 10% of the 5000 ms cut."
+    },
+    {
+      "spell": 520834,
+      "name": "Scavenger (Battle Screech lasts 20 sec: held to 18.3 s, gone by 21.7 s)",
+      "kind": "metric_delta",
+      "variant": "screech_duration",
+      "label_suffix": "screech_duration",
+      "quote": "Increases the duration of Battle Screech and reduces the cooldown of Snapseed by $/1000;s1 sec.",
+      "trigger_spell": 706399,
+      "gate_spell": 520834,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 706399
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 19000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          18250,
+          19750
+        ],
+        "expired": [
+          20250,
+          21750
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "520834 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 1 SPELLMOD_DURATION, EffectBasePoints[0] 4999 + 1 = +5000 ms ($/1000;s1 = 5), EffectSpellClassMask[0] word 2 8 = SpellFamilyFlags[2] 8 of Battle Screech 706399 (DurationIndex 8 = 15000 ms): 20000 ms with the passive. One real cast with the passive learned at the start: the aura 706399 is present on the caster when read 18250..19750 ms after the cast (game time) and gone at 20250..21750 ms, so the duration lies in the band, excluding 10% off on both sides. Control: nothing cast in the before phase (same shape as the Battle Screech ally_held entry)."
+    },
+    {
+      "spell": 560339,
+      "name": "Sly (Elude cooldown -10% per Advantage stack: 3 stacks, 10 s to 7 s)",
+      "kind": "cost_gate",
+      "variant": "elude_advantage",
+      "label_suffix": "elude_advantage",
+      "quote": "Your Woodland Adept and Elude now triggers a $s1% reduced cooldown for each stack of Advantage active when cast.",
+      "gated_spell": 801345,
+      "resource": "cooldown",
+      "reduction": 3000,
+      "margin_ms": 300,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 801345,
+          "auras": [
+            804329
+          ],
+          "stacks": 3,
+          "reason": "Advantage 804329 is held at 3 stacks on the caster before every Elude cast: the cooldown cut of Sly scales with the stacks active when the spell is cast (companion 802612 Effect[1] aura 108 cooldown modifier, mask word 2 16384 = Elude 801345 and Woodland Adept 570015)"
+        }
+      ],
+      "observe_source": "560339 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 12 SPELLMOD_EFFECT2, EffectBasePoints[0] -11 + 1 = -10 ($s1), EffectSpellClassMask[0] word 0 2147483648 = SpellFamilyFlags[0] of the Advantage companion 802612 (Skullpiercer Focus Regen Advantage Hidden, StackAmount 5), whose Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 11 SPELLMOD_COOLDOWN carries mask word 2 16384 = SpellFamilyFlags[2] 16384 of Elude 801345 (RecoveryTime 10000) and Woodland Adept 570015 (180000); AscensionRangerSecondary.cpp keeps the companion stacks equal to the Advantage stacks. Three stacks cut 30%: Elude 10000 ms to 7000 ms. Elude carries SPELL_ATTR0_COOLDOWN_ON_EVENT with a self aura, so the cost_gate cancels it after each priming cast (ADR 1349); margin 300 ms is 10% of the 3000 ms cut."
+    },
+    {
+      "spell": 560339,
+      "name": "Sly (Woodland Adept cooldown -10% per Advantage stack: 3 stacks, 180 s to 126 s)",
+      "kind": "cost_gate",
+      "variant": "adept_advantage",
+      "label_suffix": "adept_advantage",
+      "quote": "Your Woodland Adept and Elude now triggers a $s1% reduced cooldown for each stack of Advantage active when cast.",
+      "gated_spell": 570015,
+      "resource": "cooldown",
+      "reduction": 54000,
+      "margin_ms": 5400,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 570015,
+          "auras": [
+            804329
+          ],
+          "stacks": 3,
+          "reason": "Advantage 804329 is held at 3 stacks on the caster before every Woodland Adept cast: the cut scales with the stacks active when the spell is cast"
+        }
+      ],
+      "observe_source": "Same modifier as the Elude entry: companion 802612 Effect[1] cooldown modifier with mask word 2 16384 also matches Woodland Adept 570015 (RecoveryTime 180000, Effect[2] triggers Elude); three stacks cut 30%: 180000 ms to 126000 ms; margin 5400 ms is 10% of the 54000 ms cut."
+    },
+    {
+      "spell": 561395,
+      "name": "Falcon Scout (the tracking and detection aura lasts 60 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Summon a falcon and see through its eyes for $d, allowing you to see stealthed and invisible enemies and to track humanoids for the duration.",
+      "expected_ms": 60000,
+      "applied_aura": 561395,
+      "target": "caster",
+      "cast_spell": 561395,
+      "cast_target": "caster",
+      "observe_source": "Falcon Scout 561395 DurationIndex 3 = 60000 ms ($d, SpellDuration.dbc); Effect[1] aura 44 SPELL_AURA_TRACK_CREATURES (MiscValue 7, humanoids) and Effect[2] aura 17 SPELL_AURA_MOD_STEALTH_DETECT (BasePoints 999 + 1) apply to the caster. One real cast at the caster; the aura 561395 on the caster ends 60000 ms after the cast (the expiry pair: present just before, absent just after)."
+    },
+    {
+      "spell": 561395,
+      "name": "Falcon Scout (summons a falcon)",
+      "kind": "metric_delta",
+      "variant": "falcon",
+      "label_suffix": "falcon",
+      "quote": "Summon a falcon and see through its eyes for $d, allowing you to see stealthed and invisible enemies and to track humanoids for the duration.",
+      "trigger_spell": 561395,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 503001
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Falcon Scout 561395 Effect[0] 28 SPELL_EFFECT_SUMMON of creature 503001 (MiscValue), MiscValueB 1301, ImplicitTargetA 32 DEST_CASTER_SUMMON. The caster owns no creature 503001 before the cast (control, nothing cast) and one after one real cast."
+    },
+    {
+      "spell": 704317,
+      "name": "Boots of Elvenkind (window: snare still held past its reduced end less 10%)",
+      "kind": "metric_delta",
+      "variant": "window_held",
+      "label_suffix": "window_held",
+      "quote": "and reduces the duration of movement slowing effects on you by $s1%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "strike": {
+        "spell": 8056,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 6344,
+        "after_trigger_ms": 100,
+        "striker_entry": 36
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 8056
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 25,
+      "expire_ms": 21000,
+      "game_time": {
+        "after": [
+          6470,
+          6540
+        ]
+      },
+      "void_on_cast_failure": true,
+      "vehicle_landed": {
+        "max_step_ms": 25
+      },
+      "observe_source": "704317 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, MiscValue 11 (MECHANIC_SNARE), BasePoints -21 + 1 = -20 ($s1): snare durations on the caster x0.8. Vehicle Frost Shock 8056 (Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, Mechanic 11, instant, DurationIndex 31 = 8000 ms; striker spell_hit_bonus 100, landing counted by vehicle_landed): reduced end 6400 ms; 10% of the 1600 ms cut = 160 ms, excluded ends 6240 and 6560 ms. Same timing as the Solar Guardian 704581 window entries (strike after_trigger_ms 100, one world step of at most 25 ms): window_held reads the aura at a stamped game time of at least 6470 ms, an age of at least 6245 ms; window_gone at most 6630 ms, an age of at most 6555 ms. Control: the before phase without the talent, same steps, held at the full 8000 ms."
+    },
+    {
+      "spell": 704317,
+      "name": "Boots of Elvenkind (window: snare gone by its reduced end plus 10%, held without the talent)",
+      "kind": "metric_delta",
+      "variant": "window_gone",
+      "label_suffix": "window_gone",
+      "quote": "and reduces the duration of movement slowing effects on you by $s1%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "strike": {
+        "spell": 8056,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 6410,
+        "after_trigger_ms": 100,
+        "striker_entry": 36
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 8056
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 25,
+      "expire_ms": 21000,
+      "game_time": {
+        "after": [
+          6535,
+          6630
+        ]
+      },
+      "void_on_cast_failure": true,
+      "vehicle_landed": {
+        "max_step_ms": 25
+      },
+      "observe_source": "704317 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, MiscValue 11 (MECHANIC_SNARE), BasePoints -21 + 1 = -20 ($s1): snare durations on the caster x0.8. Vehicle Frost Shock 8056 (Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, Mechanic 11, instant, DurationIndex 31 = 8000 ms; striker spell_hit_bonus 100, landing counted by vehicle_landed): reduced end 6400 ms; 10% of the 1600 ms cut = 160 ms, excluded ends 6240 and 6560 ms. Same timing as the Solar Guardian 704581 window entries (strike after_trigger_ms 100, one world step of at most 25 ms): window_held reads the aura at a stamped game time of at least 6470 ms, an age of at least 6245 ms; window_gone at most 6630 ms, an age of at most 6555 ms. Control: the before phase without the talent, same steps, held at the full 8000 ms."
+    },
+    {
+      "spell": 680276,
+      "name": "Dirty Blades (the debuff reduces the healing the target receives by 20%)",
+      "kind": "metric_delta",
+      "variant": "heal_reduction",
+      "label_suffix": "heal_reduction",
+      "quote": "and reduces your target's healing received by $520571s2% for $520571d,",
+      "trigger_spell": 60235,
+      "gate_spell": 680276,
+      "target": "dummy",
+      "target_entry": 299,
+      "measure_actor": "caster",
+      "after_auras": [
+        [
+          520571,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "target_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 23783,
+        "target": "dummy",
+        "caster_entry": 299
+      },
+      "before_expected": 1500,
+      "expected": 2700,
+      "expected_gain": 1200,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520571 Effect[1] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -21 + 1 = -20 ($520571s2 = 20), applied to the melee target by the Dirty Blades proc (680276 Effect[0], AscensionRangerTalents.cpp:421-427; StackAmount 2, the max_stacks entry). The target (Young Wolf 299, non-mechanical, as the Bloodmage Hemostasis heal_reduction entry) casts Gift of Life 23783 (an exact 1500 heal, no crit) at itself after the trigger cast in both phases: 1500 without the debuff (control); with one stack of 520571 set on it by the caster before the after phase, 1500 x 0.8 = 1200 (cumulative 2700, gain 1200 within 2 for the float32 truncation, G-26/G-27)."
+    },
+    {
+      "spell": 705071,
+      "name": "Plumes of War (falconstrike critical strike chance +15%)",
+      "kind": "metric_delta",
+      "variant": "crit_falconstrike",
+      "label_suffix": "crit_falconstrike",
+      "quote": "Increases the critical strike chance of Falconstrike and Emerald Arrow by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705071,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 806443,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "expected_gain": 15,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705071 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 SPELLMOD_CRITICAL_CHANCE, BasePoints 14 + 1 = +15 ($s2), EffectSpellClassMask covering Falconstrike (SpellFamilyFlags[1] 4194304) and Emerald Arrow (SpellFamilyFlags[1] 67108864). The crit chance the caster's spell modifiers give falconstrike 806443 (spell_done_crit_chance, the player's SpellDoneCritChance with the op 7 modifiers) before the passive is learned (control) and after the learn: gain +15 points. The Bloodmage Bloodwell Eruption 560072 crit_gain entry uses the same read."
+    },
+    {
+      "spell": 705071,
+      "name": "Plumes of War (emerald arrow critical strike chance +15%)",
+      "kind": "metric_delta",
+      "variant": "crit_emerald_arrow",
+      "label_suffix": "crit_emerald_arrow",
+      "quote": "Increases the critical strike chance of Falconstrike and Emerald Arrow by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705071,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 806924,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "expected_gain": 15,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705071 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 SPELLMOD_CRITICAL_CHANCE, BasePoints 14 + 1 = +15 ($s2), EffectSpellClassMask covering Falconstrike (SpellFamilyFlags[1] 4194304) and Emerald Arrow (SpellFamilyFlags[1] 67108864). The crit chance the caster's spell modifiers give emerald arrow 806924 (spell_done_crit_chance, the player's SpellDoneCritChance with the op 7 modifiers) before the passive is learned (control) and after the learn: gain +15 points. The Bloodmage Bloodwell Eruption 560072 crit_gain entry uses the same read."
+    },
+    {
+      "spell": 803114,
+      "name": "Bounty Hunter (the debuff makes Advantage spenders hit 25% harder: Skullpiercer)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "spender_damage",
+      "label_suffix": "spender_damage",
+      "quote": "Damage dealt by Flank and Rusty Shiv now increases the target's damage taken from your Advantage spenders by $560722s1% for $560722d.",
+      "expected": 1.25,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          560722,
+          1
+        ]
+      ],
+      "control": {
+        "target_aura_amounts": [
+          [
+            560722,
+            0,
+            0
+          ]
+        ]
+      },
+      "treatment": {},
+      "critical": false,
+      "trials": 100,
+      "parts": 2,
+      "expected_source": "560722 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, BasePoints 24 + 1 = +25% ($560722s1), EffectSpellClassMask word 1 134250496 = Skullpiercer (134217728) and Assault (32768) among the Advantage spenders. The debuff 560722 is set on the dummy by the caster before every cast in both arms and its effect amount is set to 0 in the control arm (the Purity 680544 purity_damage shape): a non-critical Skullpiercer 501721 reads x1.25 against the control without it."
+    },
+    {
+      "spell": 800093,
+      "name": "Skewer (damage, +1000 attack power)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "Swing your spear at all enemies in front of you dealing $s1% Weapon Damage",
+      "expected": 2.4524,
+      "observe_spell": 800093,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 1,
+      "expected_source": "Skewer 800093 Effect[0] 31 WEAPON_PERCENT_DAMAGE 199 + 1 = 200% ($s1) and Effect[2] 121 NORMALIZED_WEAPON_DMG with BasePoints 0 + 1 = 1 flat: the stock Spell::EffectWeaponDmg path totals (weapon + attack power / 14 x normalized speed + flat) x 2.0 (the percent multiplies the whole sum). The Polearm set's main hand 15811 (77.24 to 108.2, mean 92.72, normalized speed 3.3; spell_weapon_sets 800093) plus melee attack power / 14 x 3.3: reference attack power 291: 92.72 + 68.59 + 1 = 162.31; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1291): 92.72 + 304.31 + 1 = 398.03; ratio 2.4524 (+145%). The 200%, the armor and the class aura 887009 cancel alike. Non-critical hits at the dummy 3 yd in front of the caster."
+    },
+    {
+      "spell": 800093,
+      "name": "Skewer (the reactivation pulls the marked enemy to the caster)",
+      "kind": "metric_delta",
+      "variant": "pull_distance",
+      "label_suffix": "pull_distance",
+      "quote": "You may reactivate the ability to pull all marked enemies to your location.",
+      "trigger_spell": 800148,
+      "cast_in_before": false,
+      "setup_casts": [
+        800093
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "target": "dummy",
+      "dummy_distance": 6,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 6,
+      "expected": 1.5,
+      "tolerance": 1.5,
+      "void_on_cast_failure": true,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Skewer (Pull) 800148 (TargetAuraSpell 800095, Effect[0] 145 SPELL_EFFECT_PULL_TOWARDS_DEST with ImplicitTargetB DEST_CASTER, Effect[2] REMOVE_AURA of 800095; EquippedItemSubClassMask 64 polearm): the pull of the marked enemy to the caster's location (the Tinker #2083 scenario tinker-w5-skewer-mark runs the same cast). A Skewer 800093 setup cast marks the dummy 6 yd away (cone, 10000 ms), then the pull is the timed cast: the 2D distance from the caster to the dummy reads 6 before (the uncast before phase) and at most 3 yd after (the enemy pulled next to the Ranger)."
+    },
+    {
+      "spell": 806978,
+      "kind": "metric_delta",
+      "trigger_spell": 681235,
+      "gate_spell": 806978,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          681787,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "name": "Dirty Fighter (Sucker Punch hits the target)",
+      "variant": "punch_hit",
+      "label_suffix": "punch_hit",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681235,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The quote is the text of 806978 the generator can match; the claim is the pulled-in sentence of Sucker Punch 681235 named by the entry. Dirty Fighter 806978 is a passive aura the caster holds (learned at the start); Sucker Punch 681235 (SpellFamilyFlags[1] 32768 = Assault, melee, Focus 25) is castable only while the caster holds the talent and Playing Dirty 681787 by itself (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34): Playing Dirty is set on the caster as a precondition fixture in both phases (the counter entries prove that two critical hits grant it) and the punch is cast at the dummy in the after phase only. The punch lands one damage hit on the dummy (no hit before, the control)."
+    },
+    {
+      "spell": 806978,
+      "kind": "metric_delta",
+      "trigger_spell": 681235,
+      "gate_spell": 806978,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          681787,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "name": "Dirty Fighter (Sucker Punch generates 5 stacks of Advantage)",
+      "variant": "punch_advantage",
+      "label_suffix": "punch_advantage",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "The quote is the text of 806978 the generator can match; the claim is the pulled-in sentence of Sucker Punch 681235 named by the entry. Dirty Fighter 806978 is a passive aura the caster holds (learned at the start); Sucker Punch 681235 (SpellFamilyFlags[1] 32768 = Assault, melee, Focus 25) is castable only while the caster holds the talent and Playing Dirty 681787 by itself (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34): Playing Dirty is set on the caster as a precondition fixture in both phases (the counter entries prove that two critical hits grant it) and the punch is cast at the dummy in the after phase only. Advantage 804329 reads 0 stacks before and 5 after the punch (Effect[2] 183 SPELL_EFFECT_ASCENSION_TRIGGER_DELAYED triggers 681786)."
+    },
+    {
+      "spell": 806978,
+      "name": "Dirty Fighter (the Sucker Punch crit buff lasts 8 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "crit_buff",
+      "label_suffix": "crit_buff",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "expected_ms": 8000,
+      "applied_aura": 681498,
+      "target": "caster",
+      "cast_spell": 681235,
+      "cast_target": "dummy",
+      "dummy_distance": 3,
+      "caster_auras": [
+        806978,
+        681787
+      ],
+      "observe_source": "The quote is the text of 806978 the generator can match; the claim is the pulled-in sentence of Sucker Punch 681235 named by the entry. Dirty Fighter 806978 is a passive aura the caster holds (learned at the start); Sucker Punch 681235 (SpellFamilyFlags[1] 32768 = Assault, melee, Focus 25) is castable only while the caster holds the talent and Playing Dirty 681787 by itself (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34): Playing Dirty is set on the caster as a precondition fixture in both phases (the counter entries prove that two critical hits grant it) and the punch is cast at the dummy in the after phase only. Sucker Punch Effect[1] triggers 681498 (DurationIndex 31 = 8000 ms, $681498d) on the caster: one real punch with the talent aura and Playing Dirty set as fixtures; the aura 681498 on the caster ends 8000 ms after the cast (the expiry pair)."
+    },
+    {
+      "spell": 806978,
+      "kind": "metric_delta",
+      "trigger_spell": 681235,
+      "gate_spell": 806978,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          681787,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "name": "Dirty Fighter (Assault critical strike chance +10% after the punch)",
+      "variant": "assault_crit_gain",
+      "label_suffix": "assault_crit_gain",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 503103,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "observe_source": "The quote is the text of 806978 the generator can match; the claim is the pulled-in sentence of Sucker Punch 681235 named by the entry. Dirty Fighter 806978 is a passive aura the caster holds (learned at the start); Sucker Punch 681235 (SpellFamilyFlags[1] 32768 = Assault, melee, Focus 25) is castable only while the caster holds the talent and Playing Dirty 681787 by itself (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34): Playing Dirty is set on the caster as a precondition fixture in both phases (the counter entries prove that two critical hits grant it) and the punch is cast at the dummy in the after phase only. 681498 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 SPELLMOD_CRITICAL_CHANCE, BasePoints 9 + 1 = +10 ($681498s1) on mask word 1 32768 (Assault): the crit chance of Assault 503103 reads the same before the punch and 10 points higher after it (gain 10)."
+    },
+    {
+      "spell": 806978,
+      "name": "Dirty Fighter (Sucker Punch takes the modifiers of Assault: Wild Strike and Assault crit +10%)",
+      "kind": "metric_delta",
+      "variant": "punch_scales",
+      "label_suffix": "punch_scales",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "trigger_spell": 60235,
+      "gate_spell": 801438,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 681235,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Sucker Punch 681235 carries SpellFamilyFlags[1] 32768 like Assault 503103/803108, so the spell modifiers aimed at Assault reach it: Wild Strike and Assault crit passive 801438 (Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE +10 on Wild Strike and Assault, a conformant claim of its own) is learned between the phases and the crit chance of Sucker Punch reads 10 points higher (the c0b spell_modifier 681235 read 1000 -> 1010)."
+    },
+    {
+      "spell": 803114,
+      "name": "Bounty Hunter (damage dealt by Rusty Shiv marks the target)",
+      "kind": "metric_delta",
+      "variant": "shiv_debuff",
+      "label_suffix": "shiv_debuff",
+      "quote": "Damage dealt by Flank and Rusty Shiv now increases the target's damage taken from your Advantage spenders by $560722s1% for $560722d.",
+      "trigger_spell": 561315,
+      "gate_spell": 803114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "after_trigger_casts": [
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 1700
+        }
+      ],
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 560722,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Rusty Shiv 561315 (DurationIndex 1 = 10000 ms) accumulates 20% of the damage the caster deals to the target and pays it at the end through Rusty Shiv 681459 (AscensionRangerDamage.cpp:60-160); a hit of 681459 with Bounty Hunter 803114 known casts the debuff 560722 on the target (HandleRangerBountyHunterHit, AscensionClassMechanics.cpp:947-952). Rusty Shiv carries Stances 536870912 (shapeshift form 30, SPELL_FAILED_ONLY_SHAPESHIFT 94 unaided in prove-02): Elude 801345 (Effect[2] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 30) is set on the caster at the start of each phase, as the Toxic Dart, Flank and Blackjack cost entries set it. The dummy stays at the melee default distance of 3 yd (the shiv is a melee spell, OUT_OF_RANGE 97 at 6 yd in prove-03). The caster casts the shiv at the dummy, then a Wild Strike 501732 (a melee dagger strike, learned) 1700 ms later, whose damage the shiv accumulates; 10500 ms after the shiv the debuff 560722 by the caster is read on the dummy: absent before (control, nothing cast) and present after.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        501732
+      ]
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (three of four Skullpiercers after Instinct are critical)",
+      "kind": "metric_delta",
+      "variant": "sp_four",
+      "label_suffix": "sp_four",
+      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        501721
+      ],
+      "target": "caster",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 501721,
+          "target": "dummy",
+          "delay_ms": 1700
+        },
+        {
+          "spell": 501721,
+          "target": "dummy",
+          "delay_ms": 1700
+        },
+        {
+          "spell": 501721,
+          "target": "dummy",
+          "delay_ms": 1700
+        },
+        {
+          "spell": 501721,
+          "target": "dummy",
+          "delay_ms": 1700
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501721,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707319 Effect[2] aura 42 PROC_TRIGGER_SPELL triggers Instinctual Combatant 520572 when Instinct 801434 is cast (DurationIndex 18 = 20000 ms, ProcCharges 3 set by ApplyRangerInstinctualCombatantContract, AscensionClassMechanics.cpp:668-700; Effect[1] aura 107 SPELLMOD_CRITICAL_CHANCE BasePoints 99 + 1 = +100 on mask word 1 134250496 = Skullpiercer 134217728 and Assault 32768). The talent is learned at the start; Instinct is cast, then four Skullpiercers 501721 (learned; the Advantage each needs is set as a fixture before each) 1700 ms apart: the critical Skullpiercer hits read exactly 3 (the guarantee covers the next 3, not the fourth). The reference character has no natural ranged critical chance (the earlier crit_rate arms read 0 in the control): the control reads 0 with nothing cast. Residual: none, ranged critical chance 0."
+    },
+    {
+      "spell": 800093,
+      "kind": "metric_delta",
+      "trigger_spell": 800093,
+      "gate_spell": 800148,
+      "learn": [
+        802397
+      ],
+      "target": "dummy",
+      "dummy_distance": 6,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802397
+      },
+      "quote": "Each enemy pulled reduces the cooldown of your Hookshot by 3 sec.",
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "name": "Hookshot cooldown cut by a pull: an attempt 300 ms after the reduced cooldown goes through",
+      "variant": "hookshot_cut_open",
+      "label_suffix": "hookshot_cut_open",
+      "after_trigger_casts": [
+        {
+          "spell": 802397,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 800148,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 802397,
+          "target": "dummy",
+          "delay_ms": 20700,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "before_expected": 67,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          23900,
+          25000
+        ]
+      },
+      "observe_source": "Skewer (Pull) 800148 Effect[1] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -3001 + 1 = -3000 ms, MiscValue 800360 (the Hookshot chain root), once per enemy pulled by Effect[0]; Hookshot 802397 RecoveryTime 25000. Timeline in both phases (the Relentless 704652 cooldown-cut shape): Skewer (trigger) marks the dummy 6 yd away at t0, a Hookshot priming cast 1600 ms later (cooldown reset first), the pull 1600 ms after that (800148 is the gate: unlearned in the before phase, whose cast is dropped, learned in the after phase, so the control differs by the pull alone), then a Hookshot attempt without a cooldown reset: 22300 ms after the priming cast (25000 - 3000 + 300): refused 67 without the pull (control), accepted (0) with it."
+    },
+    {
+      "spell": 800093,
+      "kind": "metric_delta",
+      "trigger_spell": 800093,
+      "gate_spell": 800148,
+      "learn": [
+        802397
+      ],
+      "target": "dummy",
+      "dummy_distance": 6,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802397
+      },
+      "quote": "Each enemy pulled reduces the cooldown of your Hookshot by 3 sec.",
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "name": "Hookshot cooldown cut by a pull: an attempt 300 ms before the reduced cooldown is still refused",
+      "variant": "hookshot_cut_early",
+      "label_suffix": "hookshot_cut_early",
+      "after_trigger_casts": [
+        {
+          "spell": 802397,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 800148,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 802397,
+          "target": "dummy",
+          "delay_ms": 20100,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "before_expected": 67,
+      "expected": 67,
+      "game_time": {
+        "after": [
+          23300,
+          24400
+        ]
+      },
+      "observe_source": "Skewer (Pull) 800148 Effect[1] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -3001 + 1 = -3000 ms, MiscValue 800360 (the Hookshot chain root), once per enemy pulled by Effect[0]; Hookshot 802397 RecoveryTime 25000. Timeline in both phases (the Relentless 704652 cooldown-cut shape): Skewer (trigger) marks the dummy 6 yd away at t0, a Hookshot priming cast 1600 ms later (cooldown reset first), the pull 1600 ms after that (800148 is the gate: unlearned in the before phase, whose cast is dropped, learned in the after phase, so the control differs by the pull alone), then a Hookshot attempt without a cooldown reset: 21700 ms after the priming cast (25000 - 3000 - 300): refused 67 in both phases, so the cut is no larger than 3000 ms."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (three Assaults after Instinct are critical)",
+      "kind": "metric_delta",
+      "variant": "assault_three",
+      "label_suffix": "assault_three",
+      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "setup_casts": [
+        801434,
+        503103,
+        503103,
+        503103
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "trigger_reset_after_setup": true,
+      "target": "dummy",
+      "phase_target_health_pct": [
+        19,
+        15
+      ],
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503103,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707319 triggers Instinctual Combatant 520572 on an Instinct 801434 cast (ProcCharges 3, +100 critical chance on Skullpiercer and Assault, AscensionClassMechanics.cpp:668-700). Assault 503103 is usable on enemies below 20% health only: the dummy is held at 19% (before) and 15% (after). The talent is known throughout; Thundering Strikes 16255 (aura 290 SPELL_AURA_MOD_CRIT_PCT) is set at -100% on the caster in both phases so the natural melee critical chance of Assault is 0 (the Bloodmage Relentless and Cultist damage_can_crit entries use the same fixture; a bare control Assault read one natural critical hit in prove-03 run 1). The before phase casts the trigger Instinct alone (no Assault: 0 critical hits); the after phase casts Instinct, three Assaults (setup casts, 2500 ms apart, Focus refilled, the Advantage each needs set as a fixture) and Instinct again as the trigger: all three Assault hits are critical (3). Residual: with the natural chance suppressed, a false pass needs three natural critical hits."
+    },
+    {
+      "spell": 705085,
+      "kind": "flat_chance_rate",
+      "variant": "refund_rate",
+      "label_suffix": "refund_rate",
+      "name": "Rub It In (each Advantage stack spent refunds a stack 20% of the time)",
+      "quote": "Each stack of Advantage spent now gives you a 20% chance to refund 1 stack of Advantage.",
+      "chance_pct": 20,
+      "trigger_spell": 501721,
+      "trigger_target": "dummy",
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "attempt_auras": [
+        {
+          "spell": 804329,
+          "stacks": 1,
+          "source": "Advantage 804329 held at exactly one stack before each cast (a precondition fixture, not the claim): a Skullpiercer spends every stack the caster holds (HandleRangerAdvantageSpent, AscensionClassMechanics.cpp:955-962), so one stack is one 20% roll; Skullpiercer's CasterAuraSpell is Advantage, which the Ranger would otherwise build with Quick Shots between casts"
+        }
+      ],
+      "cast_wait_ms": 2000,
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 501721
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 524659
+      },
+      "cycles": 450,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Skullpiercer 501721 is a single-target ranged shot (no chain, no radius) cast at the stream's own dummy by id; the Advantage fixture and the Advantage increment 524659 are auras and casts on the caster itself, and Rub It In acts only on the owner (HandleRangerAdvantageSpent reads the casting player)."
+      },
+      "observe_source": "Rub It In 705085 Effect[0] BasePoints 19 + 1 = 20 (the tooltip's 20%); HandleRangerAdvantageSpent (AscensionClassMechanics.cpp:955-962) rolls roll_chance_i(20) once per Advantage stack spent and each success calls AddRangerAdvantage, a triggered cast of Advantage Increment 524659. A forced_roll mutant does not reach that roll, so the rate is measured: one cycle holds Advantage at one stack, casts Skullpiercer at the stream's dummy (the trial is that cast, spending one stack) and counts the casts of 524659 (the event). Control: the talent unlearned for two cycles per stream and part: no refund may appear."
     }
   ],
   "player_observations": [],
