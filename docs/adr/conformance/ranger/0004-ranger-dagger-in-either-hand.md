@@ -63,11 +63,16 @@ answers Q-r2-1 the script is registered but bound to no spell, and the worldserv
   2, roll mean 8) + attack power x 1 (`spell_bonus_data` 803108) adds to the weapon part and is not scaled by Effect[2].
   The Mixed/Sword + Sword hit ratio is therefore (S + 1.75 W) / (S + W), not 1.75 as M-r2-8 states. The checker
   judges the ratio of (hit / k - S) instead, where the main-hand weapon term W cancels and S comes from the model the
-  Daggers/Polearm control validated. Flank's Effect[0] is `SPELL_EFFECT_NORMALIZED_WEAPON_DMG`, scaled by Effect[1], so
-  its hit ratio is the factor directly.
+  Daggers/Polearm control validated. Flank's Effect[0] is `SPELL_EFFECT_NORMALIZED_WEAPON_DMG`, scaled by Effect[1]
+  with the weapon roll, so every Flank arm is divided by its own (W + F).
 - Flank stays at 150% until the binding rows are applied. Its regression,
   `scenarios/exploratory/ranger/ranger-flank-dagger-either-hand.json` with `check_ranger_dagger_factor.py flank`, moves
-  into the catalog and `checks.json` with those rows. Its expected values: Mixed / Sword + Sword hit ratio 2.0,
-  Daggers/Polearm factor ratio 2.0, Polearm factor 1.5.
+  into the catalog and `checks.json` with those rows. The flank mode uses the same scripted probe (M-r5-4), so the
+  PvE Power of the swords sits in k. Flank's weapon term is normalized and cannot be read directly: the checker derives
+  the main hand's base damage from the read minimum and maximum less attack power / 14 x the read attack time,
+  requires it to match the item table, adds attack power / 14 x the normalized speed and truncates each edge as the
+  roll does; F is Effect[0]'s mean 165.5. Expected values: Polearm and Sword + Sword factors 1.5 (controls),
+  Daggers/Polearm and Mixed/Sword + Sword factor ratios 2.0 with the 99% interval excluding 1.0 and a half-width of at
+  most 0.8 of the half band (60 casts per arm).
 - The c0 value labels of Flank Effect[1] (150 against 300) are an incorrect test of the value read: the script acts at
   launch, and the hit is the behaviour proof (M-r2-6, Assault precedent M-r1-8).
