@@ -1623,7 +1623,9 @@
     "spell": 504732,
     "clause": "Physical damage dealt or taken now has a $h% chance to unleash Thorns on an enemy.",
     "labels": [
-      "504732 effect_value #0"
+      "504732 proc_rate",
+      "504732 behaviour_metric_delta taken_hit_procs",
+      "504732 behaviour_metric_delta non_physical_control"
     ],
     "kind": "claim"
   },
@@ -1635,25 +1637,30 @@
       {
         "claim": "dealing $o3 Nature Damage",
         "labels": [
-          "504732 effect_value #1"
+          "504732 behaviour_metric_delta periodic_damage"
         ]
       },
       {
         "claim": "over $d",
         "labels": [
-          "504732 spell_duration 504784 #2"
+          "504732 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Create thorns around an enemy, rooting them",
-        "labels": []
+        "labels": [
+          "504732 behaviour_metric_delta root"
+        ]
       }
     ]
   },
   {
     "spell": 504732,
     "clause": "Direct damage taken may end this effect.",
-    "labels": [],
+    "labels": [
+      "504732 behaviour_metric_delta direct_break",
+      "504732 behaviour_metric_delta periodic_no_break"
+    ],
     "kind": "claim"
   },
   {
@@ -1986,11 +1993,19 @@
     "claims": [
       {
         "claim": "Soothing Touch now dispels an additional poison effect.",
-        "labels": []
+        "labels": [
+          "524971 behaviour_dispel_count no_cast poison",
+          "524971 behaviour_dispel_count control poison",
+          "524971 behaviour_dispel_count mending_touch poison"
+        ]
       },
       {
         "claim": "Soothing Touch now dispels an additional disease effect.",
-        "labels": []
+        "labels": [
+          "524971 behaviour_dispel_count no_cast disease",
+          "524971 behaviour_dispel_count control disease",
+          "524971 behaviour_dispel_count mending_touch disease"
+        ]
       }
     ]
   },
@@ -2176,13 +2191,18 @@
   {
     "spell": 552011,
     "clause": "Damage taken from other players is reduced.",
-    "labels": [],
+    "labels": [
+      "552011 behaviour_hit_ratio players",
+      "552011 behaviour_hit_ratio creatures"
+    ],
     "kind": "claim"
   },
   {
     "spell": 552011,
     "clause": "Critical damage taken from players is reduced by another 20%.",
-    "labels": [],
+    "labels": [
+      "552011 behaviour_hit_ratio player_crits"
+    ],
     "kind": "claim"
   },
   {
@@ -2224,7 +2244,9 @@
     "spell": 560140,
     "clause": "Casting Seismic spells now extends the duration of Earthshaping by $/1000;536256s1 sec.",
     "labels": [
-      "560140 effect_value 536256e0 #0"
+      "560140 behaviour_metric_delta extends_earthshaping_held",
+      "560140 behaviour_metric_delta extends_earthshaping_gone",
+      "560140 behaviour_metric_delta non_seismic_no_extend"
     ],
     "kind": "claim"
   },
@@ -3354,7 +3376,10 @@
     "spell": 680410,
     "clause": "Auto attacks now reduce the cooldown of Mountain Hammer and Primal Rush by $/1000;680411s1 sec.",
     "labels": [
-      "680410 effect_value 680411e0 #0"
+      "680410 behaviour_metric_delta mountain_hammer_open",
+      "680410 behaviour_metric_delta mountain_hammer_bound",
+      "680410 behaviour_metric_delta primal_rush_open",
+      "680410 behaviour_metric_delta primal_rush_bound"
     ],
     "kind": "claim"
   },
@@ -4327,12 +4352,14 @@
       {
         "claim": "Increases your dodge chance by $s1%",
         "labels": [
-          "706161 effect_value e0 #0"
+          "706161 behaviour_metric_delta dodge"
         ]
       },
       {
         "claim": "Increases your parry chance by $s1%",
-        "labels": []
+        "labels": [
+          "706161 behaviour_metric_delta parry"
+        ]
       }
     ]
   },
@@ -4340,7 +4367,9 @@
     "spell": 706161,
     "clause": "and your Armor contribution from mail and plate by $s3%.",
     "labels": [
-      "706161 effect_value e2 #1"
+      "706161 behaviour_metric_delta mail_armor",
+      "706161 behaviour_metric_delta plate_armor",
+      "706161 behaviour_metric_delta leather_control"
     ],
     "kind": "claim"
   },
@@ -4593,7 +4622,8 @@
     "spell": 706220,
     "clause": "Damage dealt by your off hand weapon now has a $h% chance to launch a Geode at the enemy.",
     "labels": [
-      "706220 effect_value #0"
+      "706220 proc_rate",
+      "706220 behaviour_metric_delta mh_no_proc"
     ],
     "kind": "claim"
   },
@@ -4601,7 +4631,10 @@
     "spell": 706220,
     "clause": "Hurl an enchanted stone at the target, dealing ${$m1*$<scalingbp>+$SP*0.349+$AP*.085} Physical Damage",
     "labels": [
-      "706220 effect_value 804002e0 #1"
+      "706220 behaviour_metric_delta geode_base_damage",
+      "706220 behaviour_metric_delta geode_ap_damage",
+      "706220 behaviour_metric_delta geode_sp_damage",
+      "706220 behaviour_metric_delta geode_sp_magic_aura"
     ],
     "kind": "claim"
   },
@@ -4609,7 +4642,7 @@
     "spell": 706220,
     "clause": "and generating $/10;s2 Rage.",
     "labels": [
-      "706220 effect_value 804002e1 #2"
+      "706220 behaviour_metric_delta geode_rage"
     ],
     "kind": "claim"
   },
@@ -4617,7 +4650,7 @@
     "spell": 706338,
     "clause": "Increases the area damage dealt by Totemic Smash by $s1%,",
     "labels": [
-      "706338 effect_value e0 #0"
+      "706338 behaviour_metric_delta area_damage"
     ],
     "kind": "claim"
   },
@@ -4625,7 +4658,10 @@
     "spell": 706338,
     "clause": "but it now costs $/10;s3 additional Rage.",
     "labels": [
-      "706338 effect_value e2 #1"
+      "706338 cost_gate 802557 rage_cost without",
+      "706338 cost_gate 802557 rage_cost base",
+      "706338 cost_gate 802557 rage_cost with",
+      "706338 cost_gate 802557 rage_cost beyond"
     ],
     "kind": "claim"
   },
@@ -4936,12 +4972,15 @@
       {
         "claim": "Increases your healing received from others by $s1%",
         "labels": [
-          "707807 effect_value e0 #0"
+          "707807 behaviour_hit_ratio healing_received_from_ally",
+          "707807 behaviour_hit_ratio self_heal_no_double"
         ]
       },
       {
         "claim": "Increases your healing done by $s1%",
-        "labels": []
+        "labels": [
+          "707807 behaviour_hit_ratio healing_done"
+        ]
       }
     ]
   },
@@ -4953,12 +4992,14 @@
       {
         "claim": "Increases your dodge chance by $s1%",
         "labels": [
-          "707808 effect_value e0 #0"
+          "707808 behaviour_metric_delta dodge"
         ]
       },
       {
         "claim": "Increases your parry chance by $s1%",
-        "labels": []
+        "labels": [
+          "707808 behaviour_metric_delta parry"
+        ]
       }
     ]
   },
@@ -4966,7 +5007,9 @@
     "spell": 707808,
     "clause": "and your Armor contribution from mail and plate by $s3%.",
     "labels": [
-      "707808 effect_value e2 #1"
+      "707808 behaviour_metric_delta mail_armor",
+      "707808 behaviour_metric_delta plate_armor",
+      "707808 behaviour_metric_delta leather_control"
     ],
     "kind": "claim"
   },
@@ -6173,7 +6216,9 @@
     "spell": 805107,
     "clause": "Envelop a target in the Earthmother's love, healing them for ${$m1+0+$BH*1+$AP*1}.",
     "labels": [
-      "805107 effect_value #2"
+      "805107 behaviour_metric_delta heal_base",
+      "805107 behaviour_metric_delta heal_bh_aura",
+      "805107 behaviour_metric_delta heal_ap"
     ],
     "kind": "claim"
   },
@@ -6185,13 +6230,14 @@
       {
         "claim": "If used on an ally, $807858s2% of their damage taken is redirected to you",
         "labels": [
-          "805107 effect_value 807858e1 #0"
+          "805107 behaviour_metric_delta damage_redirect",
+          "805107 behaviour_metric_delta self_no_redirect"
         ]
       },
       {
         "claim": "for $807858d",
         "labels": [
-          "805107 spell_duration 807858 #1"
+          "805107 behaviour_metric_delta redirect_duration"
         ]
       }
     ]
@@ -6858,11 +6904,20 @@
     "claims": [
       {
         "claim": "You are now immune to bleeds",
-        "labels": []
+        "labels": [
+          "806583 behaviour_metric_delta bleed_immune",
+          "806583 behaviour_metric_delta non_bleed_control"
+        ]
       },
       {
         "claim": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
-        "labels": []
+        "labels": [
+          "806583 behaviour_hit_ratio parry_rating_no_can_parry",
+          "806583 behaviour_hit_ratio parry_geode_barrage",
+          "806583 behaviour_hit_ratio parry_geode",
+          "806583 behaviour_hit_ratio parry_seismic",
+          "806583 behaviour_hit_ratio parry_non_matching_control"
+        ]
       }
     ]
   },

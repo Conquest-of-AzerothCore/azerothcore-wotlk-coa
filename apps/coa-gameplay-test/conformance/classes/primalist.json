@@ -772,6 +772,95 @@
         }
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 504732,
+      "name": "Thorns (Physical damage dealt 10% proc rate)",
+      "tooltip": "Physical damage dealt or taken now has a $h% chance to unleash |cFFFFFFFFThorns|r on an enemy.@s:504784:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 804002
+      },
+      "trigger_text": "Physical damage dealt or taken",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 504784,
+      "events_per_proc": 1,
+      "proc_spell_source": "504732 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 504784 (Thorns; Spell.dbc). Each proc triggers one cast of 504784 on the enemy.",
+      "handler": "data/sql/updates/pending_db_world/rev_1789936968546876500.sql:7 sets spell_proc 504732 (SchoolMask 1 Physical, ProcFlags 996348 melee/ranged/spell/periodic dealt & taken, SpellTypeMask 1, SpellPhaseMask 2 HIT, HitMask 3 NORMAL|CRIT, AttributesMask 2 TRIGGERED_CAN_PROC, Chance 10 = $h, Cooldown 0) + aura_ascension_primalist_thorns (src/server/coa/AscensionPrimalistThorns.cpp:13-21, verifies Physical SchoolMask damage > 0 on hostile enemy). Trigger: Geode 804002 (instant, 0 cost, 0 CD, SchoolMask 1 Physical, DmgClass 1 Magic, hits ProcFlags bit 65536). Sized with band true, residual_target 0.001, min_detectable 4 points (band 2 points on 10%), 4 independent streams on Shimmering Flats (single-target 0 yd reach). Paired with taken_hit_procs (Physical damage taken path) and non_physical_control (Fire damage). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "dbc": {
+        "504732": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "504732": {
+          "SchoolMask": 1,
+          "ProcFlags": 996348,
+          "SpellTypeMask": 1,
+          "SpellPhaseMask": 2,
+          "HitMask": 3,
+          "AttributesMask": 2,
+          "Chance": 10,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "sized_attempts": 16358,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Geode 804002 (EffectImplicitTargetA[0]=6 TARGET_UNIT_TARGET_ENEMY, RadiusIndex=0) and Thorns 504784 (EffectImplicitTargetA=6, RadiusIndex=0) are strictly single-target; 0 yd splash.",
+        "wards": []
+      }
+    },
+    {
+      "aura": 706220,
+      "name": "Terrasmash (off-hand 30% proc rate)",
+      "tooltip": "Damage dealt by your off hand weapon now has a $h% chance to launch a |cffffffffGeode|r at the enemy.@s:804002:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "sized_attempts": 38165,
+      "trial_hand": 1,
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "trigger_text": "Damage dealt by your off hand weapon",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 804002,
+      "events_per_proc": 1,
+      "proc_spell_source": "706220 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 804002 (Geode; Spell.dbc). Mountain King weapon set equips dual 2028 Hammer (2400 ms); trial_hand 1 counts landed off-hand hits only.",
+      "handler": "data/sql/updates/pending_db_world/rev_1789904506505340400.sql:7 sets spell_proc 706220 (ProcFlags 8388608 PROC_FLAG_DONE_OFFHAND_ATTACK, SpellTypeMask 1, SpellPhaseMask 2 HIT, HitMask 3, AttributesMask 2, DisableEffectsMask 4, Chance 30 = $h, Cooldown 0) + aura_ascension_primalist_direct_damage (src/server/coa/AscensionPrimalistGuidance.cpp:40-63, checks direct non-DOT damage > 0 on hostile target). Paired with mh_no_proc negative control proving main-hand swings never trigger 804002. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "dbc": {
+        "706220": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "706220": {
+          "ProcFlags": 8388608,
+          "SpellTypeMask": 1,
+          "SpellPhaseMask": 2,
+          "HitMask": 3,
+          "AttributesMask": 2,
+          "DisableEffectsMask": 4,
+          "Chance": 30,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [
@@ -27213,6 +27302,2876 @@
       "wait_ms": 500,
       "expire_ms": 16000,
       "observe_source": "807467 DBC ExcludeCasterAuraSpell = 573255 aborts cast 2 in Spell::CheckCast (Spell.cpp:5951-5952) with SPELL_FAILED_CASTER_AURASTATE (22) while Exhaustion 573255 is active on the caster (matching Bloodmage 680679 precedent; ally-side filtering via spell_ascension_neptulon_wrath::Select at AscensionPrimalistNeptulonWrath.cpp:43-50 and 537250->ExcludeTargetAuraSpell = 573255 at :85-86 is not reached on a same-caster recast). Before casts 807467 (ally gets 537250 and 573255); after expire_ms 16000, 537250 (15s) expires naturally while 573255 (60s) stays 1; recast attempt in after phase leaves 537250 == 0 while 573255 stays 1 (zero set_aura fixtures). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 504732,
+      "name": "Thorns (Physical damage taken unleashes 504784 on attacker)",
+      "kind": "metric_delta",
+      "variant": "taken_hit_procs",
+      "label_suffix": "taken_hit_procs",
+      "quote": "Physical damage dealt or taken now has a $h% chance to unleash Thorns on an enemy.",
+      "trigger_spell": 60235,
+      "gate_spell": 504732,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "forced_roll": 504732,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504784,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 34580,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 34580,
+              "caster": "dummy",
+              "target": "caster"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Witnesses Impale 34580 (Physical direct damage) landed on caster in both phases."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504784,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "observe_source": "Taken-hit direction of Thorns 504732 (rev_1789936968546876500.sql ProcFlags 996348 includes Physical damage taken; AscensionPrimalistThorns.cpp:16 targets event.GetActor() when caster is damaged). Dummy casts Impale 34580 (SchoolMask 1 Physical, instant, 0 cost; 803393 +100% hit on dummy) at caster under forced_roll 504732: 0 before learning 504732, 1 after learning 504732. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504732,
+      "name": "Thorns (control: non-Physical Fire damage does not unleash 504784)",
+      "kind": "metric_delta",
+      "variant": "non_physical_control",
+      "label_suffix": "non_physical_control",
+      "quote": "Physical damage dealt or taken now has a $h% chance to unleash Thorns on an enemy.",
+      "trigger_spell": 2653,
+      "gate_spell": 504732,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "forced_roll": 504732,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504784,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 2653,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Witnesses non-Physical Fire spell 2653 landed on dummy in both phases."
+          }
+        ]
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 504784
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative school control for Thorns 504732 (spell_proc SchoolMask 1 Physical; AscensionPrimalistThorns.cpp:20 requires SPELL_SCHOOL_MASK_NORMAL). Casting Fire direct damage 2653 (SchoolMask 4, 100 Fire) under forced_roll 504732 deals damage in both phases (1 -> 2) and never casts 504784 (0 -> 0). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504732,
+      "name": "Thorns (roots enemy on proc)",
+      "kind": "metric_delta",
+      "variant": "root",
+      "label_suffix": "root",
+      "quote": "unleash Thorns on an enemy.@s:504784:0@",
+      "trigger_spell": 300693,
+      "gate_spell": 504732,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 504732,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504784,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 504784,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Thorns aura 504784 applied on dummy in treatment phase only."
+          }
+        ]
+      },
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "observe_source": "504784 Thorns Effect[1] aura 26 SPELL_AURA_MOD_ROOT (EffectMechanic 7, Spell.dbc). Seismic Smash 300693 (Physical instant, 400 Rage, 0 flight time, no CC; 803393 +100% hit, 823764 no resist) under forced_roll 504732: dummy rooted state reads 0 before learning 504732 and 1 after learning 504732 (UNIT_STATE_ROOT). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504732,
+      "name": "Thorns (deals 222 Nature damage over 6 ticks under 887019 -15%)",
+      "kind": "metric_delta",
+      "variant": "periodic_damage",
+      "label_suffix": "periodic_damage",
+      "quote": "unleash Thorns on an enemy.@s:504784:0@",
+      "trigger_spell": 300693,
+      "gate_spell": 504732,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "forced_roll": 504732,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          504784,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504784,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Confirms exactly 6 1-second periodic Nature ticks of 504784 land over 6000 ms."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504784,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 222,
+      "tolerance": 2,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$o3 = 264 (Spell.dbc 504784 Effect[2] aura 3 SPELL_AURA_PERIODIC_DAMAGE SchoolMask 8 Nature, BasePoints 43 + DieSides 1 = 44 per tick, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms -> 6 ticks = 264 raw; no spell_bonus_data row). Active Primalist class tuning aura 887019 (AscensionClassTuning.h:40, aura 341 -15% PvE damage done, all schools 127) scales each tick: int32(44 * 0.85) = 37, 6 ticks = 222 (tolerance 2 excludes raw 264, 5 ticks 185, 7 ticks 259, and +-10% 200/244). Precondition fixtures: 33143 on dummy prevents crits, 823764 prevents Nature partial resists, 803393 guarantees 300693 hit. Note: coabuildhub/bindmysoul hold older tooltip text ($o3=270, G-9); installed Spell.dbc ($o3=264) governs. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504732,
+      "name": "Thorns (lasts 6000 ms: held at 5.6s, expired by 6.3s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "unleash Thorns on an enemy.@s:504784:0@",
+      "trigger_spell": 300693,
+      "gate_spell": 504732,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 504732,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504784,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 504784,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5600,
+      "expiry_wait_ms": 700,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5500,
+          5850
+        ],
+        "expired": [
+          6150,
+          6500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 6000 ms (Spell.dbc 504784 DurationIndex 32 = 6000 ms). Seismic Smash 300693 (instant, 0 flight time) under forced_roll 504732 unleashes 504784 on dummy: held (1) at game_time.after [5500, 5850] ms (> 5400 ms = -10%) and expired (0) at game_time.expired [6150, 6500] ms (< 6600 ms = +10%), strictly bracketing 6000 ms inside +-10%. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504732,
+      "name": "Thorns (direct damage breaks 504784 root/DoT)",
+      "kind": "metric_delta",
+      "variant": "direct_break",
+      "label_suffix": "direct_break",
+      "quote": "unleash Thorns on an enemy.@s:504784:0@",
+      "trigger_spell": 300693,
+      "gate_spell": 504732,
+      "gate_timing": "start",
+      "learn": [
+        2653
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 504732,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504784,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        },
+        {
+          "spell": 2653,
+          "delay_ms": 150,
+          "target": "dummy"
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 2653,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 16,
+            "tolerance": 0,
+            "source": "Confirms 16 direct non-Physical Fire hits (2653) landed on dummy in treatment only."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 504784
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Thorns 504784 was freshly unleashed once in control and once in treatment (no re-proc from Fire 2653)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504784,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 200,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "observe_source": "rev_1789936968546876500.sql:15 sets spell_proc 504784 (ProcFlags 139944 direct damage taken only, Chance 40). Spell.dbc 504784 has ProcFlags 0, so SpellAuraEffects.cpp:554 skips the BaseHealth/4.75 cap and each direct hit rolls an independent 40% break chance in HandleBreakableCCAuraProc. Both phases unleash 504784 via 300693 (witnessed spell_cast_count 1 -> 2): control takes no follow-up hits and holds 504784 == 1; treatment takes 16 direct Fire hits of 2653 over 2400 ms (well inside 6000 ms duration; Fire cannot re-proc Physical-only 504732) and breaks 504784 -> 0 (residual non-break probability 0.6^16 = 2.82e-4 per run, 5.64e-4 <= 0.001 per pair). Paired with periodic_no_break. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504732,
+      "name": "Thorns (control: periodic damage does not break 504784)",
+      "kind": "metric_delta",
+      "variant": "periodic_no_break",
+      "label_suffix": "periodic_no_break",
+      "quote": "unleash Thorns on an enemy.@s:504784:0@",
+      "trigger_spell": 300693,
+      "gate_spell": 504732,
+      "gate_timing": "start",
+      "learn": [
+        1573648
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 504732,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504784,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          1573648,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 1573648,
+          "delay_ms": 200,
+          "target": "dummy"
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 1573648,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 1,
+            "source": "Confirms Lunar Fury 1573648 (Arcane periodic DoT, 500 ms tick) deals 3..5 periodic ticks in treatment."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504784,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 2200,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "observe_source": "Periodic non-break control for Thorns 504732 (rev_1789936968546876500.sql:15 spell_proc 504784 ProcFlags 139944 excludes periodic damage taken). Both phases unleash 504784 via 300693; treatment applies Lunar Fury 1573648 (Arcane periodic damage, 0 cost, 500 ms amplitude -> ~4 periodic ticks inside 2400 ms < 6000 ms duration, witnessed by spell_damage_count): 504784 stays present (1 -> 1). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 524971,
+      "name": "Mending Touch (Soothing Touch dispels +1 poison and +1 disease: 1 -> 2 each)",
+      "kind": "dispel_count",
+      "quote": "Soothing Touch now dispels an additional poison and disease effect.",
+      "cast_spell": 520841,
+      "trials": 2,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078,
+            2944
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810,
+            3409
+          ]
+        ]
+      ],
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "control",
+          "expected": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "mending_touch",
+          "learns": [
+            524971
+          ],
+          "expected": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Spell.dbc 520841 Soothing Touch (SpellFamilyFlags[1]=16777216, 20% base mana) has Effect[0] DISPEL MiscValue 3 (Disease, BasePoints 0 + DieSides 1 = 1) and Effect[1] DISPEL MiscValue 4 (Poison, BasePoints 0 + DieSides 1 = 1). Spell.dbc 524971 Mending Touch Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 0 + DieSides 1 = +1 on EffectSpellClassMask[4] 16777216 raises both counts from 1 to 2. Ally carries 3 diseases (55095 Frost Fever, 55078 Blood Plague, 2944 Devouring Plague, all Dispel=3) and 3 poisons (2818 Deadly Poison, 25810 Mind-numbing Poison, 3409 Crippling Poison, all Dispel=4) with 1 headroom debuff each. no_cast arm confirms 0 spontaneous expiry; control removes 1 disease + 1 poison; mending_touch (real learn of 524971) removes 2 diseases + 2 poisons per cast (trials=2 -> 4 casts = 80% base mana). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560140,
+      "name": "Nature's Will (Seismic Spike extends Earthshaping by +4 sec: held past 23.35s)",
+      "kind": "metric_delta",
+      "variant": "extends_earthshaping_held",
+      "label_suffix": "extends_earthshaping_held",
+      "quote": "Casting Seismic spells now extends the duration of Earthshaping by $/1000;536256s1 sec.",
+      "trigger_spell": 582532,
+      "gate_spell": 560140,
+      "target": "dummy",
+      "learn": [
+        92149
+      ],
+      "setup_casts": [
+        502776
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2800,
+      "after_setup_reads": [
+        {
+          "spell": 680441,
+          "expected": 1
+        }
+      ],
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 23450,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          23350,
+          23620
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$/1000;536256s1 = 4 sec (Spell.dbc 536256 Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION, BasePoints 3999 + DieSides 1 = +4000 ms on Earthshaping 680441, base DurationIndex 18 = 20000 ms; SpellEffects.cpp:909-930). rev_1789913111704714500.sql:7 sets spell_proc 560140 (SpellFamilyName 37, Mask (80, 4194560, 263168), ProcFlags 81936, SpellPhaseMask 4 FINISH, Chance 100) triggering 536256. Setup casts Geode Barrage 502776 (non-Seismic, CastingTimeIndex 19 = 2500 ms; grants Earthshaping 680441 via 92149 for 20000 ms upon cast finish at t=2500 ms, verified == 1 via after_setup_reads) and waits setup_wait_ms 2800 ms, leaving 19700 ms remaining when Seismic Spike 582532 casts (subsequent stacks preserve remaining duration without refreshing, AscensionClassMechanics26To32.cpp:124-128). Without 560140, 680441 expires at 19700 ms (reads 0); with 560140 learned, 536256 extends 680441 by +4000 ms to 23700 ms, holding (1) at game_time.after [23350, 23620] ms (> 23300 ms = -10% of the +4000 ms extension). Paired with extends_earthshaping_gone and non_seismic_no_extend. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560140,
+      "name": "Nature's Will (Seismic Spike extended Earthshaping expires by 24.05s)",
+      "kind": "metric_delta",
+      "variant": "extends_earthshaping_gone",
+      "label_suffix": "extends_earthshaping_gone",
+      "quote": "Casting Seismic spells now extends the duration of Earthshaping by $/1000;536256s1 sec.",
+      "trigger_spell": 582532,
+      "gate_spell": 560140,
+      "target": "dummy",
+      "learn": [
+        92149
+      ],
+      "setup_casts": [
+        502776
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2800,
+      "after_setup_reads": [
+        {
+          "spell": 680441,
+          "expected": 1
+        }
+      ],
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 536256
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Nature's Will duration extension 536256 cast once in treatment phase."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 23950,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          23800,
+          24080
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper-bound expiry companion to extends_earthshaping_held for Nature's Will 560140 (19700 ms remaining + 4000 ms extension = 23700 ms post-582532). Same setup + Seismic Spike 582532 cast: 536256 casts once in treatment (witnessed 0 -> 1) and Earthshaping 680441 reads 0 at game_time.after [23800, 24080] ms (< 24100 ms = +10% of the +4000 ms extension), strictly bracketing +4000 ms inside +-10%. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560140,
+      "name": "Nature's Will (control: non-Seismic Mountain Hammer does not trigger 536256)",
+      "kind": "metric_delta",
+      "variant": "non_seismic_no_extend",
+      "label_suffix": "non_seismic_no_extend",
+      "quote": "Casting Seismic spells now extends the duration of Earthshaping by $/1000;536256s1 sec.",
+      "trigger_spell": 681424,
+      "gate_spell": 560140,
+      "target": "dummy",
+      "learn": [
+        92149
+      ],
+      "setup_casts": [
+        502776
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2800,
+      "after_setup_reads": [
+        {
+          "spell": 680441,
+          "expected": 1
+        }
+      ],
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          680441,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681424
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms non-Seismic Mountain Hammer 681424 was cast in both phases."
+          }
+        ]
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 536256
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Non-Seismic negative control for Nature's Will 560140 (spell_proc mask (80, 4194560, 263168)). With Earthshaping 680441 active (granted by setup 502776, verified == 1), casting non-Seismic Mountain Hammer 681424 (SpellFamilyFlags[0] 1048576) never casts extension spell 536256 (0 -> 0). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706220,
+      "name": "Terrasmash (control: main-hand auto attack does not launch Geode)",
+      "kind": "metric_delta",
+      "variant": "mh_no_proc",
+      "label_suffix": "mh_no_proc",
+      "quote": "Damage dealt by your off hand weapon now has a $h% chance to launch a Geode at the enemy.",
+      "trigger_spell": 15601,
+      "gate_spell": 706220,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "forced_roll": 706220,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Hand of Justice 15601 landed 1 main-hand melee hit on dummy in each phase."
+          }
+        ]
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 804002
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Main-hand negative control for Terrasmash 706220 (rev_1789904506505340400.sql ProcFlags 8388608 PROC_FLAG_DONE_OFFHAND_ATTACK only). Hand of Justice 15601 (SPELL_EFFECT_ADD_EXTRA_ATTACKS -> AttackerStateUpdate BASE_ATTACK, Unit.cpp:708) lands 1 main-hand melee hit (803393 +100% hit, witnessed melee_damage_count hand 0: 1 -> 2) under forced_roll 706220 and launches 0 Geodes (804002: 0 -> 0). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706220,
+      "name": "Terrasmash (Geode 804002 Physical damage at reference AP 126, SP 0)",
+      "kind": "metric_delta",
+      "variant": "geode_base_damage",
+      "label_suffix": "geode_base_damage",
+      "quote": "launch a Geode at the enemy.@s:804002:0@",
+      "trigger_spell": 804002,
+      "gate_spell": 706220,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 3,
+      "forced_roll": 706220,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804002,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 Geode 804002 hits land on dummy in treatment (1 per off-hand hit)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_count",
+        "fields": {
+          "hand": 1
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 141,
+      "tolerance": 3,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Geode 804002 (Spell.dbc Effect[0] SCHOOL_DAMAGE SchoolMask 1 Physical, DmgClass 1 Magic, BasePoints 172 + DieSides 2 = [173, 174]; AscensionScalingBaseData.h:204 {804002, 1} -> scalingbp(60)=0.9874309669 -> [170.83, 171.81]; rev_1789898501007536500.sql spell_bonus_data 804002 direct_bonus 0.349, ap_bonus 0.085). At reference AP 126, SP 0: (170.83..171.81 + 126*0.085) * 0.85 (887019) * dummy 36 armor (0.9073..0.9124) = [139.9, 141.6] -> 141 +- 3 per off-hand-triggered Geode (ratio_to_metric over melee_damage_count hand 1, witnessed spell_damage_count 804002 == 3). Driven by 3 Mountain King dual-wield attack_swings under forced_roll 706220; 33143 on dummy prevents crits, 803393 prevents DW misses. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706220,
+      "name": "Terrasmash (Geode 804002 AP scaling at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "geode_ap_damage",
+      "label_suffix": "geode_ap_damage",
+      "quote": "launch a Geode at the enemy.@s:804002:0@",
+      "trigger_spell": 804002,
+      "gate_spell": 706220,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 3,
+      "forced_roll": 706220,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804002,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 Geode 804002 hits land on dummy at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_count",
+        "fields": {
+          "hand": 1
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 1455,
+      "tolerance": 15,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AP scaling arm ($AP*0.085, spell_bonus_data 804002 ap_bonus 0.085) with player_attack_power 20000 (+1700 pre-mit): (181.54..182.52 + 1700) * 0.85 (887019) * dummy 36 armor (0.9073..0.9124) = [1451.1, 1460.0] -> 1455 +- 15 per Geode (excludes unscaled 140 and +-10% of the +1319 AP gain). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706220,
+      "name": "Terrasmash (Geode 804002 SP scaling via player_spell_power +20000)",
+      "kind": "metric_delta",
+      "variant": "geode_sp_damage",
+      "label_suffix": "geode_sp_damage",
+      "quote": "launch a Geode at the enemy.@s:804002:0@",
+      "trigger_spell": 804002,
+      "gate_spell": 706220,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 3,
+      "forced_roll": 706220,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804002,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 Geode 804002 hits land on dummy at +20000 SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_count",
+        "fields": {
+          "hand": 1
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 5538,
+      "tolerance": 35,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "SP scaling arm ($SP*0.349, spell_bonus_data 804002 direct_bonus 0.349) with player_spell_power 20000 (ApplySpellPowerBonus -> m_baseSpellPower, +6980 pre-mit): (181.54..182.52 + 6980) * 0.85 (887019) * dummy 36 armor (0.9073..0.9124) = [5523, 5555] -> 5538 +- 35 per Geode. Confirms spell_bonus_data 0.349 is loaded; paired with geode_sp_magic_aura which tests real aura-13 Magic SP scaling. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706220,
+      "name": "Terrasmash (Geode 804002 Magic/Nature SP aura scaling alert at +861 SP via 1175473)",
+      "kind": "metric_delta",
+      "variant": "geode_sp_magic_aura",
+      "label_suffix": "geode_sp_magic_aura",
+      "quote": "launch a Geode at the enemy.@s:804002:0@",
+      "trigger_spell": 804002,
+      "gate_spell": 706220,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 3,
+      "forced_roll": 706220,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1175473,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          1175473,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 861,
+            "expected": 861,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming Twilight Flames 1175473 (+861 Magic SP, aura 13 MiscValue 126, cleared and reapplied per phase for a fresh 15s timer) raises Nature spell_power (school 3) to 861 in both phases."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804002,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 Geode 804002 hits land on dummy under 1175473."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804002,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_count",
+        "fields": {
+          "hand": 1
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 373,
+      "tolerance": 8,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Real Magic/Nature SP aura scaling arm ($SP*0.349, spell_bonus_data 804002 direct_bonus 0.349) using Twilight Flames 1175473 (aura 13 MiscValue 126 Magic, +861 SP, cleared and reapplied each phase so 15s timer covers 7.2s of 3 swings; precondition confirms Nature spell_power == 861 in both phases). Expected with +861 SP (+300.49 pre-mit): (181.54..182.52 + 300.49) * 0.85 (887019) * dummy 36 armor (0.9073..0.9124) = [371.7, 374.5] -> 373 +- 8 (excludes unscaled ~140 and +-10% of the +233 gain). Reproduces real Unit.cpp:9907-9919 defect where Physical/Magic Geode 804002 is omitted from the Physical->Nature spellPowerSchool remap so aura-13 Magic SP contributes 0 SP (measures 140 -> deterministic ALERT, matching 681424 damage_sp_nature_aura precedent). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706220,
+      "name": "Terrasmash (Geode 804002 generates 5 Rage = 50 internal via 804099)",
+      "kind": "metric_delta",
+      "variant": "geode_rage",
+      "label_suffix": "geode_rage",
+      "quote": "launch a Geode at the enemy.@s:804002:0@",
+      "trigger_spell": 804002,
+      "gate_spell": 706220,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 3,
+      "forced_roll": 706220,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 804002
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 Geode 804002 casts occur in treatment (1 per off-hand hit)."
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 804099
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_count",
+        "fields": {
+          "hand": 1
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$/10;s2 = 5 Rage = 50 internal (Spell.dbc 804002 Effect[1] 142 TRIGGER_SPELL_WITH_VALUE BasePoints 49 + DieSides 1 = 50, EffectTriggerSpell 804099 Geode Energize Effect[0] 30 ENERGIZE PowerType 1 Rage). Driven by 3 Mountain King dual-wield attack_swings under forced_roll 706220 (803393 +100% hit): reads exact 50 Rage per off-hand Geode cast (ratio_to_metric over melee_damage_count hand 1, witnessed spell_cast_count 804002 == 3, tolerance 0). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 805107,
+      "name": "Earthmother's Binding (base heal at reference AP 126, BH 0: [786, 805])",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Envelop a target in the Earthmother's love, healing them for ${$m1+0+$BH*1+$AP*1}.",
+      "trigger_spell": 805107,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 805107,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Earthmother's Binding 805107 heals grouped ally once."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 805107,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 796,
+      "after_at_least": 786,
+      "after_at_most": 805,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805107 Effect[0] SPELL_EFFECT_HEAL Nature (BaseLevel 31, MaxLevel 0, BasePoints 500, DieSides 20, ppl 5.5 -> at level 60: 500 + int32(29*5.5) + [1..20] = [660, 679]; rev_1789889517073495900.sql spell_bonus_data 805107 direct_bonus 1, ap_bonus 1; class tuning 887019 Effect[2] healing done mod is 0%). At reference AP 126, BH 0: [660, 679] + 126 = [786, 805] (midpoint 796). Precondition fixture 16255 amount -100 suppresses spell crit (matching 800180 precedent). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 805107,
+      "name": "Earthmother's Binding (BH scaling via real aura 1175473 +861 BH: [1647, 1666])",
+      "kind": "metric_delta",
+      "variant": "heal_bh_aura",
+      "label_suffix": "heal_bh_aura",
+      "quote": "Envelop a target in the Earthmother's love, healing them for ${$m1+0+$BH*1+$AP*1}.",
+      "trigger_spell": 805107,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1175473,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "healing_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 861,
+            "expected": 861,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming Twilight Flames 1175473 (Effect[1] aura 135 MiscValue 126, +861 BH) raises Nature healing_power (school 3) to 861."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 805107,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Earthmother's Binding 805107 heals grouped ally once under 1175473."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 805107,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1657,
+      "after_at_least": 1647,
+      "after_at_most": 1666,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Real bonus-healing aura scaling arm ($BH*1, spell_bonus_data 805107 direct_bonus 1) using Twilight Flames 1175473 (Effect[1] aura 135 SPELL_AURA_MOD_HEALING_DONE MiscValue 126, BasePoints 860 + DieSides 1 = +861 BH; precondition confirms Nature healing_power == 861). Expected: [786, 805] + 861 = [1647, 1666] (midpoint 1657; excludes unscaled 796, +-10% of +861 gain, and doubled). 16255 amount -100 prevents crits. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 805107,
+      "name": "Earthmother's Binding (AP scaling at +2000 AP: [2786, 2805])",
+      "kind": "metric_delta",
+      "variant": "heal_ap",
+      "label_suffix": "heal_ap",
+      "quote": "Envelop a target in the Earthmother's love, healing them for ${$m1+0+$BH*1+$AP*1}.",
+      "trigger_spell": 805107,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "player_attack_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 805107,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Earthmother's Binding 805107 heals grouped ally once at +2000 AP."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 805107,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2796,
+      "after_at_least": 2786,
+      "after_at_most": 2805,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm ($AP*1, spell_bonus_data 805107 ap_bonus 1) with player_attack_power 2000 (+2000 AP): [786, 805] + 2000 = [2786, 2805] (midpoint 2796; excludes unscaled 796 and +-10% of +2000 gain). 16255 amount -100 prevents crits. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 805107,
+      "name": "Earthmother's Binding (redirects 30% of ally damage taken to caster)",
+      "kind": "metric_delta",
+      "variant": "damage_redirect",
+      "label_suffix": "damage_redirect",
+      "quote": "If used on an ally, $807858s2% of their damage taken is redirected to you",
+      "trigger_spell": 805107,
+      "cast_in_before": false,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 3,
+        "wait_ms": 500,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "health",
+            "before_expected": 6700,
+            "expected": 7690,
+            "tolerance": 0,
+            "source": "807858 Effect[1] aura 81 SPELL_AURA_SPLIT_DAMAGE_PCT 30% (MiscValue 127): 3x1100=3300 Holy strikes leave ally at 6700 without 805107 and 7690 (+990 spared = 30%) with 805107."
+          }
+        ]
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 6700,
+      "expected": 5710,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$807858s2 = 30 (Spell.dbc 805107 Effect[1] TRIGGER_SPELL 807858; 807858 Effect[1] aura 81 SPELL_AURA_SPLIT_DAMAGE_PCT BasePoints 29 + DieSides 1 = 30%, MiscValue 127 all schools; Unit.cpp:2927-2965 redirects CalculatePct(damage, 30) from ally to caster). Striker casts 41394 (1100 Holy x 3 = 3300) at both caster and grouped ally from 10000/10000 health with regeneration off (exact cultist.json 500751 precedent): control leaves caster=6700, ally=6700; treatment leaves caster=5710 (-990 redirected) and ally=7690 (+990 spared), tolerance 0 (excludes 0%, 27%, 33%, 60%). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 805107,
+      "name": "Earthmother's Binding (control: self-cast heals caster without applying 807858 redirect)",
+      "kind": "metric_delta",
+      "variant": "self_no_redirect",
+      "label_suffix": "self_no_redirect",
+      "quote": "If used on an ally, $807858s2% of their damage taken is redirected to you",
+      "trigger_spell": 805107,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "caster_health": [
+        500,
+        20000
+      ],
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 805107,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms self-cast Earthmother's Binding 805107 landed and healed caster once."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807858
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Self-cast negative control for 'If used on an ally' on Earthmother's Binding 805107 (Spell.dbc 807858 AttributesEx 524288 SPELL_ATTR1_CANT_TARGET_SELF). Casting 805107 on caster heals caster once (witnessed spell_heal_count 0 -> 1; no void_on_cast_failure because triggered 807858 intentionally refuses self-target with SPELL_FAILED_DONT_REPORT 27) and leaves split-damage aura 807858 absent (0 -> 0). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 805107,
+      "name": "Earthmother's Binding (redirect aura 807858 lasts 6000 ms: held at 5.6s, gone at 6.3s)",
+      "kind": "metric_delta",
+      "variant": "redirect_duration",
+      "label_suffix": "redirect_duration",
+      "quote": "for $807858d.",
+      "trigger_spell": 805107,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807858,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5600,
+      "expiry_wait_ms": 700,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5500,
+          5850
+        ],
+        "expired": [
+          6150,
+          6500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$807858d = 6000 ms (Spell.dbc 807858 DurationIndex 32 = 6000 ms). Casting 805107 on grouped ally applies 807858: present (1) at game_time.after [5500, 5850] ms (> 5400 ms = -10%) and expired (0) at game_time.expired [6150, 6500] ms (< 6600 ms = +10%), strictly bracketing 6000 ms inside +-10%. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706161,
+      "name": "Unyielding Form R1 (dodge chance +3%)",
+      "kind": "metric_delta",
+      "variant": "dodge",
+      "label_suffix": "dodge",
+      "quote": "Increases your parry and dodge chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 706161,
+      "target": "caster",
+      "metric": "dodge_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706161 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints 2 + DieSides 1 = +3 ($s1, Spell.dbc). Reads live dodge_chance before and after real learn of 706161 (gain +3.00 +- 0.01; excludes 0% and 6%). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706161,
+      "name": "Unyielding Form R1 (parry chance +3%)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "Increases your parry and dodge chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 706161,
+      "target": "caster",
+      "phase_auras": [
+        [
+          681469,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 9,
+      "expected": 12,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706161 Effect[1] aura 47 SPELL_AURA_MOD_PARRY_PERCENT BasePoints 2 + DieSides 1 = +3 ($s1, Spell.dbc). Precondition fixture Divine Right 681469 (Effect[1] aura 47 +4%) unlocks CanParry and 5% base parry in both phases (cultist.json 300268 precedent: before_expected 9), isolating the pure +3.00% gain from real learn of 706161 (9 -> 12 +- 0.01). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706161,
+      "name": "Unyielding Form R1 (mail item armor contribution +25%)",
+      "kind": "metric_delta",
+      "variant": "mail_armor",
+      "label_suffix": "mail_armor",
+      "quote": "and your Armor contribution from mail and plate by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706161,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 2423,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 57,
+      "expected_gain": 57,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706161 Effect[2] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 (armor), MiscValueB 24 (Mail bit 8 | Plate bit 16; SpellInfo.cpp:369-372, StatSystem.cpp:379-392), BasePoints 24 + DieSides 1 = +25% ($s3). Equips Brigandine Vest 2423 (Mail chest slot 4, 0 stats, ItemAddon.dbc armor = 228): +25% = +57.0 armor (tolerance 1 excludes 0 and +50% = +114). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706161,
+      "name": "Unyielding Form R1 (plate item armor contribution +25%)",
+      "kind": "metric_delta",
+      "variant": "plate_armor",
+      "label_suffix": "plate_armor",
+      "quote": "and your Armor contribution from mail and plate by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706161,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 8094,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 100.25,
+      "expected_gain": 100.25,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706161 Effect[2] aura 142 MiscValue 1, MiscValueB 24 (Mail|Plate), +25%. Equips Platemail Armor 8094 (Plate chest slot 4, 0 stats, ItemAddon.dbc armor = 401; sun_cleric.json 681467 precedent): +25% = +100.25 armor (tolerance 1 excludes 0 and +50% = +200.5). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706161,
+      "name": "Unyielding Form R1 (control: leather item armor contribution unchanged)",
+      "kind": "metric_delta",
+      "variant": "leather_control",
+      "label_suffix": "leather_control",
+      "quote": "and your Armor contribution from mail and plate by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 706161,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Non-mail/plate negative control for 706161 Effect[2] (MiscValueB 24 = Mail|Plate, excludes Leather bit 4). Equips Cured Leather Armor 236 (Leather chest slot 4, 0 stats, ItemAddon.dbc armor = 68): armor gain after learning 706161 is 0 +- 0.5 (would read +17 if leather were affected). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 707808,
+      "name": "Unyielding Form R2 (dodge chance +6%)",
+      "kind": "metric_delta",
+      "variant": "dodge",
+      "label_suffix": "dodge",
+      "quote": "Increases your parry and dodge chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 707808,
+      "target": "caster",
+      "metric": "dodge_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707808 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints 5 + DieSides 1 = +6 ($s1, Spell.dbc). Reads live dodge_chance before and after real learn of 707808 (gain +6.00 +- 0.01; excludes 0% and 3%). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 707808,
+      "name": "Unyielding Form R2 (parry chance +6%)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "Increases your parry and dodge chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 707808,
+      "target": "caster",
+      "phase_auras": [
+        [
+          681469,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 9,
+      "expected": 15,
+      "expected_gain": 6,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707808 Effect[1] aura 47 SPELL_AURA_MOD_PARRY_PERCENT BasePoints 5 + DieSides 1 = +6 ($s1, Spell.dbc). Precondition fixture Divine Right 681469 (+4% + 5% base = 9% before) isolates pure +6.00% gain from real learn of 707808 (9 -> 15 +- 0.01). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 707808,
+      "name": "Unyielding Form R2 (mail item armor contribution +50%)",
+      "kind": "metric_delta",
+      "variant": "mail_armor",
+      "label_suffix": "mail_armor",
+      "quote": "and your Armor contribution from mail and plate by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707808,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 2423,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 114,
+      "expected_gain": 114,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707808 Effect[2] aura 142 MiscValue 1, MiscValueB 24 (Mail|Plate), BasePoints 49 + DieSides 1 = +50% ($s3). Equips Brigandine Vest 2423 (Mail chest slot 4, armor 228): +50% = +114.0 armor (tolerance 1 excludes 0, R1 +57, and 2x +228). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 707808,
+      "name": "Unyielding Form R2 (plate item armor contribution +50%)",
+      "kind": "metric_delta",
+      "variant": "plate_armor",
+      "label_suffix": "plate_armor",
+      "quote": "and your Armor contribution from mail and plate by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707808,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 8094,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 200.5,
+      "expected_gain": 200.5,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707808 Effect[2] aura 142 MiscValue 1, MiscValueB 24 (Mail|Plate), +50%. Equips Platemail Armor 8094 (Plate chest slot 4, armor 401): +50% = +200.5 armor (tolerance 1 excludes 0, R1 +100.25, and 2x +401). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 707808,
+      "name": "Unyielding Form R2 (control: leather item armor contribution unchanged)",
+      "kind": "metric_delta",
+      "variant": "leather_control",
+      "label_suffix": "leather_control",
+      "quote": "and your Armor contribution from mail and plate by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707808,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Non-mail/plate negative control for 707808 Effect[2] (MiscValueB 24 = Mail|Plate). Equips Cured Leather Armor 236 (Leather chest slot 4, armor 68): armor gain after learning 707808 is 0 +- 0.5 (would read +34 if leather were affected). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706338,
+      "name": "Elemental Berserker (Totemic Smash area damage +30% on secondary dummy)",
+      "kind": "metric_delta",
+      "variant": "area_damage",
+      "label_suffix": "area_damage",
+      "quote": "Increases the area damage dealt by Totemic Smash by $s1%,",
+      "trigger_spell": 802557,
+      "gate_spell": 706338,
+      "target": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "phase_since": true,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 802557,
+              "target": "area1"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Totemic Smash 802557 Effect[1] area hit lands on area1 once per phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802557,
+        "target": "area1"
+      },
+      "before_expected": 1000,
+      "expected": 1300,
+      "expected_ratio": 1.3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 30 (Spell.dbc 706338 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 0 SPELLMOD_DAMAGE, BasePoints 29 + DieSides 1 = +30%; Unit.cpp:10007-10010 restricts 706338 to EFFECT_1 area damage of Totemic Smash 802557, SpellFamilyFlags[2] 16). area_dummies [5] spawns area1 beside dummy (3 yd): primary weapon strikes (Effect[0]/Effect[2]) hit dummy only while Effect[1] area damage (8 yd radius, ap_bonus 0.35) hits area1. phase_since isolates each phase's single hit; 34640 amounts -100000 suppress melee/spell crits; 803393 prevents misses; player_attack_power 20000 makes base die spread [84..85] negligible (<0.02%). Expected ratio 1.30 +- 0.01 (excludes 1.00, 1.27, 1.33, 1.60). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706338,
+      "name": "Elemental Berserker (Totemic Smash costs +5 additional Rage: 350 -> 400)",
+      "kind": "cost_gate",
+      "variant": "rage_cost",
+      "label_suffix": "rage_cost",
+      "quote": "but it now costs $/10;s3 additional Rage.",
+      "gated_spell": 802557,
+      "resource": "power",
+      "reduction": -50,
+      "target": "dummy",
+      "observe_source": "$/10;s3 = 5 Rage = +50 internal (Spell.dbc 706338 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 14 SPELLMOD_COST, BasePoints 49 + DieSides 1 = +50 on EffectSpellClassMask[8] 16 matching Totemic Smash 802557, base ManaCost 350 PowerType 1 Rage). Negative cost_gate reduction -50 tests 4 arms: without (350 allowed), base (350 refused with 706338 learned), with (400 allowed), beyond (399 refused). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 707807,
+      "name": "Nature's Call (healing received from ally +12%)",
+      "kind": "hit_ratio",
+      "variant": "healing_received_from_ally",
+      "label_suffix": "healing_received_from_ally",
+      "quote": "Increases your healing done and healing received from others by $s1%.",
+      "observe_spell": 502808,
+      "metric": "spell_heal_total",
+      "caster": "ally",
+      "target": "caster",
+      "ally_distance": 5,
+      "expected": 1.12,
+      "critical": false,
+      "trials": 20,
+      "cast_power": 1000,
+      "target_health_pct": 50,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          707807
+        ]
+      },
+      "expected_source": "$s1 = 12 (Spell.dbc 707807 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT BasePoints 11 + DieSides 1 = +12%). Grouped ally heals caster with Hand of the Earthmother 502808 while only caster learns 707807 in treatment, isolating Effect[0] healing received from others (1.12x; excludes 1.00x and 1.24x). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 707807,
+      "name": "Nature's Call (healing done to ally +12%)",
+      "kind": "hit_ratio",
+      "variant": "healing_done",
+      "label_suffix": "healing_done",
+      "quote": "Increases your healing done and healing received from others by $s1%.",
+      "observe_spell": 502808,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "ally_distance": 5,
+      "expected": 1.12,
+      "critical": false,
+      "trials": 20,
+      "cast_power": 1000,
+      "target_health_pct": 50,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          707807
+        ]
+      },
+      "expected_source": "$s1 = 12 (Spell.dbc 707807 Effect[1] aura 136 SPELL_AURA_MOD_HEALING_DONE_PERCENT MiscValue 126, BasePoints 11 + DieSides 1 = +12%). Caster heals grouped ally with Hand of the Earthmother 502808 while only caster learns 707807 in treatment, isolating Effect[1] healing done (1.12x; excludes 1.00x and 1.24x). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 707807,
+      "name": "Nature's Call (control: self-heal gets +12% done only, not double-dipped +25.44%)",
+      "kind": "hit_ratio",
+      "variant": "self_heal_no_double",
+      "label_suffix": "self_heal_no_double",
+      "quote": "Increases your healing done and healing received from others by $s1%.",
+      "observe_spell": 502808,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "caster",
+      "expected": 1.12,
+      "critical": false,
+      "trials": 20,
+      "cast_power": 1000,
+      "target_health_pct": 50,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          707807
+        ]
+      },
+      "expected_source": "Self-heal non-stacking control for 'from others' on Nature's Call 707807 (Unit.cpp:10988-10993 explicitly skips Effect[0] aura 118 when caster == this on spell 707807). Caster self-heals with 502808: receives only Effect[1] healing done (+12% -> 1.12x), ruling out double-dipping (1.12 * 1.12 = 1.2544x). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806583,
+      "name": "Stone Skin (immune to bleed 13443 Rend)",
+      "kind": "metric_delta",
+      "variant": "bleed_immune",
+      "label_suffix": "bleed_immune",
+      "quote": "You are now immune to bleeds",
+      "trigger_spell": 60235,
+      "gate_spell": 806583,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          13443,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 13443,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 13443,
+        "caster": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806583 Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 15 (MECHANIC_BLEED; Spell.dbc). Dummy casts Rend 13443 (Mechanic 15, EffectMechanic 15, instant, 0 cost; 803393 +100% hit on dummy) at caster: lands (1) before learning 806583 and is blocked (0) after real learn of 806583. Paired with non_bleed_control. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806583,
+      "name": "Stone Skin (control: non-bleed Poison 25810 still lands)",
+      "kind": "metric_delta",
+      "variant": "non_bleed_control",
+      "label_suffix": "non_bleed_control",
+      "quote": "You are now immune to bleeds",
+      "trigger_spell": 60235,
+      "gate_spell": 806583,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          25810,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 25810,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 25810,
+        "caster": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Non-bleed negative control for Stone Skin 806583 Effect[0] (MECHANIC_BLEED 15 only). Dummy casts Mind-numbing Poison 25810 (Dispel 4 Poison, Mechanic 0, 803393 +100% hit) at caster: lands in both control and treatment (1 -> 1). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806583,
+      "name": "Stone Skin (parry rating scaling without CanParry aura: expected alert on Geode Barrage 803138)",
+      "kind": "hit_ratio",
+      "variant": "parry_rating_no_can_parry",
+      "label_suffix": "parry_rating_no_can_parry",
+      "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
+      "observe_spell": 803138,
+      "metric": "spell_damage_total",
+      "expected": 1.3623,
+      "critical": false,
+      "trials": 10,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "learn": [
+          806583
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806583
+        ],
+        "auras": [
+          [
+            13668,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            13668,
+            0,
+            500
+          ]
+        ]
+      },
+      "expected_source": "Tests Stone Skin 806583 + +500 Parry Rating (13668 aura 189 CR_PARRY) alone on a Level 60 Primalist WITHOUT any separate MOD_PARRY_PERCENT aura (like Unyielding Form 706161 or 681469). From gtCombatRatings.dbc[359] (CR_PARRY level 60 = 13.80 rating/%, gtOCTClassCombatRatingScalar = 1.0) and StatSystem.cpp:949 (undiminished PLAYER_PARRY_PERCENTAGE), +500 parry rating corresponds to +500/13.80 = +36.2319% -> expected ratio 1.3623. However, Unit.cpp:9392-9395 reads PLAYER_PARRY_PERCENTAGE, and Primalist starts with CanParry() == false (Player.cpp:311, AscensionLiveBaselineData.h omits Parry 3127), so StatSystem.cpp:935 forces PLAYER_PARRY_PERCENTAGE = 0.0f despite +500 parry rating -> measures 1.000 (+0.0%) -> deterministic server defect ALERT. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806583,
+      "name": "Stone Skin (Geode Barrage 803138 scales with parry rating when CanParry active)",
+      "kind": "hit_ratio",
+      "variant": "parry_geode_barrage",
+      "label_suffix": "parry_geode_barrage",
+      "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
+      "observe_spell": 803138,
+      "metric": "spell_damage_total",
+      "expected": 1.3324,
+      "critical": false,
+      "trials": 10,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "learn": [
+          806583
+        ],
+        "auras": [
+          [
+            681469,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806583
+        ],
+        "auras": [
+          [
+            681469,
+            1
+          ],
+          [
+            13668,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            13668,
+            0,
+            500
+          ]
+        ]
+      },
+      "expected_source": "Unit.cpp:9392-9395 adds PLAYER_PARRY_PERCENTAGE to DoneTotalMod for SpellFamilyFlags & (4176, 4194592, 263168) when HasAura(806583). Geode Barrage 803138 has SpellFamilyFlags[0] = 4096 (matches). Both arms hold 806583 + 681469 (enabling CanParry -> 5% base + 4% = 9% parry -> 1.09x); treatment adds +500 Parry Rating (13668 aura 189 CR_PARRY): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 undiminished value -> +500/13.80 = +36.2319% parry -> 1.452319 / 1.09 = 1.332403 (+33.24%), isolating pure parry-rating scaling on Geode Barrage. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806583,
+      "name": "Stone Skin (Geode 804002 scales with parry rating when CanParry active)",
+      "kind": "hit_ratio",
+      "variant": "parry_geode",
+      "label_suffix": "parry_geode",
+      "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
+      "observe_spell": 804002,
+      "metric": "spell_damage_total",
+      "expected": 1.3324,
+      "critical": false,
+      "trials": 10,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "learn": [
+          806583
+        ],
+        "auras": [
+          [
+            681469,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806583
+        ],
+        "auras": [
+          [
+            681469,
+            1
+          ],
+          [
+            13668,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            13668,
+            0,
+            500
+          ]
+        ]
+      },
+      "expected_source": "Geode 804002 has SpellFamilyFlags (0, 32, 4096) matching Unit.cpp:9394 mask (4176, 4194592, 263168). Both arms hold 806583 + 681469 (9% parry -> 1.09x); treatment adds +500 Parry Rating (13668): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 -> (109 + 500/13.80) / 109 = 1.3324 (+33.24%), isolating pure parry-rating scaling on Geode. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806583,
+      "name": "Stone Skin (Seismic Smash 300693 scales with parry rating when CanParry active)",
+      "kind": "hit_ratio",
+      "variant": "parry_seismic",
+      "label_suffix": "parry_seismic",
+      "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
+      "observe_spell": 300693,
+      "metric": "spell_damage_total",
+      "expected": 1.3324,
+      "critical": false,
+      "trials": 10,
+      "cast_power": 1000,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "learn": [
+          806583
+        ],
+        "auras": [
+          [
+            681469,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806583
+        ],
+        "auras": [
+          [
+            681469,
+            1
+          ],
+          [
+            13668,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            13668,
+            0,
+            500
+          ]
+        ]
+      },
+      "expected_source": "Seismic Smash 300693 has SpellFamilyFlags (4, 0, 1024) matching Unit.cpp:9394 mask (4176, 4194592, 263168). Both arms hold 806583 + 681469 (9% parry -> 1.09x); treatment adds +500 Parry Rating (13668): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 -> (109 + 500/13.80) / 109 = 1.3324 (+33.24%), isolating pure parry-rating scaling on Seismic abilities. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806583,
+      "name": "Stone Skin (control: non-Seismic/Geode Mountain Hammer 681424 does not scale with parry rating)",
+      "kind": "hit_ratio",
+      "variant": "parry_non_matching_control",
+      "label_suffix": "parry_non_matching_control",
+      "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
+      "observe_spell": 681424,
+      "metric": "spell_damage_total",
+      "expected": 1.0,
+      "critical": false,
+      "trials": 10,
+      "cast_power": 1000,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "learn": [
+          806583
+        ],
+        "auras": [
+          [
+            681469,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806583
+        ],
+        "auras": [
+          [
+            681469,
+            1
+          ],
+          [
+            13668,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            13668,
+            0,
+            500
+          ]
+        ]
+      },
+      "expected_source": "Negative scope control for Stone Skin 806583: Mountain Hammer 681424 has SpellFamilyFlags (1048576, 0, 0), outside Unit.cpp:9394 mask (4176, 4194592, 263168). Adding +500 Parry Rating with CanParry active leaves Mountain Hammer damage unchanged (ratio 1.00). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680410,
+      "name": "Thane's Guidance (3 auto attacks open Mountain Hammer CD at 57.20s)",
+      "kind": "metric_delta",
+      "variant": "mountain_hammer_open",
+      "label_suffix": "mountain_hammer_open",
+      "quote": "Auto attacks now reduce the cooldown of Mountain Hammer and Primal Rush by $/1000;680411s1 sec.",
+      "trigger_spell": 681424,
+      "gate_spell": 680410,
+      "target": "dummy",
+      "select_dummy": true,
+      "learn": [
+        15601
+      ],
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          2125873,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 15601,
+          "delay_ms": 1600,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 681424,
+          "delay_ms": 55200,
+          "target": "dummy",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Confirms 3 real BASE_ATTACK auto-attacks (3 x Hand of Justice 15601) hit dummy per phase (3 before, 6 cumulative after)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 680411
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms Thane's Guidance 680410 triggers 680411 (-1000 ms each) 0 times before and 3 times after (-3000 ms total)."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681424
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "$/1000;680411s1 = 1 sec per auto attack (Spell.dbc 680411 Effect[0] 165 MODIFY_COOLDOWN BasePoints -1001 + DieSides 1 = -1000 ms, MiscValue 681130 Mountain Hammer chain; rev_1789885429491261000.sql spell_proc 680410 ProcFlags 4 DONE_MELEE_AUTO_ATTACK, HitMask 3, Chance 100, Cooldown 0; spell_ascension_thanes_guidance AscensionPrimalistGuidance.cpp:90-112). Trigger casts Mountain Hammer 681424 (60000 ms CategoryRecoveryTime) at dummy; 1600 ms later, 3 x Hand of Justice 15601 (with select_dummy true and 803393 +100% hit) deliver 3 real BASE_ATTACK auto-attacks at dummy (melee_damage_count 3 -> 6, spell_cast_count 680411: 0 -> 3 -> -3000 ms cut to 57000 ms; 2125873 +20 Rage/s offsets out-of-combat Rage decay). Retry at 1600+200+200+55200 = 57200 ms (+200 ms past 57000 ms, strictly inside +10% = 57300 ms): refused 67 without 680410, succeeds 0 with 680410 (bloodmage.json 706683 precedent). Paired with mountain_hammer_bound. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680410,
+      "name": "Thane's Guidance (Mountain Hammer CD cut bounded: still refused at 56.80s)",
+      "kind": "metric_delta",
+      "variant": "mountain_hammer_bound",
+      "label_suffix": "mountain_hammer_bound",
+      "quote": "Auto attacks now reduce the cooldown of Mountain Hammer and Primal Rush by $/1000;680411s1 sec.",
+      "trigger_spell": 681424,
+      "gate_spell": 680410,
+      "target": "dummy",
+      "select_dummy": true,
+      "learn": [
+        15601
+      ],
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          2125873,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 15601,
+          "delay_ms": 1600,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 681424,
+          "delay_ms": 54800,
+          "target": "dummy",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Confirms 3 real auto-attacks hit dummy per phase (3 before, 6 cumulative after)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 680411
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 680411 fired 3 times in treatment (-3000 ms total)."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681424
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "Upper-cut bound companion to mountain_hammer_open for Thane's Guidance 680410. Same 3 auto-attacks (melee_damage_count 3 -> 6, spell_cast_count 680411: 0 -> 3): retrying Mountain Hammer 681424 at 1600+200+200+54800 = 56800 ms (-200 ms before 57000 ms, strictly inside -10% = 56700 ms) is refused 67 in both phases, bracketing the -1000 ms/swing cut strictly inside +-10%. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680410,
+      "name": "Thane's Guidance (3 auto attacks open Primal Rush CD at 22.20s)",
+      "kind": "metric_delta",
+      "variant": "primal_rush_open",
+      "label_suffix": "primal_rush_open",
+      "quote": "Auto attacks now reduce the cooldown of Mountain Hammer and Primal Rush by $/1000;680411s1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 680410,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 3,
+      "relocate_before_trigger": {
+        "dx": -20
+      },
+      "learn": [
+        502724,
+        15601
+      ],
+      "setup_casts": [
+        502724
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 502724,
+          "delay_ms": 20000,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Confirms relocate_before_trigger (-20 yd) restores melee range after Primal Rush's 20 yd rush (SpellRadius[9]=20 yd) so all 3 auto-attacks hit dummy in each phase (3 -> 6)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 680411
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 680411 (-1000 ms on Primal Rush 500696 chain, Effect[2]) fired 3 times in treatment (-3000 ms total)."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 502724
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "Primal Rush 502724 arm for Thane's Guidance 680410 (680411 Effect[2] MiscValue 500696 chain, -1000 ms per auto attack on 25000 ms CategoryRecoveryTime -> 22000 ms after 3 auto-attacks). Primal Rush leaps caster +20 yd along +x (SpellRadius[9]=20 yd) in setup_casts; relocate_before_trigger dx=-20 fires once before harmless self-cast 60235, restoring caster to (0,0) (3 yd from dummy) before 3 x 15601 hit dummy (witnessed melee_damage_count 3 -> 6, spell_cast_count 680411: 0 -> 3). Retry at 1600+200+200+200+20000 = 22200 ms (+200 ms past 22000 ms, strictly inside +10% = 22300 ms): refused 67 without 680410, succeeds 0 with 680410. Paired with primal_rush_bound. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680410,
+      "name": "Thane's Guidance (Primal Rush CD cut bounded: still refused at 21.80s)",
+      "kind": "metric_delta",
+      "variant": "primal_rush_bound",
+      "label_suffix": "primal_rush_bound",
+      "quote": "Auto attacks now reduce the cooldown of Mountain Hammer and Primal Rush by $/1000;680411s1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 680410,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 3,
+      "relocate_before_trigger": {
+        "dx": -20
+      },
+      "learn": [
+        502724,
+        15601
+      ],
+      "setup_casts": [
+        502724
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 15601,
+          "delay_ms": 200,
+          "target": "caster",
+          "in_before": true
+        },
+        {
+          "spell": 502724,
+          "delay_ms": 19600,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Confirms all 3 auto-attacks hit dummy per phase (3 -> 6)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 680411
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 680411 fired 3 times in treatment (-3000 ms total)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 3,
+            "expected": 3,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "Precondition confirming caster returns to 3 yd from dummy after relocate_before_trigger (-20 yd) in both phases."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 502724
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "Upper-cut bound companion to primal_rush_open for Thane's Guidance 680410. Same 3 auto-attacks (melee_damage_count 3 -> 6, spell_cast_count 680411: 0 -> 3, distance_2d precondition == 3 yd): retrying Primal Rush 502724 at 1600+200+200+200+19600 = 21800 ms (-200 ms before 22000 ms, strictly inside -10% = 21700 ms) is refused 67 in both phases, bracketing the -1000 ms/swing cut strictly inside +-10%. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 552011,
+      "name": "Resilient Constitution",
+      "kind": "taken_hit",
+      "variant": "players",
+      "label_suffix": "players",
+      "judge": "damage_ratio",
+      "expected": 0.5,
+      "quote": "Damage taken from other players is reduced.",
+      "strike_spell": 41394,
+      "striker_race": 2,
+      "trials": 10,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            552011
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 552011,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            552011
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 552011,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "Resilient Constitution 552011 (Necromancer ADR 0540 taken_hit precedent) is granted to every Primalist at level 1 (AscensionCustomClassData.h:790 {31, 1, 552011}, AscensionLiveBaselineData.h:316 {31, 0, 552011}); AscensionNecromancerContracts.cpp:48-51 rewrites its DBC aura 108 effects to dummy, and Unit::ApplyResilience (Unit.cpp:16907-16908) calls ResilientConstitution::Reduce (AscensionResilientConstitution.h) keeping 1 - DamageReductionPct/100 = 0.5 (coa.conf.dist CoA.ResilientConstitution.DamageReductionPct 50). Primalist class tuning aura 887019 (-15% PvE damage done, 0% damage taken) skips player targets (Unit.cpp:10049) so PvP strikes are unaffected. Control unlearns 552011 (read 0), treatment learns 552011 (read 1); PvP-flagged level 60 Orc (race 2) Primalist casts 41394 (1100 Holy) 10 times at Human Primalist caster at 20000 HP; non-crit hits compared (expected 0.5). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 552011,
+      "name": "Resilient Constitution",
+      "kind": "taken_hit",
+      "variant": "player_crits",
+      "label_suffix": "player_crits",
+      "judge": "damage_ratio",
+      "expected": 0.4,
+      "quote": "Critical damage taken from players is reduced by another 20%.",
+      "strike_spell": 41394,
+      "striker_race": 2,
+      "striker_force_crit": "spell",
+      "critical": true,
+      "trials": 10,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            552011
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 552011,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            552011
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 552011,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "Critical-hit arm of Resilient Constitution 552011 (Necromancer ADR 0540 precedent; Unit.cpp:16907-16908 ResilientConstitution::Reduce keeps a further 1 - CriticalReductionPct/100 = 0.8 on player crits -> 0.5 * 0.8 = 0.4, coa.conf.dist CoA.ResilientConstitution.CriticalReductionPct 20). Orc (race 2) Primalist striker holds forced spell crit rating (100000) and casts 41394 10 times at Human Primalist caster; critical hits compared (expected 0.4). Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 552011,
+      "name": "Resilient Constitution",
+      "kind": "taken_hit",
+      "variant": "creatures",
+      "label_suffix": "creatures",
+      "judge": "damage_ratio",
+      "expected": 1.0,
+      "quote": "Damage taken from other players is reduced.",
+      "strike_spell": 41394,
+      "trials": 10,
+      "caster_health_pct": 100,
+      "caster_max_health": 20000,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            552011
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 552011,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            552011
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 552011,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "Creature negative control for Resilient Constitution 552011 (Necromancer ADR 0540 precedent): creature striker casts 41394 (1100 Holy) 10 times at Human Primalist caster without vs with 552011; damage is unchanged (ratio 1.00), proving Resilient Constitution applies only to player-controlled damage. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     }
   ],
   "player_observations": [],
