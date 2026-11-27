@@ -98,5 +98,56 @@ class RequiredAuraKeepsEntryStacksTests(unittest.TestCase):
             self.assertEqual(set(mutated), {5})
 
 
+WOODLAND_ARROW = 806448
+HELD_WOODLAND = {'spell': WOODLAND_ARROW, 'name': 'Woodland Arrow (damage grows with Advantage: 2 stacks)',
+                 'kind': 'hit_ratio', 'effect': 0, 'variant': 'advantage_damage', 'label_suffix': 'advantage_damage',
+                 'quote': 'Damage and cooldown reduction increased for each stack of Advantage.', 'expected': 1.6,
+                 'observe_spell': WOODLAND_ARROW, 'cast_power': 100, 'dummy_distance': 15,
+                 'void_on_cast_failure': True, 'control': {'auras': []}, 'treatment': {'auras': [[ADVANTAGE, 2]]},
+                 'critical': False, 'trials': 2, 'parts': 2,
+                 'expected_source': 'Advantage 804329 Effect[2] aura 108, +30% per stack, two stacks make x1.6.'}
+
+
+def woodland_cast_stacks(steps: list[dict]) -> list[int]:
+    result = []
+    for index, step in enumerate(steps):
+        if step['action'] == 'cast' and step['spell'] == WOODLAND_ARROW:
+            result.append([prior for prior in steps[:index]
+                           if prior['action'] == 'set_aura' and prior['spell'] == ADVANTAGE][-1]['stacks'])
+    return result
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class HitRatioKeepsArmStacksTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.class_file = load_class_file(21)
+
+    def built(self, entry: dict) -> list[dict]:
+        scenario, _ = behaviour_scenario(self.class_file, entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        return scenario['steps']
+
+    def test_the_treatment_arm_casts_with_its_two_stacks_and_the_control_with_one(self):
+        self.assertEqual(woodland_cast_stacks(self.built(HELD_WOODLAND)), [1, 1, 2, 2])
+
+    def test_a_three_stack_arm_reaches_the_cast(self):
+        entry = {**HELD_WOODLAND, 'treatment': {'auras': [[ADVANTAGE, 3]]}}
+        self.assertEqual(woodland_cast_stacks(self.built(entry)), [1, 1, 3, 3])
+
+    def test_an_arm_without_the_caster_aura_casts_with_one_stack(self):
+        entry = {**HELD_WOODLAND, 'treatment': {'auras': [[FOCUS_AURA, 2]]}}
+        self.assertEqual(woodland_cast_stacks(self.built(entry)), [1, 1, 1, 1])
+
+    def test_a_mutant_that_resets_the_stacks_to_one_fails_the_stack_check(self):
+        def legacy(facts, preceding=None):
+            return required_aura_steps(facts)
+        with mock.patch.object(behaviours, 'required_aura_steps', legacy):
+            mutated = woodland_cast_stacks(self.built(HELD_WOODLAND))
+        self.assertEqual(mutated, [1, 1, 1, 1])
+        with self.assertRaises(AssertionError):
+            self.assertEqual(mutated, [1, 1, 2, 2])
+
+
 if __name__ == '__main__':
     unittest.main()
