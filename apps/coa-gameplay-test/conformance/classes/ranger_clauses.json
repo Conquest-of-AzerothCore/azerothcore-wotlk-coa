@@ -340,8 +340,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 24
+    "source_prove": "prove-02",
+    "claim_index": null
   },
   {
     "spell": 572732,
@@ -354,7 +354,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08",
+    "source_prove": "prove-02",
     "claim_index": 25
   },
   {
@@ -1181,9 +1181,14 @@
     "spell": 524870,
     "clause": "and causing your next 3 direct damage Advantage spenders to deal $524869s1% of their damage to nearby enemies.",
     "labels": [
-      "524870 effect_value 524869e0 #3"
+      "524870 effect_value 524869e0 #3",
+      "524870 behaviour_metric_delta explosion"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 93
   },
   {
     "spell": 524870,
@@ -1321,7 +1326,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
+    "source_prove": "prove-02",
     "claim_index": 106
   },
   {
@@ -1414,9 +1419,14 @@
     "spell": 560701,
     "clause": "You now have a $s1% chance to not consume Advantage on cast.",
     "labels": [
-      "560701 effect_value e0 #0"
+      "560701 effect_value e0 #0",
+      "560701 behaviour_metric_delta keep_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 115
   },
   {
     "spell": 560802,
@@ -1719,9 +1729,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
-    "claim_index": 139,
-    "note": "crit_rate with refresh true on the Skirmish arm (ADR 1342): 100% of hits critical with Skirmish, control without it."
+    "source_prove": "prove-02",
+    "claim_index": null
   },
   {
     "spell": 570015,
@@ -2182,9 +2191,14 @@
     "clause": "Consuming Advantage now has a $803401s1% chance per Advantage spent to refund $807318s1 Focus.",
     "labels": [
       "680470 effect_value 803401e0 #0",
-      "680470 effect_value 807318e0 #1"
+      "680470 effect_value 807318e0 #1",
+      "680470 behaviour_metric_delta refund_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 176
   },
   {
     "spell": 680931,
@@ -2943,9 +2957,14 @@
     "spell": 706277,
     "clause": "Increases the effectiveness of your Adaptations by $s1%.",
     "labels": [
-      "706277 effect_value e0 #0"
+      "706277 effect_value e0 #0",
+      "706277 behaviour_metric_delta adaptation_effectiveness"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 236
   },
   {
     "spell": 706281,
@@ -3119,8 +3138,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 248
+    "source_prove": "prove-05",
+    "claim_index": null
   },
   {
     "spell": 707534,
@@ -3141,9 +3160,16 @@
     "clause": "your next Falconstrike within $712427d has $712427s2% reduced cost",
     "labels": [
       "707534 spell_duration 712427 #1",
-      "707534 effect_value 712427e1 #2"
+      "707534 effect_value 712427e1 #2",
+      "707534 cost_gate 806443 ready_free without",
+      "707534 cost_gate 806443 ready_free with aura",
+      "707534 cost_gate 806443 ready_free with"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 250
   },
   {
     "spell": 707534,
@@ -3935,8 +3961,16 @@
   {
     "spell": 800685,
     "clause": "$?s705034[\r\n\r\nYour next Skullpiercer used before you hit the ground is instant and deals $800684s2% increased damage for every $800685T2 second you were in the air, stacking $800684u times. \r\n\r\nSkullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800685 behaviour_hit_ratio skydiver_damage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 316,
+    "reason": "Partial: only the damage half of the clause is behaviour (ten Skydiver stacks set by a fixture: +99.4% Skullpiercer damage vs +100%). The stacking half is not reproduced: after a real Backstep its own aura is present at 500 ms but Skydiver 800684 never applies (aura and stacks read 0 at 300, 500 and 1500 ms, prove-04/05); cause not established (the harness caster does not leap; defect lead, no fix). The instant-cast and cooldown-reset sentences are unmeasured.",
+    "dropped_labels": []
   },
   {
     "spell": 801069,
@@ -4099,9 +4133,18 @@
     "spell": 801435,
     "clause": "Knock an enemy out, incapacitating them for $706762d and removing bleed and poison effects from them.",
     "labels": [
-      "801435 spell_duration 706762 #0"
+      "801435 spell_duration 706762 #0",
+      "801435 behaviour_cast_applies_aura incapacitate",
+      "801435 behaviour_dispel_removal 2818 enemy caster",
+      "801435 behaviour_dispel_removal 772 enemy caster",
+      "801435 behaviour_dispel_removal 2818 enemy target",
+      "801435 behaviour_dispel_removal 772 enemy target"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 329
   },
   {
     "spell": 801435,
@@ -4112,8 +4155,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 330
+    "source_prove": "prove-05",
+    "claim_index": null
   },
   {
     "spell": 801435,
@@ -4132,9 +4175,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
-    "claim_index": 332,
-    "reason": "Owner ruling Q-rg-4 positive_only, 2026-11-27: \"Usable while in Elude/stealthed\" counts as proven when the cast succeeds in Elude; Knockout is cast at the dummy in Elude, refusal reason 0."
+    "source_prove": "prove-05",
+    "claim_index": null
   },
   {
     "spell": 801438,
@@ -4441,14 +4483,20 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "owner2/prove-01",
-    "claim_index": 357
+    "source_prove": "prove-04",
+    "claim_index": null
   },
   {
     "spell": 803115,
     "clause": "If you are disarmed, you also return your weapon to yourself.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803115 behaviour_metric_delta returns_weapon"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 358
   },
   {
     "spell": 803864,
@@ -4516,9 +4564,14 @@
     "spell": 503453,
     "clause": "Toss a snapseed at an enemy, dealing ${$m1+0+$RAP*.3} Physical damage and knocking them back.",
     "labels": [
-      "503453 effect_value e0 #0"
+      "503453 effect_value e0 #0",
+      "503453 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 364
   },
   {
     "spell": 804178,
@@ -4963,7 +5016,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
+    "source_prove": "prove-08",
     "claim_index": 400
   },
   {
@@ -4975,21 +5028,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
-    "claim_index": 401
+    "source_prove": "prove-08",
+    "claim_index": null
   },
   {
     "spell": 806978,
     "clause": "Scales with modifiers to Assault.",
     "labels": [
-      "806978 behaviour_metric_delta punch_scales"
+      "806978 behaviour_metric_delta punch_scales",
+      "806978 behaviour_crit_rate punch_guaranteed_crit"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
-    "claim_index": 402,
-    "note": "Data conformant only: the engine fact (Sucker Punch carries Assault's SpellFamilyFlags, so the Wild Strike and Assault crit passive 801438 reaches it: +10 crit chance read) is a spell_done_crit_chance readback and the clause names no critical words, so coverage cannot class it as behaviour."
+    "source_prove": "prove-08",
+    "claim_index": 402
   },
   {
     "spell": 806978,
@@ -5102,9 +5155,14 @@
     "spell": 807493,
     "clause": "Increases the critical strike chance of Precision Shot by $s1% on enemies above 80% health.",
     "labels": [
-      "807493 effect_value e0 #0"
+      "807493 effect_value e0 #0",
+      "807493 behaviour_hit_ratio opportunist_crit_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-15",
+    "claim_index": 412
   },
   {
     "spell": 807626,
