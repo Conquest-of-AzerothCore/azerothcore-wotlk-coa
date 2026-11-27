@@ -3101,6 +3101,76 @@
       "parts": 4
     },
     {
+      "spell": 801069,
+      "kind": "hit_ratio",
+      "effect": 0,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            801069,
+            1
+          ]
+        ]
+      },
+      "quote": "Increases your Physical damage and your critical damage by",
+      "name": "Skirmisher's Quiver (critical Quick Shot damage +10% on top of +10%)",
+      "variant": "critical",
+      "label_suffix": "critical",
+      "expected": 1.21,
+      "critical": true,
+      "force_crit": "ranged",
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "801069 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = +10% ($s2), authored with MiscValue 8 (Nature); owner ruling Q-inv9-1 all_schools (Ranger ADR 0021): ApplySkirmishersQuiverCriticalDamageSchools (AscensionRangerArchery.cpp) sets MiscValue 127, so the bonus reaches Physical crits. A critical damage percent is the whole critical hit (owner ruling Q-rg-9 whole_crit), and the +10% Physical damage of Effect[0] applies too: a forced ranged critical Quick Shot 572732 reads 1.10 x 1.10 = 1.21 against the control without the quiver aura. Before the fix inv9 prove-01 read +10.11 / +10.09%."
+    },
+    {
+      "spell": 801069,
+      "kind": "hit_ratio",
+      "effect": 0,
+      "observe_spell": 806443,
+      "learn": [
+        573060
+      ],
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            573338,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            573338,
+            1
+          ],
+          [
+            801069,
+            1
+          ]
+        ]
+      },
+      "quote": "Increases your Physical damage and your critical damage by",
+      "name": "Skirmisher's Quiver (critical Falconstrike damage +10%, Nature)",
+      "variant": "nature_critical",
+      "label_suffix": "nature_critical",
+      "expected": 1.1,
+      "critical": true,
+      "force_crit": "ranged",
+      "trials": 50,
+      "parts": 10,
+      "expected_source": "801069 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = +10% ($s2), MiscValue 127 after ApplySkirmishersQuiverCriticalDamageSchools (owner ruling Q-inv9-1 all_schools, Ranger ADR 0021): Nature crits keep the bonus. Falconstrike 806443 is Nature (SchoolMask 8) and deals ranged weapon damage (Ranger ADR 0019), so a forced ranged critical hit reads 1.10 against the control (the +10% Physical damage of Effect[0] does not reach Nature). The ready aura 573338 is set in both arms."
+    },
+    {
       "spell": 523493,
       "name": "Footpad's Adaptation (armor +309 on an ally)",
       "kind": "metric_delta",
@@ -10378,7 +10448,7 @@
         572113
       ],
       "warmup_power": 100,
-      "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 705050 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 705050 learned: At the start of both arms the caster casts Poison Quiver 800260 and one Precision Shot 572113 at the dummy (warmup): HandleRangerQuiverHit (AscensionClassMechanics.cpp:923-942) puts the real poison 500104 (Dispel 4, 15 s) on the dummy, refreshed by every later hit. Expected mean ratio 1.05."
+      "observe_source": "Owner ruling Q-rg-19 all_abilities (2026-11-27, Ranger ADR 0020): the poisoned half of 705050 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED), authored with the class mask (0, 134217728, 0) of Skullpiercer; ApplyRangerSerrationsContract (AscensionClassMechanics.cpp) converts it to aura 303 and clears that mask, so IsAffectedOnSpell (Unit.cpp:9431-9437, 11605-11607) keeps only the Ranger family check and every Ranger ability gains the bonus. Observed spell here: Skullpiercer 501721 (inside the authored mask, unchanged by the fix), non-critical hits 15 yd away without the passive (control) and with 705050 learned: At the start of both arms the caster casts Poison Quiver 800260 and one Precision Shot 572113 at the dummy (warmup): HandleRangerQuiverHit (AscensionClassMechanics.cpp) puts the real poison 500104 (Dispel 4, 15 s) on the dummy, refreshed by every later hit. Expected mean ratio 1.05."
     },
     {
       "spell": 707850,
@@ -10407,7 +10477,7 @@
         572113
       ],
       "warmup_power": 100,
-      "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 707850 learned: At the start of both arms the caster casts Poison Quiver 800260 and one Precision Shot 572113 at the dummy (warmup): HandleRangerQuiverHit (AscensionClassMechanics.cpp:923-942) puts the real poison 500104 (Dispel 4, 15 s) on the dummy, refreshed by every later hit. Expected mean ratio 1.1."
+      "observe_source": "Owner ruling Q-rg-19 all_abilities (2026-11-27, Ranger ADR 0020): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED), authored with the class mask (0, 134217728, 0) of Skullpiercer; ApplyRangerSerrationsContract (AscensionClassMechanics.cpp) converts it to aura 303 and clears that mask, so IsAffectedOnSpell (Unit.cpp:9431-9437, 11605-11607) keeps only the Ranger family check and every Ranger ability gains the bonus. Observed spell here: Skullpiercer 501721 (inside the authored mask, unchanged by the fix), non-critical hits 15 yd away without the passive (control) and with 707850 learned: At the start of both arms the caster casts Poison Quiver 800260 and one Precision Shot 572113 at the dummy (warmup): HandleRangerQuiverHit (AscensionClassMechanics.cpp) puts the real poison 500104 (Dispel 4, 15 s) on the dummy, refreshed by every later hit. Expected mean ratio 1.1."
     },
     {
       "spell": 705050,
@@ -10431,7 +10501,7 @@
           705050
         ]
       },
-      "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 705050 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 705050 learned: no poison on the dummy: expected mean ratio 1.0, so the bonus of the poisoned entry comes from the Poisoned state."
+      "observe_source": "Owner ruling Q-rg-19 all_abilities (2026-11-27, Ranger ADR 0020): the poisoned half of 705050 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED), authored with the class mask (0, 134217728, 0) of Skullpiercer; ApplyRangerSerrationsContract (AscensionClassMechanics.cpp) converts it to aura 303 and clears that mask, so IsAffectedOnSpell (Unit.cpp:9431-9437, 11605-11607) keeps only the Ranger family check and every Ranger ability gains the bonus. Observed spell here: Skullpiercer 501721 (inside the authored mask, unchanged by the fix), non-critical hits 15 yd away without the passive (control) and with 705050 learned: no poison on the dummy: expected mean ratio 1.0, so the bonus of the poisoned entry comes from the Poisoned state."
     },
     {
       "spell": 707850,
@@ -10455,7 +10525,65 @@
           707850
         ]
       },
-      "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 707850 learned: no poison on the dummy: expected mean ratio 1.0, so the bonus of the poisoned entry comes from the Poisoned state."
+      "observe_source": "Owner ruling Q-rg-19 all_abilities (2026-11-27, Ranger ADR 0020): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED), authored with the class mask (0, 134217728, 0) of Skullpiercer; ApplyRangerSerrationsContract (AscensionClassMechanics.cpp) converts it to aura 303 and clears that mask, so IsAffectedOnSpell (Unit.cpp:9431-9437, 11605-11607) keeps only the Ranger family check and every Ranger ability gains the bonus. Observed spell here: Skullpiercer 501721 (inside the authored mask, unchanged by the fix), non-critical hits 15 yd away without the passive (control) and with 707850 learned: no poison on the dummy: expected mean ratio 1.0, so the bonus of the poisoned entry comes from the Poisoned state."
+    },
+    {
+      "spell": 705050,
+      "name": "Serrations (+5% Quick Shot damage against a target poisoned by a real Poison Quiver)",
+      "kind": "hit_ratio",
+      "variant": "poisoned",
+      "label_suffix": "poisoned",
+      "quote": "Increases your damage against bleeding or",
+      "effect": 0,
+      "expected": 1.05,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {},
+      "treatment": {
+        "learn": [
+          705050
+        ]
+      },
+      "warmup": [
+        800260,
+        572113
+      ],
+      "warmup_power": 100,
+      "observe_source": "Owner ruling Q-rg-19 all_abilities (2026-11-27, Ranger ADR 0020): the poisoned half of 705050 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED), authored with the class mask (0, 134217728, 0) of Skullpiercer; ApplyRangerSerrationsContract (AscensionClassMechanics.cpp) converts it to aura 303 and clears that mask, so IsAffectedOnSpell (Unit.cpp:9431-9437, 11605-11607) keeps only the Ranger family check and every Ranger ability gains the bonus. Observed spell here: Quick Shot 572732 (SpellFamilyFlags 0, 1, 0, outside the authored mask), non-critical hits 15 yd away without the passive (control) and with 705050 learned: At the start of both arms the caster casts Poison Quiver 800260 and one Precision Shot 572113 at the dummy (warmup): HandleRangerQuiverHit (AscensionClassMechanics.cpp) puts the real poison 500104 (Dispel 4, 15 s) on the dummy, refreshed by every later hit. Expected mean ratio 1.05 (stated +5%). Before the fix own lane prove-02 read 1.0004 / 0.9988 (+5%) and 1.0025 / 0.99857 (+10%)."
+    },
+    {
+      "spell": 707850,
+      "name": "Serrations (+10% Quick Shot damage against a target poisoned by a real Poison Quiver)",
+      "kind": "hit_ratio",
+      "variant": "poisoned",
+      "label_suffix": "poisoned",
+      "quote": "Increases your damage against bleeding or",
+      "effect": 0,
+      "expected": 1.1,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {},
+      "treatment": {
+        "learn": [
+          707850
+        ]
+      },
+      "warmup": [
+        800260,
+        572113
+      ],
+      "warmup_power": 100,
+      "observe_source": "Owner ruling Q-rg-19 all_abilities (2026-11-27, Ranger ADR 0020): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED), authored with the class mask (0, 134217728, 0) of Skullpiercer; ApplyRangerSerrationsContract (AscensionClassMechanics.cpp) converts it to aura 303 and clears that mask, so IsAffectedOnSpell (Unit.cpp:9431-9437, 11605-11607) keeps only the Ranger family check and every Ranger ability gains the bonus. Observed spell here: Quick Shot 572732 (SpellFamilyFlags 0, 1, 0, outside the authored mask), non-critical hits 15 yd away without the passive (control) and with 707850 learned: At the start of both arms the caster casts Poison Quiver 800260 and one Precision Shot 572113 at the dummy (warmup): HandleRangerQuiverHit (AscensionClassMechanics.cpp) puts the real poison 500104 (Dispel 4, 15 s) on the dummy, refreshed by every later hit. Expected mean ratio 1.1 (stated +10%). Before the fix own lane prove-02 read 1.0004 / 0.9988 (+5%) and 1.0025 / 0.99857 (+10%)."
     },
     {
       "spell": 806448,
