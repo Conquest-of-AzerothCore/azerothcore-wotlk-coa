@@ -19255,6 +19255,3201 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Consumption proof for 803829 ('Your next spell'): after 803829, the 1st Stoneshard 681536 (delay 1600 ms) lands instantly and consumes 803299 (AscensionPrimalistMagmaFissure.cpp:62-64); the 2nd Stoneshard 1600 ms later reverts to its 2000 ms cast time so at 600 ms after the 2nd cast total hits remain 1 (not 2). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 500302,
+      "name": "Emerald Will (dispelling disease with Soothing Touch heals 4% max health)",
+      "kind": "metric_delta",
+      "variant": "disease_heal",
+      "label_suffix": "disease_heal",
+      "quote": "Successfully dispelling a poison or disease effect with Soothing Touch now heals for $525015s1% maximum health.",
+      "trigger_spell": 520841,
+      "gate_spell": 500302,
+      "target": "ally",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "ally_auras": [
+          [
+            55095,
+            1,
+            "ally",
+            "dummy"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 55095
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Fever 55095 (Dispel 3 disease) applied by dummy is dispelled by Soothing Touch 520841 in both phases"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 525015,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 400,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "$525015s1 = 4% (Spell.dbc 525015 Effect[0] 136 SPELL_EFFECT_HEAL_PCT BasePoints 3 + DieSides 1 = 4%; AscensionPrimalistEmeraldWill.cpp:23-34 OnSpellSuccessfulDispel on Soothing Touch 520841 dispelling DISPEL_POISON or DISPEL_DISEASE casts 525015 on the dispelled ally). Ally held at 5000/10000 HP with Frost Fever 55095 (Dispel 3 disease) set by dummy; precondition 984954 disables spell crits. Control before learning 500302 dispels 55095 (aura 0) and heals 0; treatment after learning 500302 dispels 55095 and heals exact 4% of 10000 = 400 (tol 0 excludes 0 and 800). Paired with poison_heal and no_dispel_no_heal. Reference search 2026-11-27: coa-history 500302/525015: 0 events in 186 logs; bindmysoul talents.normalized.json and coabuildhub spells_master_index.json 500302 match installed Spell.dbc verbatim."
+    },
+    {
+      "spell": 500302,
+      "name": "Emerald Will (dispelling poison with Soothing Touch heals 4% max health)",
+      "kind": "metric_delta",
+      "variant": "poison_heal",
+      "label_suffix": "poison_heal",
+      "quote": "Successfully dispelling a poison or disease effect with Soothing Touch now heals for $525015s1% maximum health.",
+      "trigger_spell": 520841,
+      "gate_spell": 500302,
+      "target": "ally",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "ally_auras": [
+          [
+            2818,
+            1,
+            "ally",
+            "dummy"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 2818
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Deadly Poison 2818 (Dispel 4 poison) applied by dummy is dispelled by Soothing Touch 520841 in both phases"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 525015,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 400,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "Poison companion for Emerald Will 500302 (AscensionPrimalistEmeraldWill.cpp:23-34). Ally at 5000/10000 HP carries Deadly Poison 2818 (Dispel 4 poison) set by dummy; precondition 984954 suppresses spell crit. Soothing Touch 520841 dispels 2818 in both phases; 525015 heals 0 before learning 500302 and exact 400 (4% of 10000) after. Reference search 2026-11-27: see disease_heal."
+    },
+    {
+      "spell": 500302,
+      "name": "Emerald Will (negative control: no debuff to dispel refuses cast and yields 0 heal)",
+      "kind": "metric_delta",
+      "variant": "no_dispel_no_heal",
+      "label_suffix": "no_dispel_no_heal",
+      "quote": "Successfully dispelling a poison or disease effect with Soothing Touch now heals for $525015s1% maximum health.",
+      "trigger_spell": 520841,
+      "gate_spell": 500302,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "fields": {
+              "spell": 525015,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Emerald Will 525015 heals 0 when Soothing Touch has nothing to dispel"
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520841
+      },
+      "before_expected": 86,
+      "expected": 86,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "Negative gate control for 'Successfully dispelling' on Emerald Will 500302 (AscensionPrimalistEmeraldWill.cpp:27 checks dispelCount > 0). Ally at 5000/10000 HP carries no poison or disease debuff: Soothing Touch 520841 is refused with 86 (SPELL_FAILED_NOTHING_TO_DISPEL) in both phases and Emerald Will 525015 heals 0 before and 0 after learning 500302. Reference search 2026-11-27: see disease_heal."
+    },
+    {
+      "spell": 502776,
+      "name": "Geode Barrage (periodic barrage aura lasts $d = 1000 ms after 2500 ms cast)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Fling three stones at an enemy over $d,",
+      "trigger_spell": 502776,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 502776
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3440,
+      "expiry_wait_ms": 110,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3405,
+          3495
+        ],
+        "expired": [
+          3505,
+          3595
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 1000 ms (Spell.dbc 502776 CastingTimeIndex 19 = 2500 ms cast, DurationIndex 36 = 1000 ms in SpellDuration.dbc, Effect[0] aura 227 EffectAmplitude 500 ms with AttributesEx5 512 EXTRA_INITIAL_PERIOD; aura applies to dummy at t = 2500 ms and expires at t = 3500 ms). Uncast control reads 0; after real cast of 502776, aura 502776 reads 1 at game_time [3405, 3495] ms (905..995 ms post-apply, above 900 ms = -10%) and 0 at game_time [3505, 3595] ms (1005..1095 ms post-apply, below 1100 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: coa-history 502776 has 549 casts / 493 applies across 2 logs, 803138 has 16671 hits across 37 logs, 802885 has 16785 energizes across 37 logs; coabuildhub R1 500402 matches structure; installed Spell.dbc governs."
+    },
+    {
+      "spell": 502776,
+      "name": "Geode Barrage (flings exactly 3 stones via 803138)",
+      "kind": "metric_delta",
+      "variant": "stone_count",
+      "label_suffix": "stone_count",
+      "quote": "Fling three stones at an enemy over $d,",
+      "trigger_spell": 502776,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803138,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 502776 Effect[0] aura 227 PERIODIC_TRIGGER_SPELL_WITH_VALUE (EffectTriggerSpell 803138, DurationIndex 36 = 1000 ms, EffectAmplitude 500 ms, AttributesEx5 512 EXTRA_INITIAL_PERIOD) fires 3 projectiles of 803138 (Speed 30 yd/s, ~167 ms flight over 5 yd) at t = 2500, 3000, 3500 ms after cast start. Read at wait_ms 4200 (533 ms post-flight margin after 3rd stone): uncast control reads 0; real cast lands exact 3 hits of 803138 (tol 0 excludes 0, 2, 4, and 6). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 502776,
+      "name": "Geode Barrage (3-stone Physical damage at reference AP/SP)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "each dealing ${$m1+0+$spn*.36+$AP*.09} Physical Damage and generating Rage.",
+      "trigger_spell": 502776,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803138,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 678,
+      "after_at_least": 640,
+      "after_at_most": 716,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803138,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms all 3 Physical stones 803138 landed before reading total damage"
+          }
+        ]
+      },
+      "observe_source": "Spell.dbc 502776 Effect[0] BasePoints 264 + DieSides 31 -> [265, 295] per stone forwarded to 803138 (SchoolMask 1 Physical); spell_bonus_data 803138 (pending_db_world/rev_1789872809143865700.sql) direct_bonus 0.36 (Nature SP via Unit.cpp:9916), ap_bonus 0.09. At reference L60 Primalist stats (SP 0, AP 126): raw per stone [276.34, 306.34]; x 3 stones = [829.02, 919.02]; x 0.85 (class tuning aura 887019, AscensionClassTuning.h:40) x 5500/6028 (L60 dummy entry 36 armor 528) = x 0.775547445 -> [642.9, 712.7] (window [640, 716], centre 678; excludes 0 and doubled). Precondition 16255 (-100% crit) suppresses crits. Paired with damage_sp and damage_ap. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 502776,
+      "name": "Geode Barrage (3-stone Physical damage at +20000 Nature SP)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "each dealing ${$m1+0+$spn*.36+$AP*.09} Physical Damage and generating Rage.",
+      "trigger_spell": 502776,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803138,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 17430,
+      "after_at_least": 17390,
+      "after_at_most": 17470,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803138,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms all 3 stones landed at +20000 Nature SP"
+          }
+        ]
+      },
+      "observe_source": "Nature SP coefficient arm ($spn*.36) for Geode Barrage 502776 -> 803138 at +20000 spell power (spell_bonus_data 803138 direct_bonus 0.36, Unit.cpp:9916). Adds 20000 * 0.36 * 3 * 0.775547445 = +16751.82 onto base [642.9, 712.7] -> [17394.8, 17464.5] (window [17390, 17470], centre 17430; excludes 0, unscaled [640, 716], +-10% of SP contribution at 15755/19105, and doubled). Precondition 16255 (-100% crit). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 502776,
+      "name": "Geode Barrage (3-stone Physical damage at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "each dealing ${$m1+0+$spn*.36+$AP*.09} Physical Damage and generating Rage.",
+      "trigger_spell": 502776,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803138,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 4866,
+      "after_at_least": 4826,
+      "after_at_most": 4906,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803138,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms all 3 stones landed at +20000 AP"
+          }
+        ]
+      },
+      "observe_source": "Attack Power coefficient arm ($AP*.09) for Geode Barrage 502776 -> 803138 at +20000 AP (spell_bonus_data 803138 ap_bonus 0.09). Adds 20000 * 0.09 * 3 * 0.775547445 = +4187.96 onto base [642.9, 712.7] -> [4830.9, 4900.7] (window [4826, 4906], centre 4866; excludes 0, unscaled [640, 716], +-10% of AP contribution at 4447/5285, and doubled). Precondition 16255 (-100% crit). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 502776,
+      "name": "Geode Barrage (each stone generates Rage via 802885)",
+      "kind": "metric_delta",
+      "variant": "rage_gain",
+      "label_suffix": "rage_gain",
+      "quote": "each dealing ${$m1+0+$spn*.36+$AP*.09} Physical Damage and generating Rage.",
+      "trigger_spell": 502776,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 802885,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 165,
+      "after_at_least": 90,
+      "after_at_most": 240,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 802885,
+              "power": 1
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "AscensionPrimalistTalents.cpp:128-138 casts 802885 once per 803138 stone hit (3 energizes)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803138,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms all 3 stones hit dummy before reading Rage energize"
+          }
+        ]
+      },
+      "observe_source": "AscensionPrimalistTalents.cpp:128-138 casts 802885 on each 803138 hit; Spell.dbc 802885 Effect[1] SPELL_EFFECT_ENERGIZE MiscValue 1 POWER_RAGE BasePoints 29 + DieSides 51 -> [30, 80] raw Rage per stone (3..8 Rage), so 3 stones generate [90, 240] raw Rage total (centre 165, excludes 0 and >240) across exact 3 energize events. Uncast control reads 0. Reference search 2026-11-27: coa-history 802885 has 16785 SPELL_ENERGIZE events across 37 logs (3..8 Rage, mean 5.0); installed Spell.dbc governs."
+    },
+    {
+      "spell": 504446,
+      "name": "Earthmother's Pendant (melee strike heals 10% of damage dealt)",
+      "kind": "metric_delta",
+      "variant": "melee_heal_ratio",
+      "label_suffix": "melee_heal_ratio",
+      "quote": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+      "trigger_spell": 706494,
+      "gate_spell": 504446,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_attack_power": 2000,
+      "caster_health": [
+        1000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524972,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 706494,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10% (Spell.dbc 504446 Effect[0] aura 354 BasePoints 9 + DieSides 1 = 10; AscensionPrimalistPendant.cpp:22-40 casts 524972 CANT_CRIT / IGNORE_CASTER_MODIFIERS heal for floor(damage * 10 / 100); pending_db_world/rev_1789936967260477700.sql spell_proc ProcFlags 332116, Cooldown 500 ms). Instant melee Rylak's Bite 706494 at +2000 AP (precondition 16255 -100% crit): control before learning 504446 heals 0 (ratio 0); treatment after learn yields 524972 / 706494 damage = 0.10 +- 0.005 (excludes 0, 0.09, 0.11, and 0.20). Paired with spell_heal_ratio. Reference search 2026-11-27: coa-history 524972 has 16767 SPELL_HEAL events across 11 logs; bindmysoul and coabuildhub 504446 match installed Spell.dbc verbatim."
+    },
+    {
+      "spell": 504446,
+      "name": "Earthmother's Pendant (spell strike heals 10% of damage dealt)",
+      "kind": "metric_delta",
+      "variant": "spell_heal_ratio",
+      "label_suffix": "spell_heal_ratio",
+      "quote": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+      "trigger_spell": 681536,
+      "gate_spell": 504446,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "player_spell_power": 2000,
+      "caster_health": [
+        1000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524972,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 681536,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.005,
+      "wait_ms": 2600,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell-strike companion for Earthmother's Pendant 504446 (AscensionPrimalistPendant.cpp:22-40). Stoneshard 681536 (2000 ms cast + ~167 ms flight over 5 yd, wait_ms 2600) at +2000 SP (precondition 16255 -100% crit): control before learn heals 0; treatment after learn yields 524972 / 681536 damage = 0.10 +- 0.005 (excludes 0, 0.09, 0.11, and 0.20). Reference search 2026-11-27: see melee_heal_ratio."
+    },
+    {
+      "spell": 504446,
+      "name": "Earthmother's Pendant (500 ms ICD blocks second strike at 465 ms)",
+      "kind": "metric_delta",
+      "variant": "icd_blocked",
+      "label_suffix": "icd_blocked",
+      "quote": "Can only occur once every 0.5 sec.",
+      "trigger_spell": 585,
+      "gate_spell": 504446,
+      "learn": [
+        582532
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "player_spell_power": 200,
+      "caster_health": [
+        1000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 582532,
+          "target": "dummy",
+          "delay_ms": 1965,
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 524972,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 1600,
+      "game_time": {
+        "after": [
+          2340,
+          2425
+        ]
+      },
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 585,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "First strike (Smite 585: 1500 ms cast, Speed 0 zero projectile flight -> lands at ~1500 ms) landed in both phases"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Second strike (instant Seismic Spike 582532 at delay_ms 1965 -> ~465 ms gap) landed in both phases"
+          }
+        ]
+      },
+      "observe_source": "Lower bracket for 500 ms ICD on Earthmother's Pendant 504446 (pending_db_world/rev_1789936967260477700.sql spell_proc Cooldown 500 ms; must exclude -10% = 450 ms). Smite 585 (1500 ms cast, 1250 ms GCD already clear before cast end, Speed 0.0 zero projectile flight -> lands at ~1500 ms; +200 SP guarantees >= 100 damage so floor(10%) >= 10 heal) is followed at delay_ms 1965 (~465 ms gap, strictly inside (450, 500) ms) by instant Speed 0 Seismic Spike 582532. Both strikes land in both phases (confirmed by ally_arm spell_damage_count 1 -> 2 each) inside game_time [2340, 2425] ms: control heals 0; treatment heals exact 1 (second strike blocked by 500 ms ICD). Paired with icd_allowed. Reference search 2026-11-27: see melee_heal_ratio."
+    },
+    {
+      "spell": 504446,
+      "name": "Earthmother's Pendant (500 ms ICD allows second strike at 530 ms)",
+      "kind": "metric_delta",
+      "variant": "icd_allowed",
+      "label_suffix": "icd_allowed",
+      "quote": "Can only occur once every 0.5 sec.",
+      "trigger_spell": 585,
+      "gate_spell": 504446,
+      "learn": [
+        582532
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "player_spell_power": 200,
+      "caster_health": [
+        1000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 582532,
+          "target": "dummy",
+          "delay_ms": 2030,
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 524972,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 1600,
+      "game_time": {
+        "after": [
+          2405,
+          2490
+        ]
+      },
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 585,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "First strike (Smite 585: 1500 ms cast, Speed 0) landed in both phases"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Second strike (instant Seismic Spike 582532 at delay_ms 2030 -> ~530 ms gap) landed in both phases"
+          }
+        ]
+      },
+      "observe_source": "Upper bracket for 500 ms ICD on Earthmother's Pendant 504446 (must exclude +10% = 550 ms). Smite 585 (1500 ms cast, Speed 0 -> lands at ~1500 ms) is followed at delay_ms 2030 (~530 ms gap, strictly inside (500, 550) ms) by instant Speed 0 Seismic Spike 582532. Both strikes land in both phases inside game_time [2405, 2490] ms: control heals 0; treatment heals exact 2 (second strike succeeds past 500 ms ICD). Together with icd_blocked, brackets the 500 ms ICD inside [465, 530] ms, excluding 450 ms and 550 ms. Reference search 2026-11-27: see melee_heal_ratio."
+    },
+    {
+      "spell": 520464,
+      "name": "Mineralization (procs 520465 at exactly 35% health)",
+      "kind": "metric_delta",
+      "variant": "threshold_at_35",
+      "label_suffix": "threshold_at_35",
+      "quote": "While at or below 35% health,",
+      "trigger_spell": 503630,
+      "gate_spell": 520464,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "caster_health_pct": 35,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          503630,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520465
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lower bracket of the 35% health threshold for Mineralization 520464 (pending_db_world/rev_1789913115262463100.sql spell_proc ProcFlags 87312, SpellPhaseMask 1 CAST, conditions HP <= 35%; AscensionPrimalistMineralization.cpp). At exactly 35% health (regen off), casting Rock Barrier 503630 (instant self spell, 0 CD) leaves 520465 absent (0) before learning 520464 and active (1) after learn. Paired with threshold_above_36. Reference search 2026-11-27: coa-history 520465 has 56 applies / 64 refreshes / 55 removals across 10 logs; bindmysoul and coabuildhub 520464 match installed Spell.dbc verbatim."
+    },
+    {
+      "spell": 520464,
+      "name": "Mineralization (does not proc 520465 at 36% health)",
+      "kind": "metric_delta",
+      "variant": "threshold_above_36",
+      "label_suffix": "threshold_above_36",
+      "quote": "While at or below 35% health,",
+      "trigger_spell": 503630,
+      "gate_spell": 520464,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "caster_health_pct": 36,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          503630,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520465
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bracket of the 35% health threshold for Mineralization 520464. At 36% health (regen off), casting Rock Barrier 503630 reads aura 520465 = 0 both before and after learning 520464. Together with threshold_at_35, brackets the threshold cleanly at [35%, 36%]. Reference search 2026-11-27: see threshold_at_35."
+    },
+    {
+      "spell": 520464,
+      "name": "Mineralization (520465 increases healing received by +10% on Hand of the Earthmother)",
+      "kind": "metric_delta",
+      "variant": "healing_received",
+      "label_suffix": "healing_received",
+      "quote": "your spells and abilities will increase your healing received by $520465s1% for $520465d.",
+      "setup_casts": [
+        503630
+      ],
+      "setup_wait_ms": 1600,
+      "trigger_spell": 502808,
+      "gate_spell": 520464,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "caster_health": [
+        2000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503630,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502808,
+        "target": "caster"
+      },
+      "before_expected": 6932,
+      "expected": 14601,
+      "expected_gain": 7669,
+      "tolerance": 45,
+      "wait_ms": 400,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 520465
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Mineralization 520465 is absent in before and procced by Rock Barrier 503630 in after"
+          }
+        ]
+      },
+      "observe_source": "$520465s1 = 10% (Spell.dbc 520465 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT BasePoints 9 + DieSides 1 = +10% healing received). Caster held at 2000/10000 HP (20% <= 35%, regen off), +20000 BH, precondition 984954 disables spell crits. Each phase casts Rock Barrier 503630 (zero stat/heal change, procs 520465 only after learning 520464; setup_wait_ms 1600 clears 1500 ms GCD) then Hand of the Earthmother 502808 on caster (base roll [6932, 7012], midpoint 6972). Control before learn heals >= 6932 with aura 520465 = 0; treatment after learn gains exact second heal floor([6932, 7012] * 1.10) = [7625, 7713] (expected_gain 7669 +- 45, excludes unbuffed [6932, 7012], +-10% of +10% at 7599/7739, and doubled 8366). Reference search 2026-11-27: see threshold_at_35."
+    },
+    {
+      "spell": 520464,
+      "name": "Mineralization (520465 lasts $520465d = 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "your spells and abilities will increase your healing received by $520465s1% for $520465d.",
+      "trigger_spell": 503630,
+      "gate_spell": 520464,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "caster_health_pct": 35,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          503630,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520465
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5600,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5450,
+          5850
+        ],
+        "expired": [
+          6150,
+          6550
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$520465d = 6000 ms (Spell.dbc 520465 DurationIndex 32 = 6000 ms in SpellDuration.dbc). Uncast control reads 0; at 35% HP with 520464 learned, casting Rock Barrier 503630 holds aura 520465 = 1 at game_time [5450, 5850] ms (above 5400 ms = -10%) and reads 0 at game_time [6150, 6550] ms (below 6600 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see threshold_at_35."
+    },
+    {
+      "spell": 520841,
+      "name": "Soothing Touch (removes 1 disease and 1 poison effect from ally)",
+      "kind": "dispel_count",
+      "label_suffix": "dispel_disease_poison",
+      "quote": "Bring the Earthmother's grace to an ally, removing $s1 poison and disease effect from them.",
+      "cast_spell": 520841,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 800,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "expected": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Spell.dbc 520841 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (DISPEL_DISEASE) BasePoints 0 + DieSides 1 = 1 ($s1 = 1); Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (DISPEL_POISON) BasePoints 0 + DieSides 1 = 1; instant cast, TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 Dispel 3 diseases (55095 Frost Fever, 55078 Blood Plague) and 2 Dispel 4 poisons (2818 Deadly Poison, 25810 Crippling Poison): no_cast control removes 0 of each; real cast of 520841 removes exact 1 disease and exact 1 poison (excludes 0 and 2 of either type). Reference search 2026-11-27: coa-history 520841 has 15 casts / 17 dispels across 8 logs; bindmysoul and coabuildhub 520841 match installed Spell.dbc verbatim."
+    },
+    {
+      "spell": 555723,
+      "name": "Earthmother's Precision (555724 increases Nature spell hit taken by +3%)",
+      "kind": "metric_delta",
+      "variant": "hit_nature",
+      "label_suffix": "hit_nature",
+      "quote": "Seismic Crash now increases the chance for allies to hit with all spells against the enemy by $555724s1% for $555724d.",
+      "trigger_spell": 503264,
+      "gate_spell": 555723,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          555724,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 555724
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Earthmother's Precision debuff 555724 is absent in before and present on dummy after Seismic Crash 503264"
+          }
+        ]
+      },
+      "observe_source": "$555724s1 = 3% (Spell.dbc 555724 Effect[0] aura 186 SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE BasePoints 2 + DieSides 1 = +3%; AscensionPrimalistPrecision.cpp sets MiscValue = SPELL_SCHOOL_MASK_ALL 127; pending_db_world/rev_1789936972360788500.sql spell_proc procs on Seismic Crash 503264). Learned contrast on dummy spell_hit_bonus_taken for Nature spell 520745: 0 before learning 555723, exact +3 after (tol 0). Paired with hit_fire and hit_physical to verify 'all spells'. Reference search 2026-11-27: coa-history 555724 has 106 applies / 100 refreshes / 108 removals across 11 logs; bindmysoul and coabuildhub 555723 match installed Spell.dbc verbatim."
+    },
+    {
+      "spell": 555723,
+      "name": "Earthmother's Precision (555724 increases Fire spell hit taken by +3%)",
+      "kind": "metric_delta",
+      "variant": "hit_fire",
+      "label_suffix": "hit_fire",
+      "quote": "Seismic Crash now increases the chance for allies to hit with all spells against the enemy by $555724s1% for $555724d.",
+      "trigger_spell": 503264,
+      "gate_spell": 555723,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          555724,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 133
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 555724
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms debuff 555724 applied to dummy in after phase"
+          }
+        ]
+      },
+      "observe_source": "Fire school companion for 'all spells' on Earthmother's Precision 555723 -> 555724 (AscensionPrimalistPrecision.cpp sets MiscValue 127 all schools). Dummy spell_hit_bonus_taken for Fireball 133 rises from 0 to exact +3 after Seismic Crash 503264. Reference search 2026-11-27: see hit_nature."
+    },
+    {
+      "spell": 555723,
+      "name": "Earthmother's Precision (555724 increases Physical spell hit taken by +3%)",
+      "kind": "metric_delta",
+      "variant": "hit_physical",
+      "label_suffix": "hit_physical",
+      "quote": "Seismic Crash now increases the chance for allies to hit with all spells against the enemy by $555724s1% for $555724d.",
+      "trigger_spell": 503264,
+      "gate_spell": 555723,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          555724,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 555724
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms debuff 555724 applied to dummy in after phase"
+          }
+        ]
+      },
+      "observe_source": "Physical school companion for 'all spells' on Earthmother's Precision 555723 -> 555724 (AscensionPrimalistPrecision.cpp expands DBC MiscValue 126 magic-only to 127 SPELL_SCHOOL_MASK_ALL). Dummy spell_hit_bonus_taken for Physical Stoneshard 681536 rises from 0 to exact +3 after Seismic Crash 503264. Reference search 2026-11-27: see hit_nature."
+    },
+    {
+      "spell": 555723,
+      "name": "Earthmother's Precision (555724 lasts $555724d = 15000 ms after final Seismic Crash tick)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Seismic Crash now increases the chance for allies to hit with all spells against the enemy by $555724s1% for $555724d.",
+      "trigger_spell": 503264,
+      "gate_spell": 555723,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 555724
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 15600,
+      "expiry_wait_ms": 800,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          15400,
+          15850
+        ],
+        "expired": [
+          16200,
+          16650
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$555724d = 15000 ms (Spell.dbc 555724 DurationIndex 8 = 15000 ms in SpellDuration.dbc; Seismic Crash 503264 lasts 1000 ms with periodic ticks at 0, 250, 500, 750, 1000 ms refreshing 555724 via ProcFlags 332116 DONE_PERIODIC, so 555724 expires at t = 16000 ms). Uncast control reads 0; after real cast of 503264 with 555723 learned, 555724 reads 1 at game_time [15400, 15850] ms (14400..14850 ms after final tick, above 13500 ms = -10%) and 0 at game_time [16200, 16650] ms (15200..15650 ms after final tick, below 16500 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see hit_nature."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (melee critical strike chance +4%)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
+      "trigger_spell": 804247,
+      "gate_spell": 560548,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 4% (Spell.dbc 560548 Effect[1] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 3 + DieSides 1 = +4%). Refreshed melee crit chance before vs after real learn of 560548: gain +4 +- 0.001 (excludes 0 and +8). Paired with spell_crit. Reference search 2026-11-27: coa-history 1257670 has 90283 periodic energizes across 36 logs; bindmysoul and coabuildhub 560548 show older 1%-mana text without +4% crit (superseded by installed /srv/coa/server-data/dbc/Spell.dbc, which governs)."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (spell critical strike chance +4%)",
+      "kind": "metric_delta",
+      "variant": "spell_crit",
+      "label_suffix": "spell_crit",
+      "quote": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
+      "trigger_spell": 804247,
+      "gate_spell": 560548,
+      "target": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Nature spell crit companion for Resources of the Earth 560548 Effect[1] aura 290 (+4%). Spell crit chance (school 3) before vs after real learn of 560548: gain +4 +- 0.001 (excludes 0 and +8). Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (critical strike grants Replenishment 1257670 to raid allies)",
+      "kind": "metric_delta",
+      "variant": "proc_crit_ally",
+      "label_suffix": "proc_crit_ally",
+      "quote": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
+      "trigger_spell": 706494,
+      "gate_spell": 560548,
+      "target": "dummy",
+      "measure_actor": "ally5",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 1257670 EffectImplicitTargetA[0] 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 12 = 100 yd reaches raid subgroup 2 ally5",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1257670
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms party ally also receives Replenishment 1257670 after critical strike"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1257670
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms caster also receives Replenishment 1257670 after critical strike"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionResourceTalents.cpp:39-44 and Spell.dbc 560548 Effect[0] aura 42 -> 1257670 (TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 12 = 100 yd). Forced melee crit on Rylak's Bite 706494 leaves 1257670 absent (0) on ally5/ally/caster before learning 560548 and active (1) on all after learn. Paired with non_crit_no_proc and outsider_no_proc. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (non-critical strike does not grant Replenishment)",
+      "kind": "metric_delta",
+      "variant": "non_crit_no_proc",
+      "label_suffix": "non_crit_no_proc",
+      "quote": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
+      "trigger_spell": 706494,
+      "gate_spell": 560548,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "Crit-gate control for Resources of the Earth 560548: with precondition 16255 (-100% crit), a non-critical Rylak's Bite 706494 leaves Replenishment 1257670 absent (0) on grouped ally both before and after learning 560548. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (ungrouped outsider does not receive Replenishment)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_proc",
+      "label_suffix": "outsider_no_proc",
+      "quote": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
+      "trigger_spell": 706494,
+      "gate_spell": 560548,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "Outsider refusal arm for 'allies' on Resources of the Earth 560548 -> 1257670 (TARGET_UNIT_CASTER_AREA_RAID). An ungrouped player 5 yd away receives 0 Replenishment 1257670 on forced melee crit of Rylak's Bite 706494 before and after learn. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (Replenishment ticks 5% maximum mana per 5 sec on caster and ally)",
+      "kind": "metric_delta",
+      "variant": "replenish_tick",
+      "label_suffix": "replenish_tick",
+      "quote": "your citical strikes now grant allies Replenishment.@s:1257670:0@",
+      "trigger_spell": 706494,
+      "gate_spell": 560548,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_total",
+            "fields": {
+              "spell": 1257670,
+              "power": 0,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 124,
+            "tolerance": 2,
+            "source": "Grouped L60 Primalist ally (max mana 2488) receives 5% = 124 mana on first 5 s tick of 1257670"
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 1257670,
+        "power": 0,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.05,
+      "tolerance": 0.002,
+      "wait_ms": 5600,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 5% (Spell.dbc 1257670 Effect[0] aura 24 converted to SPELL_AURA_OBS_MOD_POWER by AscensionResourceTalents.cpp:39-44, BasePoints 4 + DieSides 1 = 5% max mana, EffectAmplitude 5000 ms; regeneration left enabled so OBS_MOD_POWER ticks). By 5600 ms after forced melee crit 706494, 1 tick energizes caster by 0.05 +- 0.002 of live max_power(0) (excludes 0, 0.045, 0.055, and 0.10) and grouped ally by 124 +- 2 mana. Paired with replenish_total. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (Replenishment has not ticked before 5 sec period)",
+      "kind": "metric_delta",
+      "variant": "replenish_period_before",
+      "label_suffix": "replenish_period_before",
+      "quote": "your citical strikes now grant allies Replenishment.@s:1257670:0@",
+      "trigger_spell": 706494,
+      "gate_spell": 560548,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 1257670,
+        "power": 0,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4650,
+      "expire_ms": 1600,
+      "game_time": {
+        "after": [
+          4550,
+          4900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Lower bracket for the 5000 ms tick period of Replenishment 1257670 (EffectAmplitude 5000 ms; must exclude -10% = 4500 ms). At game_time [4550, 4900] ms after forced melee crit 706494, 1257670 has ticked 0 times both before and after learning 560548. Paired with replenish_period_after. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (Replenishment ticks once right after 5 sec period)",
+      "kind": "metric_delta",
+      "variant": "replenish_period_after",
+      "label_suffix": "replenish_period_after",
+      "quote": "your citical strikes now grant allies Replenishment.@s:1257670:0@",
+      "trigger_spell": 706494,
+      "gate_spell": 560548,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 1257670,
+        "power": 0,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5350,
+      "expire_ms": 1600,
+      "game_time": {
+        "after": [
+          5050,
+          5450
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bracket for the 5000 ms tick period of Replenishment 1257670 (must exclude +10% = 5500 ms). At game_time [5050, 5450] ms after forced melee crit 706494, 1257670 has ticked 0 times before learning 560548 and exact 1 time after learn. Together with replenish_period_before, brackets the 5 s period inside [4550, 5450] ms, excluding 4500 ms and 5500 ms. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (Replenishment totals 15% maximum mana across 3 ticks over 15 sec)",
+      "kind": "metric_delta",
+      "variant": "replenish_total",
+      "label_suffix": "replenish_total",
+      "quote": "your citical strikes now grant allies Replenishment.@s:1257670:0@",
+      "trigger_spell": 706494,
+      "gate_spell": 560548,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 1257670,
+        "power": 0,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.004,
+      "wait_ms": 15800,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 1257670,
+              "power": 0,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "3 ticks at 5 s, 10 s, 15 s over 15 s duration"
+          }
+        ]
+      },
+      "observe_source": "Full-duration mana total for Replenishment 1257670 (5% per 5 s for 15 s = 3 ticks = 15% max mana). By 15800 ms after forced melee crit 706494, caster receives exact 3 energize ticks totaling 0.15 +- 0.004 of live max_power(0) (excludes 0, 0.10, and 0.20). Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 560548,
+      "name": "Resources of the Earth (Replenishment lasts $1257669d = 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "your citical strikes now grant allies Replenishment.@s:1257670:0@",
+      "trigger_spell": 706494,
+      "gate_spell": 560548,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14500,
+      "expiry_wait_ms": 1400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          14100,
+          14800
+        ],
+        "expired": [
+          15500,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$1257669d = 15000 ms (Spell.dbc 1257669 and 1257670 DurationIndex 8 = 15000 ms in SpellDuration.dbc). Uncast control reads 0 on grouped ally; after forced melee crit 706494 with 560548 learned, 1257670 reads 1 at game_time [14100, 14800] ms (above 13500 ms = -10%) and 0 at game_time [15500, 16200] ms (below 16500 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see melee_crit."
+    },
+    {
+      "spell": 680936,
+      "name": "Focus (Stamina +5%: 75 -> 78.75)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "Increases your Strength, Intellect and Stamina by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 680936,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75,
+      "expected": 78.75,
+      "expected_ratio": 1.05,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 5% (Spell.dbc 680936 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 2 STAT_STAMINA BasePoints 4 + DieSides 1 = +5%; streamed tooltip rev_20261113_12_primalist_focus_strength.sql, PR #12298). Reference L60 Human Primalist Stamina 75 -> 78.75 (expected_ratio 1.05 +- 0.002 excludes 1.00, 1.045, 1.055, and 1.10). Reference search 2026-11-27: coa-history 680936: 0 events (passive talent); bindmysoul and coabuildhub carry pre-PR-#12298 2-stat text; installed server Spell.dbc and rev_20261113_12_primalist_focus_strength.sql govern."
+    },
+    {
+      "spell": 680936,
+      "name": "Focus (Intellect +5%: 100 -> 105)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Strength, Intellect and Stamina by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 680936,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 100,
+      "expected": 105,
+      "expected_ratio": 1.05,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 5% (Spell.dbc 680936 Effect[1] aura 137 MiscValue 3 STAT_INTELLECT BasePoints 4 + DieSides 1 = +5%). Reference L60 Human Primalist Intellect 100 -> 105 (expected_ratio 1.05 +- 0.002). Reference search 2026-11-27: see stamina."
+    },
+    {
+      "spell": 680936,
+      "name": "Focus (Strength +5%: 73 -> 76.65)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Increases your Strength, Intellect and Stamina by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 680936,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 73,
+      "expected": 76.65,
+      "expected_ratio": 1.05,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 5% (AscensionPrimalistTalents.cpp:31-55 synthesizes Effect[2] aura 137 MiscValue 0 STAT_STRENGTH +5% matching Effect[0]/[1]; streamed tooltip rev_20261113_12_primalist_focus_strength.sql). Reference L60 Human Primalist Strength 73 -> 76.65 (expected_ratio 1.05 +- 0.002). Reference search 2026-11-27: see stamina."
+    },
+    {
+      "spell": 681364,
+      "name": "Spiritbound (+5 Rage via 521452 on each avoided melee attack)",
+      "kind": "avoided_swing_reads",
+      "variant": "dodge_rage",
+      "label_suffix": "dodge_rage",
+      "quote": "Avoiding attacks now grants you 5 Rage",
+      "read": "per_event",
+      "observe_spell": 521452,
+      "effect": 0,
+      "striker_entry": 36,
+      "strikers": 10,
+      "striker_auras": [
+        42716,
+        62531,
+        2116852
+      ],
+      "swing_ms": 500,
+      "control_windows": 5,
+      "windows": 10,
+      "observe_source": "Spell.dbc 681364 Effect[1] aura 42 -> 521452 Effect[0] 30 SPELL_EFFECT_ENERGIZE MiscValue 1 POWER_RAGE BasePoints 49 + DieSides 1 = 50 raw Rage (5 Rage); pending_db_world/rev_1789891613771936000.sql spell_proc 681364 ProcFlags 680, HitMask 52 (MISS|DODGE|PARRY), AttributesMask 2, Chance 100. Ten stationary strikers (entry 36 with 42716, 62531, 2116852) swing at caster with dodge 100% / parry 0%: 0 energizes in 5 control windows before learning 681364; exact 50 raw Rage per energize over >= 20 events in 10 treatment windows after learn. Paired with landed_no_rage. Reference search 2026-11-27: coa-history 521452 has 3953 SPELL_ENERGIZE events (exact 5 Rage) across 15 logs; bindmysoul and coabuildhub 681364 match installed Spell.dbc verbatim."
+    },
+    {
+      "spell": 681364,
+      "name": "Spiritbound (negative control: landed melee strike grants 0 Rage)",
+      "kind": "metric_delta",
+      "variant": "landed_no_rage",
+      "label_suffix": "landed_no_rage",
+      "quote": "Avoiding attacks now grants you 5 Rage",
+      "trigger_spell": 60235,
+      "gate_spell": 681364,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          803393,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 11976,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 0,
+        "parry": 0,
+        "block": 0
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 521452,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Avoidance-gate control for Spiritbound 681364 (spell_proc HitMask 52 MISS|DODGE|PARRY): passive striker (reaction 0) with precondition 803393 (+100% melee/ranged/spell hit via aura 333) and caster_avoidance 0/0/0 guarantees an unblocked landed melee strike 11976 in both phases (eliminating base 5% melee miss); 521452 generates 0 Rage both before and after learning 681364. Reference search 2026-11-27: see dodge_rage."
+    },
+    {
+      "spell": 681364,
+      "name": "Spiritbound (3 avoided attacks cut Seismic Spike 8000 ms CD to ready at 5150 ms)",
+      "kind": "metric_delta",
+      "variant": "seismic_spike_cd_ready",
+      "label_suffix": "seismic_spike_cd_ready",
+      "quote": "and reduces the cooldown of your Seismic abilities by $/1000;681365s1 sec.",
+      "setup_casts": [
+        582532
+      ],
+      "setup_wait_ms": 1300,
+      "trigger_spell": 807432,
+      "gate_spell": 681364,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "strike": {
+        "spell": 11976,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 3,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 582532,
+          "target": "dummy",
+          "delay_ms": 2980,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 9000,
+      "game_time": {
+        "after": [
+          3800,
+          3985
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681365
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "3 dodged 11976 strikes from passive striker proc 681365 exactly 3 times after learning 681364"
+          }
+        ]
+      },
+      "observe_source": "$/1000;681365s1 = 1 sec per avoided attack (Spell.dbc 681365 Effect[0..2] 165 BasePoints -1001 + 1 = -1000 ms; AscensionPrimalistGuidance.cpp:114-136 reduces Seismic Crash/Spike/Smash/Grasp CDs by 1000 ms). Seismic Spike 582532 (RecoveryTime 8000 ms) is cast as setup (setup_wait_ms 1300 clears 1250 ms GCD), then trigger 807432 anchors game_time at t = 0, followed by 3 dodged melee strikes 11976 from a passive striker (reaction 0, caster_avoidance dodge 100, after_trigger_ms 200 + 3 * 200 = 800 ms, exact 3 procs of 681365 -> -3000 ms -> 582532 ready at 5000 ms since setup = 3700 ms post-trigger). Re-casting 582532 without reset_cooldown at delay_ms 2980 (3780 ms post-trigger = 5080 ms since setup; game_time after [3800, 3985] = 5100..5285 ms since setup, strictly < 5300 ms = -10% of 3000 ms cut): refused with 67 (SPELL_FAILED_NOT_READY) before learn, succeeds (0) after learn. Paired with seismic_spike_cd_blocked and seismic_grasp_cd_ready. Reference search 2026-11-27: see dodge_rage."
+    },
+    {
+      "spell": 681364,
+      "name": "Spiritbound (3 avoided attacks do not cut Seismic Spike CD past 3000 ms: still on CD at 4800 ms)",
+      "kind": "metric_delta",
+      "variant": "seismic_spike_cd_blocked",
+      "label_suffix": "seismic_spike_cd_blocked",
+      "quote": "and reduces the cooldown of your Seismic abilities by $/1000;681365s1 sec.",
+      "setup_casts": [
+        582532
+      ],
+      "setup_wait_ms": 1300,
+      "trigger_spell": 807432,
+      "gate_spell": 681364,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "strike": {
+        "spell": 11976,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 3,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 582532,
+          "target": "dummy",
+          "delay_ms": 2650,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 9000,
+      "game_time": {
+        "after": [
+          3450,
+          3660
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681365
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exact 3 procs of 681365 fired from passive striker in after phase"
+          }
+        ]
+      },
+      "observe_source": "Upper-cut bound for Spiritbound 681364 (must exclude +10% of 3000 ms cut = 3300 ms -> ready at 4700 ms). After setup cast of Seismic Spike 582532 (setup_wait_ms 1300) + trigger 807432 + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365), re-casting 582532 at delay_ms 2650 (3450 ms post-trigger = 4750 ms since setup; game_time after [3450, 3660] = 4750..4960 ms > 4700 ms) is still refused with 67 (SPELL_FAILED_NOT_READY) in both phases. Together with seismic_spike_cd_ready, brackets the 3000 ms cooldown cut inside [2815, 3250] ms (within +-10% on both sides). Reference search 2026-11-27: see dodge_rage."
+    },
+    {
+      "spell": 681364,
+      "name": "Spiritbound (3 avoided attacks also cut Seismic Grasp 807432 8000 ms CD to ready at 5150 ms)",
+      "kind": "metric_delta",
+      "variant": "seismic_grasp_cd_ready",
+      "label_suffix": "seismic_grasp_cd_ready",
+      "quote": "and reduces the cooldown of your Seismic abilities by $/1000;681365s1 sec.",
+      "setup_casts": [
+        807432
+      ],
+      "setup_wait_ms": 1300,
+      "trigger_spell": 582532,
+      "gate_spell": 681364,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "strike": {
+        "spell": 11976,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 3,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 807432,
+          "target": "dummy",
+          "delay_ms": 2980,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807432
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 9000,
+      "game_time": {
+        "after": [
+          3800,
+          3985
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681365
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exact 3 dodged strikes from passive striker proc 681365 in after phase"
+          }
+        ]
+      },
+      "observe_source": "Second Seismic ability companion (AscensionPrimalistGuidance.cpp:128 reduces Seismic Grasp 807432 RecoveryTime 8000 ms by 1000 ms per 681365 proc). Setup cast 807432 (setup_wait_ms 1300) + trigger 582532 + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365): re-casting 807432 at delay_ms 2980 (5080 ms since setup; game_time after [3800, 3985] = 5100..5285 ms < 5300 ms) fails with 67 before learn and succeeds (0) after learn. Reference search 2026-11-27: see dodge_rage."
+    },
+    {
+      "spell": 681477,
+      "name": "Primal Focus (Stamina +10%: 75 -> 82.5)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "Increases your Strength, Intellect and Stamina by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 681477,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75,
+      "expected": 82.5,
+      "expected_ratio": 1.1,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 10% (Spell.dbc 681477 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 2 STAT_STAMINA BasePoints 9 + DieSides 1 = +10%; streamed tooltip rev_20261113_12_primalist_focus_strength.sql, PR #12298). Reference L60 Human Primalist Stamina 75 -> 82.5 (expected_ratio 1.10 +- 0.002 excludes 1.00, 1.09, 1.11, and 1.20). Reference search 2026-11-27: coa-history 681477: 0 events (passive talent); bindmysoul and coabuildhub carry pre-PR-#12298 2-stat text; installed server Spell.dbc and rev_20261113_12_primalist_focus_strength.sql govern."
+    },
+    {
+      "spell": 681477,
+      "name": "Primal Focus (Intellect +10%: 100 -> 110)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Strength, Intellect and Stamina by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 681477,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 100,
+      "expected": 110,
+      "expected_ratio": 1.1,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 10% (Spell.dbc 681477 Effect[1] aura 137 MiscValue 3 STAT_INTELLECT BasePoints 9 + DieSides 1 = +10%). Reference L60 Human Primalist Intellect 100 -> 110 (expected_ratio 1.10 +- 0.002). Reference search 2026-11-27: see stamina."
+    },
+    {
+      "spell": 681477,
+      "name": "Primal Focus (Strength +10%: 73 -> 80.3)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Increases your Strength, Intellect and Stamina by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 681477,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 73,
+      "expected": 80.3,
+      "expected_ratio": 1.1,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 10% (AscensionPrimalistTalents.cpp:31-55 synthesizes Effect[2] aura 137 MiscValue 0 STAT_STRENGTH +10% matching Effect[0]/[1]; streamed tooltip rev_20261113_12_primalist_focus_strength.sql). Reference L60 Human Primalist Strength 73 -> 80.3 (expected_ratio 1.10 +- 0.002). Reference search 2026-11-27: see stamina."
+    },
+    {
+      "spell": 706167,
+      "name": "Natural Efficiency (struck by root 24648 heals 4% maximum health via 707806)",
+      "kind": "metric_delta",
+      "variant": "root_heal",
+      "label_suffix": "root_heal",
+      "quote": "Whenever you are struck by a root, stun, or incapacitate effect you are now instantly healed for $707806s1% of your maximum health.",
+      "trigger_spell": 60235,
+      "gate_spell": 706167,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          24648,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 24648,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707806,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 400,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 24648
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Root 24648 (aura 26 MOD_ROOT, Mechanic 7, AttributesEx3 0) landed on caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "$707806s1 = 4% (Spell.dbc 707806 Effect[0] 136 SPELL_EFFECT_HEAL_PCT BasePoints 3 + DieSides 1 = 4%; pending_db_world/rev_1789883419970636700.sql binds aura_ascension_natural_efficiency at AscensionPrimalistTalents.cpp:88-120 checking SPELL_AURA_MOD_ROOT || SPELL_AURA_MOD_STUN || SPELL_AURA_MOD_CONFUSE; SpellAuraEffects.cpp:1467-1469 triggers 707806). Dummy casts non-triggered Root 24648 (0 cost, 0 CD, AttributesEx3 0, aura 26 MOD_ROOT, Mechanic 7, 10 s; precondition 803393 +100% hit on dummy, 984954 no spell crit on caster) at caster at 5000/10000 HP: control before learn heals 0; treatment after learn heals exact 4% of 10000 = 400 (tol 0 excludes 0 and 800). Paired with stun_heal, incapacitate_heal, and non_cc_no_heal. Reference search 2026-11-27: coa-history 707806 has 29 SPELL_HEAL events across 7 logs; bindmysoul and coabuildhub 706167 match installed Spell.dbc verbatim."
+    },
+    {
+      "spell": 706167,
+      "name": "Natural Efficiency (struck by stun 29896 heals 4% maximum health via 707806)",
+      "kind": "metric_delta",
+      "variant": "stun_heal",
+      "label_suffix": "stun_heal",
+      "quote": "Whenever you are struck by a root, stun, or incapacitate effect you are now instantly healed for $707806s1% of your maximum health.",
+      "trigger_spell": 60235,
+      "gate_spell": 706167,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          29896,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 29896,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707806,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 400,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 29896
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Stun 29896 (aura 12 MOD_STUN, Mechanic 12) landed on caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "Stun companion for Natural Efficiency 706167 (AscensionPrimalistTalents.cpp:101 SPELL_AURA_MOD_STUN). Dummy casts non-triggered Stun 29896 (0 cost, 0 CD, aura 12 MOD_STUN, Mechanic 12, 10 s) at caster at 5000/10000 HP: control before learn heals 0; treatment heals exact 400 via 707806. Reference search 2026-11-27: see root_heal."
+    },
+    {
+      "spell": 706167,
+      "name": "Natural Efficiency (struck by incapacitate/confuse 42220 heals 4% maximum health via 707806)",
+      "kind": "metric_delta",
+      "variant": "incapacitate_heal",
+      "label_suffix": "incapacitate_heal",
+      "quote": "Whenever you are struck by a root, stun, or incapacitate effect you are now instantly healed for $707806s1% of your maximum health.",
+      "trigger_spell": 60235,
+      "gate_spell": 706167,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          42220,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 42220,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707806,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 400,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 42220
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Confuse 42220 (aura 5 MOD_CONFUSE) landed on caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "Incapacitate/confuse companion for Natural Efficiency 706167 (AscensionPrimalistTalents.cpp:102 SPELL_AURA_MOD_CONFUSE). Dummy casts non-triggered Confuse 42220 (0 cost, 0 CD, aura 5 MOD_CONFUSE, 5 s) at caster at 5000/10000 HP: control before learn heals 0; treatment heals exact 400 via 707806. Reference search 2026-11-27: see root_heal."
+    },
+    {
+      "spell": 706167,
+      "name": "Natural Efficiency (negative control: non-CC debuff 55095 yields 0 heal)",
+      "kind": "metric_delta",
+      "variant": "non_cc_no_heal",
+      "label_suffix": "non_cc_no_heal",
+      "quote": "Whenever you are struck by a root, stun, or incapacitate effect you are now instantly healed for $707806s1% of your maximum health.",
+      "trigger_spell": 60235,
+      "gate_spell": 706167,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          55095,
+          0,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 55095,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 707806,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 55095
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms non-CC disease Frost Fever 55095 landed on caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "Scope control for Natural Efficiency 706167: non-CC debuff Frost Fever 55095 (periodic damage aura 3, no root/stun/confuse) lands on caster in both phases and heals 0 before and 0 after learning 706167. Reference search 2026-11-27: see root_heal."
+    },
+    {
+      "spell": 706344,
+      "name": "Heavy Handed (ally target Armor +10% on Hand of the Earthmother — literal tooltip)",
+      "kind": "metric_delta",
+      "variant": "armor_target",
+      "label_suffix": "armor_target",
+      "quote": "Hand of the Earthmother now increases the Armor of yourself and your target by $706345s1% for $706345d.",
+      "trigger_spell": 502808,
+      "gate_spell": 706344,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 706345
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Heavy Handed 706345 applies to caster in after phase"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 706345
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Heavy Handed 706345 applies to target ally in after phase"
+          }
+        ]
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 130,
+      "expected": 143,
+      "expected_ratio": 1.1,
+      "tolerance": 0.008,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "Literal tooltip of 706344 claims 'increases the Armor of yourself and your target by $706345s1%' (+10% on L60 Primalist baseline 130 Armor -> 143, expected_ratio 1.10 +- 0.008). Server Spell.dbc 706345 Effect[0] (TargetA 21 ally) and Effect[1] (TargetA 1 caster) use aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT (item armor only in StatSystem.cpp:393, SpellAuraEffects.cpp:4352) rather than aura 101 SPELL_AURA_MOD_RESISTANCE_PCT (total armor); on 16 item armor + 114 Agility armor = 130 total, aura 142 adds only +1.6 -> 131 (+0.77%). Expecting literal tooltip 1.10 reproduces this DBC-vs-tooltip mismatch honestly as an alert. Reference search 2026-11-27: coa-history 706345 has 592 applies / 391 refreshes / 593 removals across 27 logs; bindmysoul and coabuildhub 706344 match installed Spell.dbc verbatim."
+    },
+    {
+      "spell": 706344,
+      "name": "Heavy Handed (caster self Armor +10% on Hand of the Earthmother — literal tooltip)",
+      "kind": "metric_delta",
+      "variant": "armor_self",
+      "label_suffix": "armor_self",
+      "quote": "Hand of the Earthmother now increases the Armor of yourself and your target by $706345s1% for $706345d.",
+      "trigger_spell": 502808,
+      "gate_spell": 706344,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 706345
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Heavy Handed 706345 applies to caster in after phase"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 706345
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Heavy Handed 706345 applies to ally in after phase"
+          }
+        ]
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 130,
+      "expected": 143,
+      "expected_ratio": 1.1,
+      "tolerance": 0.008,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "Self-armor companion for Heavy Handed 706344 (706345 Effect[1] TargetA 1 caster, aura 142 MOD_BASE_RESISTANCE_PCT). Expects literal tooltip +10% total Armor (130 -> 143, ratio 1.10 +- 0.008) on caster when casting Hand of the Earthmother 502808 on ally; expected to alert honestly on aura 142 (item-armor-only). Reference search 2026-11-27: see armor_target."
+    },
+    {
+      "spell": 706344,
+      "name": "Heavy Handed (706345 lasts $706345d = 10000 ms on ally and caster)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Hand of the Earthmother now increases the Armor of yourself and your target by $706345s1% for $706345d.",
+      "trigger_spell": 502808,
+      "gate_spell": 706344,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 706345
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms self aura 706345 is also held on caster at 9500 ms"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 706345
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9200,
+          9800
+        ],
+        "expired": [
+          10150,
+          10750
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$706345d = 10000 ms (Spell.dbc 706345 DurationIndex 1 = 10000 ms in SpellDuration.dbc). Uncast control reads 0; after real cast of Hand of the Earthmother 502808 on ally with 706344 learned, 706345 reads 1 on ally (and caster) at game_time [9200, 9800] ms (above 9000 ms = -10%) and 0 on ally at game_time [10150, 10750] ms (below 11000 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see armor_target."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (Physical damage taken -60%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken_physical",
+      "label_suffix": "damage_taken_physical",
+      "judge": "damage_ratio",
+      "expected": 0.4,
+      "quote": "Reduces all damage taken by $s1%",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            800094
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 800094,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            800094
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              800094,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 300,
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 800094,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s1 = 60% (Spell.dbc 800094 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 all schools, BasePoints -61 + DieSides 1 = -60%, DurationIndex 1 = 10000 ms). Passive stationary striker casts Physical strike 92559 5 times (5 * 200 ms = 1000 ms << 10000 ms buff; precondition 33143 -1000% crit taken): treatment after real cast of 800094 takes exact 0.40x of control Physical damage. Paired with damage_taken_magic. Reference search 2026-11-27: coa-history 800094 has 20 casts / 20 applies / 19 removals across 9 logs; bindmysoul and coabuildhub 800094 match installed Spell.dbc verbatim."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (Magic damage taken -60%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken_magic",
+      "label_suffix": "damage_taken_magic",
+      "judge": "damage_ratio",
+      "expected": 0.4,
+      "quote": "Reduces all damage taken by $s1%",
+      "strike_spell": 41394,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            800094
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 800094,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            800094
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              800094,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 300,
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 800094,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "Magic-school companion for Bearskin 800094 ('all damage taken', Effect[0] MiscValue 127 all schools). Passive striker casts Light of the Naaru 41394 (1100 fixed Holy damage, zero armor/resistance, striker_spell_hit true, precondition 33143 -1000% crit taken) 5 times: control 1100 vs treatment after real cast of 800094 440 -> ratio 0.40. Reference search 2026-11-27: see damage_taken_physical."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (lasts $d = 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
+      "trigger_spell": 800094,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 800094
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9200,
+          9800
+        ],
+        "expired": [
+          10150,
+          10750
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 10000 ms (Spell.dbc 800094 DurationIndex 1 = 10000 ms in SpellDuration.dbc). Uncast control reads 0; after real cast of 800094, aura 800094 reads 1 at game_time [9200, 9800] ms (above 9000 ms = -10%) and 0 at game_time [10150, 10750] ms (below 11000 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see damage_taken_physical."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (reduces 10000 ms stun 2880 duration by 30% -> gone by 7200 ms, DR-clean)",
+      "kind": "metric_delta",
+      "variant": "stun_duration_gone",
+      "label_suffix": "stun_duration_gone",
+      "quote": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
+      "setup_only_after": true,
+      "setup_casts": [
+        800094
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 200,
+      "trigger_spell": 60235,
+      "gate_spell": 800094,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          2880,
+          0,
+          "caster",
+          "striker"
+        ],
+        [
+          800094,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 2880,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 2880
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 22000,
+      "game_time": {
+        "after": [
+          7250,
+          7480
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 30% (Spell.dbc 800094 Effect[2] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 12 MECHANIC_STUN BasePoints -31 + DieSides 1 = -30%). Both phases cast benign 60235 then receive 10000 ms Stun 2880 (Mechanic 12) from a passive striker (reaction 0) at t = 200 ms and wait 7200 ms post-stun (game_time after [7250, 7480] = 7050..7280 ms post-stun, strictly < 7300 ms = -10% of 3000 ms cut); expire_ms 22000 between phases gives 19.2 s after stun removal (> 15 s DR reset in Unit.cpp:13200) so both applications run at full 0-DR duration. Control without Bearskin 800094 holds stun 2880 (1) at 7200 ms; treatment after real cast of 800094 has stun expired (0). Paired with stun_duration_held. Reference search 2026-11-27: see damage_taken_physical."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (reduces 10000 ms stun 2880 duration by 30% -> held at 6800 ms, gone by 7200 ms, DR-clean)",
+      "kind": "metric_delta",
+      "variant": "stun_duration_held",
+      "label_suffix": "stun_duration_held",
+      "quote": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
+      "trigger_spell": 800094,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          2880,
+          0,
+          "caster",
+          "striker"
+        ],
+        [
+          800094,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 2880,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 2880
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 6600,
+      "expiry_wait_ms": 400,
+      "expire_ms": 27000,
+      "game_time": {
+        "after": [
+          6920,
+          7150
+        ],
+        "expired": [
+          7300,
+          7480
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper/lower duration bracket for Bearskin 800094 -30% stun duration (10000 -> 7000 ms, excluding +-10% of 3000 ms cut at 6700 ms and 7300 ms). Uncast control receives 2880 from passive striker (reaction 0, reads 1); expire_ms 27000 waits 10 s for stun expiry plus 17 s (> 15 s DR reset in Unit.cpp:13200) before after phase casts 800094. After real cast of 800094 + fresh 0-DR Stun 2880 at t = 200 ms, stun 2880 reads 1 at game_time [6920, 7150] ms (6720..6950 ms post-stun > 6700) and 0 at game_time [7300, 7480] ms (7100..7280 ms post-stun < 7300), proving both that stun applied and that its cut is exact 30%. Reference search 2026-11-27: see damage_taken_physical."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (root 29991 duration -30% — literal tooltip vs DBC MECHANIC_FEAR defect, DR-clean)",
+      "kind": "metric_delta",
+      "variant": "root_duration_gone",
+      "label_suffix": "root_duration_gone",
+      "quote": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
+      "setup_only_after": true,
+      "setup_casts": [
+        800094
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 200,
+      "trigger_spell": 60235,
+      "gate_spell": 800094,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          29991,
+          0,
+          "caster",
+          "striker"
+        ],
+        [
+          800094,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 29991,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 29991
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 22000,
+      "game_time": {
+        "after": [
+          7250,
+          7480
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Literal tooltip of Bearskin 800094 claims '-30% duration of root, stun, and incapacitate effects'. Server Spell.dbc 800094 Effect[1] has MiscValue 5 (MECHANIC_FEAR) and Effect[2] has MiscValue 12 (MECHANIC_STUN), with NO MECHANIC_ROOT (7) effect and no C++ script adding one. With passive striker (reaction 0) and expire_ms 22000 (19.2 s post-root > 15 s DR reset), both phases receive 0-DR 10000 ms Root 29991 (Mechanic 7) and read at 7200 ms post-root: expecting literal tooltip 0 honestly reproduces this DBC defect as an alert (measures 1 -> 1). Reference search 2026-11-27: see damage_taken_physical."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (incapacitate 2094 duration -30% — literal tooltip vs DBC defect, DR-clean)",
+      "kind": "metric_delta",
+      "variant": "incapacitate_duration_gone",
+      "label_suffix": "incapacitate_duration_gone",
+      "quote": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
+      "setup_only_after": true,
+      "setup_casts": [
+        800094
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 200,
+      "trigger_spell": 60235,
+      "gate_spell": 800094,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          2094,
+          0,
+          "caster",
+          "striker"
+        ],
+        [
+          800094,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 2094,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 0,
+        "parry": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 2094
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 22000,
+      "game_time": {
+        "after": [
+          7250,
+          7480
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Literal tooltip of Bearskin 800094 claims '-30% duration of root, stun, and incapacitate effects'. Server Spell.dbc 800094 has only MiscValue 5 (MECHANIC_FEAR) and MiscValue 12 (MECHANIC_STUN), with NO incapacitate/disorient/knockout mechanic effect and no C++ script adding one. With passive striker (reaction 0 so striker never auto-attacks and breaks Blind on damage) and expire_ms 22000 (19.2 s post-blind > 15 s DR reset), both phases receive 0-DR 10000 ms Blind 2094 (Mechanic 2 MECHANIC_DISORIENTED, aura 5 MOD_CONFUSE) and read at 7200 ms post-blind: expecting literal tooltip 0 honestly reproduces this DBC defect as an alert (measures 1 -> 1). Reference search 2026-11-27: see damage_taken_physical."
+    },
+    {
+      "spell": 802782,
+      "name": "Protective Roar (generates 20 Rage = 200 raw)",
+      "kind": "metric_delta",
+      "variant": "rage_gain",
+      "label_suffix": "rage_gain",
+      "quote": "Roar with noble tenacity, generating $/10;s3 Rage",
+      "trigger_spell": 802782,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 802782,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 1
+            },
+            "before_expected": 0,
+            "expected": 200,
+            "tolerance": 0,
+            "source": "Live Rage rises from 0 to exact 200 raw (20 Rage) with regeneration off"
+          }
+        ]
+      },
+      "observe_source": "$/10;s3 = 20 Rage = 200 raw Rage (Spell.dbc 802782 Effect[2] 30 SPELL_EFFECT_ENERGIZE MiscValue 1 POWER_RAGE BasePoints 199 + DieSides 1 = 200). Both phases hold Rage at 0 (regen off): uncast control reads 0; real cast of 802782 generates exact 200 raw Rage (confirmed on both spell_energize_total and live power(1), tol 0 excludes 0 and 400). Reference search 2026-11-27: coa-history 802782 has 67 casts / 67 energizes (exact 20 Rage) / 1226 applies across 15 logs; 301307 has 53 SPELL_HEAL events across 1 log; bindmysoul 802782 matches installed Spell.dbc verbatim (including $?s301306 clause)."
+    },
+    {
+      "spell": 802782,
+      "name": "Protective Roar (grants +10% maximum health to party member)",
+      "kind": "metric_delta",
+      "variant": "party_max_health",
+      "label_suffix": "party_max_health",
+      "quote": "and granting $s1% increased maximum health to all party",
+      "trigger_spell": 802782,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "max_health",
+      "fields": {},
+      "before_expected": 1000,
+      "expected": 1100,
+      "expected_ratio": 1.1,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10% (Spell.dbc 802782 Effect[0] aura 133 SPELL_AURA_MOD_INCREASE_HEALTH_PERCENT BasePoints 9 + DieSides 1 = +10%, TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 10 = 30 yd). Uncast control vs real cast of 802782 on grouped party ally: live max_health ratio 1.10 +- 0.002 (excludes 1.00, 1.09, 1.11, and 1.20). Paired with raid_max_health and outsider_no_health. Reference search 2026-11-27: see rage_gain."
+    },
+    {
+      "spell": 802782,
+      "name": "Protective Roar (grants +10% maximum health to raid subgroup 2 member ally5)",
+      "kind": "metric_delta",
+      "variant": "raid_max_health",
+      "label_suffix": "raid_max_health",
+      "quote": "and raid members for $d.",
+      "trigger_spell": 802782,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 802782 Effect[0] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 10 = 30 yd reaches raid subgroup 2 ally5"
+      },
+      "metric": "max_health",
+      "fields": {},
+      "before_expected": 1000,
+      "expected": 1100,
+      "expected_ratio": 1.1,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Raid subgroup 2 companion for Protective Roar 802782 (TargetA 56 TARGET_UNIT_CASTER_AREA_RAID). Live max_health of raid subgroup 2 ally5 rises by ratio 1.10 +- 0.002 after real cast of 802782. Reference search 2026-11-27: see rage_gain."
+    },
+    {
+      "spell": 802782,
+      "name": "Protective Roar (ungrouped outsider does not receive max health buff)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_health",
+      "label_suffix": "outsider_no_health",
+      "quote": "and granting $s1% increased maximum health to all party",
+      "trigger_spell": 802782,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 802782
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Outsider refusal arm for Protective Roar 802782 (TARGET_UNIT_CASTER_AREA_RAID): an ungrouped player 5 yd away receives 0 aura 802782 on real cast of 802782. Reference search 2026-11-27: see rage_gain."
+    },
+    {
+      "spell": 802782,
+      "name": "Protective Roar (lasts $d = 12000 ms on raid member ally5)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and raid members for $d.",
+      "trigger_spell": 802782,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 802782 TargetA 56 TARGET_UNIT_CASTER_AREA_RAID DurationIndex 29 = 12000 ms on raid subgroup 2 ally5"
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 802782
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11000,
+          11800
+        ],
+        "expired": [
+          12200,
+          13000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 12000 ms (Spell.dbc 802782 DurationIndex 29 = 12000 ms in SpellDuration.dbc). Uncast control reads 0 on raid subgroup 2 ally5; after real cast of 802782, aura 802782 reads 1 at game_time [11000, 11800] ms (above 10800 ms = -10%) and 0 at game_time [12200, 13000] ms (below 13200 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see rage_gain."
+    },
+    {
+      "spell": 802782,
+      "name": "Protective Roar (with 301306, heals raid ally at 20% HP for 20% of 80% missing = 16% max health)",
+      "kind": "metric_delta",
+      "variant": "missing_heal_20pct",
+      "label_suffix": "missing_heal_20pct",
+      "quote": "$?s301306[ Additionally, you heal all affected allies equal to $301307s1% of their missing health.][]",
+      "trigger_spell": 802782,
+      "gate_spell": 301306,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 5,
+        "ally_health": [
+          2000,
+          10000
+        ],
+        "reach_source": "Spell.dbc 301307 TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 10 = 30 yd heals raid subgroup 2 ally5"
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 301307,
+        "target": "ally5"
+      },
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "before_expected": 0,
+      "expected": 0.16,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 12500,
+      "void_on_cast_failure": true,
+      "observe_source": "$301307s1 = 20% of missing health (AscensionPrimalistEarthmotherRoar.cpp:30-59; pending_db_world/rev_1789928212865596000.sql; Spell.dbc 301307 Effect[0] BasePoints 19 + 1 = 20%). Ally5 (identical L60 Primalist fixture to caster) starts at 2000/10000 HP (20%); 802782 Effect[0] aura 133 applies +10% max health before AfterCast runs 301307 while preserving 20% HP (SpellAuraEffects.cpp:4836-4849), so missing health is 80% of live post-buff max_health (identical on caster and ally5) -> 301307 heals 20% * 80% = 0.16 +- 0.002 of live max_health (precondition 984954 disables spell crits; excludes 0, 0.144, 0.176, and 0.32). Control before learning 301306 heals 0. Paired with missing_heal_60pct and full_health_no_heal. Reference search 2026-11-27: see rage_gain."
+    },
+    {
+      "spell": 802782,
+      "name": "Protective Roar (with 301306, heals raid ally at 60% HP for 20% of 40% missing = 8% max health)",
+      "kind": "metric_delta",
+      "variant": "missing_heal_60pct",
+      "label_suffix": "missing_heal_60pct",
+      "quote": "$?s301306[ Additionally, you heal all affected allies equal to $301307s1% of their missing health.][]",
+      "trigger_spell": 802782,
+      "gate_spell": 301306,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 5,
+        "ally_health": [
+          6000,
+          10000
+        ],
+        "reach_source": "Spell.dbc 301307 TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 10 = 30 yd heals raid subgroup 2 ally5"
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 301307,
+        "target": "ally5"
+      },
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {}
+      },
+      "before_expected": 0,
+      "expected": 0.08,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 12500,
+      "void_on_cast_failure": true,
+      "observe_source": "Second missing-health slope arm for Protective Roar 802782 + 301306 -> 301307. Ally5 starts at 6000/10000 HP (60%, so 40% missing after 802782 preserves HP% across +10% max health): 301307 heals 20% * 40% = 0.08 +- 0.002 of live max_health (excludes 0, 0.072, 0.088, and 0.16). Together with missing_heal_20pct (0.16) and full_health_no_heal (0), proves exact 20% linear slope on missing health. Reference search 2026-11-27: see rage_gain."
+    },
+    {
+      "spell": 802782,
+      "name": "Protective Roar (with 301306, ally at 100% health receives 0 missing-health heal)",
+      "kind": "metric_delta",
+      "variant": "full_health_no_heal",
+      "label_suffix": "full_health_no_heal",
+      "quote": "$?s301306[ Additionally, you heal all affected allies equal to $301307s1% of their missing health.][]",
+      "trigger_spell": 802782,
+      "gate_spell": 301306,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 5,
+        "ally_health": [
+          10000,
+          10000
+        ],
+        "reach_source": "Spell.dbc 301307 TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 10 = 30 yd"
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 301307,
+        "target": "ally5"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 12500,
+      "void_on_cast_failure": true,
+      "observe_source": "Zero-missing-health control for Protective Roar 802782 + 301306 -> 301307: ally5 at 10000/10000 HP (0% missing) receives exact 0 heal from 301307 both before and after learning 301306, proving the heal scales strictly from missing health rather than max health. Reference search 2026-11-27: see rage_gain."
     }
   ],
   "player_observations": [],

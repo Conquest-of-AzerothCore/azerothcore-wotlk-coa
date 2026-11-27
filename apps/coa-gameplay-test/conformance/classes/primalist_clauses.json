@@ -657,7 +657,9 @@
     "spell": 500302,
     "clause": "Successfully dispelling a poison or disease effect with Soothing Touch now heals for $525015s1% maximum health.",
     "labels": [
-      "500302 effect_value 525015e0 #0"
+      "500302 behaviour_metric_delta disease_heal",
+      "500302 behaviour_metric_delta poison_heal",
+      "500302 behaviour_metric_delta no_dispel_no_heal"
     ],
     "kind": "claim"
   },
@@ -669,12 +671,14 @@
       {
         "claim": "over $d",
         "labels": [
-          "502776 aura_duration_ms #0"
+          "502776 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Fling three stones at an enemy",
-        "labels": []
+        "labels": [
+          "502776 behaviour_metric_delta stone_count"
+        ]
       }
     ]
   },
@@ -686,13 +690,16 @@
       {
         "claim": "each dealing ${$m1+0+$spn*.36+$AP*.09} Physical Damage",
         "labels": [
-          "502776 effect_value e0 #1",
-          "502776 aura_amount e0 #1"
+          "502776 behaviour_metric_delta damage_base",
+          "502776 behaviour_metric_delta damage_sp",
+          "502776 behaviour_metric_delta damage_ap"
         ]
       },
       {
         "claim": "and generating Rage.",
-        "labels": []
+        "labels": [
+          "502776 behaviour_metric_delta rage_gain"
+        ]
       }
     ]
   },
@@ -1552,14 +1559,18 @@
     "spell": 504446,
     "clause": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
     "labels": [
-      "504446 effect_value e0 #0"
+      "504446 behaviour_metric_delta melee_heal_ratio",
+      "504446 behaviour_metric_delta spell_heal_ratio"
     ],
     "kind": "claim"
   },
   {
     "spell": 504446,
     "clause": "Can only occur once every 0.5 sec.",
-    "labels": [],
+    "labels": [
+      "504446 behaviour_metric_delta icd_blocked",
+      "504446 behaviour_metric_delta icd_allowed"
+    ],
     "kind": "claim"
   },
   {
@@ -1787,7 +1798,10 @@
   {
     "spell": 520464,
     "clause": "While at or below 35% health,",
-    "labels": [],
+    "labels": [
+      "520464 behaviour_metric_delta threshold_at_35",
+      "520464 behaviour_metric_delta threshold_above_36"
+    ],
     "kind": "claim"
   },
   {
@@ -1798,13 +1812,13 @@
       {
         "claim": "your spells and abilities will increase your healing received by $520465s1%",
         "labels": [
-          "520464 effect_value 520465e0 #0"
+          "520464 behaviour_metric_delta healing_received"
         ]
       },
       {
         "claim": "for $520465d",
         "labels": [
-          "520464 spell_duration 520465 #1"
+          "520464 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -1895,12 +1909,16 @@
       {
         "claim": "removing $s1 disease effect from them",
         "labels": [
-          "520841 effect_value e0 #0"
+          "520841 behaviour_dispel_count dispel_disease_poison no_cast disease",
+          "520841 behaviour_dispel_count dispel_disease_poison cast disease"
         ]
       },
       {
         "claim": "removing $s1 poison effect from them",
-        "labels": []
+        "labels": [
+          "520841 behaviour_dispel_count dispel_disease_poison no_cast poison",
+          "520841 behaviour_dispel_count dispel_disease_poison cast poison"
+        ]
       }
     ]
   },
@@ -2127,13 +2145,15 @@
       {
         "claim": "Seismic Crash now increases the chance for allies to hit with all spells against the enemy by $555724s1%",
         "labels": [
-          "555723 effect_value 555724e0 #0"
+          "555723 behaviour_metric_delta hit_nature",
+          "555723 behaviour_metric_delta hit_fire",
+          "555723 behaviour_metric_delta hit_physical"
         ]
       },
       {
         "claim": "for $555724d",
         "labels": [
-          "555723 spell_duration 555724 #1"
+          "555723 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -2557,12 +2577,17 @@
       {
         "claim": "Increases your critical strike chance by $s2%",
         "labels": [
-          "560548 effect_value e1 #0"
+          "560548 behaviour_metric_delta melee_crit",
+          "560548 behaviour_metric_delta spell_crit"
         ]
       },
       {
         "claim": "and your citical strikes now grant allies Replenishment.",
-        "labels": []
+        "labels": [
+          "560548 behaviour_metric_delta proc_crit_ally",
+          "560548 behaviour_metric_delta non_crit_no_proc",
+          "560548 behaviour_metric_delta outsider_no_proc"
+        ]
       }
     ]
   },
@@ -2574,18 +2599,22 @@
       {
         "claim": "Replenishes $s1% of maximum mana",
         "labels": [
-          "560548 effect_value 1257670e0 #1"
+          "560548 behaviour_metric_delta replenish_tick",
+          "560548 behaviour_metric_delta replenish_total"
         ]
       },
       {
         "claim": "for $1257669d",
         "labels": [
-          "560548 spell_duration 1257669 #2"
+          "560548 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "per 5 sec",
-        "labels": []
+        "labels": [
+          "560548 behaviour_metric_delta replenish_period_before",
+          "560548 behaviour_metric_delta replenish_period_after"
+        ]
       }
     ]
   },
@@ -3673,16 +3702,20 @@
       {
         "claim": "Increases your Stamina by $s1%",
         "labels": [
-          "680936 effect_value e0 #0"
+          "680936 behaviour_metric_delta stamina"
         ]
       },
       {
         "claim": "Increases your Intellect by $s1%",
-        "labels": []
+        "labels": [
+          "680936 behaviour_metric_delta intellect"
+        ]
       },
       {
         "claim": "Increases your Strength by $s1%",
-        "labels": []
+        "labels": [
+          "680936 behaviour_metric_delta strength"
+        ]
       }
     ]
   },
@@ -3829,14 +3862,19 @@
   {
     "spell": 681364,
     "clause": "Avoiding attacks now grants you 5 Rage",
-    "labels": [],
+    "labels": [
+      "681364 behaviour_metric_delta dodge_rage",
+      "681364 behaviour_metric_delta landed_no_rage"
+    ],
     "kind": "claim"
   },
   {
     "spell": 681364,
     "clause": "and reduces the cooldown of your Seismic abilities by $/1000;681365s1 sec.",
     "labels": [
-      "681364 effect_value 681365e0 #0"
+      "681364 behaviour_metric_delta seismic_spike_cd_ready",
+      "681364 behaviour_metric_delta seismic_spike_cd_blocked",
+      "681364 behaviour_metric_delta seismic_grasp_cd_ready"
     ],
     "kind": "claim"
   },
@@ -3882,16 +3920,20 @@
       {
         "claim": "Increases your Stamina by $s1%",
         "labels": [
-          "681477 effect_value e0 #0"
+          "681477 behaviour_metric_delta stamina"
         ]
       },
       {
         "claim": "Increases your Intellect by $s1%",
-        "labels": []
+        "labels": [
+          "681477 behaviour_metric_delta intellect"
+        ]
       },
       {
         "claim": "Increases your Strength by $s1%",
-        "labels": []
+        "labels": [
+          "681477 behaviour_metric_delta strength"
+        ]
       }
     ]
   },
@@ -4264,7 +4306,10 @@
     "spell": 706167,
     "clause": "Whenever you are struck by a root, stun, or incapacitate effect you are now instantly healed for $707806s1% of your maximum health.",
     "labels": [
-      "706167 effect_value 707806e0 #0"
+      "706167 behaviour_metric_delta root_heal",
+      "706167 behaviour_metric_delta stun_heal",
+      "706167 behaviour_metric_delta incapacitate_heal",
+      "706167 behaviour_metric_delta non_cc_no_heal"
     ],
     "kind": "claim"
   },
@@ -4651,13 +4696,14 @@
       {
         "claim": "Hand of the Earthmother now increases the Armor of yourself and your target by $706345s1%",
         "labels": [
-          "706344 effect_value 706345e0 #0"
+          "706344 behaviour_metric_delta armor_target",
+          "706344 behaviour_metric_delta armor_self"
         ]
       },
       {
         "claim": "for $706345d",
         "labels": [
-          "706344 spell_duration 706345 #1"
+          "706344 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -4914,8 +4960,8 @@
     "spell": 800094,
     "clause": "Reduces all damage taken by $s1%",
     "labels": [
-      "800094 effect_value e0 #0",
-      "800094 aura_amount e0 #0"
+      "800094 behaviour_hit_ratio damage_taken_physical",
+      "800094 behaviour_hit_ratio damage_taken_magic"
     ],
     "kind": "claim"
   },
@@ -4927,23 +4973,27 @@
       {
         "claim": "reduces the duration of root effects on you by $s2%",
         "labels": [
-          "800094 effect_value e1 #1",
-          "800094 aura_amount e1 #1"
+          "800094 behaviour_metric_delta root_duration_gone"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "800094 aura_duration_ms #2"
+          "800094 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "reduces the duration of stun effects on you by $s2%",
-        "labels": []
+        "labels": [
+          "800094 behaviour_metric_delta stun_duration_gone",
+          "800094 behaviour_metric_delta stun_duration_held"
+        ]
       },
       {
         "claim": "reduces the duration of incapacitate effects on you by $s2%",
-        "labels": []
+        "labels": [
+          "800094 behaviour_metric_delta incapacitate_duration_gone"
+        ]
       }
     ]
   },
@@ -5511,7 +5561,7 @@
     "spell": 802782,
     "clause": "Roar with noble tenacity, generating $/10;s3 Rage",
     "labels": [
-      "802782 effect_value e2 #0"
+      "802782 behaviour_metric_delta rage_gain"
     ],
     "kind": "claim"
   },
@@ -5519,8 +5569,8 @@
     "spell": 802782,
     "clause": "and granting $s1% increased maximum health to all party",
     "labels": [
-      "802782 effect_value e0 #1",
-      "802782 aura_amount e0 #1"
+      "802782 behaviour_metric_delta party_max_health",
+      "802782 behaviour_metric_delta outsider_no_health"
     ],
     "kind": "claim"
   },
@@ -5528,14 +5578,19 @@
     "spell": 802782,
     "clause": "and raid members for $d.",
     "labels": [
-      "802782 aura_duration_ms #2"
+      "802782 behaviour_metric_delta raid_max_health",
+      "802782 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
   {
     "spell": 802782,
     "clause": "$?s301306[\r\n\r\nAdditionally, you heal all affected allies equal to $301307s1% of their missing health.][]",
-    "labels": [],
+    "labels": [
+      "802782 behaviour_metric_delta missing_heal_20pct",
+      "802782 behaviour_metric_delta missing_heal_60pct",
+      "802782 behaviour_metric_delta full_health_no_heal"
+    ],
     "kind": "claim"
   },
   {
