@@ -1319,6 +1319,13 @@ the expiry scenario (ADR 0212): Binding Scripture 801457's 707307 on the caster 
 in the expiry scenario, for an aura that only a critical hit grants (ADR 0182): Scarlet Champion 805415's 805416
 after one forced-crit Argent Blade 807268, ending after 19500 and by 20625 ms against 20000.
 
+`dummy_entry` (a creature entry above 0, with the dummy as `target` or `cast_target`) replaces the dummy's entry 36
+in the readback and in the expiry scenario, and the contract names it (ADR 1334). Only the creature entry changes: a
+spell whose effect needs the creature template's own state uses an entry that has it, cited in `observe_source`. A
+disarm (`MECHANIC_DISARM`) needs an armed creature: `SpellInfo::CheckTarget` refuses an unarmed one with
+`SPELL_FAILED_TARGET_NO_WEAPONS` (124), so Ranger Snatch 803115's disarm 803123 never lands on entry 36, and entry 38
+loads item 1896 from its `creature_equip_template` row.
+
 A passive that lengthens another spell's aura states its control arm as `control: {"expected_ms": <ms>,
 "clear_auras": [<id>, ...]}` (ADR 0142). The expiry scenario then has two arms: `without`, the `cast_spell` cast
 before the entry's spell is learned and ending at `control.expected_ms`, and `with`, cast again after the

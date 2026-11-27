@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from behaviours import NotModelled, behaviour_entries
+from behaviours import NotModelled, behaviour_entries, behaviour_scenario
 from compare import Run, Verdict, evaluate, judge_behaviour
 from coverage import BEHAVIOUR, EVIDENCE
 from expiry import (APPLY_WITHIN_MS, BEHAVIOUR_EXPIRIES, BEHAVIOUR_EXPIRY, CLOCK_STEP_MS, LOCKOUT_METRIC,
@@ -664,6 +664,49 @@ class TriggeredAuraExpiryTest(unittest.TestCase):
             CLASS_FILE, triggered_entry(CUTTHROAT, CUTTHROAT_STUN, 1000, 'and stuns the target for $805958d.'))
         self.assertIsNone(scenario)
         self.assertEqual(expectation.check, 'unmodelled')
+
+
+SNATCH_ARMED_ENTRY = 38
+SNATCH_QUOTE = "Snatch an enemy's melee weapons, disarming them for $d."
+
+
+def snatch_entry(**changes) -> dict:
+    return {**triggered_entry(SNATCH, SNATCH_DISARM, 4000, SNATCH_QUOTE), **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CastAppliesAuraDummyEntryTest(unittest.TestCase):
+    def test_the_dummy_entry_changes_only_the_creature_entry_and_the_contract(self):
+        for build in (behaviour_scenario, behaviour_expiry):
+            with self.subTest(build=build.__name__):
+                plain, plain_expectations = build(CLASS_FILE, snatch_entry())
+                armed, armed_expectations = build(CLASS_FILE, snatch_entry(dummy_entry=SNATCH_ARMED_ENTRY))
+                run.validate(armed)
+                self.assertEqual([creature['entry'] for creature in plain['creatures']], [36])
+                self.assertEqual([creature['entry'] for creature in armed['creatures']], [SNATCH_ARMED_ENTRY])
+                self.assertEqual([{**creature, 'entry': 36} for creature in armed['creatures']], plain['creatures'])
+                self.assertEqual(armed['steps'], plain['steps'])
+                self.assertEqual(armed_expectations, plain_expectations)
+                self.assertTrue(armed['contract'].startswith(plain['contract']))
+                self.assertIn(f'creature entry {SNATCH_ARMED_ENTRY} instead of entry 36', armed['contract'])
+
+    def test_a_dummy_entry_that_is_not_a_positive_entry_or_has_no_dummy_target_is_refused(self):
+        for changes in ({'dummy_entry': 0}, {'dummy_entry': '38'}, {'dummy_entry': True},
+                        {'dummy_entry': SNATCH_ARMED_ENTRY, 'target': 'caster', 'cast_target': 'caster'}):
+            with self.subTest(changes=changes):
+                with self.assertRaises(ValueError):
+                    behaviour_scenario(CLASS_FILE, snatch_entry(**changes))
+
+    def test_the_unarmed_dummy_read_alerts_and_the_armed_read_is_ok(self):
+        _, (expectation,) = behaviour_scenario(CLASS_FILE, snatch_entry(dummy_entry=SNATCH_ARMED_ENTRY))
+        base = Verdict(expectation.label, 'alert', None, None, None, None, '', 'entry-run', expectation.spell_id,
+                       expectation.rank_id, expectation.check)
+        model = expectation.model
+        for after, status in ((0.0, 'alert'), (3988.0, 'ok')):
+            with self.subTest(after=after):
+                reads = Run('entry-run', 'passed', '', {model['before_label']: 0.0, model['after_label']: after},
+                            [], None)
+                self.assertEqual(judge_behaviour(base, reads, expectation).status, status)
 
 
 if __name__ == '__main__':

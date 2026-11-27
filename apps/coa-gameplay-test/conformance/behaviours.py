@@ -3107,6 +3107,7 @@ class CastAppliesAuraSpec:
     caster_auras: tuple[int, ...] = ()
     dummy_distance: float | None = None
     read_after_ms: int | None = None
+    dummy_entry: int | None = None
 
 
 @dataclass(frozen=True)
@@ -3149,6 +3150,18 @@ def cast_applies_aura_distance(records: Records, spec: CastAppliesAuraSpec) -> f
                            (spec.cast_spell or spec.spell) if cast_at_dummy else None)
 
 
+def cast_applies_aura_creature(class_file: dict, spec: CastAppliesAuraSpec, distance: float) -> dict:
+    creature = creature_fixture(class_file, distance)
+    return creature if spec.dummy_entry is None else {**creature, 'entry': spec.dummy_entry}
+
+
+def cast_applies_aura_entry_text(spec: CastAppliesAuraSpec) -> str:
+    if spec.dummy_entry is None:
+        return ''
+    return (f' The dummy is creature entry {spec.dummy_entry} instead of entry {DUMMY_ENTRY}, so that its own '
+            f'creature template state (its equipment, for a disarm) is what {spec.applied_aura} acts on.')
+
+
 def cast_applies_aura_label(spec: CastAppliesAuraSpec, moment: str) -> str:
     return f'{spec.spell} {spec.applied_aura} aura_duration_ms cast_applies_aura {moment}'
 
@@ -3182,8 +3195,8 @@ def cast_applies_aura_scenario(class_file: dict, spec: CastAppliesAuraSpec) -> t
         'steps': steps}
     if TARGET in (spec.target, spec.cast_target):
         distance = cast_applies_aura_distance(records, spec)
-        scenario['creatures'] = [creature_fixture(class_file, distance)]
-        scenario['contract'] += dummy_placement_text(distance)
+        scenario['creatures'] = [cast_applies_aura_creature(class_file, spec, distance)]
+        scenario['contract'] += dummy_placement_text(distance) + cast_applies_aura_entry_text(spec)
     label = f'{spec.spell} behaviour_cast_applies_aura' + (f' {spec.label_suffix}' if spec.label_suffix else '')
     if spec.read_after_ms is not None and cast_time_ms:
         scenario['contract'] += (f' The cast of {spec.cast_spell or spec.spell} takes {cast_time_ms} ms and '
@@ -3236,6 +3249,18 @@ def cast_applies_aura_player(class_file: dict, spec: CastAppliesAuraSpec) -> dic
     return {**player, FORCE_CRIT_RATINGS[spec.force_crit]: FORCED_CRIT_RATING} if spec.force_crit else player
 
 
+def cast_applies_aura_dummy_entry(entry: dict) -> int | None:
+    raw = entry.get('dummy_entry')
+    if raw is None:
+        return None
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw <= 0:
+        raise ValueError(f'{entry["spell"]} cast_applies_aura dummy_entry {raw!r} is not a creature entry above 0')
+    if TARGET not in (entry.get('target', CASTER), entry.get('cast_target')):
+        raise ValueError(f'{entry["spell"]} cast_applies_aura dummy_entry {raw} needs the {TARGET} as target or '
+                         f'cast_target')
+    return raw
+
+
 def cast_applies_aura_spec(entry: dict) -> CastAppliesAuraSpec:
     control = entry.get('control')
     force_crit = entry.get('force_crit')
@@ -3256,7 +3281,7 @@ def cast_applies_aura_spec(entry: dict) -> CastAppliesAuraSpec:
                                tuple(control.get('clear_auras', ())) if control else (),
                                entry.get('label_suffix', ''), extra, entry.get('cast_target_health_pct'), force_crit,
                                tuple(int(aura) for aura in entry.get('caster_auras', ())), entry.get('dummy_distance'),
-                               cast_applies_aura_read_after(entry))
+                               cast_applies_aura_read_after(entry), cast_applies_aura_dummy_entry(entry))
 
 
 DEBT_ASSERT_TIMEOUT_MS = 2000
