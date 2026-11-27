@@ -882,6 +882,30 @@
       "force_crit": "melee",
       "per_trigger": 1,
       "per_trigger_text": "Critical strikes with Wildclaw now unleash an Elemental Cascade."
+    },
+    {
+      "aura": 681480,
+      "name": "Volcanic Blast",
+      "tooltip": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
+      "trigger": {
+        "action": "cast",
+        "spell": 681536,
+        "target": "dummy"
+      },
+      "caster_power": {
+        "power": 1,
+        "value": 1000,
+        "source": "Stoneshard 681536 has PowerType 1 Rage, ManaCost 400 and CastingTimeIndex 5 (2000 ms); out-of-combat Rage decay during the 2000 ms cast causes SPELL_FAILED_NO_POWER (85) when funded only to 400, so 1000 raw Rage funds every cast cleanly."
+      },
+      "trigger_text": "Your Physical or Nature damaging critical strikes",
+      "trigger_spell_text": "Stoneshard 681536 (Rank 9, Physical school, 2000 ms cast, 400 raw Rage, forced spell crit)",
+      "trial_metric": "spell_damage_count",
+      "observe_spell": 681353,
+      "observe_source": "EffectTriggerSpell[0] of 681480 (Spell.dbc: Effect[0] aura 354 bp=39+ds=1 = 40% = $s1, ProcChance=90 vs Rank 1 680451 ProcChance=100); rev_1789379311228000700.sql:114,122 binds aura_ascension_volcanic_blast (AscensionPrimalistSecondary.cpp:105-136) and sets spell_proc.Chance=100, then rev_20260919_20_coa_proc_chance_parity.sql:16 zeroes spell_proc.Chance=0 so SpellMgr::LoadSpellProcs falls back to Spell.dbc ProcChance=90. Because the literal tooltip states no proc chance (unconditional 100% like Rank 1 680451), per_trigger=1 over >= 182 forced-crit Stoneshard trials cleanly reproduces the 90% proc-rate defect as an alert (exact binomial P(X >= n-1 | p=0.90) = 5.99e-9 at n=210, 1.01e-11 at actual n=273, 1.02e-22 per 2-run pair). Fix-wave gate: if ProcChance=90 is patched to 100 (pending owner ruling per G-37 criterion 3), physical_crit_ratio (0.40), nature_crit_ratio (0.40), and nearby_splash MUST be added to primalist.json and primalist_clauses.json before closing clause 314. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 681480/680451/681353 (Primalist positive controls: 520745 Earthquake 16,964 ticks / 3,277 casts across 17 logs); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 6155, mind_of_ascension_talent.csv) list 680451/681480 as Volcanic Blast ranks 1-2; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "observe_metric": "spell_cast_count",
+      "force_crit": "spell",
+      "per_trigger": 1,
+      "per_trigger_text": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby."
     }
   ],
   "talent_modifiers": [],
@@ -45980,6 +46004,672 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "$563262s1 = 25% (Spell.dbc 563262 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 24 + DieSides 1 = +25%, EffectSpellClassMask[0] 1 matching Wildclaw 520566 SpellFamilyFlags[0] 524289; auto-applied by 704098 Apply, AscensionPrimalistWeapons.cpp:93-94). At player_attack_power +20000 under Wildwalker 2H War Maul 2533 (norm 3.3, 33143 non-crit on dummy) in spec 59 (AscensionClassTuning.h:40,105 -> 887019 0.85x * 887084 +32% = 1.122x): control without 537218 has AP 20126 -> norm weapon 4828.5..4863.4 + 123 = 4951.5..4986.4 -> x 1.122 x exact dummy 36 armor_kept 0.912409 (armor = 528, min_level_armor: true, mitigation.py:60,67-74) = 5069.0..5104.7 (mid 5086.8; before_expected >= 5000). After real 537218 cast (setup_only_after), 704098 adds +10% AP (22138.6 -> 5425.9..5460.8, AP-only ratio 1.0955x) AND 563262 adds +25% Wildclaw damage -> 6943.3..6988.0 (combined ratio 1.0955 * 1.25 = 1.3694, checked against 1.3695 +- 0.02 -> [1.3495, 1.3895], strictly excluding AP-only 1.0955 and doubled 563262 1.6433). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 809935,
+      "name": "Dreamway: Dream Bough (party-only Feralas portal 376296 lasts 60 sec and despawns)",
+      "kind": "portal_teleport",
+      "variant": "portal_teleport",
+      "label_suffix": "portal_teleport",
+      "quote": "Creates a Dreamway to Dream Bough in Feralas, allowing party and raid members to teleport there. Lasts $d.",
+      "portal_entry": 376296,
+      "location": {
+        "map": 0,
+        "x": -9458.0,
+        "y": 42.0,
+        "z": 55.5
+      },
+      "destination": {
+        "map": 1,
+        "x": -2944.13,
+        "y": 1891.22
+      },
+      "duration_ms": 60000,
+      "duration_tolerance_ms": 5000,
+      "check_expiry": true,
+      "expiry_margin_ms": 3000,
+      "cast_power": 2000,
+      "party_only": true,
+      "observe_source": "Spell.dbc 809935 Effect[0] SPELL_EFFECT_TRANS_DOOR (50) places GO 376296 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms = $d, ManaCostPercentage 18 = 228 mana, Reagent 17021 Wild Berries x1). rev_20261107_04_primalist_dreamway_portals.sql:12,38 binds GO 376296 (partyOnly=1) to 804743 -> map 1 (-2944.13, 1891.22) (Dream Bough in Feralas, game_tele 298). Starts at map 0 Elwynn (-9458, 42, 55.5); verifies portal spawn (0->1), remaining_ms in [55000, 60000] ms (excluding +-10% = 54000/66000 ms), ungrouped outsider refusal, grouped member arrival on map 1 (-2944.13, 1891.22) within 10 yd while caster stays on map 0, and portal despawn (1->0) at 63000 ms. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20528; lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 809936,
+      "name": "Dreamway: Bough Shadow (party-only Ashenvale portal 376297 lasts 60 sec and despawns)",
+      "kind": "portal_teleport",
+      "variant": "portal_teleport",
+      "label_suffix": "portal_teleport",
+      "quote": "Creates a Dreamway to Bough Shadow in Ashenvale, allowing party and raid members to teleport there. Lasts $d.",
+      "portal_entry": 376297,
+      "location": {
+        "map": 0,
+        "x": -9458.0,
+        "y": 42.0,
+        "z": 55.5
+      },
+      "destination": {
+        "map": 1,
+        "x": 3155.52,
+        "y": -3526.2
+      },
+      "duration_ms": 60000,
+      "duration_tolerance_ms": 5000,
+      "check_expiry": true,
+      "expiry_margin_ms": 3000,
+      "cast_power": 2000,
+      "party_only": true,
+      "observe_source": "Spell.dbc 809936 Effect[0] SPELL_EFFECT_TRANS_DOOR (50) places GO 376297 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms = $d, ManaCostPercentage 18 = 228 mana, Reagent 17021 Wild Berries x1). rev_20261107_04_primalist_dreamway_portals.sql:14,39 binds GO 376297 (partyOnly=1) to 804744 -> map 1 (3155.52, -3526.2) (Bough Shadow in Ashenvale, game_tele 150). Starts at map 0 Elwynn (-9458, 42, 55.5); verifies portal spawn (0->1), remaining_ms in [55000, 60000] ms (excluding +-10% = 54000/66000 ms), ungrouped outsider refusal, grouped member arrival on map 1 (3155.52, -3526.2) within 10 yd while caster stays on map 0, and portal despawn (1->0) at 63000 ms. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20529; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 573365,
+      "name": "Spirit Beast Communion (teaches Beastmaster's Recall 573364)",
+      "kind": "metric_delta",
+      "variant": "teaches_beastmasters_recall",
+      "label_suffix": "teaches_beastmasters_recall",
+      "quote": "You learn Beastmaster's Recall",
+      "trigger_spell": 60235,
+      "gate_spell": 573365,
+      "target": "caster",
+      "cast_in_before": false,
+      "specialization": 59,
+      "unlearn_after_specialization": [
+        573365,
+        573364,
+        573310
+      ],
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 573364
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Spirit Beast Communion 573365 (CharacterAdvancement ID 9908, level-40 automatic passive of Wildwalker spec 59, AscensionTaughtAbilityData.h:44 {31, 59, 40, 573365, 573364}): SynchronizeTaughtAbilities (AscensionCompat.cpp:1105-1132) teaches Beastmaster's Recall 573364 when 573365 is learned in spec 59. Switches to spec 59 (ADR 1102), unlearns auto-learned [573365, 573364, 573310] via unlearn_after_specialization (ADR 1292) so control reads knows_spell(573364) == 0; real learn of 573365 between phases teaches 573364 (after == 1). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for passive 573365 and 573310, 1 SPELL_CAST_SUCCESS / 1 SPELL_AURA_APPLIED / 1 SPELL_AURA_REMOVED for 573364 Beastmaster's Recall in log 140 (2026-08-15-04.35.58), and 4 SPELL_CAST_START / 4 SPELL_AURA_APPLIED / 4 SPELL_AURA_REMOVED for 500860 Recall Animal Spirit across 4 logs (20, 75, 140, 150); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 9908, skill_line_ability.csv SkillLine ID 110 (line 21757), coabuildhub spells_master_index.json 573310) confirm Spirit Beast Communion 573365 / Beastmaster's Recall 573364 / Spirit Stable 573310; installed /srv/coa/server-data/dbc/Spell.dbc and AscensionTaughtAbilityData.h:44-45 govern."
+    },
+    {
+      "spell": 573365,
+      "name": "Spirit Beast Communion (teaches Spirit Stable 573310 \u2014 castable after learn)",
+      "kind": "metric_delta",
+      "variant": "teaches_spirit_stable",
+      "label_suffix": "teaches_spirit_stable",
+      "quote": "and Spirit Stable.",
+      "trigger_spell": 60235,
+      "gate_spell": 573365,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "specialization": 59,
+      "unlearn_after_specialization": [
+        573365,
+        573364,
+        573310
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573310,
+          "target": "caster",
+          "delay_ms": 100
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "knows_spell",
+            "fields": {
+              "spell": 573310
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Spirit Stable 573310 is unlearned before 573365 (0) and taught by SynchronizeTaughtAbilities after learning 573365 (1)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 573310
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Spirit Stable 573310 is not cast in control (0) and casts once via after_trigger_casts in treatment without ever pre-learning 573310 (1)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 573310,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spirit Beast Communion 573365 (AscensionTaughtAbilityData.h:45 {31, 59, 40, 573365, 573310}): SynchronizeTaughtAbilities (AscensionCompat.cpp:1105-1132) teaches Spirit Stable 573310 when 573365 is learned in spec 59. Uses neutral trigger 60235 so 573310 is never pre-learned (avoiding a PLAYERSPELL_REMOVED tombstone in m_spells): switches to spec 59 and unlearns auto-learned [573365, 573364, 573310] before control (knows_spell 0, spell_cast_count 0, aura 0); real learn of 573365 between phases teaches 573310, and after_trigger_casts casts 573310 in treatment (knows_spell 1, spell_cast_count 1, aura 1; event evidence for sub-claim 'and Spirit Stable.'). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for passive 573365 and 573310, 1 SPELL_CAST_SUCCESS / 1 SPELL_AURA_APPLIED / 1 SPELL_AURA_REMOVED for 573364 Beastmaster's Recall in log 140 (2026-08-15-04.35.58), and 4 SPELL_CAST_START / 4 SPELL_AURA_APPLIED / 4 SPELL_AURA_REMOVED for 500860 Recall Animal Spirit across 4 logs (20, 75, 140, 150); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 9908, skill_line_ability.csv SkillLine ID 110 (line 21757), coabuildhub spells_master_index.json 573310) confirm Spirit Beast Communion 573365 / Beastmaster's Recall 573364 / Spirit Stable 573310; installed /srv/coa/server-data/dbc/Spell.dbc and AscensionTaughtAbilityData.h:44-45 govern."
+    },
+    {
+      "spell": 573365,
+      "name": "Spirit Beast Communion (Beastmaster's Recall 573364 lasts 10 sec)",
+      "kind": "metric_delta",
+      "variant": "beastmasters_recall_duration",
+      "label_suffix": "beastmasters_recall_duration",
+      "quote": "@s:573364:0@",
+      "trigger_spell": 573364,
+      "gate_spell": 573364,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 573364,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9400,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9200,
+          9700
+        ],
+        "expired": [
+          10200,
+          10800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 10000 ms (Spell.dbc 573364 Beastmaster's Recall DurationIndex 1 = 10000 ms, ManaCostPercentage 12 = 152 mana, cast_power 2000). Uncast control reads aura 573364 absent (0); after real cast of 573364, reads present (1) at 9400 ms (game_time [9200, 9700], above 9000 ms = -10%) and expired (0) at 10400 ms (game_time [10200, 10800], below 11000 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for passive 573365 and 573310, 1 SPELL_CAST_SUCCESS / 1 SPELL_AURA_APPLIED / 1 SPELL_AURA_REMOVED for 573364 Beastmaster's Recall in log 140 (2026-08-15-04.35.58), and 4 SPELL_CAST_START / 4 SPELL_AURA_APPLIED / 4 SPELL_AURA_REMOVED for 500860 Recall Animal Spirit across 4 logs (20, 75, 140, 150); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 9908, skill_line_ability.csv SkillLine ID 110 (line 21757), coabuildhub spells_master_index.json 573310) confirm Spirit Beast Communion 573365 / Beastmaster's Recall 573364 / Spirit Stable 573310; installed /srv/coa/server-data/dbc/Spell.dbc and AscensionTaughtAbilityData.h:44-45 govern."
+    },
+    {
+      "spell": 573365,
+      "name": "Spirit Beast Communion (control: Recall Animal Spirit 500860 is NOT instant without casting 573364)",
+      "kind": "metric_delta",
+      "variant": "beastmasters_recall_instant_control",
+      "label_suffix": "beastmasters_recall_instant_control",
+      "quote": "@s:573364:0@",
+      "trigger_spell": 500860,
+      "gate_spell": 573365,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "tamed_pet": {
+        "initial_state": "dead"
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_health",
+            "fields": {},
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "At 500 ms into Recall Animal Spirit 500860's 8000 ms cast (CastingTimeIndex 170) without casting 573364, dead pet must still be dead (0 health)."
+          }
+        ]
+      },
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expiry_wait_ms": 8500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          350,
+          750
+        ],
+        "expired": [
+          8700,
+          9300
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Control check for Beastmaster's Recall 573364 instant-cast claim on a dead tamed Animal Spirit (tamed_pet initial_state='dead', Wildwalker spec 59 with Spirit Beast Communion 573365 active): without casting 573364, Recall Animal Spirit 500860 (CastingTimeIndex 170 = 8000 ms) must still be mid-cast (casting == 1, pet_health == 0) at wait_ms 500 (game_time [350, 750]) and finish by 9000 ms (game_time [8700, 9300], casting == 0). Reproduces server/DBC defect: passive 573365 itself carries permanent DurationIndex 21 Effect[0] SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_CASTING_TIME -100% on SpellFamilyFlags[1]=1 (500860), making 500860 permanently instant (casting == 0, pet revived at 500 ms) even without casting 573364 (honest alert). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for passive 573365 and 573310, 1 SPELL_CAST_SUCCESS / 1 SPELL_AURA_APPLIED / 1 SPELL_AURA_REMOVED for 573364 Beastmaster's Recall in log 140 (2026-08-15-04.35.58), and 4 SPELL_CAST_START / 4 SPELL_AURA_APPLIED / 4 SPELL_AURA_REMOVED for 500860 Recall Animal Spirit across 4 logs (20, 75, 140, 150); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 9908, skill_line_ability.csv SkillLine ID 110 (line 21757), coabuildhub spells_master_index.json 573310) confirm Spirit Beast Communion 573365 / Beastmaster's Recall 573364 / Spirit Stable 573310; installed /srv/coa/server-data/dbc/Spell.dbc and AscensionTaughtAbilityData.h:44-45 govern."
+    },
+    {
+      "spell": 573365,
+      "name": "Spirit Beast Communion (Beastmaster's Recall 573364 makes next 500860 instant and consumes)",
+      "kind": "metric_delta",
+      "variant": "beastmasters_recall_instant_cast",
+      "label_suffix": "beastmasters_recall_instant_cast",
+      "quote": "@s:573364:0@",
+      "trigger_spell": 500860,
+      "gate_spell": 573365,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        573364
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "tamed_pet": {
+        "initial_state": "dead"
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "casting",
+            "fields": {},
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "With 573364 active, Recall Animal Spirit 500860 completes instantly (casting == 0 at 500 ms)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 573364,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Tooltip 'Your next Recall Animal Spirit within 10 sec' requires 573364 to be consumed on cast (aura 573364 == 0 after 500860); Spell.dbc 573364 has ProcCharges=0 and no spell_proc row, so Player::RemoveSpellMods (Player.cpp:10910) never drops it (honest alert)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 573364
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Beastmaster's Recall 573364 was cast once in treatment."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 500860
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Recall Animal Spirit 500860 was cast once in treatment."
+          }
+        ]
+      },
+      "metric": "pet_health",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Treatment check for Beastmaster's Recall 573364 on dead tamed Animal Spirit (tamed_pet initial_state='dead'): casts 573364 then 500860 Recall Animal Spirit; pet revives instantly within 500 ms (pet_health 0 -> >=1, casting == 0), while ally_arm checks consumption of 573364 ('Your next Recall Animal Spirit'). Reproduces server/DBC defect: Spell.dbc 573364 has ProcCharges=0 and no spell_proc row, so Player::RemoveSpellMods (Player.cpp:10910) skips !IsUsingCharges() and leaves aura 573364 == 1 instead of 0 (honest alert). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for passive 573365 and 573310, 1 SPELL_CAST_SUCCESS / 1 SPELL_AURA_APPLIED / 1 SPELL_AURA_REMOVED for 573364 Beastmaster's Recall in log 140 (2026-08-15-04.35.58), and 4 SPELL_CAST_START / 4 SPELL_AURA_APPLIED / 4 SPELL_AURA_REMOVED for 500860 Recall Animal Spirit across 4 logs (20, 75, 140, 150); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 9908, skill_line_ability.csv SkillLine ID 110 (line 21757), coabuildhub spells_master_index.json 573310) confirm Spirit Beast Communion 573365 / Beastmaster's Recall 573364 / Spirit Stable 573310; installed /srv/coa/server-data/dbc/Spell.dbc and AscensionTaughtAbilityData.h:44-45 govern."
+    },
+    {
+      "spell": 573365,
+      "name": "Spirit Beast Communion (Beastmaster's Recall 573364 reduces 500860 mana cost by 50%)",
+      "kind": "metric_delta",
+      "variant": "beastmasters_recall_mana_cost",
+      "label_suffix": "beastmasters_recall_mana_cost",
+      "quote": "@s:573364:0@",
+      "trigger_spell": 500860,
+      "gate_spell": 573365,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        573364
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "tamed_pet": {
+        "initial_state": "dead"
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 573364
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Beastmaster's Recall 573364 was cast once in treatment."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 500860
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Recall Animal Spirit 500860 completed once in treatment."
+          }
+        ]
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1880,
+      "expected": 1341,
+      "tolerance": 2,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 50% (Spell.dbc 573364 Effect[1] aura 108 SPELLMOD_COST -50% on SpellFamilyFlags[1]=1 matching Recall Animal Spirit 500860, ManaCostPercentage 80; level-60 Primalist base mana = 1268, max mana = 2488; 500943 spell_cost precedent). Harness Animal Spirit 574301 costs 48% base mana = int32(1268*0.48) = 608 during taming with regeneration disabled, leaving 2488 - 608 = 1880 mana in uncast control. Treatment sets cast_power 2000, casts 573364 (12% base mana = int32(1268*0.12) = 152 mana -> 1848) then 500860 (80% base mana = 1014; -50% tooltip cost = 507 mana -> expected 2000 - 152 - 507 = 1341 +- 2, excluding full cost 834 and free double-stack 1848). Reproduces server/DBC defect: passive 573365 carries identical Effect[1] SPELLMOD_COST -50%, stacking additively with 573364 in Player::ApplySpellMod (Player.cpp:10635: totalmul = 1.0 - 0.5 - 0.5 = 0.0) so 500860 costs 0 mana and leaves 1848 (honest alert). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for passive 573365 and 573310, 1 SPELL_CAST_SUCCESS / 1 SPELL_AURA_APPLIED / 1 SPELL_AURA_REMOVED for 573364 Beastmaster's Recall in log 140 (2026-08-15-04.35.58), and 4 SPELL_CAST_START / 4 SPELL_AURA_APPLIED / 4 SPELL_AURA_REMOVED for 500860 Recall Animal Spirit across 4 logs (20, 75, 140, 150); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 9908, skill_line_ability.csv SkillLine ID 110 (line 21757), coabuildhub spells_master_index.json 573310) confirm Spirit Beast Communion 573365 / Beastmaster's Recall 573364 / Spirit Stable 573310; installed /srv/coa/server-data/dbc/Spell.dbc and AscensionTaughtAbilityData.h:44-45 govern."
+    },
+    {
+      "spell": 573365,
+      "name": "Spirit Beast Communion (control: Recall Animal Spirit 500860 costs full 1014 mana without 573364)",
+      "kind": "metric_delta",
+      "variant": "beastmasters_recall_mana_cost_control",
+      "label_suffix": "beastmasters_recall_mana_cost_control",
+      "quote": "@s:573364:0@",
+      "trigger_spell": 500860,
+      "gate_spell": 573365,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "tamed_pet": {
+        "initial_state": "dead"
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 500860
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Recall Animal Spirit 500860 completed once in treatment without casting 573364."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 573364,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Beastmaster's Recall 573364 aura was never active in this no-573364 control."
+          }
+        ]
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1880,
+      "expected": 986,
+      "tolerance": 2,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "No-573364 mana-cost control for Beastmaster's Recall 573364 half-mana claim ($s2 = 50%): with passive Spirit Beast Communion 573365 active and WITHOUT casting 573364, uncast control reads 2488 - 608 = 1880 mana (after taming 574301 with regeneration disabled), and treatment sets cast_power 2000 then casts Recall Animal Spirit 500860 (80% of 1268 base mana = 1014 mana, CastingTimeIndex 170 = 8000 ms; wait_ms 9000 allows the full 8000 ms cast to finish on a fixed server while disable_regeneration preserves post-cast mana). Expected post-cast mana is 2000 - 1014 = 986 +- 2 (excluding leaked -50% cost = 1493 and free 2000). Reproduces passive 573365 Effect[1] SPELLMOD_COST -50% leak (measures 1493 today, honest alert) and blocks any partial fix that removes Effect[1] from 573364 while leaving passive 573365's Effect[1] active. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for passive 573365 and 573310, 1 SPELL_CAST_SUCCESS / 1 SPELL_AURA_APPLIED / 1 SPELL_AURA_REMOVED for 573364 Beastmaster's Recall in log 140 (2026-08-15-04.35.58), and 4 SPELL_CAST_START / 4 SPELL_AURA_APPLIED / 4 SPELL_AURA_REMOVED for 500860 Recall Animal Spirit across 4 logs (20, 75, 140, 150); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 9908, skill_line_ability.csv SkillLine ID 110 (line 21757), coabuildhub spells_master_index.json 573310) confirm Spirit Beast Communion 573365 / Beastmaster's Recall 573364 / Spirit Stable 573310; installed /srv/coa/server-data/dbc/Spell.dbc and AscensionTaughtAbilityData.h:44-45 govern."
+    },
+    {
+      "spell": 573365,
+      "name": "Spirit Beast Communion (Spirit Stable 573310 aura 292 lasts 10 sec)",
+      "kind": "metric_delta",
+      "variant": "spirit_stable_duration",
+      "label_suffix": "spirit_stable_duration",
+      "quote": "@s:573310:0@",
+      "trigger_spell": 573310,
+      "gate_spell": 573310,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 573310,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9400,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9200,
+          9700
+        ],
+        "expired": [
+          10200,
+          10800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 10000 ms (Spell.dbc 573310 Spirit Stable Effect[0] aura 292 SPELL_AURA_OPEN_STABLE, DurationIndex 1 = 10000 ms, ManaCostPercentage 12 = 152 mana, cast_power 2000). Uncast control reads aura 573310 absent (0); after real cast of 573310, reads present (1) at 9400 ms (game_time [9200, 9700], above 9000 ms = -10%) and expired (0) at 10400 ms (game_time [10200, 10800], below 11000 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for passive 573365 and 573310, 1 SPELL_CAST_SUCCESS / 1 SPELL_AURA_APPLIED / 1 SPELL_AURA_REMOVED for 573364 Beastmaster's Recall in log 140 (2026-08-15-04.35.58), and 4 SPELL_CAST_START / 4 SPELL_AURA_APPLIED / 4 SPELL_AURA_REMOVED for 500860 Recall Animal Spirit across 4 logs (20, 75, 140, 150); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 9908, skill_line_ability.csv SkillLine ID 110 (line 21757), coabuildhub spells_master_index.json 573310) confirm Spirit Beast Communion 573365 / Beastmaster's Recall 573364 / Spirit Stable 573310; installed /srv/coa/server-data/dbc/Spell.dbc and AscensionTaughtAbilityData.h:44-45 govern."
+    },
+    {
+      "spell": 809937,
+      "name": "Dreamway: Twilight Grove (runtime GO 376298 party-only Duskwood teleport, 60 sec lifetime & despawn)",
+      "kind": "portal_teleport",
+      "variant": "portal_teleport",
+      "label_suffix": "portal_teleport",
+      "quote": "Creates a Dreamway to Bough Shadow in Duskwood, allowing party and raid members to teleport there. Lasts $d.",
+      "portal_entry": 376298,
+      "location": {
+        "map": 1,
+        "x": 1629.36,
+        "y": -4373.39,
+        "z": 31.2
+      },
+      "destination": {
+        "map": 0,
+        "x": -10384.3,
+        "y": -421.588
+      },
+      "duration_ms": 60000,
+      "duration_tolerance_ms": 5000,
+      "check_expiry": true,
+      "expiry_margin_ms": 3000,
+      "cast_power": 2000,
+      "party_only": true,
+      "observe_source": "Runtime behaviour proof for 809937 Dreamway: Twilight Grove: Spell.dbc Effect[0] SPELL_EFFECT_TRANS_DOOR places GO 376298 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms = $d, Reagent 17021 x1). rev_20261107_04_primalist_dreamway_portals.sql:16,37 binds GO 376298 (partyOnly=1) to 804742 -> map 0 (-10384.3, -421.588) (Twilight Grove in Duskwood, game_tele 1247). Starts on Kalimdor map 1 (1629.36, -4373.39, 31.2) matching #11514 scenario; verifies portal spawn (0->1), remaining_ms in [55000, 60000] ms (excluding +-10%), outsider refusal, grouped member arrival at Twilight Grove in Duskwood (map 0) while caster stays on map 1, and portal despawn at 63000 ms. Paired with literal_bough_shadow_alert so DBC Description[enUS] copy-paste typo ('Bough Shadow in Duskwood') is not masked. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20527; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 809937,
+      "name": "Dreamway: Twilight Grove (literal tooltip 'Bough Shadow' copy-paste typo reproducing alert)",
+      "kind": "portal_teleport",
+      "variant": "literal_bough_shadow_alert",
+      "label_suffix": "literal_bough_shadow_alert",
+      "quote": "Creates a Dreamway to Bough Shadow in Duskwood, allowing party and raid members to teleport there.",
+      "portal_entry": 376298,
+      "location": {
+        "map": 0,
+        "x": -9458.0,
+        "y": 42.0,
+        "z": 55.5
+      },
+      "destination": {
+        "map": 1,
+        "x": 3155.52,
+        "y": -3526.2
+      },
+      "duration_ms": 60000,
+      "duration_tolerance_ms": 5000,
+      "check_expiry": false,
+      "cast_power": 2000,
+      "party_only": true,
+      "observe_source": "Literal-tooltip reproducing alert for 809937 Spell.dbc Description[enUS] copy-paste typo (ADR 0002): SpellName is 'Dreamway: Twilight Grove' and tooltip zone says 'in Duskwood', but sub-location text reads 'Bough Shadow' (map 1 Ashenvale 3155.52, -3526.2) instead of 'Twilight Grove' (map 0 Duskwood -10384.3, -421.588). Expecting literal 'Bough Shadow' coordinates alerts honestly because GO 376298 teleports grouped member to Duskwood Twilight Grove (map 0 -10384.3, -421.588). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20527; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 809938,
+      "name": "Dreamway: Seradane (runtime GO 376299 party-only Hinterlands teleport, 60 sec lifetime & despawn)",
+      "kind": "portal_teleport",
+      "variant": "portal_teleport",
+      "label_suffix": "portal_teleport",
+      "quote": "Creates a Dreamway to Bough Shadow in The Hinterlands, allowing party and raid members to teleport there. Lasts $d.",
+      "portal_entry": 376299,
+      "location": {
+        "map": 1,
+        "x": 1629.36,
+        "y": -4373.39,
+        "z": 31.2
+      },
+      "destination": {
+        "map": 0,
+        "x": 799.721,
+        "y": -3995.68
+      },
+      "duration_ms": 60000,
+      "duration_tolerance_ms": 5000,
+      "check_expiry": true,
+      "expiry_margin_ms": 3000,
+      "cast_power": 2000,
+      "party_only": true,
+      "observe_source": "Runtime behaviour proof for 809938 Dreamway: Seradane: Spell.dbc Effect[0] SPELL_EFFECT_TRANS_DOOR places GO 376299 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms = $d, Reagent 17021 x1). rev_20261107_04_primalist_dreamway_portals.sql:18,36 binds GO 376299 (partyOnly=1) to 804741 -> map 0 (799.721, -3995.68) (Seradane in The Hinterlands, game_tele 827). Starts on Kalimdor map 1 (1629.36, -4373.39, 31.2) matching #11514 scenario; verifies portal spawn (0->1), remaining_ms in [55000, 60000] ms (excluding +-10%), outsider refusal, grouped member arrival at Seradane in The Hinterlands (map 0) while caster stays on map 1, and portal despawn at 63000 ms. Paired with literal_bough_shadow_alert so DBC Description[enUS] copy-paste typo ('Bough Shadow in The Hinterlands') is not masked. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20526; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 809938,
+      "name": "Dreamway: Seradane (literal tooltip 'Bough Shadow' copy-paste typo reproducing alert)",
+      "kind": "portal_teleport",
+      "variant": "literal_bough_shadow_alert",
+      "label_suffix": "literal_bough_shadow_alert",
+      "quote": "Creates a Dreamway to Bough Shadow in The Hinterlands, allowing party and raid members to teleport there.",
+      "portal_entry": 376299,
+      "location": {
+        "map": 0,
+        "x": -9458.0,
+        "y": 42.0,
+        "z": 55.5
+      },
+      "destination": {
+        "map": 1,
+        "x": 3155.52,
+        "y": -3526.2
+      },
+      "duration_ms": 60000,
+      "duration_tolerance_ms": 5000,
+      "check_expiry": false,
+      "cast_power": 2000,
+      "party_only": true,
+      "observe_source": "Literal-tooltip reproducing alert for 809938 Spell.dbc Description[enUS] copy-paste typo (ADR 0002): SpellName is 'Dreamway: Seradane' and tooltip zone says 'in The Hinterlands', but sub-location text reads 'Bough Shadow' (map 1 Ashenvale 3155.52, -3526.2) instead of 'Seradane' (map 0 The Hinterlands 799.721, -3995.68). Expecting literal 'Bough Shadow' coordinates alerts honestly because GO 376299 teleports grouped member to The Hinterlands Seradane (map 0 799.721, -3995.68). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20526; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+    },
+    {
+      "spell": 681480,
+      "name": "Volcanic Blast (control: non-crit Physical hit does not trigger 681353)",
+      "kind": "metric_delta",
+      "variant": "non_crit_control",
+      "label_suffix": "non_crit_control",
+      "quote": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
+      "gate_spell": 681480,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681536,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms non-crit Stoneshard 681536 lands in both arms while triggering 0 Volcanic Blasts."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681353,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Non-crit negative control for 681480 Volcanic Blast Rank 2 (rev_1789379311228000700.sql:122 HitMask=2 CRIT, matching Rank 1 680451 non_crit_control): with Blessed Resilience 33143 preventing crits on dummy and 823764 on caster, Stoneshard 681536 (Rank 9, Physical school) lands in both arms (spell_damage_count 1 before -> 2 after) while 681353 stays 0 (100% deterministic even with Spell.dbc ProcChance=90). Fix-wave gate: if ProcChance=90 is patched to 100 (pending owner ruling per G-37 criterion 3), physical_crit_ratio (0.40), nature_crit_ratio (0.40), and nearby_splash MUST be added to primalist.json and primalist_clauses.json before closing clause 314. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 681480/680451/681353 (Primalist positive controls: 520745 Earthquake 16,964 ticks / 3,277 casts across 17 logs); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 6155, mind_of_ascension_talent.csv) list 680451/681480 as Volcanic Blast ranks 1-2; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     }
   ],
   "player_observations": [],
