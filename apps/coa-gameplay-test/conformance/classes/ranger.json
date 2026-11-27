@@ -2110,6 +2110,946 @@
       "cast_wait_ms": 5000,
       "expected_source": "707884 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue 42, EffectSpellClassMask[0] word 1 134217728 (Skullpiercer); Effect[1] aura 108, EffectMiscValue 45, EffectSpellClassMask[1] word 2 128 (Serrated Shot); BasePoints 29 + 1 = +30% ($s1). Non-critical hits of Serrated Shot 575836 at the dummy 10 yd away at +20000 ranged attack power (fixture, so the attack power term dominates the fixed part) without the passive (control) and with 707884 learned: expected mean ratio 1.3 (band 2 points).",
       "parts": 3
+    },
+    {
+      "spell": 803104,
+      "name": "Viper's Bite (generates 2 Advantage)",
+      "kind": "metric_delta",
+      "variant": "advantage",
+      "label_suffix": "advantage",
+      "quote": "Generates 2 Advantage",
+      "trigger_spell": 803104,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Viper's Bite 803104 'Generates 2 Advantage' (stacks of 804329, as Flank 582530). Spell.dbc 803104 carries no Stances field; its Effect[0] is aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL (amplitude 250 ms, 4 strikes of 803105 over DurationIndex 36, 1000 ms), so the stacks are read 1500 ms after the cast. 0 stacks before (no cast, the control), 2 after one real cast."
+    },
+    {
+      "spell": 801345,
+      "name": "Elude (cannot be used while in combat)",
+      "kind": "cast_condition",
+      "quote": "Cannot be used while in combat.",
+      "condition": "out_of_combat",
+      "blocked_result": 1,
+      "observe_source": "Elude 801345 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (0x10000000, Attributes 437584144; /srv/coa/server-data/dbc Spell.dbc), the attribute Moon Gaze 562723 carries. cast_condition out_of_combat casts 801345 while out of combat (combat == 0, cast_failure == 0), cancels it and waits the GCD, engages the dummy (combat == 1), and attempts 801345 expecting SPELL_FAILED_AFFECTING_COMBAT (1)."
+    },
+    {
+      "spell": 560531,
+      "name": "Guile of the Cutthroat (party/raid melee attack power +5%)",
+      "kind": "party_stat_ratio",
+      "variant": "party_ap",
+      "label_suffix": "party_ap",
+      "raid": true,
+      "quote": "Increases party and raid member's melee and ranged attack power by $s1%.",
+      "expected": 1.05,
+      "metric": "attack_power",
+      "radius_reason": "$s1 = 5 (560531 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 4 + DieSides 1 = 5, EffectRadiusIndex 287 = 100 yd; no distance token in the tooltip; Spell.dbc). A grouped raid ally outside the caster subgroup reads attack_power before and after a real learn of 560531 (the shape of Eternal Presence 560001 party_ap)."
+    },
+    {
+      "spell": 560531,
+      "name": "Guile of the Cutthroat (party/raid ranged attack power +5%)",
+      "kind": "party_stat_ratio",
+      "variant": "party_rap",
+      "label_suffix": "party_rap",
+      "raid": true,
+      "quote": "Increases party and raid member's melee and ranged attack power by $s1%.",
+      "expected": 1.05,
+      "metric": "ranged_attack_power",
+      "radius_reason": "$s1 = 5 (560531 Effect[1] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 167 SPELL_AURA_MOD_RANGED_ATTACK_POWER_PCT, BasePoints 4 + DieSides 1 = 5, EffectRadiusIndex 287 = 100 yd; no distance token in the tooltip; Spell.dbc). A grouped raid ally outside the caster subgroup reads ranged_attack_power before and after a real learn of 560531 (the shape of Eternal Presence 560001 party_rap)."
+    },
+    {
+      "spell": 560531,
+      "name": "Guile of the Cutthroat (group stack cap with Unleashed Rage)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 30802,
+      "partner_effect": 1,
+      "metric": "attack_power",
+      "fields": {},
+      "observe_source": "pending_db_world/rev_20260908_05_guardian_completion.sql spell_group 2000180 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 560531 with 560001 and 30802 Unleashed Rage (+4%, Effect[1] aura 166); 560531 Effect[0] is aura 166 +5%. Attack power is read baseline, after learning 560531 alone (+5%) and after also learning 30802: the combined reading stays at +5%, not +9% (the shape of Eternal Presence 560001 group_stack_cap)."
+    },
+    {
+      "spell": 560531,
+      "name": "Guile of the Cutthroat (damage dealt +3%)",
+      "kind": "hit_ratio",
+      "variant": "quick_shot",
+      "label_suffix": "quick_shot",
+      "quote": "In addition, increases your damage dealt by $s3%.",
+      "effect": 2,
+      "expected": 1.03,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          560531
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "560531 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, EffectMiscValue 127 (all schools), BasePoints 2 + 1 = 3 ($s3), caster target. Non-critical hits of Quick Shot 572732 (Physical, ranged weapon) at the dummy 10 yd away (outside the 5 yd minimum range) without the passive (control) and with 560531 learned: expected mean ratio 1.03 (stated +3%, band 2 points). Effect[0] and Effect[1] are the party area auras, not a damage effect; 560531 is learned onto the caster alone, so the caster is in no group and its own +5% attack power would also move Quick Shot's weapon part: see below. The weapon sum includes the normalized damage of the ranged attack power term (RAP 240/14*2.8 = 48 of 201); +5% ranged attack power adds 2.4 to 201.25, so the true expected ratio is 1.03 x 1.0119 = 1.042, inside the 2 point band of 1.03."
+    },
+    {
+      "spell": 680471,
+      "name": "Masterful Archery buff (Precision Shot +10% per stack)",
+      "kind": "hit_ratio",
+      "variant": "precision_shot",
+      "label_suffix": "precision_shot",
+      "quote": "Your next Precision Shot now deals $s2% increased damage for $d,",
+      "effect": 1,
+      "expected": 1.1,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            680471,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "parts": 4,
+      "expected_source": "680471 (its Description[enUS] carries the clause; 680469 reaches it through 573450, which 680469 triggers every 2000 ms in Elude, DurationIndex 1, StackAmount 5) Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 9 + 1 = +10% ($s2) per stack. Non-critical hits of Precision Shot 572113 at the dummy 15 yd away without the aura (control) and with one stack of 680471 set on the caster as a precondition fixture (the subject is the damage increase, not the stack grant): expected mean ratio 1.10 (band 2 points). One stack only, so the per-stack amount is read."
+    },
+    {
+      "spell": 705050,
+      "name": "Serrations (+5% damage against a bleeding target)",
+      "kind": "hit_ratio",
+      "variant": "bleeding",
+      "label_suffix": "bleeding",
+      "quote": "Increases your damage against bleeding or",
+      "effect": 0,
+      "expected": 1.05,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "target_auras": [
+        [
+          504291,
+          1
+        ]
+      ],
+      "control": {},
+      "treatment": {
+        "learn": [
+          705050
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "705050 Effect[0] aura 303 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE (converted from the copied class-script record by ApplyRangerSerrationsContract, AscensionClassMechanics.cpp:612-631), BasePoints 4 + 1 = +5% ($s1). Precondition fixture on the dummy in both arms: AURA_STATE_BLEEDING (Mortal Wounds 504291, Mechanic 15 MECHANIC_BLEED). Non-critical hits of Quick Shot 572732 at the dummy 10 yd away without the passive (control) and with 705050 learned: expected mean ratio 1.05 (stated +5%, band max(5%, 2 points))."
+    },
+    {
+      "spell": 707850,
+      "name": "Serrations (+10% damage against a bleeding target)",
+      "kind": "hit_ratio",
+      "variant": "bleeding",
+      "label_suffix": "bleeding",
+      "quote": "Increases your damage against bleeding or",
+      "effect": 0,
+      "expected": 1.1,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "target_auras": [
+        [
+          504291,
+          1
+        ]
+      ],
+      "control": {},
+      "treatment": {
+        "learn": [
+          707850
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "707850 Effect[0] aura 303 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE (converted from the copied class-script record by ApplyRangerSerrationsContract, AscensionClassMechanics.cpp:612-631), BasePoints 9 + 1 = +10% ($s1). Precondition fixture on the dummy in both arms: AURA_STATE_BLEEDING (Mortal Wounds 504291, Mechanic 15 MECHANIC_BLEED). Non-critical hits of Quick Shot 572732 at the dummy 10 yd away without the passive (control) and with 707850 learned: expected mean ratio 1.1 (stated +10%, band max(5%, 2 points))."
+    },
+    {
+      "spell": 802039,
+      "name": "Skirmish (lasts 4 sec with one stack of Advantage)",
+      "kind": "cast_applies_aura",
+      "variant": "stack_duration",
+      "label_suffix": "stack_duration",
+      "quote": "Lasts $/1000;804329s2 sec for each stack of",
+      "expected_ms": 4000,
+      "applied_aura": 802039,
+      "target": "caster",
+      "caster_auras": [
+        804329
+      ],
+      "observe_source": "$/1000;804329s2 = 4 (804329 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 SPELLMOD_DURATION, BasePoints 3999 + 1 = +4000 ms per stack). Skirmish 802039 has no DurationIndex (0); one stack of Advantage 804329 is set on the caster as a precondition fixture and the self buff lasts 4000 ms; the expiry pair times it from the cast.",
+      "cast_spell": 802039,
+      "cast_target": "caster"
+    },
+    {
+      "spell": 680276,
+      "name": "Dirty Blades (lasts 8 sec with one stack of Advantage)",
+      "kind": "cast_applies_aura",
+      "variant": "stack_duration",
+      "label_suffix": "stack_duration",
+      "quote": "Duration increased by $/1000;804329s2 sec for each stack of",
+      "expected_ms": 8000,
+      "applied_aura": 680276,
+      "target": "caster",
+      "caster_auras": [
+        804329
+      ],
+      "observe_source": "$/1000;804329s2 = 4 (804329 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 SPELLMOD_DURATION, BasePoints 3999 + 1 = +4000 ms per stack). Dirty Blades 680276 has DurationIndex 35 (4000 ms). One stack of Advantage 804329 is set on the caster as a precondition fixture; the buff lasts 4000 + 4000 = 8000 ms; the expiry pair times it from the cast.",
+      "cast_spell": 680276,
+      "cast_target": "caster"
+    },
+    {
+      "spell": 572178,
+      "name": "Uncover Weakness (armor reduction lasts 10 sec with one stack of Advantage)",
+      "kind": "cast_applies_aura",
+      "variant": "stack_duration",
+      "label_suffix": "stack_duration",
+      "quote": "Duration increased by $/1000;801700s3 sec per stack of",
+      "expected_ms": 10000,
+      "applied_aura": 572178,
+      "target": "dummy",
+      "caster_auras": [
+        804329
+      ],
+      "observe_source": "$/1000;801700s3 = 5 (801700 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 SPELLMOD_DURATION, BasePoints 4999 + 1 = +5000 ms per stack, StackAmount 5). Uncover Weakness 572178 has DurationIndex 28 (5000 ms). One stack of Advantage 804329 is set on the caster as a precondition fixture; the armor reduction lasts 5000 + 5000 = 10000 ms; the expiry pair times it from the cast.",
+      "dummy_distance": 10,
+      "read_after_ms": 250,
+      "cast_spell": 572178,
+      "cast_target": "dummy"
+    },
+    {
+      "spell": 525048,
+      "name": "One Shot, One Kill (Deadshot +75%)",
+      "kind": "hit_ratio",
+      "variant": "deadshot",
+      "label_suffix": "deadshot",
+      "quote": "Increases the damage of",
+      "effect": 0,
+      "expected": 1.75,
+      "observe_spell": 573246,
+      "cast_power": 100,
+      "control": {
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "learn": [
+          525048
+        ],
+        "target_health_pct": 15
+      },
+      "critical": false,
+      "trials": 50,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "525048 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 74 + 1 = +75% ($s1). Non-critical hits of Deadshot 573246 (TargetAuraState 2, castable only on a target below 20% health) at the dummy held at 15% health, 10 yd away, without the passive (control) and with 525048 learned: expected mean ratio 1.75 (stated +75%, band 5% of the value)."
+    },
+    {
+      "spell": 800262,
+      "name": "Hunting Quiver (+20% damage against a Beast, Bloodmyst Hatchling 17525)",
+      "kind": "hit_ratio",
+      "variant": "beast_damage",
+      "label_suffix": "beast_damage",
+      "quote": "Increases your damage against Beasts and Dragonkin by",
+      "effect": 0,
+      "expected": 1.2,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          800262
+        ],
+        "casts": [
+          {
+            "spell": 800262,
+            "target": "caster"
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "800262 Effect[0] aura 168 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS, MiscValue 3 (creature type mask: Beast 1 | Dragonkin 2), BasePoints 19 + 1 = +20% ($s1). Non-critical hits of Quick Shot 572732 at the creature 10 yd away without the quiver (control) and after a real cast of Hunting Quiver 800262 on the caster (learned first): expected mean ratio 1.20 (stated +20%, band 2 points).",
+      "target_entry": 17525,
+      "parts": 4
+    },
+    {
+      "spell": 800262,
+      "name": "Hunting Quiver (+20% damage against a Dragonkin, Small Black Dragon Whelp 149)",
+      "kind": "hit_ratio",
+      "variant": "dragonkin_damage",
+      "label_suffix": "dragonkin_damage",
+      "quote": "Increases your damage against Beasts and Dragonkin by",
+      "effect": 0,
+      "expected": 1.2,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          800262
+        ],
+        "casts": [
+          {
+            "spell": 800262,
+            "target": "caster"
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "800262 Effect[0] aura 168 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS, MiscValue 3 (creature type mask: Beast 1 | Dragonkin 2), BasePoints 19 + 1 = +20% ($s1). Non-critical hits of Quick Shot 572732 at the creature 10 yd away without the quiver (control) and after a real cast of Hunting Quiver 800262 on the caster (learned first): expected mean ratio 1.20 (stated +20%, band 2 points).",
+      "target_entry": 149,
+      "parts": 4
+    },
+    {
+      "spell": 800262,
+      "name": "Hunting Quiver (no bonus against a Humanoid, Kobold Vermin 6)",
+      "kind": "hit_ratio",
+      "variant": "humanoid_control",
+      "label_suffix": "humanoid_control",
+      "quote": "Increases your damage against Beasts and Dragonkin by",
+      "effect": 0,
+      "expected": 1.0,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          800262
+        ],
+        "casts": [
+          {
+            "spell": 800262,
+            "target": "caster"
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "800262 Effect[0] aura 168 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS, MiscValue 3 (creature type mask: Beast 1 | Dragonkin 2), BasePoints 19 + 1 = +20% ($s1). Non-critical hits of Quick Shot 572732 at the creature 10 yd away without the quiver (control) and after a real cast of Hunting Quiver 800262 on the caster (learned first): Humanoid is outside the mask: the control creature must read ratio 1.00 (band 2 points), so the +20% is the creature-type condition and not the quiver's general effect.",
+      "target_entry": 6,
+      "parts": 4
+    },
+    {
+      "spell": 801069,
+      "name": "Skirmisher's Quiver (+10% Physical damage)",
+      "kind": "hit_ratio",
+      "variant": "physical_damage",
+      "label_suffix": "physical_damage",
+      "quote": "Increases your Physical damage and your critical damage by",
+      "effect": 0,
+      "expected": 1.1,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          801069
+        ],
+        "casts": [
+          {
+            "spell": 801069,
+            "target": "caster"
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "801069 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 1 (Physical), BasePoints 9 + 1 = +10% ($s2 in the clause shows the value shared by effects 0 and 1). Non-critical hits of Quick Shot 572732 (Physical) at the dummy 10 yd away without the quiver (control) and after a real cast of Skirmisher's Quiver 801069 on the caster: expected mean ratio 1.10 (band 2 points).",
+      "parts": 4
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (armor +309 on an ally)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "Increase the friendly target's armor by",
+      "trigger_spell": 523493,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 309,
+      "expected_gain": 309,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523493 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. The ally's armor gains 285 from the aura plus 2 per Agility point (Player::UpdateArmor adds GetStat(STAT_AGILITY) * 2, StatSystem.cpp:394) on the +12 Agility of effect 1: 285 + 24 = 309."
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (Strength +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_0",
+      "label_suffix": "stat_0",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523493,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523493 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (Agility +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_1",
+      "label_suffix": "stat_1",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523493,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523493 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (Stamina +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_2",
+      "label_suffix": "stat_2",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523493,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523493 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (Intellect +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_3",
+      "label_suffix": "stat_3",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523493,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523493 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (Spirit +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_4",
+      "label_suffix": "stat_4",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523493,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523493 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (lasts 30 min)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "expected_ms": 1800000,
+      "applied_aura": 523493,
+      "target": "ally",
+      "observe_source": "$d = SpellDuration.dbc index 30 = 1800000 ms (523493 DurationIndex 30). A real cast at the grouped ally; the expiry pair runs on the accelerated clock (an end up to one hour is allowed).",
+      "cast_spell": 523493,
+      "cast_target": "ally"
+    },
+    {
+      "spell": 523513,
+      "name": "Greater Footpad's Adaptation (armor +309 on an ally)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "Increases nearby party and raid member's armor by",
+      "trigger_spell": 523513,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 309,
+      "expected_gain": 309,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523513 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. The ally's armor gains 285 from the aura plus 2 per Agility point (Player::UpdateArmor adds GetStat(STAT_AGILITY) * 2, StatSystem.cpp:394) on the +12 Agility of effect 1: 285 + 24 = 309."
+    },
+    {
+      "spell": 523513,
+      "name": "Greater Footpad's Adaptation (Strength +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_0",
+      "label_suffix": "stat_0",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523513,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523513 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523513,
+      "name": "Greater Footpad's Adaptation (Agility +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_1",
+      "label_suffix": "stat_1",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523513,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523513 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523513,
+      "name": "Greater Footpad's Adaptation (Stamina +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_2",
+      "label_suffix": "stat_2",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523513,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523513 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523513,
+      "name": "Greater Footpad's Adaptation (Intellect +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_3",
+      "label_suffix": "stat_3",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523513,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523513 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523513,
+      "name": "Greater Footpad's Adaptation (Spirit +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_4",
+      "label_suffix": "stat_4",
+      "quote": "and all primary attributes by $s2",
+      "trigger_spell": 523513,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "523513 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary attributes), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms). A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast."
+    },
+    {
+      "spell": 523513,
+      "name": "Greater Footpad's Adaptation (lasts 30 min)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "expected_ms": 1800000,
+      "applied_aura": 523513,
+      "target": "ally",
+      "observe_source": "$d = SpellDuration.dbc index 30 = 1800000 ms (523513 DurationIndex 30). A real cast at the grouped ally; the expiry pair runs on the accelerated clock (an end up to one hour is allowed).",
+      "cast_spell": 523513,
+      "cast_target": "ally"
+    },
+    {
+      "spell": 301066,
+      "name": "Nimble (ranged haste rating at Agility 130)",
+      "kind": "metric_delta",
+      "variant": "haste_base",
+      "label_suffix": "haste_base",
+      "quote": "Increases your ranged haste by $s1% of your Agility.",
+      "trigger_spell": 60229,
+      "gate_spell": 301066,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 18
+      },
+      "before_expected": 0,
+      "expected": 26,
+      "expected_gain": 26,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 20 (301066 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 262144 = 1 << 18 CR_HASTE_RANGED, BasePoints 19 + 1 = 20% of the stat). The ranged haste rating (rating 18) is read before and after a real learn of 301066, with the trigger 60229 cast first (Greatness 60229: Strength +300, no Agility change), so the Agility is 130: 20% of 130 = 26."
+    },
+    {
+      "spell": 301066,
+      "name": "Nimble (ranged haste rating at Agility 430)",
+      "kind": "metric_delta",
+      "variant": "haste_agility",
+      "label_suffix": "haste_agility",
+      "quote": "Increases your ranged haste by $s1% of your Agility.",
+      "trigger_spell": 60233,
+      "gate_spell": 301066,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 18
+      },
+      "before_expected": 0,
+      "expected": 86,
+      "expected_gain": 86,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 20 (301066 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 262144 = 1 << 18 CR_HASTE_RANGED, BasePoints 19 + 1 = 20% of the stat). The ranged haste rating (rating 18) is read before and after a real learn of 301066, with the trigger 60233 cast first (Greatness 60233: Agility +300 (Effect[0] aura 29 MOD_STAT, MiscValue 1)), so the Agility is 430: 20% of 430 = 86."
+    },
+    {
+      "spell": 501732,
+      "name": "Wild Strike (generates 2 Advantage with Ravager 500024)",
+      "kind": "metric_delta",
+      "variant": "advantage_condition",
+      "label_suffix": "advantage_condition",
+      "quote": "Generates $?s500024[2][1] Advantage",
+      "trigger_spell": 501732,
+      "gate_spell": 500024,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Wild Strike 501732 tooltip 'Generates $?s500024[2][1] Advantage': 2 when the caster knows 500024 (Ravager, SPELL_AURA_DUMMY) and 1 otherwise; HandleRangerAdvantageCast adds 2 with 92116 or 500024 and 1 without (AscensionClassMechanics.cpp:866). The metric is cumulative over the two casts of the entry: stacks of Advantage 804329 read after a first Wild Strike (1, no passive, the control) and after a second Wild Strike following a real learn of 500024 alone: 1 + 2 = 3."
+    },
+    {
+      "spell": 801345,
+      "name": "Elude (movement speed -20% while stealthed)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "Reducing your movement speed by $524886s3% while stealthed.",
+      "trigger_spell": 801345,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0.8,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$524886s3 = 20 (Elude SLS2 524886 Effect[2] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -21 + 1 = -20%), the penalty the class code applies with a real cast of Elude (SPELL_RANGER_ELUDE_SPEED_PENALTY, AscensionClassMechanics.cpp:161) unless Forest Dweller 524864 is known, which the reference does not know ($?s524864[][...]). The caster's run speed rate is read before the cast (no cast, the control, 1.0) and after one real cast of Elude 801345: 0.8 (1 x 0.8)."
+    },
+    {
+      "spell": 706284,
+      "name": "Pathfinder (Adrenaline Rush cooldown -90% while Elude is active)",
+      "kind": "cost_gate",
+      "variant": "adrenaline_rush",
+      "label_suffix": "adrenaline_rush",
+      "quote": "now incurs a $s1% reduced cooldown when used while",
+      "gated_spell": 520578,
+      "resource": "cooldown",
+      "reduction": 81000,
+      "margin_ms": 900,
+      "target": "caster",
+      "setup_casts": [
+        [
+          801345,
+          "caster"
+        ]
+      ],
+      "observe_source": "$s1 = 90 (706284 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 3 (SPELLMOD_EFFECT1 slot per the tooltip token; Spell.dbc), BasePoints -91 + 1 = -90). Adrenaline Rush 520578 has RecoveryTime 90000 ms; 90% of it is 81000 ms, so the cooldown while Elude 801345 is active goes from 90000 to 9000 ms; Elude is cast for real in every arm before Adrenaline Rush (setup_casts); margin 900 ms is 10% of the 9000 ms left."
+    },
+    {
+      "spell": 806957,
+      "name": "Knuckleduster (periodic damage generates 5 Focus)",
+      "kind": "metric_delta",
+      "variant": "tick_focus",
+      "label_suffix": "tick_focus",
+      "quote": "Periodic damage dealt now generates $525081s1 Focus.",
+      "trigger_spell": 575836,
+      "gate_spell": 806957,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        50,
+        50
+      ],
+      "before_expected": 25,
+      "expected": 35,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "$525081s1 = 5 (Energize +5 Focus 525081 Effect[0] SPELL_EFFECT_ENERGIZE, MiscValue 2 Focus, BasePoints 4 + 1 = 5), triggered by 806957 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on periodic damage dealt. The caster Focus (regeneration off) is set to 50 before each phase; Serrated Shot 575836 (ManaCost 25 Focus, aura 3 periodic damage, SPELL_ATTR5_EXTRA_INITIAL_PERIOD: a tick at the cast instant and one at 3000 ms of its 4000 ms) is cast for real at the dummy 10 yd away: 25 left without 806957 (the control, the cost only), 35 after a real learn of 806957 (two ticks, +5 each) read at 3500 ms."
+    },
+    {
+      "spell": 92116,
+      "name": "Ravager (Quick Shot accepted point-blank)",
+      "kind": "metric_delta",
+      "variant": "min_range",
+      "label_suffix": "min_range",
+      "quote": "Removes the minimum range of your ranged abilities.",
+      "trigger_spell": 572732,
+      "gate_spell": 92116,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572732
+      },
+      "before_expected": 128,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "Quick Shot 572732 has RangeIndex with a 5 yd minimum (the hit scenario reads 93 x SPELL_FAILED_TOO_CLOSE (128) at melee distance, c0b). The dummy stands 3 yd away: before 92116 is learned the cast fails with 128 SPELL_FAILED_TOO_CLOSE (the control), after a real learn of Ravager 92116 it is accepted (0). The class code converts Ravager's removal of the minimum range (AscensionClassMechanics.cpp:560-600)."
+    },
+    {
+      "spell": 803871,
+      "name": "Assassin (Instinct attack power +25%)",
+      "kind": "effectiveness_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Increases the effectiveness of",
+      "trigger_spell": 801434,
+      "gate_spell": 803871,
+      "target": "caster",
+      "expire_ms": 16000,
+      "wait_ms": 1000,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 343,
+      "expected": 356,
+      "expected_gain": 13,
+      "tolerance": 1,
+      "observe_source": "AP after a real Instinct: 291 + 40% of Agility 130 (52) = 343 without Assassin; Instinct's modifier +25% (803871 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 24 + 1 = +25) raises 40% to 50%, so +65 = 356. Control: the first Instinct before 803871 is learned; the first aura ends (DurationIndex 8) and a second real cast follows the learn."
+    },
+    {
+      "spell": 704317,
+      "name": "Boots of Elvenkind (movement slowing effects last 20% less)",
+      "kind": "duration_ratio",
+      "quote": "reduces the duration of movement slowing effects on you by $s1%.",
+      "expected_ratio": 0.8,
+      "vehicle_spell": 116,
+      "striker_entry": 36,
+      "observe_source": "$s1 = 20 (704317 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, MiscValue 11 (MECHANIC_SNARE), BasePoints -21 + 1 = -20%). Frostbolt 116 (a Frost snare, aura 33 SPELL_AURA_MOD_DECREASE_SPEED with its chill duration; a spell that cannot miss as a melee Hamstring 1715 can, whose retry skewed run 1 of prove-08: 14494 -> 10988 ms against 11494 in run 2) is cast by the striker 36 at the caster, as the vehicle of the Plagueland Survivalist 681169 duration_ratio entry: the aura lasts its DBC duration without 704317 and 80% of it after a real learn (ratio 0.8)."
+    },
+    {
+      "spell": 800093,
+      "name": "Skewer (generates 1 Advantage)",
+      "kind": "metric_delta",
+      "variant": "advantage",
+      "label_suffix": "advantage",
+      "quote": "Generates 1 Advantage",
+      "trigger_spell": 800093,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Skewer 800093 'Generates 1 Advantage' (stacks of 804329). It needs a spear (EquippedItemSubClassMask 64, Polearm): the class file's spell_weapon_sets entry 800093 equips the Polearm set. RangeIndex 1 (melee). 0 stacks before (no cast, the control), 1 after one real cast."
+    },
+    {
+      "spell": 800093,
+      "name": "Skewer (marks for 10 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "mark",
+      "label_suffix": "mark",
+      "quote": "and marking them for $800095d.",
+      "expected_ms": 10000,
+      "applied_aura": 800095,
+      "target": "dummy",
+      "cast_spell": 800093,
+      "cast_target": "dummy",
+      "observe_source": "$800095d = SpellDuration.dbc index 1 = 10000 ms (Skewer 800095, Effect[0] aura 4 SPELL_AURA_DUMMY, applied through Skewer 800093 Effect[1] 64 SPELL_EFFECT_TRIGGER_SPELL on the enemies in front). The Polearm set is equipped (spell_weapon_sets 800093); a real cast at the dummy; the expiry pair times the mark from the cast."
     }
   ],
   "player_observations": [],
