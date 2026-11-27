@@ -20,11 +20,6 @@ SPELLS = {
 }
 
 
-def half_range(item):
-    low, high = WEAPON_DAMAGE[item]
-    return (high - low) / 2
-
-
 def interval(value, relative_error, dof):
     half = student_t_quantile(TWO_SIDED_99, dof) * value * relative_error if relative_error else 0.0
     return value, value - half, value + half
@@ -70,23 +65,30 @@ def check(directory, mode):
     for arm, values in found.items():
         if len(values) < MINIMUM_SAMPLES:
             raise ValueError(f'{arm}: {len(values)} samples, fewer than {MINIMUM_SAMPLES}')
-    scale = {arm: reads[f'{arm} probe melee_spell_damage_done {spell}'] / PROBE_BASE
+    probe = 'melee_spell_damage_done_scripted' if mode == 'assault' else 'melee_spell_damage_done'
+    scale = {arm: reads[f'{arm} probe {probe} {spell}'] / PROBE_BASE
              * reads[f'{arm} probe armor_reduced_damage {spell}'] / PROBE_BASE for arm in ARMS}
     print(f'{mode} {spell}: ' + ', '.join(f'{arm} n={len(v)} mean={fmean(v):.2f} k={scale[arm]:.4f}'
                                           for arm, v in found.items()))
     if mode == 'assault':
         school = {arm: config['school_mean'] + config['attack_power_coefficient'] * reads[f'{arm} attack_power']
                   for arm in ARMS}
-        weapon = {arm: reads[f'{arm} weapon_damage_min 0'] + half_range(EQUIPMENT[arm][0]) for arm in ARMS}
+        weapon = {arm: (reads[f'{arm} weapon_damage_min 0'] + reads[f'{arm} weapon_damage_max 0']) / 2
+                  for arm in ARMS}
+        print('weapon damage ' + ', '.join(
+            f'{arm} main {reads[f"{arm} weapon_damage_min 0"]:.3f}-{reads[f"{arm} weapon_damage_max 0"]:.3f} '
+            f'off {reads[f"{arm} weapon_damage_min 1"]:.3f}-{reads[f"{arm} weapon_damage_max 1"]:.3f}'
+            for arm in ARMS))
 
         def factor(arm):
             term = arm_term(found[arm], school[arm], scale[arm])
             return (term[0] / weapon[arm], term[1] / weapon[arm], term[2])
 
-        polearm = factor('pol')
-        judge('Polearm factor (control)', interval(polearm[0], polearm[1] / polearm[0], polearm[2] - 1),
-              NO_BONUS, None)
-        judge('Daggers/Polearm factor ratio', ratio_interval(factor('dag'), polearm), config['factor'])
+        for arm, name in (('pol', 'Polearm'), ('ss', 'Sword+Sword')):
+            control = factor(arm)
+            judge(f'{name} factor (control)', interval(control[0], control[1] / control[0], control[2] - 1),
+                  NO_BONUS, None)
+        judge('Daggers/Polearm factor ratio', ratio_interval(factor('dag'), factor('pol')), config['factor'])
         judge('Mixed/Sword+Sword factor ratio', ratio_interval(arm_term(found['mix'], school['mix'], scale['mix']),
                                                                arm_term(found['ss'], school['ss'], scale['ss'])),
               config['factor'])

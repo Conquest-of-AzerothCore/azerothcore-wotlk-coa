@@ -48,9 +48,17 @@ answers Q-r2-1 the script is registered but bound to no spell, and the worldserv
 
 - Assault deals 175% weapon damage with a dagger in either hand. Regression
   `scenarios/ranger-assault-dagger-either-hand.json`, judged by `check_ranger_dagger_factor.py assault` (M-r2-8):
-  Daggers, Polearm (control), Mixed and Sword + Sword (sword `886` in both hands, control). The Polearm factor sits
-  in the band around 1.0, the Daggers/Polearm factor ratio and the Mixed/Sword + Sword factor ratio in the band
-  around 1.75 with the interval excluding 1.0.
+  Daggers, Polearm (control), Mixed and Sword + Sword (sword `886` in both hands, control). The Polearm and Sword +
+  Sword factors sit in the band around 1.0, the Daggers/Polearm factor ratio and the Mixed/Sword + Sword factor ratio
+  in the band around 1.75 with the interval excluding 1.0.
+- The sword `886` carries PvE Power +48 (equip spell `101648`), and the dagger `2534`, the polearm `15811` and the bow
+  `3027` carry none. PvE Power raises damage against creatures by 5 basis points per point
+  (`AscensionPvePowerPolicy.h`, `PvePower::Damage` through `UnitScript::ModifySpellDamageTaken`, which
+  `Unit::CalculateSpellDamageTaken` runs), so +2.4% with one sword (Mixed) and +4.8% with two (Sword + Sword). The
+  unscripted melee probe misses it: with it, Sword + Sword read factor 1.43 and Mixed 1.19 before the fix, an
+  off-hand effect that was the PvE Power of the second sword (M-r4-3). The checker's k therefore uses
+  `melee_spell_damage_done_scripted`, which runs that hook, and W is read as the main hand's (minimum + maximum) / 2;
+  both hands' minimum and maximum are read in every arm.
 - Assault's Effect[0] is `SPELL_EFFECT_SCHOOL_DAMAGE`: its damage S = Effect[0] mean 179 (BasePoints 169, level term
   2, roll mean 8) + attack power x 1 (`spell_bonus_data` 803108) adds to the weapon part and is not scaled by Effect[2].
   The Mixed/Sword + Sword hit ratio is therefore (S + 1.75 W) / (S + W), not 1.75 as M-r2-8 states. The checker
