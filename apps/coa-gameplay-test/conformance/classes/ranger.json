@@ -10292,6 +10292,370 @@
         ]
       },
       "observe_source": "Owner ruling Q-rg-7 real_poison (2026-11-27): the poisoned half of 707850 is Effect[1] of the record, aura 112 MiscValue 20007 MiscValueB 32 (AURA_STATE_ASCENSION_POISONED) with EffectSpellClassMask (0, 134217728, 0), converted to aura 303 by ApplyRangerSerrationsContract (AscensionClassMechanics.cpp:612-631) and gated by IsAffectedOnSpell (Unit.cpp:9431-9437): the mask is the SpellFamilyFlags[1] of Skullpiercer (501715-501723, 802036), the same mask as Hunting Tactics 300897; Quick Shot 572732 (SpellFamilyFlags 0, 1, 0) carries none. prove-02 read Quick Shot against a real poison at 1.0004 and 0.9988 (+5%) and 1.0025 and 0.99857 (+10%): no bonus, 648 hits per arm. Observed spell here: Skullpiercer 501721 (the Hunting Tactics vehicle), non-critical hits 15 yd away without the passive (control) and with 707850 learned: no poison on the dummy: expected mean ratio 1.0, so the bonus of the poisoned entry comes from the Poisoned state."
+    },
+    {
+      "spell": 806448,
+      "name": "Woodland Arrow (damage grows with Advantage: 2 stacks against 1)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "advantage_damage",
+      "label_suffix": "advantage_damage",
+      "quote": "Damage and cooldown reduction increased for each stack of Advantage.",
+      "expected": 1.2308,
+      "observe_spell": 806448,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            2
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 74,
+      "parts": 5,
+      "expected_source": "Advantage 804329 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 29 + 1 = +30% per stack, EffectSpellClassMask word 2 8192 = the SpellFamilyFlags[2] of Woodland Arrow 806448 (StackAmount 5, Spell.dbc); the pct modifier scales with the stacks. The cast requires at least one stack (the control cannot cast at 0), so the control carries 1 stack (+30%) and the treatment 2 stacks (+60%): a non-critical Woodland Arrow reads x1.6/1.3 = 1.2308 (tool8 notes, behaviours.py required-aura step keeps the entry stacks, ADR 1346). The armor and the class aura 887009 cancel alike. Focus is set to 100 before each cast."
+    },
+    {
+      "spell": 520834,
+      "name": "Scavenger (Snapseed cooldown -5 sec)",
+      "kind": "cost_gate",
+      "variant": "snapseed",
+      "label_suffix": "snapseed",
+      "quote": "Increases the duration of Battle Screech and reduces the cooldown of Snapseed by $/1000;s1 sec.",
+      "gated_spell": 804027,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "rooted_dummy": true,
+      "dummy_distance": 4,
+      "observe_source": "520834 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 11 SPELLMOD_COOLDOWN, EffectBasePoints[1] -5001 + 1 = -5000 ms ($/1000;s1 = 5), EffectSpellClassMask[1] word 1 16 = SpellFamilyFlags[1] 16 of Snapseed 804027 (RecoveryTime 20000, Spell.dbc), which goes from 20000 ms to 15000 ms. The dummy is rooted so the knockback of Snapseed (807167) leaves it in range (ADR 1331); margin 500 ms is 10% of the 5000 ms cut."
+    },
+    {
+      "spell": 520834,
+      "name": "Scavenger (Battle Screech lasts 20 sec: held to 18.3 s, gone by 21.7 s)",
+      "kind": "metric_delta",
+      "variant": "screech_duration",
+      "label_suffix": "screech_duration",
+      "quote": "Increases the duration of Battle Screech and reduces the cooldown of Snapseed by $/1000;s1 sec.",
+      "trigger_spell": 706399,
+      "gate_spell": 520834,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 706399
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 19000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          18250,
+          19750
+        ],
+        "expired": [
+          20250,
+          21750
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "520834 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 1 SPELLMOD_DURATION, EffectBasePoints[0] 4999 + 1 = +5000 ms ($/1000;s1 = 5), EffectSpellClassMask[0] word 2 8 = SpellFamilyFlags[2] 8 of Battle Screech 706399 (DurationIndex 8 = 15000 ms): 20000 ms with the passive. One real cast with the passive learned at the start: the aura 706399 is present on the caster when read 18250..19750 ms after the cast (game time) and gone at 20250..21750 ms, so the duration lies in the band, excluding 10% off on both sides. Control: nothing cast in the before phase (same shape as the Battle Screech ally_held entry)."
+    },
+    {
+      "spell": 560339,
+      "name": "Sly (Elude cooldown -10% per Advantage stack: 3 stacks, 10 s to 7 s)",
+      "kind": "cost_gate",
+      "variant": "elude_advantage",
+      "label_suffix": "elude_advantage",
+      "quote": "Your Woodland Adept and Elude now triggers a $s1% reduced cooldown for each stack of Advantage active when cast.",
+      "gated_spell": 801345,
+      "resource": "cooldown",
+      "reduction": 3000,
+      "margin_ms": 300,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 801345,
+          "auras": [
+            804329
+          ],
+          "stacks": 3,
+          "reason": "Advantage 804329 is held at 3 stacks on the caster before every Elude cast: the cooldown cut of Sly scales with the stacks active when the spell is cast (companion 802612 Effect[1] aura 108 cooldown modifier, mask word 2 16384 = Elude 801345 and Woodland Adept 570015)"
+        }
+      ],
+      "observe_source": "560339 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 12 SPELLMOD_EFFECT2, EffectBasePoints[0] -11 + 1 = -10 ($s1), EffectSpellClassMask[0] word 0 2147483648 = SpellFamilyFlags[0] of the Advantage companion 802612 (Skullpiercer Focus Regen Advantage Hidden, StackAmount 5), whose Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 11 SPELLMOD_COOLDOWN carries mask word 2 16384 = SpellFamilyFlags[2] 16384 of Elude 801345 (RecoveryTime 10000) and Woodland Adept 570015 (180000); AscensionRangerSecondary.cpp keeps the companion stacks equal to the Advantage stacks. Three stacks cut 30%: Elude 10000 ms to 7000 ms. Elude carries SPELL_ATTR0_COOLDOWN_ON_EVENT with a self aura, so the cost_gate cancels it after each priming cast (ADR 1349); margin 300 ms is 10% of the 3000 ms cut."
+    },
+    {
+      "spell": 560339,
+      "name": "Sly (Woodland Adept cooldown -10% per Advantage stack: 3 stacks, 180 s to 126 s)",
+      "kind": "cost_gate",
+      "variant": "adept_advantage",
+      "label_suffix": "adept_advantage",
+      "quote": "Your Woodland Adept and Elude now triggers a $s1% reduced cooldown for each stack of Advantage active when cast.",
+      "gated_spell": 570015,
+      "resource": "cooldown",
+      "reduction": 54000,
+      "margin_ms": 5400,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 570015,
+          "auras": [
+            804329
+          ],
+          "stacks": 3,
+          "reason": "Advantage 804329 is held at 3 stacks on the caster before every Woodland Adept cast: the cut scales with the stacks active when the spell is cast"
+        }
+      ],
+      "observe_source": "Same modifier as the Elude entry: companion 802612 Effect[1] cooldown modifier with mask word 2 16384 also matches Woodland Adept 570015 (RecoveryTime 180000, Effect[2] triggers Elude); three stacks cut 30%: 180000 ms to 126000 ms; margin 5400 ms is 10% of the 54000 ms cut."
+    },
+    {
+      "spell": 561395,
+      "name": "Falcon Scout (the tracking and detection aura lasts 60 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Summon a falcon and see through its eyes for $d, allowing you to see stealthed and invisible enemies and to track humanoids for the duration.",
+      "expected_ms": 60000,
+      "applied_aura": 561395,
+      "target": "caster",
+      "cast_spell": 561395,
+      "cast_target": "caster",
+      "observe_source": "Falcon Scout 561395 DurationIndex 3 = 60000 ms ($d, SpellDuration.dbc); Effect[1] aura 44 SPELL_AURA_TRACK_CREATURES (MiscValue 7, humanoids) and Effect[2] aura 17 SPELL_AURA_MOD_STEALTH_DETECT (BasePoints 999 + 1) apply to the caster. One real cast at the caster; the aura 561395 on the caster ends 60000 ms after the cast (the expiry pair: present just before, absent just after)."
+    },
+    {
+      "spell": 561395,
+      "name": "Falcon Scout (summons a falcon)",
+      "kind": "metric_delta",
+      "variant": "falcon",
+      "label_suffix": "falcon",
+      "quote": "Summon a falcon and see through its eyes for $d, allowing you to see stealthed and invisible enemies and to track humanoids for the duration.",
+      "trigger_spell": 561395,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 503001
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Falcon Scout 561395 Effect[0] 28 SPELL_EFFECT_SUMMON of creature 503001 (MiscValue), MiscValueB 1301, ImplicitTargetA 32 DEST_CASTER_SUMMON. The caster owns no creature 503001 before the cast (control, nothing cast) and one after one real cast."
+    },
+    {
+      "spell": 704317,
+      "name": "Boots of Elvenkind (window: snare still held past its reduced end less 10%)",
+      "kind": "metric_delta",
+      "variant": "window_held",
+      "label_suffix": "window_held",
+      "quote": "and reduces the duration of movement slowing effects on you by $s1%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "strike": {
+        "spell": 8056,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 6344,
+        "after_trigger_ms": 100,
+        "striker_entry": 36
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 8056
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 25,
+      "expire_ms": 21000,
+      "game_time": {
+        "after": [
+          6470,
+          6540
+        ]
+      },
+      "void_on_cast_failure": true,
+      "vehicle_landed": {
+        "max_step_ms": 25
+      },
+      "observe_source": "704317 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, MiscValue 11 (MECHANIC_SNARE), BasePoints -21 + 1 = -20 ($s1): snare durations on the caster x0.8. Vehicle Frost Shock 8056 (Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, Mechanic 11, instant, DurationIndex 31 = 8000 ms; striker spell_hit_bonus 100, landing counted by vehicle_landed): reduced end 6400 ms; 10% of the 1600 ms cut = 160 ms, excluded ends 6240 and 6560 ms. Same timing as the Solar Guardian 704581 window entries (strike after_trigger_ms 100, one world step of at most 25 ms): window_held reads the aura at a stamped game time of at least 6470 ms, an age of at least 6245 ms; window_gone at most 6630 ms, an age of at most 6555 ms. Control: the before phase without the talent, same steps, held at the full 8000 ms."
+    },
+    {
+      "spell": 704317,
+      "name": "Boots of Elvenkind (window: snare gone by its reduced end plus 10%, held without the talent)",
+      "kind": "metric_delta",
+      "variant": "window_gone",
+      "label_suffix": "window_gone",
+      "quote": "and reduces the duration of movement slowing effects on you by $s1%.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "strike": {
+        "spell": 8056,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 6410,
+        "after_trigger_ms": 100,
+        "striker_entry": 36
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 8056
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 25,
+      "expire_ms": 21000,
+      "game_time": {
+        "after": [
+          6535,
+          6630
+        ]
+      },
+      "void_on_cast_failure": true,
+      "vehicle_landed": {
+        "max_step_ms": 25
+      },
+      "observe_source": "704317 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD, MiscValue 11 (MECHANIC_SNARE), BasePoints -21 + 1 = -20 ($s1): snare durations on the caster x0.8. Vehicle Frost Shock 8056 (Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, Mechanic 11, instant, DurationIndex 31 = 8000 ms; striker spell_hit_bonus 100, landing counted by vehicle_landed): reduced end 6400 ms; 10% of the 1600 ms cut = 160 ms, excluded ends 6240 and 6560 ms. Same timing as the Solar Guardian 704581 window entries (strike after_trigger_ms 100, one world step of at most 25 ms): window_held reads the aura at a stamped game time of at least 6470 ms, an age of at least 6245 ms; window_gone at most 6630 ms, an age of at most 6555 ms. Control: the before phase without the talent, same steps, held at the full 8000 ms."
+    },
+    {
+      "spell": 680276,
+      "name": "Dirty Blades (the debuff reduces the healing the target receives by 20%)",
+      "kind": "metric_delta",
+      "variant": "heal_reduction",
+      "label_suffix": "heal_reduction",
+      "quote": "and reduces your target's healing received by $520571s2% for $520571d,",
+      "trigger_spell": 60235,
+      "gate_spell": 680276,
+      "target": "dummy",
+      "target_entry": 299,
+      "measure_actor": "caster",
+      "after_auras": [
+        [
+          520571,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "target_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 23783,
+        "target": "dummy",
+        "caster_entry": 299
+      },
+      "before_expected": 1500,
+      "expected": 2700,
+      "expected_gain": 1200,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520571 Effect[1] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -21 + 1 = -20 ($520571s2 = 20), applied to the melee target by the Dirty Blades proc (680276 Effect[0], AscensionRangerTalents.cpp:421-427; StackAmount 2, the max_stacks entry). The target (Young Wolf 299, non-mechanical, as the Bloodmage Hemostasis heal_reduction entry) casts Gift of Life 23783 (an exact 1500 heal, no crit) at itself after the trigger cast in both phases: 1500 without the debuff (control); with one stack of 520571 set on it by the caster before the after phase, 1500 x 0.8 = 1200 (cumulative 2700, gain 1200 within 2 for the float32 truncation, G-26/G-27)."
+    },
+    {
+      "spell": 705071,
+      "name": "Plumes of War (falconstrike critical strike chance +15%)",
+      "kind": "metric_delta",
+      "variant": "crit_falconstrike",
+      "label_suffix": "crit_falconstrike",
+      "quote": "Increases the critical strike chance of Falconstrike and Emerald Arrow by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705071,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 806443,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "expected_gain": 15,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705071 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 SPELLMOD_CRITICAL_CHANCE, BasePoints 14 + 1 = +15 ($s2), EffectSpellClassMask covering Falconstrike (SpellFamilyFlags[1] 4194304) and Emerald Arrow (SpellFamilyFlags[1] 67108864). The crit chance the caster's spell modifiers give falconstrike 806443 (spell_done_crit_chance, the player's SpellDoneCritChance with the op 7 modifiers) before the passive is learned (control) and after the learn: gain +15 points. The Bloodmage Bloodwell Eruption 560072 crit_gain entry uses the same read."
+    },
+    {
+      "spell": 705071,
+      "name": "Plumes of War (emerald arrow critical strike chance +15%)",
+      "kind": "metric_delta",
+      "variant": "crit_emerald_arrow",
+      "label_suffix": "crit_emerald_arrow",
+      "quote": "Increases the critical strike chance of Falconstrike and Emerald Arrow by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705071,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 806924,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "expected_gain": 15,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705071 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 SPELLMOD_CRITICAL_CHANCE, BasePoints 14 + 1 = +15 ($s2), EffectSpellClassMask covering Falconstrike (SpellFamilyFlags[1] 4194304) and Emerald Arrow (SpellFamilyFlags[1] 67108864). The crit chance the caster's spell modifiers give emerald arrow 806924 (spell_done_crit_chance, the player's SpellDoneCritChance with the op 7 modifiers) before the passive is learned (control) and after the learn: gain +15 points. The Bloodmage Bloodwell Eruption 560072 crit_gain entry uses the same read."
+    },
+    {
+      "spell": 803114,
+      "name": "Bounty Hunter (the debuff makes Advantage spenders hit 25% harder: Skullpiercer)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "spender_damage",
+      "label_suffix": "spender_damage",
+      "quote": "Damage dealt by Flank and Rusty Shiv now increases the target's damage taken from your Advantage spenders by $560722s1% for $560722d.",
+      "expected": 1.25,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          560722,
+          1
+        ]
+      ],
+      "control": {
+        "target_aura_amounts": [
+          [
+            560722,
+            0,
+            0
+          ]
+        ]
+      },
+      "treatment": {},
+      "critical": false,
+      "trials": 100,
+      "parts": 2,
+      "expected_source": "560722 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, BasePoints 24 + 1 = +25% ($560722s1), EffectSpellClassMask word 1 134250496 = Skullpiercer (134217728) and Assault (32768) among the Advantage spenders. The debuff 560722 is set on the dummy by the caster before every cast in both arms and its effect amount is set to 0 in the control arm (the Purity 680544 purity_damage shape): a non-critical Skullpiercer 501721 reads x1.25 against the control without it."
     }
   ],
   "player_observations": [],
