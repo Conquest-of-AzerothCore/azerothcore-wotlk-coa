@@ -12648,6 +12648,2879 @@
       },
       "void_on_cast_failure": true,
       "observe_source": "$d = 15 sec (Spell.dbc 504229 DurationIndex 8 = 15000 ms). Uncast control reads aura 806694 = 0 on caster; after real cast of 504229, aura 806694 is present (1) at wait_ms 14200 (game_time [13800, 14800] ms) and gone (0) at +1600 ms expiry once totem 224861 despawns (game_time [15200, 16200] ms). Reference search 2026-11-27: see strength."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (casting Geode Barrage generates 1 Earthshaping stack)",
+      "kind": "metric_delta",
+      "variant": "gen_geode_barrage",
+      "label_suffix": "gen_geode_barrage",
+      "quote": "Casting Geode Barrage and your Seismic abilities now generate Earthshaping.",
+      "trigger_spell": 502776,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h:429-430 grants 1 stack of Earthshaping 680441 on Cast of Geode Barrage 502776 when passive 92149 is known. Before learning 92149: 0 stacks; after: 1 stack. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (casting Seismic Spike generates 1 Earthshaping stack)",
+      "kind": "metric_delta",
+      "variant": "gen_seismic_spike",
+      "label_suffix": "gen_seismic_spike",
+      "quote": "Casting Geode Barrage and your Seismic abilities now generate Earthshaping.",
+      "trigger_spell": 582532,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h:437-438 grants 1 stack of Earthshaping 680441 on Cast of Seismic Spike 582532 when passive 92149 is known. Before learning 92149: 0 stacks; after: 1 stack. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (casting Seismic Tremor generates 2 Earthshaping stacks)",
+      "kind": "metric_delta",
+      "variant": "gen_seismic_tremor",
+      "label_suffix": "gen_seismic_tremor",
+      "quote": "Casting Geode Barrage and your Seismic abilities now generate Earthshaping.",
+      "trigger_spell": 681114,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h:443-444 grants 2 stacks of Earthshaping 680441 on Cast of Seismic Tremor 681114 when passive 92149 is known. Before learning 92149: 0 stacks; after: 2 stacks. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (casting Seismic Grasp generates 1 Earthshaping stack)",
+      "kind": "metric_delta",
+      "variant": "gen_seismic_grasp",
+      "label_suffix": "gen_seismic_grasp",
+      "quote": "Casting Geode Barrage and your Seismic abilities now generate Earthshaping.",
+      "trigger_spell": 807432,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h:445-446 grants 1 stack of Earthshaping 680441 on Cast of Seismic Grasp 807432 when passive 92149 is known. Before learning 92149: 0 stacks; after: 1 stack. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (casting Seismic Crash generates 2 Earthshaping stacks)",
+      "kind": "metric_delta",
+      "variant": "gen_seismic_crash",
+      "label_suffix": "gen_seismic_crash",
+      "quote": "Casting Geode Barrage and your Seismic abilities now generate Earthshaping.",
+      "trigger_spell": 503264,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h:431-432 grants 2 stacks of Earthshaping 680441 on Cast of Seismic Crash 503264 when passive 92149 is known. Before learning 92149: 0 stacks; after: 2 stacks. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (1 stack increases spell haste by 1%)",
+      "kind": "metric_delta",
+      "variant": "spell_haste_1",
+      "label_suffix": "spell_haste_1",
+      "quote": "@s:680441:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "cast_power": 2000,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.990099,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$680441s1 = 1% (Spell.dbc 680441 Effect[0] aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 0 + DieSides 1 = 1). Casting Seismic Spike 582532 grants 1 Earthshaping stack only after 92149 is learned, changing cast_speed_multiplier from 1.0 to 1 / 1.01 = 0.990099 (tol 0.0005; excludes 0-effect 1.0 and 2x 0.980392). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (2 stacks increase spell haste by 2%)",
+      "kind": "metric_delta",
+      "variant": "spell_haste_2",
+      "label_suffix": "spell_haste_2",
+      "quote": "@s:680441:0@",
+      "trigger_spell": 681114,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "cast_power": 2000,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.980392,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$680441s1 = 1% per stack (Spell.dbc 680441 Effect[0] aura 216 SPELL_AURA_HASTE_SPELLS). Casting Seismic Tremor 681114 grants 2 Earthshaping stacks only after 92149 is learned, changing cast_speed_multiplier from 1.0 to 1 / 1.02 = 0.980392 (tol 0.0005; proves linear stack scaling). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (aura 680441 lasts 20 sec)",
+      "kind": "last_application_expiry",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "@s:680441:0@",
+      "gate_spell": 92149,
+      "trigger_spell": 582532,
+      "aura": 680441,
+      "expected_ms": 20000,
+      "control_window_ms": 500,
+      "window_ms": 22500,
+      "poll_ms": 50,
+      "caster": true,
+      "trigger_power": 2000,
+      "poll_before_cast": true
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (2 real stacks empower Terrasurge by +20%)",
+      "kind": "hit_ratio",
+      "variant": "empowers_terrasurge",
+      "label_suffix": "empowers_terrasurge",
+      "quote": "@s:680441:0@",
+      "expected": 1.2,
+      "observe_spell": 574162,
+      "learn": [
+        574162,
+        503264
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            680441,
+            0
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 503264,
+            "target": "dummy",
+            "power": 2000
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          92149
+        ],
+        "auras": [
+          [
+            680441,
+            0
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 503264,
+            "target": "dummy",
+            "power": 2000
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 680441 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 9 + DieSides 1 = +10% per stack on Terrasurge 574162. Both arms clear 680441 to 0 and cast Seismic Crash 503264 before every Terrasurge (with +20000 SP to compress base die spread to +-0.4% and 1000 Rage to prevent out-of-combat decay); only treatment learns 92149, generating 2 real Earthshaping stacks -> 1.20x damage. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (2 real stacks empower Stoneshard by +10% via helper 680846)",
+      "kind": "hit_ratio",
+      "variant": "empowers_stoneshard",
+      "label_suffix": "empowers_stoneshard",
+      "quote": "@s:680441:0@",
+      "expected": 1.1,
+      "observe_spell": 681536,
+      "learn": [
+        681536,
+        503264
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            680441,
+            0
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 503264,
+            "target": "dummy",
+            "power": 2000
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          92149
+        ],
+        "auras": [
+          [
+            680441,
+            0
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 503264,
+            "target": "dummy",
+            "power": 2000
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "AscensionPrimalistEarthshaping.cpp:39-62 mirrors Earthshaping 680441 stacks onto helper 680846 (Effect[1] aura 108 BasePoints 4 + DieSides 1 = +5% per stack on Stoneshard 681536). Both arms clear 680441 and cast Seismic Crash 503264; only treatment learns 92149, gaining 2 real stacks -> 1.10x damage. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (stacks cap at 15)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "@s:680441:0@",
+      "trigger_spell": 681114,
+      "gate_spell": 92149,
+      "target": "dummy",
+      "cast_power": 2000,
+      "setup_casts": [
+        681114,
+        681114,
+        681114,
+        681114,
+        681114,
+        681114,
+        681114,
+        681114
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$680441u = 15 (Spell.dbc 680441 StackAmount 15; AscensionCustomResourceData.h:73 cap 15). 9 casts of Seismic Tremor 681114 (2 stacks each = 18 attempted stacks within 13.3 s < 20 s duration) yield 0 stacks before learning 92149 and cap at 15 stacks after. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 92149,
+      "name": "Earthshaping (additional applications do not refresh duration)",
+      "kind": "last_application_expiry",
+      "variant": "no_refresh",
+      "label_suffix": "no_refresh",
+      "quote": "@s:680441:0@",
+      "gate_spell": 92149,
+      "trigger_spell": 582532,
+      "aura": 680441,
+      "expected_ms": 20000,
+      "control_window_ms": 500,
+      "window_ms": 23000,
+      "poll_ms": 50,
+      "caster": true,
+      "trigger_power": 2000,
+      "repeat": {
+        "count": 2,
+        "every_ms": 9000
+      },
+      "no_refresh": true
+    },
+    {
+      "spell": 680439,
+      "name": "Blessing of Therazane (1 Earthshaping stack increases critical damage by +5%)",
+      "kind": "hit_ratio",
+      "variant": "crit_dmg_1stack",
+      "label_suffix": "crit_dmg_1stack",
+      "quote": "Each stack of Earthshaping now increases your critical damage dealt by $s1%.",
+      "expected": 1.05,
+      "observe_spell": 582532,
+      "learn": [
+        582532
+      ],
+      "cast_power": 2000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "force_crit": "spell",
+      "critical": true,
+      "control": {
+        "auras": [
+          [
+            680441,
+            0
+          ],
+          [
+            680441,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680439
+        ],
+        "auras": [
+          [
+            680441,
+            0
+          ],
+          [
+            680441,
+            1
+          ]
+        ]
+      },
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "$s1 = 5% (Spell.dbc 680439 Effect[0] aura 107 SPELLMOD_EFFECT2 BasePoints 4 + DieSides 1 = 5 on helper 532562 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, synchronized per Earthshaping stack in AscensionPrimalistEarthshaping.cpp:39-62, 124-155). Unit::SpellCriticalDamageBonus (Unit.cpp:10676-10715) applies AddPct(crit_bonus, crit_mod) to the whole critical hit (1.5x base), so 1 stack multiplies crit damage by 1.05x. Forced spell crit on instant Seismic Spike 582532 at +20000 SP with 1 stack of 680441 in both arms. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680439,
+      "name": "Blessing of Therazane (4 Earthshaping stacks increase critical damage by +20%)",
+      "kind": "hit_ratio",
+      "variant": "crit_dmg_4stacks",
+      "label_suffix": "crit_dmg_4stacks",
+      "quote": "Each stack of Earthshaping now increases your critical damage dealt by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 582532,
+      "learn": [
+        582532
+      ],
+      "cast_power": 2000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "force_crit": "spell",
+      "critical": true,
+      "control": {
+        "auras": [
+          [
+            680441,
+            0
+          ],
+          [
+            680441,
+            4
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          680439
+        ],
+        "auras": [
+          [
+            680441,
+            0
+          ],
+          [
+            680441,
+            4
+          ]
+        ]
+      },
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "$s1 = 5% per stack x 4 Earthshaping stacks = +20% critical damage (1.20x whole critical hit via 532562 Effect[1] aura 163 and Unit.cpp:10695-10704 at +20000 SP; proves linear stack scaling). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680444,
+      "name": "Cataclysm (casting Stoneshard has 10% chance to trigger Seismic reset 680445)",
+      "kind": "flat_chance_rate",
+      "variant": "stoneshard_proc_rate",
+      "label_suffix": "stoneshard_proc_rate",
+      "quote": "Generating Earthshaping or casting Stoneshard now has a $h% chance to reset the cooldown of your Seismic abilities.",
+      "chance_pct": 10,
+      "talents": [
+        680444
+      ],
+      "trigger_spell": 681536,
+      "trigger_target": "dummy",
+      "cast_power": 1000,
+      "cast_wait_ms": 2150,
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 681536
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 680445
+      },
+      "cycles": 285,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 4,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Stoneshard 681536 is single-target cast at each stream's own dummy; Cataclysm Seismic Reset 680445 is self-cast on caster."
+      },
+      "source": "$h = 10% (Spell.dbc 680444 ProcChance 10; spell_proc rev_1789943656718199600.sql Chance 10 on Stoneshard family mask [0, 512, 0], SpellPhaseMask 1 CAST; aura_ascension_primalist_cataclysm in AscensionPrimalistCataclysm.cpp:28-33 triggers 680445 and 681380). Note: 680445/681380 each carry EffectMiscValueB=1 (resetCategory=true) on shared Category 89, emitting 5 SMSG_CLEAR_COOLDOWN packets per single proc, so flat_chance_rate counts 680445 casts 1:1 per proc over 4 parts x 8 streams x 285 casts = 9120 trials (>= 8917 flip-proof minimum), paired with resets_seismic_tremor_cd and resets_seismic_grasp_cd proving actual cooldown removal. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680444,
+      "name": "Cataclysm (generating Earthshaping has 10% chance to trigger Seismic Grasp reset 681380)",
+      "kind": "flat_chance_rate",
+      "variant": "earthshaping_reset_rate",
+      "label_suffix": "earthshaping_reset_rate",
+      "quote": "Generating Earthshaping or casting Stoneshard now has a $h% chance to reset the cooldown of your Seismic abilities.",
+      "chance_pct": 10,
+      "talents": [
+        680444
+      ],
+      "learn": [
+        92149
+      ],
+      "trigger_spell": 680442,
+      "trigger_target": "dummy",
+      "cast_power": 2000,
+      "cast_wait_ms": 1600,
+      "attempt_auras": [
+        {
+          "spell": 680441,
+          "stacks": 0,
+          "source": "Clear Earthshaping 680441 before each Seismic Tremor R1 680442 cast because AscensionPrimalistEarthshaping.cpp:199 stops rolling Cataclysm once Earthshaping reaches its 15-stack cap."
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 680442
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 681380
+      },
+      "cycles": 285,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 4,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Seismic Tremor R1 680442 is single-target cast at each stream's own dummy; Cataclysm Seismic Grasp Reset 681380 is self-cast on the caster."
+      },
+      "source": "$h = 10% (Spell.dbc 680444 ProcChance 10; AscensionPrimalistEarthshaping.cpp:195-205 rolls roll_chance_f(10) on Earthshaping generation and casts 680445 Seismic Reset + 681380 Grasp Reset; counting 681380 here exercises line 203 directly while stoneshard_proc_rate counts 680445). 4 pooled parts x 8 isolated streams x 285 casts = 9120 trials (>= 8917 flip-proof minimum for 10% G-20 band). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680444,
+      "name": "Cataclysm (real 680444 proc on Stoneshard triggers 680445 and clears Seismic Tremor 681114 8s cooldown)",
+      "kind": "metric_delta",
+      "variant": "resets_seismic_tremor_cd",
+      "label_suffix": "resets_seismic_tremor_cd",
+      "quote": "Generating Earthshaping or casting Stoneshard now has a $h% chance to reset the cooldown of your Seismic abilities.",
+      "trigger_spell": 681114,
+      "gate_spell": 680444,
+      "forced_roll": 680444,
+      "learn": [
+        681536
+      ],
+      "target": "dummy",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681536,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 681114,
+          "target": "dummy",
+          "delay_ms": 2500,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 680445
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms real Cataclysm 680444 proc on Stoneshard 681536 triggers 680445 (AscensionPrimalistCataclysm.cpp:31)."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681114
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "observe_source": "Proves the real Cataclysm 680444 -> 680445 -> Seismic Tremor 681114 cooldown reset link (AscensionPrimalistCataclysm.cpp:28-33, SpellEffects.cpp:350-402): forced_roll 680444 raises the 10% spell_proc roll on Stoneshard 681536 to 100% once 680444 is learned. Both arms cast Seismic Tremor 681114 (8000 ms CD), cast Stoneshard 681536 at t=1600 ms (2000 ms cast finishes at t=3600 ms), then recast 681114 at t=4100 ms (< 8000 ms): refused (67 SPELL_FAILED_NOT_READY, 0 casts of 680445) before learning 680444, accepted (0, 1 cast of 680445) after. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680444,
+      "name": "Cataclysm (real 680444 proc on Stoneshard triggers 681380 and clears Seismic Grasp 807432 8s cooldown)",
+      "kind": "metric_delta",
+      "variant": "resets_seismic_grasp_cd",
+      "label_suffix": "resets_seismic_grasp_cd",
+      "quote": "Generating Earthshaping or casting Stoneshard now has a $h% chance to reset the cooldown of your Seismic abilities.",
+      "trigger_spell": 807432,
+      "gate_spell": 680444,
+      "forced_roll": 680444,
+      "learn": [
+        681536
+      ],
+      "target": "dummy",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681536,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 807432,
+          "target": "dummy",
+          "delay_ms": 2500,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681380
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms real Cataclysm 680444 proc on Stoneshard 681536 triggers 681380 (AscensionPrimalistCataclysm.cpp:32)."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807432
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "observe_source": "Proves the real Cataclysm 680444 -> 681380 -> Seismic Grasp 807432 cooldown reset link (AscensionPrimalistCataclysm.cpp:28-33, Spell.dbc 681380 Effect[0] Effect 195 MiscValue 807432): forced_roll 680444 raises the 10% spell_proc roll on Stoneshard 681536 to 100% once 680444 is learned. Both arms cast Seismic Grasp 807432 (8000 ms CD), cast Stoneshard 681536 at t=1600 ms (finishes at t=3600 ms), then recast 807432 at t=4100 ms (< 8000 ms): refused (67 SPELL_FAILED_NOT_READY, 0 casts of 681380) before learning 680444, accepted (0, 1 cast of 681380) after. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 681536,
+      "name": "Stoneshard (Physical damage at reference AP/SP)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Launch a sharpened stone at an enemy dealing ${$m1+0+$spn*1+$AP*.1} Physical damage.",
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 907,
+      "after_at_least": 896,
+      "after_at_most": 917,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681536 BaseLevel 60, MaxLevel 68, Effect[0] BasePoints 1145 + DieSides 22 -> [1146, 1167] at L60 (lvlDiff 0); spell_bonus_data 680448 (rev_1789922390770829400.sql) direct 1.0 Nature SP, ap 0.1. Reference stats AP 126, SP 0 -> raw [1158.6, 1179.6]. Primalist active class tuning aura 887019 (AscensionClassTuning.h:40; Effect[0] aura 341 SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, BaseLevel 10, MaxLevel 60 -> -15% PvE damage done, 0.85x via Unit::GetAscensionNormalTuningDamageMultiplier, Unit.cpp:10043-10061) and L60 dummy entry 36 armor 528 (Physical factor 5500/6028 = 0.912408759, combined 0.775547445). Expected [898.5, 914.8] -> window [896, 917], centre 907 (crit suppressed via 16255 amount -100). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 681536,
+      "name": "Stoneshard (Physical damage at +20000 Nature SP)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Launch a sharpened stone at an enemy dealing ${$m1+0+$spn*1+$AP*.1} Physical damage.",
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 16418,
+      "after_at_least": 16406,
+      "after_at_most": 16429,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "At +20000 spell power (direct 1.0 Nature SP via Unit.cpp:9917 and spell_bonus_data 680448), raw [21158.6, 21179.6] x 0.775547445 = [16409.5, 16425.8] -> window [16406, 16429], centre 16418. Primalist active class tuning aura 887019 (AscensionClassTuning.h:40; Effect[0] aura 341 SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, BaseLevel 10, MaxLevel 60 -> -15% PvE damage done, 0.85x via Unit::GetAscensionNormalTuningDamageMultiplier, Unit.cpp:10043-10061) and L60 dummy entry 36 armor 528 (Physical factor 5500/6028 = 0.912408759, combined 0.775547445). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 681536,
+      "name": "Stoneshard (Physical damage at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Launch a sharpened stone at an enemy dealing ${$m1+0+$spn*1+$AP*.1} Physical damage.",
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 2458,
+      "after_at_least": 2447,
+      "after_at_most": 2469,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "At +20000 attack power (ap 0.1 via spell_bonus_data 680448 -> +2000 raw), raw [3158.6, 3179.6] x 0.775547445 = [2449.6, 2465.9] -> window [2447, 2469], centre 2458. Primalist active class tuning aura 887019 (AscensionClassTuning.h:40; Effect[0] aura 341 SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, BaseLevel 10, MaxLevel 60 -> -15% PvE damage done, 0.85x via Unit::GetAscensionNormalTuningDamageMultiplier, Unit.cpp:10043-10061) and L60 dummy entry 36 armor 528 (Physical factor 5500/6028 = 0.912408759, combined 0.775547445). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 681536,
+      "name": "Stoneshard (4 Earthshaping stacks grant +20% damage)",
+      "kind": "hit_ratio",
+      "variant": "earthshaping_4stacks",
+      "label_suffix": "earthshaping_4stacks",
+      "quote": "Deals $680846s2% additional damage for each Earthshaping stack.",
+      "expected": 1.2,
+      "observe_spell": 681536,
+      "cast_power": 1000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            680441,
+            0
+          ],
+          [
+            680441,
+            4
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "$680846s2 = 5% per stack (Spell.dbc 680846 Effect[1] aura 108 BasePoints 4 + DieSides 1 = 5, synchronized from 680441 stacks in AscensionPrimalistEarthshaping.cpp:39-62). 4 stacks -> 1.20x damage (1000 Rage prevents out-of-combat decay during 2.0 s cast; +20000 SP tightens spread). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 681536,
+      "name": "Stoneshard (10 Earthshaping stacks grant +50% damage)",
+      "kind": "hit_ratio",
+      "variant": "earthshaping_10stacks",
+      "label_suffix": "earthshaping_10stacks",
+      "quote": "Deals $680846s2% additional damage for each Earthshaping stack.",
+      "expected": 1.5,
+      "observe_spell": 681536,
+      "cast_power": 1000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            680441,
+            0
+          ],
+          [
+            680441,
+            10
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "$680846s2 = 5% per stack x 10 stacks = +50% damage (1.50x; proves linear stack scaling). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680452,
+      "name": "Dream (generating Earthshaping at 10 stacks grants Dream 578255)",
+      "kind": "metric_delta",
+      "variant": "grant_at_10",
+      "label_suffix": "grant_at_10",
+      "quote": "Generating Earthshaping while at or above 10 stacks now grants Dream.",
+      "trigger_spell": 582532,
+      "gate_spell": 680452,
+      "learn": [
+        92149
+      ],
+      "target": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 578255
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 3500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistEarthshaping.cpp:190-193 checks HasAura(680452) and Earthshaping 680441 stacks >= 10 on Earthshaping generation and casts Dream 578255 on caster. At 10 stacks of 680441, casting Seismic Spike 582532 leaves 578255 absent before learning 680452 (0) and present after (1). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680452,
+      "name": "Dream (threshold: generating Earthshaping at 9 stacks does not grant Dream)",
+      "kind": "metric_delta",
+      "variant": "threshold_below_10",
+      "label_suffix": "threshold_below_10",
+      "quote": "Generating Earthshaping while at or above 10 stacks now grants Dream.",
+      "trigger_spell": 582532,
+      "gate_spell": 680452,
+      "learn": [
+        92149
+      ],
+      "target": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          9,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 578255
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 3500,
+      "void_on_cast_failure": true,
+      "observe_source": "Threshold partner for 'while at or above 10 stacks': at 9 stacks of 680441 (strictly below 10), HandleAscensionPrimalistEarthshapingGain (AscensionPrimalistEarthshaping.cpp:191-193) sees 9 < 10 and does not grant 578255 (0 before and 0 after learning 680452). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680452,
+      "name": "Dream (Seismic Spike critical strike chance +10%)",
+      "kind": "metric_delta",
+      "variant": "seismic_spike_crit",
+      "label_suffix": "seismic_spike_crit",
+      "quote": "@s:578255:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 680452,
+      "learn": [
+        92149
+      ],
+      "target": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 400,
+      "expire_ms": 3500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10% (Spell.dbc 578255 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE BasePoints 9 + DieSides 1 = 10, EffectSpellClassMask [80, 4194304, 8650752] matching Seismic Spike 582532 SpellFamilyFlags [16, 0, 0]). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680452,
+      "name": "Dream (Seismic Tremor critical strike chance +10%)",
+      "kind": "metric_delta",
+      "variant": "seismic_tremor_crit",
+      "label_suffix": "seismic_tremor_crit",
+      "quote": "@s:578255:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 680452,
+      "learn": [
+        92149
+      ],
+      "target": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 681114,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 400,
+      "expire_ms": 3500,
+      "void_on_cast_failure": true,
+      "observe_source": "578255 EffectSpellClassMask [80, 4194304, 8650752] matches Seismic Tremor 681114 SpellFamilyFlags [64, 0, 0] (+10% spell_done_crit_chance). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680452,
+      "name": "Dream (Lithic Lance critical strike chance +10%)",
+      "kind": "metric_delta",
+      "variant": "lithic_lance_crit",
+      "label_suffix": "lithic_lance_crit",
+      "quote": "@s:578255:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 680452,
+      "learn": [
+        92149
+      ],
+      "target": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 681251,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 400,
+      "expire_ms": 3500,
+      "void_on_cast_failure": true,
+      "observe_source": "578255 EffectSpellClassMask [80, 4194304, 8650752] matches Lithic Lance 681251 SpellFamilyFlags [4096, 0, 8388608] (+10% spell_done_crit_chance). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680452,
+      "name": "Dream (scope control: Stoneshard critical strike chance unchanged)",
+      "kind": "metric_delta",
+      "variant": "stoneshard_scope_control",
+      "label_suffix": "stoneshard_scope_control",
+      "quote": "@s:578255:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 680452,
+      "learn": [
+        92149
+      ],
+      "target": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.01,
+      "wait_ms": 400,
+      "expire_ms": 3500,
+      "void_on_cast_failure": true,
+      "observe_source": "Scope control: Stoneshard 681536 SpellFamilyFlags [0, 512, 0] is disjoint from 578255 EffectSpellClassMask [80, 4194304, 8650752], so its spell_done_crit_chance gain is 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 680452,
+      "name": "Dream (buff 578255 lasts 3 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "@s:578255:0@",
+      "trigger_spell": 582532,
+      "gate_spell": 680452,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        92149
+      ],
+      "target": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 578255
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2750,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2710,
+          2950
+        ],
+        "expired": [
+          3050,
+          3290
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 3 sec (Spell.dbc 578255 Duration 3000 ms). Dream 578255 is applied immediately on instant Seismic Spike 582532 cast at 10 stacks of 680441: read present (1) in game_time after window [2710, 2950] ms (excludes -10% = 2700 ms) and gone (0) in expired window [3050, 3290] ms (excludes +10% = 3300 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (Physical damage at reference SP)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Unleash a massive globule of earth at an enemy, dealing ${$m1+0+$spn*1.3} Physical damage",
+      "trigger_spell": 574162,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574162,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 2048,
+      "after_at_least": 1944,
+      "after_at_most": 2151,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 574162 BaseLevel 60, MaxLevel 66, Effect[0] BasePoints 2399 + DieSides 250 -> [2400, 2649] at L60 (lvlDiff 0); spell_bonus_data 681119 (rev_1789922390770829400.sql) direct 1.3 Nature SP. Spell::DoAllEffectOnTarget runs DoSpellHitOnUnit -> Effect[1] (573070 -50% armor: 528 -> 264, Physical factor 5500/5764 = 0.954198473) before resolving DealDamage/CalcArmorReducedDamage on Effect[0] (combined with active Primalist tuning aura 887019 -15% PvE damage, AscensionClassTuning.h:40, 0.85 x 5500/5764 = 0.811068702). Reference SP 0 -> [2400, 2649] x 0.811068702 = [1946.6, 2148.5] -> window [1944, 2151], centre 2048 (crit suppressed via 16255 amount -100; disable_regeneration prevents out-of-combat Rage decay). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (Physical damage at +20000 Nature SP)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Unleash a massive globule of earth at an enemy, dealing ${$m1+0+$spn*1.3} Physical damage",
+      "trigger_spell": 574162,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574162,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 23135,
+      "after_at_least": 23032,
+      "after_at_most": 23239,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "At +20000 spell power (direct 1.3 Nature SP -> +26000 raw via spell_bonus_data 681119 and Unit.cpp:9917), with Effect[1] 573070 reducing dummy armor 528 -> 264 before DealDamage and active Primalist tuning aura 887019 (-15% PvE damage, AscensionClassTuning.h:40; combined 0.85 x 5500/5764 = 0.811068702), raw [28400, 28649] x 0.811068702 = [23034.4, 23236.3] -> window [23032, 23239], centre 23135. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (reduces target Armor by 50% via 573070)",
+      "kind": "metric_delta",
+      "variant": "armor_reduction",
+      "label_suffix": "armor_reduction",
+      "quote": "and reducing their Armor by $573070s1%",
+      "trigger_spell": 574162,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "measure_actor": "dummy",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 264,
+      "tolerance": 1,
+      "wait_ms": 3000,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "$573070s1 = -50% (Spell.dbc 573070 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT BasePoints -51 + DieSides 1 = -50, MiscValue 1 Physical armor). Dummy entry 36 L60 armor 528 -> 264 (tol 1). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (armor debuff 573070 lasts 10 sec)",
+      "kind": "last_application_expiry",
+      "variant": "armor_duration",
+      "label_suffix": "armor_duration",
+      "quote": "for $/1000;S2 sec.",
+      "gate_spell": 574162,
+      "trigger_spell": 574162,
+      "aura": 573070,
+      "expected_ms": 10000,
+      "control_window_ms": 500,
+      "window_ms": 14500,
+      "poll_ms": 50,
+      "caster": false,
+      "trigger_power": 450,
+      "poll_before_cast": true
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (pierces absorption effects: PW:S 48066)",
+      "kind": "metric_delta",
+      "variant": "pierce_absorb",
+      "label_suffix": "pierce_absorb",
+      "quote": "Pierces through absorption, deflection, and reflection effects.",
+      "trigger_spell": 574162,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          48066,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_absorb_total",
+            "fields": {
+              "spell": 574162,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Power Word: Shield 48066 (2230 absorb) must absorb 0 damage when Terrasurge pierces absorption."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 574162,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 2048,
+      "after_at_least": 1944,
+      "after_at_most": 2151,
+      "wait_ms": 3100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Power Word: Shield 48066 (Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB BasePoints 2229 + DieSides 1 = 2230, MiscValue 127 all schools incl. Physical) is set on dummy with Blessed Resilience 33143 suppressing crits. Tooltip claims Terrasurge pierces absorption effects (expected full [1944, 2151] hit and 0 absorbed). Confirmed server defect: Unit::CalcAbsorbResist (Unit.cpp:2643, 2741) only bypasses absorb for AscensionIgnoreAbsorb/AscensionIgnoreAbsorbAndResistance, neither set on 574162/681119. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (absorption fixture witness: PW:S 48066 absorbs Stoneshard 681536)",
+      "kind": "metric_delta",
+      "variant": "absorb_control_stoneshard",
+      "label_suffix": "absorb_control_stoneshard",
+      "quote": "Pierces through absorption, deflection, and reflection effects.",
+      "trigger_spell": 681536,
+      "gate_spell": 574162,
+      "learn": [
+        681536
+      ],
+      "target": "dummy",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          48066,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 907,
+      "after_at_least": 896,
+      "after_at_most": 917,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Positive absorption fixture witness for pierce_absorb (matching cultist.json ignore_absorb_control): Stoneshard 681536 (non-crit Physical [896, 917] damage at reference AP 126 with 16255 amount -100) strikes the dummy unshielded in the before arm (0 absorbed) and with Power Word: Shield 48066 (2230 absorb, MiscValue 127) via after_auras in the after arm ([896, 917] absorbed, centre 907), proving 48066 actively absorbs Physical magic-class spell damage on the dummy. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (pierces deflection effects: Deterrence 19263)",
+      "kind": "metric_delta",
+      "variant": "pierce_deflect",
+      "label_suffix": "pierce_deflect",
+      "quote": "Pierces through absorption, deflection, and reflection effects.",
+      "trigger_spell": 574162,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          19263,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 574162,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Deterrence 19263 (Effect[1] aura 287 SPELL_AURA_DEFLECT_SPELLS 100%, 5000 ms) is placed on the dummy. Tooltip claims Terrasurge pierces deflection effects (expected 1 landed hit). Suspected defect: 574162 has DmgClass 1 (MAGIC) and Unit::MagicSpellHitResult (Unit.cpp:4094-4100) checks SPELL_AURA_DEFLECT_SPELLS without exempting SPELL_ATTR0_NO_IMMUNITIES (0x20000000). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (deflection fixture witness: Stoneshard hits un-deflected then deflected by Deterrence 19263)",
+      "kind": "metric_delta",
+      "variant": "deflect_control_stoneshard",
+      "label_suffix": "deflect_control_stoneshard",
+      "quote": "Pierces through absorption, deflection, and reflection effects.",
+      "trigger_spell": 681536,
+      "gate_spell": 574162,
+      "learn": [
+        681536
+      ],
+      "target": "dummy",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          19263,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Positive deflection fixture witness for pierce_deflect: normal magic-class Physical projectile Stoneshard 681536 (Attributes 0x0) lands 1 hit on the un-deflected dummy in the before arm (before_expected 1), then lands 0 additional hits when Deterrence 19263 (SPELL_AURA_DEFLECT_SPELLS 100%) is applied via after_auras in the after arm (cumulative expected 1, tol 0). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (pierces reflection effects: Spell Reflection 23920)",
+      "kind": "metric_delta",
+      "variant": "pierce_reflect",
+      "label_suffix": "pierce_reflect",
+      "quote": "Pierces through absorption, deflection, and reflection effects.",
+      "trigger_spell": 574162,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          23920,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 574162,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Terrasurge 574162 was not reflected back onto the caster."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 574162,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell Reflection 23920 (Effect[0] aura 28 SPELL_AURA_REFLECT_SPELLS 100%, 5000 ms) is set on the dummy. Spell.dbc 574162 has Attributes 0x20000000 (SPELL_ATTR0_NO_IMMUNITIES), so Spell.cpp:690-691 sets m_canReflect = false: Terrasurge hits the dummy (1) and deals 0 reflected hits to caster. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (reflection fixture witness: Stoneshard reflected onto caster by Spell Reflection 23920)",
+      "kind": "metric_delta",
+      "variant": "reflect_control_stoneshard",
+      "label_suffix": "reflect_control_stoneshard",
+      "quote": "Pierces through absorption, deflection, and reflection effects.",
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          23920,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681536,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Stoneshard 681536 was actively reflected back onto the caster by Spell Reflection 23920."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Positive reflection fixture witness for pierce_reflect: normal magic-class Physical projectile Stoneshard 681536 (Attributes 0x0) cast at the dummy holding Spell Reflection 23920 deals 0 hits on the dummy and 1 reflected hit onto the caster (ally_arm target='caster', 0 -> 1, tol 0). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (1 Earthshaping stack grants +10% damage)",
+      "kind": "hit_ratio",
+      "variant": "earthshaping_1stack",
+      "label_suffix": "earthshaping_1stack",
+      "quote": "Deals $680441s2% additional damage for each Earthshaping stack.",
+      "expected": 1.1,
+      "observe_spell": 574162,
+      "cast_power": 1000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            680441,
+            0
+          ],
+          [
+            680441,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "$680441s2 = 10% per stack (Spell.dbc 680441 Effect[1] aura 108 BasePoints 9 + DieSides 1 = 10). 1 stack of 680441 -> 1.10x Terrasurge damage (1000 Rage prevents out-of-combat decay; +20000 SP tightens spread). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 574162,
+      "name": "Terrasurge (5 Earthshaping stacks grant +50% damage)",
+      "kind": "hit_ratio",
+      "variant": "earthshaping_5stacks",
+      "label_suffix": "earthshaping_5stacks",
+      "quote": "Deals $680441s2% additional damage for each Earthshaping stack.",
+      "expected": 1.5,
+      "observe_spell": 574162,
+      "cast_power": 1000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            680441,
+            0
+          ],
+          [
+            680441,
+            5
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "$680441s2 = 10% per stack x 5 stacks = +50% Terrasurge damage (1.50x; proves linear scaling). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (generating Earthshaping has 20% chance to proc ready aura 807048)",
+      "kind": "flat_chance_rate",
+      "variant": "proc_rate",
+      "label_suffix": "proc_rate",
+      "quote": "Generating Earthshaping now has a $h% chance to transform your next Geode Barrage within $807048d into Lithic Lance.",
+      "chance_pct": 20,
+      "talents": [
+        706159
+      ],
+      "learn": [
+        92149
+      ],
+      "trigger_spell": 680442,
+      "trigger_target": "dummy",
+      "cast_power": 2000,
+      "cast_wait_ms": 1600,
+      "attempt_auras": [
+        {
+          "spell": 680441,
+          "stacks": 0,
+          "source": "Clear Earthshaping 680441 before each cast because AscensionPrimalistEarthshaping.cpp:210 stops rolling Lithic Lance once Earthshaping reaches its 15-stack cap."
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 680442
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 807048
+      },
+      "cycles": 250,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 8,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Seismic Tremor R1 680442 is single-target cast at each stream's own dummy; Lithic Lance ready aura 807048 is self-cast on caster."
+      },
+      "source": "$h = 20% (Spell.dbc 706159 ProcChance 20; AscensionPrimalistEarthshaping.cpp:206-213 rolls roll_chance_f(20) on Earthshaping generation and casts 807048 on caster). 8 parts x 8 streams x 250 casts = 16000 trials (>= 15851 flip-proof minimum for 20% G-20 band). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (ready aura 807048 transforms Geode Barrage 502776 into Lithic Lance 681251)",
+      "kind": "metric_delta",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Generating Earthshaping now has a $h% chance to transform your next Geode Barrage within $807048d into Lithic Lance.",
+      "learn": [
+        502776
+      ],
+      "trigger_spell": 807048,
+      "gate_spell": 706159,
+      "target": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 502776
+      },
+      "before_expected": 502776,
+      "expected": 681251,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "aura_ascension_lithic_lance_ready::Apply (AscensionPrimalistLithicLance.cpp:38-51) checks HasAura(706159) and calls SetTemporarySpellReplacement(502776, 681251). Before learning 706159: 502776 -> 502776; after learning 706159: 502776 -> 681251. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (casting Lithic Lance consumes 807048 and reverts Geode Barrage)",
+      "kind": "metric_delta",
+      "variant": "consume_next",
+      "label_suffix": "consume_next",
+      "quote": "Generating Earthshaping now has a $h% chance to transform your next Geode Barrage within $807048d into Lithic Lance.",
+      "learn": [
+        706159,
+        502776
+      ],
+      "gate_spell": 681251,
+      "setup_casts": [
+        807048
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "trigger_spell": 681251,
+      "target": "dummy",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          680441,
+          15,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 502776
+      },
+      "before_expected": 681251,
+      "expected": 502776,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_ascension_lithic_lance::Consume (AscensionPrimalistLithicLance.cpp:98-101) removes 807048 OnCast, firing aura_ascension_lithic_lance_ready::Remove (lines 53-60) to clear SetTemporarySpellReplacement(502776, 0). Earthshaping 680441 is held at its 15-stack cap so Lithic Lance's own 681264 gain cannot re-proc 807048 (AscensionPrimalistEarthshaping.cpp:210). Control arm applies 807048 without casting 681251 (reads 681251); treatment waits 1600 ms past GCD, casts 681251, and reverts 502776 -> 502776. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (ready window 807048 lasts 8 sec)",
+      "kind": "last_application_expiry",
+      "variant": "ready_duration",
+      "label_suffix": "ready_duration",
+      "quote": "within $807048d",
+      "gate_spell": 706159,
+      "trigger_spell": 681251,
+      "aura": 807048,
+      "expected_ms": 8000,
+      "control_window_ms": 500,
+      "window_ms": 10000,
+      "poll_ms": 50,
+      "caster": true,
+      "trigger_power": 2000,
+      "feed": {
+        "every_ms": 2900
+      }
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (681251 Physical damage at reference SP)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "@s:681251:0@",
+      "trigger_spell": 681251,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681251,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 837,
+      "after_at_least": 828,
+      "after_at_most": 846,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681251 BaseLevel 20, MaxLevel 0, Effect[0] BasePoints 262, DieSides 17, EffectRealPointsPerLevel 20.2 -> at L60 (lvlDiff 40): ppl bonus 808 -> raw [1071, 1087] (mean 1079). spell_bonus_data 681251 (rev_1789922390770829400.sql) direct 1.8 Nature SP. At SP 0: [1071, 1087] x 0.775547445 = [830.6, 843.0] -> window [828, 846], centre 837 (crit suppressed via 16255). Primalist active class tuning aura 887019 (AscensionClassTuning.h:40; Effect[0] aura 341 SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, BaseLevel 10, MaxLevel 60 -> -15% PvE damage done, 0.85x via Unit::GetAscensionNormalTuningDamageMultiplier, Unit.cpp:10043-10061) and L60 dummy entry 36 armor 528 (Physical factor 5500/6028 = 0.912408759, combined 0.775547445). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (681251 Physical damage at +20000 Nature SP)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "@s:681251:0@",
+      "trigger_spell": 681251,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681251,
+        "target": "dummy",
+        "school_mask": 1
+      },
+      "before_expected": 0,
+      "expected": 28757,
+      "after_at_least": 28747,
+      "after_at_most": 28766,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "At +20000 spell power (direct 1.8 Nature SP -> +36000 raw via spell_bonus_data 681251 and Unit.cpp:9917), raw [37071, 37087] x 0.775547445 = [28750.3, 28762.7] -> window [28747, 28766], centre 28757. Primalist active class tuning aura 887019 (AscensionClassTuning.h:40; Effect[0] aura 341 SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, BaseLevel 10, MaxLevel 60 -> -15% PvE damage done, 0.85x via Unit::GetAscensionNormalTuningDamageMultiplier, Unit.cpp:10043-10061) and L60 dummy entry 36 armor 528 (Physical factor 5500/6028 = 0.912408759, combined 0.775547445). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (generates 20 Rage = 200 internal)",
+      "kind": "metric_delta",
+      "variant": "rage_gain",
+      "label_suffix": "rage_gain",
+      "quote": "@s:681251:0@",
+      "trigger_spell": 681251,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681251
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_ascension_lithic_lance::Rage (AscensionPrimalistLithicLance.cpp:103-107) calls EnergizeBySpell(caster, 681251, 200, POWER_RAGE) on hit (200 internal = 20 displayed Rage). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (generates 2 stacks of Earthshaping)",
+      "kind": "metric_delta",
+      "variant": "earthshaping_stacks",
+      "label_suffix": "earthshaping_stacks",
+      "quote": "@s:681251:0@",
+      "trigger_spell": 681251,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681251 Effect[1] triggers 681264 whose Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS MiscValue is patched to 2 in primalist_lithic_lance_metadata (AscensionPrimalistLithicLance.cpp:127-130), granting 2 stacks of Earthshaping 680441. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (with Rupturer 706208, reduces Terrasurge 20s CD so recast succeeds at 16.15s)",
+      "kind": "metric_delta",
+      "variant": "rupturer_cdr_ready",
+      "label_suffix": "rupturer_cdr_ready",
+      "quote": "@s:681251:0@",
+      "trigger_spell": 574162,
+      "gate_spell": 706208,
+      "learn": [
+        681251
+      ],
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681251,
+          "target": "dummy",
+          "delay_ms": 2700,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 574162,
+          "target": "dummy",
+          "delay_ms": 15950,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574162
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 21000,
+      "observe_source": "$/1000;681354s1 = -4 sec (Spell.dbc 681354 Effect[0] BasePoints -4001 + DieSides 1 = -4000 ms; spell_ascension_rupturer_lance in AscensionPrimalistGuidance.cpp:138-161 reduces Terrasurge 574162 20000 ms CD by 4000 ms when Rupturer 706208 is known -> 16000 ms). Cast 1 of 574162 completes at t=2500 ms; 681251 casts at t=2700 ms; test recast of 574162 fires at t=18650 ms (16150 ms after cast 1 completed, 250 ms inside a 10% smaller CDR of 3600 ms -> 16400 ms): refused (67 SPELL_FAILED_NOT_READY) before learning 706208 and accepted (0) after. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (Rupturer CDR upper bound: Terrasurge recast still refused at 15.85s)",
+      "kind": "metric_delta",
+      "variant": "rupturer_cdr_bound",
+      "label_suffix": "rupturer_cdr_bound",
+      "quote": "@s:681251:0@",
+      "trigger_spell": 574162,
+      "gate_spell": 706208,
+      "learn": [
+        681251
+      ],
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 681251,
+          "target": "dummy",
+          "delay_ms": 2700,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 574162,
+          "target": "dummy",
+          "delay_ms": 15650,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574162
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "observe_source": "Upper-bound partner for Rupturer -4000 ms CDR on Terrasurge 574162: test recast fires at t=18350 ms (15850 ms after cast 1 completed at t=2500 ms, 250 ms inside a 10% larger CDR of 4400 ms -> 15600 ms): still refused (67 SPELL_FAILED_NOT_READY) in both arms. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (scales with Geode Barrage modifier One With The Earth 704402 +25%)",
+      "kind": "hit_ratio",
+      "variant": "scales_one_with_earth",
+      "label_suffix": "scales_one_with_earth",
+      "quote": "@s:681251:0@",
+      "expected": 1.25,
+      "observe_spell": 681251,
+      "learn": [
+        681251
+      ],
+      "cast_power": 2000,
+      "control": {},
+      "treatment": {
+        "learn": [
+          704402
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 681251 shares Geode Barrage SpellFamilyFlags[0] bit 4096; One With The Earth 704402 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 24 + DieSides 1 = +25% damage -> 1.25x. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706159,
+      "name": "Lithic Lance (scales with Geode Barrage modifier Stone Tosser 680862 +25% SP coeff)",
+      "kind": "hit_ratio",
+      "variant": "scales_stone_tosser",
+      "label_suffix": "scales_stone_tosser",
+      "quote": "@s:681251:0@",
+      "expected": 1.242725,
+      "observe_spell": 681251,
+      "learn": [
+        681251
+      ],
+      "cast_power": 2000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          680862
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "Stone Tosser 680862 (AscensionPrimalistStoneTosser.cpp:17-20 -> SPELLMOD_BONUS_MULTIPLIER +25% on Geode Barrage mask) scales Lithic Lance 681251 direct SP coeff from 1.8 to 2.25. At +20000 SP: (1079 + 45000) / (1079 + 36000) = 46079 / 37079 = 1.242725. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (Terrasurge consumes all Earthshaping stacks)",
+      "kind": "metric_delta",
+      "variant": "consumes_earthshaping",
+      "label_suffix": "consumes_earthshaping",
+      "quote": "Your Terrasurge now consumes all stacks of Earthshaping",
+      "trigger_spell": 574162,
+      "gate_spell": 706160,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 680441,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_ascension_heavy_earth::Consume (AscensionPrimalistHeavyEarth.cpp:40-58) removes Earthshaping 680441 AfterCast of Terrasurge 574162 when 706160 is known: 5 stacks remain before learning 706160 and drop to 0 after. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (Terrasurge refreshes Golem Form past original 20s expiry to 18.4s post-refresh)",
+      "kind": "metric_delta",
+      "variant": "refreshes_golem_form_alive",
+      "label_suffix": "refreshes_golem_form_alive",
+      "quote": "to refresh the duration of Golem Form",
+      "setup_casts": [
+        805335
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 12000,
+      "trigger_spell": 574162,
+      "gate_spell": 706160,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "phase_auras": [
+        [
+          680441,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805335
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 20500,
+      "expire_ms": 15000,
+      "game_time": {
+        "after": [
+          20200,
+          20900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistHeavyEarth.cpp:56-57 calls form->RefreshDuration() on Golem Form 805335 (20000 ms) AfterCast of Terrasurge 574162. Golem Form casts at t=0 (expires at t=20000 ms if unrefreshed); Terrasurge starts at t=12000 ms and finishes at ~14032 ms (cast 2500 / (1.20 * 1.03) = 2023 ms). Reading at wait_ms=20500 (game_time after [20200, 20900] ms -> ~18477 ms post-refresh, excluding -10% = 18000 ms): Golem Form is gone (0) without 706160 and still active (1) with 706160. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (refreshed Golem Form expires before +10% at 21.8s post-refresh)",
+      "kind": "metric_delta",
+      "variant": "refreshes_golem_form_expired",
+      "label_suffix": "refreshes_golem_form_expired",
+      "quote": "to refresh the duration of Golem Form",
+      "setup_casts": [
+        805335
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 12000,
+      "trigger_spell": 574162,
+      "gate_spell": 706160,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "phase_auras": [
+        [
+          680441,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805335
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 23650,
+      "expire_ms": 1000,
+      "game_time": {
+        "after": [
+          23400,
+          23950
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper-bound partner for refreshes_golem_form_alive: Terrasurge finishes and refreshes Golem Form at 2500 / (1.20 * 1.03) = 2023 ms (AscensionPrimalistHeavyEarth.cpp:56-62). Reading at wait_ms=23650 (game_time after [23400, 23950] ms -> 21377..21927 ms post-refresh, strictly excluding +10% = 22000 ms): refreshed Golem Form 805335 has expired (0 in both arms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (grants Heavy Earth aura 560142)",
+      "kind": "metric_delta",
+      "variant": "heavy_earth_grant",
+      "label_suffix": "heavy_earth_grant",
+      "quote": "and grant you Heavy Earth per each stack of Earthshaping consumed.",
+      "trigger_spell": 574162,
+      "gate_spell": 706160,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560142
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistHeavyEarth.cpp:50 applies Heavy Earth 560142 on caster AfterCast of Terrasurge when 706160 is known and Earthshaping is present (0 before, 1 after). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (560142 stack count matches 5 consumed Earthshaping stacks)",
+      "kind": "metric_delta",
+      "variant": "heavy_earth_stacks_per_consumed",
+      "label_suffix": "heavy_earth_stacks_per_consumed",
+      "quote": "and grant you Heavy Earth per each stack of Earthshaping consumed.",
+      "trigger_spell": 574162,
+      "gate_spell": 706160,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560142
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip states 'grant you Heavy Earth per each stack of Earthshaping consumed' and Spell.dbc 560142 has StackAmount 15 with Effect[0] BasePoints 4 + DieSides 1 = 5%. Consuming 5 Earthshaping stacks should grant 5 stacks of 560142. Suspected defect: AscensionPrimalistHeavyEarth.cpp:50-53 calls AddAura(560142) (1 stack) and ChangeAmount(5 * stacks) instead of SetStackAmount(stacks). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (2 consumed stacks deal +10% Stoneshard damage as Nature 561198)",
+      "kind": "metric_delta",
+      "variant": "nature_echo_stoneshard_2",
+      "label_suffix": "nature_echo_stoneshard_2",
+      "quote": "@s:560142:0@",
+      "setup_casts": [
+        574162
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3000,
+      "gate_spell": 706160,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 561198,
+        "target": "dummy",
+        "school_mask": 8
+      },
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 681536,
+          "target": "dummy",
+          "school_mask": 1
+        },
+        "ratio": 0.1,
+        "tolerance": 0.005,
+        "least": 500,
+        "source": "2 Earthshaping stacks x $s1 (5%) = 10% of Stoneshard 681536 damage dealt as Nature 561198 (AscensionPrimalistHeavyEarth.cpp:92-96; 561198 has SPELL_ATTR3_IGNORE_CASTER_MODIFIERS 0x20000000 and AscensionInheritsResolvedAmount so no 887019 double-dip)."
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2600,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 5% per consumed stack (Spell.dbc 560142 Effect[0] aura 354 BasePoints 4 + DieSides 1 = 5). 2 consumed Earthshaping stacks -> 561198 Nature damage (school_mask 8) equals 0.10x Stoneshard 681536 damage (tol 0.005). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (6 consumed stacks deal +30% Stoneshard damage as Nature 561198)",
+      "kind": "metric_delta",
+      "variant": "nature_echo_stoneshard_6",
+      "label_suffix": "nature_echo_stoneshard_6",
+      "quote": "@s:560142:0@",
+      "setup_casts": [
+        574162
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3000,
+      "gate_spell": 706160,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 561198,
+        "target": "dummy",
+        "school_mask": 8
+      },
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 681536,
+          "target": "dummy",
+          "school_mask": 1
+        },
+        "ratio": 0.3,
+        "tolerance": 0.005,
+        "least": 500,
+        "source": "6 Earthshaping stacks x 5% = 30% of Stoneshard 681536 damage as Nature 561198."
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2600,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "6 consumed Earthshaping stacks -> 561198 Nature damage equals 0.30x Stoneshard 681536 damage (tol 0.005; proves linear scaling per consumed stack). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (4 consumed stacks deal +20% Geode Barrage damage as Nature 561198)",
+      "kind": "metric_delta",
+      "variant": "nature_echo_geode_4",
+      "label_suffix": "nature_echo_geode_4",
+      "quote": "@s:560142:0@",
+      "setup_casts": [
+        574162
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3000,
+      "gate_spell": 706160,
+      "trigger_spell": 502776,
+      "target": "dummy",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "phase_auras": [
+        [
+          680441,
+          4,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 561198,
+        "target": "dummy",
+        "school_mask": 8
+      },
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 803138,
+          "target": "dummy",
+          "school_mask": 1
+        },
+        "ratio": 0.2,
+        "tolerance": 0.01,
+        "least": 200,
+        "source": "4 Earthshaping stacks x 5% = 20% of Geode Barrage 803138 damage as Nature 561198."
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "4 consumed Earthshaping stacks -> 561198 Nature damage equals 0.20x Geode Barrage damage 803138 (tol 0.01, covering integer floor across multi-tick channel; wait_ms=4500 covers full 2.5 s cast + 1.0 s channel + projectile travel so zero ticks leak between phases). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (aura 560142 lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "@s:560142:0@",
+      "trigger_spell": 574162,
+      "gate_spell": 706160,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560142
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9850,
+      "expiry_wait_ms": 1150,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9700,
+          10100
+        ],
+        "expired": [
+          10850,
+          11220
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 8 sec (Spell.dbc 560142 Duration 8000 ms). With 2 Earthshaping stacks (+2% spell haste), Terrasurge 574162 finishes and applies 560142 at 2500 / 1.02 = 2451 ms (expires ~10451 ms). Present (1) in game_time after [9700, 10100] ms (7249..7649 ms post-apply, strictly excluding -10% = 7200 ms) and gone (0) in expired [10850, 11220] ms (8399..8769 ms post-apply, strictly excluding +10% = 8800 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 706160,
+      "name": "Heavy Earth (cannot generate Earthshaping while active)",
+      "kind": "metric_delta",
+      "variant": "blocks_earthshaping",
+      "label_suffix": "blocks_earthshaping",
+      "quote": "@s:560142:0@",
+      "setup_casts": [
+        574162
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3000,
+      "gate_spell": 706160,
+      "learn": [
+        92149
+      ],
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_power": [
+        1,
+        1000,
+        1000
+      ],
+      "phase_auras": [
+        [
+          680441,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 560142
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Heavy Earth 560142 is active when Seismic Spike 582532 attempts to generate Earthshaping."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "HandleAscensionPrimalistEarthshapingGain (AscensionPrimalistEarthshaping.cpp:187-188) returns true (suppressing Earthshaping gain) while Heavy Earth 560142 is active. Control (no 706160): 2 stacks + Seismic Spike 582532 -> 3 stacks; treatment (706160 learned): Terrasurge consumes 680441 and grants 560142 (verified 1), then Seismic Spike leaves 680441 at 0 stacks. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 805335,
+      "name": "Golem Form (lasts 20 sec)",
+      "kind": "last_application_expiry",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d,",
+      "gate_spell": 805335,
+      "trigger_spell": 805335,
+      "trigger_target": "caster",
+      "aura": 805335,
+      "expected_ms": 20000,
+      "control_window_ms": 500,
+      "window_ms": 22500,
+      "poll_ms": 50,
+      "caster": true,
+      "trigger_power": 2000,
+      "poll_before_cast": true
+    },
+    {
+      "spell": 805335,
+      "name": "Golem Form (transforms caster display_id 49 -> 137630)",
+      "kind": "metric_delta",
+      "variant": "transform_display",
+      "label_suffix": "transform_display",
+      "quote": "Transform into a being made of stone and earth",
+      "trigger_spell": 805335,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "display_id",
+      "fields": {},
+      "before_expected": 49,
+      "expected": 137630,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 805335 Effect[2] aura 56 SPELL_AURA_TRANSFORM MiscValue 52808 -> creature_template 52808 modelid1 137630 (rev_1791421833061288140.sql). Human Male base display_id 49 -> 137630. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 805335,
+      "name": "Golem Form (melee haste +20% via linked 801615)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "increasing your haste by $801615s2%",
+      "trigger_spell": 805335,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2400,
+      "expected": 2000,
+      "expected_ratio": 0.833333,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$801615s2 = 20% (spell_linked_spell rev_1789895381118399800.sql links 805335 -> 801615; Spell.dbc 801615 Effect[1] aura 138 SPELL_AURA_MELEE_SLOW BasePoints 19 + DieSides 1 = 20). Geomancy weapon 2028 Hammer speed 2400 ms -> 2400 / 1.20 = 2000 ms (ratio 0.833333, tol 0.002). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 805335,
+      "name": "Golem Form (spell haste +20% via linked 801615)",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "increasing your haste by $801615s2%",
+      "trigger_spell": 805335,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.833333,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$801615s2 = 20% (linked 801615 Effect[2] aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 19 + DieSides 1 = 20). cast_speed_multiplier 1.0 -> 1 / 1.20 = 0.833333 (tol 0.001). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 805335,
+      "name": "Golem Form (increases Armor by +50%: 130 -> 195)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "and your Armor by $s2%,",
+      "trigger_spell": 805335,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 130,
+      "expected": 195,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 50% (Spell.dbc 805335 Effect[1] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT BasePoints 49 + DieSides 1 = 50, MiscValue 1 Physical armor). L60 Human Primalist base armor 130 (57 Agi x 2 + 16) -> 130 x 1.50 = 195 (tol 0.5). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 805335,
+      "name": "Golem Form (Stoneshard castable while moving via linked 504635)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_stoneshard",
+      "label_suffix": "moving_cast_stoneshard",
+      "quote": "and allowing you to cast damaging spells while moving.",
+      "setup_casts": [
+        805335
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "trigger_spell": 681536,
+      "gate_spell": 805335,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681536,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Stoneshard 681536 completed its cast and landed on dummy while moving forward in Golem Form."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 21000,
+      "observe_source": "spell_linked_spell rev_1789895381118399800.sql links 805335 -> 504635 (Effect[0] aura 313). While moving forward, Stoneshard 681536 is refused (51 SPELL_FAILED_MOVING) before learning/casting 805335 and succeeds (0) with 1 landed hit on dummy in Golem Form. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 805335,
+      "name": "Golem Form (Terrasurge castable while moving via linked 504635)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_terrasurge",
+      "label_suffix": "moving_cast_terrasurge",
+      "quote": "and allowing you to cast damaging spells while moving.",
+      "setup_casts": [
+        805335
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "trigger_spell": 574162,
+      "gate_spell": 805335,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        2000,
+        2000
+      ],
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 574162,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Terrasurge 574162 completed its cast and landed on dummy while moving forward in Golem Form."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574162
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 21000,
+      "observe_source": "While moving forward, Terrasurge 574162 (2500 ms cast, AttributesEx5 0x0) is refused (51 SPELL_FAILED_MOVING) before Golem Form and succeeds (0, 1 landed hit on dummy) while Golem Form 805335 -> 504635 is active. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 805335,
+      "name": "Golem Form (scope control: non-damaging Stone Grip 800145 still refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_non_damage_control",
+      "label_suffix": "moving_cast_non_damage_control",
+      "quote": "and allowing you to cast damaging spells while moving.",
+      "setup_casts": [
+        805335
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "trigger_spell": 800145,
+      "gate_spell": 805335,
+      "target": "dummy",
+      "cast_power": 2000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800145
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 21000,
+      "observe_source": "Scope control for 'damaging spells': non-damaging incapacitate Stone Grip 800145 (1500 ms cast) remains refused while moving forward (51 SPELL_FAILED_MOVING in both arms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 805336,
+      "name": "Therazane's Might (Terrasurge lands as guaranteed critical strike against Seismic Tremor target)",
+      "kind": "metric_delta",
+      "variant": "crit_with_tremor",
+      "label_suffix": "crit_with_tremor",
+      "quote": "Your Terrasurge will now always critically strike against targets affected by your Seismic Tremor.",
+      "trigger_spell": 574162,
+      "gate_spell": 805336,
+      "learn": [
+        681114
+      ],
+      "setup_casts": [
+        681114
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 574162,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Terrasurge 574162 landed in both control (1 non-crit hit) and treatment (2 cumulative hits)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 574162,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "CoAScriptLoader.cpp:630,655 registers AscensionPrimalistPhysicalCrit before AscensionPrimalistTalents. Spell.cpp:8704-8707 evaluates SpellDoneCritChance then OnSpellCritChance then SpellTakenCritChance before roll_chance_f. Precondition fixture 984954 Effect[1] (SPELL_AURA_MOD_SPELL_CRIT_CHANCE -1000, Spell.dbc) eliminates natural crit in both arms (class fixture ratings.spell_hit_rating=10000 prevents misses). Both arms cast Seismic Tremor 681114 on the dummy (setup_wait_ms 1600) then Terrasurge 574162 (2.5 s cast, wait_ms 3500): total landed hits read 1 -> 2 (ally_arm) while critical hits read 0 before learning 805336 (control) and 1 after learning 805336 (AscensionPrimalistTalents.cpp:140-154 sets chance = 100.0f when caster has 805336 and target has caster's Seismic Tremor 681114 periodic aura; tol 0). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 805336,
+      "name": "Therazane's Might (negative condition control: Terrasurge does not crit without Seismic Tremor)",
+      "kind": "metric_delta",
+      "variant": "crit_without_tremor",
+      "label_suffix": "crit_without_tremor",
+      "quote": "Your Terrasurge will now always critically strike against targets affected by your Seismic Tremor.",
+      "trigger_spell": 574162,
+      "gate_spell": 805336,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 574162,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Terrasurge 574162 landed in both control (1 hit) and treatment (2 cumulative hits) while recording 0 critical hits."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 574162,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative condition control for Therazane's Might 805336: casting Terrasurge 574162 at the dummy WITHOUT Seismic Tremor 681114 (with precondition fixture 984954 -1000 spell crit and class fixture ratings.spell_hit_rating=10000 in both arms) lands 1 -> 2 total hits (ally_arm) while recording 0 critical hits both before and after learning 805336 (tol 0), proving OnSpellCritChance requires the Seismic Tremor periodic aura on the target. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for Geomancy spells (92149/680441, 574162/681119/573070, 680439, 680444/680445, 680452/578255, 706159/807048/681251, 706160/560142/561198, 805335/801615, 805336) and 3 Stoneshard events (681536: 1 cast start; 681112: 1 cast start, 1 hit 193); positive Primalist log controls: 503264 (415 casts), 803138 (16671 hits), 680421 (444 applies). Ascension snapshots (mind_of_ascension_talent.csv, class_spell.csv, advancement.tsv, sidekick/data.js 2026-09-18) confirm all 10 spells; installed server Spell.dbc governs."
     }
   ],
   "player_observations": [],
