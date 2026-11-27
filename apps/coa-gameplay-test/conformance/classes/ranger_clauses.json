@@ -274,7 +274,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "prove-04",
     "claim_index": 24
   },
   {
@@ -282,9 +282,14 @@
     "clause": "Shoot an enemy, dealing $s2% Ranged Weapon Damage plus ${$m1+0}.",
     "labels": [
       "572732 effect_value e1 #0",
-      "572732 effect_value e0 #1"
+      "572732 effect_value e0 #1",
+      "572732 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 25
   },
   {
     "spell": 572113,
@@ -350,9 +355,14 @@
     "spell": 500103,
     "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
     "labels": [
-      "500103 effect_value #2"
+      "500103 effect_value #2",
+      "500103 behaviour_metric_delta shared_cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 33
   },
   {
     "spell": 500617,
@@ -1211,9 +1221,14 @@
     "spell": 560812,
     "clause": "Increases the effectiveness of Quivers by $s1%.",
     "labels": [
-      "560812 effect_value e0 #0"
+      "560812 effect_value e0 #0",
+      "560812 behaviour_hit_ratio hunting_quiver"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 123
   },
   {
     "spell": 560814,
@@ -1693,9 +1708,15 @@
     "spell": 680469,
     "clause": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
     "labels": [
-      "680469 aura_amplitude_ms #0"
+      "680469 aura_amplitude_ms #0",
+      "680469 behaviour_metric_delta in_elude",
+      "680469 behaviour_metric_delta outside_elude"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 173
   },
   {
     "spell": 680469,
@@ -1715,9 +1736,14 @@
     "spell": 680469,
     "clause": "stacking up to $u times.",
     "labels": [
-      "680469 max_stacks 680471 #3"
+      "680469 max_stacks 680471 #3",
+      "680469 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 175
   },
   {
     "spell": 680470,
@@ -1749,9 +1775,15 @@
     "spell": 681292,
     "clause": "Increases the damage of Precision Shot by $s1% when used from 40 yds or further away from your target.",
     "labels": [
-      "681292 effect_value e0 #0"
+      "681292 effect_value e0 #0",
+      "681292 behaviour_hit_ratio far",
+      "681292 behaviour_hit_ratio near"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 179
   },
   {
     "spell": 681539,
@@ -1866,9 +1898,14 @@
     "clause": "Damage dealt by Precision Shot now increases enemy Physical damage taken by $800578s1% for $800578d.",
     "labels": [
       "705028 effect_value 800578e0 #0",
-      "705028 spell_duration 800578 #1"
+      "705028 spell_duration 800578 #1",
+      "705028 behaviour_metric_delta applies_debuff"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 190
   },
   {
     "spell": 705031,
@@ -2004,9 +2041,15 @@
     "spell": 705047,
     "clause": "In addition, increases your chance to hit by $s2%.",
     "labels": [
-      "705047 effect_value e1 #1"
+      "705047 effect_value e1 #1",
+      "705047 behaviour_metric_delta spell_hit",
+      "705047 behaviour_metric_delta melee_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-09",
+    "claim_index": 204
   },
   {
     "spell": 705050,
@@ -2313,8 +2356,15 @@
   {
     "spell": 706281,
     "clause": "Critical strikes with Quick Shot now generate an additional stack of Advantage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706281 behaviour_metric_delta crit",
+      "706281 behaviour_metric_delta no_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 237
   },
   {
     "spell": 706282,
@@ -2348,9 +2398,16 @@
     "spell": 706483,
     "clause": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
     "labels": [
-      "706483 effect_value e0 #0"
+      "706483 effect_value e0 #0",
+      "706483 behaviour_hit_ratio above_80",
+      "706483 behaviour_hit_ratio middle",
+      "706483 behaviour_hit_ratio below_20"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 240
   },
   {
     "spell": 706748,
@@ -2358,12 +2415,13 @@
     "labels": [
       "706748 effect_value 706749e0 #0",
       "706748 spell_duration 706749 #1",
-      "706748 behaviour_hit_ratio knockout"
+      "706748 behaviour_hit_ratio knockout",
+      "706748 behaviour_metric_delta knockout_applies"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
+    "source_prove": "prove-07",
     "claim_index": 241
   },
   {
@@ -2392,12 +2450,13 @@
     "clause": "In addition, Instinct now grants you an additional $s2% of your Agility as melee attack power.",
     "labels": [
       "707319 effect_value e1 #2",
-      "707319 behaviour_metric_delta attack_power"
+      "707319 behaviour_metric_delta attack_power",
+      "707319 behaviour_metric_delta attack_power_gain"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08",
+    "source_prove": "prove-04",
     "claim_index": 244
   },
   {
@@ -2899,9 +2958,14 @@
     "spell": 800260,
     "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
     "labels": [
-      "800260 effect_value #3"
+      "800260 effect_value #3",
+      "800260 behaviour_metric_delta shared_cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 295
   },
   {
     "spell": 800261,
@@ -2999,9 +3063,14 @@
     "spell": 800262,
     "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
     "labels": [
-      "800262 effect_value #2"
+      "800262 effect_value #2",
+      "800262 behaviour_metric_delta shared_cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 303
   },
   {
     "spell": 803666,
@@ -3128,9 +3197,14 @@
     "spell": 801069,
     "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
     "labels": [
-      "801069 effect_value #1"
+      "801069 effect_value #1",
+      "801069 behaviour_metric_delta shared_cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 319
   },
   {
     "spell": 547205,
@@ -3564,9 +3638,15 @@
     "clause": "Your ability critical strikes now increase the damage the target takes from bleeds by $567588s1% for $567588d.",
     "labels": [
       "804178 effect_value 567588e0 #0",
-      "804178 spell_duration 567588 #1"
+      "804178 spell_duration 567588 #1",
+      "804178 behaviour_metric_delta crit",
+      "804178 behaviour_metric_delta no_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 365
   },
   {
     "spell": 804669,
