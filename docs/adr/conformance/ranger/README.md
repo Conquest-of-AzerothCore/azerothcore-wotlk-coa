@@ -13,3 +13,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0004](0004-ranger-dagger-in-either-hand.md) | Ranger dagger bonus with a dagger in either hand | accepted |
 | [0005](0005-hunting-quiver-critical-chance-against-beasts-and-dragonkin.md) | Hunting Quiver raises critical strike chance against Beasts and Dragonkin | accepted |
 | [0006](0006-toxic-dart-ranged-haste-on-period-and-duration.md) | Toxic Dart's ranged haste shortens its period and its duration | accepted |
+| [0008](0008-skirmisher-carries-its-toxic-dart-aura.md) | Skirmisher carries its Toxic Dart damage and tick rate aura | accepted |
