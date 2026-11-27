@@ -981,6 +981,10 @@ Unit.cpp:7107-7121). Two percentages of opposite signs are refused when the scen
 `relation: "additive"` (ADR 0420), on `group_stack_cap` and `party_stat_ratio`, adds the percent as points instead of
 multiplying: a crit chance of 5.25 reads 8.25 under +3%. Chilling Presence 300958: the grouped ally's melee crit
 chance gains 3 points, and the caster's Frost spell crit chance gains 3 with Electrifying Aura 560568 as well, not 6.
+An effect with `EffectRealPointsPerLevel` is read at the class file's `level`, counted from the spell's `BaseLevel`
+(`Records.levels_above_base`), and the contract names it (ADR 1336); before, the read refused it and `generate`
+stopped. Ranger Defense of the Ancients 705094 and Blood-Cursed Armor 685028 (both 390 armor + 25 per level above 30)
+read 1140 each at level 60, so with `relation: "additive"` the combined armor is the baseline plus 1140, not 2280.
 
 `party_stat_ratio` takes an optional `label_suffix`, appended to its label (`<spell> behaviour_party_stat_ratio
 <suffix>`) so a second entry of the spell reads another quantity, and `raid: true`, which groups four filler players

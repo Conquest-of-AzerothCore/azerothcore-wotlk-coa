@@ -14323,5 +14323,41 @@ class CostGateRootedDummyTests(unittest.TestCase):
                 behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(**changes))
 
 
+DEFENSE_OF_THE_ANCIENTS = 705094
+BLOOD_CURSED_ARMOR = 685028
+
+
+def per_level_group_stack_cap_entry() -> dict:
+    return {'spell': DEFENSE_OF_THE_ANCIENTS, 'name': 'Defense of the Ancients', 'kind': 'group_stack_cap',
+            'quote': 'Does not stack with similar effects.', 'effect': 0, 'partner': BLOOD_CURSED_ARMOR,
+            'partner_effect': 0, 'metric': 'armor', 'relation': 'additive', 'tolerance': 1}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class GroupStackCapPerLevelTests(unittest.TestCase):
+    def test_a_per_level_armor_aura_resolves_at_the_class_level(self):
+        for level, armor in ((60, 1140.0), (50, 890.0)):
+            with self.subTest(level=level):
+                scenario, [expectation] = behaviour_scenario({**CLASS_FILE, 'level': level},
+                                                             per_level_group_stack_cap_entry())
+                run.validate(scenario)
+                self.assertEqual((expectation.model['own_pct'], expectation.model['partner_pct']), (armor, armor))
+                self.assertIn(f'{DEFENSE_OF_THE_ANCIENTS} effect 0, {BLOOD_CURSED_ARMOR} effect 0 is resolved at '
+                              f'the reference level {level}', scenario['contract'])
+
+    def test_the_capped_reading_is_ok_and_the_summed_reading_alerts(self):
+        _, [expectation] = behaviour_scenario(CLASS_FILE, per_level_group_stack_cap_entry())
+        model = expectation.model
+        for combined, status in ((2140.0, 'ok'), (3280.0, 'alert')):
+            with self.subTest(combined=combined):
+                reads = FakeRun({model['baseline_label']: 1000.0, model['own_label']: 2140.0,
+                                 model['combined_label']: combined})
+                self.assertEqual(judge_behaviour(base_verdict(expectation), reads, expectation).status, status)
+
+    def test_a_flat_value_without_a_level_term_keeps_its_contract(self):
+        scenario, _ = group_stack_cap_scenario(CLASS_FILE, group_stack_cap_spec(serendipity_group_stack_cap_entry()))
+        self.assertNotIn('EffectRealPointsPerLevel', scenario['contract'])
+
+
 if __name__ == '__main__':
     unittest.main()

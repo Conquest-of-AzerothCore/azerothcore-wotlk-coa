@@ -4030,16 +4030,28 @@ GROUP_STACK_CAP_MECHANISM_PHRASES = {
 }
 
 
+def group_stack_cap_level_text(records: Records, spec: GroupStackCapSpec, level: int) -> str:
+    scaled = [f'{spell} effect {effect}' for spell, effect in (
+        (spec.value_spell or spec.spell, spec.effect), (spec.partner, spec.partner_effect),
+        *(((spec.spell, spec.personal_effect),) if spec.personal_effect is not None else ()))
+        if records.per_level(spell, effect)]
+    if not scaled:
+        return ''
+    return (f' The EffectRealPointsPerLevel term of {", ".join(scaled)} is resolved at the reference level {level}, '
+            f'counted from the spell\'s BaseLevel.')
+
+
 def group_stack_cap_scenario(class_file: dict, spec: GroupStackCapSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'group_stack_cap', spec.quote, 1.0)
     if spec.swing_ms and (spec.marker_spell is None or spec.metric != SWING_INTERVAL_METRIC
                           or spec.fields.get('since_spell') != spec.marker_spell):
         raise ValueError(f'{spec.spell} group_stack_cap swings read {SWING_INTERVAL_METRIC} since its marker_spell')
-    own_pct = records.single_value(spec.value_spell or spec.spell, spec.effect)
-    partner_pct = records.single_value(spec.partner, spec.partner_effect)
-    personal_pct = records.single_value(spec.spell, spec.personal_effect) if spec.personal_effect is not None \
-        else 0.0
+    level = class_file['level']
+    own_pct = records.single_value(spec.value_spell or spec.spell, spec.effect, level)
+    partner_pct = records.single_value(spec.partner, spec.partner_effect, level)
+    personal_pct = records.single_value(spec.spell, spec.personal_effect, level) \
+        if spec.personal_effect is not None else 0.0
     baseline_label = group_stack_cap_label(spec, 'baseline')
     own_label = group_stack_cap_label(spec, 'own')
     combined_label = group_stack_cap_label(spec, 'combined')
@@ -4077,6 +4089,7 @@ def group_stack_cap_scenario(class_file: dict, spec: GroupStackCapSpec) -> tuple
                     f'in full.',
         'players': [player_fixture(class_file)],
         'steps': steps}
+    scenario['contract'] += group_stack_cap_level_text(records, spec, level)
     if spec.fields.get('target') == TARGET or spec.swing_ms:
         scenario['creatures'] = [creature_fixture(class_file)]
     if spec.swing_ms:
