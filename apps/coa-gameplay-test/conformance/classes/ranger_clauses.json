@@ -63,14 +63,26 @@
   {
     "spell": 92117,
     "clause": "Your damaging critical strikes now spawn a green Dream Flower at a random location within 15 yds of you.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92117 behaviour_metric_delta crit_spawn"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 4
   },
   {
     "spell": 92117,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92117 behaviour_metric_delta crit_once"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 5
   },
   {
     "spell": 92117,
@@ -146,7 +158,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "prove-01",
     "claim_index": 10
   },
   {
@@ -470,9 +482,15 @@
     "spell": 520369,
     "clause": "Increases your chance to dodge and parry by $s1% and reduces the chance enemies have to detect you while stealthed.",
     "labels": [
-      "520369 effect_value e0 #0"
+      "520369 effect_value e0 #0",
+      "520369 behaviour_metric_delta dodge",
+      "520369 behaviour_metric_delta parry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 41
   },
   {
     "spell": 520492,
@@ -620,9 +638,15 @@
     "spell": 520585,
     "clause": "and transforms them into a bush, stealthing them for $524613d.",
     "labels": [
-      "520585 spell_duration 524613 #1"
+      "520585 spell_duration 524613 #1",
+      "520585 behaviour_cast_applies_aura stealth_duration",
+      "520585 behaviour_expiry stealth_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 54
   },
   {
     "spell": 520586,
@@ -649,8 +673,15 @@
   {
     "spell": 520621,
     "clause": "Your War Falcons and Dragonhawks now grant you a stack of Coordination when they deal damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520621 behaviour_metric_delta stack_grant",
+      "520621 behaviour_metric_delta stack_grant_dragonhawk"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 57
   },
   {
     "spell": 520621,
@@ -826,9 +857,14 @@
     "spell": 520925,
     "clause": "Woodland Arrow now spawns a rare red Dream Flower at a random location near you for $521222d.",
     "labels": [
-      "520925 spell_duration 521222 #0"
+      "520925 spell_duration 521222 #0",
+      "520925 behaviour_metric_delta red_flower_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 72
   },
   {
     "spell": 520925,
@@ -1201,7 +1237,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-14",
+    "source_prove": "prove-01",
     "claim_index": 106
   },
   {
@@ -1352,12 +1388,18 @@
       "560805 behaviour_detection stealth unrevealed",
       "560805 behaviour_detection invisibility hidden",
       "560805 behaviour_detection invisibility revealed",
-      "560805 behaviour_detection invisibility unrevealed"
+      "560805 behaviour_detection invisibility unrevealed",
+      "560805 behaviour_detection client stealth hidden",
+      "560805 behaviour_detection client stealth revealed",
+      "560805 behaviour_detection client stealth unrevealed",
+      "560805 behaviour_detection client invisibility hidden",
+      "560805 behaviour_detection client invisibility revealed",
+      "560805 behaviour_detection client invisibility unrevealed"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-14",
+    "source_prove": "prove-02",
     "claim_index": 120
   },
   {
@@ -1562,9 +1604,14 @@
     "labels": [
       "570014 effect_value e1 #0",
       "570014 effect_value e0 #1",
-      "570014 effect_radius e0 #2"
+      "570014 effect_radius e0 #2",
+      "570014 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 138
   },
   {
     "spell": 570014,
@@ -2564,9 +2611,15 @@
     "spell": 705074,
     "clause": "Your Skullpiercers and Woodland Arrows used with 5 stacks of Advantage now restore $520784s3% Focus",
     "labels": [
-      "705074 effect_value 520784e2 #0"
+      "705074 effect_value 520784e2 #0",
+      "705074 behaviour_metric_delta focus_skullpiercer",
+      "705074 behaviour_metric_delta focus_woodland"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 225
   },
   {
     "spell": 705074,
@@ -2860,16 +2913,28 @@
   {
     "spell": 707534,
     "clause": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707534 behaviour_metric_delta stack_on_spawn"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 248
   },
   {
     "spell": 707534,
     "clause": "At $u stacks,",
     "labels": [
-      "707534 max_stacks 707539 #0"
+      "707534 max_stacks 707539 #0",
+      "707534 behaviour_metric_delta ready_at_three",
+      "707534 behaviour_metric_delta not_ready_at_two"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 249
   },
   {
     "spell": 707534,
@@ -3197,9 +3262,15 @@
     "spell": 800088,
     "clause": "While active, you generate 3 Focus every $t3 sec.",
     "labels": [
-      "800088 aura_amplitude_ms #3"
+      "800088 aura_amplitude_ms #3",
+      "800088 behaviour_metric_delta focus_tick",
+      "800088 behaviour_metric_delta focus_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 281
   },
   {
     "spell": 800088,
@@ -3316,9 +3387,14 @@
     "spell": 800260,
     "clause": "stacks $500104u times.",
     "labels": [
-      "800260 max_stacks 500104 #2"
+      "800260 max_stacks 500104 #2",
+      "800260 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 293
   },
   {
     "spell": 800260,
@@ -3643,20 +3719,30 @@
     "spell": 547205,
     "clause": "dealing Ranged Weapon Damage plus $s1 to each enemy.",
     "labels": [
-      "547205 effect_value #1",
       "547205 behaviour_hit_ratio rap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
-    "claim_index": 321
+    "source_prove": "prove-04",
+    "claim_index": 321,
+    "reason": "The label is the unreadable '$s1' of 'plus $s1 to each enemy' (no readable value for a NORMALIZED_WEAPON_DMG flat term); the claim's '$s1' flat part and the 'Ranged Weapon Damage' formula are measured by the behaviour_hit_ratio rap pair (expected ratio 2.814 includes the +32 flat part; a reading without it would give 3.556), so the unreadable label measures nothing the hit does not. 'to each enemy' (chain) is the count claim of clause 320 and is not part of this clause's stated values.",
+    "dropped_labels": [
+      "547205 effect_value #1"
+    ]
   },
   {
     "spell": 547205,
     "clause": "Generates 1 stack of Advantage for each enemy hit.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "547205 behaviour_metric_delta advantage_one",
+      "547205 behaviour_metric_delta advantage_three"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 322
   },
   {
     "spell": 801345,
@@ -3893,9 +3979,16 @@
     "clause": "and disease effect every $t1 sec for $d.",
     "labels": [
       "802839 aura_amplitude_ms #1",
-      "802839 aura_duration_ms #2"
+      "802839 aura_duration_ms #2",
+      "802839 behaviour_metric_delta tick_first",
+      "802839 behaviour_metric_delta tick_second",
+      "802839 behaviour_metric_delta tick_total"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 343
   },
   {
     "spell": 802839,
@@ -3968,9 +4061,15 @@
     "spell": 503103,
     "clause": "If the target is bleeding, this deals $92116s3% increased damage.",
     "labels": [
-      "503103 effect_value 92116e2 #3"
+      "503103 effect_value 92116e2 #3",
+      "503103 behaviour_hit_ratio bleeding",
+      "503103 behaviour_hit_ratio not_bleeding"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 351
   },
   {
     "spell": 503103,
@@ -4389,9 +4488,15 @@
     "labels": [
       "806360 effect_value e2 #2",
       "806360 aura_amount e2 #2",
-      "806360 aura_amplitude_ms #3"
+      "806360 aura_amplitude_ms #3",
+      "806360 behaviour_metric_delta focus_tick",
+      "806360 behaviour_metric_delta focus_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 391
   },
   {
     "spell": 806360,
