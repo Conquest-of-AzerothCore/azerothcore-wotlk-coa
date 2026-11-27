@@ -1,0 +1,3340 @@
+[
+  {
+    "spell": 92115,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92115,
+    "clause": "Increases the damage and tick rate of Toxic Dart by $500022s1%.",
+    "labels": [
+      "92115 effect_value 500022e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92115,
+    "clause": "Your ranged abilities against Poisoned targets now ignores $s3% of enemy armor.",
+    "labels": [
+      "92115 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92116,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92116,
+    "clause": "Your Wild Strike now generates 1 additional Advantage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92116,
+    "clause": "Removes the minimum range of your ranged abilities.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92117,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92117,
+    "clause": "Your damaging critical strikes now spawn a green Dream Flower at a random location within 15 yds of you.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92117,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92117,
+    "clause": "When an ally runs over the flower, they consume it to heal for $561007s2% maximum health",
+    "labels": [
+      "92117 effect_value 561007e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92117,
+    "clause": "and gain $561007s1% increased movement speed for $561007d.",
+    "labels": [
+      "92117 effect_value 561007e0 #1",
+      "92117 spell_duration 561007 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300460,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 300460,
+    "clause": "Allows the periodic damage dealt by Serrated Shot to critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300700,
+    "clause": "Increases the range of your ranged abilities and Auto Shot by $s1 yds.",
+    "labels": [
+      "300700 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300706,
+    "clause": "Increases the ranged weapon damage dealt by Quick Shot by $s1%.",
+    "labels": [
+      "300706 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300897,
+    "clause": "Damage dealt by Skullpiercer is increased by 30% against Poisoned targets.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 301066,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 301066,
+    "clause": "Increases your ranged haste by $s1% of your Agility.",
+    "labels": [
+      "301066 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301146,
+    "clause": "Increases your attack power and Agility by $s1%.",
+    "labels": [
+      "301146 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301248,
+    "clause": "Increases your attack power and Agility by $s1%.",
+    "labels": [
+      "301248 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301249,
+    "clause": "Damage dealt by Auto Shot now restores $561183s1 Focus.",
+    "labels": [
+      "301249 effect_value 561183e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301359,
+    "clause": "Increases the ranged weapon damage dealt by Quick Shot by $s1%.",
+    "labels": [
+      "301359 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301365,
+    "clause": "Reduces the cooldown of Bushcraft Glider by $/1000;s1 sec.",
+    "labels": [
+      "301365 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500071,
+    "clause": "Shoot at an enemy's throat with a toxin-laced arrow, dealing ${$m1+0+$RAP*0.360687} Nature damage",
+    "labels": [
+      "500071 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500071,
+    "clause": "and silencing them for $500616d.",
+    "labels": [
+      "500071 spell_duration 500616 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500071,
+    "clause": "Duration increased by $/1000;704337S1 sec per stack of Advantage.",
+    "labels": [
+      "500071 effect_value 704337e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575836,
+    "clause": "Fire a serrated arrow at an enemy, causing them to bleed for ${$m1+0+$RAP*.25} Physical damage,",
+    "labels": [
+      "575836 effect_value e0 #0",
+      "575836 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575836,
+    "clause": "repeating every $t1 sec for $d.",
+    "labels": [
+      "575836 aura_amplitude_ms #1",
+      "575836 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 575836,
+    "clause": "Duration increased by $/1000;804329s2 sec per stack of Advantage.",
+    "labels": [
+      "575836 effect_value 804329e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572732,
+    "clause": "Generates 1 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572732,
+    "clause": "Shoot an enemy, dealing $s2% Ranged Weapon Damage plus ${$m1+0}.",
+    "labels": [
+      "572732 effect_value e1 #0",
+      "572732 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572113,
+    "clause": "Precisely shoot an enemy from a great distance, inflicting ${$m1+$RAP*0.485} Physical damage.",
+    "labels": [
+      "572113 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572113,
+    "clause": "Damage increased for each stack of Advantage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572113,
+    "clause": "Usable while in Elude.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500103,
+    "clause": "Ranged abilities deal $s1% additional direct Fire damage to your target",
+    "labels": [
+      "500103 effect_value e0 #0",
+      "500103 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500103,
+    "clause": "and up to $681109i nearby enemies.",
+    "labels": [
+      "500103 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500103,
+    "clause": "This damage can benefit from your Burning Toxin and other effects that increase Fire damage and is able to critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500103,
+    "clause": "Only 1 Quiver may be active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500103,
+    "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
+    "labels": [
+      "500103 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500617,
+    "clause": "Punch an enemy in the throat, interrupting the enemy's spellcast, preventing any spell from that school of magic from being cast for $d.",
+    "labels": [
+      "500617 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504008,
+    "clause": "Reduces the cooldown of Crippling Shot and Snapseed by $s1%.",
+    "labels": [
+      "504008 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504329,
+    "clause": "Your Survival Potion now also heals you for $504328s1% of your maximum health with each tick.",
+    "labels": [
+      "504329 effect_value 504328e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573246,
+    "clause": "Generates 2 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573246,
+    "clause": "Shoot a powerful arrow at the target dealing $s2% Ranged Weapon Damage plus $s1.",
+    "labels": [
+      "573246 effect_value e1 #0",
+      "573246 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573246,
+    "clause": "Only usable on enemies below 20% health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520353,
+    "clause": "Your Instinct now additionally increases your critical strike rating by $s1% of your Agility.",
+    "labels": [
+      "520353 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520369,
+    "clause": "Increases your chance to dodge and parry by $s1% and reduces the chance enemies have to detect you while stealthed.",
+    "labels": [
+      "520369 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520492,
+    "clause": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
+    "labels": [
+      "520492 effect_value e0 #0",
+      "520492 aura_amount e0 #0",
+      "520492 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520492,
+    "clause": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+    "labels": [
+      "520492 spell_duration 804457 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520568,
+    "clause": "Knock an enemy over the head, sapping them for $520568d (8 sec vs players).",
+    "labels": [
+      "520568 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520568,
+    "clause": "Can only affect 1 target at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520568,
+    "clause": "Damage dealt will interrupt this effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520568,
+    "clause": "Can only be used on Humanoids and Beasts that are not in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520574,
+    "clause": "Increases your critical strike chance by $s1%",
+    "labels": [
+      "520574 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520574,
+    "clause": "and Focus regeneration by $s2%.",
+    "labels": [
+      "520574 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520578,
+    "clause": "Surge with vitality, dispeling all harmful effects from yourself and increasing your movement speed by $s1% for $d.",
+    "labels": [
+      "520578 effect_value e0 #0",
+      "520578 aura_amount e0 #0",
+      "520578 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520578,
+    "clause": "Usable while stealthed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520581,
+    "clause": "Increases the critical damage of Flank by $s1%.",
+    "labels": [
+      "520581 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520585,
+    "clause": "Instantly dispels all movement slowing effects from allies within $a1 yds",
+    "labels": [
+      "520585 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520585,
+    "clause": "and transforms them into a bush, stealthing them for $524613d.",
+    "labels": [
+      "520585 spell_duration 524613 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520586,
+    "clause": "Falconstrike and Battle Screech now increase your movement speed by $520597s1% for $520597d.",
+    "labels": [
+      "520586 effect_value 520597e0 #0",
+      "520586 spell_duration 520597 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520615,
+    "clause": "Increases your Focus regeneration by $s1%.",
+    "labels": [
+      "520615 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520621,
+    "clause": "Your War Falcons and Dragonhawks now grant you a stack of Coordination when they deal damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520621,
+    "clause": "Increases your critical strike chance and critical damage by $s1% for $d,",
+    "labels": [
+      "520621 effect_value 520622e0 #0",
+      "520621 spell_duration 520622 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520621,
+    "clause": "stacking $u times.",
+    "labels": [
+      "520621 max_stacks 520622 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520628,
+    "clause": "Free up to $i nearby allies within $a1 yds of you for $d,",
+    "labels": [
+      "520628 effect_value #0",
+      "520628 effect_radius e0 #1",
+      "520628 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520628,
+    "clause": "causing them to become immune to roots and snares, and allowing their critical strikes to increase their movement speed by $520629s1% for $520629d.",
+    "labels": [
+      "520628 effect_value 520629e0 #3",
+      "520628 spell_duration 520629 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520753,
+    "clause": "Instantly generates 5 stacks of Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520753,
+    "clause": "and allows you to see nearby stealthed enemies for $520791d.",
+    "labels": [
+      "520753 spell_duration 520791 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520753,
+    "clause": "Usable while stealthed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520783,
+    "clause": "Killing an enemy that yields experience or honor now summons a War Falcon to aid you in combat for $807119d.",
+    "labels": [
+      "520783 spell_duration 807119 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520783,
+    "clause": "Can only occur once every 4 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520804,
+    "clause": "Reduces the Focus cost of Toxic Dart by $s1.",
+    "labels": [
+      "520804 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520834,
+    "clause": "Increases the duration of Battle Screech and reduces the cooldown of Snapseed by $/1000;s1 sec.",
+    "labels": [
+      "520834 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520878,
+    "clause": "Increases your Focus regeneration by $s1%.",
+    "labels": [
+      "520878 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520879,
+    "clause": "Increases your critical strike chance by $s1%",
+    "labels": [
+      "520879 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520879,
+    "clause": "and Focus regeneration by $s2%.",
+    "labels": [
+      "520879 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520925,
+    "clause": "Woodland Arrow now spawns a rare red Dream Flower at a random location near you for $521222d.",
+    "labels": [
+      "520925 spell_duration 521222 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520925,
+    "clause": "Critical strikes will apply a stack of Petals to red Dream Flowers.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520925,
+    "clause": "At 10 stacks,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520925,
+    "clause": "your next Ranger Horn will cause the flower to burst, granting a buff to allies within 20 yards that causes damage dealt to heal them for $521451s1% of the damage dealt",
+    "labels": [
+      "520925 effect_value 521451e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520925,
+    "clause": "and preventing their movement speed from being reduced below $521451s2% of normal speed,",
+    "labels": [
+      "520925 effect_value 521451e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520925,
+    "clause": "for $521451d.",
+    "labels": [
+      "520925 spell_duration 521451 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 523493,
+    "clause": "Increase the friendly target's armor by ${$m1+0}",
+    "labels": [
+      "523493 effect_value e0 #0",
+      "523493 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 523493,
+    "clause": "and all primary attributes by $s2 for $d.",
+    "labels": [
+      "523493 effect_value e1 #1",
+      "523493 aura_amount e1 #1",
+      "523493 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 523493,
+    "clause": "@ext:Does not stack with other similar effects.:ext@",
+    "labels": [
+      "523493 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 523513,
+    "clause": "Increases nearby party and raid member's armor by ${$m1+0}",
+    "labels": [
+      "523513 effect_value e0 #0",
+      "523513 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 523513,
+    "clause": "and all primary attributes by $s2 for $d.",
+    "labels": [
+      "523513 effect_value e1 #1",
+      "523513 aura_amount e1 #1",
+      "523513 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524600,
+    "clause": "Emanate an aura for $520084d,",
+    "labels": [
+      "524600 spell_duration 520084 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524600,
+    "clause": "causing allied players to deal ${$RAP*0.35} additional damage as Stormstrike Damage when they deal direct damage.",
+    "labels": [
+      "524600 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524600,
+    "clause": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
+    "labels": [
+      "524600 spell_duration 573255 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524654,
+    "clause": "Your Skullpiercer and Assault used with 5 stacks of Advantage now extends the duration of Dirty Blades by $/1000;524653s1 sec.",
+    "labels": [
+      "524654 effect_value 524653e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524831,
+    "clause": "Critical strikes with Quick Shot or Falconstrike now reduce the cast time and cost of your next ability that consumes Advantage by $503647s1% for $503647d,",
+    "labels": [
+      "524831 effect_value 503647e0 #0",
+      "524831 spell_duration 503647 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524831,
+    "clause": "stacking $503647u times.",
+    "labels": [
+      "524831 max_stacks 503647 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524864,
+    "clause": "Elude no longer reduces your movement speed and now regenerates $524863s1% maximum health every $t1 sec.",
+    "labels": [
+      "524864 effect_value 524863e0 #0",
+      "524864 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524867,
+    "clause": "Your Hunting Shot now deals $s1% increased damage for each subsequent target it ricochets to.",
+    "labels": [
+      "524867 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524870,
+    "clause": "Shoot a burning arrow dealing ${$m1+0+$RAP*0.27} Fire damage to an enemy",
+    "labels": [
+      "524870 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524870,
+    "clause": "and up to $i enemies within $a1 yds,",
+    "labels": [
+      "524870 effect_value #1",
+      "524870 effect_radius e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524870,
+    "clause": "and causing your next 3 direct damage Advantage spenders to deal $524869s1% of their damage to nearby enemies.",
+    "labels": [
+      "524870 effect_value 524869e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524870,
+    "clause": "Direct damage increased by $801429s3% for each stack of Advantage.",
+    "labels": [
+      "524870 effect_value 801429e2 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524873,
+    "clause": "Direct Physical damage dealt now has an $h% chance to allow you to use Deadshot regardless of the targets health for $524872d.",
+    "labels": [
+      "524873 effect_value #0",
+      "524873 spell_duration 524872 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 525048,
+    "clause": "Increases the damage of Deadshot by $s1%.",
+    "labels": [
+      "525048 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 532261,
+    "clause": "Increases your Physical and Nature damage dealt by $632512s1% for each War Falcon or Dragonhawk you have active.",
+    "labels": [
+      "532261 effect_value 632512e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 534605,
+    "clause": "The current party or raid member targeted will receive the threat caused by your next damaging attack and all actions taken for $535214d afterwards.",
+    "labels": [
+      "534605 spell_duration 535214 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 557325,
+    "clause": "Teleport to an enemy, summon a decoy beneath them, and mark them for $d.",
+    "labels": [
+      "557325 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 557325,
+    "clause": "Dealing melee damage to them adds a stack to this effect, up to $u stacks.",
+    "labels": [
+      "557325 max_stacks 557325 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 557325,
+    "clause": "Reactivating this ability within $557326d deals ${$557328m1+$AP*.55} Physical damage to your target,",
+    "labels": [
+      "557325 spell_duration 557326 #2",
+      "557325 effect_value 557328e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 557325,
+    "clause": "increased by $s3% for each stack on the target, and then teleports you back to your decoy.",
+    "labels": [
+      "557325 effect_value e2 #4",
+      "557325 aura_amount e2 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 557325,
+    "clause": "Usable while in Elude.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 557333,
+    "clause": "Appear behind your target from the shadows, stunning them for $d.",
+    "labels": [
+      "557333 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560339,
+    "clause": "Your Woodland Adept and Elude now triggers a $s1% reduced cooldown for each stack of Advantage active when cast.",
+    "labels": [
+      "560339 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560340,
+    "clause": "Increases your damage dealt by $705046s1% for $705046d after leaving Elude.",
+    "labels": [
+      "560340 effect_value 705046e0 #0",
+      "560340 spell_duration 705046 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560341,
+    "clause": "Melee and ranged auto attacks now have a $h% chance to strike an additional time for $s1% of the damage dealt.",
+    "labels": [
+      "560341 effect_value #0",
+      "560341 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560341,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560344,
+    "clause": "Your Wild Strike now strikes 2 additional nearby enemies, but deals reduced damage with each enemy struck.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560495,
+    "clause": "Removes the Focus cost of Snatch.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560531,
+    "clause": "Increases party and raid member's melee and ranged attack power by $s1%.",
+    "labels": [
+      "560531 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560531,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560531,
+    "clause": "In addition, increases your damage dealt by $s3%.",
+    "labels": [
+      "560531 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560688,
+    "clause": "Abilities used with 5 stacks of Advantage now refresh the duration of your active Skirmish by $/1000;560689s1 sec.",
+    "labels": [
+      "560688 effect_value 560689e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560701,
+    "clause": "You now have a $s1% chance to not consume Advantage on cast.",
+    "labels": [
+      "560701 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560802,
+    "clause": "Damage dealt by Woodland Arrow and Emerald Arrow now poison enemies for $586212d,",
+    "labels": [
+      "560802 spell_duration 586212 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560802,
+    "clause": "dealing ${$586212m1*$<scalingbp>+$RAP*.15} Nature damage every $586212T1 sec.",
+    "labels": [
+      "560802 effect_value 586212e0 #1",
+      "560802 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560805,
+    "clause": "Mark an enemy for total destruction, increasing your allies ranged attack power against the target by ${$m1+$ppl1}",
+    "labels": [
+      "560805 effect_value e0 #0",
+      "560805 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560805,
+    "clause": "and dealing $o2 Nature damage over $d.",
+    "labels": [
+      "560805 effect_value #1",
+      "560805 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560805,
+    "clause": "The marked target can always be seen by the Ranger whether it stealths or turns invisible",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560805,
+    "clause": "@ext:A Branded target cannot be affected by Thalassian Brand again for $570167d.:ext@",
+    "labels": [
+      "560805 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560810,
+    "clause": "Auto shots now have a $h% chance to extend the duration of your Serrated Shot by $/1000;561109s1 sec.",
+    "labels": [
+      "560810 effect_value #0",
+      "560810 effect_value 561109e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560812,
+    "clause": "Increases the effectiveness of Quivers by $s1%.",
+    "labels": [
+      "560812 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560814,
+    "clause": "Reduces the cooldown of Adrenaline Rush by $/1000;s1 sec.",
+    "labels": [
+      "560814 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560959,
+    "clause": "Increases the dodge chance provided by Briar Veil by $s1%.",
+    "labels": [
+      "560959 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561186,
+    "clause": "Launch darts at up to $i nearby enemies,",
+    "labels": [
+      "561186 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561186,
+    "clause": "dealing ${$m1+0+$AP*0.3} Ranged Physical damage.",
+    "labels": [
+      "561186 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561186,
+    "clause": "Damage increased and strikes $801429s2 additional target for each stack of Advantage.",
+    "labels": [
+      "561186 effect_value 801429e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561106,
+    "clause": "Increases the range of Snatch by $s1 yds.",
+    "labels": [
+      "561106 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561110,
+    "clause": "Reduces the cooldown of Cutthroat by $/1000;s2 sec,",
+    "labels": [
+      "561110 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561110,
+    "clause": "but reduces the range of Cutthroat by $s3 yds.",
+    "labels": [
+      "561110 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561315,
+    "clause": "Stab an enemy with a rusty shiv, accumulating 20% of all damage you deal to them over the next $d and dealing damage at the end of the duration for the total amount.",
+    "labels": [
+      "561315 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561320,
+    "clause": "Increases the movement speed granted by Adrenaline Rush by $s2%.",
+    "labels": [
+      "561320 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561395,
+    "clause": "Summon a falcon and see through its eyes for $d, allowing you to see stealthed and invisible enemies and to track humanoids for the duration.",
+    "labels": [
+      "561395 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561395,
+    "clause": "Usable while in Elude.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 562301,
+    "clause": "Befriend a beast, taking control of it for $d (8 sec vs players).",
+    "labels": [
+      "562301 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 562301,
+    "clause": "Only one beast can be befriended at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 570014,
+    "clause": "Fire a volley of powerful shots that pierce through Armor, dealing $s2% Ranged Weapon Damage plus ${$m1+0} to all targets in a $a1 yd line.",
+    "labels": [
+      "570014 effect_value e1 #0",
+      "570014 effect_value e0 #1",
+      "570014 effect_radius e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570014,
+    "clause": "While Skirmish is active this ability is guaranteed to critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 570015,
+    "clause": "Slip into the shadows, entering an improved stealth mode, increases your movement speed by $570017s1% for $570017d, and applies Elude.",
+    "labels": [
+      "570015 effect_value 570017e0 #0",
+      "570015 spell_duration 570017 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570737,
+    "clause": "Your War Falcons and Dragonhawks now have a $h% chance to deal additional Physical damage to $570749x nearby enemies.",
+    "labels": [
+      "570737 effect_value #0",
+      "570737 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572178,
+    "clause": "Launch a heavy blunt arrow at an enemy that reduces their armor by $s1% for $d.",
+    "labels": [
+      "572178 effect_value e0 #0",
+      "572178 aura_amount e0 #0",
+      "572178 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572178,
+    "clause": "Duration increased by $/1000;801700s3 sec per stack of Advantage.",
+    "labels": [
+      "572178 effect_value 801700e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572372,
+    "clause": "Gives a $h% chance to shoot an additional shot when doing damage with your auto shot,",
+    "labels": [
+      "572372 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572372,
+    "clause": "dealing $572419s1% Ranged Weapon damage as Nature damage, doubled against Poisoned targets.",
+    "labels": [
+      "572372 effect_value 572419e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573042,
+    "clause": "Reduces the cooldown of Horn spells by $s1%.",
+    "labels": [
+      "573042 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573043,
+    "clause": "Increases the range of your ranged abilities by $s1 yds.",
+    "labels": [
+      "573043 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573043,
+    "clause": "In addition, your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+    "labels": [
+      "573043 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573044,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 573044,
+    "clause": "Allows the periodic damage dealt by Ravage to critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573056,
+    "clause": "Using a Horn now summons a Dragonhawk to assist you in combat for $573058d.",
+    "labels": [
+      "573056 spell_duration 573058 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573057,
+    "clause": "Increases the effectiveness of your Waterskins by $s1%.",
+    "labels": [
+      "573057 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573059,
+    "clause": "Damage dealt by War Falcons and Dragonhawks now has a $h% chance to reduce the enemy's resistances by ${-($803505m1+$803505ppl1)}",
+    "labels": [
+      "573059 effect_value #0",
+      "573059 effect_value 803505e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573059,
+    "clause": "and increase their Magic damage taken by $803505s2% for $803505d.",
+    "labels": [
+      "573059 effect_value 803505e1 #2",
+      "573059 spell_duration 803505 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573060,
+    "clause": "Every 5th Quick Shot within $573248d transforms into Falconstrike.",
+    "labels": [
+      "573060 spell_duration 573248 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573060,
+    "clause": "Using a Horn instantly transforms Quick Shot into Falconstrike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573060,
+    "clause": "$?a573338[][]Requires a Ranger's Horn or 5 Quick Shots",
+    "labels": [
+      "573060 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573060,
+    "clause": "Generates 2 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573060,
+    "clause": "Call a cast of falcons to strike an enemy, dealing 121% Ranged Weapon Damage plus ${$m1+0} Nature damage",
+    "labels": [
+      "573060 effect_value 806345e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573060,
+    "clause": "and calling 1 War Falcon to your aid for $520588d.",
+    "labels": [
+      "573060 spell_duration 520588 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573060,
+    "clause": "@ext:Redirects all active summons to attack your target.:ext@",
+    "labels": [
+      "573060 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573069,
+    "clause": "Increases the range of your ranged abilities by $s1 yds.",
+    "labels": [
+      "573069 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573069,
+    "clause": "In addition, your critical strike chance against Undead, Beasts, and Dragonkin is increased by $s2%.",
+    "labels": [
+      "573069 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573074,
+    "clause": "Reduces the cooldown of Horn spells by $s1%.",
+    "labels": [
+      "573074 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582855,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 582855,
+    "clause": "Adds $s1% to the bonuses that your stacks of Advantage provide.",
+    "labels": [
+      "582855 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680276,
+    "clause": "For $d,",
+    "labels": [
+      "680276 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680276,
+    "clause": "your melee auto attacks deal an additional $s1% of the damage dealt as Nature damage",
+    "labels": [
+      "680276 effect_value e0 #1",
+      "680276 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680276,
+    "clause": "and reduces your target's healing received by $520571s2% for $520571d,",
+    "labels": [
+      "680276 effect_value 520571e1 #2",
+      "680276 spell_duration 520571 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680276,
+    "clause": "stacking $520571u times.",
+    "labels": [
+      "680276 max_stacks 520571 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680276,
+    "clause": "Duration increased by $/1000;804329s2 sec for each stack of Advantage.",
+    "labels": [
+      "680276 effect_value 804329e1 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680276,
+    "clause": "Usable while in Elude.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680294,
+    "clause": "Enhance your party and raid members focus, increasing their melee and ranged attack power by $s1.",
+    "labels": [
+      "680294 effect_value e0 #0",
+      "680294 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680294,
+    "clause": "Lasts $d",
+    "labels": [
+      "680294 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680469,
+    "clause": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+    "labels": [
+      "680469 aura_amplitude_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680469,
+    "clause": "Your next Precision Shot now deals $s2% increased damage for $d,",
+    "labels": [
+      "680469 effect_value 680471e1 #1",
+      "680469 spell_duration 680471 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680469,
+    "clause": "stacking up to $u times.",
+    "labels": [
+      "680469 max_stacks 680471 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680470,
+    "clause": "Consuming Advantage now has a $803401s1% chance per Advantage spent to refund $807318s1 Focus.",
+    "labels": [
+      "680470 effect_value 803401e0 #0",
+      "680470 effect_value 807318e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680931,
+    "clause": "Periodic damage dealt with Serrated Shot and Toxic Dart now increases the damage of your next Precision Shot within $573202d by $573202s1%,",
+    "labels": [
+      "680931 spell_duration 573202 #0",
+      "680931 effect_value 573202e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680931,
+    "clause": "stacking $573202u times.",
+    "labels": [
+      "680931 max_stacks 573202 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681292,
+    "clause": "Increases the damage of Precision Shot by $s1% when used from 40 yds or further away from your target.",
+    "labels": [
+      "681292 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681539,
+    "clause": "Increases the Nature Resistance of all party and raid members by ${$m3} for $d.",
+    "labels": [
+      "681539 effect_value e2 #0",
+      "681539 aura_amount e2 #0",
+      "681539 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681539,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704311,
+    "clause": "Avoiding an attack now causes you to quickly stab an enemy with one of the arrows from your quiver, dealing ${$704314m2+$704314ppl2+$AP*1} Physical damage",
+    "labels": [
+      "704311 effect_value 704314e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704311,
+    "clause": "and reducing their attack speed by $704314s1% for $704314d.",
+    "labels": [
+      "704311 effect_value 704314e0 #1",
+      "704311 spell_duration 704314 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704312,
+    "clause": "Increases the damage of Skullpiercer and Precision Shot by $s1%.",
+    "labels": [
+      "704312 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704317,
+    "clause": "Increases your Agility by $s2%",
+    "labels": [
+      "704317 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704317,
+    "clause": "and reduces the duration of movement slowing effects on you by $s1%.",
+    "labels": [
+      "704317 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704320,
+    "clause": "Entering Elude generates 1 stack of Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704320,
+    "clause": "and $704321s2 Focus every $704321t1 sec for $704321d.",
+    "labels": [
+      "704320 effect_value 704321e1 #0",
+      "704320 aura_amplitude_ms #1",
+      "704320 spell_duration 704321 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705026,
+    "clause": "Reduces the cast time of your Bushcraft abilities by $s1%.",
+    "labels": [
+      "705026 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705028,
+    "clause": "Damage dealt by Precision Shot now increases enemy Physical damage taken by $800578s1% for $800578d.",
+    "labels": [
+      "705028 effect_value 800578e0 #0",
+      "705028 spell_duration 800578 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705031,
+    "clause": "Increases all party and raid member's melee and ranged haste by $s1%.",
+    "labels": [
+      "705031 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705031,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705031,
+    "clause": "In addition, increases your critical strike chance by $s2%.",
+    "labels": [
+      "705031 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705032,
+    "clause": "Increases your critical strike chance by $s1%",
+    "labels": [
+      "705032 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705032,
+    "clause": "and your hit chance by $s2%.",
+    "labels": [
+      "705032 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705033,
+    "clause": "Critical strikes with Skullpiercer and Precision Shot cause the enemy to bleed for an additional 15% damage of the damage dealt,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705033,
+    "clause": "plus an additional 35% over $782754d.",
+    "labels": [
+      "705033 spell_duration 782754 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705034,
+    "clause": "While in Elude, your critical strike chance is now increased by $s1%.",
+    "labels": [
+      "705034 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705039,
+    "clause": "Increases your maximum Focus by $s1.",
+    "labels": [
+      "705039 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705044,
+    "clause": "Increases the chance for Flank to critically strike by $s1%",
+    "labels": [
+      "705044 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705044,
+    "clause": "and increases your chance to resist root effects by $s2%.",
+    "labels": [
+      "705044 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705047,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705047,
+    "clause": "Auto attacks now have a $h% chance to reveal a fault in the enemy's defenses, causing your next instance of Physical ability damage to ignore Armor.",
+    "labels": [
+      "705047 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705047,
+    "clause": "Chance increased by 15% while wielding a polearm.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705047,
+    "clause": "In addition, increases your chance to hit by $s2%.",
+    "labels": [
+      "705047 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705050,
+    "clause": "Increases your damage against bleeding or Poisoned targets by $s1%.",
+    "labels": [
+      "705050 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705053,
+    "clause": "Increases the base damage of Skullpiercer and Flank by $s1%,",
+    "labels": [
+      "705053 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705053,
+    "clause": "plus an additional $707887s1% if you have a polearm equipped.",
+    "labels": [
+      "705053 effect_value 707887e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705054,
+    "clause": "Increases the damage dealt by your Searing and Poison Quivers by $s2%.",
+    "labels": [
+      "705054 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705054,
+    "clause": "In addition, dealing damage with Searing or Poison Quiver now grants a stack of Elven Enchantments.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705054,
+    "clause": "Cast time of the next Incendiary Shot within $d is reduced by $s1%",
+    "labels": [
+      "705054 spell_duration 560698 #1",
+      "705054 effect_value 560698e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705054,
+    "clause": "and critical strike chance increased by $s2%,",
+    "labels": [
+      "705054 effect_value 560698e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705054,
+    "clause": "stacking $u times.",
+    "labels": [
+      "705054 max_stacks 560698 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705055,
+    "clause": "Increases the tick rate of your periodic damage effects by $s1%.",
+    "labels": [
+      "705055 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705061,
+    "clause": "Increases the attack power scaling of Skullpiercer and Serrated Shot by $s1%.",
+    "labels": [
+      "705061 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705067,
+    "clause": "Reduces the cooldowns of Falcon's Call by $/1000;s1 sec.",
+    "labels": [
+      "705067 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705068,
+    "clause": "Removes the Focus cost of Falcon's Call, allows it to strike $s3 additional targets,",
+    "labels": [
+      "705068 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705068,
+    "clause": "and increases its range by $s2 yds.",
+    "labels": [
+      "705068 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706399,
+    "clause": "Empower party and raid members within $a1 yds,",
+    "labels": [
+      "706399 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706399,
+    "clause": "increasing their attack or spell power by $s1 for $d.",
+    "labels": [
+      "706399 effect_value e0 #1",
+      "706399 aura_amount e0 #1",
+      "706399 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706399,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705071,
+    "clause": "Increases the critical strike chance of Falconstrike and Emerald Arrow by $s2%.",
+    "labels": [
+      "705071 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705071,
+    "clause": "In addition, critical strikes with Falconstrike now increase the damage of subsequent Falconstrikes by $705078s1% for $705078d,",
+    "labels": [
+      "705071 effect_value 705078e0 #1",
+      "705071 spell_duration 705078 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705071,
+    "clause": "stacking $705078u times.",
+    "labels": [
+      "705071 max_stacks 705078 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705072,
+    "clause": "Increases the tick rate of Toxic Dart and Emerald Arrows by $s1%.",
+    "labels": [
+      "705072 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705074,
+    "clause": "Your Skullpiercers and Woodland Arrows used with 5 stacks of Advantage now restore $520784s3% Focus",
+    "labels": [
+      "705074 effect_value 520784e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705074,
+    "clause": "and summon a War Falcon for $520558d.",
+    "labels": [
+      "705074 spell_duration 520558 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705075,
+    "clause": "Periodic damage dealt now has a $h% chance to summon a War Falcon to aid you in battle for $520588d.",
+    "labels": [
+      "705075 effect_value #0",
+      "705075 spell_duration 520588 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705076,
+    "clause": "Increases the duration of War Falcons by $/1000;s1 sec.",
+    "labels": [
+      "705076 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705085,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705085,
+    "clause": "Each stack of Advantage spent now gives you a 20% chance to refund 1 stack of Advantage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705087,
+    "clause": "Adds $s1% to the damage dealt by Dirty Blades",
+    "labels": [
+      "705087 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705087,
+    "clause": "and causes its damage dealt to heal you equal to $s2% of the value.",
+    "labels": [
+      "705087 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705092,
+    "clause": "Increases your Agility and movement speed by $s1%.",
+    "labels": [
+      "705092 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705094,
+    "clause": "You now emanate an aura around you, increasing the Armor of party and raid members by ${$m1}.",
+    "labels": [
+      "705094 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705094,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705098,
+    "clause": "Reduces all damage taken by $680278s3% for each War Falcon or Dragonhawk you have active.",
+    "labels": [
+      "705098 effect_value 680278e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706277,
+    "clause": "Increases the effectiveness of your Adaptations by $s1%.",
+    "labels": [
+      "706277 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706281,
+    "clause": "Critical strikes with Quick Shot now generate an additional stack of Advantage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706282,
+    "clause": "Critically striking with Falconstrike will now summon an additional War Falcon.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706284,
+    "clause": "Your Adrenaline Rush now incurs a $s1% reduced cooldown when used while Elude is active.",
+    "labels": [
+      "706284 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706483,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 706483,
+    "clause": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
+    "labels": [
+      "706483 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706748,
+    "clause": "Knockout and Bushwhack now increases your damage dealt against the target by $706749s1% for $706749d.",
+    "labels": [
+      "706748 effect_value 706749e0 #0",
+      "706748 spell_duration 706749 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707319,
+    "clause": "Casting Instinct now also restores $s1 extra Focus",
+    "labels": [
+      "707319 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707319,
+    "clause": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+    "labels": [
+      "707319 spell_duration 520572 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707319,
+    "clause": "In addition, Instinct now grants you an additional $s2% of your Agility as melee attack power.",
+    "labels": [
+      "707319 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707380,
+    "clause": "Reduces the cooldown of Crippling Shot by $/1000;s1 sec.",
+    "labels": [
+      "707380 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707417,
+    "clause": "Increases your melee and ranged haste by $s1%.",
+    "labels": [
+      "707417 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707418,
+    "clause": "Reduces the cooldown of Survival Potion by $s1%.",
+    "labels": [
+      "707418 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707534,
+    "clause": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707534,
+    "clause": "At $u stacks,",
+    "labels": [
+      "707534 max_stacks 707539 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707534,
+    "clause": "your next Falconstrike within $712427d has $712427s2% reduced cost",
+    "labels": [
+      "707534 spell_duration 712427 #1",
+      "707534 effect_value 712427e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707534,
+    "clause": "and reduces the enemy's healing received by $712428s1% for $712428d.",
+    "labels": [
+      "707534 effect_value 712428e0 #3",
+      "707534 spell_duration 712428 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707744,
+    "clause": "Direct critical strikes while behind your target increase your haste by $704545s1% for $704545d,",
+    "labels": [
+      "707744 effect_value 704545e0 #0",
+      "707744 spell_duration 704545 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707744,
+    "clause": "or for your next 2 attacks.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707848,
+    "clause": "Increases your Agility and movement speed by $s1%.",
+    "labels": [
+      "707848 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707849,
+    "clause": "Increases your critical strike chance by $s1%",
+    "labels": [
+      "707849 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707849,
+    "clause": "and your hit chance by $s2%.",
+    "labels": [
+      "707849 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707850,
+    "clause": "Increases your damage against bleeding or Poisoned enemies by $s1%.",
+    "labels": [
+      "707850 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707884,
+    "clause": "Increases the attack power scaling of Skullpiercer and Serrated Shot by $s1%.",
+    "labels": [
+      "707884 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707885,
+    "clause": "While a polearm is equipped, your chance to trigger your Weapon Crafts and their damage dealt is increased by $712481s1%.",
+    "labels": [
+      "707885 effect_value 712481e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707888,
+    "clause": "Increases the damage of Serrated Shot by $s1%.",
+    "labels": [
+      "707888 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712477,
+    "clause": "Increases your Agility and movement speed by $s1%.",
+    "labels": [
+      "712477 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800077,
+    "clause": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed for $801472o1 Physical damage over $801472d,",
+    "labels": [
+      "800077 spell_duration 801472 #0",
+      "800077 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800077,
+    "clause": "stacking $801472u times.",
+    "labels": [
+      "800077 max_stacks 801472 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800077,
+    "clause": "Damage dealt by Quills now spreads your periodic effects to $560965i enemies within $560965a yds",
+    "labels": [
+      "800077 effect_value #2",
+      "800077 effect_value #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800077,
+    "clause": "and extends their duration by $/1000;561161s1 sec.",
+    "labels": [
+      "800077 effect_value 561161e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501732,
+    "clause": "Generates $?s500024[2][1] Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 501732,
+    "clause": "Strike an enemy wildly for $s1% Weapon Damage plus ${$m3+0}.",
+    "labels": [
+      "501732 effect_value e0 #0",
+      "501732 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501732,
+    "clause": "If dual wielding, deals additional Weapon Damage with your off-hand weapon.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800084,
+    "clause": "Thorns and leaves swirl around you, masking your movements for $d,",
+    "labels": [
+      "800084 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800084,
+    "clause": "increasing your dodge chance by $s1%",
+    "labels": [
+      "800084 effect_value e0 #1",
+      "800084 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800084,
+    "clause": "and causing dodging attacks to restore $803288s1% maximum health",
+    "labels": [
+      "800084 effect_value 803288e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800084,
+    "clause": "and $803288s2 Focus.",
+    "labels": [
+      "800084 effect_value 803288e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800086,
+    "clause": "Generates 1 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800086,
+    "clause": "Emanate an aura for $d that grants $s1% increased critical strike chance to party and raid members.",
+    "labels": [
+      "800086 aura_duration_ms #0",
+      "800086 effect_value e0 #1",
+      "800086 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800086,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800086,
+    "clause": "While active, you generate 3 Focus every $t2 sec.",
+    "labels": [
+      "800086 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800086,
+    "clause": "@ext:All Ranger's Horn spells share a cooldown.:ext@",
+    "labels": [
+      "800086 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800088,
+    "clause": "Generates 1 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800088,
+    "clause": "Emanate an aura for $d that reduces the resource costs of spells by $s1% for party",
+    "labels": [
+      "800088 aura_duration_ms #0",
+      "800088 effect_value e0 #1",
+      "800088 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800088,
+    "clause": "and raid members within $a1 yds.",
+    "labels": [
+      "800088 effect_radius e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800088,
+    "clause": "While active, you generate 3 Focus every $t3 sec.",
+    "labels": [
+      "800088 aura_amplitude_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800088,
+    "clause": "@ext:All Ranger's Horn spells share a cooldown.:ext@",
+    "labels": [
+      "800088 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800093,
+    "clause": "Generates 1 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800093,
+    "clause": "Swing your spear at all enemies in front of you dealing $s1% Weapon Damage",
+    "labels": [
+      "800093 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800093,
+    "clause": "and marking them for $800095d.",
+    "labels": [
+      "800093 spell_duration 800095 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800093,
+    "clause": "You may reactivate the ability to pull all marked enemies to your location.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800093,
+    "clause": "Each enemy pulled reduces the cooldown of your Hookshot by 3 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800150,
+    "clause": "Casting Toxic Dart and abilities that spend stacks of Advantage now have a $h% chance to spawn a green Dreamflower at a random location nearby within 15 yds of you.",
+    "labels": [
+      "800150 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800150,
+    "clause": "When an ally runs over the flower, they consume it to heal for $561007s2% maximum health",
+    "labels": [
+      "800150 effect_value 561007e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800150,
+    "clause": "and gain $561007s1% increased movement speed for $561007d.",
+    "labels": [
+      "800150 effect_value 561007e0 #2",
+      "800150 spell_duration 561007 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800150,
+    "clause": "@ext:You can only spawn Dreamflowers while in combat.:ext@",
+    "labels": [
+      "800150 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800260,
+    "clause": "Ranged abilities fire a poisoned arrow, dealing $500104o1 Nature damage over $500104d,",
+    "labels": [
+      "800260 effect_value #0",
+      "800260 spell_duration 500104 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800260,
+    "clause": "stacks $500104u times.",
+    "labels": [
+      "800260 max_stacks 500104 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800260,
+    "clause": "Only 1 Quiver may be active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800260,
+    "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
+    "labels": [
+      "800260 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800261,
+    "clause": "Increases melee and ranged haste by $s1%",
+    "labels": [
+      "800261 effect_value e0 #0",
+      "800261 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800261,
+    "clause": "and reduces the Focus costs of abilities by $s3%.",
+    "labels": [
+      "800261 effect_value e2 #1",
+      "800261 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800261,
+    "clause": "Only 1 Quiver may be active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800261,
+    "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
+    "labels": [
+      "800261 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800262,
+    "clause": "Increases your damage against Beasts and Dragonkin by $s1%",
+    "labels": [
+      "800262 effect_value e0 #0",
+      "800262 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800262,
+    "clause": "and your critical strike chance against them by $s2%.",
+    "labels": [
+      "800262 effect_value e1 #1",
+      "800262 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800262,
+    "clause": "Only 1 Quiver may be active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800262,
+    "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
+    "labels": [
+      "800262 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803666,
+    "clause": "Enhance an ally's focus, increasing their melee and ranged attack power by $s1.",
+    "labels": [
+      "803666 effect_value e0 #0",
+      "803666 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803666,
+    "clause": "Lasts $d",
+    "labels": [
+      "803666 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800358,
+    "clause": "You now fire an arrow every $t1 sec at enemies within $a1 yds affected by your Hunting Shot,",
+    "labels": [
+      "800358 aura_amplitude_ms #0",
+      "800358 effect_radius e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800358,
+    "clause": "dealing ${$801192m1+$801192ppl1}% Ranged Weapon Damage.",
+    "labels": [
+      "800358 effect_value 801192e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800358,
+    "clause": "Scales with Hunting Shot modifiers.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800359,
+    "clause": "Shoot a powerful arrow that deals Weapon Damage plus ${$m1+0}",
+    "labels": [
+      "800359 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800359,
+    "clause": "and stuns the target for $805958d.",
+    "labels": [
+      "800359 spell_duration 805958 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800359,
+    "clause": "Duration increased by $/1000;704337S1 sec per stack of Advantage.",
+    "labels": [
+      "800359 effect_value 704337e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802397,
+    "clause": "Launch a hook at a target attempting to lodge it into an open wound, dealing ${$m1+$AP*0.4785} Physical damage.",
+    "labels": [
+      "802397 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802397,
+    "clause": "If the target is bleeding, you can reactivate this to pull yourself to them, dealing $803852s1% Weapon Damage",
+    "labels": [
+      "802397 effect_value 803852e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802397,
+    "clause": "and generating 2 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800685,
+    "clause": "Leap backwards up to $a1 yds.",
+    "labels": [
+      "800685 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800685,
+    "clause": "$?s705034[\r\n\r\nYour next Skullpiercer used before you hit the ground is instant and deals $800684s2% increased damage for every $800685T2 second you were in the air, stacking $800684u times. \r\n\r\nSkullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801069,
+    "clause": "Increases your Physical damage and your critical damage by $s2%.",
+    "labels": [
+      "801069 effect_value e1 #0",
+      "801069 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801069,
+    "clause": "Only 1 Quiver may be active at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801069,
+    "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
+    "labels": [
+      "801069 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 547205,
+    "clause": "Fire a shot that ricochets between $x1 enemies,",
+    "labels": [
+      "547205 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 547205,
+    "clause": "dealing Ranged Weapon Damage plus $s1 to each enemy.",
+    "labels": [
+      "547205 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 547205,
+    "clause": "Generates 1 stack of Advantage for each enemy hit.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801345,
+    "clause": "Allows you to sneak around in stealth.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801345,
+    "clause": "$?s524864[][Reducing your movement speed by $524886s3% while stealthed.] Lasts $d.",
+    "labels": [
+      "801345 effect_value 524886e2 #0",
+      "801345 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801345,
+    "clause": "Cannot be used while in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801434,
+    "clause": "Your instinct kicks in, instantly restoring $s1 Focus",
+    "labels": [
+      "801434 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801434,
+    "clause": "and increasing your attack power by $s2% of your Agility for $d.",
+    "labels": [
+      "801434 effect_value e1 #1",
+      "801434 aura_amount e1 #1",
+      "801434 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801434,
+    "clause": "Usable while stealthed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801435,
+    "clause": "Knock an enemy out, incapacitating them for $706762d and removing bleed and poison effects from them.",
+    "labels": [
+      "801435 spell_duration 706762 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801435,
+    "clause": "Damage caused will interrupt this effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801435,
+    "clause": "$?s705060[\r\n\r\nFor the duration, enemies take $705060s3% increased damage from Assault.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801435,
+    "clause": "Usable while in Elude.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801438,
+    "clause": "Increases the critical strike chance of Wild Strike and Assault by $s1%.",
+    "labels": [
+      "801438 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801468,
+    "clause": "Critical strikes with direct damaging abilities now generate $801471s1 Focus.",
+    "labels": [
+      "801468 effect_value 801471e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801951,
+    "clause": "Your senses heighten, causing you to instantly generate 5 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801951,
+    "clause": "and granting the benefits of Elude without entering stealth for $d.",
+    "labels": [
+      "801951 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501721,
+    "clause": "Aim for the skull, dealing ${$m1+0+$RAP*0.25+$AP*.1} Physical damage.",
+    "labels": [
+      "501721 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 501721,
+    "clause": "Damage increased for each stack of Advantage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802039,
+    "clause": "Increases your critical strike chance by $s2%",
+    "labels": [
+      "802039 effect_value e1 #0",
+      "802039 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802039,
+    "clause": "and reduces your Focus costs by $s3%.",
+    "labels": [
+      "802039 effect_value e2 #1",
+      "802039 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802039,
+    "clause": "Lasts $/1000;804329s2 sec for each stack of Advantage.",
+    "labels": [
+      "802039 effect_value 804329e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802839,
+    "clause": "Drink a survival potion, dispelling all poison and disease effects and removing $704341s3 poison",
+    "labels": [
+      "802839 effect_value 704341e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802839,
+    "clause": "and disease effect every $t1 sec for $d.",
+    "labels": [
+      "802839 aura_amplitude_ms #1",
+      "802839 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802839,
+    "clause": "$?s504329[\r\nIn addition, restore $504328s1% of your maximum health  with each tick.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803104,
+    "clause": "Generates 2 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803104,
+    "clause": "Unleash 4 quick strikes over $d to an enemy,",
+    "labels": [
+      "803104 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803104,
+    "clause": "each dealing $803105s1% Weapon Damage.",
+    "labels": [
+      "803104 effect_value 803105e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803104,
+    "clause": "If the target is bleeding, each strike deals an additional ${$803106m1+$803106ppl1+$AP*.25} Physical damage.",
+    "labels": [
+      "803104 effect_value 803106e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803104,
+    "clause": "If the target is poisoned, each strike deals Nature damage instead of Physical damage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 503103,
+    "clause": "Assault a low health enemy, dealing $s3% Weapon Damage (${$m3*1.75}% with a dagger equipped) plus an additional ${$m1+0+$AP*1} Physical damage.",
+    "labels": [
+      "503103 effect_value e2 #0",
+      "503103 effect_value e2 #1",
+      "503103 effect_value e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503103,
+    "clause": "If the target is bleeding, this deals $92116s3% increased damage.",
+    "labels": [
+      "503103 effect_value 92116e2 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503103,
+    "clause": "Damage increased for each stack of Advantage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 503103,
+    "clause": "Only usable on enemies below 20% health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803113,
+    "clause": "Increases your off-hand weapon damage by $s1%.",
+    "labels": [
+      "803113 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803113,
+    "clause": "While wielding a polearm, the damage of your bleed effects is increased by $s2%.",
+    "labels": [
+      "803113 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803114,
+    "clause": "Damage dealt by Flank and Rusty Shiv now increases the target's damage taken from your Advantage spenders by $560722s1% for $560722d.",
+    "labels": [
+      "803114 effect_value 560722e0 #0",
+      "803114 spell_duration 560722 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803115,
+    "clause": "Snatch an enemy's melee weapons, disarming them for $d.",
+    "labels": [
+      "803115 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803115,
+    "clause": "If you are disarmed, you also return your weapon to yourself.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803864,
+    "clause": "Generates 1 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803864,
+    "clause": "Ravage an enemy, causing them to bleed out dealing ${($d*1000/$T1)*($m1+$AP*0.080055)} Physical damage over $d.",
+    "labels": [
+      "803864 effect_value #0",
+      "803864 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803855,
+    "clause": "Increases your off-hand weapon damage by $s1%.",
+    "labels": [
+      "803855 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803855,
+    "clause": "While wielding a polearm, the damage of your bleed effects is increased by $s2%.",
+    "labels": [
+      "803855 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803871,
+    "clause": "Increases the effectiveness of Instinct by $s1%.",
+    "labels": [
+      "803871 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503453,
+    "clause": "Toss a snapseed at an enemy, dealing ${$m1+0+$RAP*.3} Physical damage and knocking them back.",
+    "labels": [
+      "503453 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804178,
+    "clause": "Your ability critical strikes now increase the damage the target takes from bleeds by $567588s1% for $567588d.",
+    "labels": [
+      "804178 effect_value 567588e0 #0",
+      "804178 spell_duration 567588 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804669,
+    "clause": "Pick an enemy target's pocket.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806924,
+    "clause": "Set up a powerful magical arrow and then shoot it, dealing ${$m1+$RAP*0.2} Nature damage to the target, increased for each stack of Advantage.",
+    "labels": [
+      "806924 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806924,
+    "clause": "Creates an enchanted flare on the ground, causing nearby enemies to take ${$801935m1*$<scalingbp>+$RAP*0.2} Nature damage every $801935t1 sec,",
+    "labels": [
+      "806924 effect_value 801935e0 #1",
+      "806924 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806924,
+    "clause": "lasting $/1000;801700s1 sec for each stack of Advantage.",
+    "labels": [
+      "806924 effect_value 801700e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804715,
+    "clause": "Call down war falcons upon a targeted area, slowing up to $?s705068[10][$i] enemies within the area by $800252s2% for $800252d.",
+    "labels": [
+      "804715 effect_value #0",
+      "804715 effect_value 800252e1 #1",
+      "804715 spell_duration 800252 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804715,
+    "clause": "A Falcon is summoned for each enemy affected for $d.",
+    "labels": [
+      "804715 aura_duration_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804725,
+    "clause": "Fire a crippling shot at an enemy slowing movement speed by $s3%",
+    "labels": [
+      "804725 effect_value e2 #0",
+      "804725 aura_amount e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804725,
+    "clause": "and knocking them off their mounts, making them unable to mount again for $d.",
+    "labels": [
+      "804725 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804939,
+    "clause": "Reduces the cooldown of Elude and Knockout by $/1000;s1 sec.",
+    "labels": [
+      "804939 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582530,
+    "clause": "Generates 2 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 582530,
+    "clause": "Flank an enemy from behind, taking them by surprise and dealing $s2% Weapon Damage (${$m2*2}% if a dagger is equipped) plus ${$m1+0} Physical damage.",
+    "labels": [
+      "582530 effect_value e1 #0",
+      "582530 effect_value e1 #1",
+      "582530 effect_value e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805888,
+    "clause": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+    "labels": [
+      "805888 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805888,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806342,
+    "clause": "Launch an arrow with magical vines attached to it at your target, dealing ${$m2+0+$RAP*.33} Nature damage",
+    "labels": [
+      "806342 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806342,
+    "clause": "and rooting them for $d (8 sec vs players).",
+    "labels": [
+      "806342 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806342,
+    "clause": "Damage caused may interrupt the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806342,
+    "clause": "Hits $/1000;704337S1 additional nearby target per stack of Advantage.",
+    "labels": [
+      "806342 effect_value 704337e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806359,
+    "clause": "Generates 1 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806359,
+    "clause": "Emanate an aura for $d that grants party",
+    "labels": [
+      "806359 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806359,
+    "clause": "and raid members a $560809h% chance when they cast a spell or ability to heal themselves for ${$560808m1+$560808ppl1+$AP*0.1295}.",
+    "labels": [
+      "806359 effect_value #1",
+      "806359 effect_value 560808e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806359,
+    "clause": "While active, you generate 3 Focus every $t3 sec.",
+    "labels": [
+      "806359 aura_amplitude_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806359,
+    "clause": "@ext:All Ranger's Horn spells share a cooldown.:ext@",
+    "labels": [
+      "806359 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806360,
+    "clause": "Generates 1 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806360,
+    "clause": "Emanate an aura for $d that grants $s1% increased haste to party and raid members.",
+    "labels": [
+      "806360 aura_duration_ms #0",
+      "806360 effect_value e0 #1",
+      "806360 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806360,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806360,
+    "clause": "While active, you generate $806360s3 Focus every $t3 sec.",
+    "labels": [
+      "806360 effect_value e2 #2",
+      "806360 aura_amount e2 #2",
+      "806360 aura_amplitude_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806360,
+    "clause": "@ext:All Ranger's Horn spells share a cooldown.\r\n:ext@",
+    "labels": [
+      "806360 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806448,
+    "clause": "Shoot a magical arrow, dealing ${$m1+0+$RAP*0.35} Physical damage",
+    "labels": [
+      "806448 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806448,
+    "clause": "and reducing the cooldown of active Horn spells by $/1000;520614s2 sec.",
+    "labels": [
+      "806448 effect_value 520614e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806448,
+    "clause": "Damage and cooldown reduction increased for each stack of Advantage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806957,
+    "clause": "Periodic damage dealt now generates $525081s1 Focus.",
+    "labels": [
+      "806957 effect_value 525081e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806957,
+    "clause": "In addition, the range of your Bushwhack is increased by $s2 yds.",
+    "labels": [
+      "806957 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806973,
+    "clause": "While you have daggers equipped, direct critical strikes on enemies below 35% health now have a chance to allow the use of abilities as if you were in Elude for $806974d.",
+    "labels": [
+      "806973 spell_duration 806974 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806978,
+    "clause": "Every 2nd critical strike with Skullpiercer or Assault within $684329d now transforms your next Assault within $681787d into Sucker Punch.",
+    "labels": [
+      "806978 spell_duration 684329 #0",
+      "806978 spell_duration 681787 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806978,
+    "clause": "Sucker punch an enemy, dealing ${$m1*$<scalingbp>+$AP*0.35} Physical damage",
+    "labels": [
+      "806978 effect_value 681235e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806978,
+    "clause": "and generating 5 stacks of Advantage.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806978,
+    "clause": "Scales with modifiers to Assault.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806978,
+    "clause": "For $681498d,",
+    "labels": [
+      "806978 spell_duration 681498 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806978,
+    "clause": "the critical strike chance of Assault is increased by $681498s1%.",
+    "labels": [
+      "806978 effect_value 681498e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807023,
+    "clause": "While you have a polearm equipped, your Wild Strike now has a $h% chance to strike 3 additional times.",
+    "labels": [
+      "807023 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807206,
+    "clause": "Reduces the Focus cost of Flank, Blackjack, and Wild Strike by $s1%.",
+    "labels": [
+      "807206 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807330,
+    "clause": "Generates 1 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807330,
+    "clause": "Toss a poison-coated dart at an enemy, dealing $o1 Nature damage over $d,",
+    "labels": [
+      "807330 effect_value #0",
+      "807330 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807330,
+    "clause": "and silencing them for $807821d.",
+    "labels": [
+      "807330 spell_duration 807821 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807330,
+    "clause": "@ext:Periodic damage dealt by this benefits from your ranged haste:ext@",
+    "labels": [
+      "807330 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807459,
+    "clause": "Damage dealt by Snapseed now reduces the enemy's chance to hit by $807553s1% for $807553d.",
+    "labels": [
+      "807459 effect_value 807553e0 #0",
+      "807459 spell_duration 807553 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807493,
+    "clause": "Increases the critical strike chance of Precision Shot by $s1% on enemies above 80% health.",
+    "labels": [
+      "807493 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807626,
+    "clause": "Increases the duration of Knockout and Crippling Shot by $/1000;s1 sec.",
+    "labels": [
+      "807626 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807668,
+    "clause": "Increases the damage and duration of Toxic Dart and Ravage by $s1%.",
+    "labels": [
+      "807668 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807820,
+    "clause": "Generates 1 Advantage",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807820,
+    "clause": "Throw dust in an enemy's eyes, reducing their chance to hit by 100%",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807820,
+    "clause": "and dazing them for $d.",
+    "labels": [
+      "807820 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807820,
+    "clause": "While in combat, you remain stealthed for 2 sec after using Dust Toss.",
+    "labels": [],
+    "kind": "claim"
+  }
+]
