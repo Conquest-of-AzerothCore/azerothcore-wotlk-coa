@@ -14390,6 +14390,16 @@ class CastStateKeptTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     behaviour_scenario(CLASS_FILE, guise_kept_entry(**changes))
 
+    def test_a_spell_that_applies_the_state_itself_is_refused(self):
+        elude_quote = 'Allows you to sneak around in stealth.'
+        for changes, cause in (({'state_aura': 520791}, 'effect 0 triggers 520791: 520791 is 520791 itself'),
+                               ({'spell': ELUDE, 'quote': elude_quote, 'state_aura': 804329},
+                                f'{ELUDE} effect 1 applies aura 16'),
+                               ({'spell': ELUDE, 'quote': elude_quote}, f'{ELUDE} is {ELUDE} itself')):
+            with self.subTest(changes=changes):
+                with self.assertRaisesRegex(ValueError, f'kept reads .*{cause}'):
+                    behaviour_scenario(CLASS_FILE, guise_kept_entry(**changes))
+
     def test_a_state_the_spell_breaks_or_the_control_keeps_alerts(self):
         _, expectations = behaviour_scenario(CLASS_FILE, guise_kept_entry())
         right = {f'{GUISE} cast_state control': 0.0, f'{GUISE} cast_state control_state': 0.0,

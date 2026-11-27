@@ -783,7 +783,9 @@ refuse, such as stealth: `Spell::prepare` removes the `AURA_INTERRUPT_FLAG_CAST`
 `SPELL_ATTR1_ALLOW_WHILE_STEALTHED` ("Does not break stealth"). The caster sets `state_aura` on itself, casts
 `control_spell` on itself (`<spell> cast_state control` 0, `control_state` 0: the state is gone), sets the state
 again after the global cooldown and casts `spell` on itself (`allowed` 0, `kept` 1). A control spell with the
-attribute is refused at generation. Reading "Usable while stealthed" as "does not break stealth" is the attribute's
+attribute is refused at generation, and so is a tested `spell` that is `state_aura`, applies aura 16 or 36, or reaches
+either through a trigger-spell effect (64, 142): its `kept` reading would be 1 without keeping anything (mentor
+M-r6-6). Reading "Usable while stealthed" as "does not break stealth" is the attribute's
 meaning, not a refusal; a hostile cast leaves this form out (Ranger Precision Shot 572113 has the attribute and still
 ends Elude 801345 when it hits).
 
