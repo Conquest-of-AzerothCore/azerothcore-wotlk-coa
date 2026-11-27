@@ -15,7 +15,9 @@ and, 500 ms later, the read must show no replacement again (consumed). `replacem
 scenario: the script must grant it. `force_crit` (`melee`, `spell` or `ranged`) sets
 that crit rating and the matching hit rating to 100000 on the caster, so a counter of critical strikes counts every
 cast, and reads the counted spell's critical damage events on the dummy after each cast: a count that does not rise
-by one per cast is unmeasured. `dummy_distance` places the dummy (default 3 yd).
+by one per cast is unmeasured. A counted or replacement spell whose DBC row has a `CasterAuraSpell` gets that aura
+from a `set_aura` step before each of its casts (Skullpiercer 802036 needs Advantage 804329), and the contract names
+it as a precondition fixture, not a subject of any check (G-21 point 6). `dummy_distance` places the dummy (default 3 yd).
 
 Any other reading alerts. The evidence metric is `counter_transform_casts` (`METRIC_EVIDENCE` event).
 

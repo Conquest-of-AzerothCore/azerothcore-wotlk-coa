@@ -26,7 +26,8 @@ percent of the ally's maximum health, floored, within 1. `measure: "speed"` judg
 1 plus the stated percent after, within 0.001) and the aura's duration, bracketed by the remaining duration at the
 first poll that sees the creature gone and the poll gap before it, against the G-19 band. A broken fixture (no
 creature after the placements, no owner aura, a unit off its side of the radius, the creature gone in the control
-with nobody picking it up) is unmeasured; a pickup beyond the radius or none inside it alerts.
+with nobody picking it up, the creature already gone at the first poll so the pickup edge is not bracketed) is
+unmeasured; a pickup beyond the radius or none inside it alerts.
 
 `ally_grouped: false` leaves the ally out of the caster's group: the mutant, since a script that keeps raid members only
 then never hands the pickup over and the treatment alerts.

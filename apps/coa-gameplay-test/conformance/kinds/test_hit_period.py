@@ -181,3 +181,60 @@ class HitPeriodDummyDistanceTests(unittest.TestCase):
             with self.subTest(distance=distance):
                 with self.assertRaises(ValueError):
                     behaviour_scenario(load_fixture_class_file(23), toxic_dart_entry(dummy_distance=distance))
+
+
+def at_apply_entry(**changes) -> dict:
+    return {**chain_period_entry(), 'window': [0, 2500], 'first_tick_at_apply': True, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class HitPeriodFirstTickAtApplyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.scenario, [cls.expectation] = behaviour_scenario(load_fixture_class_file(23), at_apply_entry())
+
+    def judged(self, ticks: list[float], flagged: bool = True) -> Verdict:
+        expectation = self.expectation
+        model = expectation.model
+        if not flagged:
+            model = {key: value for key, value in model.items() if key != 'first_tick_at_apply'}
+            expectation = replace(expectation, model=model)
+        values = {model['control_label']: 0.0, model['start_label']: 0.0}
+        for index, (time_label, hits_label) in enumerate(model['reads']):
+            now = 10.0 + index * 10.0
+            values[time_label] = now
+            values[hits_label] = float(sum(1 for tick in ticks if tick <= now))
+        base = Verdict(expectation.label, 'alert', None, None, None, None, '', 'fake', expectation.spell_id,
+                       expectation.rank_id, expectation.check)
+        return judge_behaviour(base, FakeRun(values), expectation)
+
+    def test_a_first_tick_before_or_after_the_first_poll_reads_the_same_period(self):
+        for first in (5.0, 15.0, 225.0):
+            with self.subTest(first=first):
+                verdict = self.judged([first, first + 1000.0, first + 2000.0])
+                self.assertEqual(verdict.status, 'ok', verdict.explanation)
+
+    def test_without_the_option_a_tick_already_at_the_first_read_alerts(self):
+        self.assertEqual(self.judged([5.0, 1005.0, 2005.0], flagged=False).status, 'alert')
+
+    def test_a_wrong_period_two_ticks_at_the_first_read_or_a_late_first_tick_is_not_ok(self):
+        self.assertEqual(self.judged([5.0, 805.0, 1605.0, 2405.0]).status, 'alert')
+        self.assertEqual(self.judged([1.0, 2.0, 1002.0, 2002.0]).status, 'alert')
+        self.assertEqual(self.judged([1002.0, 2002.0, 3002.0]).status, 'unmeasured')
+
+    def test_the_option_changes_only_the_contract_and_the_model(self):
+        plain_scenario, [plain] = behaviour_scenario(load_fixture_class_file(23), {**at_apply_entry(),
+                                                                                 'first_tick_at_apply': False})
+        scenario, expectation = self.scenario, self.expectation
+        run.validate(scenario)
+        self.assertEqual(scenario['steps'], plain_scenario['steps'])
+        self.assertTrue(expectation.model['first_tick_at_apply'])
+        self.assertNotIn('first_tick_at_apply', plain.model)
+        self.assertIn('first tick lands at the aura apply', scenario['contract'])
+        self.assertTrue(scenario['contract'].startswith(plain_scenario['contract']))
+
+    def test_entries_outside_the_rules_are_refused(self):
+        for changes in ({'first_tick_at_apply': 'yes'}, {'read_at_cast': True}, {'window': [0, 3000]},
+                        {'window': [10, 2500]}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), at_apply_entry(**changes))
