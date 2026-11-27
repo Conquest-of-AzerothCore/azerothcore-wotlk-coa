@@ -20,3 +20,8 @@ cast and gives that pair to the judge as its first read, for an effect that tick
 2 x `expected_ms` + band and 3 x `expected_ms` - 2 x band (G-19), so it holds three ticks when the first lands at the
 cast and two (unmeasured) when it lands one period late. The model carries `first_at_cast`: the first hit must
 lie in (start, first poll], else the judge alerts, so a late first tick cannot pass when the clock overruns the window.
+
+`dummy_distance` (ADR 1338, absent by default): the dummy stands that many yards away (above 0, up to the
+`metric_delta` limit) instead of 3 yd, and the contract names it, for a trigger with a minimum range that refuses the
+melee placement with `SPELL_FAILED_TOO_CLOSE` (Ranger Toxic Dart 807330 at 10 yd). A travelling trigger lands after
+its flight, so `read_at_cast` does not fit it.
