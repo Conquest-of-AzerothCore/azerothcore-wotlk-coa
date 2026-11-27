@@ -3869,8 +3869,16 @@
   {
     "spell": 800358,
     "clause": "Scales with Hunting Shot modifiers.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800358 behaviour_hit_ratio arrow_beatdown",
+      "800358 behaviour_hit_ratio hunting_shot_beatdown"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 308,
+    "reason": "mentor decision M-r17-2 (2026-11-28): the arrow 801192 shares Hunting Shot's SpellFamilyFlags[1] 0x10000, so a family-27 modifier naming that bit reaches both; the damage-relevant one is Beatdown's buff 801437 (SPELLMOD_IGNORE_ARMOR -100%, class mask word1 0x8018101), proved on an armored dummy (Lesser Armor 673 at 5000) with 801437 placed by harness set_aura against a control without it, the Hunting Shot arm as positive control; Hunting with Precision 524867 is per ricochet and the single-target arrow does not ricochet, so it does not scale it"
   },
   {
     "spell": 800359,
