@@ -9007,7 +9007,7 @@
     },
     {
       "spell": 500071,
-      "name": "Neurotoxin Arrow (silence held at 905 to 1000 ms, gone by 1200 ms)",
+      "name": "Neurotoxin Arrow (silence with the one required Advantage stack held at 1905 to 2000 ms, gone by 2200 ms)",
       "kind": "metric_delta",
       "variant": "silence_held",
       "label_suffix": "silence_held",
@@ -9025,22 +9025,63 @@
       "before_expected": 0,
       "expected": 1,
       "after_expiry_expected": 0,
-      "wait_ms": 905,
+      "wait_ms": 1905,
       "expiry_wait_ms": 295,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          905,
-          1000
+          1905,
+          2000
         ],
         "expired": [
-          1200,
-          1300
+          2200,
+          2300
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "500616 DurationIndex 36 = 1000 ms ($500616d). One real cast of 500071 at the dummy 10 yd away (missile speed 80: about 125 ms of flight): the silence 500616 is on the dummy when read 905 to 1000 ms after the cast (game time) and gone when read 1200 to 1300 ms after it, so the duration lies between 780 and 1300 ms, excluding 10% short of 1000 on the held side. Control (before): no cast, absent.",
+      "observe_source": "500616 DurationIndex 36 = 1000 ms ($500616d). 500071 needs Advantage (CasterAuraSpell 804329), so the cast always spends at least one stack, and the clause after it adds $/1000;704337S1 = 1 sec per stack (704337 aura 107 SPELLMOD_DURATION 1000 per stack reaches 500616); the Ranger code carries the spent stacks' bonus to the silence that lands with the arrow (Ranger ADR 0016). One real cast of 500071 with the one required Advantage stack (the precondition fixture) at the dummy 10 yd away (missile speed 80: about 125 ms of flight): the silence 500616 is on the dummy when read 1905 to 2000 ms after the cast (game time) and gone when read 2200 to 2300 ms after it, so the duration lies between 1780 and 2300 ms: 1000 ms base plus 1000 for the one stack. The 3-stack entry advantage_3_held reads 2000 ms more (1000 per stack), so the base is 1000 ms. Before the fix the silence lasted 1000 ms at every stack count (run 20261127-214031). Control (before): no cast, absent.",
       "dummy_distance": 10
+    },
+    {
+      "spell": 500071,
+      "name": "Neurotoxin Arrow (silence with 3 Advantage stacks held at 3905 to 4000 ms, gone by 4200 ms)",
+      "kind": "metric_delta",
+      "variant": "advantage_3_held",
+      "label_suffix": "advantage_3_held",
+      "quote": "Duration increased by $/1000;704337S1 sec per stack of Advantage.",
+      "trigger_spell": 500071,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 500616
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 3905,
+      "expiry_wait_ms": 295,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3905,
+          4000
+        ],
+        "expired": [
+          4200,
+          4300
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$/1000;704337S1 = 1 sec per stack: Advantage's companion 704337 (Effect[0] aura 107 SPELLMOD_DURATION, BasePoints 999 + 1 = 1000 per stack, mask reaching 500616 SpellFamilyFlags[2] 2097152) on the silence 500616 (DurationIndex 36 = 1000 ms). 500071 spends the Advantage at cast and the silence (Speed 80) lands with the arrow; the Ranger code captures 704337's amount when the triggered 500616 is cast and adds it when the aura is created (Ranger ADR 0016, fix note N29). One real cast of 500071 with 3 Advantage stacks (required_aura_stacks) at the dummy 10 yd away (about 125 ms of flight): the silence is on the dummy when read 3905 to 4000 ms after the cast (game time) and gone when read 4200 to 4300 ms after it: 1000 + 3 x 1000 = 4000 ms (2 stacks, 3000 ms, or the unfixed 1000 ms fail the held read). Live (coa-history, player Subr, 3 logs): 4.29 s with 3 stacks, 1.92-2.47 s with 1. Control (before): no cast, absent.",
+      "dummy_distance": 10,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 3
+      }
     },
     {
       "spell": 800359,
@@ -9281,6 +9322,60 @@
       },
       "void_on_cast_failure": true,
       "observe_source": "801951 DurationIndex 8 = 15000 ms ($d). One real cast of Onslaught at the caster: its aura is present when read 14250 to 14850 ms after the cast (game time) and gone when read 15300 to 15900 ms after it. Control (before): no cast, absent."
+    },
+    {
+      "spell": 705054,
+      "name": "Elven Enchantments (Searing Quiver Fire Arrows damage +25%)",
+      "kind": "hit_ratio",
+      "variant": "searing",
+      "label_suffix": "searing",
+      "quote": "Increases the damage dealt by your Searing and Poison Quivers by $s2%.",
+      "effect": 1,
+      "expected": 1.25,
+      "observe_spell": 681109,
+      "cast_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            500103,
+            1
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500103,
+            1
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "learn": [
+          705054
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "expected_source": "705054 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 3 SPELLMOD_EFFECT1, BasePoints 24 + 1 = +25% ($s2) on SpellClassMask (0, 2048, 0) = Searing Quiver 500103 (Effect[0] aura 354, 15). Fire Arrows 681109 is the damage of the quiver, cast by HandleRangerQuiverHit (AscensionClassMechanics.cpp) with the quiver's percent of the hit; the percent is computed as a float with Unit::ApplyEffectModifiers on 500103's base 15, so the talent gives 18.75 and not the stored integer 18 (Ranger ADR 0017, fix note N30; diag-02 read +19.93% and +20.04% before the fix). Searing Quiver 500103 is set on the caster in both arms (precondition fixture, harness set_aura; it is not the claim's subject), 823764 (beeg spellpen) removes the partial Fire resists of the dummy and QA Test +1000 Melee and Ranged AP 10031 raises each Fire Arrows amount to about 100 so that the share truncation and the tuning ceil (Ranger ADR 0009) cost well under 1%. Non-critical Fire Arrows hits that follow one real Quick Shot 572732 at the dummy 10 yd away, without the passive (control) and with 705054 learned: expected mean ratio 1.25 (stated +25%, band 2 points). The Poison Quiver half is not measured here."
     },
     {
       "spell": 705054,
@@ -9555,6 +9650,34 @@
     },
     {
       "spell": 806973,
+      "name": "Marked for Death (a critical Quick Shot at 60% health grants nothing)",
+      "kind": "metric_delta",
+      "variant": "crit_above",
+      "label_suffix": "crit_above",
+      "quote": "While you have daggers equipped, direct critical strikes on enemies below 35% health now have a chance to allow the use of abilities as if you were in Elude for $806974d.",
+      "trigger_spell": 572732,
+      "gate_spell": 806973,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "force_crit": "ranged",
+      "phase_target_health_pct": [
+        80,
+        60
+      ],
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 806974
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806973 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Marked for Death 806974 (DurationIndex 28 = 5000 ms, Effect[0] aura 275 SPELL_AURA_MOD_IGNORE_SHAPESHIFT on the Elude abilities) on a critical direct hit (spell_proc 806973 ProcFlags 69972, HitMask 2, rev_20260921_40_ranger_dead_procs.sql) of a target below 35% health: the conditions row (24, 0, 806973, 0, 0, 38, 1, 35, 2) of rev_20261127_12_ranger_marked_for_death_health_gate.sql (CONDITION_HP_PCT on the struck enemy, COMP_TYPE_LOW, strictly below 35; Ranger ADR 0018, fix note N31; the row was missing before, and a critical hit at 60% granted the aura). The record's own ProcChance 100 is used (the tooltip states no chance). The caster wears the Daggers set (the class default). One forced ranged critical Quick Shot 572732 at the dummy 10 yd away held at [80, 60]% health in the two phases (the dummy is set at the start of each phase): the aura 806974 reads 0 on the caster 2500 ms after it, as without the passive (control, same cast); the crit_below entry reads 1 at 30%."
+    },
+    {
+      "spell": 806973,
       "name": "Marked for Death (a critical Quick Shot at 30% health grants the Elude-use aura)",
       "kind": "metric_delta",
       "variant": "crit_below",
@@ -9579,7 +9702,7 @@
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806973 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Marked for Death 806974 (DurationIndex 28 = 5000 ms, Effect[0] aura 275 SPELL_AURA_MOD_IGNORE_SHAPESHIFT on the Elude abilities) on a critical direct hit (spell_proc 806973 ProcFlags 69972, HitMask 2) of a target below 35% health (conditions row CONDITION_HP_PCT, rev_20260921_40_ranger_dead_procs.sql:1234-1300); the record's own ProcChance 100 is used (the tooltip states no chance). The caster wears the Daggers set (the class default). One forced ranged critical Quick Shot 572732 at the dummy 10 yd away held at [34, 30]% health in the two phases (the dummy is set at the start of each phase): the aura 806974 reads 1 on the caster 2500 ms after it, against 0 without the passive (control, same cast)."
+      "observe_source": "806973 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Marked for Death 806974 (DurationIndex 28 = 5000 ms, Effect[0] aura 275 SPELL_AURA_MOD_IGNORE_SHAPESHIFT on the Elude abilities) on a critical direct hit (spell_proc 806973 ProcFlags 69972, HitMask 2, rev_20260921_40_ranger_dead_procs.sql) of a target below 35% health: the conditions row (24, 0, 806973, 0, 0, 38, 1, 35, 2) of rev_20261127_12_ranger_marked_for_death_health_gate.sql (CONDITION_HP_PCT on the struck enemy, COMP_TYPE_LOW, strictly below 35; Ranger ADR 0018, fix note N31; the row was missing before, and a critical hit at 60% granted the aura). The record's own ProcChance 100 is used (the tooltip states no chance). The caster wears the Daggers set (the class default). One forced ranged critical Quick Shot 572732 at the dummy 10 yd away held at [34, 30]% health in the two phases (the dummy is set at the start of each phase): the aura 806974 reads 1 on the caster 2500 ms after it, against 0 without the passive (control, same cast)."
     },
     {
       "spell": 560698,

@@ -1,16 +1,52 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "Item.h"
 #include "Player.h"
+#include "SpellAuraEffects.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellAuras.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <map>
+#include <mutex>
 
 namespace
 {
 constexpr uint32 AdvantageCompanions[] = {520614, 704337, 801429, 801700, 802612};
+constexpr uint32 NeurotoxinSilence = 500616;
+constexpr uint32 AdvantageSilenceDuration = 704337;
+
+std::mutex neurotoxinSilenceLock;
+std::map<std::pair<ObjectGuid, ObjectGuid>, int32> neurotoxinSilenceBonus;
+
+int32 AdvantageSilenceBonus(Unit const* caster)
+{
+    AuraEffect const* effect = caster->GetAuraEffect(AdvantageSilenceDuration, EFFECT_0, caster->GetGUID());
+    SpellInfo const* silence = sSpellMgr->GetSpellInfo(NeurotoxinSilence);
+    if (!effect || !silence || effect->GetMiscValue() != SPELLMOD_DURATION || !effect->IsAffectedOnSpell(silence))
+        return 0;
+    return std::max(0, effect->GetAmount());
+}
+
+void CaptureNeurotoxinSilence(Unit const* caster, Unit const* target)
+{
+    std::lock_guard<std::mutex> lock(neurotoxinSilenceLock);
+    if (neurotoxinSilenceBonus.size() > 4096)
+        neurotoxinSilenceBonus.clear();
+    neurotoxinSilenceBonus[{caster->GetGUID(), target->GetGUID()}] = AdvantageSilenceBonus(caster);
+}
+
+int32 TakeNeurotoxinSilence(ObjectGuid caster, ObjectGuid target)
+{
+    std::lock_guard<std::mutex> lock(neurotoxinSilenceLock);
+    auto itr = neurotoxinSilenceBonus.find({caster, target});
+    if (itr == neurotoxinSilenceBonus.end())
+        return 0;
+    int32 bonus = itr->second;
+    neurotoxinSilenceBonus.erase(itr);
+    return bonus;
+}
 
 class aura_ascension_ranger_advantage : public AuraScript
 {
@@ -57,10 +93,24 @@ class ranger_secondary_hits : public AllSpellScript
 {
 public:
     ranger_secondary_hits() : AllSpellScript("ranger_secondary_hits",
-        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_HIT_RESULT}) { }
+        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CALC_MAX_DURATION}) { }
+
+    void OnCalcMaxDuration(Aura const* aura, int32& duration) override
+    {
+        if (aura->GetId() != NeurotoxinSilence || duration <= 0 || aura->GetType() != UNIT_AURA_TYPE)
+            return;
+        int32 const captured = TakeNeurotoxinSilence(aura->GetCasterGUID(), aura->GetOwner()->GetGUID());
+        Unit const* caster = aura->GetCaster();
+        int32 const remaining = caster ? AdvantageSilenceBonus(caster) : 0;
+        if (captured > remaining)
+            duration += captured - remaining;
+    }
 
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
     {
+        if (info->Id == NeurotoxinSilence && caster->IsPlayer() && caster->getClass() == CLASS_RANGER)
+            if (Unit* target = spell->m_targets.GetUnitTarget())
+                CaptureNeurotoxinSilence(caster, target);
         if (caster->IsPlayer() && caster->getClass() == CLASS_RANGER && info->SpellFamilyName == 27 &&
             !spell->IsTriggered() && sSpellMgr->GetFirstSpellInChain(info->Id) == 804712)
             if (Aura const* advantage = caster->GetAura(804329, caster->GetGUID()))
@@ -70,6 +120,8 @@ public:
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32, uint32, bool) override
     {
         Player* player = spell->GetCaster()->ToPlayer();
+        if (player && target && spell->GetSpellInfo()->Id == NeurotoxinSilence)
+            TakeNeurotoxinSilence(player->GetGUID(), target->GetGUID());
         if (!player || player->getClass() != CLASS_RANGER || spell->GetSpellInfo()->SpellFamilyName != 27 ||
             miss != SPELL_MISS_NONE || !target || target == player || player->IsFriendlyTo(target))
             return;
