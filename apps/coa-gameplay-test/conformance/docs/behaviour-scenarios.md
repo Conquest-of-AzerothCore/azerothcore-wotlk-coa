@@ -1961,6 +1961,11 @@ read that disagrees leaves the verdict unmeasured); `cast_power` sets the power 
 places the dummy (absent: the 3 yd default). Deal With The Devil 680255 `guaranteed_crit`: 160 Quickdraws per arm,
 680255 learned in the treatment only, power 165 (150 x 1.10 from its own cost aura).
 
+An arm takes `refresh: true` (default false, ADR 1342, provisional; it needs the arm's `auras`): the arm removes each of
+its auras (`set_aura` with `stacks` 0) right before setting them for every cast. The harness `set_aura` gives an aura
+without a duration 60 s once and never refreshes an existing one, so an aura such as Skirmish 802039 would otherwise
+vanish for one cast in every 17th cycle (Brutal Shot 570014 `skirmish_crit`, fix note N13). Other kinds refuse the field.
+
 ### Selected dummy and lower bound in metric_delta (ADR 0174)
 
 `metric_delta` `select_dummy` (default `false`) adds the dummy fixture and selects it at the start of both phases;

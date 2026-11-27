@@ -77,6 +77,20 @@ def cast_steps(records: Records, spell: int) -> list[dict]:
                {'action': 'wait', 'label': f'{KIND} global cooldown', 'ms': GCD_WAIT_MS}])
 
 
+def fixture_text(records: Records, spec: CounterTransformSpec) -> str:
+    auras = {}
+    for spell in (spec.counted_spell, spec.replacement):
+        facts = facts_of(records, spell)
+        if facts.caster_aura_spell:
+            auras.setdefault(spell, facts.caster_aura_spell)
+    if not auras:
+        return ''
+    named = ', '.join(f'{aura} before each {spell}' for spell, aura in auras.items())
+    return (f' Precondition fixtures: the CasterAuraSpell of a cast is set on the caster with set_aura before that '
+            f'cast ({named}), so the cast is not refused for its caster aura; that aura is not the subject of any '
+            f'check.')
+
+
 def counter_transform_scenario(class_file: dict, spec: CounterTransformSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     count = stated_count(spec)
@@ -123,7 +137,7 @@ def counter_transform_scenario(class_file: dict, spec: CounterTransformSpec) -> 
                         f'{FORCE_HIT_RATINGS[spec.force_crit]} {FORCED_CRIT_RATING}); the critical damage events '
                         f'of {spec.counted_spell} on the dummy are counted after each cast and must rise by one, '
                         f'or the run is unmeasured.' if spec.force_crit else '')
-                     + dummy_placement_text(distance)),
+                     + fixture_text(records, spec) + dummy_placement_text(distance)),
         'players': [player],
         'creatures': [creature_fixture(class_file, distance)],
         'steps': steps}

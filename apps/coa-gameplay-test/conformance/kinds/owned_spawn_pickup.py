@@ -271,7 +271,8 @@ def pickup_poll(model: dict, values: dict) -> tuple[int, float, float] | str:
     marks = model['polls']
     counts = [values[count] for _, count, _ in marks]
     if counts[0] != 1:
-        return 'alert', f'the creature was already gone at the first poll after the inside placement ({counts[0]:g})'
+        return 'unmeasured', (f'the pickup edge is not bracketed: the creature count was {counts[0]:g} at the first '
+                              f'poll after the inside placement')
     gone = next((index for index, value in enumerate(counts) if value == 0), None)
     if gone is None:
         return 'alert', (f'the creature was not consumed within {len(marks)} polls '

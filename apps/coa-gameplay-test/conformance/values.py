@@ -327,10 +327,21 @@ def pay_power_steps(power_type: int, cost: int, actor: str = CASTER) -> list[dic
     return [{'action': 'set_power', 'actor': actor, 'power': power_type, 'value': cost}]
 
 
-def required_aura_steps(facts: RankFacts) -> list[dict]:
+def stacks_set_since_last_cast(steps: list[dict], spell: int) -> int | None:
+    for step in reversed(steps):
+        if step.get('action') == 'cast':
+            return None
+        if (step.get('action') == 'set_aura' and step.get('spell') == spell and step.get('actor') == CASTER
+                and 'target' not in step):
+            return step['stacks'] if step['stacks'] > 0 else None
+    return None
+
+
+def required_aura_steps(facts: RankFacts, preceding: list[dict] | None = None) -> list[dict]:
     if not facts.caster_aura_spell:
         return []
-    return [{'action': 'set_aura', 'actor': CASTER, 'spell': facts.caster_aura_spell, 'stacks': 1}]
+    stacks = 1 if preceding is None else stacks_set_since_last_cast(preceding, facts.caster_aura_spell) or 1
+    return [{'action': 'set_aura', 'actor': CASTER, 'spell': facts.caster_aura_spell, 'stacks': stacks}]
 
 
 def cast_aura_entry(aura) -> tuple[int, int]:

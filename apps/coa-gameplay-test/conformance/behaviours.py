@@ -1999,7 +1999,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
             steps.append({'action': 'set_power', 'actor': CASTER, 'power': power,
                           'value': after_value if after else before})
         steps.append({'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.trigger_spell})
-        steps += required_aura_steps(facts) + reagent_steps(records, spec.trigger_spell)
+        steps += required_aura_steps(facts, steps) + reagent_steps(records, spec.trigger_spell)
         if apply_setup_casts:
             steps += setup_cast_steps(after)
         after_trigger = spec.strike is not None and spec.strike.after_trigger_ms is not None
@@ -7091,7 +7091,8 @@ def hit_ratio_scale_label(spec: HitRatioSpec, arm: str, spell: int, effect: int)
 
 
 def hit_ratio_cast(records: Records, spell: int, actor: str = CASTER, target: str = TARGET,
-                   power: int | None = None, *, after_required: HitArm | None = None) -> list[dict]:
+                   power: int | None = None, *, after_required: HitArm | None = None,
+                   preceding: list[dict] | None = None) -> list[dict]:
     facts = facts_of(records, spell)
     steps = []
     if power is not None:
@@ -7099,7 +7100,8 @@ def hit_ratio_cast(records: Records, spell: int, actor: str = CASTER, target: st
     elif facts.mana_cost > 0 and not facts.mana_cost_percentage and not facts.mana_cost_per_level:
         steps.extend(pay_power_steps(facts.power_type, facts.mana_cost, actor))
     steps.append({'action': 'reset_cooldown', 'actor': actor, 'spell': spell})
-    required = [{**step, 'actor': actor} for step in required_aura_steps(facts)]
+    kept = [*preceding, *steps] if preceding is not None and actor == CASTER else None
+    required = [{**step, 'actor': actor} for step in required_aura_steps(facts, kept)]
     steps += required
     if required and after_required is not None:
         steps += [{'action': 'set_aura', 'actor': actor, 'spell': aura, 'stacks': stacks}
@@ -7211,7 +7213,7 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
             if spec.avoided_grant is not None:
                 steps += hit_ratio_avoided.trial_steps(spec.spell, spec.avoided_grant, versus_prefix, name, trial)
             steps += healed + hit_ratio_cast(records, spec.cast_spell or spec.observe_spell, spec.caster, spec.target,
-                                             spec.cast_power, after_required=arm)
+                                             spec.cast_power, after_required=arm, preceding=steps)
             if spec.cast_wait_ms:
                 steps.append({'action': 'wait', 'label': f'{name} trial {trial} hits', 'ms': spec.cast_wait_ms})
             if trial == spec.trials and not spec.clear_observed:
@@ -7616,9 +7618,10 @@ def crit_rate_knows_label(spec: HitRatioSpec, arm: str, spell: int) -> str:
 class CritRateArm:
     observe_spell: int | None = None
     wait_ms: int = 0
+    refresh: bool = False
 
 
-CRIT_RATE_ARM_FIELDS = {'observe_spell', 'wait_ms'}
+CRIT_RATE_ARM_FIELDS = {'observe_spell', 'wait_ms', 'refresh'}
 
 
 def crit_rate_arm_overrides(entry: dict) -> tuple[dict, dict[str, CritRateArm]]:
@@ -7632,9 +7635,12 @@ def crit_rate_arm_overrides(entry: dict) -> tuple[dict, dict[str, CritRateArm]]:
         if type(wait) is not int or not 0 <= wait <= CRIT_RATE_MAX_WAIT_MS:
             raise ValueError(f'{entry["spell"]} crit_rate {name} wait_ms {wait!r} must lie between 0 and '
                              f'{CRIT_RATE_MAX_WAIT_MS}')
+        refresh = own.get('refresh', False)
+        if type(refresh) is not bool or (refresh and not raw.get('auras')):
+            raise ValueError(f'{entry["spell"]} crit_rate {name} refresh is true or false and needs the arm\'s auras')
         if name in entry:
             common[name] = raw
-        arms[name] = CritRateArm(observe, wait)
+        arms[name] = CritRateArm(observe, wait, refresh)
     return common, arms
 
 
@@ -7652,6 +7658,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
     observed = {name: overrides.get(name, CritRateArm()).observe_spell or spec.observe_spell
                 for name in HIT_RATIO_ARMS}
     waits = {name: overrides.get(name, CritRateArm()).wait_ms for name in HIT_RATIO_ARMS}
+    refreshed = {name: overrides.get(name, CritRateArm()).refresh for name in HIT_RATIO_ARMS}
     if spec.trials < 1 or (spec.control == spec.treatment and observed['control'] == observed['treatment']):
         raise ValueError(f'{spec.spell} crit_rate needs trials and two different arms')
     if spec.control.cast_routes or spec.treatment.cast_routes:
@@ -7691,6 +7698,9 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
             steps.append(measurement(label, CASTER, 'knows_spell', spell=spell))
         steps += read('start')
         for _ in range(spec.trials):
+            if refreshed[name]:
+                steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0}
+                          for spell, _ in arm.auras]
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
                       for spell, stacks in arm.auras]
             for cast in arm.casts:
@@ -7698,7 +7708,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
             if arm.casts_wait_ms:
                 steps.append({'action': 'wait', 'label': f'{name} lead', 'ms': arm.casts_wait_ms})
             steps += hit_ratio_cast(records, observed[name], spec.caster, spec.target, spec.cast_power,
-                                    after_required=arm)
+                                    after_required=arm, preceding=steps)
             if waits[name]:
                 steps.append({'action': 'wait', 'label': f'{name} ticks', 'ms': waits[name]})
         steps.append({'action': 'wait', 'label': f'{name} drain', 'ms': DRAIN_MS})
@@ -7719,7 +7729,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                     f'first, the arm\'s auras {list(spec.control.auras)} / {list(spec.treatment.auras)} set before '
                     f'every cast; the landed hits and the critical ones are counted at the start and the end of each '
                     f'arm; {judged}'
-                    + crit_rate_arm_contract(observed, waits, spec.observe_spell)
+                    + crit_rate_arm_contract(observed, waits, spec.observe_spell, refreshed)
                     + crit_rate_learn_contract(spec, distance)
                     + ''.join(arm_lead_contract(records, replace(spec, **{other: HitArm() for other in HIT_RATIO_ARMS
                                                                          if other != name}), (observed[name],))
@@ -7754,9 +7764,13 @@ def crit_rate_learn_contract(spec: HitRatioSpec, distance: float | None) -> str:
     return '; ' + '; '.join(parts) if parts else ''
 
 
-def crit_rate_arm_contract(observed: dict[str, int], waits: dict[str, int], common: int) -> str:
+def crit_rate_arm_contract(observed: dict[str, int], waits: dict[str, int], common: int,
+                           refreshed: dict[str, bool] | None = None) -> str:
     parts = [f'the {name} arm counts {spell}' for name, spell in observed.items() if spell != common]
     parts += [f'the {name} arm waits {wait} ms after each cast' for name, wait in waits.items() if wait]
+    parts += [f'the {name} arm removes its auras before setting them for every cast, because set_aura keeps the '
+              f'remaining duration of an aura that exists and gives one without a duration only 60 s once'
+              for name, refresh in (refreshed or {}).items() if refresh]
     return '; ' + '; '.join(parts) if parts else ''
 
 
