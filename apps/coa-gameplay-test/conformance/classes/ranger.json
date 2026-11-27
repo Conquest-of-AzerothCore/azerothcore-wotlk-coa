@@ -5621,6 +5621,47 @@
       "observe_source": "Falconstrike 806443 (rank 60, SpellLevel 60; chain 806345, 806437-806443) Effect[1] SPELL_EFFECT_TRIGGER_SPELL 520587, whose Effect[0] triggers Falconstrike Summon 520588: Effect[0] 28 SPELL_EFFECT_SUMMON of creature 50393 (War Falcon), DurationIndex 32 = 6000 ms ($520588d, SpellDuration.dbc). The cast needs the talent 573060 and its ready aura 573338 on the caster (AscensionRangerFalconstrike.cpp FalconstrikeReady: HasAura(573060) and HasAura(573338, caster)), so 573060 is the gate learned at the start and 573338 is set on the caster before the cast (the ready state a Horn or five Quick Shots would give). The dummy stands 10 yd away (RangeIndex 4). Owned War Falcon 50393 count: 0 before the cast (control), 1 at game_time [5200, 5900] ms after it (6000 ms minus 13% below) and 0 at [6100, 6800] ms (past the end, within 13%). Reference search 2026-11-27: coa-history spell 520588 (Falconstrike Summon): 3854 SPELL_SUMMON events by players in 15 logs, so the summon happens in play, aggregates only (no lifetime); spell 573060: 0 events in 186 logs (a passive leaves no event)."
     },
     {
+      "spell": 573060,
+      "name": "Falconstrike (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "Using a Horn instantly transforms Quick Shot into Falconstrike.",
+      "expected": 2.28,
+      "observe_spell": 806443,
+      "learn": [
+        573060
+      ],
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            573338,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            573338,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 5,
+      "expected_source": "Falconstrike 806443 (the rank a level 60 Ranger holds) Effect[0] 121 NORMALIZED_WEAPON_DMG with BasePoints 77 + 1 = 78 flat at level 60 (BaseLevel 60, RealPointsPerLevel 2.6, $m1) and Effect[2] 31 WEAPON_PERCENT_DAMAGE 120 + 1 = 121% (the contract ApplyFalconstrikeWeaponContract repairs the malformed 3196). The quote is the pulled-in tooltip text of 573060 that the generator can match; the claim is the sentence Call a cast of falcons to strike an enemy, dealing 121% Ranged Weapon Damage plus ${$m1+0} Nature damage (the text of the rank 806345 pulled into 573060). The percent multiplies the whole effect sum (the Quick Shot and Brutal Shot rap entries). The Daggers set's bow 3027 (20.8 to 39.7, mean 30.25, normalized speed 2.8) plus ranged attack power / 14 x 2.8 = 0.2 x RAP plus 78. Reference ranged attack power 240: 30.25 + 48 + 78 = 156.25; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1240): 30.25 + 248 + 78 = 356.25: ratio 2.28 (+128%). A reading without the flat part would give 278.25 / 78.25 = 3.556, one without the AP term 1.0. The 121%, the armor and the class aura 887009 cancel alike in the ratio. The ready aura 573338 is set in both arms before each cast and the talent 573060 is learned; non-critical hits at the dummy 10 yd away. The weapon part is the bow's because Ranger ADR 0019 gives every Falconstrike rank the bow and crossbow subclass mask (ranged attack type); before it the spell read the main-hand dagger (normalized 1.7, +80.8% modelled), measured +79.09% and +81.23% in the fix lane's inv9 prove-01 pair."
+    },
+    {
       "spell": 800358,
       "name": "Hawkeye (an arrow every 3 s at a Hunting Shot target)",
       "kind": "hit_period",
