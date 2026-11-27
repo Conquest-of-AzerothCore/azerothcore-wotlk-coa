@@ -29,6 +29,7 @@ AFTER_SLACK_STEPS = 7
 ACT_BEFORE_STEPS = 2
 ACT_AFTER_STEPS = 4
 APPLY_WITHIN_MS = 2000
+TRIGGER_SPELL_EFFECT = 64
 WITHOUT, WITH = 'without', 'with'
 BEHAVIOUR_KINDS = frozenset({'cast_applies_aura', 'duration_refresh', 'duration_ratio', 'duration'})
 SCHOOL_LOCKOUT = 'school_lockout'
@@ -92,7 +93,13 @@ def act_anchored_arm(prefix: str, name: str, expected_ms: float,
 
 
 def lands_within_its_cast_step(records: Records, spell: int, aura: int) -> bool:
-    return aura == spell and facts_of(records, spell).cast_time_ms == 0 and records.field('Spell', spell, 'Speed') == 0
+    if facts_of(records, spell).cast_time_ms != 0:
+        return False
+    if aura == spell:
+        return records.field('Spell', spell, 'Speed') == 0
+    triggered = any(records.field('Spell', spell, f'Effect[{effect}]') == TRIGGER_SPELL_EFFECT
+                    and records.field('Spell', spell, f'EffectTriggerSpell[{effect}]') == aura for effect in range(3))
+    return triggered and facts_of(records, aura).cast_time_ms == 0 and records.field('Spell', aura, 'Speed') == 0
 
 
 def expiry_arm(prefix: str, name: str, expected_ms: float, tail: list[dict] = (), applied: bool = True,

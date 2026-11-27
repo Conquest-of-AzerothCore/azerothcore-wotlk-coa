@@ -28,7 +28,8 @@ other steps leave of the harness's 10000-step limit (`MAX_SCENARIO_STEPS`, `run.
 simulated clock; the harness runs one step per world update); otherwise the effect is read once and its verdict is
 `measured`. Templar: 51 rolled tokens, 2 to 1716 reads (Vindication 501589 102, Reckoning 572741 366).
 
-When the rolled token carries a power term (`$AP`, `$RAP`, `$SP`, `$sp<school>`) and the effect owner has a
+When a rolled token, or a fixed one (`DieSides` 0 or 1, the single read of an `effect_value`; Ranger Viper's Bite
+803106 in 803104's tooltip), carries a power term (`$AP`, `$RAP`, `$SP`, `$sp<school>`) and the effect owner has a
 `spell_bonus_data` row with terms (its own row, or for a rank without one the row of the first rank of its
 `SpellRank.dbc` chain, as `SpellMgr::GetSpellBonusData` resolves it; ADR 0688), the reads are modelled before the
 judgement (ADR 0679): a direct damage effect
@@ -43,6 +44,11 @@ referenced spell, so its `$sN`, `$u` and `$d` are checked as tokens of another s
 `effect_value` of 801450 effect 1; Glory 801481 checks its own `$d` as `aura_duration_ms` and the `$d` of Downfall
 801482 and Redemption 801483 as `spell_duration`). The sign of an unsigned expanded token comes from the referenced
 spell's points.
+
+`generate` writes a value scenario for every rank of a spell's progression chain. When the class file sets
+`"skip_ranks_above_level": true`, the ranks whose progression `required_level` exceeds the class file's `level` are
+skipped (`classes.ranks_above_level`): a level-60 player never learns them (rulings G-32, G-33), and the engine
+downranks an aura cast at a level-60 target (`SpellInfo::GetAuraRankForLevel`). The first rank always stays.
 
 The cast, when a cooldown or an aura is measured, targets the fixture creature `dummy` (entry 36) when an active
 effect has an enemy target (implicit targets 2, 6, 15, 16, 24) — placed at `values.cast_distance`, which defaults to
@@ -67,6 +73,14 @@ id (1 stack) or a `[spell, stacks]` pair for stack-counted backing resources (AD
 ride along without an `Expectation`: `<rank> cast_failure` and `<rank> aura_present`.
 The remaining aura duration is read in the cast step's own tick: measured 12 to 15 ms below the record on instants.
 `cooldown_ms` is the remaining cooldown, measured 6 ms below the record right after the cast.
+A rank with `SPELL_ATTR0_COOLDOWN_ON_EVENT` (0x02000000) that applies an aura to the caster holds a placeholder
+cooldown while that aura is up; the engine starts the real cooldown when the aura is removed (`Aura::_UnapplyForTarget`
+calls `Player::SendCooldownEvent`). Its `cooldown_ms` is read last, after a `cancel_aura` of the rank on the caster
+(Ranger Elude 801345). The category flag `SPELL_CATEGORY_FLAG_COOLDOWN_STARTS_ON_EVENT` is not read.
+A hostile missile (`Speed` > 0) cast from a ranged distance is waited for before the aura reads (`missile travel`,
+ADR 0680). At the 3 yd melee distance it is waited for only when the class file sets
+`"missile_wait_at_melee_distance": true`: the engine still delays the hit by `floor(max(dist, 5) / Speed x 1000)` ms
+(`Spell.cpp` `AddUnitTarget`), so Ranger Crippling Shot 804725 (Speed 55) waits 591 ms.
 A rank whose record names a `TargetAuraState` gets a health fixture on its hostile target before the cast
 (`required_target_health_steps`, `values.py`): `AURA_STATE_HEALTHLESS_35_PERCENT` (13) sets the target to 30% of its
 max health, strictly below the 35% gate and above any lower-threshold check that might also apply, then waits 1000

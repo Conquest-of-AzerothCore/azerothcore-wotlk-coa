@@ -1003,6 +1003,17 @@ def judge_token(base: Verdict, expectation: Expectation, run: Run, measured: flo
                        explanation=f'{token.text} evaluates to {expected:g}, the measured value has the opposite sign',
                        detail={'question': sign_question(base, name, token.text, measured, expected)})
     why = f'{token.text} read with the measured stats{per_tick}'
+    terms = (modelled_bonus(tooltips, *effect, token.text, tokens.caster)
+             if expectation.check == 'effect_value' and effect is not None and not ticks else None)
+    if isinstance(terms, NotModelled):
+        return replace(base, status=NOT_MEASURED, measured=measured,
+                       explanation=f'{token.text}: {terms.reason}', detail={BONUS_DATA: terms.reason})
+    if terms:
+        judged = measured + terms.total
+        why += f'; {terms.text()}'
+        verdict = (judge_fixed_per_level(base, expectation, run, judged, tokens, tooltips, index, expected, why)
+                   or deterministic(base, measured, judged, expected, why))
+        return replace(verdict, detail={**(verdict.detail or {}), BONUS_DATA: terms.detail()})
     return (judge_fixed_per_level(base, expectation, run, measured, tokens, tooltips, index, expected, why)
             or deterministic(base, measured, measured, expected, why, ticks or 1))
 
