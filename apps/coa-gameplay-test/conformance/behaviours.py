@@ -7684,6 +7684,9 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
             spec.swing_hand is not None:
         raise ValueError(f'{spec.spell} crit_rate counts every landed hit of its own casts, with no forced crit, '
                          f'crit filter, other cast or swing')
+    if spec.target_auras:
+        raise ValueError(f'{spec.spell} crit_rate sets no target_auras; the observed spell\'s own TargetAuraState '
+                         f'fixture comes from the DBC')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'crit_rate', spec.quote, spec.expected)
     for name in HIT_RATIO_ARMS:
@@ -7710,6 +7713,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                     measurement(marks[mark]['crits'], spec.caster, 'spell_damage_count', **fields, critical=True)]
 
         steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in arm.learn]
+        steps += required_target_health_steps(facts_of(records, observed[name]), spec.target)
         for spell in arm_learned:
             label = knows.setdefault(name, {})[str(spell)] = crit_rate_knows_label(spec, name, spell)
             steps.append(measurement(label, CASTER, 'knows_spell', spell=spell))
@@ -7748,6 +7752,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                     f'arm; {judged}'
                     + crit_rate_arm_contract(observed, waits, spec.observe_spell, refreshed)
                     + crit_rate_learn_contract(spec, distance)
+                    + crit_rate_target_state_contract(records, spec, observed)
                     + ''.join(arm_lead_contract(records, replace(spec, **{other: HitArm() for other in HIT_RATIO_ARMS
                                                                          if other != name}), (observed[name],))
                               for name in HIT_RATIO_ARMS),
@@ -7778,6 +7783,13 @@ def crit_rate_learn_contract(spec: HitRatioSpec, distance: float | None) -> str:
         parts.append(f'the caster\'s power is set to {spec.cast_power} before every cast')
     if distance is not None:
         parts.append(f'the dummy stands {distance:g} yd from the caster')
+    return '; ' + '; '.join(parts) if parts else ''
+
+
+def crit_rate_target_state_contract(records: Records, spec: HitRatioSpec, observed: dict[str, int]) -> str:
+    parts = [f'the {name} arm first brings the {spec.target} to the fixture of {spell}\'s own TargetAuraState '
+             f'{facts_of(records, spell).target_aura_state} once'
+             for name, spell in observed.items() if facts_of(records, spell).target_aura_state]
     return '; ' + '; '.join(parts) if parts else ''
 
 
