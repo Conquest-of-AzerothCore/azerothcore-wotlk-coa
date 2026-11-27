@@ -251,7 +251,61 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 560154,
+      "name": "Rockslide",
+      "tooltip": "Stoneshard now has a $h% chance to cast an additional time. This effect can trigger itself.",
+      "chance_token": "$h",
+      "baseline": true,
+      "band": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 681536
+      },
+      "trigger_text": "Stoneshard",
+      "attempt_auras": [
+        {
+          "spell": 2125873,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Stoneshard 681536 has a 2000 ms cast time and costs 400 Rage; out of combat, pay_power_steps sets Rage to 400 and natural Rage decay drops it below 400 before cast finish (SPELL_FAILED_NO_POWER 85). Single-effect aura 2125873 (SpellFamilyName 0, aura 24 SPELL_AURA_PERIODIC_ENERGIZE +20 Rage every 1000 ms, e1=e2=0) offsets out-of-combat Rage decay during the cast without altering cast time, damage, or proc chance."
+        }
+      ],
+      "event_metric": "spell_cast_count",
+      "events_exclude_trigger_casts": true,
+      "trial_casts": true,
+      "proc_spell": 681536,
+      "events_per_proc": 1,
+      "proc_spell_source": "AscensionPrimalistGeomancy.cpp:79-97 (aura_ascension_rockslide) suppresses 560155 and schedules a triggered recast of Stoneshard 681536 itself 500 ms later with RepeatCastFlags (allowing procs, so every repeat also rolls 15%). Total casts = M player casts + R repeats; trials = M + R (trial_casts reads spell_cast_count 681536), events = R (events_exclude_trigger_casts subtracts M completed player casts), giving exact MLE R / (M + R) = 0.15. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "handler": "aura_ascension_rockslide (rev_1789895383669938700.sql:8,12): spell_proc 560154 Chance=15, ProcFlags=65536 (DONE_SPELL_MAGIC_DMG_CLASS_NEG), SpellPhaseMask=4 (FINISH), Mask1=512 (Stoneshard 681536); AscensionPrimalistGeomancy.cpp:61-104 validates Stoneshard family chain 680448 and schedules a free RepeatCastFlags recast 500 ms later. Baseline arm casts 681536 before 560154 is learned and must read 0 extra casts. 8 independent streams across 100 yd on Shimmering Flats (single-target 0 yd reach). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "dbc": {
+        "560154": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560154": {
+          "ProcFlags": 65536,
+          "Chance": 15,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "min_parts": 75,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Stoneshard 681536 is single-target (EffectImplicitTargetA[0]=6 TARGET_UNIT_TARGET_ENEMY, EffectRadiusIndex[0]=0) and Rockslide 560154 repeats the same single-target spell at the same victim (AscensionPrimalistGeomancy.cpp:85-95); 0 yd splash.",
+        "wards": []
+      }
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
@@ -5814,6 +5868,3479 @@
         }
       ],
       "observe_source": "Spell.dbc 560055 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 17 SPELLMOD_JUMP_TARGETS, BasePoints 0 + DieSides 1 = +1 on EffectSpellClassMask[1] 0x8 matching Hand of the Earthmother 502808 (EffectChainTarget[0] = 1 -> 1 + 1 = 2 total targets = primary + 1 nearby ally; Grovekeeper set 2533 War Maul). Three injured grouped allies stand at 3, 5, and 8 yd: without 560055 (control), Hand of the Earthmother 502808 (350 Rage, instant) heals only primary (bounce=0, third=0); after learning 560055 it heals primary and bounce while leaving third unhealed (0), proving exactly +1 additional nearby ally. Limit: no witness spell is cast on third, so third = 0 confirms only two allies were healed at these coordinates and does not independently exclude a placement fault on third. Reference search 2026-11-27: coa-history spell 560055: 0 events in 186 logs (passive; positive control 502808 has 541 casts / 630 heals across 16 logs); bindmysoul talents.normalized.json (id 31-84-2-3b) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300697,
+      "name": "Crushing the Earth (+200 ArP rating -> +100 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_from_arp_200",
+      "label_suffix": "sp_from_arp_200",
+      "quote": "You now gain spell power equal to 50% of your armor penetration rating.",
+      "trigger_spell": 60235,
+      "gate_spell": 300697,
+      "target": "caster",
+      "phase_auras": [
+        [
+          43926,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300697 Crushing the Earth (Spell.dbc e0 aura 23 amp=2000; rev_1789922395615339900.sql:4 binds aura_ascension_crushing_earth, AscensionPrimalistCrushingEarth.cpp:32-48) converts 50% of CR_ARMOR_PENETRATION into 301353 (aura 345 flat spell power across all magic schools). Precondition fixture 43926 (single-effect aura 189 CR_ARMOR_PENETRATION +200) adds 0 SP before 300697 is learned and exactly +100 SP (50% of 200) after learn; paired with sp_from_arp_1000 (+500 SP from +1000 ArP) to rule out fixed flat SP, 0%, and 100%. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 300697,
+      "name": "Crushing the Earth (+1000 ArP rating -> +500 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_from_arp_1000",
+      "label_suffix": "sp_from_arp_1000",
+      "quote": "You now gain spell power equal to 50% of your armor penetration rating.",
+      "trigger_spell": 60235,
+      "gate_spell": 300697,
+      "target": "caster",
+      "phase_auras": [
+        [
+          901495,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 500,
+      "expected_gain": 500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Second ArP level for 300697 Crushing the Earth (AscensionPrimalistCrushingEarth.cpp:32-48): precondition fixture 901495 (single-effect aura 189 CR_ARMOR_PENETRATION +1000) adds 0 SP before learn and +500 SP (50% of 1000) after learn, confirming linear 50% conversion. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 520745,
+      "name": "Earthquake (base 4-tick Nature damage with tooltip AP term)",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Create an earthquake at the target location dealing ${$m1+0+$spn*0.3+$AP*.15} Nature damage",
+      "trigger_spell": 520745,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520745,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms all 4 ticks of 520745 Earthquake (dur 9000 ms, amp 3000 ms, EXTRA_INITIAL_PERIOD) land on dummy."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520745,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1320,
+      "after_at_least": 1300,
+      "after_at_most": 1340,
+      "wait_ms": 11800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520745 e0 (SPELL_EFFECT_PERSISTENT_AREA_AURA, aura 3 PERIODIC_DAMAGE, bp=366, ds=0, ppl=1.2, lvl 56..66, dur=9000, amp=3000, AttributesEx5 0x200 EXTRA_INITIAL_PERIOD -> 4 ticks; AscensionPrimalistEarthquake.cpp:13-33). At level 60 base roll = 366 + floor(4*1.2) = 370 (or 371); tooltip formula ${$m1+0+$spn*0.3+$AP*.15} with reference AP=126 adds +18.9 -> 388.9 per tick * 0.85 (class tuning aura 887019, AscensionClassTuning.h:40) = 330.6 * 4 = 1322 [1300, 1340]. Without AP scaling (no spell_bonus_data row for 520412/520745), 370 * 0.85 * 4 = 1258 -> alerts cleanly. Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 520745,
+      "name": "Earthquake (Nature SP scaling +0.3*SP per tick at +20000 SP)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "Create an earthquake at the target location dealing ${$m1+0+$spn*0.3+$AP*.15} Nature damage",
+      "trigger_spell": 520745,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520745,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms all 4 ticks of 520745 Earthquake land at +20000 SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520745,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 21722,
+      "after_at_least": 21600,
+      "after_at_most": 21850,
+      "wait_ms": 11800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip formula ${$m1+0+$spn*0.3+$AP*.15} at +20000 SP and AP=126 predicts (370 + 6000 + 18.9) * 0.85 (887019) * 4 ticks = 21722 [21600, 21850]. Server has no spell_bonus_data row for 520412/520745 and BonusMultiplier=0 (Unit.cpp:9953-9997), so Nature SP scaling is expected to alert if 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 520745,
+      "name": "Earthquake (AP scaling +0.15*AP per tick at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Create an earthquake at the target location dealing ${$m1+0+$spn*0.3+$AP*.15} Nature damage",
+      "trigger_spell": 520745,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520745,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms all 4 ticks of 520745 Earthquake land at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520745,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 11522,
+      "after_at_least": 11400,
+      "after_at_most": 11650,
+      "wait_ms": 11800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip formula ${$m1+0+$spn*0.3+$AP*.15} at +20000 AP (total 20126) predicts (370 + 3018.9) * 0.85 (887019) * 4 ticks = 11522 [11400, 11650]. Server has no spell_bonus_data row for 520412/520745 (Unit.cpp:9953-9971), so AP scaling is expected to alert if 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 520745,
+      "name": "Earthquake (tick period every 3000 ms)",
+      "kind": "hit_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $T1 sec",
+      "trigger_spell": 520745,
+      "hit_spell": 520745,
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 582532,
+          "target": "dummy",
+          "wait_ms": 1600
+        }
+      ],
+      "expected_ms": 3000,
+      "window": [
+        1500,
+        11500
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 25,
+      "observe_source": "Spell.dbc 520745 e0 EffectAmplitude[0]=3000 ms ($T1 = 3 sec), CastingTime=2000 ms, Duration=9000 ms, EXTRA_INITIAL_PERIOD (AttributesEx5 0x200) -> 4 ticks at ~2000, 5000, 8000, 11000 ms after cast start. Setup Seismic Spike 582532 enters combat so Rage (250) does not decay before 520745 casts. Window [1500, 11500] at 25 ms polling captures all 4 ticks and judges (last - first) / 3 against 3000 ms within G-19 band (excludes +-10%). Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 520745,
+      "name": "Earthquake (slows enemy movement speed by 30%: 1.14286 -> 0.80000)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "and slowing movement speed by $520696s1%",
+      "trigger_spell": 520745,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.8,
+      "tolerance": 0.005,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520745 e1 triggers 520696 (e0 aura 33 SPELL_AURA_MOD_DECREASE_SPEED bp=-31 ds=1 -> -30%, dur 3500 ms). Dummy entry 36 base run_speed_rate is 8.0 / 7.0 = 1.14286; 800 ms after 2000 ms cast completes (wait_ms 2800), run_speed_rate drops to 1.14286 * 0.70 = 0.80000 +- 0.005 (excludes 0% slow 1.14286, 2x slow 0.45714, and +-10% off 30%). Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 520745,
+      "name": "Earthquake (duration 9000 ms on dummy)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d.",
+      "trigger_spell": 520745,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 520745,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 10500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          10100,
+          10900
+        ],
+        "expired": [
+          11100,
+          11900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520745 DurationIndex -> 9000 ms ($d = 9 sec) plus 2000 ms cast time -> aura present at wait_ms 10500 (~8500 ms post-cast, game_time [10100, 10900] excludes -10% = 8100 ms) and expired at 11500 ms (~9500 ms post-cast, game_time [11100, 11900] excludes +10% = 9900 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 520745,
+      "name": "Earthquake (Earthshaping +5% damage per stack: 5 stacks -> +25%)",
+      "kind": "hit_ratio",
+      "variant": "earthshaping_scale",
+      "label_suffix": "earthshaping_scale",
+      "quote": "$?s92149[ Deals $532562s3% increased damage for each Earthshaping stack.][]",
+      "expected": 1.25,
+      "observe_spell": 520745,
+      "learn": [
+        520745,
+        92149
+      ],
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            680441,
+            5
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 532562 e2 SPELL_AURA_ADD_PCT_MODIFIER (SPELLMOD_DOT, mask [0,0,268435456] = Earthquake) bp=4+ds=1 = +5% per stack, synced from 680441 Earthshaping via SynchronizeEarthshapingHelpers (AscensionPrimalistEarthshaping.cpp:39-62, :81-83). With 92149 learned, 5 stacks of 680441 in treatment yield 1.25x Earthquake tick damage vs 0 stacks in control (G-19 +-2 pt band [1.23, 1.27] excludes 1.00 and 1.50). 2 trials stay inside 680441's 20 s duration; 520745 has ds=0 (zero roll variance). Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560135,
+      "name": "Trembling Rage (Seismic Tremor Rage per hit 1 -> 3 across 9 hits: 90 -> +270)",
+      "kind": "metric_delta",
+      "variant": "rage_gain",
+      "label_suffix": "rage_gain",
+      "quote": "Increases the amount of Rage generated by Seismic Tremor by $/10;s1.",
+      "trigger_spell": 681114,
+      "gate_spell": 560135,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681280
+      },
+      "before_expected": 90,
+      "expected": 360,
+      "tolerance": 0,
+      "wait_ms": 25000,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681280 e0 SPELL_EFFECT_ENERGIZE bp=9+ds=1 = 10 internal Rage (1 displayed) per Seismic Tremor 681114 hit (1 direct + 8 periodic ticks = 9 hits -> 90 internal Rage); 560135 e0 bp=19+ds=1 = +20 internal Rage (+2 displayed, $/10;s1 = 2), remapped to 681280 mask (0, 0, 0x4000) in AscensionPrimalistTremor.cpp:57-70 -> 30 internal Rage/hit * 9 hits = +270 internal Rage (cumulative 90 -> 360, tolerance 0). Wait 25000 ms covers ~170 ms flight + full 24000 ms DoT. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560145,
+      "name": "Cracking the Earth (5 enemies hit by Volcanic Blast grants 560146)",
+      "kind": "metric_delta",
+      "variant": "five_enemies",
+      "label_suffix": "five_enemies",
+      "quote": "Striking at least 5 enemies with Volcanic Blast now grants you Cracking the Earth for $560146d.",
+      "learn": [
+        680451
+      ],
+      "gate_spell": 560145,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560146
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistSecondary.cpp:225-237 (primalist_volcanic_targets) counts distinct targets struck by 681353 Volcanic Blast (5 yd AoE triggered on Physical crit by 680451) and casts 560146 Cracking the Earth on caster when count == 5 and caster has 560145. Stoneshard 681536 crit on primary dummy (3.0 yd) plus 4 area dummies (3.2..3.8 yd, 5 total within 5 yd): 560146 stacks 0 before learn -> 1 after learn. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560145,
+      "name": "Cracking the Earth (control: 4 enemies hit by Volcanic Blast does not grant 560146)",
+      "kind": "metric_delta",
+      "variant": "four_enemies_control",
+      "label_suffix": "four_enemies_control",
+      "quote": "Striking at least 5 enemies with Volcanic Blast now grants you Cracking the Earth for $560146d.",
+      "learn": [
+        680451
+      ],
+      "gate_spell": 560145,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681353,
+              "target": "area3"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Volcanic Blast 681353 hits the 4th dummy (area3) in both arms without triggering 560146."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560146
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Threshold negative arm for 560145 Cracking the Earth (AscensionPrimalistSecondary.cpp:235): with only 4 enemies (dummy + area1..area3 at 3.0..3.6 yd), Volcanic Blast 681353 hits all 4 (verified on area3) but does not reach 5, so 560146 remains 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560145,
+      "name": "Cracking the Earth (560146 duration 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Striking at least 5 enemies with Volcanic Blast now grants you Cracking the Earth for $560146d.",
+      "learn": [
+        680451
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 560146
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11500,
+      "expiry_wait_ms": 1200,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11100,
+          11900
+        ],
+        "expired": [
+          12300,
+          13100
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560146 DurationIndex 1 -> 10000 ms ($560146d = 10 sec). Stoneshard 681536 (2000 ms cast + ~100 ms flight) procs 560146 at ~2100 ms; aura is present at wait_ms 11500 (~9400 ms elapsed, game_time [11100, 11900] excludes -10% = 9000 ms) and expired at 12700 ms (~10600 ms elapsed, game_time [12300, 13100] excludes +10% = 11000 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560145,
+      "name": "Cracking the Earth (Seismic Spike strikes +1 additional enemy: 5 -> 6)",
+      "kind": "metric_delta",
+      "variant": "seismic_spike_extra_target",
+      "label_suffix": "seismic_spike_extra_target",
+      "quote": "@s:560146:0@",
+      "learn": [
+        680451,
+        582532
+      ],
+      "gate_spell": 560145,
+      "setup_casts": [
+        681536
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2800,
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8,
+        4.0,
+        4.2
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 5,
+      "expected": 11,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 582532 Seismic Spike base MaxAffectedTargets=5 / EffectChainTarget=5 (rad 8 yd); 560146 e1 SPELL_AURA_MOD_MAX_AFFECTED_TARGETS +1 & e2 SPELLMOD_JUMP_TARGETS +1 on mask [16,0,0]. With 7 dummies within 4.2 yd, setup Stoneshard 681536 crit triggers Volcanic Blast on all 7 (granting 1 stack of 560146 only after 560145 is learned), then Seismic Spike 582532 hits 5 dummies before learn and +6 dummies (cumulative 11, area_sum) after learn, tolerance 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560145,
+      "name": "Cracking the Earth (560146 stacks cap at 5 after 6 Volcanic Blast triggers)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "@s:560146:0@",
+      "learn": [
+        680451
+      ],
+      "gate_spell": 560145,
+      "setup_casts": [
+        681536,
+        681536,
+        681536,
+        681536,
+        681536
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2500,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560146
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560146 StackAmount=5 ($u = 5). Six Stoneshard 681536 crits (5 setup + 1 trigger, spaced 2500 ms so 10 s duration refreshes on each Volcanic Blast) across 5 dummies yield 0 stacks before 560145 is learned and cap at exactly 5 stacks (not 6) after learn; paired with five_enemies (1 cast -> 1 stack). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560154,
+      "name": "Rockslide (free repeat Stoneshard can trigger itself: 1 -> +3 casts)",
+      "kind": "metric_delta",
+      "variant": "self_trigger",
+      "label_suffix": "self_trigger",
+      "quote": "This effect can trigger itself.",
+      "gate_spell": 560154,
+      "setup_casts": [
+        681536
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3750,
+      "forced_roll": {
+        "talent": 560154,
+        "release_after_setup": 0
+      },
+      "trigger_spell": 60235,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 681536
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistGeomancy.cpp:24,61-97 (aura_ascension_rockslide) schedules a triggered recast of Stoneshard 681536 with RepeatCastFlags = TRIGGERED_FULL_MASK & ~TRIGGERED_DISALLOW_PROC_EVENTS after 500 ms (560155 e0 = 500 ms) and checks HasAura(560154) when firing (:91). With forced_roll on 560154 and release_after_setup 0 at setup_wait_ms 3750 (2000 ms cast + flight -> repeat #1 -> self-triggered repeat #2 -> 560154 unlearned before repeat #3 aborts), 681536 casts measure 1 in before and +3 (cumulative 4: 1 player + 1 repeat + 1 self-triggered repeat) in after. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560156,
+      "name": "Therazane's Blessing (Seismic Tremor periodic ticks can crit: 0 -> 8)",
+      "kind": "metric_delta",
+      "variant": "tremor_periodic_crit",
+      "label_suffix": "tremor_periodic_crit",
+      "quote": "Allows the periodic damage dealt by Seismic Tremor, Seismic Crash, and Earthquake to critically strike.",
+      "gate_spell": 560156,
+      "trigger_spell": 681114,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681114,
+              "target": "dummy",
+              "periodic": true
+            },
+            "before_expected": 8,
+            "expected": 16,
+            "tolerance": 0,
+            "source": "Confirms all 8 periodic ticks of 681114 land in before (8) and after (cumulative 16)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681114,
+        "target": "dummy",
+        "periodic": true,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 25000,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 560156 e0 aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT mask [64, 4194304, 268435456] covers Seismic Tremor 681114, Seismic Crash 503264, and Earthquake 520745; AscensionPrimalistEarthshaker.cpp:16-44 snapshots Nature spell crit on Physical periodic ticks when 560156 is active. With force_crit spell, 681114's 8 periodic ticks crit 0/8 before 560156 is learned and 8/8 after learn. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560156,
+      "name": "Therazane's Blessing (Seismic Crash periodic ticks can crit: 0 -> 5)",
+      "kind": "metric_delta",
+      "variant": "crash_periodic_crit",
+      "label_suffix": "crash_periodic_crit",
+      "quote": "Allows the periodic damage dealt by Seismic Tremor, Seismic Crash, and Earthquake to critically strike.",
+      "gate_spell": 560156,
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503264,
+              "target": "dummy",
+              "periodic": true
+            },
+            "before_expected": 5,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "Confirms all 5 periodic ticks of 503264 land in before (5) and after (cumulative 10)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503264,
+        "target": "dummy",
+        "periodic": true,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Seismic Crash 503264 (dur 1000 ms, amp 250 ms, EXTRA_INITIAL_PERIOD -> 5 ticks) under 560156 Therazane's Blessing (AscensionPrimalistEarthshaker.cpp:16-44): 0/5 periodic crits before learn -> 5/5 periodic crits after learn. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560156,
+      "name": "Therazane's Blessing (Earthquake periodic ticks can crit: 0 -> 4)",
+      "kind": "metric_delta",
+      "variant": "earthquake_periodic_crit",
+      "label_suffix": "earthquake_periodic_crit",
+      "quote": "Allows the periodic damage dealt by Seismic Tremor, Seismic Crash, and Earthquake to critically strike.",
+      "gate_spell": 560156,
+      "trigger_spell": 520745,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520745,
+              "target": "dummy",
+              "periodic": true
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "Confirms all 4 periodic ticks of 520745 land in before (4) and after (cumulative 8)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520745,
+        "target": "dummy",
+        "periodic": true,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 11800,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Earthquake 520745 (dur 9000 ms, amp 3000 ms, EXTRA_INITIAL_PERIOD -> 4 ticks) under 560156 Therazane's Blessing (Spell.dbc 560156 e0 aura 286 mask [64, 4194304, 268435456]): 0/4 periodic crits before learn -> 4/4 periodic crits after learn. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (20% chance on Seismic Tremor damage to form crag 302534)",
+      "kind": "flat_chance_rate",
+      "variant": "proc_rate",
+      "label_suffix": "proc_rate",
+      "quote": "Damage dealt by Seismic Tremor now has a $h% chance to form a crag beneath your target",
+      "chance_pct": 20,
+      "trigger_spell": 681114,
+      "trigger_target": "dummy",
+      "cast_power": 1000,
+      "stop_trigger_aura": true,
+      "cast_wait_ms": 12500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 681114,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 302534
+      },
+      "cycles": 50,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 5,
+      "parts": 8,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 6,
+        "source": "Journey to the Core 302534 e0 EffectRadiusIndex 8 (5 yd) and Crag 302590 e1 EffectRadiusIndex 29 (6 yd, SpellRadius.dbc); AscensionPrimalistJourney.cpp:62-66 limits targets to 5 yd. With 8 streams across 100 yd, spacing is 14.2857 yd > 6 + 4 = 10 yd.",
+        "wards": []
+      },
+      "observe_source": "Spell.dbc 560510 ProcChance=20 ($h=20); rev_1789943659113414300.sql:7 sets spell_proc 560510 Chance=20, Mask0=64 (Seismic Tremor), ProcFlags=332116 (direct + periodic damage), Cooldown=0; AscensionPrimalistJourney.cpp:21-38 validates Tremor damage and casts 302534. Each 12500 ms cycle produces 5 damage trials (1 direct + 4 periodic ticks, then removes 681114 aura): 50 cycles * 5 trials * 8 streams * 8 parts = 16,000 trials >= 15,851 flip-proof Wilson 99% trials for +-0.02 band at 20%. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (crag does not explode early before 3000 ms)",
+      "kind": "metric_delta",
+      "variant": "explode_not_early",
+      "label_suffix": "explode_not_early",
+      "quote": "that explodes after $302534d",
+      "gate_spell": 560510,
+      "forced_roll": 560510,
+      "trigger_spell": 681114,
+      "target": "dummy",
+      "dummy_distance": 3.0,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 302590,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2650,
+          2950
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 302534 DurationIndex 27 -> 3000 ms ($302534d = 3 sec); AscensionPrimalistJourney.cpp:84-105 schedules 302590 Crag after 3000 ms from 302534 cast. At dummy_distance 3.0 yd, 681114 (speed 30 yd/s) impacts at ~100 ms; at wait_ms 2800 (~2700 ms post-impact, game_time [2650, 2950] excludes -10% = 2700 ms), 302590 has 0 hits; paired with explode_lands at wait_ms 3350 (~3250 ms post-impact -> 1 hit). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (crag explodes after 3000 ms)",
+      "kind": "metric_delta",
+      "variant": "explode_lands",
+      "label_suffix": "explode_lands",
+      "quote": "that explodes after $302534d",
+      "gate_spell": 560510,
+      "forced_roll": 560510,
+      "trigger_spell": 681114,
+      "target": "dummy",
+      "dummy_distance": 3.0,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 302590,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3350,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3200,
+          3500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bracket for 302534's 3000 ms explosion delay (AscensionPrimalistJourney.cpp:84-105): at wait_ms 3350 (~3250 ms after ~100 ms impact, game_time [3200, 3500] excludes +10% = 3300 ms and sits well before tick-1 crag at ~6100 ms), 302590 lands exactly 1 hit. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (Crag base Physical damage at 0 SP: [360, 369])",
+      "kind": "metric_delta",
+      "variant": "crag_damage_base",
+      "label_suffix": "crag_damage_base",
+      "quote": "@s:302590:0@",
+      "gate_spell": 560510,
+      "forced_roll": 560510,
+      "trigger_spell": 681114,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 302590,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 Crag 302590 hit lands on dummy in after arm."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 302590,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 365,
+      "after_at_least": 360,
+      "after_at_most": 370,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 302590 e0 Physical damage bp=396, ds=1, ppl=2.8, lvl 33 (max 0) -> at lvl 60: 396 + 1 + floor(27*2.8) = 472. Multiplied by 0.85 (class tuning 887019, AscensionClassTuning.h:40) and dummy 36 armor 528..562 kept factor [0.90729, 0.91241] -> [364.0, 366.1], band [360, 370]. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (Crag Physical damage at +20000 Nature SP: [15770, 15900])",
+      "kind": "metric_delta",
+      "variant": "crag_damage_sp",
+      "label_suffix": "crag_damage_sp",
+      "quote": "@s:302590:0@",
+      "gate_spell": 560510,
+      "forced_roll": 560510,
+      "trigger_spell": 681114,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 302590,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 Crag 302590 hit lands on dummy at +20000 SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 302590,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15830,
+      "after_at_least": 15770,
+      "after_at_most": 15900,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "rev_1789943659113414300.sql:22 sets spell_bonus_data 302590 direct_bonus=1.0; Unit.cpp:9916 routes 302590 Physical damage to Nature SP. At +20000 SP: (472 + 20000) * 0.85 (887019) * [0.90729, 0.91241] (dummy 36 armor) = [15788, 15877], band [15770, 15900] (excludes 0x and 2x). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (Crag hits up to 5 enemies of 7 within 5 yd)",
+      "kind": "metric_delta",
+      "variant": "crag_target_cap",
+      "label_suffix": "crag_target_cap",
+      "quote": "@s:302590:0@",
+      "gate_spell": 560510,
+      "forced_roll": 560510,
+      "trigger_spell": 681114,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        3.2,
+        3.4,
+        3.6,
+        3.8,
+        4.0,
+        4.2
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 302590,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 302534 MaxAffectedTargets=5 ($302534i = 5); AscensionPrimalistJourney.cpp:62-66 copies MaxAffectedTargets=5 onto 302590. With 7 dummies inside 4.2 yd (within 5 yd of primary dummy at 3.0 yd), area_sum of 302590 hits measures 0 before learn -> exactly 5 after learn (excludes 7 uncapped). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (Crag 5 yd radius around target: 5.7 yd hit, 6.9 yd missed)",
+      "kind": "metric_delta",
+      "variant": "crag_radius",
+      "label_suffix": "crag_radius",
+      "quote": "@s:302590:0@",
+      "gate_spell": 560510,
+      "forced_roll": 560510,
+      "trigger_spell": 681114,
+      "target": "dummy",
+      "dummy_distance": 3.0,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 8.7,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 9.9,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 302590,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 302534 e0 EffectRadiusIndex 8 = 5.0 yd ($302534a1 = 5); AscensionPrimalistJourney.cpp:62-66 sets 302590 radius to 5 yd around target's position (3.0, 0) using TARGET_UNIT_DEST_AREA_ENEMY (16, no leeway; Spell.cpp:9437-9442 adds dummy 36 combat reach 1.275 yd -> edge 6.275 yd from (3.0, 0)). Placed area1 at (8.7, 0) = 5.7 yd inside edge is hit (1); placed area2 at (9.9, 0) = 6.9 yd beyond edge is missed (0), bracketing 6.275 yd cleanly. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (control: 1 Earthquake tick without Crag debuff)",
+      "kind": "metric_delta",
+      "variant": "earthquake_amp_control",
+      "label_suffix": "earthquake_amp_control",
+      "quote": "@s:302590:0@",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "gate_spell": 520745,
+      "trigger_spell": 520745,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520745,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 initial Earthquake 520745 tick lands in control without 302590."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520745,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 314,
+      "after_at_least": 312,
+      "after_at_most": 318,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm for 302590 e1 (+20% Earthquake damage taken): 1 initial tick of 520745 Earthquake without 560510/302590 deals 370 * 0.85 (887019) = 314.5 -> [312, 318]; paired with earthquake_amp (+20% -> 377.4 [374, 381]). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (Crag debuff increases Earthquake damage taken by +20%)",
+      "kind": "metric_delta",
+      "variant": "earthquake_amp",
+      "label_suffix": "earthquake_amp",
+      "quote": "@s:302590:0@",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        520745
+      ],
+      "gate_spell": 560510,
+      "forced_roll": {
+        "talent": 560510,
+        "release_after_setup": 0
+      },
+      "setup_casts": [
+        681114
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 3600,
+      "trigger_spell": 520745,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520745,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 initial Earthquake 520745 tick lands under Crag 302590."
+          },
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 302590,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms real Crag 302590 debuff from 560510 is active on dummy when Earthquake hits."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520745,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 377,
+      "after_at_least": 373,
+      "after_at_most": 382,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 302590 e1 aura 271 bp=19+ds=1 = +20% damage taken from caster's Earthquake (mask [0,0,268435456], dur 5000 ms). Setup Seismic Tremor 681114 with forced_roll 560510 explodes 302590 at ~3100 ms; Earthquake 520745 cast at 3600 ms lands its initial tick at 5600 ms (inside [3100, 8100] ms), dealing 314.5 * 1.20 = 377.4 [373, 382] (excludes 0% 314.5, 2x 440, and +-10% of +20%). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 560510,
+      "name": "Journey To The Core (Crag debuff 302590 lasts 5000 ms on dummy)",
+      "kind": "metric_delta",
+      "variant": "crag_debuff_duration",
+      "label_suffix": "crag_debuff_duration",
+      "quote": "@s:302590:0@",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "gate_spell": 560510,
+      "forced_roll": {
+        "talent": 560510,
+        "release_after_setup": 0
+      },
+      "setup_casts": [
+        681114
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 500,
+      "trigger_spell": 60235,
+      "target": "dummy",
+      "dummy_distance": 3.0,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 302590,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7200,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          6900,
+          7500
+        ],
+        "expired": [
+          7800,
+          8400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 302590 DurationIndex 28 -> 5000 ms ($302590d = 5 sec). Setup 681114 at 3.0 yd impacts at ~100 ms, triggers 302534, then release_after_setup 0 unlearns 560510 at 500 ms so later ticks cannot refresh 302590. Crag explodes at ~3100 ms (2600 ms into trigger wait): at wait_ms 7200 (~4600 ms after explosion, game_time [6900, 7500] excludes -10% = 4500 ms), aura 302590 is present (1); after expiry_wait_ms 900 (~5500 ms after explosion, game_time [7800, 8400] excludes +10% = 5500 ms), expired (0). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680451,
+      "name": "Volcanic Blast (Physical crit deals +20% as Fire damage 681353)",
+      "kind": "metric_delta",
+      "variant": "physical_crit_ratio",
+      "label_suffix": "physical_crit_ratio",
+      "quote": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
+      "gate_spell": 680451,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681353,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 265,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 681536,
+          "target": "dummy"
+        },
+        "ratio": 0.2,
+        "tolerance": 0.01,
+        "least": 500,
+        "source": "Spell.dbc 680451 e0 aura 354 bp=19+ds=1 = 20% ($s1); AscensionPrimalistSecondary.cpp:124-129 casts 681353 with bp0 = damage * 20 / 100 and AscensionInheritsResolvedAmount=true (:303-310)."
+      },
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 680451 e0 aura 354 ($s1=20%); rev_1789379311228000700.sql:121 sets SchoolMask=9 (Physical|Nature), HitMask=2 (CRIT), Chance=100; AscensionPrimalistSecondary.cpp:105-136,303-310 casts 681353 Fire AoE at 20% of resolved crit damage (AscensionInheritsResolvedAmount, IGNORE_CASTER_MODIFIERS). Stoneshard 681536 Physical crit -> same_arm_ratio 681353 / 681536 = 0.20 +- 0.01 (excludes 0x and 2x). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680451,
+      "name": "Volcanic Blast (Nature crit deals +20% as Fire damage 681353)",
+      "kind": "metric_delta",
+      "variant": "nature_crit_ratio",
+      "label_suffix": "nature_crit_ratio",
+      "quote": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
+      "learn": [
+        560156
+      ],
+      "gate_spell": 680451,
+      "trigger_spell": 520745,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681353,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 376,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 520745,
+          "target": "dummy"
+        },
+        "ratio": 0.2,
+        "tolerance": 0.01,
+        "least": 500,
+        "source": "Spell.dbc 680451 e0 aura 354 bp=19+ds=1 = 20% ($s1) on Nature school (SchoolMask 9 = Physical|Nature, rev_1789379311228000700.sql:121)."
+      },
+      "wait_ms": 11800,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nature school half of 680451 Volcanic Blast: Earthquake 520745 (Nature school, 4 periodic crits enabled by 560156 precondition) triggers 681353 at exact same_arm_ratio 0.20 +- 0.01 of Nature crit damage. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680451,
+      "name": "Volcanic Blast (splashes Fire damage 681353 to nearby enemy)",
+      "kind": "metric_delta",
+      "variant": "nearby_splash",
+      "label_suffix": "nearby_splash",
+      "quote": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
+      "gate_spell": 680451,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        4.5
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681353,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681353 EffectRadiusIndex 8 (5 yd AoE around victim): Stoneshard 681536 crit on dummy (3.0 yd) splashes 681353 onto area1 (4.5 yd, 1.5 yd from dummy): 0 hits before 680451 learn -> 1 hit after learn. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680451,
+      "name": "Volcanic Blast (control: non-crit Physical hit does not trigger 681353)",
+      "kind": "metric_delta",
+      "variant": "non_crit_control",
+      "label_suffix": "non_crit_control",
+      "quote": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
+      "gate_spell": 680451,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681536,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms non-crit Stoneshard 681536 lands in both arms while triggering 0 Volcanic Blasts."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681353,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Non-crit negative control for 680451 Volcanic Blast (rev_1789379311228000700.sql:121 HitMask=2 CRIT): with Blessed Resilience 33143 preventing crits on dummy, Stoneshard 681536 lands in both arms and 681353 stays 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680862,
+      "name": "Stone Tosser (Stoneshard SP coefficient +25% at +20000 SP)",
+      "kind": "hit_ratio",
+      "variant": "stoneshard",
+      "label_suffix": "stoneshard",
+      "quote": "Increases spell bonus damage scaling of Geode Barrage, Stoneshard, and Seismic Crash by $s1%.",
+      "expected": 1.236,
+      "observe_spell": 681536,
+      "learn": [
+        681536
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          680862
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 680862 e0 aura 108 bp=24+ds=1 = +25% ($s1=25), remapped to SPELLMOD_BONUS_MULTIPLIER by AscensionPrimalistStoneTosser.cpp:15-22 on mask [4096, 4194816, 0]; Unit.cpp:9991-9993 scales SP coeff by 1.25x. For Stoneshard 681536 (base mean 1156.5, AP 12.6, SP coeff 1.0 at +20000 SP -> 21169.1 vs 26169.1), exact ratio is 1.2362 (G-19 +-2 pt band [1.216, 1.256] excludes 1.00 and 1.47). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680862,
+      "name": "Stone Tosser (Geode Barrage SP coefficient +25% at +20000 SP)",
+      "kind": "hit_ratio",
+      "variant": "geode_barrage",
+      "label_suffix": "geode_barrage",
+      "quote": "Increases spell bonus damage scaling of Geode Barrage, Stoneshard, and Seismic Crash by $s1%.",
+      "expected": 1.24,
+      "cast_spell": 502776,
+      "observe_spell": 803138,
+      "learn": [
+        502776
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          680862
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "Geode Barrage 502776 -> 803138 (base mean 280, AP 11.3, SP coeff 0.36 at +20000 SP -> 7491.3 vs 9291.3 under 680862 +25% SPELLMOD_BONUS_MULTIPLIER, AscensionPrimalistStoneTosser.cpp:15-22): exact ratio 1.2403 (G-19 band [1.220, 1.260] excludes 1.00 and 1.48). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680862,
+      "name": "Stone Tosser (Seismic Crash SP coefficient +25% at +20000 SP)",
+      "kind": "hit_ratio",
+      "variant": "seismic_crash",
+      "label_suffix": "seismic_crash",
+      "quote": "Increases spell bonus damage scaling of Geode Barrage, Stoneshard, and Seismic Crash by $s1%.",
+      "expected": 1.228,
+      "observe_spell": 503264,
+      "learn": [
+        503264
+      ],
+      "cast_power": 1000,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "learn": [
+          680862
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "Seismic Crash 503264 (per-tick base 388, AP 7.5, dot SP coeff 0.20 at +20000 SP -> 4395.5 vs 5395.5 under 680862 +25% SPELLMOD_BONUS_MULTIPLIER, AscensionPrimalistStoneTosser.cpp:15-22): exact ratio 1.2275 (G-19 band [1.208, 1.248] excludes 1.00 and 1.45). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (direct Physical damage base at 0 SP: [408, 520])",
+      "kind": "metric_delta",
+      "variant": "direct_base",
+      "label_suffix": "direct_base",
+      "quote": "Send a tremor through the earth at an enemy, dealing ${$m1+0+$spn*0.6} Physical damage,",
+      "trigger_spell": 681114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681114,
+              "target": "dummy",
+              "periodic": false
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 direct hit of 681114 lands within 1000 ms (before tick 1 at ~3170 ms)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681114,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 0,
+      "expected": 463,
+      "after_at_least": 408,
+      "after_at_most": 520,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681114 e0 Physical direct damage bp=524, ds=134, ppl=4.03, lvl 58..68 -> at lvl 60: 524 + floor(2*4.03) + [1..134] = [533, 666]. Times 0.85 (class tuning 887019) * [0.90729, 0.91241] (dummy 36 armor 528..562) = [411.0, 516.5], band [408, 520] (excludes 0x and 2x). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (direct Physical damage at +20000 Nature SP: [9650, 9840])",
+      "kind": "metric_delta",
+      "variant": "direct_sp",
+      "label_suffix": "direct_sp",
+      "quote": "Send a tremor through the earth at an enemy, dealing ${$m1+0+$spn*0.6} Physical damage,",
+      "trigger_spell": 681114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681114,
+              "target": "dummy",
+              "periodic": false
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 direct hit of 681114 lands at +20000 SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681114,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 0,
+      "expected": 9744,
+      "after_at_least": 9650,
+      "after_at_most": 9840,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "rev_1789922390770829400.sql:7 sets spell_bonus_data 680442 direct_bonus=0.6; Unit.cpp:9917 routes firstRank 680442 direct damage to Nature SP. At +20000 SP: ([533, 666] + 12000) * 0.85 * [0.90729, 0.91241] = [9665, 9823], band [9650, 9840] (excludes 0x and 2x). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (periodic $o2 total over 8 ticks: [2124, 2152])",
+      "kind": "metric_delta",
+      "variant": "periodic_total",
+      "label_suffix": "periodic_total",
+      "quote": "plus an additional $o2",
+      "trigger_spell": 681114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681114,
+              "target": "dummy",
+              "periodic": true
+            },
+            "before_expected": 0,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "Confirms all 8 periodic ticks of 681114 land over 24000 ms."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681114,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 2140,
+      "after_at_least": 2124,
+      "after_at_most": 2160,
+      "wait_ms": 25000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681114 e1 SPELL_AURA_PERIODIC_DAMAGE bp=343, ds=1, ppl=1.45, lvl 58..68, dur=24000, amp=3000 -> 8 ticks of 343 + 1 + floor(2*1.45) = 346 raw (2768 total). Times 0.85 (887019) * [0.90729, 0.91241] (dummy 36 armor) = [266.8, 268.3] per tick (engine integer rounding up to 269) * 8 = [2128, 2152], band [2124, 2160]. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (DoT duration 24000 ms on dummy)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "over $d.",
+      "trigger_spell": 681114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 681114,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 23000,
+      "expiry_wait_ms": 2200,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          22400,
+          23600
+        ],
+        "expired": [
+          24600,
+          25800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681114 DurationIndex 106 -> 24000 ms ($d = 24 sec) plus ~170 ms projectile flight (speed 30 yd/s). Present at wait_ms 23000 (~22.8 s post-impact, game_time [22400, 23600] excludes -10% = 21600 ms) and expired at 25200 ms (~25.0 s post-impact, game_time [24600, 25800] excludes +10% = 26400 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (DoT ramp: tick 1 starts slowly below flat mean ~267)",
+      "kind": "metric_delta",
+      "variant": "dot_ramp",
+      "label_suffix": "dot_ramp",
+      "quote": "Damage is dealt slowly at first, and builds up over time.",
+      "trigger_spell": 681114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681114,
+              "target": "dummy",
+              "periodic": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms exactly tick 1 of 681114 periodic damage has landed at wait_ms 4000."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681114,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 134,
+      "after_at_least": 1,
+      "after_at_most": 240,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Literal tooltip states 'Damage is dealt slowly at first, and builds up over time.' Over 8 ticks summing to ~2138 (flat mean 267/tick), a ramping DoT must deal strictly less than flat mean on tick 1 (<= 240, at least 10% below 267). Server has no tick-number ramp script on 681114 (unlike spell_warl_curse_of_agony), so flat ~267 on tick 1 reproduces the server defect cleanly as an alert. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (generates 1 Rage per hit across 9 hits = 90 internal)",
+      "kind": "metric_delta",
+      "variant": "rage_gen",
+      "label_suffix": "rage_gen",
+      "quote": "Damage dealt generates $/10;681280s1 Rage.",
+      "trigger_spell": 681114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681114,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 9,
+            "tolerance": 0,
+            "source": "Confirms 1 direct + 8 periodic = 9 hits of 681114 land."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 681280
+            },
+            "before_expected": 0,
+            "expected": 9,
+            "tolerance": 0,
+            "source": "Confirms 681280 energize fires once per damage event (9 times)."
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 681280
+      },
+      "before_expected": 0,
+      "expected": 90,
+      "tolerance": 0,
+      "wait_ms": 25000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistTremor.cpp:18-49 casts 681280 (e0 bp=9+ds=1 = 10 internal Rage = 1 displayed via $/10;681280s1) on every direct and periodic damage event of 681114. Across 9 damage events (1 direct + 8 ticks), spell_energize_total(681280) = 90 (tolerance 0). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (generates 2 stacks of Earthshaping)",
+      "kind": "metric_delta",
+      "variant": "earthshaping_stacks",
+      "label_suffix": "earthshaping_stacks",
+      "quote": "Generates 2 stacks of Earthshaping.",
+      "learn": [
+        92149
+      ],
+      "trigger_spell": 681114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionClassContracts26To32Data.h:88 & AscensionCustomResourceData.h:443 grant 2 stacks of 680441 Earthshaping on cast of 681114 when 92149 Geomancy is known. aura_stacks(680441): 0 -> 2 (tolerance 0). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (shared 8000 ms category-89 cooldown on Seismic Spike)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "learn": [
+        582532
+      ],
+      "trigger_spell": 681114,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "tolerance": 400,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681114 Category=89 CategoryRecoveryTime=8000 ms; Seismic Spike 582532 shares Category=89 CategoryRecoveryTime=8000 ms. At 500 ms after casting 681114, 582532's cooldown_ms reads 7500 +- 400 ms (excludes +-10% of 8000 ms). Paired with shared_refused (EVENT cast_failure 67). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (Seismic Spike cast refused with SPELL_FAILED_NOT_READY after cast)",
+      "kind": "metric_delta",
+      "variant": "shared_refused",
+      "label_suffix": "shared_refused",
+      "quote": "@ext:Shares a cooldown with other Seismic spells.:ext@",
+      "learn": [
+        681114
+      ],
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "cast_power": 1000,
+      "setup_casts": [
+        681114
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 500,
+      "expire_ms": 8500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 582532
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "observe_source": "Behavioural refusal proof for 681114's shared Category 89 (8000 ms) cooldown: without prior 681114, Seismic Spike 582532 casts cleanly (cast_failure 0); 1600 ms after 681114 (past 1500 ms GCD, inside 8000 ms category cooldown), 582532 is refused with SPELL_FAILED_NOT_READY (67). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706174,
+      "name": "Magmatism (reduces Eruption cooldown by 15000 ms: 30s -> 15s)",
+      "kind": "cost_gate",
+      "variant": "eruption_cd",
+      "label_suffix": "eruption_cd",
+      "quote": "Reduces the cooldown of Eruption by $/1000;s1 sec",
+      "gated_spell": 802335,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "target": "dummy",
+      "cast_power": 1000,
+      "observe_source": "Spell.dbc 706174 e0 aura 107 SPELLMOD_COOLDOWN bp=-15001+ds=1 = -15000 ms ($/1000;s1 = 15 sec) on Eruption 802335 (base RecoveryTime 30000 ms -> 15000 ms). cost_gate proves refusal before 15 s and admission after 15 s with 706174 vs 30 s without. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706174,
+      "name": "Magmatism (Magma Geodes deal +30% damage to enemies above 75% health)",
+      "kind": "hit_ratio",
+      "variant": "above_75",
+      "label_suffix": "above_75",
+      "quote": "and causes Magma Geodes to deal $s2% more damage to enemies above 75% health.",
+      "expected": 1.3,
+      "cast_spell": 802335,
+      "observe_spell": 803140,
+      "learn": [
+        802335
+      ],
+      "cast_power": 1000,
+      "cast_unit_auras": [
+        [
+          680441,
+          1
+        ]
+      ],
+      "target_health_pct": 95,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706174
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 706174 e1 bp=29+ds=1 = +30% ($s2=30), converted to SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE (AURA_STATE_HEALTH_ABOVE_75_PERCENT, mask [0,0,128] = Magma Geode 803140) in AscensionPrimalistMagmatism.cpp:19-33. At target_health_pct 95 (> 75%), Magma Geode 803140 hits scale by 1.30x (G-19 band [1.28, 1.32] excludes 1.00 and 1.60). Paired with below_75_control (1.00x at 70%). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706174,
+      "name": "Magmatism (control: Magma Geodes deal 1.00x damage at 70% target health)",
+      "kind": "hit_ratio",
+      "variant": "below_75_control",
+      "label_suffix": "below_75_control",
+      "quote": "and causes Magma Geodes to deal $s2% more damage to enemies above 75% health.",
+      "expected": 1.0,
+      "cast_spell": 802335,
+      "observe_spell": 803140,
+      "learn": [
+        802335
+      ],
+      "cast_power": 1000,
+      "cast_unit_auras": [
+        [
+          680441,
+          1
+        ]
+      ],
+      "target_health_pct": 70,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706174
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "Below-threshold negative arm for 706174 Magmatism (AscensionPrimalistMagmatism.cpp:19-33): at target_health_pct 70 (<= 75%), AURA_STATE_HEALTH_ABOVE_75_PERCENT is inactive so 803140 ratio stays 1.00 (G-19 band [0.98, 1.02] excludes 1.30). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706208,
+      "name": "Rupturer (Seismic Spike non-crit damage generates 1 stack of Geomolding)",
+      "kind": "metric_delta",
+      "variant": "geomolding_spike",
+      "label_suffix": "geomolding_spike",
+      "quote": "Damage dealt by Seismic Spike or Seismic Crash now generates a stack of Geomolding.",
+      "gate_spell": 706208,
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560170
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "rev_1789904511457546500.sql:7 sets spell_proc 706208 (Mask0=16 Seismic Spike, Mask1=4194304 Seismic Crash, HitMask=3, Chance=100) triggering 560170 Geomolding. Non-crit Seismic Spike 582532 (33143 prevents crits) grants 0 stacks before 706208 learn -> 1 stack after learn. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706208,
+      "name": "Rupturer (Seismic Crash non-crit 5 ticks generate 5 stacks of Geomolding)",
+      "kind": "metric_delta",
+      "variant": "geomolding_crash",
+      "label_suffix": "geomolding_crash",
+      "quote": "Damage dealt by Seismic Spike or Seismic Crash now generates a stack of Geomolding.",
+      "gate_spell": 706208,
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503264,
+              "target": "dummy"
+            },
+            "before_expected": 5,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "Confirms all 5 ticks of Seismic Crash 503264 land in both arms."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560170
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Seismic Crash 503264 half of 706208 Rupturer (rev_1789904511457546500.sql:7): 5 non-crit ticks grant 0 Geomolding 560170 stacks before learn -> 5 stacks after learn (1 per damage event). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706208,
+      "name": "Rupturer (Seismic Spike crit generates +1 extra Geomolding: 0 -> 2)",
+      "kind": "metric_delta",
+      "variant": "geomolding_spike_crit",
+      "label_suffix": "geomolding_spike_crit",
+      "quote": "Critically striking with Seismic Spike or Seismic Crash now generates an additional stack of Geomolding",
+      "gate_spell": 706208,
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560170
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "rev_1789904511457546500.sql:8,12 links 706208 -> 707228 (HitMask=2 CRIT, e0 triggers 560170 Geomolding). Forced crit Seismic Spike 582532 grants 0 stacks before 706208 learn -> 2 stacks after learn (1 base + 1 crit bonus; compared with geomolding_spike = 1 on non-crit). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706208,
+      "name": "Rupturer (Seismic Crash 5 crits generate 10 Geomolding: 0 -> 10)",
+      "kind": "metric_delta",
+      "variant": "geomolding_crash_crit",
+      "label_suffix": "geomolding_crash_crit",
+      "quote": "Critically striking with Seismic Spike or Seismic Crash now generates an additional stack of Geomolding",
+      "learn": [
+        560156
+      ],
+      "gate_spell": 706208,
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560170
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Seismic Crash 503264 crit half of 706208/707228 (with 560156 enabling periodic crits): 5 crit ticks generate 5 base + 5 crit bonus = 10 Geomolding 560170 stacks (vs 5 on non-crit geomolding_crash). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706208,
+      "name": "Rupturer (Seismic Spike crit generates +1 extra Earthshaping: 1 -> 2)",
+      "kind": "metric_delta",
+      "variant": "earthshaping_spike_crit",
+      "label_suffix": "earthshaping_spike_crit",
+      "quote": "plus a stack of Earthshaping.",
+      "learn": [
+        92149
+      ],
+      "gate_spell": 706208,
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "rev_1789904511457546500.sql:8,12 links 706208 -> 707228 (HitMask=2 CRIT, e1 triggers 680441 Earthshaping). With 92149 learned and 680441 cleared before each phase, crit Seismic Spike 582532 yields 1 Earthshaping before 706208 learn -> 2 after learn (+1 bonus). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706208,
+      "name": "Rupturer (Seismic Crash 5 crits generate +5 extra Earthshaping: 2 -> 7)",
+      "kind": "metric_delta",
+      "variant": "earthshaping_crash_crit",
+      "label_suffix": "earthshaping_crash_crit",
+      "quote": "plus a stack of Earthshaping.",
+      "learn": [
+        92149,
+        560156
+      ],
+      "gate_spell": 706208,
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680441
+      },
+      "before_expected": 2,
+      "expected": 7,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Seismic Crash 503264 crit half of 706208/707228 Earthshaping bonus: with 92149 & 560156 learned and 680441 cleared before each phase, 5 crit ticks of 503264 grant 2 base Earthshaping before 706208 learn -> 7 after learn (2 base + 5 crit bonus stacks). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706208,
+      "name": "Rupturer (Terrasurge admitted at 16.4 s post-cast after Lithic Lance vs refused without)",
+      "kind": "metric_delta",
+      "variant": "terrasurge_cd_admitted",
+      "label_suffix": "terrasurge_cd_admitted",
+      "quote": "Casting Lithic Lance now reduces the cooldown of Terrasurge by $/1000;681354s1 sec.",
+      "learn": [
+        681251
+      ],
+      "gate_spell": 706208,
+      "trigger_spell": 574162,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 681251,
+          "target": "dummy",
+          "delay_ms": 2800,
+          "in_before": true
+        },
+        {
+          "spell": 574162,
+          "target": "dummy",
+          "delay_ms": 16100,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574162
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "observe_source": "rev_1789904511457546500.sql:16 binds 681354 (triggered by Lithic Lance 681251 e2) to spell_ascension_rupturer_lance (AscensionPrimalistGuidance.cpp:138-161), reducing Terrasurge 574162 (2500 ms cast, 20000 ms cat-159 CD starting on finish) by -4000 ms ($/1000;681354s1 = 4 sec) when 706208 is known. Lithic Lance casts at 2800 ms; retry of 574162 at 18900 ms (16400 ms post-cast) is refused (67) without 706208 and admitted (0) with 706208; paired with terrasurge_cd_refused_early at 15400 ms (67 -> 67, excluding +-10% of 4000 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706208,
+      "name": "Rupturer (control: Terrasurge still refused at 15.4 s post-cast after Lithic Lance)",
+      "kind": "metric_delta",
+      "variant": "terrasurge_cd_refused_early",
+      "label_suffix": "terrasurge_cd_refused_early",
+      "quote": "Casting Lithic Lance now reduces the cooldown of Terrasurge by $/1000;681354s1 sec.",
+      "learn": [
+        681251
+      ],
+      "gate_spell": 706208,
+      "trigger_spell": 574162,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 681251,
+          "target": "dummy",
+          "delay_ms": 2800,
+          "in_before": true
+        },
+        {
+          "spell": 574162,
+          "target": "dummy",
+          "delay_ms": 15100,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574162
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "observe_source": "Lower bracket for 706208 Terrasurge -4000 ms cooldown reduction: retry of 574162 at 17900 ms (15400 ms post-cast, 600 ms before the 16000 ms reduced cooldown expires) is still refused with SPELL_FAILED_NOT_READY (67) in both phases, ruling out a cooldown reset or >10% excess reduction. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 707173,
+      "name": "Tectonic Resonance (Earthquake slow increased by +30%: 0.80000 -> 0.45714 run_speed_rate)",
+      "kind": "metric_delta",
+      "variant": "earthquake_slow",
+      "label_suffix": "earthquake_slow",
+      "quote": "Increases the amount that Earthquake slows enemies by $s3%.",
+      "gate_spell": 707173,
+      "trigger_spell": 520745,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 520696,
+              "caster": "caster"
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Earthquake slow aura 520696 is present on dummy in both phases."
+          }
+        ]
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.8,
+      "expected": 0.45714,
+      "tolerance": 0.005,
+      "wait_ms": 5000,
+      "expire_ms": 14000,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707173 e2 bp=-31+ds=1 = -30% ($s3=30); rev_1789904507751092300.sql binds 520696 to aura_ascension_tectonic_resonance_slow (AscensionPrimalistGeomancy.cpp:32-59), adding 707173 e2 (-30%) to 520696 base (-30%) -> -60% total slow. Dummy 36 base run_speed_rate is 1.14286: 1.14286 * 0.70 = 0.80000 before learn -> 1.14286 * 0.40 = 0.45714 after learn (+-0.005, excludes 0x and 2x; expire_ms 14000 clears 9 s Earthquake + 3.5 s slow between arms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802335,
+      "name": "Eruption (launches 1 Magma Geode every 200 ms)",
+      "kind": "hit_period",
+      "variant": "geode_period",
+      "label_suffix": "geode_period",
+      "quote": "Launch 1 Magma Geode at your target every $T1 sec",
+      "trigger_spell": 802335,
+      "hit_spell": 803140,
+      "learn": [
+        92149
+      ],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 681114,
+          "target": "dummy",
+          "wait_ms": 1600
+        },
+        {
+          "actor": "caster",
+          "spell": 681114,
+          "target": "dummy",
+          "wait_ms": 1600
+        },
+        {
+          "actor": "caster",
+          "spell": 681114,
+          "target": "dummy",
+          "wait_ms": 1600
+        }
+      ],
+      "expected_ms": 200,
+      "window": [
+        0,
+        1600
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 25,
+      "observe_source": "Spell.dbc 802335 e0 aura 23 EffectAmplitude[0]=200 ms ($T1 = 0.2 sec), EffectTriggerSpell[0]=803140 Magma Geode (speed 35 yd/s, ~86 ms flight at 3 yd), EXTRA_INITIAL_PERIOD. Three real setup casts of 681114 with 92149 grant 6 Earthshaping stacks -> duration 200 + 6*200 = 1400 ms -> 8 Magma Geodes in window [0, 1600] at 25 ms polling, proving 200 ms period within G-19 band. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802335,
+      "name": "Eruption (base 200 ms + 1 Earthshaping stack = 400 ms -> 3 Magma Geodes)",
+      "kind": "metric_delta",
+      "variant": "duration_1stack",
+      "label_suffix": "duration_1stack",
+      "quote": "for $d,",
+      "trigger_spell": 802335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803140,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 802335 DurationIndex 574 = 200 ms ($d = 0.2 sec), amp=200 ms, EXTRA_INITIAL_PERIOD, CasterAuraSpell=680441 (requires >=1 Earthshaping stack to cast). At 1 stack (200 ms base + 200 ms = 400 ms total), Eruption launches exactly 3 Magma Geodes (ticks at 0, 200, 400 ms; 0 ms base would give 2 and 400 ms base would give 4); paired with 5-stack (7 geodes, 1200 ms) and 10-stack (12 geodes, 2200 ms) duration brackets. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802335,
+      "name": "Eruption (Magma Geode base Firestorm damage at 0 SP, 3 geodes: [570, 606])",
+      "kind": "metric_delta",
+      "variant": "geode_base",
+      "label_suffix": "geode_base",
+      "quote": "dealing ${$cond($gt($spfi, $spn), $803140m1+$803140ppl1+$spfi*0.2, $803140m1+$803140ppl1+$spn*0.2)} Firestorm Damage.",
+      "trigger_spell": 802335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803140,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 Magma Geodes (803140) land at 1 Earthshaping stack."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803140,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 588,
+      "after_at_least": 570,
+      "after_at_most": 606,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 803140 e0 bp=224, ds=12, ppl=0 -> [225, 236] per geode; AscensionPrimalistEarthshaping.cpp:226-236 sets Fire|Nature school and neuters 802335 e2 +40% dummy mod. At 0 SP, 3 geodes * [225, 236] * 0.85 (class tuning 887019) = [573.75, 601.8], band [570, 606]. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802335,
+      "name": "Eruption (Magma Geode Fire-only SP scaling +10000 Fire SP: [5668, 5710])",
+      "kind": "metric_delta",
+      "variant": "geode_fire_sp",
+      "label_suffix": "geode_fire_sp",
+      "quote": "dealing ${$cond($gt($spfi, $spn), $803140m1+$803140ppl1+$spfi*0.2, $803140m1+$803140ppl1+$spn*0.2)} Firestorm Damage.",
+      "trigger_spell": 802335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          13059,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803140,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 Magma Geodes land at +10000 Fire SP only."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803140,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5688,
+      "after_at_least": 5668,
+      "after_at_most": 5710,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "rev_1789887119503987000.sql:5 sets spell_bonus_data 803140 direct_bonus=0.2; Unit.cpp:9920-9927 uses max(Fire SP, Nature SP). With 13059 (+10000 Fire SP only, Nature SP 0): 3 * ([225, 236] + 2000) * 0.85 = [5673.75, 5701.8], band [5668, 5710]. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802335,
+      "name": "Eruption (Magma Geode Nature-only SP scaling +10000 Nature SP: [5668, 5710])",
+      "kind": "metric_delta",
+      "variant": "geode_nature_sp",
+      "label_suffix": "geode_nature_sp",
+      "quote": "dealing ${$cond($gt($spfi, $spn), $803140m1+$803140ppl1+$spfi*0.2, $803140m1+$803140ppl1+$spn*0.2)} Firestorm Damage.",
+      "trigger_spell": 802335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          680441,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          13060,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803140,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 Magma Geodes land at +10000 Nature SP only."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803140,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5688,
+      "after_at_least": 5668,
+      "after_at_most": 5710,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nature-only SP arm for 803140 Magma Geode (Unit.cpp:9920-9927 max(Fire, Nature) * 0.2): with 13060 (+10000 Nature SP only, Fire SP 0), 3 * ([225, 236] + 2000) * 0.85 = [5673.75, 5701.8], band [5668, 5710]. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802335,
+      "name": "Eruption (Magma Geode both Fire & Nature +20000 SP uses max not sum: [10768, 10810])",
+      "kind": "metric_delta",
+      "variant": "geode_both_sp",
+      "label_suffix": "geode_both_sp",
+      "quote": "dealing ${$cond($gt($spfi, $spn), $803140m1+$803140ppl1+$spfi*0.2, $803140m1+$803140ppl1+$spn*0.2)} Firestorm Damage.",
+      "trigger_spell": 802335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          680441,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803140,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exactly 3 Magma Geodes land at +20000 all-school SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803140,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10788,
+      "after_at_least": 10768,
+      "after_at_most": 10810,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Unit.cpp:9920-9927 uses max(Fire SP, Nature SP), NOT their sum: with +20000 all-school SP, each geode adds +4000 (not +8000): 3 * ([225, 236] + 4000) * 0.85 = [10773.75, 10801.8], band [10768, 10810] (excludes 0x and double-counted sum ~20988). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802335,
+      "name": "Eruption (5 Earthshaping stacks -> 1200 ms duration, 7 Magma Geodes)",
+      "kind": "metric_delta",
+      "variant": "earthshaping_duration_5stacks",
+      "label_suffix": "earthshaping_duration_5stacks",
+      "quote": "Duration increased by $/1000;680450S3 sec for each stack of Earthshaping.",
+      "learn": [
+        92149
+      ],
+      "setup_casts": [
+        681114,
+        681114
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "trigger_spell": 802335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 680441
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "Confirms caster holds exactly 5 Earthshaping 680441 stacks (1 required + 4 from two 681114 casts) when Eruption runs."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 802335,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1120,
+      "expiry_wait_ms": 220,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1090,
+          1170
+        ],
+        "expired": [
+          1280,
+          1400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 680450 e2 SPELLMOD_DURATION bp=199+ds=1 = +200 ms/stack ($/1000;680450S3 = 0.2 sec), synced from 680441 by SynchronizeEarthshapingHelpers (AscensionPrimalistEarthshaping.cpp:39-62, :84-86). required_aura_steps sets 1 stack of 680441, then two real setup casts of 681114 (with 92149) add +4 -> 5 stacks total (verified by ally_arm) -> duration = 200 + 5*200 = 1200 ms (present at 1120 ms [1090, 1170], expired at 1340 ms [1280, 1400], excluding +-10% of 1200 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802335,
+      "name": "Eruption (10 Earthshaping stacks -> 2200 ms duration)",
+      "kind": "metric_delta",
+      "variant": "earthshaping_duration_10stacks",
+      "label_suffix": "earthshaping_duration_10stacks",
+      "quote": "Duration increased by $/1000;680450S3 sec for each stack of Earthshaping.",
+      "learn": [
+        92149
+      ],
+      "setup_casts": [
+        681114,
+        681114,
+        681114,
+        681114,
+        582532
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "trigger_spell": 802335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 680441
+            },
+            "before_expected": 0,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "Confirms caster holds exactly 10 Earthshaping 680441 stacks (1 required + 9 from setup casts) when Eruption runs."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 802335,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 2080,
+      "expiry_wait_ms": 300,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2000,
+          2160
+        ],
+        "expired": [
+          2300,
+          2460
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "10-stack Earthshaping duration bracket for 802335 Eruption (AscensionPrimalistEarthshaping.cpp:84-86): required_aura_steps sets 1 stack of 680441, then setup casts [681114 x4, 582532] add +9 -> 10 stacks (verified by ally_arm) -> duration = 200 + 10*200 = 2200 ms (present at 2080 ms [2000, 2160], expired at 2380 ms [2300, 2460], excluding +-10% of 2200 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (24-deg line cone width inside 20 yd)",
+      "kind": "metric_delta",
+      "variant": "line_cone",
+      "label_suffix": "line_cone",
+      "quote": "Stomp the ground and unleash a wave of earth and stone in a $a1 yd line",
+      "trigger_spell": 803829,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": {
+        "cone": {
+          "angle": 24,
+          "radius": 20,
+          "offset": 2.2,
+          "margin_pct": 10,
+          "behind": 150,
+          "source": "Spell.dbc 803829 EffectImplicitTargetA[0]=24 (TARGET_UNIT_CONE_ENEMY_24 -> 24 deg cone at Spell.cpp:1289-1291), EffectRadiusIndex[0]=9 (20 yd)."
+        }
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803829,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 803829 e0 EffectImplicitTargetA=24 (TARGET_UNIT_CONE_ENEMY_24, 24 deg cone, Spell.cpp:1289-1291) and EffectRadiusIndex 9 (20 yd). Cone geometry places dummy inside 10.8 deg (hit=1), area1 outside at 13.2 deg (hit=0), and area2 behind at 150 deg (hit=0). Paired with line_range for the 20 yd length edge. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (20 yd line reach edge + leeway + combat reach)",
+      "kind": "metric_delta",
+      "variant": "line_range",
+      "label_suffix": "line_range",
+      "quote": "Stomp the ground and unleash a wave of earth and stone in a $a1 yd line",
+      "trigger_spell": 803829,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 22.8,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 25.0,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803829,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 803829 EffectRadiusIndex 9 = 20.0 yd ($a1 = 20); Spell.cpp:1305 adds +2.66 yd leeway and Spell.cpp:9437-9442 adds dummy 36 combat reach 1.275 yd -> 23.935 yd edge. Placed area1 at (22.8, 0) (~4.7% inside edge) is hit (1) and placed area2 at (25.0, 0) (~4.4% beyond edge) is missed (0), bracketing 23.935 yd within +-5%. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (knocks all enemies in front sideways away from line)",
+      "kind": "fixed_count",
+      "variant": "knockback",
+      "label_suffix": "knockback",
+      "quote": "that knocks all enemies to the side",
+      "expected": 2,
+      "uncapped": true,
+      "cast_spell": 803829,
+      "metric": "spell_damage_count",
+      "cast_target": "caster",
+      "repeats": 1,
+      "radius": 20.0,
+      "push_reads": true,
+      "settle_ms": 1500,
+      "auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "radius_reason": "Spell.dbc 803829 e0/e1 EffectRadiusIndex 9 (20 yd) TARGET_UNIT_CONE_ENEMY_24; rev_20261117_10_primalist_magma_fissure_knockback.sql binds spell_primalist_magma_fissure_knockback (AscensionPrimalistMagmaFissure.cpp:79-115), calling KnockbackFrom perpendicular to caster facing with MiscValue=15 horizontal / MiscValueB=5 vertical (~7.8 yd lateral hop). Dummies at 3.0, 9.67, 16.33 yd each move sideways -> distance from caster opens by +5.36, +2.75, +1.77 yd (>= 1.0 yd), while far dummy at 25.0 yd (> 23.935 yd edge) is unstruck and moves <= 0.5 yd. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (base Fire damage at 0 SP: [1710, 2152])",
+      "kind": "metric_delta",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "and deals ${$cond($gt($spfi, $spn), $m1+0+$spfi*1, $m1+0+$spn*1)} Fire damage,",
+      "trigger_spell": 803829,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803829,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 Magma Fissure 803829 hit lands on dummy."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803829,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1930,
+      "after_at_least": 1710,
+      "after_at_most": 2152,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 803829 e0 Fire damage bp=1835, ds=505, ppl=91.75, lvl 58..60 -> at lvl 60: 1835 + floor(2*91.75) + [1..505] = [2019, 2523]. Times 0.85 (class tuning 887019) = [1716.15, 2144.55], band [1710, 2152] (excludes 0x and 2x). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (Fire SP scaling +1.0*SP at +20000 SP: [18710, 19152])",
+      "kind": "metric_delta",
+      "variant": "damage_fire_sp",
+      "label_suffix": "damage_fire_sp",
+      "quote": "and deals ${$cond($gt($spfi, $spn), $m1+0+$spfi*1, $m1+0+$spn*1)} Fire damage,",
+      "trigger_spell": 803829,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803829,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 Magma Fissure 803829 hit lands at +20000 SP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803829,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 18930,
+      "after_at_least": 18710,
+      "after_at_most": 19152,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "rev_20261026_09_coa_primalist_tooltip_coefficients.sql:10 sets spell_bonus_data 802793 direct_bonus=1.0. At +20000 Fire SP: ([2019, 2523] + 20000) * 0.85 (887019) = [18716.15, 19144.55], band [18710, 19152]. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (Nature-only SP fallback +1.0*SP at +10000 Nature SP: [10210, 10652])",
+      "kind": "metric_delta",
+      "variant": "damage_nature_sp",
+      "label_suffix": "damage_nature_sp",
+      "quote": "and deals ${$cond($gt($spfi, $spn), $m1+0+$spfi*1, $m1+0+$spn*1)} Fire damage,",
+      "trigger_spell": 803829,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          13060,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803829,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 Magma Fissure 803829 hit lands at +10000 Nature SP only."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803829,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10430,
+      "after_at_least": 10210,
+      "after_at_most": 10652,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip formula ${$cond($gt($spfi, $spn), $m1+0+$spfi*1, $m1+0+$spn*1)} scales with max(Fire SP, Nature SP). With 13060 (+10000 Nature SP only, Fire SP 0), tooltip predicts ([2019, 2523] + 10000) * 0.85 = [10216, 10645], band [10210, 10652]. Unit.cpp:9920-9933 only implements max(Fire, Nature) for 803140 Magma Geode, not 802793/803829, so Nature-only SP is expected to alert (~1930) if unimplemented. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (pierces 6400 absorb Hardened Skin 71586 leaving shield untouched)",
+      "kind": "absorb_pierce_ratio",
+      "quote": "piercing absorption effects.",
+      "expected_ratio": 1.0,
+      "damage_spell": 803829,
+      "shield_aura": 71586,
+      "tolerance": 0.27,
+      "wait_ms": 1500,
+      "target_auras": [
+        [
+          33143,
+          1
+        ],
+        [
+          339,
+          1
+        ]
+      ],
+      "observe_source": "AscensionPrimalistMagmaFissure.cpp:38-42 sets info->AscensionIgnoreAbsorb = true on 803829; Unit::CalcAbsorbResist skips SPELL_AURA_SCHOOL_ABSORB consumption. Shield fixture 71586 Hardened Skin (6400 all-school absorb, > 2145 max base hit) would reduce a non-piercing hit to ratio 0.0 and drain the shield; tolerance 0.27 absorbs DieSides 505 roll ratio [1716/2145=0.80, 2145/1716=1.25] while shield_after == shield_before == 6400 catches even 1 absorbed point. Target fixture 33143 prevents crits and 339 (UNIT_STATE_ROOT, checked in CanBeKnockedBack at AscensionPrimalistMagmaFissure.cpp:71) holds dummy inside the 24-deg cone between unshielded and shielded casts without affecting damage or absorb. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (instant-cast buff 803299 lasts 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "instant_duration",
+      "label_suffix": "instant_duration",
+      "quote": "within $803299d",
+      "trigger_spell": 803829,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 803299
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5600,
+      "expiry_wait_ms": 800,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5450,
+          5850
+        ],
+        "expired": [
+          6150,
+          6550
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 803299 DurationIndex 32 -> 6000 ms ($803299d = 6 sec); AscensionPrimalistMagmaFissure.cpp:56-60 casts 803299 on caster when 803829 is cast. Aura 803299 is present at wait_ms 5600 (game_time [5450, 5850] excludes -10% = 5400 ms) and expired at 6400 ms (game_time [6150, 6550] excludes +10% = 6600 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (control: 2000 ms Stoneshard does not land in 600 ms without 803829)",
+      "kind": "metric_delta",
+      "variant": "instant_control",
+      "label_suffix": "instant_control",
+      "quote": "Your next spell within $803299d is instant cast.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "gate_spell": 681536,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm for 803829's instant-cast buff 803299: without Magma Fissure, Stoneshard 681536 (2000 ms cast time) is still mid-cast at 600 ms and deals 0 hits; paired with instant_next_cast (1 hit in 600 ms) and instant_consumed_second (second cast does not land in 600 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (next Stoneshard casts instantly and consumes 803299)",
+      "kind": "metric_delta",
+      "variant": "instant_next_cast",
+      "label_suffix": "instant_next_cast",
+      "quote": "Your next spell within $803299d is instant cast.",
+      "learn": [
+        681536
+      ],
+      "trigger_spell": 803829,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 681536,
+          "target": "dummy",
+          "delay_ms": 1600
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803299
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms 803299 instant-cast buff is consumed immediately by the first Stoneshard cast."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistMagmaFissure.cpp:56-65 grants 803299 (-100% cast time) on 803829 cast and removes it when an affected spell casts. 1600 ms after 803829 (past 1500 ms GCD, well inside 6000 ms), 2000 ms Stoneshard 681536 completes and hits within 600 ms (spell_damage_count 1) and consumes 803299 (aura 0). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803829,
+      "name": "Magma Fissure (second Stoneshard after consumption is NOT instant)",
+      "kind": "metric_delta",
+      "variant": "instant_consumed_second",
+      "label_suffix": "instant_consumed_second",
+      "quote": "Your next spell within $803299d is instant cast.",
+      "learn": [
+        681536
+      ],
+      "trigger_spell": 803829,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "after_trigger_casts": [
+        {
+          "spell": 681536,
+          "target": "dummy",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 681536,
+          "target": "dummy",
+          "delay_ms": 1600
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681536,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Consumption proof for 803829 ('Your next spell'): after 803829, the 1st Stoneshard 681536 (delay 1600 ms) lands instantly and consumes 803299 (AscensionPrimalistMagmaFissure.cpp:62-64); the 2nd Stoneshard 1600 ms later reverts to its 2000 ms cast time so at 600 ms after the 2nd cast total hits remain 1 (not 2). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     }
   ],
   "player_observations": [],
