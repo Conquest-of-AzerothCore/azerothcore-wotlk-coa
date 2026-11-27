@@ -10,17 +10,29 @@
     "spell": 92115,
     "clause": "Increases the damage and tick rate of Toxic Dart by $500022s1%.",
     "labels": [
-      "92115 effect_value 500022e0 #0"
+      "92115 effect_value 500022e0 #0",
+      "92115 behaviour_metric_delta tick_period_control",
+      "92115 behaviour_metric_delta tick_period",
+      "92115 behaviour_hit_ratio dart_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 0
   },
   {
     "spell": 92115,
     "clause": "Your ranged abilities against Poisoned targets now ignores $s3% of enemy armor.",
     "labels": [
-      "92115 effect_value e2 #1"
+      "92115 effect_value e2 #1",
+      "92115 behaviour_metric_delta armor_ignore"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 1
   },
   {
     "spell": 92116,
@@ -158,7 +170,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
+    "source_prove": "prove-02",
     "claim_index": 10
   },
   {
@@ -355,7 +367,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
+    "source_prove": "prove-03",
     "claim_index": 26
   },
   {
@@ -471,7 +483,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01"
+    "source_prove": "prove-02",
+    "claim_index": 37
   },
   {
     "spell": 573246,
@@ -647,9 +660,14 @@
     "spell": 520581,
     "clause": "Increases the critical damage of Flank by $s1%.",
     "labels": [
-      "520581 effect_value e0 #0"
+      "520581 effect_value e0 #0",
+      "520581 behaviour_metric_delta flank_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04b",
+    "claim_index": 52
   },
   {
     "spell": 520585,
@@ -1194,7 +1212,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
+    "source_prove": "prove-02",
     "claim_index": 96
   },
   {
@@ -1375,7 +1393,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
+    "source_prove": "prove-02",
     "claim_index": 113
   },
   {
@@ -1404,9 +1422,15 @@
     "spell": 560802,
     "clause": "Damage dealt by Woodland Arrow and Emerald Arrow now poison enemies for $586212d,",
     "labels": [
-      "560802 spell_duration 586212 #0"
+      "560802 spell_duration 586212 #0",
+      "560802 behaviour_metric_delta woodland_lasts",
+      "560802 behaviour_metric_delta emerald_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 116
   },
   {
     "spell": 560802,
@@ -2285,12 +2309,13 @@
     "clause": "Entering Elude generates 1 stack of Advantage",
     "labels": [
       "704320 behaviour_metric_delta tick_stack",
-      "704320 behaviour_metric_delta two_ticks"
+      "704320 behaviour_metric_delta two_ticks",
+      "704320 behaviour_metric_delta entry_stack"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
+    "source_prove": "prove-02",
     "claim_index": 187
   },
   {
@@ -2441,9 +2466,14 @@
     "spell": 705044,
     "clause": "Increases the chance for Flank to critically strike by $s1%",
     "labels": [
-      "705044 effect_value e0 #0"
+      "705044 effect_value e0 #0",
+      "705044 behaviour_metric_delta flank_crit_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04b",
+    "claim_index": 200
   },
   {
     "spell": 705044,
@@ -2847,7 +2877,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
+    "source_prove": "prove-02",
     "claim_index": 231
   },
   {
@@ -3496,9 +3526,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 284,
-    "note": "The percent term cancels in a RAP ratio (precedent: Quick Shot, Brutal Shot, Hunting Shot); the ratio measures the polearm weapon plus attack power term (x2.4524 stated, 2.4448 to 2.4753 measured)."
+    "source_prove": "prove-02",
+    "claim_index": 284
   },
   {
     "spell": 800093,
@@ -3945,12 +3974,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 321,
-    "reason": "The label is the unreadable '$s1' of 'plus $s1 to each enemy' (no readable value for a NORMALIZED_WEAPON_DMG flat term); the claim's '$s1' flat part and the 'Ranged Weapon Damage' formula are measured by the behaviour_hit_ratio rap pair (expected ratio 2.814 includes the +32 flat part; a reading without it would give 3.556), so the unreadable label measures nothing the hit does not. 'to each enemy' (chain) is the count claim of clause 320 and is not part of this clause's stated values.",
-    "dropped_labels": [
-      "547205 effect_value #1"
-    ]
+    "source_prove": "prove-03",
+    "claim_index": 321
   },
   {
     "spell": 547205,
@@ -4500,7 +4525,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
+    "source_prove": "prove-02",
     "claim_index": 367
   },
   {
@@ -4652,9 +4677,14 @@
     "spell": 806342,
     "clause": "Launch an arrow with magical vines attached to it at your target, dealing ${$m2+0+$RAP*.33} Nature damage",
     "labels": [
-      "806342 effect_value e1 #0"
+      "806342 effect_value e1 #0",
+      "806342 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04b",
+    "claim_index": 379
   },
   {
     "spell": 806342,
@@ -5107,7 +5137,14 @@
   {
     "spell": 807820,
     "clause": "While in combat, you remain stealthed for 2 sec after using Dust Toss.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807820 behaviour_metric_delta stealth_kept",
+      "807820 behaviour_metric_delta stealth_ends"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 418
   }
 ]
