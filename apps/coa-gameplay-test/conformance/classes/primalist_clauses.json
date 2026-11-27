@@ -3092,11 +3092,15 @@
     "claims": [
       {
         "claim": "You learn Beastmaster's Recall",
-        "labels": []
+        "labels": [
+          "573365 behaviour_metric_delta teaches_beastmasters_recall"
+        ]
       },
       {
         "claim": "and Spirit Stable.",
-        "labels": []
+        "labels": [
+          "573365 behaviour_metric_delta teaches_spirit_stable"
+        ]
       }
     ]
   },
@@ -3108,12 +3112,15 @@
       {
         "claim": "within $d",
         "labels": [
-          "573365 spell_duration 573364 #0"
+          "573365 behaviour_metric_delta beastmasters_recall_duration"
         ]
       },
       {
         "claim": "Your next Recall Animal Spirit is instant cast",
-        "labels": []
+        "labels": [
+          "573365 behaviour_metric_delta beastmasters_recall_instant_control",
+          "573365 behaviour_metric_delta beastmasters_recall_instant_cast"
+        ]
       }
     ]
   },
@@ -3121,7 +3128,7 @@
     "spell": 573365,
     "clause": "and costs $s2% less mana.",
     "labels": [
-      "573365 effect_value 573364e1 #1"
+      "573365 behaviour_metric_delta beastmasters_recall_mana_cost"
     ],
     "kind": "claim"
   },
@@ -3135,7 +3142,7 @@
     "spell": 573365,
     "clause": "Lasts $d.",
     "labels": [
-      "573365 spell_duration 573310 #2"
+      "573365 behaviour_metric_delta spirit_stable_duration"
     ],
     "kind": "claim"
   },
@@ -4126,7 +4133,7 @@
     "spell": 681480,
     "clause": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
     "labels": [
-      "681480 effect_value e0 #0"
+      "681480 trigger_count"
     ],
     "kind": "claim"
   },
@@ -5344,12 +5351,14 @@
       {
         "claim": "for $680430d",
         "labels": [
-          "800146 spell_duration 680430 #0"
+          "800146 behaviour_metric_delta taunts_enemies_attacking_ally"
         ]
       },
       {
         "claim": "leading up to 3 enemies attacking the ally target to attack the Primalist instead",
-        "labels": []
+        "labels": [
+          "800146 behaviour_metric_delta taunts_enemies_attacking_ally"
+        ]
       }
     ]
   },
@@ -7211,56 +7220,66 @@
   {
     "spell": 809935,
     "clause": "Creates a Dreamway to Dream Bough in Feralas, allowing party and raid members to teleport there.",
-    "labels": [],
+    "labels": [
+      "809935 behaviour_metric_delta portal_teleport"
+    ],
     "kind": "claim"
   },
   {
     "spell": 809935,
     "clause": "Lasts $d.",
     "labels": [
-      "809935 aura_duration_ms #0"
+      "809935 behaviour_metric_delta portal_teleport"
     ],
     "kind": "claim"
   },
   {
     "spell": 809936,
     "clause": "Creates a Dreamway to Bough Shadow in Ashenvale, allowing party and raid members to teleport there.",
-    "labels": [],
+    "labels": [
+      "809936 behaviour_metric_delta portal_teleport"
+    ],
     "kind": "claim"
   },
   {
     "spell": 809936,
     "clause": "Lasts $d.",
     "labels": [
-      "809936 aura_duration_ms #0"
+      "809936 behaviour_metric_delta portal_teleport"
     ],
     "kind": "claim"
   },
   {
     "spell": 809937,
     "clause": "Creates a Dreamway to Bough Shadow in Duskwood, allowing party and raid members to teleport there.",
-    "labels": [],
+    "labels": [
+      "809937 behaviour_metric_delta portal_teleport",
+      "809937 behaviour_metric_delta literal_bough_shadow_alert"
+    ],
     "kind": "claim"
   },
   {
     "spell": 809937,
     "clause": "Lasts $d.",
     "labels": [
-      "809937 aura_duration_ms #0"
+      "809937 behaviour_metric_delta portal_teleport"
     ],
     "kind": "claim"
   },
   {
     "spell": 809938,
     "clause": "Creates a Dreamway to Bough Shadow in The Hinterlands, allowing party and raid members to teleport there.",
-    "labels": [],
+    "labels": [
+      "809938 behaviour_metric_delta portal_teleport",
+      "809938 behaviour_metric_delta literal_bough_shadow_alert"
+    ],
     "kind": "claim"
   },
   {
     "spell": 809938,
     "clause": "Lasts $d.",
     "labels": [
-      "809938 aura_duration_ms #0"
+      "809938 behaviour_metric_delta portal_teleport"
     ],
     "kind": "claim"
   }
