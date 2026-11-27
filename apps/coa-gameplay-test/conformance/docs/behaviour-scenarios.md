@@ -2336,6 +2336,9 @@ every module imports, names its kind and has a test file); its page is `docs/kin
   0384)
 - [`offensive_dispel_resist_rate`](kinds/offensive_dispel_resist_rate.md): survival rate of a positive Magic buff on the
   caster or a grouped ally under enemy dispels through `Aura::CalcDispelChance` (ADR 1294, provisional)
+- [`owned_spawn_pickup`](kinds/owned_spawn_pickup.md): an owned creature consumed by a grouped ally placed inside its
+  pickup radius and left alone by the same ally beyond it, with the pickup's heal or speed and duration (ADR 1340,
+  provisional)
 - [`parried_restore`](kinds/parried_restore.md): a restore of a percent of the missing health and Rage per
   parried swing, one swing per cycle at a set state (ADR 0801; judged window ADR 0850)
 - [`power_term_direction`](kinds/power_term_direction.md): the direction of a power term without a figure, from four
