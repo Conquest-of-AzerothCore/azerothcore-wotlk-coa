@@ -3279,8 +3279,15 @@
   {
     "spell": 501732,
     "clause": "If dual wielding, deals additional Weapon Damage with your off-hand weapon.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "501732 behaviour_metric_delta off_hand_dual",
+      "501732 behaviour_metric_delta off_hand_polearm"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 268
   },
   {
     "spell": 800084,
@@ -3407,17 +3414,35 @@
     "labels": [
       "800088 aura_duration_ms #0",
       "800088 effect_value e0 #1",
-      "800088 aura_amount e0 #1"
+      "800088 aura_amount e0 #1",
+      "800088 behaviour_metric_delta cost_ally",
+      "800088 behaviour_metric_delta cost_caster",
+      "800088 behaviour_metric_delta duration_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 279
   },
   {
     "spell": 800088,
     "clause": "and raid members within $a1 yds.",
     "labels": [
-      "800088 effect_radius e0 #2"
+      "800088 effect_radius e0 #2",
+      "800088 behaviour_metric_delta radius_95",
+      "800088 behaviour_metric_delta radius_105",
+      "800088 behaviour_metric_delta radius_110",
+      "800088 behaviour_metric_delta radius_125",
+      "800088 behaviour_metric_delta radius_150",
+      "800088 behaviour_metric_delta radius_raid_95",
+      "800088 behaviour_metric_delta radius_raid_110"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07",
+    "claim_index": 280
   },
   {
     "spell": 800088,
@@ -4324,9 +4349,15 @@
     "spell": 803113,
     "clause": "While wielding a polearm, the damage of your bleed effects is increased by $s2%.",
     "labels": [
-      "803113 effect_value e1 #1"
+      "803113 effect_value e1 #1",
+      "803113 behaviour_hit_ratio bleed_polearm",
+      "803113 behaviour_hit_ratio bleed_daggers"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 355
   },
   {
     "spell": 803114,
@@ -4402,9 +4433,15 @@
     "spell": 803855,
     "clause": "While wielding a polearm, the damage of your bleed effects is increased by $s2%.",
     "labels": [
-      "803855 effect_value e1 #1"
+      "803855 effect_value e1 #1",
+      "803855 behaviour_hit_ratio bleed_polearm",
+      "803855 behaviour_hit_ratio bleed_daggers"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 362
   },
   {
     "spell": 803871,
@@ -4539,12 +4576,18 @@
     "clause": "and knocking them off their mounts, making them unable to mount again for $d.",
     "labels": [
       "804725 aura_duration_ms #1",
-      "804725 behaviour_cast_applies_aura duration"
+      "804725 behaviour_cast_applies_aura duration",
+      "804725 mount_block 458 blocked",
+      "804725 mount_block 458 unmounted",
+      "804725 mount_block 458 allowed",
+      "804725 mount_block 458 mounted",
+      "804725 mount_block 458 held",
+      "804725 mount_block 458 dismounted"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
+    "source_prove": "prove-04",
     "claim_index": 373
   },
   {
