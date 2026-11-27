@@ -5151,6 +5151,27 @@
       "gate_spell": 705055,
       "expected": 2400,
       "observe_source": "Lethal Wounds 705055 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20% ($s1 = 20), no class mask (applies to every periodic effect of the caster). Toxic Dart 807330 (SpellFamilyFlags[0] 32768, Stances 536870912 = form 30, so Elude 801345 is set on the caster as a precondition fixture, with the spell penetration fixture 823764) has Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 106 = 24000 ms and AttributesEx5 512 (a tick at the cast). It is cast at a dummy 15 yd away (a 5 yd minimum range) and the median interval of the 807330 damage events on the dummy since the cast is read 7500 ms later (about 3 ticks): 3000 ms before the learn (control: 705055 not learned) and 3000 x 0.8 = 2400 ms after, within 100 ms (about 4% of 2400; excludes 2160 and 2640, 10% off). expire_ms 25000 ends the first 24000 ms aura before the second cast. The passive's own claim also names Viper's Bite, whose 250 ms trigger keeps its period (lot A Q-A2, owner question): not read here."
+    },
+    {
+      "spell": 800358,
+      "name": "Hawkeye (an arrow every 3 sec, stamped)",
+      "kind": "hit_period",
+      "variant": "arrow_period",
+      "label_suffix": "arrow_period",
+      "quote": "You now fire an arrow every $t1 sec at enemies within $a1 yds affected by your Hunting Shot,",
+      "trigger_spell": 547205,
+      "hit_spell": 801192,
+      "expected_ms": 3000,
+      "window": [
+        1000,
+        13500
+      ],
+      "learn": [
+        800358
+      ],
+      "poll_ms": 1,
+      "dummy_distance": 15,
+      "observe_source": "Hawkeye 800358 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_ENEMY aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 3000 ($t1), radius index 10 (30 yd, $a1), triggers the arrow 801192 (Speed 30); aura_ascension_ranger_hawkeye::IsMarkedEnemy (AscensionRangerArchery.cpp:296-310) lets the area aura reach an enemy that carries the caster's Hunting Shot aura. Hunting Shot 547205 is cast at a dummy 15 yd away with 800358 learned at the start; the dummy's 801192 hits and the game time are polled over 1000-13500 ms after the cast; the arrows travel a constant 15 yd, so (last stamped hit - first stamped hit) / (hits - 1) is the trigger period, 3000 ms +- the G-19 band; a control read before the cast counts none. Run 20261127-184158 (exploratory, build c221fe62): 3 hits, period between 2994.5 and 3004.5 ms. References 2026-11-27: coa-history spell 801192: 7206 player SPELL_DAMAGE events in 10 logs; raw logs, consecutive 801192 hits per caster and target: modal interval 3000 ms for each of the four casters (Thotshot 2467 of 4221 within 2950-3049 ms). This replaces the casts-by-time bracket (2560, 3200] ms of the a4f pass."
     }
   ],
   "player_observations": [],
