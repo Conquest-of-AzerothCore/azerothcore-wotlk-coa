@@ -1211,7 +1211,7 @@
       "wait_ms": 500,
       "expire_ms": 1500,
       "void_on_cast_failure": true,
-      "observe_source": "$s1 = 10 (Spell.dbc 706203 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 9 + DieSides 1 = +10%, EffectSpellClassMask[2] 0x4 covering all 5 Boons: 500935/500939/500943/504856/800137; Wildwalker set 2533 War Maul). Boon of the Wolf 800137 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 24 + DieSides 1 = +25% (run_speed_rate 1.25); with 706203 learned between casts (aura 800137 cleared each phase), int32(25 * 1.10) = int32(27.5) = 27% (known engine truncation, G-26) -> run_speed_rate 1.27 (expected_gain +0.02, tol 0.001 excludes 0 and doubled +0.05). Reference search 2026-11-27: coa-history spell 706203: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-87-1-2) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "$s1 = 10 (Spell.dbc 706203 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 9 + DieSides 1 = +10%, EffectSpellClassMask[2] 0x4 covering all 5 Boons: 500935/500939/500943/504856/800137; G-23 subset split: tests 1 of 5 Boons, as shared aura_ascension_primalist_boon in AscensionPrimalistBoons.cpp does not override SPELLMOD_ALL_EFFECTS; Wildwalker set 2533 War Maul). Boon of the Wolf 800137 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 24 + DieSides 1 = +25% (run_speed_rate 1.25); with 706203 learned between casts (aura 800137 cleared each phase), int32(25 * 1.10) = int32(27.5) = 27% (known SpellEffectInfo::CalcValue int32 truncation, G-27) -> run_speed_rate 1.27 (expected_gain +0.02, tol 0.001 excludes 0 and doubled +0.05). Reference search 2026-11-27: coa-history spell 706203: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-87-1-2) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 706203,
@@ -1241,7 +1241,7 @@
       "wait_ms": 500,
       "expire_ms": 1500,
       "void_on_cast_failure": true,
-      "observe_source": "$s1 = 10 (Spell.dbc 706203 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 9 + DieSides 1 = +10%, EffectSpellClassMask[0] 0x400 covering all 4 Instincts: 572815/572817/573349/680310; Wildwalker set 2533 War Maul). Primal Instinct 573349 Effect[0] aura 99 MOD_ATTACK_POWER BasePoints 231 + DieSides 1 = +232 AP on reference AP 126 (= 358); with 706203 learned between casts (aura 573349 cleared each phase), int32(232 * 1.10) = int32(255.2) = +255 AP (= 381, expected_gain +23, tol 0.5 excludes 0, 10% off at +20.7/+25.3, and doubled +46). Reference search 2026-11-27: see boon_wolf."
+      "observe_source": "$s1 = 10 (Spell.dbc 706203 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 9 + DieSides 1 = +10%, EffectSpellClassMask[3] 0x400 covering all 4 Instincts: 572815/572817/573349/680310; G-23 subset split: tests 1 of 4 Instincts sharing the identical EffectSpellClassMask[3] 0x400 modifier path; Wildwalker set 2533 War Maul). Primal Instinct 573349 Effect[0] aura 99 MOD_ATTACK_POWER BasePoints 231 + DieSides 1 = +232 AP on reference AP 126 (= 358); with 706203 learned between casts (aura 573349 cleared each phase), int32(232 * 1.10) = int32(255.2) = +255 AP (= 381, expected_gain +23, tol 0.5 excludes 0, 10% off at +20.7/+25.3, and doubled +46). Reference search 2026-11-27: see boon_wolf."
     },
     {
       "spell": 706204,
@@ -1270,7 +1270,7 @@
       "wait_ms": 500,
       "expire_ms": 1500,
       "void_on_cast_failure": true,
-      "observe_source": "$s1 = 20 (Spell.dbc 706204 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 19 + DieSides 1 = +20%, EffectSpellClassMask[2] 0x4 covering all 5 Boons: 500935/500939/500943/504856/800137; Wildwalker set 2533 War Maul). Boon of the Wolf 800137 Effect[0] aura 31 +25% run speed (1.25); with 706204 learned between casts (aura 800137 cleared each phase), int32(25 * 1.20) = 30% -> run_speed_rate 1.30 (expected_gain +0.05, tol 0.001 excludes 0, R1 +0.02, 10% off at +0.045/+0.055, and doubled +0.10). Reference search 2026-11-27: coa-history spell 706204: 0 events in 186 logs (passive); rank 1 706203 in bindmysoul/coabuildhub; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "$s1 = 20 (Spell.dbc 706204 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 19 + DieSides 1 = +20%, EffectSpellClassMask[2] 0x4 covering all 5 Boons: 500935/500939/500943/504856/800137; G-23 subset split: tests 1 of 5 Boons, as shared aura_ascension_primalist_boon in AscensionPrimalistBoons.cpp does not override SPELLMOD_ALL_EFFECTS; Wildwalker set 2533 War Maul). Boon of the Wolf 800137 Effect[0] aura 31 +25% run speed (1.25); with 706204 learned between casts (aura 800137 cleared each phase), int32(25 * 1.20) = 30% -> run_speed_rate 1.30 (expected_gain +0.05, tol 0.001 excludes 0, R1 +0.02, 10% off at +0.045/+0.055, and doubled +0.10). Reference search 2026-11-27: coa-history spell 706204: 0 events in 186 logs (passive); rank 1 706203 in bindmysoul/coabuildhub; installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 706204,
@@ -1300,7 +1300,7 @@
       "wait_ms": 500,
       "expire_ms": 1500,
       "void_on_cast_failure": true,
-      "observe_source": "$s1 = 20 (Spell.dbc 706204 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 19 + DieSides 1 = +20%, EffectSpellClassMask[0] 0x400 covering all 4 Instincts: 572815/572817/573349/680310; Wildwalker set 2533 War Maul). Primal Instinct 573349 Effect[0] aura 99 +232 AP on reference AP 126 (= 358); with 706204 learned between casts (aura 573349 cleared each phase), int32(232 * 1.20) = int32(278.4) = +278 AP (= 404, expected_gain +46, tol 0.5 excludes 0, R1 +23, 10% off at +41.4/+50.6, and doubled +92). Reference search 2026-11-27: see boon_wolf."
+      "observe_source": "$s1 = 20 (Spell.dbc 706204 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 19 + DieSides 1 = +20%, EffectSpellClassMask[3] 0x400 covering all 4 Instincts: 572815/572817/573349/680310; G-23 subset split: tests 1 of 4 Instincts sharing the identical EffectSpellClassMask[3] 0x400 modifier path; Wildwalker set 2533 War Maul). Primal Instinct 573349 Effect[0] aura 99 +232 AP on reference AP 126 (= 358); with 706204 learned between casts (aura 573349 cleared each phase), int32(232 * 1.20) = int32(278.4) = +278 AP (= 404, expected_gain +46, tol 0.5 excludes 0, R1 +23, 10% off at +41.4/+50.6, and doubled +92). Reference search 2026-11-27: see boon_wolf."
     },
     {
       "spell": 707810,
@@ -1411,9 +1411,10 @@
       "gated_spell": 502724,
       "resource": "cooldown",
       "reduction": 5000,
+      "margin_ms": 250,
       "target": "caster",
       "cast_power": 2000,
-      "observe_source": "$s1 = 20 (Spell.dbc 802494 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 11 SPELLMOD_COOLDOWN, BasePoints -21 + DieSides 1 = -20% on EffectSpellClassMask[0] 0x4000 | EffectSpellClassMask[2] 0x20000000 matching Primal Rush 502724 and Boulder Dash 500692; Wildwalker set 2533 War Maul). Primal Rush 502724 has CategoryRecoveryTime 25000 ms (ManaCostPct 10, cast_power 2000): 20% of 25000 = 5000 ms reduction -> 20000 ms cooldown. cost_gate brackets 20000 ms (without refused at 20000+margin, with allowed at 20000+margin, beyond refused at 20000-margin). Paired with boulder_dash. Reference search 2026-11-27: coa-history spell 802494: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-87-5-1) and coabuildhub spells_master_index.json list Tectonic Flow -20%; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "$s1 = 20 (Spell.dbc 802494 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 11 SPELLMOD_COOLDOWN, BasePoints -21 + DieSides 1 = -20% on EffectSpellClassMask[0] 0x4000 | EffectSpellClassMask[2] 0x20000000 matching Primal Rush 502724 and Boulder Dash 500692; Wildwalker set 2533 War Maul). Primal Rush 502724 has CategoryRecoveryTime 25000 ms (ManaCostPct 10, cast_power 2000): 20% of 25000 = 5000 ms reduction -> 20000 ms cooldown. cost_gate with margin_ms 250 brackets 20000 ms (without refused at 20250 ms, with allowed at 20250 ms, beyond refused at 19750 ms), strictly excluding +-10% of the 5000 ms reduction (20500 ms and 19500 ms). Paired with boulder_dash. Reference search 2026-11-27: coa-history spell 802494: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-87-5-1) and coabuildhub spells_master_index.json list Tectonic Flow -20%; installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 802494,
@@ -1665,9 +1666,15 @@
       "before_expected": 0,
       "expected": 0,
       "tolerance": 0,
-      "wait_ms": 4200,
-      "expire_ms": 500,
-      "observe_source": "Lower period bracket for $t1 = 5000 ms (Spell.dbc 504193 Effect[0] EffectAmplitude 5000 ms). Reads spell_energize_count (504193, power 1) 4700 ms after learning 504193 (500 expire_ms + 4200 wait_ms, strictly above 4500 ms = -10% of 5000 ms): 0 before and 0 after (excludes -10% period 4500 ms). Paired with period_after to bracket the 5000 ms period on both sides. Reference search 2026-11-27: see rage_amount."
+      "wait_ms": 4700,
+      "expire_ms": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4900
+        ]
+      },
+      "observe_source": "Lower period bracket for $t1 = 5000 ms (Spell.dbc 504193 Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE EffectAmplitude 5000 ms). Periodic timer starts immediately on learn 504193 (SpellAuraEffects.cpp:749-759); expire_ms 0 completes on the same tick so elapsed time since learn matches game_time [4600, 4900] (strictly above 4500 ms = -10% and below 5000 ms). Reads spell_energize_count (504193, power 1) at 4700 ms: 0 before and 0 after (excludes -10% period 4500 ms and 2x fast 2500 ms). Paired with period_after to bracket the 5000 ms period on both sides. Reference search 2026-11-27: see rage_amount."
     },
     {
       "spell": 504193,
@@ -1693,13 +1700,19 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 4800,
-      "expire_ms": 500,
-      "observe_source": "Upper period bracket for $t1 = 5000 ms (Spell.dbc 504193 Effect[0] EffectAmplitude 5000 ms). Reads spell_energize_count (504193, power 1) 5300 ms after learning 504193 (500 expire_ms + 4800 wait_ms, strictly below 5500 ms = +10% of 5000 ms): 0 before and 1 after (excludes +10% period 5500 ms). Paired with period_before to bracket the 5000 ms period on both sides. Reference search 2026-11-27: see rage_amount."
+      "wait_ms": 5300,
+      "expire_ms": 0,
+      "game_time": {
+        "after": [
+          5100,
+          5400
+        ]
+      },
+      "observe_source": "Upper period bracket for $t1 = 5000 ms (Spell.dbc 504193 Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE EffectAmplitude 5000 ms). Periodic timer starts immediately on learn 504193 (SpellAuraEffects.cpp:749-759); expire_ms 0 completes on the same tick so elapsed time since learn matches game_time [5100, 5400] (strictly above 5000 ms and below 5500 ms = +10%). Reads spell_energize_count (504193, power 1) at 5300 ms: 0 before and 1 after (excludes +10% period 5500 ms and 2x slow 10000 ms). Paired with period_before to bracket the 5000 ms period on both sides. Reference search 2026-11-27: see rage_amount."
     },
     {
       "spell": 520566,
-      "name": "Wildclaw (main-hand normalized weapon damage + 123 at reference AP 126: [183, 211])",
+      "name": "Wildclaw (main-hand normalized weapon damage + 123 at reference AP 126: [183, 212])",
       "kind": "metric_delta",
       "variant": "mh_base",
       "label_suffix": "mh_base",
@@ -1759,10 +1772,10 @@
       "before_expected": 0,
       "expected": 197,
       "after_at_least": 183,
-      "after_at_most": 211,
+      "after_at_most": 212,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "${$m1+0} = 123 (Spell.dbc 520566 Effect[0] 121 SPELL_EFFECT_NORMALIZED_WEAPON_DMG, BasePoints 122 + DieSides 1 = +123, PowerType 1 Rage ManaCost 300, Physical SchoolMask 1; Wildwalker set 2533 War Maul 2H Mace 84.53-119.41, normalized speed 3.3, reference AP 126; no off-hand equipped so Effect[1] off-hand trigger 504240 with SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON reports SPELL_FAILED_DONT_REPORT 27 while 520566 succeeds with cast_failure == 0 and spell_damage_count == 1). Model: normalized weapon roll floor(84.53 + 126/14*3.3)..floor(119.41 + 126/14*3.3) = 114..149 plus 123 = 237..272; Primalist class tuning aura 887019 (AscensionClassTuning.h:40, Effect[0] aura 341 BaseLevel 10, ppl -0.3 -> -15% at level 60) scales to floor(hit * 0.85) = 201..231; after dummy 36 armor (528..562 -> kept 5500/6062..5500/6028 = 0.9073..0.9124), ceil(201*0.9073)..ceil(231*0.9124) = [183, 211] (midpoint 197; excludes weapon-only [89..116] and doubled). Precondition fixture 33143 on dummy prevents crits; class-level ratings (melee_hit_rating 10000, expertise_rating 10000) prevent avoidance. Uncast control reads 0. Paired with mh_ap. Reference search 2026-11-27: coa-history spell 520566: 5456 casts / 7717 SPELL_DAMAGE across 12 logs (mean 1121.0), 504240: 16460 SPELL_DAMAGE across 35 logs (mean 385.0); installed Spell.dbc governs."
+      "observe_source": "Proves the 'dealing Weapon Damage plus ${$m1+0}.' sub-claim (${$m1+0} = 123, Spell.dbc 520566 Effect[0] 121 SPELL_EFFECT_NORMALIZED_WEAPON_DMG, BasePoints 122 + DieSides 1 = +123, PowerType 1 Rage ManaCost 300, Physical SchoolMask 1; Wildwalker set 2533 War Maul 2H Mace 84.53-119.41, normalized speed 3.3, reference AP 126). The separate 'Strike with both weapons' sub-claim (Effect[1] off-hand trigger 504240 with SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON, which reports SPELL_FAILED_DONT_REPORT 27 under the frozen 2H Wildwalker set) is left uncounted as a tool gap pending per-entry weapon_set support on metric_delta. Model: normalized weapon roll floor(84.53 + 126/14*3.3)..floor(119.41 + 126/14*3.3) = 114..149 plus 123 = 237..272; Primalist class tuning aura 887019 (AscensionClassTuning.h:40, Effect[0] aura 341 BaseLevel 10, ppl -0.3 -> -15% at level 60) scales to 201..231.29; after dummy 36 armor (528..562 -> kept 5500/6062..5500/6028 = 0.9073..0.9124), [183, 211.03] -> after_at_most 212 adds 1 point of rounding headroom above 211.03 (midpoint 197; excludes weapon-only [89..116] and doubled). Precondition fixture 33143 on dummy prevents crits; class-level ratings (melee_hit_rating 10000, expertise_rating 10000) prevent avoidance. Uncast control reads 0. Paired with mh_ap. Reference search 2026-11-27: coa-history spell 520566: 5456 casts / 7717 SPELL_DAMAGE across 12 logs (mean 1121.0), 504240: 16460 SPELL_DAMAGE across 35 logs (mean 385.0); installed Spell.dbc governs."
     },
     {
       "spell": 520566,
@@ -2628,7 +2641,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$S1 = 152 at level 60 (Spell.dbc 707735 BaseLevel 48, MaxLevel 62, Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER, BasePoints -141 + DieSides 1 + int((60 - 48) * -1.0) = -152 AP, PowerType 1 Rage ManaCost 150, cast_power 1000). Dummy 36 carries precondition fixture 35785 (Attack Power 980) to prevent zero-clamping: uncast control reads dummy attack_power = 980; after real cast of 707735 reads 828 (expected_gain -152, tol 0.5 excludes 0, -10% -136.8, +10% -167.2, and doubled -304). Reference search 2026-11-27: see radius."
+      "observe_source": "$S1 = 152 at level 60 (Spell.dbc 707735 BaseLevel 48, MaxLevel 62, Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER, BasePoints -141 + DieSides 1 + int((60 - 48) * -1.0) = -152 AP, PowerType 1 Rage ManaCost 150, cast_power 1000). Dummy 36 carries precondition fixture 35785 (Attack Power +980) on top of its ~38-42 base AP to prevent zero-clamping: uncast control reads dummy attack_power >= 980 (measured 1018 and 1022 across runs); after real cast of 707735 drops by exactly 152 (measured 866 and 870; expected_gain -152, tol 0.5 excludes 0, -10% -136.8, +10% -167.2, and doubled -304). Reference search 2026-11-27: see radius."
     },
     {
       "spell": 707735,

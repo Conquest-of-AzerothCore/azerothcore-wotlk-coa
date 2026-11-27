@@ -4711,11 +4711,20 @@
   {
     "spell": 520566,
     "clause": "Strike with both weapons, dealing Weapon Damage plus ${$m1+0}.",
-    "labels": [
-      "520566 behaviour_metric_delta mh_base",
-      "520566 behaviour_metric_delta mh_ap"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "dealing Weapon Damage plus ${$m1+0}.",
+        "labels": [
+          "520566 behaviour_metric_delta mh_base",
+          "520566 behaviour_metric_delta mh_ap"
+        ]
+      },
+      {
+        "claim": "Strike with both weapons",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 800141,
