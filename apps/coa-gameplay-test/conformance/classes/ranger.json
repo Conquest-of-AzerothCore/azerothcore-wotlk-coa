@@ -12884,7 +12884,84 @@
     },
     {
       "spell": 800685,
-      "name": "Backstep (ten Skydiver stacks: Skullpiercer deals +100% damage)",
+      "name": "Backstep (Skydiver stacks to 10 after the leap)",
+      "kind": "metric_delta",
+      "variant": "skydiver_stacks",
+      "label_suffix": "skydiver_stacks",
+      "quote": "Your next Skullpiercer used before you hit the ground is instant and deals $800684s2% increased damage for every $800685T2 second you were in the air, stacking $800684u times.",
+      "trigger_spell": 800685,
+      "learn": [
+        705034
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800684
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Backstep 800685 Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 100 ms ($800685T2 = 0.1 sec), SPELL_ATTR5_EXTRA_INITIAL_PERIOD, triggers Skydiver 800684 (StackAmount 10, $800684u) for Backstep's own 10 s (DurationIndex 1). Skydiver's DurationIndex 0 gets Backstep's 10000 ms only for a caster who knows Woodland Stalker 705034, the tooltip's $?s705034 condition (Ranger ADR 0024, ranger_secondary_hits OnCalcMaxDuration). 705034 learned: ticks at 0, 100, ..., 900 ms reach the cap of 10 before the read at 1500 ms, below both 10 s lifetimes. The harness never lands, so airtime is not modelled (a real landing removes both auras, AuraInterruptFlags LANDING); before phase no cast: 0 stacks."
+    },
+    {
+      "spell": 800685,
+      "name": "Backstep (Skydiver builds its stacks one tick at a time)",
+      "kind": "metric_delta",
+      "variant": "skydiver_stacks_early",
+      "label_suffix": "skydiver_stacks_early",
+      "quote": "Your next Skullpiercer used before you hit the ground is instant and deals $800684s2% increased damage for every $800685T2 second you were in the air, stacking $800684u times.",
+      "trigger_spell": 800685,
+      "learn": [
+        705034
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800684
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "after_at_least": 2,
+      "after_at_most": 9,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Backstep 800685 Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 100 ms ($800685T2 = 0.1 sec), SPELL_ATTR5_EXTRA_INITIAL_PERIOD, triggers Skydiver 800684 (StackAmount 10, $800684u) for Backstep's own 10 s (DurationIndex 1). Skydiver's DurationIndex 0 gets Backstep's 10000 ms only for a caster who knows Woodland Stalker 705034, the tooltip's $?s705034 condition (Ranger ADR 0024, ranger_secondary_hits OnCalcMaxDuration). 705034 learned: 400 ms after the cast the ticks at 0 to 400 ms give about 5 stacks; the read must lie from 2 to 9, short of the cap, which shows the periodic builds the stacks (one per 100 ms) rather than setting 10 at once; before phase no cast: 0 stacks."
+    },
+    {
+      "spell": 800685,
+      "name": "Backstep (no Skydiver without Woodland Stalker)",
+      "kind": "metric_delta",
+      "variant": "skydiver_untalented",
+      "label_suffix": "skydiver_untalented",
+      "quote": "Your next Skullpiercer used before you hit the ground is instant and deals $800684s2% increased damage for every $800685T2 second you were in the air, stacking $800684u times.",
+      "trigger_spell": 800685,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800684
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_auras_present": [
+        {
+          "aura": 800685,
+          "source": "Backstep 800685's own aura (10 s, its Effect[1] periodic trigger of Skydiver), present at the read: the periodic ran"
+        }
+      ],
+      "observe_source": "Backstep 800685 Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 100 ms ($800685T2 = 0.1 sec), SPELL_ATTR5_EXTRA_INITIAL_PERIOD, triggers Skydiver 800684 (StackAmount 10, $800684u) for Backstep's own 10 s (DurationIndex 1). Skydiver's DurationIndex 0 gets Backstep's 10000 ms only for a caster who knows Woodland Stalker 705034, the tooltip's $?s705034 condition (Ranger ADR 0024, ranger_secondary_hits OnCalcMaxDuration). Control and gate regression: 705034 not known, so each Skydiver the periodic applies keeps its zero lifetime and expires at once: 0 stacks at 1500 ms while Backstep's own aura is present (the rendered tooltip of an untalented Ranger is only \"Leap backwards up to 10 yds.\"); before phase no cast: 0."
+    },
+    {
+      "spell": 800685,
+      "name": "Backstep (a real leap's ten Skydiver stacks: Skullpiercer deals +100% damage)",
       "kind": "hit_ratio",
       "variant": "skydiver_damage",
       "label_suffix": "skydiver_damage",
@@ -12895,18 +12972,26 @@
       "cast_power": 100,
       "dummy_distance": 10,
       "void_on_cast_failure": true,
-      "control": {},
+      "control": {
+        "learn": [
+          705034
+        ]
+      },
       "treatment": {
-        "auras": [
-          [
-            800684,
-            10
-          ]
+        "learn": [
+          800685,
+          705034
+        ],
+        "casts": [
+          {
+            "spell": 800685,
+            "target": "caster"
+          }
         ]
       },
       "critical": false,
       "trials": 40,
-      "expected_source": "Skydiver 800684 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER (damage), BasePoints 9 + 1 = +10% per stack ($800684s2), StackAmount 10, mask word 1 142606336 which holds Skullpiercer 501721 (SpellFamilyFlags[1] 134217728): ten stacks add +100%, so the mean non-critical Skullpiercer hit is twice the hit without them. Ten Skydiver stacks are set by harness set_aura before every treatment cast (a precondition fixture); Advantage, Skullpiercer's cast gate, is set by the cast step. Non-critical hits at the dummy 10 yd away; the armor and the class aura 887009 cancel alike."
+      "expected_source": "Skydiver 800684 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER (damage), BasePoints 9 + 1 = +10% per stack ($800684s2), StackAmount 10, mask word 1 142606336 which holds Skullpiercer 501721 (SpellFamilyFlags[1] 134217728): ten stacks add +100%, so the mean non-critical Skullpiercer hit is twice the hit without them. Treatment: a real Backstep 800685 at the caster before every Skullpiercer, then the cast's own 1600 ms wait (ten Skydiver ticks at 0 to 900 ms; Ranger ADR 0024 gives Skydiver Backstep's 10 s for a caster with Woodland Stalker 705034, learned in both arms); control: the same Skullpiercer without Backstep. No set_aura on Skydiver. Advantage, Skullpiercer's cast gate, is set by the cast step. No landing in the harness; airtime not modelled. The instant-cast half is not measured here: Skullpiercer's CastingTimeIndex 18 holds -1000000 ms and SpellInfo::CalcCastTime returns 0 for a negative cast time, so Skullpiercer is already instant without Skydiver. Non-critical hits at the dummy 10 yd away; the armor and the class aura 887009 cancel alike."
     },
     {
       "spell": 503453,
