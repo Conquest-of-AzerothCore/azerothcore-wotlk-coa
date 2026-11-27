@@ -270,16 +270,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
+    "source_prove": "owner3/prove-01",
     "claim_index": 19
   },
   {
     "spell": 500071,
     "clause": "Duration increased by $/1000;704337S1 sec per stack of Advantage.",
     "labels": [
-      "500071 effect_value 704337e0 #2"
+      "500071 effect_value 704337e0 #2",
+      "500071 behaviour_metric_delta advantage_3_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner3/prove-01",
+    "claim_index": 20
   },
   {
     "spell": 575836,
@@ -2506,9 +2511,14 @@
     "spell": 705054,
     "clause": "Increases the damage dealt by your Searing and Poison Quivers by $s2%.",
     "labels": [
-      "705054 effect_value e1 #0"
+      "705054 effect_value e1 #0",
+      "705054 behaviour_hit_ratio searing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner3/prove-01",
+    "claim_index": 208
   },
   {
     "spell": 705054,
@@ -4812,9 +4822,15 @@
     "spell": 806973,
     "clause": "While you have daggers equipped, direct critical strikes on enemies below 35% health now have a chance to allow the use of abilities as if you were in Elude for $806974d.",
     "labels": [
-      "806973 spell_duration 806974 #0"
+      "806973 spell_duration 806974 #0",
+      "806973 behaviour_metric_delta crit_below",
+      "806973 behaviour_metric_delta crit_above"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner3/prove-01",
+    "claim_index": 398
   },
   {
     "spell": 806978,
