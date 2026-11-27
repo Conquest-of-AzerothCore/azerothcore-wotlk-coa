@@ -5631,6 +5631,166 @@
       "wait_ms": 1500,
       "expire_ms": 7000,
       "observe_source": "Forest Fighter 706282 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Falconstrike Summon 520588 (Effect[0] SPELL_EFFECT_SUMMON of creature 50393, DurationIndex 32 = 6000 ms; spell_proc row of rev_20260921_40_ranger_dead_procs.sql: ProcFlags 256, HitMask 2 critical); the talent 573060 is learned at the start in both phases, so a Falconstrike 806443 at the dummy (ready aura 573338 set on the caster, forced melee crit rating) summons its own War Falcon 520588 either way: the count reads 1 in the control phase (706282 not known) and 2 after 706282 is learned, with the critical strike forced in both phases by the melee crit rating (Falconstrike carries no SPELL_ATTR0_USES_RANGED_SLOT, so its crit roll uses the melee attack type: a forced ranged crit rating gave 0 critical Falconstrike hits in the prove-06 diagnostic, a forced melee one gave 1 then 2 in prove-07) (the first falcon's 6000 ms end is waited out by expire_ms 7000 between the phases). Reference search 2026-11-27: coa-history spell 706282: 0 events in 186 logs (a passive); the summon 520588 has 3854 SPELL_SUMMON events in 15 logs, in which an additional summon on a critical hit cannot be separated."
+    },
+    {
+      "spell": 520615,
+      "name": "Cunning 520615 (Focus regeneration +15%)",
+      "kind": "metric_delta",
+      "variant": "focus_regen",
+      "label_suffix": "focus_regen",
+      "quote": "Increases your Focus regeneration by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 520615,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 72,
+      "expected": 82.8,
+      "tolerance": 1.2,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520615 Effect[0] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT, EffectMiscValue 2 (Focus), BasePoints 14 + 1 = +15% ($s1), TARGET_UNIT_CASTER. Player::Regenerate (Player.cpp:2045-2050) gives a Ranger LiveClassResourcePolicy::RangerFocusPerSecond 12 per second (LiveClassResourcePolicy.h:12) and multiplies it by the aura (Player.cpp:2064). Focus is set to 0 before each phase's cast of Greatness 60235 (a self buff, no Focus cost); 6000 ms later the read is 72 without the passive (control) and 82.8 with it learned, within 1.2 for the regeneration tick straddling the read (the Banditry 520574 focus_regen shape)."
+    },
+    {
+      "spell": 520878,
+      "name": "Cunning 520878 (Focus regeneration +30%)",
+      "kind": "metric_delta",
+      "variant": "focus_regen",
+      "label_suffix": "focus_regen",
+      "quote": "Increases your Focus regeneration by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 520878,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 72,
+      "expected": 93.6,
+      "tolerance": 1.2,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520878 Effect[0] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT, EffectMiscValue 2 (Focus), BasePoints 29 + 1 = +30% ($s1), TARGET_UNIT_CASTER. Player::Regenerate (Player.cpp:2045-2050) gives a Ranger LiveClassResourcePolicy::RangerFocusPerSecond 12 per second (LiveClassResourcePolicy.h:12) and multiplies it by the aura (Player.cpp:2064). Focus is set to 0 before each phase's cast of Greatness 60235 (a self buff, no Focus cost); 6000 ms later the read is 72 without the passive (control) and 93.6 with it learned, within 1.2 for the regeneration tick straddling the read (the Banditry 520574 focus_regen shape)."
+    },
+    {
+      "spell": 802839,
+      "name": "Survival Potion (dispels poison and disease)",
+      "kind": "dispel_removal",
+      "variant": "poison_disease",
+      "label_suffix": "poison_disease",
+      "quote": "Drink a survival potion, dispelling all poison and disease effects",
+      "debuffs": [
+        2818,
+        55095
+      ],
+      "wait_ms": 1000,
+      "arms": [
+        {
+          "name": "self",
+          "target": "dummy",
+          "removed": false,
+          "caster_removed": true
+        }
+      ],
+      "observe_source": "802839 Effect[1] and Effect[2] 38 SPELL_EFFECT_DISPEL with EffectApplyAuraName 77, EffectMiscValue 4 (poison) and 3 (disease), EffectBasePoints 99 + 1 = 100 removals, TARGET_UNIT_CASTER (Spell.dbc). Deadly Poison 2818 (Dispel 4, poison) and Frost Fever 55095 (Dispel 3, disease) are set on the caster and, as the control, on the dummy (the Adrenaline Rush 520578 harmful fixtures); 802839 is cast for real: the caster's two auras must be gone while the dummy's stay."
+    },
+    {
+      "spell": 520585,
+      "name": "Natural Disguise (slows removed from allies within 30 yd)",
+      "kind": "metric_delta",
+      "variant": "ally_snare",
+      "label_suffix": "ally_snare",
+      "quote": "Instantly dispels all movement slowing effects from allies within $a1 yds",
+      "trigger_spell": 520585,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 38767
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_auras": [
+          [
+            38767,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            38767,
+            1,
+            "ally2",
+            "ally2"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 38767
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "ally2 stands 35 yd from the caster, beyond the 30 yd of 520585 (EffectRadiusIndex 10); its Daze stays"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 25,
+            "expected": 25,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 25 yd along x from the shared spawn, dz 0; the caster stays"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 35,
+            "expected": 35,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 35 yd along x from the shared spawn, dz 0; the caster stays"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 25,
+        "ally2": 35
+      },
+      "observe_source": "520585 Effect[2] 108 SPELL_EFFECT_DISPEL_MECHANIC, EffectMiscValue 11 (MECHANIC_SNARE), TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 10 = 30 yd ($a1, packet token). Daze 38767 (Spell.dbc Mechanic 11 Snare, one aura 33 effect) is set on two grouped allies in both phases; the caster casts 520585 at itself once: the ally 25 yd away must lose Daze, the ally 35 yd away keeps it (the before phase casts nothing: Daze present on both)."
     }
   ],
   "player_observations": [],
