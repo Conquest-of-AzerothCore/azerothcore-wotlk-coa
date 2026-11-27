@@ -166,9 +166,9 @@ def baseline_contract(spec: SummonLifetimeSpec) -> str:
 def spawn_at_cast_contract(spec: SummonLifetimeSpec) -> str:
     if not spec.spawn_at_cast or spec.baseline_count:
         return ''
-    return (f' The creature may appear at the cast instant: the count is read right before the treatment cast (must '
-            f'be 0) and that read, stamped with the cast start, opens the spawn polls, so the spawn edge lies in '
-            f'(cast start, first poll].')
+    return (f' The creature may appear at the cast instant: the count is read right before the treatment cast (0, '
+            f'else the spawn edge is unmeasured) and that read, stamped with the cast start, opens the spawn polls, '
+            f'so the spawn edge lies in (cast start, first poll].')
 
 
 def spawn_at_cast_of(entry: dict) -> bool:

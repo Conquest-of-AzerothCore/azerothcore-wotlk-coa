@@ -25,4 +25,5 @@ prove-03 and prove-04: "the first poll, 1 ms after the cast, already sees the Dr
 - Claims 65, 159, 226 and 238 summon a War Falcon from other triggers (a kill, Falconstrike, Phoenix Plumes, a
   Falconstrike crit); the option applies to them, but their trigger shapes were not run here.
 - Without the option nothing changes; the seven finished classes regenerate byte-identical.
-- Tests: `kinds/test_summon_lifetime.SummonLifetimeSpawnAtCastTests`.
+- Tests: `kinds/test_summon_lifetime.SummonLifetimeSpawnAtCastTests`, including the judged path alerting on a creature
+  gone at 13000 ms against 15000 with the read before the cast (mentor M-r6-8).
