@@ -336,15 +336,21 @@
     "spell": 300730,
     "clause": "You now emanate an aura around you, increasing the Armor of party and raid members by ${$m1}.",
     "labels": [
-      "300730 effect_value e0 #0"
+      "300730 behaviour_party_stat_ratio party_armor",
+      "300730 behaviour_metric_delta outsider_no_armor"
     ],
     "kind": "claim"
   },
   {
     "spell": 300730,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300730 behaviour_metric_delta no_stack",
+      "300730 behaviour_metric_delta no_stack_aura",
+      "300730 behaviour_party_stat_ratio party_armor"
+    ],
+    "kind": "claim",
+    "promise_of": "You now emanate an aura around you, increasing the Armor of party and raid members by ${$m1}."
   },
   {
     "spell": 300731,
@@ -354,12 +360,16 @@
       {
         "claim": "Critically healing an ally now increases your attack power by $300735s1%",
         "labels": [
-          "300731 effect_value 300735e0 #0"
+          "300731 behaviour_metric_delta crit_heal_ap",
+          "300731 behaviour_metric_delta non_crit_no_proc"
         ]
       },
       {
         "claim": "for your next 3 attacks.",
-        "labels": []
+        "labels": [
+          "300731 behaviour_metric_delta after_2_attacks",
+          "300731 behaviour_metric_delta after_3_attacks"
+        ]
       }
     ]
   },
@@ -367,7 +377,7 @@
     "spell": 300731,
     "clause": "Lasts $300735d.",
     "labels": [
-      "300731 spell_duration 300735 #1"
+      "300731 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -379,18 +389,21 @@
       {
         "claim": "Effective healing now increases your melee haste by $300737s1%",
         "labels": [
-          "300733 effect_value 300737e0 #0"
+          "300733 behaviour_metric_delta melee_haste",
+          "300733 behaviour_metric_delta overheal_no_proc"
         ]
       },
       {
         "claim": "for $300737d",
         "labels": [
-          "300733 spell_duration 300737 #1"
+          "300733 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "and damage by $300737s1%",
-        "labels": []
+        "labels": [
+          "300733 behaviour_metric_delta damage_3stacks"
+        ]
       }
     ]
   },
@@ -398,7 +411,7 @@
     "spell": 300733,
     "clause": "stacking $300737u times.",
     "labels": [
-      "300733 max_stacks 300737 #2"
+      "300733 behaviour_metric_delta stack_cap"
     ],
     "kind": "claim"
   },
@@ -410,13 +423,13 @@
       {
         "claim": "Hand of the Earthmother now increases the target's dodge chance by $300739s2%",
         "labels": [
-          "300738 effect_value 300739e1 #0"
+          "300738 behaviour_metric_delta ally_dodge"
         ]
       },
       {
         "claim": "for $300739d",
         "labels": [
-          "300738 spell_duration 300739 #1"
+          "300738 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -446,12 +459,14 @@
       {
         "claim": "Auto attacks now have a $h% chance",
         "labels": [
-          "300742 effect_value #0"
+          "300742 proc_rate"
         ]
       },
       {
         "claim": "to deal Weapon Damage",
-        "labels": []
+        "labels": [
+          "300742 behaviour_metric_delta weapon_damage"
+        ]
       }
     ]
   },
@@ -459,7 +474,7 @@
     "spell": 300742,
     "clause": "and restore $300743s1% of your maximum mana.",
     "labels": [
-      "300742 effect_value 300743e0 #1"
+      "300742 behaviour_metric_delta mana_restore"
     ],
     "kind": "claim"
   },
@@ -1037,7 +1052,7 @@
     "spell": 503718,
     "clause": "Effectively healing allies with Hammer of Life or Hand of the Earthmother now has a $h% chance to apply Infused With Power.",
     "labels": [
-      "503718 effect_value #0"
+      "503718 proc_rate"
     ],
     "kind": "claim"
   },
@@ -1049,13 +1064,14 @@
       {
         "claim": "Increases the critical strike chance of all party and raid members by $s1%",
         "labels": [
-          "503718 effect_value 503719e0 #1"
+          "503718 behaviour_metric_delta raid_crit",
+          "503718 behaviour_metric_delta outsider_no_crit"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "503718 spell_duration 503719 #2"
+          "503718 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -1063,8 +1079,11 @@
   {
     "spell": 503718,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "503718 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "promise_of": "Increases the critical strike chance of all party and raid members by $s1% for $d."
   },
   {
     "spell": 503721,
@@ -1223,7 +1242,10 @@
   {
     "spell": 504196,
     "clause": "Critical strikes with Wildclaw now unleash an Elemental Cascade.",
-    "labels": [],
+    "labels": [
+      "504196 trigger_count",
+      "504196 behaviour_metric_delta non_crit_control"
+    ],
     "kind": "claim"
   },
   {
@@ -1234,13 +1256,15 @@
       {
         "claim": "in a $a1 yd radius around you",
         "labels": [
-          "504196 effect_radius 570051e0 #0"
+          "504196 behaviour_metric_delta radius_12yd"
         ]
       },
       {
         "claim": "Restores ${$m1+0+$AP*0.1+$bh*0.1} health to allies",
         "labels": [
-          "504196 effect_value #1"
+          "504196 behaviour_metric_delta heal_base",
+          "504196 behaviour_metric_delta heal_ap",
+          "504196 behaviour_metric_delta heal_sp"
         ]
       }
     ]
@@ -1265,7 +1289,15 @@
     "spell": 504198,
     "clause": "Dealing direct damage now reduces the cooldown of Bearskin, Primal Convergence, and Boulder Dash by $/1000;504199S1 sec.",
     "labels": [
-      "504198 effect_value 504199e0 #0"
+      "504198 cost_gate 800094 cd_bearskin without",
+      "504198 cost_gate 800094 cd_bearskin with",
+      "504198 cost_gate 800094 cd_bearskin beyond",
+      "504198 cost_gate 800181 cd_primal_convergence without",
+      "504198 cost_gate 800181 cd_primal_convergence with",
+      "504198 cost_gate 800181 cd_primal_convergence beyond",
+      "504198 cost_gate 500692 cd_boulder_dash without",
+      "504198 cost_gate 500692 cd_boulder_dash with",
+      "504198 cost_gate 500692 cd_boulder_dash beyond"
     ],
     "kind": "claim"
   },
@@ -1273,7 +1305,7 @@
     "spell": 504214,
     "clause": "All effective healing done now has a $h% chance to increase the haste of party",
     "labels": [
-      "504214 effect_value #0"
+      "504214 proc_rate"
     ],
     "kind": "claim"
   },
@@ -1285,26 +1317,32 @@
       {
         "claim": "increase the spell haste of party and raid members by $504215s1%",
         "labels": [
-          "504214 effect_value 504215e0 #1"
+          "504214 behaviour_metric_delta raid_spell_haste",
+          "504214 behaviour_metric_delta outsider_no_haste"
         ]
       },
       {
         "claim": "for $504215d",
         "labels": [
-          "504214 spell_duration 504215 #2"
+          "504214 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "increase the melee and ranged haste of party and raid members by $504215s1%",
-        "labels": []
+        "labels": [
+          "504214 behaviour_metric_delta raid_melee_haste"
+        ]
       }
     ]
   },
   {
     "spell": 504214,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504214 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "promise_of": "All effective healing done now has a $h% chance to increase the haste of party"
   },
   {
     "spell": 504219,
@@ -1464,7 +1502,7 @@
   },
   {
     "spell": 504446,
-    "clause": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+    "clause": "With every strike, the Earthmother\u2019s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
     "labels": [
       "504446 effect_value e0 #0"
     ],
@@ -3416,21 +3454,27 @@
     "spell": 680476,
     "clause": "Increases the spell haste of all party and raid members by $s1%.",
     "labels": [
-      "680476 effect_value e0 #0"
+      "680476 behaviour_party_stat_ratio party_haste",
+      "680476 behaviour_metric_delta outsider_no_haste"
     ],
     "kind": "claim"
   },
   {
     "spell": 680476,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680476 behaviour_metric_delta no_stack",
+      "680476 behaviour_metric_delta no_stack_aura",
+      "680476 behaviour_party_stat_ratio party_haste"
+    ],
+    "kind": "claim",
+    "promise_of": "Increases the spell haste of all party and raid members by $s1%."
   },
   {
     "spell": 680476,
     "clause": "In addition, increases your spell haste by $s2%.",
     "labels": [
-      "680476 effect_value e1 #1"
+      "680476 behaviour_metric_delta self_haste"
     ],
     "kind": "claim"
   },
@@ -4174,13 +4218,17 @@
       {
         "claim": "within $805463d",
         "labels": [
-          "706216 spell_duration 805463 #0"
+          "706216 cost_gate 502808 rage_cost held",
+          "706216 cost_gate 502808 rage_cost expired"
         ]
       },
       {
         "claim": "Casting Seismic Wave now causes your next Hand of the Earthmother to cost $805463s1% less Rage.",
         "labels": [
-          "706216 effect_value 805463e0 #1"
+          "706216 cost_gate 502808 rage_cost without",
+          "706216 cost_gate 502808 rage_cost with",
+          "706216 cost_gate 502808 rage_cost next",
+          "706216 cost_gate 502808 rage_cost beyond"
         ]
       }
     ]
@@ -5586,13 +5634,14 @@
       {
         "claim": "within $a1 yds",
         "labels": [
-          "804705 effect_radius e0 #0"
+          "804705 behaviour_metric_delta radius_40yd",
+          "804705 behaviour_metric_delta outsider_no_aura"
         ]
       },
       {
         "claim": "Allies receive $s1% increased healing.",
         "labels": [
-          "804705 effect_value e0 #1"
+          "804705 behaviour_hit_ratio ally_healing"
         ]
       }
     ]
@@ -5600,14 +5649,18 @@
   {
     "spell": 804705,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "804705 behaviour_hit_ratio no_stack",
+      "804705 behaviour_hit_ratio partner_alone"
+    ],
     "kind": "claim"
   },
   {
     "spell": 804705,
     "clause": "In addition, your Magic damage taken is reduced by $s2%.",
     "labels": [
-      "804705 effect_value e1 #2"
+      "804705 behaviour_hit_ratio magic_damage_taken",
+      "804705 behaviour_hit_ratio physical_unchanged"
     ],
     "kind": "claim"
   },
@@ -5764,7 +5817,8 @@
     "spell": 807334,
     "clause": "Empower party and raid members within $a1 yds with verdant strength,",
     "labels": [
-      "807334 effect_radius e0 #0"
+      "807334 behaviour_metric_delta radius_40yd",
+      "807334 behaviour_metric_delta outsider_no_buff"
     ],
     "kind": "claim"
   },
@@ -5776,40 +5830,50 @@
       {
         "claim": "increasing their attack power by $s1",
         "labels": [
-          "807334 effect_value e0 #1",
-          "807334 aura_amount e0 #1"
+          "807334 behaviour_metric_delta raid_ap"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "807334 aura_duration_ms #2"
+          "807334 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "or spell power by $s1",
-        "labels": []
+        "labels": [
+          "807334 behaviour_metric_delta raid_sp"
+        ]
       }
     ]
   },
   {
     "spell": 807334,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807334 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "promise_of": "increasing their attack or spell power by $s1 for $d."
   },
   {
     "spell": 805443,
     "clause": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
     "labels": [
-      "805443 effect_value e0 #0"
+      "805443 behaviour_party_stat_ratio party_melee_hit",
+      "805443 behaviour_party_stat_ratio party_spell_hit",
+      "805443 behaviour_metric_delta self_melee_hit",
+      "805443 behaviour_metric_delta self_spell_hit",
+      "805443 behaviour_metric_delta outsider_no_hit"
     ],
     "kind": "claim"
   },
   {
     "spell": 805443,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "805443 behaviour_group_stack_cap"
+    ],
     "kind": "claim"
   },
   {
@@ -5820,13 +5884,13 @@
       {
         "claim": "Damage dealt by Wildclaw now reduces the enemy's armor by $575848m1%",
         "labels": [
-          "805445 effect_value 575848e0 #0"
+          "805445 behaviour_metric_delta armor_reduction"
         ]
       },
       {
         "claim": "for $575848d",
         "labels": [
-          "805445 spell_duration 575848 #1"
+          "805445 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -5835,7 +5899,7 @@
     "spell": 805445,
     "clause": "stacking up to $575848u times.",
     "labels": [
-      "805445 max_stacks 575848 #2"
+      "805445 behaviour_metric_delta stack_cap"
     ],
     "kind": "claim"
   },

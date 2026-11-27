@@ -251,8 +251,138 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
-  "triggers": [],
+  "procs": [
+    {
+      "aura": 300742,
+      "name": "Nature's Fury",
+      "tooltip": "Auto attacks now have a $h% chance to deal Weapon Damage and restore $300743s1% of your maximum mana.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "trigger_text": "Auto attacks",
+      "event_metric": "spell_damage_count",
+      "proc_spell": 300743,
+      "events_per_proc": 1,
+      "proc_spell_source": "300742 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 300743 (Nature's Fury Effect); Spell.dbc.",
+      "handler": "Native spell_proc row data/sql/updates/pending_db_world/rev_1789925446360273800.sql:7 (SpellId 300742, ProcFlags 4 DONE_MELEE_AUTO_ATTACK, SpellTypeMask 1, SpellPhaseMask 0, HitMask 3 NORMAL|CRIT, Chance 20 = $h; Grovekeeper weapon set 2533 War Maul 3300 ms). Reference search 2026-11-27: coa-history 300742 0 events (passive), 300743 2518 SPELL_DAMAGE and 2522 SPELL_ENERGIZE across 27 logs; bindmysoul talents.normalized.json and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "300742": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "300742": {
+          "ProcFlags": 4,
+          "Chance": 20,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 503718,
+      "name": "Infused With Power",
+      "tooltip": "Effectively healing allies with |cFFFFFFFFHammer of Life|r or |cFFFFFFFFHand of the Earthmother|r now has a $h% chance to apply |cFFFFFFFFInfused With Power|r.@s:503719:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trial": "effective_heal",
+      "trigger": {
+        "action": "cast",
+        "spell": 502808,
+        "target": "ally"
+      },
+      "trigger_text": "Effectively healing allies with Hammer of Life or Hand of the Earthmother",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 503719,
+      "events_per_proc": 1,
+      "proc_spell_source": "503718 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 503719 (Infused With Power); Spell.dbc.",
+      "handler": "Native spell_proc row data/sql/updates/pending_db_world/rev_1789930940500339900.sql:7 (SpellId 503718, SpellFamilyName 37, Mask1 8 Hand of the Earthmother 502808, Mask2 1048576 Hammer of Life Heal 806073, ProcFlags 16384, SpellTypeMask 2 HEAL, SpellPhaseMask 2 HIT, HitMask 3, AttributesMask 2 TRIGGERED_CAN_PROC, Chance 20 = $h) with aura_ascension_vitality_surge (AscensionPrimalistVitality.cpp:9-26, heal->GetEffectiveHeal() > 0). Reference search 2026-11-27: coa-history 503718 0 events (passive), 503719 10908 refreshes and 7049 removals across 9-11 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "503718": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "503718": {
+          "ProcFlags": 16384,
+          "Chance": 20,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 504214,
+      "name": "Vitality Surge",
+      "tooltip": "All effective healing done now has a $h% chance to increase the haste of party and raid members by $504215s1% for $504215d.\r\n\r\nDoes not stack with similar effects.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trial": "effective_heal",
+      "trigger": {
+        "action": "cast",
+        "spell": 502808,
+        "target": "ally"
+      },
+      "trigger_text": "All effective healing done",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 504215,
+      "events_per_proc": 1,
+      "proc_spell_source": "504214 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 504215 (Vitality Surge Proc); Spell.dbc.",
+      "handler": "Native spell_proc row data/sql/updates/pending_db_world/rev_1789913117613402800.sql:7 (SpellId 504214, ProcFlags 279552, SpellTypeMask 2 HEAL, SpellPhaseMask 2 HIT, HitMask 3, AttributesMask 2 TRIGGERED_CAN_PROC, Chance 25 = $h) with aura_ascension_vitality_surge (AscensionPrimalistVitality.cpp:9-26, heal->GetEffectiveHeal() > 0). Reference search 2026-11-27: coa-history 504214 0 events (passive), 504215 96402 refreshes and 13313 applies across 10-12 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "504214": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "504214": {
+          "ProcFlags": 279552,
+          "Chance": 25,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    }
+  ],
+  "triggers": [
+    {
+      "aura": 504196,
+      "name": "Elemental Cascade",
+      "tooltip": "Critical strikes with |cFFFFFFFFWildclaw|r now unleash an |cFFFFFFFFElemental Cascade|r.@s:570051:0@",
+      "trigger": {
+        "action": "cast",
+        "spell": 520566,
+        "target": "dummy"
+      },
+      "trigger_text": "Critical strikes with Wildclaw",
+      "trigger_spell_text": "Wildclaw 520566 (Rank 8, DmgClass 2 melee, SpellFamilyName 37 Flags[0] 524289, forced melee crit)",
+      "trial_metric": "spell_damage_count",
+      "observe_spell": 570051,
+      "observe_source": "EffectTriggerSpell[0] of 504196",
+      "observe_metric": "spell_cast_count",
+      "force_crit": "melee",
+      "per_trigger": 1,
+      "per_trigger_text": "Critical strikes with Wildclaw now unleash an Elemental Cascade."
+    }
+  ],
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
@@ -1152,6 +1282,2438 @@
       },
       "void_on_cast_failure": true,
       "observe_source": "$d = 15000 ms (Spell.dbc 800133 DurationIndex 8 = 15000 ms in SpellDuration.dbc). Control reads aura 800133 absent (0) before cast; after real cast of 800133 (ManaCostPercentage 8, cast_power 2000), reads aura 800133 present (1) at 14400 ms (game_time [14000, 14800], above 13500 ms = -10%) and expired (0) at 15600 ms (game_time [15200, 16000], below 16500 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see rage."
+    },
+    {
+      "spell": 300730,
+      "name": "Protector's Hand (party/raid armor +1140 at level 60)",
+      "kind": "party_stat_ratio",
+      "variant": "party_armor",
+      "label_suffix": "party_armor",
+      "raid": true,
+      "relation": "additive",
+      "quote": "You now emanate an aura around you, increasing the Armor of party and raid members by ${$m1}.",
+      "expected": 1140,
+      "metric": "armor",
+      "radius_reason": "300730 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Armor), BasePoints 389 + DieSides 1 = 390, RealPointsPerLevel 25.0, BaseLevel 30, SpellLevel 30, MaxLevel 0, SkillLineAbility 760195 (skill 114), EffectRadiusIndex 12 (100 yd; no distance token in tooltip; Spell.dbc). At level 60: 390 + 25 * (60 - 30) = +1140 Armor on grouped raid ally outside caster subgroup (relation additive). Reference search 2026-11-27: coa-history 300730 0 events in 186 logs (passive); bindmysoul talents.normalized.json and coabuildhub spells_master_index.json show base 390 at rank level 30, matching Spell.dbc."
+    },
+    {
+      "spell": 300730,
+      "name": "Protector's Hand (ungrouped outsider at 5 yd gets no armor aura)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_armor",
+      "label_suffix": "outsider_no_armor",
+      "quote": "You now emanate an aura around you, increasing the Armor of party and raid members by ${$m1}.",
+      "trigger_spell": 60235,
+      "gate_spell": 300730,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 130,
+      "expected": 130,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "300730 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID uses AnyGroupedUnitInObjectRangeCheck(owner, owner, radius, true) (SpellAuras.cpp:2937-2938, GridNotifiers.h:1034-1051). Ungrouped ally at dy=5 yd stays at its base Armor 130 before and after real learn of 300730 (tol 1 excludes +1140). Reference search 2026-11-27: see party_armor."
+    },
+    {
+      "spell": 300730,
+      "name": "Protector's Hand (does not stack with Blood-Cursed Armor 685028)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 300730,
+      "learn": [
+        685028
+      ],
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1200,
+      "expected": 1200,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "300730 and Blood-Cursed Armor 685028 (both Effect[0] 65 APPLY_AREA_AURA_RAID, aura 22 MiscValue 1 Armor, 390 + 25*(60-30) = +1140 Armor at level 60; Spell.dbc) are in spell_group 2000200 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; data/sql/updates/pending_db_world/rev_1789953857480777600.sql:8-9,19-20). Partner 685028 learned up front raises caster Armor from 114 (57 Agility * 2) to 1254 (>= 1200 floor, proving partner applies); after real learn of 300730, Armor gain is 0 (tol 1, excluding stacked +1140). Paired with no_stack_aura proving 300730 aura is present. Reference search 2026-11-27: see party_armor."
+    },
+    {
+      "spell": 300730,
+      "name": "Protector's Hand (aura present alongside Blood-Cursed Armor 685028)",
+      "kind": "metric_delta",
+      "variant": "no_stack_aura",
+      "label_suffix": "no_stack_aura",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 300730,
+      "learn": [
+        685028
+      ],
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 300730
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "Companion to 300730 no_stack: with Blood-Cursed Armor 685028 already learned, 300730 aura reads 0 before learning 300730 and 1 after learning 300730, proving both raid armor auras coexist while Armor stays capped at +1140. Reference search 2026-11-27: see party_armor."
+    },
+    {
+      "spell": 300731,
+      "name": "Infusion of Neptulon (critical ally heal grants +15% attack power)",
+      "kind": "metric_delta",
+      "variant": "crit_heal_ap",
+      "label_suffix": "crit_heal_ap",
+      "quote": "Critically healing an ally now increases your attack power by $300735s1%",
+      "trigger_spell": 502808,
+      "gate_spell": 300731,
+      "target": "ally",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 300735
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "300731 Effect[0] triggers 300735 on caster after a critical Hand of the Earthmother 502808 heal on grouped ally (rev_1789925442805380900.sql:7)."
+          }
+        ]
+      },
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126,
+      "expected": 144.9,
+      "expected_ratio": 1.15,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 12500,
+      "void_on_cast_failure": true,
+      "observe_source": "$300735s1 = 15 (Spell.dbc 300735 Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 14 + DieSides 1 = +15%, DurationIndex 29 = 12000 ms; data/sql/updates/pending_db_world/rev_1789925442805380900.sql:7-8 spell_proc 300731 ProcFlags 16384, SpellTypeMask 2 HEAL, SpellPhaseMask 2 HIT, HitMask 2 CRITICAL, Chance 100). Hand of the Earthmother 502808 (350 Rage, cast_power 1000, force_crit 'spell') heals damaged grouped ally (5000/10000 HP) before (control: AP 126, aura 300735 = 0) and after real learn of 300731 (treatment: aura 300735 = 1, AP ratio 1.15, tol 0.01 excludes 1.00 and 1.30). Reference search 2026-11-27: coa-history 300731/300735 0 events in 186 logs; bindmysoul talents.normalized.json and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300731,
+      "name": "Infusion of Neptulon (non-critical ally heal does not proc 300735)",
+      "kind": "metric_delta",
+      "variant": "non_crit_no_proc",
+      "label_suffix": "non_crit_no_proc",
+      "quote": "Critically healing an ally now increases your attack power by $300735s1%",
+      "trigger_spell": 502808,
+      "gate_spell": 300731,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 300735
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 300731 crit gate (rev_1789925442805380900.sql:7 HitMask 2 CRITICAL): Wilting Touch 34640 with effects 0 and 1 set to -100000 suppresses spell crit so Hand of the Earthmother 502808 heals ally non-critically and leaves aura 300735 absent (0) even after learning 300731. Reference search 2026-11-27: see crit_heal_ap."
+    },
+    {
+      "spell": 300731,
+      "name": "Infusion of Neptulon (aura stays active after 2 melee attacks)",
+      "kind": "metric_delta",
+      "variant": "after_2_attacks",
+      "label_suffix": "after_2_attacks",
+      "quote": "for your next 3 attacks.",
+      "learn": [
+        502808
+      ],
+      "trigger_spell": 706494,
+      "gate_spell": 300731,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "after_trigger_casts": [
+        {
+          "spell": 706494,
+          "target": "dummy",
+          "delay_ms": 1600
+        }
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "ally_casts": [
+          502808
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 706494,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "1 Rylak's Bite 706494 in control and 2 (trigger + 1 after_trigger_cast) in treatment -> cumulative 1 before, 3 after."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "attack_power",
+            "before_expected": 126,
+            "expected": 144,
+            "tolerance": 1.5,
+            "source": "After 2 melee attacks, 1 charge of 300735 remains so +15% AP (126 * 1.15 = 144.9) is still active."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 300735
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 12500,
+      "void_on_cast_failure": true,
+      "observe_source": "data/sql/updates/pending_db_world/rev_1789925442805380900.sql:8 sets spell_proc 300735 Charges 3, ProcFlags 20 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), SpellTypeMask 1, SpellPhaseMask 2, HitMask 3, Chance 100. ally_casts fires critical Hand of the Earthmother 502808 at damaged ally (2000 ms settle, granting 300735 in treatment only), then two Rylak's Bite 706494 casts (trigger + 1 after_trigger_cast spaced 1600 ms, 200 Rage each, total ~4.1 s << 12000 ms duration proven separately by 300731 duration) land on dummy: aura 300735 remains present (1) and AP stays +15% (126 -> 144.9). Paired with after_3_attacks proving the 3rd attack removes 300735. Reference search 2026-11-27: see crit_heal_ap."
+    },
+    {
+      "spell": 300731,
+      "name": "Infusion of Neptulon (aura consumed on 3rd melee attack before 12s duration)",
+      "kind": "metric_delta",
+      "variant": "after_3_attacks",
+      "label_suffix": "after_3_attacks",
+      "quote": "for your next 3 attacks.",
+      "learn": [
+        502808,
+        505157
+      ],
+      "trigger_spell": 706494,
+      "gate_spell": 300731,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "after_trigger_casts": [
+        {
+          "spell": 706494,
+          "target": "dummy",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 505157,
+          "target": "caster",
+          "delay_ms": 1600
+        }
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "ally_casts": [
+          502808
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 706494,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "1 Rylak's Bite 706494 in control and 2 (trigger + 1st after_trigger_cast) in treatment -> cumulative 1 before, 3 after."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 505157
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "3rd melee attack in treatment is Quake 505157 (DmgClass 2 melee, 0 Rage, 8 yd radius hitting dummy at 3 yd): 0 before, 1 after."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "attack_power",
+            "before_expected": 126,
+            "expected": 126,
+            "tolerance": 0.5,
+            "source": "After the 3rd melee attack consumes the final charge of 300735, AP returns to base 126."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 300735
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 12500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion to 300731 after_2_attacks: after critical Hand of the Earthmother 502808 (ally_casts, 2000 ms settle) grants 300735 (3 charges in rev_1789925442805380900.sql:8), three DmgClass 2 melee attacks (two Rylak's Bite 706494 charges + Quake 505157, 1600 ms apart, total ~5.7 s << 12000 ms duration proven separately by 300731 duration) land on dummy: aura 300735 is consumed (0) and AP returns to base 126. Reference search 2026-11-27: see crit_heal_ap."
+    },
+    {
+      "spell": 300731,
+      "name": "Infusion of Neptulon (300735 lasts 12000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $300735d.",
+      "trigger_spell": 502808,
+      "gate_spell": 300731,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 300735
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 11400,
+      "expiry_wait_ms": 1200,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11100,
+          11700
+        ],
+        "expired": [
+          12300,
+          12900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$300735d = 12000 ms (Spell.dbc 300735 DurationIndex 29 = 12000 ms in SpellDuration.dbc). Without attacks consuming charges, uncast control reads 0; after critical Hand of the Earthmother 502808 heal on ally, aura 300735 reads 1 at 11400 ms (game_time [11100, 11700], > 10800 = -10%), and 0 at 12600 ms (game_time [12300, 12900], < 13200 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see crit_heal_ap."
+    },
+    {
+      "spell": 300733,
+      "name": "Battleweaver (effective heal grants +2% melee haste per stack)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "Effective healing now increases your melee haste and damage by $300737s1% for $300737d,",
+      "trigger_spell": 502808,
+      "gate_spell": 300733,
+      "target": "caster",
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3300,
+      "expected": 3235.29,
+      "expected_ratio": 0.980392,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 5500,
+      "void_on_cast_failure": true,
+      "observe_source": "$300737s1 = 2 (Spell.dbc 300737 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 1 + DieSides 1 = +2%, DurationIndex 28 = 5000 ms, StackAmount 3; data/sql/updates/pending_db_world/rev_1789925443999802000.sql:7-12 spell_proc 300733 ProcFlags 278528, Chance 100, script aura_ascension_vitality_surge at AscensionPrimalistVitality.cpp:9-26 requiring heal->GetEffectiveHeal() > 0). Effective Hand of the Earthmother 502808 self-heal at 50% HP moves Grovekeeper War Maul (3300 ms) attack_time_ms from 3300 to 3300 / 1.02 = 3235.29 ms (expected_ratio 0.980392, tol 0.002 excludes 1.000, 0.9615, and 10% off +2%). Paired with overheal_no_proc. Reference search 2026-11-27: coa-history 300733 0 events (passive), 300737 9189 refreshes and 967 doses across 16 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300733,
+      "name": "Battleweaver (full-health overheal does not proc 300737)",
+      "kind": "metric_delta",
+      "variant": "overheal_no_proc",
+      "label_suffix": "overheal_no_proc",
+      "quote": "Effective healing now increases your melee haste and damage by $300737s1% for $300737d,",
+      "trigger_spell": 502808,
+      "gate_spell": 300733,
+      "target": "caster",
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 300737
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 300733 effective-healing predicate (AscensionPrimalistVitality.cpp:19 heal->GetEffectiveHeal() > 0): Hand of the Earthmother 502808 at full caster HP (0 effective heal) leaves aura 300737 absent (0) even after learning 300733. Reference search 2026-11-27: see melee_haste."
+    },
+    {
+      "spell": 300733,
+      "name": "Battleweaver (300737 lasts 5000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Effective healing now increases your melee haste and damage by $300737s1% for $300737d,",
+      "trigger_spell": 502808,
+      "gate_spell": 300733,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 300737
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4700,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4550,
+          4900
+        ],
+        "expired": [
+          5100,
+          5450
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$300737d = 5000 ms (Spell.dbc 300737 DurationIndex 28 = 5000 ms in SpellDuration.dbc). Uncast control reads 0; after effective Hand of the Earthmother 502808 self-heal at 50% HP, aura 300737 reads 1 at 4700 ms (game_time [4550, 4900], > 4500 = -10%) and 0 at 5300 ms (game_time [5100, 5450], < 5500 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see melee_haste."
+    },
+    {
+      "spell": 300733,
+      "name": "Battleweaver (damage +2% per stack = +6% at 3 earned stacks)",
+      "kind": "metric_delta",
+      "variant": "damage_3stacks",
+      "label_suffix": "damage_3stacks",
+      "quote": "Effective healing now increases your melee haste and damage by $300737s1% for $300737d,",
+      "setup_casts": [
+        502808,
+        502808,
+        502808
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "trigger_spell": 681424,
+      "gate_spell": 300733,
+      "target": "dummy",
+      "caster_health_pct": 20,
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 300737
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "3 effective Hand of the Earthmother 502808 self-heals at 20% of 10000 HP earn exactly 3 real stacks of 300737 (+6% damage)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681424,
+        "target": "dummy"
+      },
+      "before_expected": 100,
+      "expected": 206,
+      "expected_ratio": 2.06,
+      "tolerance": 0.005,
+      "wait_ms": 1000,
+      "expire_ms": 5500,
+      "void_on_cast_failure": true,
+      "observe_source": "300737 Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 all schools, BasePoints 1 + DieSides 1 = +2% per stack (+6% at 3 stacks; Spell.dbc). Three real effective Hand of the Earthmother 502808 self-heals (at 20% of 10000 HP, 1600 ms apart) earn 3 stacks of 300737 in treatment (0 in control), then Mountain Hammer R6 681424 (die_sides 1 zero roll variance, NO_ATTACK_MISS, crits suppressed by 34640 -100000) hits dummy once in each phase. Because spell_damage_total is cumulative across phases, before = D and after = D + 1.06*D = 2.06*D (expected_ratio 2.06, tol 0.005 excludes 2.00 no-bonus, 2.02 one-stack, and 2.12 double-bonus). Reference search 2026-11-27: see melee_haste."
+    },
+    {
+      "spell": 300733,
+      "name": "Battleweaver (stacks cap at 3)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $300737u times.",
+      "setup_casts": [
+        502808,
+        502808,
+        502808
+      ],
+      "setup_wait_ms": 1600,
+      "trigger_spell": 502808,
+      "gate_spell": 300733,
+      "target": "caster",
+      "caster_health_pct": 20,
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 300737
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 5500,
+      "void_on_cast_failure": true,
+      "observe_source": "$300737u = 3 (Spell.dbc 300737 StackAmount 3). Four effective Hand of the Earthmother 502808 self-heals at 20% of 10000 HP (1600 ms apart, each refreshing the 5000 ms duration) read 0 stacks before learning 300733 and cap at exactly 3 stacks after learning 300733 (not 4). Reference search 2026-11-27: see melee_haste."
+    },
+    {
+      "spell": 300738,
+      "name": "Earthmother's Empowerment (Hand of the Earthmother grants +15% dodge to ally)",
+      "kind": "metric_delta",
+      "variant": "ally_dodge",
+      "label_suffix": "ally_dodge",
+      "quote": "Hand of the Earthmother now increases the target's dodge chance by $300739s2% for $300739d.",
+      "trigger_spell": 502808,
+      "gate_spell": 300738,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "metric": "dodge_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 15,
+      "expected_gain": 15,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 5500,
+      "void_on_cast_failure": true,
+      "observe_source": "$300739s2 = 15 (Spell.dbc 300739 Effect[1] aura 49 SPELL_AURA_MOD_DODGE_PERCENT, BasePoints 14 + DieSides 1 = +15%, TargetA 21 TARGET_UNIT_TARGET_ALLY, DurationIndex 28 = 5000 ms; data/sql/updates/pending_db_world/rev_1789925445165847400.sql:7 spell_proc 300738 SpellFamilyName 37, Mask1 8 Hand of the Earthmother 502808, ProcFlags 16384, SpellTypeMask 2, SpellPhaseMask 2, HitMask 3, Chance 100). Casting 502808 at grouped ally increases ally's live dodge_chance by +15.0 percentage points after real learn of 300738 (tol 0.05 excludes 0 and +30). Reference search 2026-11-27: coa-history 300738 0 events (passive), 300739 9 applies / 9 removals across 3 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300738,
+      "name": "Earthmother's Empowerment (300739 lasts 5000 ms on ally)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Hand of the Earthmother now increases the target's dodge chance by $300739s2% for $300739d.",
+      "trigger_spell": 502808,
+      "gate_spell": 300738,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 300739
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4700,
+      "expiry_wait_ms": 600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4550,
+          4900
+        ],
+        "expired": [
+          5100,
+          5450
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$300739d = 5000 ms (Spell.dbc 300739 DurationIndex 28 = 5000 ms in SpellDuration.dbc). Uncast control reads aura 300739 absent (0) on ally; after casting Hand of the Earthmother 502808 at ally, aura 300739 reads 1 at 4700 ms (game_time [4550, 4900], > 4500 = -10%) and 0 at 5300 ms (game_time [5100, 5450], < 5500 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see ally_dodge."
+    },
+    {
+      "spell": 300742,
+      "name": "Nature's Fury (triggered 300743 deals normalized Weapon Damage)",
+      "kind": "metric_delta",
+      "variant": "weapon_damage",
+      "label_suffix": "weapon_damage",
+      "quote": "Auto attacks now have a $h% chance to deal Weapon Damage",
+      "trigger_spell": 300743,
+      "gate_spell": 300742,
+      "attack_swings": 30,
+      "forced_roll": 300742,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 300743,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_total",
+        "fields": {
+          "hand": 0
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "tolerance": 0.12,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300743 Effect[1] is 121 SPELL_EFFECT_NORMALIZED_WEAPON_DMG (BasePoints 0 + DieSides 1 = +1 flat, DmgClass 2 MELEE, SchoolMask 1 Physical; Spell.dbc). With Grovekeeper War Maul 2533 (84.53-119.41, 3300 ms actual == 3.3 normalized speed, AP 126), normalized Weapon Damage equals 1.0x melee auto-attack damage (+1 flat) under identical armor mitigation. Forced roll (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 300742; rate proved separately by 300742 proc_rate) over 30 non-crit swing intervals (permanent 64481 -1000% melee crit) yields ratio spell_damage_total(300743) / melee_damage_total(hand 0) = 0 in control and ~1.00 in treatment (tol 0.12 excludes 0, 0.5x, and 1.5x while absorbing weapon-roll variance and at most 1 boundary swing). Reference search 2026-11-27: coa-history 300743 2518 SPELL_DAMAGE events across 27 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 300742,
+      "name": "Nature's Fury (triggered 300743 restores 5% maximum mana per proc)",
+      "kind": "metric_delta",
+      "variant": "mana_restore",
+      "label_suffix": "mana_restore",
+      "quote": "and restore $300743s1% of your maximum mana.",
+      "trigger_spell": 300743,
+      "gate_spell": 300742,
+      "attack_swings": 1,
+      "forced_roll": 300742,
+      "target": "dummy",
+      "disable_regeneration": true,
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 300743,
+              "power": 0
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "One 3300 ms War Maul attack_swings interval lands 1 auto attack so forced_roll 300742 fires 300743 exactly once."
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 300743,
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.05,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$300743s1 = 5 (Spell.dbc 300743 Effect[0] 137 SPELL_EFFECT_ENERGIZE_PCT, MiscValue 0 Mana, BasePoints 4 + DieSides 1 = 5% of maximum mana). With mana held at 0 (disable_regeneration true) and forced_roll 300742 (rate proved separately by 300742 proc_rate), 1 swing interval lands 1 auto attack (verified by spell_energize_count == 1 arm): spell_energize_total(300743, power 0) / max_power(0) reads 0 in control and floor(2489 * 0.05) / 2489 = 124 / 2489 = 0.049819 in treatment (expected 0.05, tol 0.001 excludes 0.045 and 0.055, i.e. 10% off 5%). Reference search 2026-11-27: coa-history 300743 2522 SPELL_ENERGIZE events across 27 logs; see weapon_damage."
+    },
+    {
+      "spell": 503718,
+      "name": "Infused With Power (+5% party and raid crit chance on raid subgroup 2 ally5)",
+      "kind": "metric_delta",
+      "variant": "raid_crit",
+      "label_suffix": "raid_crit",
+      "quote": "apply Infused With Power.@s:503719:0@",
+      "trigger_spell": 502808,
+      "gate_spell": 503718,
+      "forced_roll": 503718,
+      "target": "ally",
+      "measure_actor": "ally5",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 5,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "reach_source": "503719 Effect[0] is 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID (TargetA 1, RadiusIndex 12 = 100 yd, Spell.dbc), reaching raid subgroup 2 (ally5)",
+        "arms": [
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 503719
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "reach_source": "503719 Effect[0] is 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID (RadiusIndex 12 = 100 yd, Spell.dbc)",
+            "source": "503719 raid area aura absent on ally5 before learn and present after effective Hand of the Earthmother heal."
+          }
+        ]
+      },
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 5 on embedded 503719 (Spell.dbc 503719 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 4 + DieSides 1 = +5%, RadiusIndex 12 = 100 yd, DurationIndex 1 = 10000 ms; rev_1789930940500339900.sql:7-10). Forced roll on 503718 (rate proved separately by 503718 proc_rate); effective Hand of the Earthmother 502808 heal on grouped ally grants 503719 to raid subgroup 2 ally5 (aura 0 -> 1) and raises ally5 melee_crit_chance_refreshed by +5.00 (tol 0.01 excludes 0 and +10). Reference search 2026-11-27: coa-history 503719 10908 refreshes / 7049 removals across 9-11 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503718,
+      "name": "Infused With Power (ungrouped outsider at 5 yd gets no 503719 aura)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_crit",
+      "label_suffix": "outsider_no_crit",
+      "quote": "apply Infused With Power.@s:503719:0@",
+      "trigger_spell": 502808,
+      "gate_spell": 503718,
+      "forced_roll": 503718,
+      "target": "caster",
+      "measure_actor": "ally",
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 503719
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 503719 raid reach (SpellAuras.cpp:2934-2939): effective Hand of the Earthmother 502808 self-heal at 50% HP under forced_roll 503718 does not apply 503719 to an ungrouped outsider at dy=5 yd (0 in both phases). Reference search 2026-11-27: see raid_crit."
+    },
+    {
+      "spell": 503718,
+      "name": "Infused With Power (503719 lasts 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "apply Infused With Power.@s:503719:0@",
+      "trigger_spell": 502808,
+      "gate_spell": 503718,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "forced_roll": 503718,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 503719
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9200,
+          9800
+        ],
+        "expired": [
+          10200,
+          10800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 10000 ms on embedded 503719 (Spell.dbc 503719 DurationIndex 1 = 10000 ms in SpellDuration.dbc). Under forced_roll 503718, uncast control reads 0; after effective Hand of the Earthmother 502808 heal on grouped ally, aura 503719 reads 1 at 9500 ms (game_time [9200, 9800], > 9000 = -10%), and 0 at 10500 ms (game_time [10200, 10800], < 11000 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see raid_crit."
+    },
+    {
+      "spell": 503718,
+      "name": "Infused With Power (does not stack with Chilling Presence 300958)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "apply Infused With Power.@s:503719:0@",
+      "trigger_spell": 502808,
+      "gate_spell": 503718,
+      "forced_roll": 503718,
+      "learn": [
+        300958
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 503719
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Proves 503719 actually applied to ally in treatment."
+          }
+        ]
+      },
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 3,
+      "expected": 5,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "503719 (+5% raid crit, aura 290) and Chilling Presence 300958 (+3% raid crit, aura 290) are both in spell_group 2000181 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; rev_1789930940500339900.sql:11-12, rev_20260908_05_guardian_completion.sql:319,331; SpellMgr.cpp:2206). With 300958 learned up front, grouped ally starts at base+3 (>= 3); after learning 503718 and proccing 503719 (aura 0 -> 1 arm), non-stacking expects max(3, 5) = base+5 (expected_gain +2.00 +-0.01; stacking would give +5.00). Reference search 2026-11-27: see raid_crit."
+    },
+    {
+      "spell": 504196,
+      "name": "Elemental Cascade (non-critical Wildclaw does not unleash 570051)",
+      "kind": "metric_delta",
+      "variant": "non_crit_control",
+      "label_suffix": "non_crit_control",
+      "quote": "Critical strikes with Wildclaw now unleash an Elemental Cascade.",
+      "trigger_spell": 520566,
+      "gate_spell": 504196,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Proves Wildclaw 520566 landed a non-critical hit in both phases."
+          }
+        ]
+      },
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 570051
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Negative control for 504196 crit gate (data/sql/updates/pending_db_world/rev_1789930940502875700.sql:7 HitMask 2 CRITICAL): Wilting Touch 34640 (-100000 crit) makes Wildclaw 520566 land non-critically (spell_damage_count 1 -> 2; void_on_cast_failure omitted because 520566 Effect[1] triggers off-hand 504240 SPELL_FAILED_DONT_REPORT under 2H War Maul), leaving Elemental Cascade 570051 cast count at 0 in both phases. Paired with 504196 trigger_count (forced melee crit). Reference search 2026-11-27: coa-history 570051 5178 SPELL_HEAL events (0 crits) across 19 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504196,
+      "name": "Elemental Cascade (12 yd radius around caster)",
+      "kind": "metric_delta",
+      "variant": "radius_12yd",
+      "label_suffix": "radius_12yd",
+      "quote": "unleash an Elemental Cascade.@s:570051:0@",
+      "trigger_spell": 520566,
+      "gate_spell": 504196,
+      "force_crit": "melee",
+      "target": "dummy",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 11.5,
+            "expected": 11.5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "Inside grouped ally positioned at 11.5 yd along x (dz 0, within 12 yd of caster)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 14.5,
+            "expected": 14.5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "Outside grouped ally2 positioned at 14.5 yd along x (dz 0, beyond 12 yd around caster)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Human player combat reach 1.5 yd (Unit::GetCombatReach)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Human player combat reach 1.5 yd (Unit::GetCombatReach)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 570051,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Tooltip states 'in a 12 yd radius around you'; grouped ally2 at 14.5 yd from caster (Spell.cpp:9475-9490 uses exact 12.0 yd without combat reach for player targets) must receive 0 Elemental Cascade 570051 heals."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 11.5,
+        "ally2": 14.5
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 570051,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$a1 = 12 yd 'around you' on embedded 570051 (Spell.dbc 570051 Effect[0] 10 SPELL_EFFECT_HEAL, TargetA 22 TARGET_SRC_CASTER, TargetB 31 TARGET_UNIT_DEST_AREA_ALLY, RadiusIndex 32 = 12.0 yd; flat ground dz 0; Spell.cpp:9475-9490 uses exact 12.0 yd without combat reach for player targets). On critical Wildclaw 520566 (void_on_cast_failure omitted for 2H off-hand 504240), grouped ally at 11.5 yd from caster expects 1 heal while grouped ally2 at 14.5 yd from caster expects 0 heals. Note: TargetB 31 (TARGET_REFERENCE_TYPE_DEST, SpellInfo.cpp:248) causes InitExplicitTargets (Spell.cpp:788-799) to copy proc target dummy (x=3, SpellAuraEffects.cpp:7261-7267) into DstPos, centering SelectImplicitAreaTargets (Spell.cpp:1380-1381) on dummy instead of caster so ally2 at 14.5 yd from caster (11.5 yd from dummy) is erroneously healed. Reference search 2026-11-27: see non_crit_control."
+    },
+    {
+      "spell": 504196,
+      "name": "Elemental Cascade (base heal formula at base AP 126, SP 0)",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "unleash an Elemental Cascade.@s:570051:0@",
+      "trigger_spell": 520566,
+      "gate_spell": 504196,
+      "force_crit": "melee",
+      "target": "dummy",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          100000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 570051,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 61,
+      "after_at_least": 59,
+      "after_at_most": 63,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "570051 Effect[0] 10 SPELL_EFFECT_HEAL (BasePoints 31, DieSides 3, RealPointsPerLevel 0.5, BaseLevel 29, SpellLevel 29, MaxLevel 0, AttributesEx2 0x40000000 SPELL_ATTR2_CANT_CRIT; Spell.dbc) + spell_bonus_data 570051 (direct_bonus 0.1, ap_bonus 0.1; rev_1789930940502875700.sql:8-10). At level 60, m1 = 31 + int(31 * 0.5) + (1..3) = 47..49; with base AP 126 and SP 0: (47..49) + 12.6 = 59.6..61.6 (expected in [59, 63], excluding 0 and double; void_on_cast_failure omitted for 2H off-hand 504240). Paired with heal_ap (+20000 AP) and heal_sp (+20000 SP). Reference search 2026-11-27: see non_crit_control."
+    },
+    {
+      "spell": 504196,
+      "name": "Elemental Cascade (AP scaling arm at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "heal_ap",
+      "label_suffix": "heal_ap",
+      "quote": "unleash an Elemental Cascade.@s:570051:0@",
+      "trigger_spell": 520566,
+      "gate_spell": 504196,
+      "force_crit": "melee",
+      "target": "dummy",
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          100000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 570051,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2061,
+      "after_at_least": 2058,
+      "after_at_most": 2064,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AP coefficient arm for 570051 (spell_bonus_data ap_bonus = 0.1, rev_1789930940502875700.sql:10; SPELL_ATTR2_CANT_CRIT; void_on_cast_failure omitted for 2H off-hand 504240): at AP = 126 + 20000 = 20126, SP = 0, expected heal = (47..49) + 2012.6 = 2059.6..2061.6 (bounds [2058, 2064] exclude base 60, 0.05*AP, and 0.20*AP). Reference search 2026-11-27: see non_crit_control."
+    },
+    {
+      "spell": 504196,
+      "name": "Elemental Cascade (healing power scaling arm at +20000 SP)",
+      "kind": "metric_delta",
+      "variant": "heal_sp",
+      "label_suffix": "heal_sp",
+      "quote": "unleash an Elemental Cascade.@s:570051:0@",
+      "trigger_spell": 520566,
+      "gate_spell": 504196,
+      "force_crit": "melee",
+      "target": "dummy",
+      "cast_power": 1000,
+      "player_spell_power": 20000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "healing_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 20000,
+            "expected": 20000,
+            "tolerance": 1,
+            "precondition": true,
+            "source": "Verifies player_spell_power 20000 fixture sets caster Nature healing_power to 20000."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 570051,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 2061,
+      "after_at_least": 2058,
+      "after_at_most": 2064,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Healing-power coefficient arm for 570051 (spell_bonus_data direct_bonus = 0.1, rev_1789930940502875700.sql:10; SPELL_ATTR2_CANT_CRIT; precondition arm verifies healing_power school 3 == 20000; void_on_cast_failure omitted for 2H off-hand 504240): at AP = 126, SP = 20000, expected heal = (47..49) + 12.6 + 2000 = 2059.6..2061.6 (bounds [2058, 2064] exclude base 60, 0.05*SP, and 0.20*SP). Reference search 2026-11-27: see non_crit_control."
+    },
+    {
+      "spell": 504198,
+      "name": "Protector of the Grove (direct damage cuts Bearskin 800094 cooldown by 1 sec)",
+      "kind": "cost_gate",
+      "variant": "cd_bearskin",
+      "label_suffix": "cd_bearskin",
+      "quote": "Dealing direct damage now reduces the cooldown of Bearskin, Primal Convergence, and Boulder Dash by $/1000;504199S1 sec.",
+      "gated_spell": 800094,
+      "target": "caster",
+      "resource": "cooldown",
+      "reduction": 1000,
+      "margin_ms": 80,
+      "cast_power": 2000,
+      "after_casts": [
+        [
+          681424,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "observe_source": "$/1000;504199S1 = 1 sec (1000 ms; Spell.dbc 504199 Effect[0] BasePoints -1001 + DieSides 1 = -1000 ms; AscensionPrimalistGuidance.cpp:40-88 aura_ascension_primalist_direct_damage + spell_ascension_protector_of_the_grove applying EFFECT_0 -1000 ms to BoulderDash 500692, PrimalConvergence 800181, Bearskin 800094; rev_1789898498446307500.sql:7-15). Bearskin 800094 (300000 ms cooldown, 25+24% mana, cast_power 2000 within 2489 max mana) is primed, Mountain Hammer 681424 (single direct damage hit, NO_ATTACK_MISS) hits dummy 2000 ms later: margin_ms 80 excludes 10% off 1000 ms on both sides (920 ms vs 1080 ms). Reference search 2026-11-27: coa-history 504198/504199 0 events in 186 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504198,
+      "name": "Protector of the Grove (direct damage cuts Primal Convergence 800181 cooldown by 1 sec)",
+      "kind": "cost_gate",
+      "variant": "cd_primal_convergence",
+      "label_suffix": "cd_primal_convergence",
+      "quote": "Dealing direct damage now reduces the cooldown of Bearskin, Primal Convergence, and Boulder Dash by $/1000;504199S1 sec.",
+      "gated_spell": 800181,
+      "target": "caster",
+      "resource": "cooldown",
+      "reduction": 1000,
+      "margin_ms": 80,
+      "cast_power": 2000,
+      "after_casts": [
+        [
+          681424,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "observe_source": "Primal Convergence 800181 (180000 ms cooldown, 33% base mana, cast_power 2000 within 2489 max mana) primed, Mountain Hammer 681424 direct hit at 2000 ms cuts remaining cooldown by 1000 ms (AscensionPrimalistGuidance.cpp:76-81 uses EFFECT_0 -1000 ms for all three effects; margin_ms 80 excludes 10% off on both sides). Reference search 2026-11-27: see cd_bearskin."
+    },
+    {
+      "spell": 504198,
+      "name": "Protector of the Grove (direct damage cuts Boulder Dash 500692 cooldown by 1 sec)",
+      "kind": "cost_gate",
+      "variant": "cd_boulder_dash",
+      "label_suffix": "cd_boulder_dash",
+      "quote": "Dealing direct damage now reduces the cooldown of Bearskin, Primal Convergence, and Boulder Dash by $/1000;504199S1 sec.",
+      "gated_spell": 500692,
+      "target": "caster",
+      "resource": "cooldown",
+      "reduction": 1000,
+      "margin_ms": 80,
+      "cast_power": 2000,
+      "dummy_distance": 20,
+      "arm_wait_ms": 11000,
+      "after_casts": [
+        [
+          681424,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 11000,
+      "observe_source": "Boulder Dash 500692 (180000 ms cooldown, 35% base mana, cast_power 2000 within 2489 max mana; encases/pacifies caster for 10000 ms while pulsing 500693 in a 4 yd radius) is primed with dummy placed at dummy_distance 20 yd (outside 500693's 4 yd pulse so priming causes 0 spurious procs, within Mountain Hammer 681424's 30 yd range); arm_wait_ms 11000 lets the previous arm's 10 s Boulder Dash pacify aura expire before priming the next arm, and after_wait_ms 11000 waits 1 s past Boulder Dash's 10 s pacify aura so Mountain Hammer 681424 lands 1 direct hit and cuts remaining cooldown by 1000 ms (AscensionPrimalistGuidance.cpp:76-81; margin_ms 80 excludes 10% off on both sides). Reference search 2026-11-27: see cd_bearskin."
+    },
+    {
+      "spell": 504214,
+      "name": "Vitality Surge (+5% party and raid spell haste on raid subgroup 2 ally5)",
+      "kind": "metric_delta",
+      "variant": "raid_spell_haste",
+      "label_suffix": "raid_spell_haste",
+      "quote": "and raid members by $504215s1% for $504215d.",
+      "trigger_spell": 502808,
+      "gate_spell": 504214,
+      "forced_roll": 504214,
+      "target": "ally",
+      "measure_actor": "ally5",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 5,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "reach_source": "504215 Effect[0] is 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID (TargetA 1, RadiusIndex 12 = 100 yd, Spell.dbc), reaching raid subgroup 2 (ally5)",
+        "arms": [
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 504215
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "reach_source": "504215 Effect[0] is 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID (RadiusIndex 12 = 100 yd, Spell.dbc)",
+            "source": "504215 raid area aura absent on ally5 before learn and present after effective Hand of the Earthmother heal."
+          }
+        ]
+      },
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.952381,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 20500,
+      "void_on_cast_failure": true,
+      "observe_source": "$504215s1 = 5 (Spell.dbc 504215 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 4 + DieSides 1 = +5%, RadiusIndex 12 = 100 yd, DurationIndex 18 = 20000 ms; rev_1789913117613402800.sql:7-11). Forced roll on 504214 (rate proved separately by 504214 proc_rate); effective Hand of the Earthmother 502808 heal on grouped ally moves raid subgroup 2 ally5 cast_speed_multiplier from 1.0 to 1 / 1.05 = 0.952381 (tol 0.0005 excludes 1.0 and 1/1.10 = 0.909091). Reference search 2026-11-27: coa-history 504215 96402 refreshes and 13313 applies across 10-12 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504214,
+      "name": "Vitality Surge (+5% party and raid melee/ranged haste on raid subgroup 2 ally5)",
+      "kind": "metric_delta",
+      "variant": "raid_melee_haste",
+      "label_suffix": "raid_melee_haste",
+      "quote": "and raid members by $504215s1% for $504215d.",
+      "trigger_spell": 502808,
+      "gate_spell": 504214,
+      "forced_roll": 504214,
+      "target": "ally",
+      "measure_actor": "ally5",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 5,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "reach_source": "504215 Effect[1] is 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID (TargetA 1, RadiusIndex 12 = 100 yd, Spell.dbc), reaching raid subgroup 2 (ally5)",
+        "arms": [
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 2
+            },
+            "before_expected": 2000,
+            "expected": 1904.76,
+            "tolerance": 2,
+            "reach_source": "504215 Effect[1] is 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 192 MOD_MELEE_RANGED_HASTE (RadiusIndex 12 = 100 yd, Spell.dbc)",
+            "source": "504215 Effect[1] aura 192 also reduces ranged attack_time_ms (hand 2) on ally5 by 5% (2000 -> 2000 / 1.05 = 1904.76 ms)."
+          }
+        ]
+      },
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2200,
+      "expected": 2095.24,
+      "expected_ratio": 0.952381,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 20500,
+      "void_on_cast_failure": true,
+      "observe_source": "504215 Effect[1] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 4 + DieSides 1 = +5%, RadiusIndex 12 = 100 yd (Spell.dbc). On raid subgroup 2 ally5 (base main-hand 2200 ms, base ranged 2000 ms), effective Hand of the Earthmother 502808 heal under forced_roll 504214 moves main-hand attack_time_ms 2200 -> 2095.24 ms (ratio 0.952381, tol 0.002 excludes 1.00 and 0.909) and ranged attack_time_ms (hand 2) 2000 -> 1904.76 ms. Reference search 2026-11-27: see raid_spell_haste."
+    },
+    {
+      "spell": 504214,
+      "name": "Vitality Surge (ungrouped outsider at 5 yd gets no 504215 aura)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_haste",
+      "label_suffix": "outsider_no_haste",
+      "quote": "and raid members by $504215s1% for $504215d.",
+      "trigger_spell": 502808,
+      "gate_spell": 504214,
+      "forced_roll": 504214,
+      "target": "caster",
+      "measure_actor": "ally",
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504215
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 20500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 504215 raid reach (SpellAuras.cpp:2934-2939): effective Hand of the Earthmother 502808 self-heal at 50% HP under forced_roll 504214 does not apply 504215 to an ungrouped outsider at dy=5 yd (0 in both phases). Reference search 2026-11-27: see raid_spell_haste."
+    },
+    {
+      "spell": 504214,
+      "name": "Vitality Surge (504215 lasts 20000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and raid members by $504215s1% for $504215d.",
+      "trigger_spell": 502808,
+      "gate_spell": 504214,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "forced_roll": 504214,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504215
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18800,
+          19600
+        ],
+        "expired": [
+          20400,
+          21200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$504215d = 20000 ms (Spell.dbc 504215 DurationIndex 18 = 20000 ms in SpellDuration.dbc). Under forced_roll 504214, uncast control reads 0; after effective Hand of the Earthmother 502808 heal on grouped ally, aura 504215 reads 1 at 19200 ms (game_time [18800, 19600], > 18000 = -10%), and 0 at 20800 ms (game_time [20400, 21200], < 22000 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see raid_spell_haste."
+    },
+    {
+      "spell": 504214,
+      "name": "Vitality Surge (does not stack with Elune's Blessing 300876)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 502808,
+      "gate_spell": 504214,
+      "forced_roll": 504214,
+      "learn": [
+        300876
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 504215
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Proves 504215 actually triggered in treatment so non-stacking cannot pass silently."
+          }
+        ]
+      },
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 20500,
+      "void_on_cast_failure": true,
+      "observe_source": "504215 (+5% raid melee/spell haste) and Elune's Blessing 300876 (+10% raid melee/ranged haste, aura 192) are both in spell_group 2000182 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; rev_1789913117613402800.sql:14-15, rev_20260908_05_guardian_completion.sql:340,364; SpellMgr.cpp:2207). On grouped ally (base main-hand 2200 ms), 300876 alone gives 2200 / 1.10 = 2000 ms; after learning 504214 and proccing 504215 (spell_cast_count 0 -> 1 arm), stronger +10% keeps attack_time_ms at 2000 ms (tol 2 excludes stacked 2200 / (1.10*1.05) = 1904.76 ms). Reference search 2026-11-27: see raid_spell_haste."
+    },
+    {
+      "spell": 706216,
+      "name": "Primal Power (Seismic Wave cuts next Hand of the Earthmother Rage cost by 50% for 8 sec)",
+      "kind": "cost_gate",
+      "variant": "rage_cost",
+      "label_suffix": "rage_cost",
+      "quote": "Casting Seismic Wave now causes your next Hand of the Earthmother within $805463d to cost $805463s1% less Rage.",
+      "gated_spell": 502808,
+      "target": "caster",
+      "resource": "power",
+      "reduction": 175,
+      "setup_casts": [
+        [
+          572878,
+          "caster"
+        ]
+      ],
+      "next_arm": true,
+      "aura_duration_ms": 8000,
+      "duration_margin_ms": 300,
+      "observe_source": "$805463s1 = 50, $805463d = 8000 ms (Spell.dbc 805463 DurationIndex 31 = 8000 ms, Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 SPELLMOD_COST BasePoints -51 + DieSides 1 = -50%; data/sql/updates/pending_db_world/rev_1789877433952008500.sql:7-8 spell_proc 706216 Mask1 256 Seismic Wave 572878 CAST phase Chance 100, 805463 Mask1 8 Hand of the Earthmother 502808 Charges 1). Hand of the Earthmother 502808 base cost is 350 internal Rage (35 displayed Rage); -50% reduces it by 175 to 175. Arms prove without (refused at 175), with (casts at 175), next (second cast refused, single charge consumed), beyond (refused at 174), held (casts at 7700 ms > 7200 = -10%), and expired (refused at 8300 ms < 8800 = +10%). Reference search 2026-11-27: coa-history 706216 0 events (passive), 805463 475 refreshes and 359 applies across 9-10 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804705,
+      "name": "Ring of Life (grouped ally within 40 yd receives +6% healing)",
+      "kind": "hit_ratio",
+      "variant": "ally_healing",
+      "label_suffix": "ally_healing",
+      "quote": "Allies within $a1 yds receive $s1% increased healing.",
+      "expected": 1.06,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "observe_spell": 502808,
+      "learn": [
+        502808
+      ],
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "control": {},
+      "treatment": {
+        "learn": [
+          804705
+        ]
+      },
+      "trials": 40,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 1000,
+      "ally_distance": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "$s1 = 6, $a1 = 40 yd (Spell.dbc 804705 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints 5 + DieSides 1 = +6%, RadiusIndex 23 = 40.0 yd). Hand of the Earthmother 502808 heals on grouped ally at 5 yd (held at 50% HP, SP 20000) measure mean ratio 1.06 (+6%, G-19 band +4% to +8%, excludes 0% and +12%). Reference search 2026-11-27: coa-history 804705 0 events in 186 logs (passive); bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804705,
+      "name": "Ring of Life (40 yd radius bracket on grouped allies)",
+      "kind": "metric_delta",
+      "variant": "radius_40yd",
+      "label_suffix": "radius_40yd",
+      "quote": "Allies within $a1 yds receive $s1% increased healing.",
+      "trigger_spell": 60235,
+      "gate_spell": 804705,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 39.5,
+            "expected": 39.5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "Inside grouped ally positioned at 39.5 yd along x (dz 0)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 44.0,
+            "expected": 44.0,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "Outside grouped ally2 positioned at 44.0 yd along x (dz 0, beyond 40 yd + two 1.5 yd player reaches = 43.0 yd)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Human player combat reach 1.5 yd (Unit::GetCombatReach)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Human player combat reach 1.5 yd (Unit::GetCombatReach)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 804705
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Grouped ally2 at 44.0 yd (outside 40 yd + 3.0 yd combined reach) does not receive aura 804705."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 39.5,
+        "ally2": 44.0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804705
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "$a1 = 40 yd (Spell.dbc 804705 Effect[0] RadiusIndex 23 = 40.0 yd; SpellAuras.cpp:2934-2939 AnyGroupedUnitInObjectRangeCheck -> IsWithinDistInMap adds both player object sizes; flat ground dz 0). Grouped ally at 39.5 yd receives 804705 (0 -> 1) while grouped ally2 at 44.0 yd stays at 0. Paired with ally_healing and outsider_no_aura. Reference search 2026-11-27: see ally_healing."
+    },
+    {
+      "spell": 804705,
+      "name": "Ring of Life (ungrouped outsider at 5 yd gets no 804705 aura)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_aura",
+      "label_suffix": "outsider_no_aura",
+      "quote": "Allies within $a1 yds receive $s1% increased healing.",
+      "trigger_spell": 60235,
+      "gate_spell": 804705,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804705
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "Negative control for 804705 raid aura (SpellAuras.cpp:2934-2939): ungrouped ally at dy=5 yd does not receive 804705 (0 in both phases). Reference search 2026-11-27: see ally_healing."
+    },
+    {
+      "spell": 804705,
+      "name": "Ring of Life (does not stack with Tree of Life 34123)",
+      "kind": "hit_ratio",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.0,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "observe_spell": 502808,
+      "learn": [
+        502808
+      ],
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "control": {
+        "auras": [
+          [
+            34123,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            34123,
+            1
+          ]
+        ],
+        "learn": [
+          804705
+        ]
+      },
+      "trials": 40,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 1000,
+      "ally_distance": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "Two aura 118 SPELL_AURA_MOD_HEALING_PCT raid auras reach grouped ally: Ring of Life 804705 (+6%) and Tree of Life 34123 (+6%, set on caster as harness fixture only). Unit::SpellHealingBonusTaken (Unit.cpp:10988-10995) applies GetMaxPositiveAuraModifier(SPELL_AURA_MOD_HEALING_PCT), so Hand of the Earthmother 502808 heals on ally with 804705 learned atop 34123 match 34123 alone: ratio 1.00 (excludes 1.06 stacked). Paired with partner_alone proving 34123 raises ally heals by +6% alone. Reference search 2026-11-27: see ally_healing."
+    },
+    {
+      "spell": 804705,
+      "name": "Ring of Life (control: Tree of Life 34123 alone raises ally healing +6%)",
+      "kind": "hit_ratio",
+      "variant": "partner_alone",
+      "label_suffix": "partner_alone",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.06,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "observe_spell": 502808,
+      "learn": [
+        502808
+      ],
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            34123,
+            1
+          ]
+        ]
+      },
+      "trials": 40,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 1000,
+      "ally_distance": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "Control for 804705 no_stack: Tree of Life 34123 alone (+6% aura 118 raid aura) raises Hand of the Earthmother 502808 heals on grouped ally by 6% (ratio 1.06), proving no_stack's 1.00 reading is the aura 118 max cap and not an inert partner. Reference search 2026-11-27: see ally_healing."
+    },
+    {
+      "spell": 804705,
+      "name": "Ring of Life (Magic damage taken -10%)",
+      "kind": "taken_hit",
+      "variant": "magic_damage_taken",
+      "label_suffix": "magic_damage_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "In addition, your Magic damage taken is reduced by $s2%.",
+      "strike_spell": 41394,
+      "striker_spell_hit": true,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            804705
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 804705,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            804705
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 804705,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s2 = 10 (Spell.dbc 804705 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126 Magic schools, BasePoints -11 + DieSides 1 = -10%). Light of the Naaru 41394 (1100 fixed Holy magic, striker_spell_hit true, fixture 33143 -1000% crit taken on both arms) strikes caster 10 times per arm: control without 804705 vs treatment with 804705 learned -> expected ratio 0.90 (-10%, G-19 band -12% to -8%, excludes 0% and -20%). Paired with physical_unchanged. Reference search 2026-11-27: see ally_healing."
+    },
+    {
+      "spell": 804705,
+      "name": "Ring of Life (Physical damage taken unchanged by Magic-only reduction)",
+      "kind": "taken_hit",
+      "variant": "physical_unchanged",
+      "label_suffix": "physical_unchanged",
+      "judge": "damage_ratio",
+      "expected": 1.0,
+      "quote": "In addition, your Magic damage taken is reduced by $s2%.",
+      "strike_spell": 42395,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 2200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            804705
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 804705,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            804705
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 804705,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "School-scope negative control for 804705 Effect[1] (MiscValue 126 Magic only, excludes Physical SchoolMask 1): Lacerating Slash 42395 (1735 fixed Physical bleed) reads ratio 1.00 with 804705 learned (excludes 0.90). Reference search 2026-11-27: see ally_healing."
+    },
+    {
+      "spell": 805443,
+      "name": "Grovekeeper's Presence (party/raid melee hit chance +1%)",
+      "kind": "party_stat_ratio",
+      "variant": "party_melee_hit",
+      "label_suffix": "party_melee_hit",
+      "raid": true,
+      "relation": "additive",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "expected": 1,
+      "metric": "melee_hit_chance",
+      "radius_reason": "805443 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + DieSides 1 = +1% ($s1), EffectRadiusIndex 12 (100 yd; no distance token in tooltip; Spell.dbc; StatSystem.cpp:1032,1038,1044). Grouped raid ally outside caster subgroup reads melee_hit_chance 1000 before (harness hit-rating override) and 1001 after real learn of 805443 (additive gain +1). Reference search 2026-11-27: coa-history 805443 0 events in 186 logs (passive); bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805443,
+      "name": "Grovekeeper's Presence (party/raid spell hit chance +1%)",
+      "kind": "party_stat_ratio",
+      "variant": "party_spell_hit",
+      "label_suffix": "party_spell_hit",
+      "raid": true,
+      "relation": "additive",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "expected": 1,
+      "metric": "spell_hit_chance",
+      "radius_reason": "805443 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 333 (+1% all hit; Spell.dbc; StatSystem.cpp:1044). Grouped raid ally outside caster subgroup reads spell_hit_chance 1250 before (harness hit-rating override) and 1251 after real learn of 805443 (additive gain +1). Reference search 2026-11-27: see party_melee_hit."
+    },
+    {
+      "spell": 805443,
+      "name": "Grovekeeper's Presence (self melee hit chance +1%)",
+      "kind": "metric_delta",
+      "variant": "self_melee_hit",
+      "label_suffix": "self_melee_hit",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "gate_spell": 805443,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 1000,
+      "expected": 1001,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "805443 Effect[0] 65 APPLY_AREA_AURA_RAID, aura 333 (+1% all hit; Spell.dbc; StatSystem.cpp:1032). Reads caster's live melee_hit_chance 1000 before (harness hit-rating override) and 1001 after real learn of 805443 (expected_gain +1.0, tol 0.01 excludes 0 and +2). Reference search 2026-11-27: see party_melee_hit."
+    },
+    {
+      "spell": 805443,
+      "name": "Grovekeeper's Presence (self spell hit chance +1%)",
+      "kind": "metric_delta",
+      "variant": "self_spell_hit",
+      "label_suffix": "self_spell_hit",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "gate_spell": 805443,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 1250,
+      "expected": 1251,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "805443 Effect[0] 65 APPLY_AREA_AURA_RAID, aura 333 (+1% all hit; Spell.dbc; StatSystem.cpp:1044). Reads caster's live spell_hit_chance 1250 before (harness hit-rating override) and 1251 after real learn of 805443 (expected_gain +1.0, tol 0.01 excludes 0 and +2). Reference search 2026-11-27: see party_melee_hit."
+    },
+    {
+      "spell": 805443,
+      "name": "Grovekeeper's Presence (ungrouped outsider at 5 yd gets no 805443 aura)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_hit",
+      "label_suffix": "outsider_no_hit",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "gate_spell": 805443,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805443
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "Negative control for 805443 raid reach (SpellAuras.cpp:2934-2939): ungrouped ally at dy=5 yd does not receive 805443 (0 in both phases). Reference search 2026-11-27: see party_melee_hit."
+    },
+    {
+      "spell": 805443,
+      "name": "Grovekeeper's Presence (group stack cap with Clear Skies 500069)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 500069,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.01,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql:365-377 spell_group 2000183 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; SpellMgr.cpp:2208 aura 333) groups 805443 (+1%, Effect[0] aura 333) with Clear Skies 500069 (+1%, Effect[0] aura 333). spell_hit_chance reads 1250 baseline (harness hit-rating override), 1251 after learning 805443 alone (+1.0), and 1251 after also learning 500069 (capped at +1.0, not 1252; relation additive, tol 0.01). 500069 is learned as fixture only. Reference search 2026-11-27: see party_melee_hit."
+    },
+    {
+      "spell": 805445,
+      "name": "Shaman Training (Wildclaw reduces enemy armor by 4% per stack)",
+      "kind": "metric_delta",
+      "variant": "armor_reduction",
+      "label_suffix": "armor_reduction",
+      "quote": "Damage dealt by Wildclaw now reduces the enemy's armor by $575848m1% for $575848d,",
+      "trigger_spell": 520566,
+      "gate_spell": 805445,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 480,
+      "expected_ratio": 0.96,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "observe_source": "$575848m1 = 4 (Spell.dbc 575848 Bioerosion Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT, MiscValue 1 Armor, BasePoints -5 + DieSides 1 = -4%, DurationIndex 18 = 20000 ms, StackAmount 5; data/sql/updates/pending_db_world/rev_20260917_71_primalist_shaman_training_proc.sql:6 spell_proc 805445 SpellFamilyName 37 Mask0 524288 Wildclaw 520566, ProcFlags 16, SpellTypeMask 1, SpellPhaseMask 2, Chance 0 -> DBC ProcChance 100). One Wildclaw 520566 hit on dummy (min_level_armor 528; void_on_cast_failure omitted because 520566 Effect[1] triggers off-hand 504240 SPELL_FAILED_DONT_REPORT under 2H War Maul) reduces dummy armor 528 -> 506 (int(528*0.96)=506, ratio 0.958333 vs expected 0.96, tol 0.002 excludes 1.00, 0.92, and 10% off -4%). Reference search 2026-11-27: coa-history 805445 0 events (passive), 575848 1303 refreshes and 322 doses across 10 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805445,
+      "name": "Shaman Training (Bioerosion 575848 lasts 20000 ms on dummy)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Damage dealt by Wildclaw now reduces the enemy's armor by $575848m1% for $575848d,",
+      "trigger_spell": 520566,
+      "gate_spell": 805445,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 575848
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18800,
+          19600
+        ],
+        "expired": [
+          20400,
+          21200
+        ]
+      },
+      "observe_source": "$575848d = 20000 ms (Spell.dbc 575848 DurationIndex 18 = 20000 ms in SpellDuration.dbc). Uncast control reads aura 575848 absent (0) on dummy; after Wildclaw 520566 cast (void_on_cast_failure omitted for 2H off-hand 504240), aura 575848 reads 1 at 19200 ms (game_time [18800, 19600], > 18000 = -10%) and 0 at 20800 ms (game_time [20400, 21200], < 22000 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see armor_reduction."
+    },
+    {
+      "spell": 805445,
+      "name": "Shaman Training (Bioerosion 575848 stacks cap at 5)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking up to $575848u times.",
+      "setup_casts": [
+        520566,
+        520566,
+        520566,
+        520566,
+        520566
+      ],
+      "setup_wait_ms": 1600,
+      "trigger_spell": 520566,
+      "gate_spell": 805445,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 575848
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "observe_source": "$575848u = 5 (Spell.dbc 575848 StackAmount 5). Six Wildclaw 520566 casts (1600 ms apart, total ~8.5 s << 20 s duration; void_on_cast_failure omitted for 2H off-hand 504240) read 0 stacks on dummy before learn and cap at exactly 5 stacks after real learn of 805445 (not 6). Reference search 2026-11-27: see armor_reduction."
+    },
+    {
+      "spell": 807334,
+      "name": "Flourishing Growth (40 yd radius bracket on grouped allies)",
+      "kind": "metric_delta",
+      "variant": "radius_40yd",
+      "label_suffix": "radius_40yd",
+      "quote": "Empower party and raid members within $a1 yds with verdant strength,",
+      "trigger_spell": 807334,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 39.5,
+            "expected": 39.5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "Inside grouped ally positioned at 39.5 yd along x (dz 0)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 46.5,
+            "expected": 46.5,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "Outside grouped ally2 positioned at 46.5 yd along x (dz 0, beyond 40 yd + 2.66 yd leeway + 3.0 yd reaches = 45.66 yd)."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Human player combat reach 1.5 yd (Unit::GetCombatReach)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "Human player combat reach 1.5 yd (Unit::GetCombatReach)."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807334
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Grouped ally2 at 46.5 yd receives no 807334 aura."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 39.5,
+        "ally2": 46.5
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807334
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$a1 = 40 yd (Spell.dbc 807334 Effect[0]/[1] TargetA 56 TARGET_UNIT_CASTER_AREA_RAID, RadiusIndex 23 = 40.0 yd; Spell.cpp:1396-1405 adds 2.66 yd player leeway + object reaches; flat ground dz 0). Uncast control reads 0; after real cast of 807334 (20% base mana, cast_power 2000), grouped ally at 39.5 yd reads 1 while grouped ally2 at 46.5 yd reads 0. Paired with outsider_no_buff and raid_ap/raid_sp (ally5). Reference search 2026-11-27: coa-history 807334 1933 applies and 1331 removals across 2 logs (base rank 805442 1067 applies / 745 removals); skill_line_ability.csv lists 807334 (SkillLineAbility 49282, skill 114); bindmysoul 805442 matches wording; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807334,
+      "name": "Flourishing Growth (ungrouped outsider at 5 yd gets no 807334 aura)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_buff",
+      "label_suffix": "outsider_no_buff",
+      "quote": "Empower party and raid members within $a1 yds with verdant strength,",
+      "trigger_spell": 807334,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807334
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative control for 807334 TargetA 56 TARGET_UNIT_CASTER_AREA_RAID: ungrouped ally at dy=5 yd receives no 807334 aura after real cast (0 in both phases). Reference search 2026-11-27: see radius_40yd."
+    },
+    {
+      "spell": 807334,
+      "name": "Flourishing Growth (+165 attack power on raid subgroup 2 ally5)",
+      "kind": "metric_delta",
+      "variant": "raid_ap",
+      "label_suffix": "raid_ap",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 807334,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "807334 Effect[0] is TargetA 56 TARGET_UNIT_CASTER_AREA_RAID (RadiusIndex 23 = 40 yd, Spell.dbc), reaching raid subgroup 2 (ally5)"
+      },
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126,
+      "expected": 291,
+      "expected_gain": 165,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 165 (Spell.dbc 807334 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints 164 + DieSides 1 = +165, TargetA 56 TARGET_UNIT_CASTER_AREA_RAID, RadiusIndex 23 = 40 yd; SpellAuraEffects.cpp:5206-5210). Uncast control reads 126 on raid subgroup 2 ally5; after real cast of 807334, ally5 attack_power reads 291 (expected_gain +165, tol 0.5 excludes 0 and +330). Reference search 2026-11-27: see radius_40yd."
+    },
+    {
+      "spell": 807334,
+      "name": "Flourishing Growth (+165 spell power on raid subgroup 2 ally5)",
+      "kind": "metric_delta",
+      "variant": "raid_sp",
+      "label_suffix": "raid_sp",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 807334,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "807334 Effect[1] is TargetA 56 TARGET_UNIT_CASTER_AREA_RAID (RadiusIndex 23 = 40 yd, Spell.dbc), reaching raid subgroup 2 (ally5)"
+      },
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 165,
+      "expected_gain": 165,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 165 (Spell.dbc 807334 Effect[1] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, MiscValue 127 all schools, BasePoints 164 + DieSides 1 = +165, TargetA 56 TARGET_UNIT_CASTER_AREA_RAID; Unit.cpp:10273-10277 SpellBaseDamageBonusDone). Uncast control reads 0 Nature spell power (school 3) on raid subgroup 2 ally5; after real cast of 807334, ally5 spell_power reads 165 (tol 0.5 excludes 0 and +330). Reference search 2026-11-27: see radius_40yd."
+    },
+    {
+      "spell": 807334,
+      "name": "Flourishing Growth (lasts 20000 ms on ally)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 807334,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807334
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18800,
+          19600
+        ],
+        "expired": [
+          20400,
+          21200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 20000 ms (Spell.dbc 807334 DurationIndex 18 = 20000 ms in SpellDuration.dbc). Uncast control reads aura 807334 absent (0) on grouped ally; after real cast of 807334, aura 807334 reads 1 at 19200 ms (game_time [18800, 19600], > 18000 = -10%) and 0 at 20800 ms (game_time [20400, 21200], < 22000 = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see radius_40yd."
+    },
+    {
+      "spell": 807334,
+      "name": "Flourishing Growth (does not stack with Battle Screech 705070 in spell_group 1133)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 807334,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            705070,
+            1,
+            "ally",
+            "caster"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 705070
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "spell_group 1133 stack_rule 4 EXCLUSIVE_HIGHEST replaces weaker Battle Screech 705070 (+65 AP/SP) when stronger 807334 (+165 AP/SP) lands."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807334
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Stronger Flourishing Growth 807334 applies in place of 705070."
+          }
+        ]
+      },
+      "metric": "spell_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 65,
+      "expected": 165,
+      "expected_gain": 100,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260907_08_raid_power_buffs.sql:5-14 places Flourishing Growth first rank 805442 (rank 5 807334 via spell_ranks rev_20260831_01_local_spell_progression.sql:1734) and Battle Screech 705070 (+65 AP/SP, Effect[1] aura 345 +65 SP) in spell_group 1133 with stack_rule 4 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST). With 705070 active on grouped ally as fixture (Nature spell_power school 3 = 65, aura 705070 = 1), real cast of 807334 (+165 AP/SP) removes 705070 (1 -> 0), applies 807334 (0 -> 1), and raises ally spell_power to 165 (expected_gain +100, tol 0.5 excludes stacked +165 -> 230). Reference search 2026-11-27: see radius_40yd."
+    },
+    {
+      "spell": 680476,
+      "name": "Molten Fervor (party/raid spell haste +3%)",
+      "kind": "party_stat_ratio",
+      "variant": "party_haste",
+      "label_suffix": "party_haste",
+      "raid": true,
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "expected": 0.9708737864,
+      "metric": "cast_speed_multiplier",
+      "radius_reason": "680476 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 2 + DieSides 1 = +3% ($s1), EffectRadiusIndex 287 (100 yd; no distance token in tooltip; Spell.dbc). Grouped raid ally outside caster subgroup reads cast_speed_multiplier before (1.0) and after real learn of 680476 (1 / 1.03 = 0.970874). Reference search 2026-11-27: coa-history 680476 0 events in 186 logs (passive); bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680476,
+      "name": "Molten Fervor (ungrouped outsider at 5 yd gets no raid spell haste)",
+      "kind": "metric_delta",
+      "variant": "outsider_no_haste",
+      "label_suffix": "outsider_no_haste",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 680476,
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": false
+      },
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "tolerance": 0.0001,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "Negative control for 680476 Effect[0] raid reach (SpellAuras.cpp:2934-2939): ungrouped ally at dy=5 yd keeps cast_speed_multiplier 1.0 before and after real learn of 680476 (tol 0.0001 excludes 0.970874). Reference search 2026-11-27: see party_haste."
+    },
+    {
+      "spell": 680476,
+      "name": "Molten Fervor (raid haste does not stack with Fiery Passion 560525)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 680476,
+      "learn": [
+        560525
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": true
+      },
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 0.970874,
+      "expected": 0.970874,
+      "tolerance": 0.0001,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "680476 Effect[0] (65 APPLY_AREA_AURA_RAID, aura 216 +3%) and partner Fiery Passion 560525 Effect[0] (65 APPLY_AREA_AURA_RAID, aura 216 +3%) are both in spell_group 2000182 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql:344,354,364; SpellMgr.cpp:2207). Measured on grouped ally at dy=5 yd (receives only Effect[0], never caster's personal Effect[1]): partner 560525 learned up front gives 1 / 1.03 = 0.970874 in control; after real learn of 680476, ally cast_speed_multiplier stays 0.970874 (tol 0.0001 excludes stacked 1/(1.03*1.03) = 0.942596). Paired with no_stack_aura proving 680476 reached ally. Reference search 2026-11-27: see party_haste."
+    },
+    {
+      "spell": 680476,
+      "name": "Molten Fervor (aura present on grouped ally alongside Fiery Passion 560525)",
+      "kind": "metric_delta",
+      "variant": "no_stack_aura",
+      "label_suffix": "no_stack_aura",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 680476,
+      "learn": [
+        560525
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "grouped_ally": {
+        "dy": 5,
+        "grouped": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 680476
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "Companion to 680476 no_stack: with Fiery Passion 560525 already learned, 680476 aura on grouped ally (dy=5) reads 0 before learning 680476 and 1 after learning 680476, proving both raid haste auras coexist on ally while cast_speed_multiplier stays capped at 0.970874. Reference search 2026-11-27: see party_haste."
+    },
+    {
+      "spell": 680476,
+      "name": "Molten Fervor (personal spell haste +5% stacks with raid aura)",
+      "kind": "metric_delta",
+      "variant": "self_haste",
+      "label_suffix": "self_haste",
+      "quote": "In addition, increases your spell haste by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 680476,
+      "learn": [
+        560525
+      ],
+      "target": "caster",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 0.970874,
+      "expected": 0.924642,
+      "tolerance": 0.0001,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "680476 Effect[1] (6 APPLY_AURA, aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 4 + DieSides 1 = +5%, $s2; Spell.dbc) is a personal self-only effect exempt from raid group 2000182 (SpellMgr::IsEffectInSameEffectStackGroup, SpellMgr.cpp:833). With partner Fiery Passion 560525 (+3% raid haste in group 2000182) learned up front, caster reads 1 / 1.03 = 0.970874 before learning 680476 (control) and 1 / (1.03 * 1.05) = 0.924642 after real learn of 680476 (Effect[0] +3% capped by 560525, Effect[1] +5% applies cleanly; tol 0.0001 excludes 0.970874 and 1/(1.03*1.03*1.05) = 0.897710). Reference search 2026-11-27: see party_haste."
     }
   ],
   "player_observations": [],
