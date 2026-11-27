@@ -1999,7 +1999,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
             steps.append({'action': 'set_power', 'actor': CASTER, 'power': power,
                           'value': after_value if after else before})
         steps.append({'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.trigger_spell})
-        steps += required_aura_steps(facts) + reagent_steps(records, spec.trigger_spell)
+        steps += required_aura_steps(facts, steps) + reagent_steps(records, spec.trigger_spell)
         if apply_setup_casts:
             steps += setup_cast_steps(after)
         after_trigger = spec.strike is not None and spec.strike.after_trigger_ms is not None
