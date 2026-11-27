@@ -3704,6 +3704,626 @@
       "cast_spell": 800093,
       "cast_target": "dummy",
       "observe_source": "$800095d = SpellDuration.dbc index 1 = 10000 ms (Skewer 800095, Effect[0] aura 4 SPELL_AURA_DUMMY, applied through Skewer 800093 Effect[1] 64 SPELL_EFFECT_TRIGGER_SPELL on the enemies in front). The Polearm set is equipped (spell_weapon_sets 800093); a real cast at the dummy; the expiry pair times the mark from the cast."
+    },
+    {
+      "spell": 572732,
+      "name": "Quick Shot (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "Shoot an enemy, dealing $s2% Ranged Weapon Damage plus ${$m1+0}.",
+      "effect": 0,
+      "expected": 1.9938,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Quick Shot 572732 Effect[0] 121 NORMALIZED_WEAPON_DMG with BasePoints 122 + 1 = 123 flat ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE 89 + 1 = 90% ($s2). The percent multiplies the whole effect sum (the Studded Arrows 301359 hit_ratio reads 110/90 = 1.2222 on it). The Daggers set's bow 3027 (20.8 to 39.7, mean 30.25, normalized speed 2.8) plus ranged attack power / 14 x 2.8 = 0.2 x RAP plus 123. Reference ranged attack power 240: 30.25 + 48 + 123 = 201.25; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1240): 30.25 + 248 + 123 = 401.25: ratio 1.9938 (+99.38%). A reading without the flat part would give 278.25 / 78.25 = 3.556, and one without the AP term 1.0. The 90% and the armor and the class aura 887009 cancel alike in the ratio. Non-critical hits of 572732 at the dummy 10 yd away (SpellRange 54 is 5 to 30 yd). Same design as the Hunting Shot 547205 rap entry."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (Instinct grants 10% more Agility as attack power, contrast read)",
+      "kind": "metric_delta",
+      "variant": "attack_power_gain",
+      "label_suffix": "attack_power_gain",
+      "quote": "In addition, Instinct now grants you an additional $s2% of your Agility as melee attack power.",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "target": "caster",
+      "expire_ms": 16000,
+      "wait_ms": 1000,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 343,
+      "expected": 356,
+      "expected_gain": 13,
+      "tolerance": 1,
+      "observe_source": "$s2 = 10 (707319 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 SPELLMOD_EFFECT2, BasePoints 9 + 1 = +10 on Instinct 801434 Effect[1], 40% of Agility). Melee attack power after a real Instinct cast: 291 + 40% of Agility 130 (52) = 343 without 707319; with it learned and a second real cast (the first Instinct aura ended after 16000 ms) 50% of 130 = 65: 291 + 65 = 356, gain 13. Same read as the Assassin 803871 effectiveness entry; the stat_gain entry of this clause stays as a second label."
+    },
+    {
+      "spell": 500103,
+      "name": "Searing Quiver (shares a cooldown: refused right after another Quiver)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Quivers.:ext@",
+      "trigger_spell": 500103,
+      "gate_spell": 500103,
+      "setup_casts": [
+        800260
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500103
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "observe_source": "Searing Quiver 500103 (RecoveryTime 3000 ms, CategoryRecoveryTime 3000 ms in Spell.dbc, no Category). Before: the Quiver alone is cast and goes through (cast_failure 0). After: another Quiver 800260 is cast first, 1600 ms later (past the global cooldown) 500103 is cast again and must be refused with SPELL_FAILED_NOT_READY (67) while the 3000 ms shared cooldown runs (wait 3500 ms after the first phase so its own cooldown has ended)."
+    },
+    {
+      "spell": 800260,
+      "name": "Poison Quiver (shares a cooldown: refused right after another Quiver)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Quivers.:ext@",
+      "trigger_spell": 800260,
+      "gate_spell": 800260,
+      "setup_casts": [
+        500103
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800260
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "observe_source": "Poison Quiver 800260 (RecoveryTime 3000 ms, CategoryRecoveryTime 3000 ms in Spell.dbc, no Category). Before: the Quiver alone is cast and goes through (cast_failure 0). After: another Quiver 500103 is cast first, 1600 ms later (past the global cooldown) 800260 is cast again and must be refused with SPELL_FAILED_NOT_READY (67) while the 3000 ms shared cooldown runs (wait 3500 ms after the first phase so its own cooldown has ended)."
+    },
+    {
+      "spell": 800262,
+      "name": "Hunting Quiver (shares a cooldown: refused right after another Quiver)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Quivers.:ext@",
+      "trigger_spell": 800262,
+      "gate_spell": 800262,
+      "setup_casts": [
+        500103
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800262
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "observe_source": "Hunting Quiver 800262 (RecoveryTime 3000 ms, CategoryRecoveryTime 3000 ms in Spell.dbc, no Category). Before: the Quiver alone is cast and goes through (cast_failure 0). After: another Quiver 500103 is cast first, 1600 ms later (past the global cooldown) 800262 is cast again and must be refused with SPELL_FAILED_NOT_READY (67) while the 3000 ms shared cooldown runs (wait 3500 ms after the first phase so its own cooldown has ended)."
+    },
+    {
+      "spell": 801069,
+      "name": "Skirmisher's Quiver (shares a cooldown: refused right after another Quiver)",
+      "kind": "metric_delta",
+      "variant": "shared_cooldown",
+      "label_suffix": "shared_cooldown",
+      "quote": "@ext:Shares a cooldown with other Quivers.:ext@",
+      "trigger_spell": 801069,
+      "gate_spell": 801069,
+      "setup_casts": [
+        500103
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801069
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "observe_source": "Skirmisher's Quiver 801069 (RecoveryTime 3000 ms, CategoryRecoveryTime 3000 ms in Spell.dbc, no Category). Before: the Quiver alone is cast and goes through (cast_failure 0). After: another Quiver 500103 is cast first, 1600 ms later (past the global cooldown) 801069 is cast again and must be refused with SPELL_FAILED_NOT_READY (67) while the 3000 ms shared cooldown runs (wait 3500 ms after the first phase so its own cooldown has ended)."
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (in_elude)",
+      "kind": "metric_delta",
+      "variant": "in_elude",
+      "label_suffix": "in_elude",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Masterful Archery 680469 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 2000 ($T1), triggers 573450 whose Effect[0] 64 casts 680471 (StackAmount 5, $u). Elude 801345 is set on the caster in both phases as the precondition 'While in Elude'; Instinct 801434 is the harmless self cast the scenario times from. The passive is learned between the phases, so its first tick comes 2000 ms after the learn and the reads at the end of the wait are against that. Read 2500 ms after the cast, 3000 ms after the learn: one tick (2000 ms) has passed, the second (4000 ms) has not: 1 stack; the before phase has no passive: 0.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (outside_elude)",
+      "kind": "metric_delta",
+      "variant": "outside_elude",
+      "label_suffix": "outside_elude",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Control of in_elude: the same entry without Elude set on the caster: the passive is learned and 3000 ms pass, and no stack is gained, so the stack comes from being in Elude and not from the passive alone."
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (stack_cap)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "wait_ms": 13000,
+      "expire_ms": 500,
+      "observe_source": "Masterful Archery 680469 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 2000 ($T1), triggers 573450 whose Effect[0] 64 casts 680471 (StackAmount 5, $u). Elude 801345 is set on the caster in both phases as the precondition 'While in Elude'; Instinct 801434 is the harmless self cast the scenario times from. The passive is learned between the phases, so its first tick comes 2000 ms after the learn and the reads at the end of the wait are against that. Read 13000 ms after the cast, 13500 ms after the learn: six ticks (2000 to 12000 ms) have run and the aura stays at its StackAmount 5.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 680931,
+      "name": "Headshots Only (Precision Shot +30% at 3 stacks)",
+      "kind": "hit_ratio",
+      "variant": "three_stacks",
+      "label_suffix": "three_stacks",
+      "quote": "Periodic damage dealt with Serrated Shot and Toxic Dart now increases the damage of your next Precision Shot within $573202d by $573202s1%, stacking $573202u times.",
+      "effect": 0,
+      "expected": 1.3,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            573202,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 52,
+      "parts": 7,
+      "expected_source": "573202 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 9 + 1 = +10% per stack ($573202s1), StackAmount 10 ($573202u). The aura is set at 3 stacks on the caster in the treatment arm only: the damage of Precision Shot 572113 (SpellFamilyFlags matching is the aura's own SpellClassMask; the aura is the one the passive's ticks apply) goes up by 3 x 10% = +30%: expected mean ratio 1.30 (band 2 points). Non-critical hits at the dummy 15 yd away (outside the minimum range), as the New-Age Archery 704312 precision_shot entry."
+    },
+    {
+      "spell": 706281,
+      "name": "Archery Master (a critical Quick Shot generates an additional Advantage)",
+      "kind": "metric_delta",
+      "variant": "crit",
+      "label_suffix": "crit",
+      "quote": "Critical strikes with Quick Shot now generate an additional stack of Advantage.",
+      "trigger_spell": 572732,
+      "gate_spell": 706281,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "force_crit": "ranged",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Archery Master 706281 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, BasePoints 99 + 1 = 100%, triggers Generate 1 Advantage 805974 on a Quick Shot critical strike. Quick Shot 572732 generates 1 Advantage 804329 (infinite aura, StackAmount 5) on every cast. Forced ranged crit (ranged crit rating fixture) in both phases: one cast without the passive: 1 stack; the Advantage aura is infinite so the reads are cumulative: the cast after the learn adds 1 + 1 additional = 3 in all."
+    },
+    {
+      "spell": 706281,
+      "name": "Archery Master (a non-critical Quick Shot generates no additional Advantage)",
+      "kind": "metric_delta",
+      "variant": "no_crit",
+      "label_suffix": "no_crit",
+      "quote": "Critical strikes with Quick Shot now generate an additional stack of Advantage.",
+      "trigger_spell": 572732,
+      "gate_spell": 706281,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Archery Master 706281 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, BasePoints 99 + 1 = 100%, triggers Generate 1 Advantage 805974 on a Quick Shot critical strike. Quick Shot 572732 generates 1 Advantage 804329 (infinite aura, StackAmount 5) on every cast. Control of crit: no forced crit (the reference character's ranged crit chance reads 0%, so the hit is not critical): the cast after the learn adds only its own 1 Advantage: 1 + 1 = 2."
+    },
+    {
+      "spell": 705028,
+      "name": "Swiftshot (a Precision Shot hit applies the vulnerability)",
+      "kind": "metric_delta",
+      "variant": "applies_debuff",
+      "label_suffix": "applies_debuff",
+      "quote": "Damage dealt by Precision Shot now increases enemy Physical damage taken by $800578s1% for $800578d.",
+      "trigger_spell": 572113,
+      "gate_spell": 705028,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 800578,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 4000,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "ranger_swiftshot_hits (AscensionRangerTalents.cpp:517-532) casts Swiftshot Vulnerability 800578 (aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 1 Physical, BasePoints 3 + 1 = +4%, DurationIndex 29 = 12000 ms) on the target of a landed, damaging hit of the Precision Shot chain while the caster has 705028. Precision Shot 572113 at the dummy 15 yd away: the aura is absent on the dummy before the learn and present after (read 500 ms after the cast)."
+    },
+    {
+      "spell": 804178,
+      "name": "Strike Where It Hurts (crit)",
+      "kind": "metric_delta",
+      "variant": "crit",
+      "label_suffix": "crit",
+      "quote": "Your ability critical strikes now increase the damage the target takes from bleeds by $567588s1% for $567588d.",
+      "trigger_spell": 572732,
+      "gate_spell": 804178,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 567588,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "Strike Where It Hurts 804178 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 567588 (Effect[0] aura 255 SPELL_AURA_MOD_MECHANIC_DAMAGE_TAKEN_PERCENT, MiscValue 15 Bleed, BasePoints 29 + 1 = +30%, DurationIndex 8 = 15000 ms) on the target; Effect[0] aura 303 with MiscValue 18 is the tooltip's critical strike condition. Quick Shot 572732 at the dummy 10 yd away. With a forced ranged critical strike the aura is absent on the dummy before the learn and present after.",
+      "force_crit": "ranged"
+    },
+    {
+      "spell": 804178,
+      "name": "Strike Where It Hurts (no_crit)",
+      "kind": "metric_delta",
+      "variant": "no_crit",
+      "label_suffix": "no_crit",
+      "quote": "Your ability critical strikes now increase the damage the target takes from bleeds by $567588s1% for $567588d.",
+      "trigger_spell": 572732,
+      "gate_spell": 804178,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 567588,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "Strike Where It Hurts 804178 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 567588 (Effect[0] aura 255 SPELL_AURA_MOD_MECHANIC_DAMAGE_TAKEN_PERCENT, MiscValue 15 Bleed, BasePoints 29 + 1 = +30%, DurationIndex 8 = 15000 ms) on the target; Effect[0] aura 303 with MiscValue 18 is the tooltip's critical strike condition. Quick Shot 572732 at the dummy 10 yd away. Control: without the forced crit (reference ranged crit chance 0%) the passive is learned and the aura stays absent on the dummy, so the aura follows the critical strike."
+    },
+    {
+      "spell": 681292,
+      "name": "Light Arrows (Precision Shot far)",
+      "kind": "hit_ratio",
+      "variant": "far",
+      "label_suffix": "far",
+      "quote": "Increases the damage of Precision Shot by $s1% when used from 40 yds or further away from your target.",
+      "effect": 0,
+      "expected": 1.2,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "dummy_distance": 41,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "learn": [
+          681292
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "681292 Effect[0] aura 4 SPELL_AURA_DUMMY, BasePoints 19 + 1 = 20 ($s1); spell_ascension_ranger_light_arrows (AscensionRangerTalents.cpp:241-262) multiplies the hit damage by (100 + 20) / 100 when the caster's exact distance to the target is 40.0 or more at the start of the cast. Precision Shot 572113 has SpellRange 94: 8 to 40 yd. Non-critical hits without the passive (control) and with it learned. The dummy stands 41 yd away (inside the maximum range once its combat reach counts, at least 40 yd of exact distance): expected mean ratio 1.20 (band 2 points)."
+    },
+    {
+      "spell": 681292,
+      "name": "Light Arrows (Precision Shot near)",
+      "kind": "hit_ratio",
+      "variant": "near",
+      "label_suffix": "near",
+      "quote": "Increases the damage of Precision Shot by $s1% when used from 40 yds or further away from your target.",
+      "effect": 0,
+      "expected": 1.0,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "learn": [
+          681292
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "681292 Effect[0] aura 4 SPELL_AURA_DUMMY, BasePoints 19 + 1 = 20 ($s1); spell_ascension_ranger_light_arrows (AscensionRangerTalents.cpp:241-262) multiplies the hit damage by (100 + 20) / 100 when the caster's exact distance to the target is 40.0 or more at the start of the cast. Precision Shot 572113 has SpellRange 94: 8 to 40 yd. Non-critical hits without the passive (control) and with it learned. The dummy stands 15 yd away (outside the 8 yd minimum, under 40): no bonus, expected mean ratio 1.00 (band 2 points), so the +20% is the distance condition."
+    },
+    {
+      "spell": 706748,
+      "name": "'Tactical' Advantage (Knockout applies the damage debuff)",
+      "kind": "metric_delta",
+      "variant": "knockout_applies",
+      "label_suffix": "knockout_applies",
+      "quote": "Knockout and Bushwhack now increases your damage dealt against the target by $706749s1% for $706749d.",
+      "trigger_spell": 801435,
+      "gate_spell": 706748,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 706749,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "'Tactical' Advantage 706748 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 706749 (Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, MiscValue 127, BasePoints 14 + 1 = +15%, DurationIndex 31 = 8000 ms, $706749d) on the target of Knockout 801435. Knockout is cast at Kobold Vermin 6 (a Humanoid out of combat, as the Knockout damage_breaks entry): the aura is absent on the dummy before the learn and present, cast by the caster, after (read 500 ms after the cast)."
+    },
+    {
+      "spell": 560812,
+      "name": "An Arrow for Everything (Hunting Quiver +20% becomes +25% against a Beast)",
+      "kind": "hit_ratio",
+      "variant": "hunting_quiver",
+      "label_suffix": "hunting_quiver",
+      "quote": "Increases the effectiveness of Quivers by $s1%.",
+      "effect": 0,
+      "expected": 1.0417,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "learn": [
+        800262
+      ],
+      "control": {
+        "casts": [
+          {
+            "spell": 800262,
+            "target": "caster"
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560812
+        ],
+        "casts": [
+          {
+            "spell": 800262,
+            "target": "caster"
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "parts": 4,
+      "target_entry": 17525,
+      "expected_source": "560812 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 24 + 1 = +25% ($s1), applied to the Quivers' effects. Hunting Quiver 800262 Effect[0] aura 168 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS, Beast and Dragonkin, +20%: with 560812 learned the quiver cast gives 20 x 1.25 = +25% (the Hunting Quiver beast_damage entry reads +20% alone). Non-critical hits of Quick Shot 572732 at the Beast Bloodmyst Hatchling 17525 10 yd away, a real cast of Hunting Quiver before every hit in both arms and 560812 learned in the treatment arm only: expected mean ratio 1.25 / 1.20 = 1.0417 (+4.17%, band 2 points; a quiver unchanged by the passive reads 1.00, one doubled in effect 1.25)."
+    },
+    {
+      "spell": 706483,
+      "name": "Dastardly (critical damage, dummy at 99% health)",
+      "kind": "hit_ratio",
+      "variant": "above_80",
+      "label_suffix": "above_80",
+      "quote": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
+      "effect": 0,
+      "expected": 1.15,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "force_crit": "ranged",
+      "critical": true,
+      "control": {
+        "target_health_pct": 99
+      },
+      "treatment": {
+        "target_health_pct": 99,
+        "learn": [
+          706483
+        ]
+      },
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 99% health before every cast, without the passive (control) and with it learned: the condition 'above 80% health' holds: expected mean ratio 1.15 (band 2 points)."
+    },
+    {
+      "spell": 706483,
+      "name": "Dastardly (critical damage, dummy at 50% health)",
+      "kind": "hit_ratio",
+      "variant": "middle",
+      "label_suffix": "middle",
+      "quote": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
+      "effect": 0,
+      "expected": 1.0,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "force_crit": "ranged",
+      "critical": true,
+      "control": {
+        "target_health_pct": 50
+      },
+      "treatment": {
+        "target_health_pct": 50,
+        "learn": [
+          706483
+        ]
+      },
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 50% health before every cast, without the passive (control) and with it learned: neither condition holds, no bonus: expected mean ratio 1.00 (band 2 points)."
+    },
+    {
+      "spell": 706483,
+      "name": "Dastardly (critical damage, dummy at 10% health)",
+      "kind": "hit_ratio",
+      "variant": "below_20",
+      "label_suffix": "below_20",
+      "quote": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
+      "effect": 0,
+      "expected": 1.15,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "force_crit": "ranged",
+      "critical": true,
+      "control": {
+        "target_health_pct": 10
+      },
+      "treatment": {
+        "target_health_pct": 10,
+        "learn": [
+          706483
+        ]
+      },
+      "trials": 50,
+      "parts": 4,
+      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 10% health before every cast, without the passive (control) and with it learned: the condition 'below 20% health' holds: expected mean ratio 1.15 (band 2 points)."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (spell hit)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "In addition, increases your chance to hit by $s2%.",
+      "expected": 5,
+      "before_expected": 0,
+      "expected_gain": 5,
+      "tolerance": 0.0001,
+      "trigger_spell": 801434,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705047 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2), TARGET_UNIT_CASTER (the Witch Hunter My Trusty Arbalest 503682 spell_hit_chance entry reads the same aura). The caster live spell hit chance is read around an Instinct 801434 cast (self, instant) before the passive is learned (control, the reference character has no hit rating) and after: gain 5 points."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (melee hit)",
+      "kind": "metric_delta",
+      "variant": "melee_hit",
+      "label_suffix": "melee_hit",
+      "quote": "In addition, increases your chance to hit by $s2%.",
+      "expected": 5,
+      "before_expected": 0,
+      "expected_gain": 5,
+      "tolerance": 0.0001,
+      "trigger_spell": 801434,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705047 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2), TARGET_UNIT_CASTER (the Witch Hunter My Trusty Arbalest 503682 spell_hit_chance entry reads the same aura). The caster live melee hit chance is read around an Instinct 801434 cast (self, instant) before the passive is learned (control, the reference character has no hit rating) and after: gain 5 points."
     }
   ],
   "player_observations": [],
