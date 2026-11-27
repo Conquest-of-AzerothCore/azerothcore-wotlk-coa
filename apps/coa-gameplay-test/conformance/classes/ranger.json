@@ -1508,6 +1508,70 @@
       "wait_ms": 3500,
       "expire_ms": 9500,
       "observe_source": "504329 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 504328 (Effect[0] aura 20 SPELL_AURA_OBS_MOD_HEALTH, EffectBasePoints 9 + 1 = 10 ($504328s1) percent of maximum health, EffectAmplitude 3000 ms). Survival Potion 802839 (RecoveryTime 60000, duration 9000 ms, tick every 3000 ms) is cast at the caster held at 50% of its 10000 health fixture (caster_health_pct): the heals of 504328 on the caster read 0 before the passive is learned (control, the potion drunk alone) and 1000 (10% of 10000, one tick by 3500 ms) after, within 50 (excludes 800 and 1200 and the 10% off figures 900 and 1100). The first potion's aura ends (9500 ms) before the second cast."
+    },
+    {
+      "spell": 681539,
+      "name": "Wild Blessing (ally Nature resistance +62)",
+      "kind": "metric_delta",
+      "variant": "ally_resist",
+      "label_suffix": "ally_resist",
+      "quote": "Increases the Nature Resistance of all party and raid members by ${$m3} for $d.",
+      "trigger_spell": 681539,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 62,
+      "expected_gain": 62,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "681539 Effect[2] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE, MiscValue 8 (Nature), EffectBasePoints 61 + 1 = 62 (${$m3}), TARGET_UNIT_CASTER_AREA_RAID. The grouped ally's Nature resistance (school 3) before the cast (the control, nothing cast) and after one real cast at the caster: gain 62 within 0.01."
+    },
+    {
+      "spell": 681539,
+      "name": "Wild Blessing (the aura on the ally is held to 1710 s and gone by 1840 s)",
+      "kind": "metric_delta",
+      "variant": "ally_held",
+      "label_suffix": "ally_held",
+      "quote": "Increases the Nature Resistance of all party and raid members by ${$m3} for $d.",
+      "trigger_spell": 681539,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 681539
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1710000,
+      "expire_ms": 500,
+      "trigger_only_after": true,
+      "gate_timing": "start",
+      "expiry_wait_ms": 130000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          1642500,
+          1777500
+        ],
+        "expired": [
+          1822500,
+          1957500
+        ]
+      },
+      "observe_source": "681539 DurationIndex gives 1800000 ms ($d). One real cast: the aura 681539 is present on the grouped ally when read 1642500..1777500 ms after the cast (game time) and gone when read 1822500..1957500 ms after it, so the duration lies in the band, excluding 10% off on both sides. Control: nothing cast in the before phase."
     }
   ],
   "player_observations": [],
