@@ -3183,13 +3183,15 @@
       {
         "claim": "Increases the effectiveness of Boon of the Turtle by $s1%",
         "labels": [
-          "680415 behaviour_hit_ratio turtle_damage_taken"
+          "680415 behaviour_hit_ratio turtle_damage_taken",
+          "680415 behaviour_metric_delta turtle_thorns_damage"
         ]
       },
       {
         "claim": "Increases the effectiveness of Earth's Rage by $s1%",
         "labels": [
-          "680415 behaviour_metric_delta earths_rage_speed"
+          "680415 behaviour_metric_delta earths_rage_speed",
+          "680415 behaviour_metric_delta earths_rage_haste"
         ]
       }
     ]
