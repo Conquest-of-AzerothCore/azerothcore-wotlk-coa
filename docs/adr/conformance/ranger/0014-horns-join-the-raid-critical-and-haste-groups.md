@@ -36,8 +36,10 @@
 Option C, since it has no effect on any other spell today:
 
 - Every member of groups 2000180-2000184 (86 rows in the effective world database, 13 / 23 / 32 / 9 / 9) was read in the
-  server Spell.dbc: none has an `SPELL_EFFECT_APPLY_AURA` effect on target 20 or 56. Their effect-6 entries are on
-  target 1 or 0, which the guard still excludes.
+  server Spell.dbc. Apart from the two Horns, none has an `SPELL_EFFECT_APPLY_AURA` effect on target 20 or 56; their
+  effect-6 entries are on target 1 or 0, which the guard still excludes. Horn of War's Effect[1] (aura 24, a periodic
+  energize on target 56) has that shape but no aura type of group 2000181, so the stacking code ignores it (mentor
+  M-r12-1).
 - No runtime correction gives a member such an effect: the code naming member ids (`SpellInfoCorrections.cpp` for 2895,
   51466 and 53379, `AscensionNecromancerContracts.cpp` for 300958 and 503738, `AscensionWitchHunterCompletion.cpp` for
   300872 and 524854) changes no effect to 6 on target 20 or 56, and the code that sets those targets
