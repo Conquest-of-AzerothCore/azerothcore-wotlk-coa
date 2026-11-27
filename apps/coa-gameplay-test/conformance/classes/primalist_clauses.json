@@ -3128,7 +3128,8 @@
     "spell": 573365,
     "clause": "and costs $s2% less mana.",
     "labels": [
-      "573365 behaviour_metric_delta beastmasters_recall_mana_cost"
+      "573365 behaviour_metric_delta beastmasters_recall_mana_cost",
+      "573365 behaviour_metric_delta beastmasters_recall_mana_cost_control"
     ],
     "kind": "claim"
   },
@@ -4133,7 +4134,8 @@
     "spell": 681480,
     "clause": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
     "labels": [
-      "681480 trigger_count"
+      "681480 trigger_count",
+      "681480 behaviour_metric_delta non_crit_control"
     ],
     "kind": "claim"
   },
@@ -5350,15 +5352,11 @@
     "claims": [
       {
         "claim": "for $680430d",
-        "labels": [
-          "800146 behaviour_metric_delta taunts_enemies_attacking_ally"
-        ]
+        "labels": []
       },
       {
         "claim": "leading up to 3 enemies attacking the ally target to attack the Primalist instead",
-        "labels": [
-          "800146 behaviour_metric_delta taunts_enemies_attacking_ally"
-        ]
+        "labels": []
       }
     ]
   },
