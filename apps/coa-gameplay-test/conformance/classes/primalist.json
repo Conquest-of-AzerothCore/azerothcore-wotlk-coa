@@ -30141,8 +30141,16 @@
           3180
         ]
       },
+      "apply_stamp": {
+        "aura": 560179,
+        "window": [
+          2710,
+          2980
+        ],
+        "source": "560179 DurationIndex 27 = 3000 ms; brackets OnAuraApply of 560179 directly above -10% (2700 ms) and below 3000 ms"
+      },
       "void_on_cast_failure": true,
-      "observe_source": "560179 DurationIndex 27 = 3000 ms ($560179d, SpellDuration.dbc; +-10% bounds 2700 ms and 3300 ms). Lethal 32247 strike (100/10000 HP, strike.wait_ms 100 ms before closing trigger cast stamp) triggers 560179 via AscensionPrimalistTalents.cpp:71: aura 560179 reads 0 before strike, 1 at game_time [2680, 2860] ms (~2780-2960 ms after apply, strictly > 2700 ms) and 0 at game_time [3000, 3180] ms (~3100-3280 ms after apply, strictly < 3300 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 560179 18 applies/removes in 6 logs; bindmysoul and coabuildhub match ('for 3 seconds')."
+      "observe_source": "560179 DurationIndex 27 = 3000 ms ($560179d, SpellDuration.dbc; +-10% bounds 2700 ms and 3300 ms). Lethal 32247 strike (100/10000 HP, strike.wait_ms 100 ms before closing trigger cast stamp) triggers 560179 via AscensionPrimalistTalents.cpp:71: apply_stamp brackets OnAuraApply directly in [2710, 2980] ms (strictly above -10% = 2700 ms), and aura 560179 reads 0 before strike, 1 at game_time [2680, 2860] ms and 0 at game_time [3000, 3180] ms (~3100-3280 ms after apply, strictly < 3300 ms). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 560179 18 applies/removes in 6 logs; bindmysoul and coabuildhub match ('for 3 seconds')."
     },
     {
       "spell": 560157,
@@ -30664,10 +30672,16 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 4000,
+      "wait_ms": 6000,
       "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5800,
+          6200
+        ]
+      },
       "void_on_cast_failure": true,
-      "observe_source": "spell_ascension_gaze_of_theradras (AscensionPrimalistSecondary.cpp:240-267, rev_1789379311228000700.sql:115) checks target->CanHaveThreatList() && target->GetVictim() != caster in BeforeHit and casts 572908 in AfterHit. 572908 DurationIndex 31 = 8000 ms, Effect[0] SPELL_AURA_MOD_MELEE_RANGED_HASTE (192) BasePoints -51 + DieSides 1 = -50% ($572908s1; Spell.dbc). On idle tauntable dummy (GetVictim() == nullptr != caster), casting 805919 applies 572908 (0 -> 1, still held at wait_ms 4000 without swinging) and slows dummy attack_time_ms from 2000 ms to 3000 ms (1.50x). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 572908 has 218 SPELL_AURA_APPLIED and 216 SPELL_AURA_REMOVED in 19 logs; coabuildhub match."
+      "observe_source": "spell_ascension_gaze_of_theradras (AscensionPrimalistSecondary.cpp:240-267, rev_1789379311228000700.sql:115) checks target->CanHaveThreatList() && target->GetVictim() != caster in BeforeHit and casts 572908 in AfterHit. 572908 DurationIndex 31 = 8000 ms, Effect[0] SPELL_AURA_MOD_MELEE_RANGED_HASTE (192) BasePoints -51 + DieSides 1 = -50% ($572908s1; Spell.dbc). On idle tauntable dummy (GetVictim() == nullptr != caster), casting 805919 applies 572908 (0 -> 1, still held at wait_ms 6000 in game_time [5800, 6200] ms — strictly past next_attack_consumes's 4800 ms read so natural expiry cannot mimic proc consumption) and slows dummy attack_time_ms from 2000 ms to 3000 ms (1.50x). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 572908 has 218 SPELL_AURA_APPLIED and 216 SPELL_AURA_REMOVED in 19 logs; coabuildhub match."
     },
     {
       "spell": 805919,
@@ -30820,7 +30834,7 @@
             "before_expected": 0,
             "expected": 0,
             "tolerance": 0,
-            "source": "572908 (8000 ms duration, ProcCharges 1 AscensionPrimalistSecondary.cpp:320-321, spell_proc ProcFlags 68 rev_1789379311228000700.sql:123) is consumed by dummy's next melee swing well before 8000 ms (contrast petrify_slow where non-attacking dummy still holds 572908 at 4000 ms)."
+            "source": "572908 (8000 ms duration, ProcCharges 1 AscensionPrimalistSecondary.cpp:320-321, spell_proc ProcFlags 68 rev_1789379311228000700.sql:123) is consumed by dummy's next melee swing by 4800 ms (land_ms 300 + wait_ms 4500), strictly earlier than petrify_slow where an idle dummy still holds 572908 at 6000 ms (game_time [5800, 6200] ms)."
           },
           {
             "actors": [
@@ -30873,7 +30887,7 @@
       "wait_ms": 4500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Proves 'slowing their next attack' (1-charge proc consumption): AscensionPrimalistSecondary.cpp:320-321 sets ProcCharges = 1 on 572908 and rev_1789379311228000700.sql:123 sets ProcFlags = 68 (DONE_MELEE_AUTO_ATTACK | DONE_RANGED_AUTO_ATTACK), HitMask = 12287, Chance = 100, Charges = 1. Under target_attack_window (4500 ms window, well below 572908's 8000 ms duration; caster_health 100000/100000 checked by alive==1), casting 572908 (spell_cast_count 0 -> 1) at an attacking dummy allows >= 1 melee swing that consumes 572908 (aura 0, attack_time_ms back to 2000 ms), contrasted with petrify_slow where an idle dummy still holds 572908 at 4000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 572908 218 applies / 216 removes in 19 logs."
+      "observe_source": "Proves 'slowing their next attack' (1-charge proc consumption): AscensionPrimalistSecondary.cpp:320-321 sets ProcCharges = 1 on 572908 and rev_1789379311228000700.sql:123 sets ProcFlags = 68 (DONE_MELEE_AUTO_ATTACK | DONE_RANGED_AUTO_ATTACK), HitMask = 12287, Chance = 100, Charges = 1. Under target_attack_window (4800 ms post-cast = land_ms 300 + wait_ms 4500, strictly below petrify_slow's 6000 ms idle hold in game_time [5800, 6200] ms; caster_health 100000/100000 checked by alive==1), casting 572908 (spell_cast_count 0 -> 1) at an attacking dummy allows >= 1 melee swing that consumes 572908 (aura 0, attack_time_ms back to 2000 ms), ruling out natural expiry without proc consumption. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 572908 218 applies / 216 removes in 19 logs."
     },
     {
       "spell": 806143,
@@ -31231,7 +31245,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806143 AttributesEx5 = 393224 includes SPELL_ATTR5_ALLOW_WHILE_FLEEING (0x20000; Spell.dbc, Spell.cpp:7143-7144). With Fear 12096 (aura 7 SPELL_AURA_MOD_FEAR, 8000 ms) active on caster immediately before casting (verified by before_trigger_reads aura_stacks 12096 == 1), Earth's Embrace 806143 succeeds and applies aura 806143 (0 -> 1, also purging Fear 12096 via SPELL_ATTR1_IMMUNITY_PURGES_EFFECT + SPELL_AURA_SCHOOL_IMMUNITY 127; paired with feared_control). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul and coabuildhub match."
+      "observe_source": "806143 AttributesEx5 = 393224 includes SPELL_ATTR5_ALLOW_WHILE_FLEEING (0x20000; Spell.dbc, Spell.cpp:7194). With Fear 12096 (aura 7 SPELL_AURA_MOD_FEAR, 8000 ms) applied as a precondition fixture via set_aura (after_auras) on caster immediately before casting (verified held by before_trigger_reads aura_stacks 12096 == 1), Earth's Embrace 806143 succeeds and applies aura 806143 (0 -> 1, also purging Fear 12096 via SPELL_ATTR1_IMMUNITY_PURGES_EFFECT + SPELL_AURA_SCHOOL_IMMUNITY 127; paired with feared_control). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul and coabuildhub match."
     },
     {
       "spell": 806143,
@@ -31310,7 +31324,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806143 AttributesEx5 = 393224 includes SPELL_ATTR5_ALLOW_WHILE_CONFUSED (0x40000; Spell.dbc). With Polymorph 118 (Mechanic 17, Effect[0] SPELL_AURA_MOD_CONFUSE + Effect[1] SPELL_AURA_TRANSFORM, 20000 ms) active on caster immediately before casting (verified by before_trigger_reads aura_stacks 118 == 1), Earth's Embrace 806143 succeeds and applies aura 806143 (0 -> 1, purging Polymorph 118 via SPELL_ATTR1_IMMUNITY_PURGES_EFFECT + SPELL_AURA_SCHOOL_IMMUNITY 127; paired with polymorphed_control). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul and coabuildhub match."
+      "observe_source": "806143 AttributesEx5 = 393224 includes SPELL_ATTR5_ALLOW_WHILE_CONFUSED (0x40000; Spell.dbc, Spell.cpp:7192). With Polymorph 118 (Mechanic 17, Effect[0] SPELL_AURA_MOD_CONFUSE + Effect[1] SPELL_AURA_TRANSFORM, 20000 ms) applied as a precondition fixture via set_aura (after_auras) on caster immediately before casting (verified held by before_trigger_reads aura_stacks 118 == 1), Earth's Embrace 806143 succeeds and applies aura 806143 (0 -> 1, purging Polymorph 118 via SPELL_ATTR1_IMMUNITY_PURGES_EFFECT + SPELL_AURA_SCHOOL_IMMUNITY 127; paired with polymorphed_control). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 0 events; bindmysoul and coabuildhub match."
     },
     {
       "spell": 806143,
@@ -31564,25 +31578,26 @@
             ],
             "metric": "spell_cast_count",
             "fields": {
-              "spell": 582532
+              "spell": 807432
             },
-            "before_expected": 1,
-            "expected": 2,
+            "before_expected": 0,
+            "expected": 1,
             "tolerance": 0,
-            "source": "Confirms Seismic Spike 582532 actually succeeded in both phases (1 before, 2 after 8400 ms wait past 8000 ms category-89 cooldown)."
+            "source": "Witnesses setup cast Seismic Grasp 807432 succeeded in treatment (0 before, 1 after), ruling out a vacuous ready pass."
           }
         ]
       },
-      "metric": "cast_failure",
+      "metric": "spell_cast_count",
       "fields": {
         "spell": 582532
       },
-      "before_expected": 0,
-      "expected": 0,
+      "before_expected": 1,
+      "expected": 2,
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 8500,
-      "observe_source": "Upper bracket for Category 89 8000 ms shared cooldown (+10% = 8800 ms): after setup cast 807432 + 8400 ms (strictly inside (8000 ms, 8800 ms]), Seismic Spike 582532 succeeds (cast_failure 0). Paired with shared_refusal_spike (7400 ms -> 67), brackets the shared cooldown inside [7400, 8400] ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): server Spell.dbc governs."
+      "void_on_cast_failure": true,
+      "observe_source": "Upper bracket for Category 89 8000 ms shared cooldown (+10% = 8800 ms): control casts Seismic Spike 582532 once (spell_cast_count 582532 == 1, 807432 == 0). Treatment runs setup cast 807432 (witnessed by ally_arm spell_cast_count 807432 == 1) + 8400 ms (strictly inside (8000 ms, 8800 ms]), then Seismic Spike 582532 succeeds again (spell_cast_count 582532 == 2; void_on_cast_failure rejects any refused setup or step cast). Paired with shared_refusal_spike (7400 ms -> 67), brackets the shared cooldown inside [7400, 8400] ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): server Spell.dbc governs."
     },
     {
       "spell": 807432,
