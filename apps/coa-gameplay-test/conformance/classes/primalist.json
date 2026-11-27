@@ -4083,6 +4083,1737 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "680415 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 8 (SPELLMOD_ALL_EFFECTS), EffectBasePoints[1] 49 + EffectDieSides[1] 1 = +50% ($s1%), EffectSpellClassMask[4] 0x4 matching Earth's Rage 806068 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE (BasePoints 2 + DieSides 1 = +3%; with +50%: int32(3 * 1.50) = +4%; triggered on Quake 505157 damage by Blessed by the Earth 300695, AscensionPrimalistMountain.cpp:20-36; Spell.dbc). Mountain King weapon set equips Hammer 2028 (2400 ms base speed): casts Quake 505157 at dummy in both phases (clearing 806068 via after_auras before treatment), learning 680415 between: main-hand attack_time_ms reads 2400 / 1.03 = 2330.097 ms without 680415 (control) and 2400 / 1.04 = 2307.692 ms after real learn (tolerance 2 ms; excludes 2330.10 unmodified, 2285.71 +5%, and 2264.15 doubled). Companion to earths_rage_speed (G-14/G-16). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 680415 matches verbatim."
+    },
+    {
+      "spell": 706165,
+      "name": "Fury of the Elements (Primal Rush generates +10 additional Rage)",
+      "kind": "metric_delta",
+      "variant": "rage",
+      "label_suffix": "rage",
+      "quote": "Your Primal Rush now generates $/10;s1 additional Rage.",
+      "trigger_spell": 502724,
+      "gate_spell": 706165,
+      "target": "caster",
+      "cast_power": 2000,
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 502724,
+        "power": 1
+      },
+      "before_expected": 200,
+      "expected": 500,
+      "expected_gain": 300,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$/10;s1 = 10 Rage = 100 raw Rage (Spell.dbc 706165 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 SPELLMOD_EFFECT1, BasePoints 99 + DieSides 1 = +100 on EffectSpellClassMask[0] 0x4000 matching Primal Rush 502724 SpellFamilyFlags[0] 0x4000; 502724 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 Rage BasePoints 199 + DieSides 1 = 200 raw Rage, ManaCostPercentage 10, cast_power 2000; Wildwalker set 2533 War Maul). Both phases zero Rage with regeneration disabled; cumulative spell_energize_total (502724, power 1) reads 200 after the baseline cast (control) and 500 after learning 706165 and casting again (+300 raw Rage = 200 base + 100 bonus, tol 0 excludes 400 [no effect], 600 [doubled], and 10% off). Reference search 2026-11-27: coa-history spell 706165: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-87-2-4a) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706203,
+      "name": "Bountiful Boons R1 (Boon of the Wolf run speed effectiveness +10%: +25% -> +27%)",
+      "kind": "effectiveness_delta",
+      "variant": "boon_wolf",
+      "label_suffix": "boon_wolf",
+      "quote": "Increases the effectiveness of Boons and Instincts by $s1%.",
+      "trigger_spell": 800137,
+      "gate_spell": 706203,
+      "target": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          800137,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.25,
+      "expected": 1.27,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (Spell.dbc 706203 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 9 + DieSides 1 = +10%, EffectSpellClassMask[2] 0x4 covering all 5 Boons: 500935/500939/500943/504856/800137; G-23 subset split: tests 1 of 5 Boons, as shared aura_ascension_primalist_boon in AscensionPrimalistBoons.cpp does not override SPELLMOD_ALL_EFFECTS; Wildwalker set 2533 War Maul). Boon of the Wolf 800137 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 24 + DieSides 1 = +25% (run_speed_rate 1.25); with 706203 learned between casts (aura 800137 cleared each phase), int32(25 * 1.10) = int32(27.5) = 27% (known SpellEffectInfo::CalcValue int32 truncation, G-27) -> run_speed_rate 1.27 (expected_gain +0.02, tol 0.001 excludes 0 and doubled +0.05). Reference search 2026-11-27: coa-history spell 706203: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-87-1-2) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706203,
+      "name": "Bountiful Boons R1 (Primal Instinct attack power effectiveness +10%: +232 -> +255)",
+      "kind": "effectiveness_delta",
+      "variant": "instinct_primal",
+      "label_suffix": "instinct_primal",
+      "quote": "Increases the effectiveness of Boons and Instincts by $s1%.",
+      "trigger_spell": 573349,
+      "gate_spell": 706203,
+      "target": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          573349,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 358,
+      "expected": 381,
+      "expected_gain": 23,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (Spell.dbc 706203 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 9 + DieSides 1 = +10%, EffectSpellClassMask[3] 0x400 covering all 4 Instincts: 572815/572817/573349/680310; G-23 subset split: tests 1 of 4 Instincts sharing the identical EffectSpellClassMask[3] 0x400 modifier path; Wildwalker set 2533 War Maul). Primal Instinct 573349 Effect[0] aura 99 MOD_ATTACK_POWER BasePoints 231 + DieSides 1 = +232 AP on reference AP 126 (= 358); with 706203 learned between casts (aura 573349 cleared each phase), int32(232 * 1.10) = int32(255.2) = +255 AP (= 381, expected_gain +23, tol 0.5 excludes 0, 10% off at +20.7/+25.3, and doubled +46). Reference search 2026-11-27: see boon_wolf."
+    },
+    {
+      "spell": 706204,
+      "name": "Bountiful Boons R2 (Boon of the Wolf run speed effectiveness +20%: +25% -> +30%)",
+      "kind": "effectiveness_delta",
+      "variant": "boon_wolf",
+      "label_suffix": "boon_wolf",
+      "quote": "Increases the effectiveness of Boons and Instincts by $s1%.",
+      "trigger_spell": 800137,
+      "gate_spell": 706204,
+      "target": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          800137,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.25,
+      "expected": 1.3,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (Spell.dbc 706204 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 19 + DieSides 1 = +20%, EffectSpellClassMask[2] 0x4 covering all 5 Boons: 500935/500939/500943/504856/800137; G-23 subset split: tests 1 of 5 Boons, as shared aura_ascension_primalist_boon in AscensionPrimalistBoons.cpp does not override SPELLMOD_ALL_EFFECTS; Wildwalker set 2533 War Maul). Boon of the Wolf 800137 Effect[0] aura 31 +25% run speed (1.25); with 706204 learned between casts (aura 800137 cleared each phase), int32(25 * 1.20) = 30% -> run_speed_rate 1.30 (expected_gain +0.05, tol 0.001 excludes 0, R1 +0.02, 10% off at +0.045/+0.055, and doubled +0.10). Reference search 2026-11-27: coa-history spell 706204: 0 events in 186 logs (passive); rank 1 706203 in bindmysoul/coabuildhub; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706204,
+      "name": "Bountiful Boons R2 (Primal Instinct attack power effectiveness +20%: +232 -> +278)",
+      "kind": "effectiveness_delta",
+      "variant": "instinct_primal",
+      "label_suffix": "instinct_primal",
+      "quote": "Increases the effectiveness of Boons and Instincts by $s1%.",
+      "trigger_spell": 573349,
+      "gate_spell": 706204,
+      "target": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          573349,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 358,
+      "expected": 404,
+      "expected_gain": 46,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (Spell.dbc 706204 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 19 + DieSides 1 = +20%, EffectSpellClassMask[3] 0x400 covering all 4 Instincts: 572815/572817/573349/680310; G-23 subset split: tests 1 of 4 Instincts sharing the identical EffectSpellClassMask[3] 0x400 modifier path; Wildwalker set 2533 War Maul). Primal Instinct 573349 Effect[0] aura 99 +232 AP on reference AP 126 (= 358); with 706204 learned between casts (aura 573349 cleared each phase), int32(232 * 1.20) = int32(278.4) = +278 AP (= 404, expected_gain +46, tol 0.5 excludes 0, R1 +23, 10% off at +41.4/+50.6, and doubled +92). Reference search 2026-11-27: see boon_wolf."
+    },
+    {
+      "spell": 707810,
+      "name": "Tectonic Power (Earthquake duration extended +3 sec: still present at 11.75 s)",
+      "kind": "metric_delta",
+      "variant": "duration_lasts",
+      "label_suffix": "duration_lasts",
+      "quote": "Increases the duration Earthquake by $/1000;s1 sec",
+      "trigger_spell": 520745,
+      "gate_spell": 707810,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 520745,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 13750,
+      "expire_ms": 1500,
+      "game_time": {
+        "after": [
+          13600,
+          13900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$/1000;s1 = 3 sec = 3000 ms (Spell.dbc 707810 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 SPELLMOD_DURATION, BasePoints 2999 + DieSides 1 = +3000 ms on EffectSpellClassMask[2] 0x10000000 matching Earthquake 520745 SpellFamilyFlags[2] 0x10000000; Geomancy set 2028 Hammer + 5239 Wand). Earthquake 520745 has 2000 ms cast time, 250 Rage cost (cast_power 1000, regen disabled), DurationIndex 105 = 9000 ms (ends at 11000 ms from cast start without 707810, 14000 ms with 707810). Reads dummy aura 520745 at 13750 ms from cast start (11750 ms post-cast, game_time [13600, 13900], above 11700 ms = -10% of the +3000 ms extension): absent (0) without 707810 (control), present (1) with 707810. Paired with duration_ends. Reference search 2026-11-27: coa-history spell 707810: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-83-0-7b) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707810,
+      "name": "Tectonic Power (Earthquake duration ends by 12.25 s post-cast)",
+      "kind": "metric_delta",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "Increases the duration Earthquake by $/1000;s1 sec",
+      "trigger_spell": 520745,
+      "gate_spell": 707810,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 520745,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 14250,
+      "expire_ms": 1500,
+      "game_time": {
+        "after": [
+          14100,
+          14400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper duration bracket for 707810 (+3000 ms on Earthquake 520745: 2000 ms cast + 12000 ms duration = 14000 ms from cast start). Reads dummy aura 520745 at 14250 ms from cast start (12250 ms post-cast, game_time [14100, 14400], below 12300 ms = +10% of the +3000 ms extension): absent (0) in both phases (excludes +10% extension and doubled +6000 ms). Paired with duration_lasts. Reference search 2026-11-27: see duration_lasts."
+    },
+    {
+      "spell": 707810,
+      "name": "Tectonic Power (Earthquake damage +25%)",
+      "kind": "hit_ratio",
+      "variant": "earthquake_damage",
+      "label_suffix": "earthquake_damage",
+      "quote": "and increases its damage dealt by $s2%.",
+      "expected": 1.25,
+      "observe_spell": 520745,
+      "learn": [
+        520745
+      ],
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707810
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 25 (Spell.dbc 707810 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 22 SPELLMOD_DOT, BasePoints 24 + DieSides 1 = +25% on EffectSpellClassMask[2] 0x10000000 matching Earthquake 520745; Geomancy set 2028 Hammer + 5239 Wand). Casts Earthquake 520745 (2000 ms cast, 250 Rage cost, cast_power 1000, non-binary Nature periodic damage every 3000 ms, AscensionPrimalistEarthquake.cpp:35) without 707810 (control) vs with 707810 learned (treatment), with precondition fixture 823764 (beeg spellpen, target magic resistance -9999) on both arms to remove partial Nature resists. hit_ratio compares per-hit mean damage (total/count), isolating the +25% damage boost from the +3s duration increase: expected ratio 1.25 (G-19 band 1.23..1.27, excludes 1.00 and 1.50). Reference search 2026-11-27: see duration_lasts."
+    },
+    {
+      "spell": 802494,
+      "name": "Tectonic Flow (Primal Rush cooldown -20%: 25 s -> 20 s)",
+      "kind": "cost_gate",
+      "variant": "primal_rush",
+      "label_suffix": "primal_rush",
+      "quote": "Reduces the cooldown of Primal Rush and Boulder Dash by $s1%.",
+      "gated_spell": 502724,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "margin_ms": 250,
+      "target": "caster",
+      "cast_power": 2000,
+      "observe_source": "$s1 = 20 (Spell.dbc 802494 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 11 SPELLMOD_COOLDOWN, BasePoints -21 + DieSides 1 = -20% on EffectSpellClassMask[0] 0x4000 | EffectSpellClassMask[2] 0x20000000 matching Primal Rush 502724 and Boulder Dash 500692; Wildwalker set 2533 War Maul). Primal Rush 502724 has CategoryRecoveryTime 25000 ms (ManaCostPct 10, cast_power 2000): 20% of 25000 = 5000 ms reduction -> 20000 ms cooldown. cost_gate with margin_ms 250 brackets 20000 ms (without refused at 20250 ms, with allowed at 20250 ms, beyond refused at 19750 ms), strictly excluding +-10% of the 5000 ms reduction (20500 ms and 19500 ms). Paired with boulder_dash. Reference search 2026-11-27: coa-history spell 802494: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-87-5-1) and coabuildhub spells_master_index.json list Tectonic Flow -20%; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 802494,
+      "name": "Tectonic Flow (Boulder Dash cooldown -20%: without talent arm, refused at 144.5 s)",
+      "kind": "cost_gate",
+      "variant": "boulder_dash_without",
+      "label_suffix": "boulder_dash_without",
+      "quote": "Reduces the cooldown of Primal Rush and Boulder Dash by $s1%.",
+      "gated_spell": 500692,
+      "resource": "cooldown",
+      "reduction": 36000,
+      "only_arm": "without",
+      "target": "caster",
+      "cast_power": 2000,
+      "observe_source": "$s1 = 20 (Spell.dbc 802494 Effect[0] aura 108 SPELLMOD_COOLDOWN -20% on EffectSpellClassMask[2] 0x20000000 matching Boulder Dash 500692 SpellFamilyFlags[2] 0x20000000; Wildwalker set 2533 War Maul). Boulder Dash 500692 has RecoveryTime/CategoryRecoveryTime 180000 ms (Duration 10000 ms, ManaCostPct 35, cast_power 2000): 20% of 180000 = 36000 ms reduction -> 144000 ms cooldown. Split via only_arm into without/with/beyond because Boulder Dash's 10s cast-lock aura (AscensionPrimalistBoulder.cpp:56-58) outlives cost_gate's 2100 ms inter-arm wait after the allowed 'with' cast. Without arm: refused at 144500 ms (SPELL_FAILED_NOT_READY = 67). Paired with boulder_dash_with, boulder_dash_beyond, and primal_rush. Reference search 2026-11-27: see primal_rush."
+    },
+    {
+      "spell": 802494,
+      "name": "Tectonic Flow (Boulder Dash cooldown -20%: with talent arm, allowed at 144.5 s)",
+      "kind": "cost_gate",
+      "variant": "boulder_dash_with",
+      "label_suffix": "boulder_dash_with",
+      "quote": "Reduces the cooldown of Primal Rush and Boulder Dash by $s1%.",
+      "gated_spell": 500692,
+      "resource": "cooldown",
+      "reduction": 36000,
+      "only_arm": "with",
+      "target": "caster",
+      "cast_power": 2000,
+      "observe_source": "With-talent arm for 802494 on Boulder Dash 500692 (180000 ms - 36000 ms = 144000 ms): allowed at 144500 ms (cast_failure = 0). Split via only_arm so the 10s Boulder Dash cast-lock aura (AscensionPrimalistBoulder.cpp:56-58) does not block a following arm. Paired with boulder_dash_without and boulder_dash_beyond. Reference search 2026-11-27: see primal_rush."
+    },
+    {
+      "spell": 802494,
+      "name": "Tectonic Flow (Boulder Dash cooldown -20%: beyond arm, refused at 143.5 s)",
+      "kind": "cost_gate",
+      "variant": "boulder_dash_beyond",
+      "label_suffix": "boulder_dash_beyond",
+      "quote": "Reduces the cooldown of Primal Rush and Boulder Dash by $s1%.",
+      "gated_spell": 500692,
+      "resource": "cooldown",
+      "reduction": 36000,
+      "only_arm": "beyond",
+      "target": "caster",
+      "cast_power": 2000,
+      "observe_source": "Beyond arm for 802494 on Boulder Dash 500692 (180000 ms - 36000 ms = 144000 ms): refused at 143500 ms (SPELL_FAILED_NOT_READY = 67), proving the cooldown is not reduced past 20%. Split via only_arm so the 10s Boulder Dash cast-lock aura (AscensionPrimalistBoulder.cpp:56-58) from the 'with' arm cannot block this arm's priming cast. Paired with boulder_dash_without and boulder_dash_with. Reference search 2026-11-27: see primal_rush."
+    },
+    {
+      "spell": 502808,
+      "name": "Hand of the Earthmother (base ally heal at reference stats: [932, 1012])",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Rejuvenate an ally, healing them for ${$m1+0+$AP*0.2+$BH*0.3}.",
+      "trigger_spell": 502808,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502808,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 972,
+      "after_at_least": 932,
+      "after_at_most": 1012,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 502808 Effect[0] SPELL_EFFECT_HEAL (10), BaseLevel 58, MaxLevel 66, BasePoints 896, DieSides 81, RealPointsPerLevel 5.376, PowerType 1 Rage ManaCost 350, TargetA 21 ALLY; spell_bonus_data 800135 direct_bonus 0.3 ($BH*0.3), ap_bonus 0.2 ($AP*0.2) (rev_20261026_09_coa_primalist_tooltip_coefficients.sql:11). At level 60 (levels_above = 2, int(2 * 5.376) = 10), base roll is 896 + 10 + [1..81] = [907, 987]; at reference stats (AP 126, BH 0), +floor(126 * 0.2) = +25 -> expected non-crit heal in [932, 1012] (midpoint 972; excludes 0 and doubled). Precondition fixture 984954 (aura 57 -1000% spell crit) prevents crits. Uncast control reads 0. Paired with heal_sp and heal_ap. Reference search 2026-11-27: coa-history spell 502808: 541 SPELL_CAST_SUCCESS / 630 SPELL_HEAL events across 16 logs (mean 1451.0, max 3424); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502808,
+      "name": "Hand of the Earthmother (ally heal at +20000 BH: [6932, 7012])",
+      "kind": "metric_delta",
+      "variant": "heal_sp",
+      "label_suffix": "heal_sp",
+      "quote": "Rejuvenate an ally, healing them for ${$m1+0+$AP*0.2+$BH*0.3}.",
+      "trigger_spell": 502808,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502808,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 6972,
+      "after_at_least": 6932,
+      "after_at_most": 7012,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Healing-power coefficient arm ($BH*0.3) for Hand of the Earthmother 502808 at player_spell_power 20000 (hit_arm: true; spell_bonus_data 800135 direct_bonus 0.3): adds 20000 * 0.3 = +6000 on top of base [932, 1012] -> [6932, 7012] (midpoint 6972; excludes 0, unscaled [932, 1012], 10% off at 6372/7572, and doubled 12972). Precondition 984954 disables spell crits. Uncast control reads 0. Reference search 2026-11-27: see heal_base."
+    },
+    {
+      "spell": 502808,
+      "name": "Hand of the Earthmother (ally heal at +20000 AP: [4932, 5012])",
+      "kind": "metric_delta",
+      "variant": "heal_ap",
+      "label_suffix": "heal_ap",
+      "quote": "Rejuvenate an ally, healing them for ${$m1+0+$AP*0.2+$BH*0.3}.",
+      "trigger_spell": 502808,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          20000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502808,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 4972,
+      "after_at_least": 4932,
+      "after_at_most": 5012,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Attack-power coefficient arm ($AP*0.2) for Hand of the Earthmother 502808 at player_attack_power +20000 (CoAGameplayTest.cpp:3263 adds 20000 to reference AP 126 = 20126; spell_bonus_data 800135 ap_bonus 0.2): floor(20126 * 0.2) = +4025 on base [907, 987] -> [4932, 5012] (midpoint 4972; excludes 0, unscaled [932, 1012], 10% off at 4572/5372, and doubled 8972). Precondition 984954 disables spell crits. Uncast control reads 0. Reference search 2026-11-27: see heal_base."
+    },
+    {
+      "spell": 504193,
+      "name": "Primal Fury (passively generates 4 Rage = 40 raw Rage per tick x 2 ticks = 80)",
+      "kind": "metric_delta",
+      "variant": "rage_amount",
+      "label_suffix": "rage_amount",
+      "quote": "You now passively generate $/10;s1 Rage every $t1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 504193,
+      "target": "caster",
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 504193,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 80,
+      "tolerance": 0,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 504193,
+              "power": 1
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Spell.dbc 504193 Effect[0] aura 24 PERIODIC_ENERGIZE MiscValue 1 Rage, Amplitude 5000 ms -> 2 ticks in 11000 ms (500 expire_ms + 10500 wait_ms)."
+          }
+        ]
+      },
+      "observe_source": "$/10;s1 = 4 Rage = 40 raw Rage, $t1 = 5000 ms (Spell.dbc 504193 passive Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE MiscValue 1 Rage, BasePoints 39 + DieSides 1 = 40 raw Rage, EffectAmplitude 5000 ms; Wildwalker set 2533 War Maul). Both phases zero Rage with regeneration disabled; before learning 504193 (control) reads 0, after learning 504193 and waiting 11000 ms (500 expire_ms + 10500 wait_ms) reads exact spell_energize_total = 80 and companion arm spell_energize_count = 2 (tol 0 excludes 0 and doubled 160). Paired with period_before and period_after. Reference search 2026-11-27: coa-history spell 504193: 13598 SPELL_PERIODIC_ENERGIZE events across 43 logs (min=4, max=4, mean=4.0 displayed Rage); bindmysoul talents.normalized.json (id 31-87-6-4a) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504193,
+      "name": "Primal Fury (period lower bracket: 0 ticks at 4700 ms < 5000 ms)",
+      "kind": "metric_delta",
+      "variant": "period_before",
+      "label_suffix": "period_before",
+      "quote": "You now passively generate $/10;s1 Rage every $t1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 504193,
+      "target": "caster",
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 504193,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4700,
+      "expire_ms": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4900
+        ]
+      },
+      "observe_source": "Lower period bracket for $t1 = 5000 ms (Spell.dbc 504193 Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE EffectAmplitude 5000 ms). Periodic timer starts immediately on learn 504193 (SpellAuraEffects.cpp:749-759); expire_ms 0 completes on the same tick so elapsed time since learn matches game_time [4600, 4900] (strictly above 4500 ms = -10% and below 5000 ms). Reads spell_energize_count (504193, power 1) at 4700 ms: 0 before and 0 after (excludes -10% period 4500 ms and 2x fast 2500 ms). Paired with period_after to bracket the 5000 ms period on both sides. Reference search 2026-11-27: see rage_amount."
+    },
+    {
+      "spell": 504193,
+      "name": "Primal Fury (period upper bracket: 1 tick at 5300 ms > 5000 ms)",
+      "kind": "metric_delta",
+      "variant": "period_after",
+      "label_suffix": "period_after",
+      "quote": "You now passively generate $/10;s1 Rage every $t1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 504193,
+      "target": "caster",
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 504193,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5300,
+      "expire_ms": 0,
+      "game_time": {
+        "after": [
+          5100,
+          5400
+        ]
+      },
+      "observe_source": "Upper period bracket for $t1 = 5000 ms (Spell.dbc 504193 Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE EffectAmplitude 5000 ms). Periodic timer starts immediately on learn 504193 (SpellAuraEffects.cpp:749-759); expire_ms 0 completes on the same tick so elapsed time since learn matches game_time [5100, 5400] (strictly above 5000 ms and below 5500 ms = +10%). Reads spell_energize_count (504193, power 1) at 5300 ms: 0 before and 1 after (excludes +10% period 5500 ms and 2x slow 10000 ms). Paired with period_before to bracket the 5000 ms period on both sides. Reference search 2026-11-27: see rage_amount."
+    },
+    {
+      "spell": 520566,
+      "name": "Wildclaw (main-hand normalized weapon damage + 123 at reference AP 126: [183, 212])",
+      "kind": "metric_delta",
+      "variant": "mh_base",
+      "label_suffix": "mh_base",
+      "quote": "Strike with both weapons, dealing Weapon Damage plus ${$m1+0}.",
+      "trigger_spell": 520566,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 main-hand hit lands once on dummy (0 in uncast control)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 cast itself succeeds (0 failures; triggered off-hand 504240 reports 27 under 2H War Maul)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520566,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 197,
+      "after_at_least": 183,
+      "after_at_most": 212,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Proves the 'dealing Weapon Damage plus ${$m1+0}.' sub-claim (${$m1+0} = 123, Spell.dbc 520566 Effect[0] 121 SPELL_EFFECT_NORMALIZED_WEAPON_DMG, BasePoints 122 + DieSides 1 = +123, PowerType 1 Rage ManaCost 300, Physical SchoolMask 1; Wildwalker set 2533 War Maul 2H Mace 84.53-119.41, normalized speed 3.3, reference AP 126). The separate 'Strike with both weapons' sub-claim (Effect[1] off-hand trigger 504240 with SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON, which reports SPELL_FAILED_DONT_REPORT 27 under the frozen 2H Wildwalker set) is left uncounted as a tool gap pending per-entry weapon_set support on metric_delta. Model: normalized weapon roll floor(84.53 + 126/14*3.3)..floor(119.41 + 126/14*3.3) = 114..149 plus 123 = 237..272; Primalist class tuning aura 887019 (AscensionClassTuning.h:40, Effect[0] aura 341 BaseLevel 10, ppl -0.3 -> -15% at level 60) scales to 201..231.29; after dummy 36 armor (528..562 -> kept 5500/6062..5500/6028 = 0.9073..0.9124), [183, 211.03] -> after_at_most 212 adds 1 point of rounding headroom above 211.03 (midpoint 197; excludes weapon-only [89..116] and doubled). Precondition fixture 33143 on dummy prevents crits; class-level ratings (melee_hit_rating 10000, expertise_rating 10000) prevent avoidance. Uncast control reads 0. Paired with mh_ap. Reference search 2026-11-27: coa-history spell 520566: 5456 casts / 7717 SPELL_DAMAGE across 12 logs (mean 1121.0), 504240: 16460 SPELL_DAMAGE across 35 logs (mean 385.0); installed Spell.dbc governs."
+    },
+    {
+      "spell": 520566,
+      "name": "Wildclaw (main-hand normalized weapon damage + 123 at +20000 AP: [3818, 3867])",
+      "kind": "metric_delta",
+      "variant": "mh_ap",
+      "label_suffix": "mh_ap",
+      "quote": "Strike with both weapons, dealing Weapon Damage plus ${$m1+0}.",
+      "trigger_spell": 520566,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 main-hand hit lands once on dummy at +20000 AP."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 cast itself succeeds (0 failures)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520566,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3842,
+      "after_at_least": 3818,
+      "after_at_most": 3867,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Attack-power scaling arm for Wildclaw 520566 Effect[0] 121 NORMALIZED_WEAPON_DMG (Wildwalker set 2533 War Maul 84.53-119.41, normalized speed 3.3) at player_attack_power +20000 (total AP 20126): normalized AP bonus 20126 / 14 * 3.3 = 4743.98 -> weapon roll 4828..4863 plus 123 = 4951..4986; Primalist class tuning aura 887019 (AscensionClassTuning.h:40, -15% at level 60) -> floor(hit * 0.85) = 4208..4238; after dummy 36 armor (528..562 -> kept 0.9073..0.9124), [3818, 3867] (midpoint 3842; excludes 0, unscaled [183, 211], and doubled). Precondition fixture 33143 on dummy prevents crits; companion arms confirm spell_damage_count == 1 and cast_failure(520566) == 0. Uncast control reads 0. Reference search 2026-11-27: see mh_base."
+    },
+    {
+      "spell": 570756,
+      "name": "Greater Earthen Endurance (raid armor +285 plus +24 from Agility = +309)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "Grants earthen endurance to all party and raid members, increasing their armor by $s1,",
+      "trigger_spell": 570756,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith.",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "armor",
+            "fields": {},
+            "before_expected": 130,
+            "expected": 439,
+            "tolerance": 1,
+            "source": "Party subgroup 1 ally baseline armor 130 (114 from 57 Agi + 16 starter equipment) rises by +285 + 24 (Agi) = +309 to 439."
+          }
+        ]
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 309,
+      "expected_gain": 309,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 285 (Spell.dbc 570756 Effect[0] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE MiscValue 1 Armor, BasePoints 284 + DieSides 1 = +285; Effect[1] aura 29 MOD_STAT MiscValue -1 all 5 primary stats +12 adds 2 * 12 = +24 Agility-derived armor in StatSystem.cpp:394; total armor gain = +309; TARGET_UNIT_CASTER_AREA_RAID 100 yd, ManaCostPct 24, cast_power 2000). Control skips cast; treatment casts 570756 and reads live armor gain +309 on raid subgroup 2 ally5 (130 -> 439, tol 0.5 excludes 0, +24 Agility-only, and double +618) and companion arm on party subgroup 1 ally (130 -> 439). Reference search 2026-11-27: coa-history spell 570756: 82 SPELL_CAST_SUCCESS / 40 SPELL_AURA_APPLIED across 11 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 570756,
+      "name": "Greater Earthen Endurance (raid Strength +12)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "all attributes by $s2",
+      "trigger_spell": 570756,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith."
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 73.0,
+      "expected": 85.0,
+      "expected_gain": 12.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570756 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_CASTER_AREA_RAID). Casts 570756 (uncast control reads raid ally5 baseline Strength 73.0); after cast reads live stat_exact stat 0 = 85.0, gain +12.0 (tol 0.05 excludes 0 and +24). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570756,
+      "name": "Greater Earthen Endurance (raid Agility +12)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "all attributes by $s2",
+      "trigger_spell": 570756,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith."
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 57.0,
+      "expected": 69.0,
+      "expected_gain": 12.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570756 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_CASTER_AREA_RAID). Casts 570756 (uncast control reads raid ally5 baseline Agility 57.0); after cast reads live stat_exact stat 1 = 69.0, gain +12.0 (tol 0.05 excludes 0 and +24). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570756,
+      "name": "Greater Earthen Endurance (raid Stamina +12)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "all attributes by $s2",
+      "trigger_spell": 570756,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith."
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75.0,
+      "expected": 87.0,
+      "expected_gain": 12.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570756 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_CASTER_AREA_RAID). Casts 570756 (uncast control reads raid ally5 baseline Stamina 75.0); after cast reads live stat_exact stat 2 = 87.0, gain +12.0 (tol 0.05 excludes 0 and +24). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570756,
+      "name": "Greater Earthen Endurance (raid Intellect +12)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "all attributes by $s2",
+      "trigger_spell": 570756,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith."
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 100.0,
+      "expected": 112.0,
+      "expected_gain": 12.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570756 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_CASTER_AREA_RAID). Casts 570756 (uncast control reads raid ally5 baseline Intellect 100.0); after cast reads live stat_exact stat 3 = 112.0, gain +12.0 (tol 0.05 excludes 0 and +24). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570756,
+      "name": "Greater Earthen Endurance (raid Spirit +12)",
+      "kind": "metric_delta",
+      "variant": "spirit",
+      "label_suffix": "spirit",
+      "quote": "all attributes by $s2",
+      "trigger_spell": 570756,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith."
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 108.15,
+      "expected": 120.51,
+      "expected_gain": 12.36,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 570756 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue -1 all 5 primary stats, BasePoints 11 + DieSides 1 = +12, TARGET_UNIT_CASTER_AREA_RAID). On race 1 (Human), The Human Spirit 20598 (aura 137 +3% Spirit) scales base 105 -> 108.15 and +12 flat Spirit -> +12 * 1.03 = +12.36 (120.51, stat_exact +- 0.05 on raid ally5; uncast control reads 108.15). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570756,
+      "name": "Greater Earthen Endurance (raid all 6 magic resistances +20)",
+      "kind": "metric_delta",
+      "variant": "resistances",
+      "label_suffix": "resistances",
+      "quote": "and all resistances by $s3 for $d.",
+      "trigger_spell": 570756,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "metric": "resistance",
+      "fields": {
+        "school": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith.",
+        "arms": [
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 2
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith.",
+            "source": "570756 E2 aura 143 MiscValue 126 adds +20 Fire resistance (school 2) on raid ally5."
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith.",
+            "source": "570756 E2 aura 143 MiscValue 126 adds +20 Nature resistance (school 3) on raid ally5."
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 4
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith.",
+            "source": "570756 E2 aura 143 MiscValue 126 adds +20 Frost resistance (school 4) on raid ally5."
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith.",
+            "source": "570756 E2 aura 143 MiscValue 126 adds +20 Shadow resistance (school 5) on raid ally5."
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 6
+            },
+            "before_expected": 0,
+            "expected": 20,
+            "tolerance": 0,
+            "reach_source": "Spell.dbc 570756 Effect[0..2] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 12 (100 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith.",
+            "source": "570756 E2 aura 143 MiscValue 126 adds +20 Arcane resistance (school 6) on raid ally5."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = 20 (Spell.dbc 570756 Effect[2] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE MiscValue 126 = all 6 magic schools Holy/Fire/Nature/Frost/Shadow/Arcane, BasePoints 19 + DieSides 1 = +20, TARGET_UNIT_CASTER_AREA_RAID). Uncast control reads 0 on all 6 magic schools on raid ally5; after a real cast of 570756, main reading (school 1 Holy) and ally_arm companion arms (schools 2..6) all read +20 exact (tol 0). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 570756,
+      "name": "Greater Earthen Endurance (duration 30 min on raid member)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and all resistances by $s3 for $d.",
+      "trigger_spell": 570756,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 570756,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1725000,
+      "expiry_wait_ms": 120000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1710000,
+          1790000
+        ],
+        "expired": [
+          1810000,
+          1890000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 1800000 ms (30 min, Spell.dbc 570756 DurationIndex 30 = 1800000 ms in SpellDuration.dbc). Uncast control reads aura 570756 absent (0) on grouped ally; after a real cast of 570756, reads aura 570756 present (1) at 1725000 ms (game_time [1710000, 1790000], above 1620000 ms = -10%) and expired (0) at 1845000 ms (game_time [1810000, 1890000], below 1980000 ms = +10%), excluding 10% off on both sides (ADR 0139 accelerated clock). Reference search 2026-11-27: see armor."
+    },
+    {
+      "spell": 572815,
+      "name": "Grove Instinct (ally restores +33 mana per 5 sec = +66 mana over 10 sec)",
+      "kind": "metric_delta",
+      "variant": "mana_per_5s",
+      "label_suffix": "mana_per_5s",
+      "quote": "Invokes a calm and earthly instinct on the friendly target, restoring $s1 mana every 5 seconds.",
+      "trigger_spell": 572815,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ],
+        "control_wait": true
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 66,
+      "expected_gain": 66,
+      "tolerance": 2,
+      "wait_ms": 10000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 33 mana per 5 sec (Spell.dbc 572815 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN MiscValue 0 Mana, BasePoints 32 + DieSides 1 = 33 mp5, TargetA 21 ALLY, DurationIndex 30 = 1800000 ms, ManaCostPct 5, cast_power 2000). Player::UpdateManaRegen (StatSystem.cpp:1115) adds 33 / 5.0f = +6.6 mana/sec to UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER, applied every 2000 ms tick in Player::Regenerate (Player.cpp:2014). Both phases zero ally mana (ally_power [[0, 0]]) and wait 10000 ms (control_wait: true, 5 ticks of 2000 ms) with regeneration enabled: uncast control reads baseline Spirit-only mana regenerated (measured 89); after casting 572815 at ally, reads 155 (+66 additional mana, (33 * 10 / 5 = 66, tol 2 absorbs tick fraction while excluding 0, -10% 59.4, +10% 72.6, and double 132). Reference search 2026-11-27: coa-history spell 572815: 0 events in 186 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 572815,
+      "name": "Instinct mutual exclusivity (Grove Instinct / Primal Instinct)",
+      "kind": "exclusivity",
+      "quote": "@ext:Players may only have one Instinct on them per Primalist at any one time.:ext@",
+      "chain": [
+        572815,
+        573349
+      ],
+      "wait_ms": 1500,
+      "observe_source": "data/sql/updates/pending_db_world/rev_1790822517061585293.sql spell_group 103955 (stack_rule 2, 'Primalist: one Instinct per caster on each recipient') groups Grove Instinct (base 572810 -> max rank 572815), Primal Instinct (base 800197 -> max rank 573349), Greater Grove Instinct (572817), and Greater Primal Instinct (680310). Casts 572815 then 573349 then 572815 on caster, verifying each Instinct removes the previous Instinct and keeps only itself (produces behaviour_exclusivity verdicts for both 572815 and 573349). Reference search 2026-11-27: coa-history 572815/573349: 0 events (Greater Primal Instinct 680310 has 141 casts across 15 logs); pending_db_world and Spell.dbc govern."
+    },
+    {
+      "spell": 572817,
+      "name": "Greater Grove Instinct (raid restores +33 mana per 5 sec = +66 mana over 10 sec)",
+      "kind": "metric_delta",
+      "variant": "mana_per_5s",
+      "label_suffix": "mana_per_5s",
+      "quote": "Invokes an Instinct in all raid and party members, restoring $s1 mana every 5 seconds.",
+      "trigger_spell": 572817,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ],
+        "control_wait": true,
+        "reach_source": "Spell.dbc 572817 Effect[0] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 10 (30 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith."
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 66,
+      "expected_gain": 66,
+      "tolerance": 2,
+      "wait_ms": 10000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 33 mana per 5 sec (Spell.dbc 572817 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN MiscValue 0 Mana, BasePoints 32 + DieSides 1 = 33 mp5, TARGET_UNIT_CASTER_AREA_RAID 30 yd, DurationIndex 30 = 1800000 ms, ManaCostPct 10, cast_power 2000). Both phases zero ally5 (raid subgroup 2) mana (ally_power [[0, 0]]) and wait 10000 ms (control_wait: true, 5 ticks of 2000 ms) with regeneration enabled: uncast control reads baseline Spirit-only mana regenerated (measured 89); after casting 572817, raid ally5 reads 155 (+66 additional mana, 33 * 10 / 5 = 66, tol 2 excludes 0, -10% 59.4, +10% 72.6, and double 132). Reference search 2026-11-27: coa-history spell 572817: 0 events in 186 logs; sidekick data.js Grovekeeper kit lists 572817; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 573349,
+      "name": "Primal Instinct (ally attack power +232)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Invokes a savage instinct on a friendly target, increasing attack power by $s1 for $d.",
+      "trigger_spell": 573349,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "ranged_attack_power",
+            "fields": {},
+            "before_expected": 47,
+            "expected": 279,
+            "tolerance": 0,
+            "source": "573349 Effect[1] aura 124 MOD_RANGED_ATTACK_POWER adds +232 RAP on ally (47 -> 279)."
+          }
+        ]
+      },
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126,
+      "expected": 358,
+      "expected_gain": 232,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 232 (Spell.dbc 573349 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER BasePoints 231 + DieSides 1 = +232 AP, Effect[1] aura 124 MOD_RANGED_ATTACK_POWER +232 RAP, TargetA 21 ALLY, ManaCostPct 5, cast_power 2000). Uncast control reads ally baseline AP 126 (RAP 47); after real cast of 573349 at grouped ally, reads live AP 358 (gain +232, tol 0 excludes 0 and +464) and companion arm RAP 279 (+232). Reference search 2026-11-27: coa-history spell 573349: 0 events in 186 logs (Greater Primal Instinct 680310 has 141 casts in 15 logs); installed Spell.dbc governs."
+    },
+    {
+      "spell": 573349,
+      "name": "Primal Instinct (duration 30 min on ally)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Invokes a savage instinct on a friendly target, increasing attack power by $s1 for $d.",
+      "trigger_spell": 573349,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 573349,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1725000,
+      "expiry_wait_ms": 120000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1710000,
+          1790000
+        ],
+        "expired": [
+          1810000,
+          1890000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 1800000 ms (30 min, Spell.dbc 573349 DurationIndex 30 = 1800000 ms in SpellDuration.dbc). Uncast control reads aura 573349 absent (0) on grouped ally; after real cast at ally, reads present (1) at 1725000 ms (game_time [1710000, 1790000], above 1620000 ms = -10%) and expired (0) at 1845000 ms (game_time [1810000, 1890000], below 1980000 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see attack_power."
+    },
+    {
+      "spell": 581315,
+      "name": "Essence of Nature (ally Nature resistance +60)",
+      "kind": "metric_delta",
+      "variant": "nature_resistance",
+      "label_suffix": "nature_resistance",
+      "quote": "Increases the Nature resistance of targeted party member by $s1.",
+      "trigger_spell": 581315,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 60 (Spell.dbc 581315 Effect[0] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE MiscValue 8 Nature = school 3, BasePoints 59 + DieSides 1 = +60, TargetA 57 TARGET_UNIT_TARGET_RAID, ManaCostPct 20, cast_power 2000). Uncast control reads ally Nature resistance 0; after real cast of 581315 at grouped ally, reads +60 exact (tol 0 excludes 0 and +120). Reference search 2026-11-27: coa-history spell 581315: 0 events in 186 logs (Greater Essence of Nature 582261 has 46 casts / 705 applies across 10 logs); installed Spell.dbc governs."
+    },
+    {
+      "spell": 581315,
+      "name": "Essence of Nature (duration 10 min on ally)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 581315,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 581315,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 575000,
+      "expiry_wait_ms": 40000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          560000,
+          595000
+        ],
+        "expired": [
+          605000,
+          640000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 600000 ms (10 min, Spell.dbc 581315 DurationIndex 6 = 600000 ms in SpellDuration.dbc). Uncast control reads aura 581315 absent (0) on grouped ally; after real cast at ally, reads present (1) at 575000 ms (game_time [560000, 595000], above 540000 ms = -10%) and expired (0) at 615000 ms (game_time [605000, 640000], below 660000 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see nature_resistance."
+    },
+    {
+      "spell": 582261,
+      "name": "Greater Essence of Nature (party Nature resistance +60)",
+      "kind": "metric_delta",
+      "variant": "nature_resistance",
+      "label_suffix": "nature_resistance",
+      "quote": "Increases Nature resistance of all party members by $s1.",
+      "trigger_spell": 582261,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 0,
+            "expected": 60,
+            "tolerance": 0,
+            "source": "582261 E0 aura 143 MiscValue 8 adds +60 Nature resistance (school 3) to second party ally."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "resistance",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 0,
+            "expected": 60,
+            "tolerance": 0,
+            "source": "582261 E0 aura 143 MiscValue 8 adds +60 Nature resistance (school 3) to caster."
+          }
+        ]
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 60 (Spell.dbc 582261 Effect[0] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE MiscValue 8 Nature = school 3, BasePoints 59 + DieSides 1 = +60, TargetA 56 TARGET_UNIT_CASTER_AREA_RAID 30 yd, ManaCostPct 40, cast_power 2000). Uncast control reads 0 Nature resistance on caster, ally, and ally2; after real cast of 582261, all three read +60 exact (tol 0 excludes 0 and +120). Reference search 2026-11-27: coa-history spell 582261: 46 SPELL_CAST_SUCCESS / 705 SPELL_AURA_APPLIED across 10 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 582261,
+      "name": "Greater Essence of Nature (duration 10 min on party member)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 582261,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 582261,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 575000,
+      "expiry_wait_ms": 40000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          560000,
+          595000
+        ],
+        "expired": [
+          605000,
+          640000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 600000 ms (10 min, Spell.dbc 582261 DurationIndex 6 = 600000 ms in SpellDuration.dbc). Uncast control reads aura 582261 absent (0) on grouped ally; after real cast of 582261, reads present (1) at 575000 ms (game_time [560000, 595000], above 540000 ms = -10%) and expired (0) at 615000 ms (game_time [605000, 640000], below 660000 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see nature_resistance."
+    },
+    {
+      "spell": 680310,
+      "name": "Greater Primal Instinct (raid attack power +232)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Invokes an Instinct in all raid and party members, increasing attack power by $s1 for $d.",
+      "trigger_spell": 680310,
+      "target": "caster",
+      "measure_actor": "ally5",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 680310 Effect[0..1] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 23 (40 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith.",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "attack_power",
+            "fields": {},
+            "before_expected": 126,
+            "expected": 358,
+            "tolerance": 0,
+            "source": "Party subgroup 1 ally gains +232 AP (126 -> 358) from 680310 E0 aura 99."
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "ranged_attack_power",
+            "fields": {},
+            "before_expected": 47,
+            "expected": 279,
+            "tolerance": 0,
+            "reach_source": "Spell.dbc 680310 Effect[0..1] EffectImplicitTargetA 56 (TARGET_UNIT_CASTER_AREA_RAID), EffectRadiusIndex 23 (40 yd); Spell.cpp TARGET_UNIT_CASTER_AREA_RAID selects raid members across subgroups via IsInRaidWith.",
+            "source": "Raid subgroup 2 ally5 gains +232 RAP (47 -> 279) from 680310 E1 aura 124."
+          }
+        ]
+      },
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126,
+      "expected": 358,
+      "expected_gain": 232,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 232 (Spell.dbc 680310 Effect[0] aura 99 MOD_ATTACK_POWER BasePoints 231 + DieSides 1 = +232 AP, Effect[1] aura 124 MOD_RANGED_ATTACK_POWER +232 RAP, TARGET_UNIT_CASTER_AREA_RAID 40 yd, ManaCostPct 10, cast_power 2000). Uncast control reads 126 AP on raid ally5 (and party ally); after real cast of 680310, reads live AP 358 (gain +232, tol 0 excludes 0 and +464) on both ally5 and ally, plus companion arm RAP 279 on ally5. Reference search 2026-11-27: coa-history spell 680310: 141 SPELL_CAST_SUCCESS / 1089 SPELL_AURA_APPLIED across 15 logs; installed Spell.dbc governs."
+    },
+    {
+      "spell": 680310,
+      "name": "Greater Primal Instinct (duration 30 min on raid member)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Invokes an Instinct in all raid and party members, increasing attack power by $s1 for $d.",
+      "trigger_spell": 680310,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 680310,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 1725000,
+      "expiry_wait_ms": 120000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1710000,
+          1790000
+        ],
+        "expired": [
+          1810000,
+          1890000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 1800000 ms (30 min, Spell.dbc 680310 DurationIndex 30 = 1800000 ms in SpellDuration.dbc). Uncast control reads aura 680310 absent (0) on grouped ally; after real cast of 680310, reads present (1) at 1725000 ms (game_time [1710000, 1790000], above 1620000 ms = -10%) and expired (0) at 1845000 ms (game_time [1810000, 1890000], below 1980000 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see attack_power."
+    },
+    {
+      "spell": 707735,
+      "name": "Ursoc's Bellow (radius 10 yd)",
+      "kind": "radius_edge",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "Bellow with the might of Ursoc, reduce attack power of enemies within $a1 yds by $S1 for $d.",
+      "gate_spell": 707735,
+      "cast_spell": 707735,
+      "cast_at": "caster",
+      "hit_spell": 707735,
+      "hit_metric": "aura",
+      "power": 150,
+      "radius": 10,
+      "dummy_reach": 1.275,
+      "primary_yd": 0.1,
+      "repeats": 1,
+      "settle_ms": 1500,
+      "leeway": true,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB; read 1.275 in Templar 1161 run 20261112-053731), added for a player caster against a non-player target (Spell.cpp:9481-9483); the judge reads each reach again and refuses a layout that does not bracket the edge",
+      "observe_source": "$a1 = 10 yd (Spell.dbc 707735 Effect[0] aura 99 MOD_ATTACK_POWER, TargetA 22 SRC_CASTER, TargetB 15 TARGET_UNIT_SRC_AREA_ENEMY, EffectRadiusIndex 13 = 10 yd, PowerType 1 Rage ManaCost 150). Effective radius adds player leeway (2.66 yd at run_speed_rate 1.0, Spell.cpp:1401 / Object.cpp:1787) plus dummy combat reach 1.275 yd (G-29). Brackets the edge with a dummy 0.5 yd inside and 0.5 yd outside, reading aura 707735 (control before learning 707735 hits none; treatment hits inside only). Reference search 2026-11-27: coa-history spell 707735: 59 SPELL_CAST_SUCCESS / 139 SPELL_AURA_APPLIED across 11 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707735,
+      "name": "Ursoc's Bellow (reduces enemy attack power by 152 at level 60)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Bellow with the might of Ursoc, reduce attack power of enemies within $a1 yds by $S1 for $d.",
+      "trigger_spell": 707735,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          35785,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 980,
+      "expected": 828,
+      "expected_gain": -152,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$S1 = 152 at level 60 (Spell.dbc 707735 BaseLevel 48, MaxLevel 62, Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER, BasePoints -141 + DieSides 1 + int((60 - 48) * -1.0) = -152 AP, PowerType 1 Rage ManaCost 150, cast_power 1000). Dummy 36 carries precondition fixture 35785 (Attack Power +980) on top of its ~38-42 base AP to prevent zero-clamping: uncast control reads dummy attack_power >= 980 (measured 1018 and 1022 across runs); after real cast of 707735 drops by exactly 152 (measured 866 and 870; expected_gain -152, tol 0.5 excludes 0, -10% -136.8, +10% -167.2, and doubled -304). Reference search 2026-11-27: see radius."
+    },
+    {
+      "spell": 707735,
+      "name": "Ursoc's Bellow (duration 30 sec on enemy)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Bellow with the might of Ursoc, reduce attack power of enemies within $a1 yds by $S1 for $d.",
+      "trigger_spell": 707735,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 707735,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 28800,
+      "expiry_wait_ms": 2400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          28000,
+          29600
+        ],
+        "expired": [
+          30400,
+          32000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 30000 ms (Spell.dbc 707735 DurationIndex 9 = 30000 ms in SpellDuration.dbc). Uncast control reads aura 707735 absent (0) on dummy; after real cast of 707735, reads present (1) at 28800 ms (game_time [28000, 29600], above 27000 ms = -10%) and expired (0) at 31200 ms (game_time [30400, 32000], below 33000 ms = +10%), excluding 10% off on both sides. Reference search 2026-11-27: see radius."
+    },
+    {
+      "spell": 807734,
+      "name": "Heart of the Mountain (+150% threat multiplier = 2.50x)",
+      "kind": "metric_delta",
+      "variant": "threat_mult",
+      "label_suffix": "threat_mult",
+      "quote": "Therazane favors you, increasing your threat generated by $s1%.",
+      "trigger_spell": 807734,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 1
+      },
+      "before_expected": 1.0,
+      "expected": 2.5,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 150 (Spell.dbc 807734 Effect[0] aura 10 SPELL_AURA_MOD_THREAT MiscValue 127 all schools, BasePoints 149 + DieSides 1 = +150% -> 2.50x). Uncast control reads caster threat_multiplier = 1.0; real cast of 807734 reads 2.50 +- 0.001 (excludes 1.00 and doubled 4.00). Paired with threat_control and threat measuring live threat_per_damage on dummy. Reference search 2026-11-27: coa-history spell 807734: 0 events in 186 logs; sidekick data.js Mountain King kit lists 807734; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807734,
+      "name": "Heart of the Mountain (control: Stoneshard threat per damage without buff is 1.0x)",
+      "kind": "metric_delta",
+      "variant": "threat_control",
+      "label_suffix": "threat_control",
+      "quote": "Therazane favors you, increasing your threat generated by $s1%.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "gate_spell": 681536,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681536,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Stoneshard 681536 lands once on dummy in control without 807734."
+          }
+        ]
+      },
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "tolerance": 0.03,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm for Heart of the Mountain 807734 (+150% threat): casts Stoneshard 681536 (Physical damage, 2000 ms cast, Speed 30, SpellLevel 60, 400 Rage cost, cast_power 1000, player_spell_power 20000 -> ~16400 damage after 887019 -15% and armor so SpellLevel 60 initial threat contributes ~0.004) at fresh dummy without 807734 active -> expected threat_per_damage 1.00 (tol 0.03). Precondition 33143 on dummy disables crits. Companion arm confirms spell_damage_count == 1. Paired with threat_mult and threat. Reference search 2026-11-27: see threat_mult."
+    },
+    {
+      "spell": 807734,
+      "name": "Heart of the Mountain (Stoneshard threat per damage with buff is 5.0x = 2.5x * TankStance 2.0)",
+      "kind": "metric_delta",
+      "variant": "threat",
+      "label_suffix": "threat",
+      "quote": "Therazane favors you, increasing your threat generated by $s1%.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "gate_spell": 807734,
+      "setup_casts": [
+        807734
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681536,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Stoneshard 681536 lands once on dummy under active 807734."
+          }
+        ]
+      },
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5.0,
+      "tolerance": 0.05,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 150 (Spell.dbc 807734 Effect[0] aura 10 SPELL_AURA_MOD_THREAT MiscValue 127 all schools, BasePoints 149 + DieSides 1 = +150% -> 2.50x) multiplied by Rate.Threat.TankStance 2.0f (src/server/apps/worldserver/worldserver.conf.dist:2225, WorldConfig.cpp:192, ThreatManager.cpp:757-758, AscensionTankStances.h:10-17 where 807734 is in [807725, 807736]; matches Bloodmage Eternal Curse 807736 precedent) yields 2.50 * 2.0 = 5.00x. Real cast of 807734 on caster followed by Stoneshard 681536 (cast_power 1000, player_spell_power 20000) at fresh dummy reads dummy threat_per_damage = 5.00 (tol 0.05 excludes control 1.00, unmultiplied 2.50, and -10%/+10% off). Companion arm confirms spell_damage_count == 1. Paired with threat_mult and threat_control. Reference search 2026-11-27: see threat_mult."
+    },
+    {
+      "spell": 560055,
+      "name": "Blessing of Neptulon (Hand of the Earthmother bounces to 1 nearby ally)",
+      "kind": "ally_heal_reach",
+      "variant": "hand_bounce",
+      "label_suffix": "hand_bounce",
+      "quote": "Your Hand of the Earthmother now bounces to 1 ally near the primary target.",
+      "gate_spell": 560055,
+      "learn": [
+        502808
+      ],
+      "allies": [
+        {
+          "id": "primary",
+          "dx": 3,
+          "dy": 0,
+          "health": 500,
+          "maximum": 10000
+        },
+        {
+          "id": "bounce",
+          "dx": 5,
+          "dy": 0,
+          "health": 500,
+          "maximum": 10000
+        },
+        {
+          "id": "third",
+          "dx": 8,
+          "dy": 0,
+          "health": 600,
+          "maximum": 10000
+        }
+      ],
+      "casts": [
+        {
+          "spell": 502808,
+          "target": "primary",
+          "watch_ms": 1500,
+          "poll_ms": 500,
+          "refill_power": 1000
+        }
+      ],
+      "checks": [
+        {
+          "name": "hand_bounce",
+          "judge": "reach",
+          "spell": 502808,
+          "reference": "primary",
+          "minimum": 1,
+          "healed": [
+            "primary",
+            "bounce"
+          ],
+          "unhealed": [
+            "third"
+          ],
+          "control_allowed": [
+            "primary"
+          ]
+        }
+      ],
+      "observe_source": "Spell.dbc 560055 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 17 SPELLMOD_JUMP_TARGETS, BasePoints 0 + DieSides 1 = +1 on EffectSpellClassMask[1] 0x8 matching Hand of the Earthmother 502808 (EffectChainTarget[0] = 1 -> 1 + 1 = 2 total targets = primary + 1 nearby ally; Grovekeeper set 2533 War Maul). Three injured grouped allies stand at 3, 5, and 8 yd: without 560055 (control), Hand of the Earthmother 502808 (350 Rage, instant) heals only primary (bounce=0, third=0); after learning 560055 it heals primary and bounce while leaving third unhealed (0), proving exactly +1 additional nearby ally. Limit: no witness spell is cast on third, so third = 0 confirms only two allies were healed at these coordinates and does not independently exclude a placement fault on third. Reference search 2026-11-27: coa-history spell 560055: 0 events in 186 logs (passive; positive control 502808 has 541 casts / 630 heals across 16 logs); bindmysoul talents.normalized.json (id 31-84-2-3b) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],

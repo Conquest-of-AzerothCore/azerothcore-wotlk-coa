@@ -1213,13 +1213,14 @@
       {
         "claim": "You now passively generate $/10;s1 Rage",
         "labels": [
-          "504193 effect_value e0 #0"
+          "504193 behaviour_metric_delta rage_amount"
         ]
       },
       {
         "claim": "every $t1 sec",
         "labels": [
-          "504193 aura_amplitude_ms #1"
+          "504193 behaviour_metric_delta period_before",
+          "504193 behaviour_metric_delta period_after"
         ]
       }
     ]
@@ -2048,7 +2049,9 @@
   {
     "spell": 560055,
     "clause": "Your Hand of the Earthmother now bounces to 1 ally near the primary target.",
-    "labels": [],
+    "labels": [
+      "560055 behaviour_metric_delta hand_bounce"
+    ],
     "kind": "claim"
   },
   {
@@ -2721,8 +2724,7 @@
     "spell": 570756,
     "clause": "Grants earthen endurance to all party and raid members, increasing their armor by $s1,",
     "labels": [
-      "570756 effect_value e0 #0",
-      "570756 aura_amount e0 #0"
+      "570756 behaviour_metric_delta armor"
     ],
     "kind": "claim"
   },
@@ -2734,25 +2736,32 @@
       {
         "claim": "all attributes by $s2: Strength",
         "labels": [
-          "570756 effect_value e1 #1",
-          "570756 aura_amount e1 #1"
+          "570756 behaviour_metric_delta strength"
         ]
       },
       {
         "claim": "all attributes by $s2: Agility",
-        "labels": []
+        "labels": [
+          "570756 behaviour_metric_delta agility"
+        ]
       },
       {
         "claim": "all attributes by $s2: Stamina",
-        "labels": []
+        "labels": [
+          "570756 behaviour_metric_delta stamina"
+        ]
       },
       {
         "claim": "all attributes by $s2: Intellect",
-        "labels": []
+        "labels": [
+          "570756 behaviour_metric_delta intellect"
+        ]
       },
       {
         "claim": "all attributes by $s2: Spirit",
-        "labels": []
+        "labels": [
+          "570756 behaviour_metric_delta spirit"
+        ]
       }
     ]
   },
@@ -2764,14 +2773,13 @@
       {
         "claim": "and all resistances by $s3",
         "labels": [
-          "570756 effect_value e2 #2",
-          "570756 aura_amount e2 #2"
+          "570756 behaviour_metric_delta resistances"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "570756 aura_duration_ms #3"
+          "570756 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -2780,8 +2788,7 @@
     "spell": 572815,
     "clause": "Invokes a calm and earthly instinct on the friendly target, restoring $s1 mana every 5 seconds.",
     "labels": [
-      "572815 effect_value e0 #0",
-      "572815 aura_amount e0 #0"
+      "572815 behaviour_metric_delta mana_per_5s"
     ],
     "kind": "claim"
   },
@@ -2789,7 +2796,7 @@
     "spell": 572815,
     "clause": "@ext:Players may only have one Instinct on them per Primalist at any one time.:ext@",
     "labels": [
-      "572815 effect_value #1"
+      "572815 behaviour_exclusivity"
     ],
     "kind": "claim"
   },
@@ -2797,8 +2804,7 @@
     "spell": 572817,
     "clause": "Invokes an Instinct in all raid and party members, restoring $s1 mana every 5 seconds.",
     "labels": [
-      "572817 effect_value e0 #0",
-      "572817 aura_amount e0 #0"
+      "572817 behaviour_metric_delta mana_per_5s"
     ],
     "kind": "claim"
   },
@@ -2967,8 +2973,7 @@
     "spell": 581315,
     "clause": "Increases the Nature resistance of targeted party member by $s1.",
     "labels": [
-      "581315 effect_value e0 #0",
-      "581315 aura_amount e0 #0"
+      "581315 behaviour_metric_delta nature_resistance"
     ],
     "kind": "claim"
   },
@@ -2976,7 +2981,7 @@
     "spell": 581315,
     "clause": "Lasts $d.",
     "labels": [
-      "581315 aura_duration_ms #1"
+      "581315 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -2984,8 +2989,7 @@
     "spell": 582261,
     "clause": "Increases Nature resistance of all party members by $s1.",
     "labels": [
-      "582261 effect_value e0 #0",
-      "582261 aura_amount e0 #0"
+      "582261 behaviour_metric_delta nature_resistance"
     ],
     "kind": "claim"
   },
@@ -2993,7 +2997,7 @@
     "spell": 582261,
     "clause": "Lasts $d.",
     "labels": [
-      "582261 aura_duration_ms #1"
+      "582261 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -3005,14 +3009,13 @@
       {
         "claim": "Invokes an Instinct in all raid and party members, increasing attack power by $s1",
         "labels": [
-          "680310 effect_value e0 #0",
-          "680310 aura_amount e0 #0"
+          "680310 behaviour_metric_delta attack_power"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "680310 aura_duration_ms #1"
+          "680310 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -3805,20 +3808,19 @@
       {
         "claim": "within $a1 yds",
         "labels": [
-          "707735 effect_radius e0 #0"
+          "707735 behaviour_metric_delta radius"
         ]
       },
       {
         "claim": "Bellow with the might of Ursoc, reduce attack power of enemies by $S1",
         "labels": [
-          "707735 effect_value e0 #1",
-          "707735 aura_amount e0 #1"
+          "707735 behaviour_metric_delta attack_power"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "707735 aura_duration_ms #2"
+          "707735 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -4057,7 +4059,7 @@
     "spell": 706165,
     "clause": "Your Primal Rush now generates $/10;s1 additional Rage.",
     "labels": [
-      "706165 effect_value e0 #0"
+      "706165 behaviour_metric_delta rage"
     ],
     "kind": "claim"
   },
@@ -4182,12 +4184,14 @@
       {
         "claim": "Increases the effectiveness of Boons by $s1%",
         "labels": [
-          "706203 effect_value e0 #0"
+          "706203 behaviour_metric_delta boon_wolf"
         ]
       },
       {
         "claim": "Increases the effectiveness of Instincts by $s1%",
-        "labels": []
+        "labels": [
+          "706203 behaviour_metric_delta instinct_primal"
+        ]
       }
     ]
   },
@@ -4199,12 +4203,14 @@
       {
         "claim": "Increases the effectiveness of Boons by $s1%",
         "labels": [
-          "706204 effect_value e0 #0"
+          "706204 behaviour_metric_delta boon_wolf"
         ]
       },
       {
         "claim": "Increases the effectiveness of Instincts by $s1%",
-        "labels": []
+        "labels": [
+          "706204 behaviour_metric_delta instinct_primal"
+        ]
       }
     ]
   },
@@ -4638,7 +4644,8 @@
     "spell": 707810,
     "clause": "Increases the duration Earthquake by $/1000;s1 sec",
     "labels": [
-      "707810 effect_value e0 #0"
+      "707810 behaviour_metric_delta duration_lasts",
+      "707810 behaviour_metric_delta duration_ends"
     ],
     "kind": "claim"
   },
@@ -4646,7 +4653,7 @@
     "spell": 707810,
     "clause": "and increases its damage dealt by $s2%.",
     "labels": [
-      "707810 effect_value e1 #1"
+      "707810 behaviour_hit_ratio earthquake_damage"
     ],
     "kind": "claim"
   },
@@ -4742,7 +4749,9 @@
     "spell": 502808,
     "clause": "Rejuvenate an ally, healing them for ${$m1+0+$AP*0.2+$BH*0.3}.",
     "labels": [
-      "502808 effect_value #0"
+      "502808 behaviour_metric_delta heal_base",
+      "502808 behaviour_metric_delta heal_sp",
+      "502808 behaviour_metric_delta heal_ap"
     ],
     "kind": "claim"
   },
@@ -4773,10 +4782,20 @@
   {
     "spell": 520566,
     "clause": "Strike with both weapons, dealing Weapon Damage plus ${$m1+0}.",
-    "labels": [
-      "520566 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "dealing Weapon Damage plus ${$m1+0}.",
+        "labels": [
+          "520566 behaviour_metric_delta mh_base",
+          "520566 behaviour_metric_delta mh_ap"
+        ]
+      },
+      {
+        "claim": "Strike with both weapons",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 800141,
@@ -5124,14 +5143,13 @@
       {
         "claim": "Invokes a savage instinct on a friendly target, increasing attack power by $s1",
         "labels": [
-          "573349 effect_value e0 #0",
-          "573349 aura_amount e0 #0"
+          "573349 behaviour_metric_delta attack_power"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "573349 aura_duration_ms #1"
+          "573349 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -5140,7 +5158,7 @@
     "spell": 573349,
     "clause": "@ext:Players may only have one Instinct on them per Primalist at any one time.:ext@",
     "labels": [
-      "573349 effect_value #2"
+      "573349 behaviour_exclusivity"
     ],
     "kind": "claim"
   },
@@ -5211,7 +5229,12 @@
     "spell": 802494,
     "clause": "Reduces the cooldown of Primal Rush and Boulder Dash by $s1%.",
     "labels": [
-      "802494 effect_value e0 #0"
+      "802494 cost_gate 502724 primal_rush without",
+      "802494 cost_gate 502724 primal_rush with",
+      "802494 cost_gate 502724 primal_rush beyond",
+      "802494 cost_gate 500692 boulder_dash_without without",
+      "802494 cost_gate 500692 boulder_dash_with with",
+      "802494 cost_gate 500692 boulder_dash_beyond beyond"
     ],
     "kind": "claim"
   },
@@ -6567,8 +6590,9 @@
     "spell": 807734,
     "clause": "Therazane favors you, increasing your threat generated by $s1%.",
     "labels": [
-      "807734 effect_value e0 #0",
-      "807734 aura_amount e0 #0"
+      "807734 behaviour_metric_delta threat_mult",
+      "807734 behaviour_metric_delta threat_control",
+      "807734 behaviour_metric_delta threat"
     ],
     "kind": "claim"
   },
