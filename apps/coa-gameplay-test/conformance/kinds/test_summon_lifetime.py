@@ -214,8 +214,9 @@ class SummonLifetimeSpawnAtCastTests(unittest.TestCase):
                      if entry['kind'] == 'summon_lifetime' and entry['spell'] == 705747)
         return {**entry, 'spawn_window': [1, 300], 'end_window': [14000, 16000], **changes}
 
-    def judged(self, spawn_at_cast: bool, pre: float = 0.0) -> str:
-        _, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.entry(spawn_at_cast=spawn_at_cast))
+    def judged(self, spawn_at_cast: bool, pre: float = 0.0, gone_ms: float = 15001.0, end_low: int = 14000) -> str:
+        _, [expectation] = behaviour_scenario(load_fixture_class_file(23),
+                                              self.entry(spawn_at_cast=spawn_at_cast, end_window=[end_low, 16000]))
         model = expectation.model
         values = {model['control']: 0.0, model['released']: 0.0, model['starts']['control']: 0.0,
                   model['starts']['treatment']: 100000.0}
@@ -224,10 +225,10 @@ class SummonLifetimeSpawnAtCastTests(unittest.TestCase):
             self.assertEqual(spawn[0][0], model['starts']['treatment'])
             values[spawn[0][1]] = pre
             spawn = spawn[1:]
-        for window, low, marks in (('spawn', 1, spawn), ('end', 14000, model['polls']['end'])):
+        for window, low, marks in (('spawn', 1, spawn), ('end', end_low, model['polls']['end'])):
             for index, (at, count) in enumerate(marks):
                 offset = low + index * 25.0
-                values[at], values[count] = 100000.0 + offset, 1.0 if offset < 15001.0 else 0.0
+                values[at], values[count] = 100000.0 + offset, 1.0 if offset < gone_ms else 0.0
         return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
@@ -248,6 +249,11 @@ class SummonLifetimeSpawnAtCastTests(unittest.TestCase):
         self.assertEqual(self.judged(True), 'ok')
         self.assertEqual(self.judged(False), 'unmeasured')
         self.assertEqual(self.judged(True, pre=1.0), 'unmeasured')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_creature_gone_well_before_the_stated_lifetime_alerts_with_the_read_before_the_cast(self):
+        self.assertEqual(self.judged(True, gone_ms=13000.0, end_low=12000), 'alert')
+        self.assertEqual(self.judged(True, gone_ms=15001.0, end_low=12000), 'ok')
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_spawn_at_cast_is_a_boolean(self):
