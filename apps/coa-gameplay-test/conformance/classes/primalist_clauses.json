@@ -159,7 +159,10 @@
     "spell": 300691,
     "clause": "Increases the damage of Wildclaw and Rylak's Bite by $s1% against bleeding enemies.",
     "labels": [
-      "300691 effect_value e0 #0"
+      "300691 behaviour_hit_ratio wildclaw_bleeding",
+      "300691 behaviour_hit_ratio wildclaw_not_bleeding",
+      "300691 behaviour_metric_delta rylaks_bite_bleeding",
+      "300691 behaviour_metric_delta rylaks_bite_not_bleeding"
     ],
     "kind": "claim"
   },
@@ -304,12 +307,17 @@
       {
         "claim": "Increases the damage dealt by Seismic abilities by $s2%",
         "labels": [
-          "300698 effect_value e1 #0"
+          "300698 behaviour_hit_ratio seismic_crash_damage",
+          "300698 behaviour_hit_ratio seismic_spike_damage",
+          "300698 behaviour_hit_ratio seismic_smash_damage"
         ]
       },
       {
         "claim": "and allows their periodic damage to critically strike.",
-        "labels": []
+        "labels": [
+          "300698 behaviour_metric_delta seismic_crash_periodic_crit",
+          "300698 behaviour_metric_delta seismic_tremor_periodic_crit"
+        ]
       }
     ]
   },
@@ -564,7 +572,11 @@
   {
     "spell": 301087,
     "clause": "Critical strikes with Totemic Smash now trigger the area of effect portion of its damage an additional time.",
-    "labels": [],
+    "labels": [
+      "301087 behaviour_metric_delta crit_aoe_repeat",
+      "301087 behaviour_metric_delta non_crit_control",
+      "301087 behaviour_metric_delta aoe_damage_amount"
+    ],
     "kind": "claim"
   },
   {
@@ -633,13 +645,15 @@
       {
         "claim": "Totemic Smash and Rylak's Bite now causes enemies to bleed for ${$560313m1*$<scalingbp>+$AP*0.045}",
         "labels": [
-          "500294 effect_value 560313e0 #0"
+          "500294 behaviour_metric_delta totemic_smash_bleed_base",
+          "500294 behaviour_metric_delta totemic_smash_bleed_ap",
+          "500294 behaviour_metric_delta rylaks_bite_bleed"
         ]
       },
       {
         "claim": "over $560313d",
         "labels": [
-          "500294 spell_duration 560313 #1"
+          "500294 behaviour_metric_delta bleed_duration"
         ]
       }
     ]
@@ -647,7 +661,9 @@
   {
     "spell": 500294,
     "clause": "stacking 2 times.",
-    "labels": [],
+    "labels": [
+      "500294 behaviour_metric_delta stack_cap_2"
+    ],
     "kind": "claim"
   },
   {
@@ -773,12 +789,15 @@
       {
         "claim": "Rush forward $a2 yd through enemies in a line,",
         "labels": [
-          "502724 effect_radius e1 #0"
+          "502724 behaviour_metric_delta rush_displacement",
+          "502724 behaviour_metric_delta enemies_in_line"
         ]
       },
       {
         "claim": "$?s92148[You and your pet r][R]ush forward",
-        "labels": []
+        "labels": [
+          "502724 behaviour_metric_delta pet_rush"
+        ]
       }
     ]
   },
@@ -786,7 +805,7 @@
     "spell": 502724,
     "clause": "dealing ${$m3+0} Nature damage.",
     "labels": [
-      "502724 effect_value e2 #1"
+      "502724 behaviour_metric_delta nature_damage"
     ],
     "kind": "claim"
   },
@@ -794,7 +813,7 @@
     "spell": 502724,
     "clause": "Generates $/10;s1 Rage.",
     "labels": [
-      "502724 effect_value e0 #2"
+      "502724 behaviour_metric_delta rage_gain"
     ],
     "kind": "claim"
   },
@@ -856,7 +875,7 @@
     "spell": 500937,
     "clause": "Totemic Smash now applies Totemic Crash to an enemy for $547213d.",
     "labels": [
-      "500937 spell_duration 547213 #0"
+      "500937 behaviour_metric_delta crash_duration"
     ],
     "kind": "claim"
   },
@@ -867,11 +886,17 @@
     "claims": [
       {
         "claim": "At the end of the duration, you cast Totemic Smash against them for free.",
-        "labels": []
+        "labels": [
+          "500937 behaviour_metric_delta free_echo_cast",
+          "500937 behaviour_metric_delta echo_not_early"
+        ]
       },
       {
         "claim": "if you are within 5 yds of the target,",
-        "labels": []
+        "labels": [
+          "500937 behaviour_metric_delta range_inside",
+          "500937 behaviour_metric_delta range_beyond"
+        ]
       }
     ]
   },
@@ -1061,11 +1086,15 @@
     "claims": [
       {
         "claim": "Seismic Spike now causes your Wildclaws to strike up to 4 additional nearby targets,",
-        "labels": []
+        "labels": [
+          "503717 behaviour_metric_delta extra_targets"
+        ]
       },
       {
         "claim": "dealing reduced damage with each additional enemy struck.",
-        "labels": []
+        "labels": [
+          "503717 behaviour_metric_delta reduced_damage_chain"
+        ]
       }
     ]
   },
@@ -1073,7 +1102,7 @@
     "spell": 503717,
     "clause": "Lasts $800041d.",
     "labels": [
-      "503717 spell_duration 800041 #0"
+      "503717 behaviour_metric_delta buff_duration"
     ],
     "kind": "claim"
   },
@@ -1547,7 +1576,7 @@
   },
   {
     "spell": 504446,
-    "clause": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+    "clause": "With every strike, the Earthmother\u2019s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
     "labels": [
       "504446 effect_value e0 #0"
     ],
@@ -3018,7 +3047,10 @@
     "spell": 574323,
     "clause": "Periodic damage now has a $h% chance to reset the cooldown of your Seismic abilties",
     "labels": [
-      "574323 effect_value #0"
+      "574323 behaviour_metric_delta periodic_reset_rate",
+      "574323 behaviour_metric_delta resets_seismic_spike_cd",
+      "574323 behaviour_metric_delta resets_seismic_grasp_cd",
+      "574323 behaviour_metric_delta direct_damage_no_proc"
     ],
     "kind": "claim"
   },
@@ -3030,12 +3062,15 @@
       {
         "claim": "within $562312d",
         "labels": [
-          "574323 spell_duration 562312 #1"
+          "574323 behaviour_metric_delta free_cast_duration"
         ]
       },
       {
         "claim": "and cause your next cast to be free of cost.",
-        "labels": []
+        "labels": [
+          "574323 behaviour_metric_delta free_next_cast",
+          "574323 behaviour_metric_delta consumed_after_one_cast"
+        ]
       }
     ]
   },
@@ -5078,13 +5113,15 @@
       {
         "claim": "Smash an enemy for $s1% Weapon Damage",
         "labels": [
-          "802557 effect_value e0 #0"
+          "802557 behaviour_metric_delta primary_base",
+          "802557 behaviour_metric_delta primary_ap"
         ]
       },
       {
         "claim": "plus ${$m3+0}",
         "labels": [
-          "802557 effect_value e2 #1"
+          "802557 behaviour_metric_delta primary_base",
+          "802557 behaviour_metric_delta primary_ap"
         ]
       }
     ]
@@ -5097,19 +5134,20 @@
       {
         "claim": "Deals an additional ${$m2+$AP*0.35} damage",
         "labels": [
-          "802557 effect_value e1 #2"
+          "802557 behaviour_metric_delta aoe_base",
+          "802557 behaviour_metric_delta aoe_ap"
         ]
       },
       {
         "claim": "to up to $500945i enemies",
         "labels": [
-          "802557 effect_value #3"
+          "802557 behaviour_metric_delta aoe_target_cap"
         ]
       },
       {
         "claim": "within $500945a1 yds",
         "labels": [
-          "802557 effect_radius 500945e0 #4"
+          "802557 behaviour_metric_delta aoe_radius_edge"
         ]
       }
     ]
@@ -5740,7 +5778,7 @@
     "spell": 503264,
     "clause": "Create stalactites that strike your enemy ${($d*1000/$T1)+1} times,",
     "labels": [
-      "503264 effect_value #0"
+      "503264 behaviour_metric_delta strike_count"
     ],
     "kind": "claim"
   },
@@ -5752,13 +5790,15 @@
       {
         "claim": "dealing ${(($d*1000/$T1)+1)*($m1+$SP*.20+$AP*0.06)} Physical damage",
         "labels": [
-          "503264 effect_value #1"
+          "503264 behaviour_metric_delta damage_base",
+          "503264 behaviour_metric_delta damage_sp",
+          "503264 behaviour_metric_delta damage_ap"
         ]
       },
       {
         "claim": "over $d",
         "labels": [
-          "503264 aura_duration_ms #2"
+          "503264 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -5771,12 +5811,14 @@
       {
         "claim": "Generates $/10;681355s1 Rage.",
         "labels": [
-          "503264 effect_value 681355e0 #3"
+          "503264 behaviour_metric_delta rage_gain"
         ]
       },
       {
         "claim": "$?s92149[ 2 stacks of Earthshaping. and][]",
-        "labels": []
+        "labels": [
+          "503264 behaviour_metric_delta earthshaping_stacks"
+        ]
       }
     ]
   },
@@ -5784,7 +5826,8 @@
     "spell": 503264,
     "clause": "@ext:Shares a cooldown with other Seismic spells.:ext@",
     "labels": [
-      "503264 effect_value #4"
+      "503264 behaviour_metric_delta shared_refusal_spike",
+      "503264 behaviour_metric_delta shared_refusal_grasp"
     ],
     "kind": "claim"
   },
@@ -5795,11 +5838,15 @@
     "claims": [
       {
         "claim": "Bring forth a massive stalagmite from the ground beneath an enemy and up to 4 nearby enemies,",
-        "labels": []
+        "labels": [
+          "582532 behaviour_metric_delta target_cap_5"
+        ]
       },
       {
         "claim": "$?s706173[6][] nearby enemies,",
-        "labels": []
+        "labels": [
+          "582532 behaviour_metric_delta terrasmash_706173_targets"
+        ]
       }
     ]
   },
@@ -5807,7 +5854,9 @@
     "spell": 582532,
     "clause": "dealing ${$m1+0+$spn*1.2675+$AP*0.12675} Physical damage.",
     "labels": [
-      "582532 effect_value e0 #0"
+      "582532 behaviour_metric_delta damage_base",
+      "582532 behaviour_metric_delta damage_sp",
+      "582532 behaviour_metric_delta damage_ap"
     ],
     "kind": "claim"
   },
@@ -5815,21 +5864,25 @@
     "spell": 582532,
     "clause": "Generates $/10;681356s1 Rage for each target struck.",
     "labels": [
-      "582532 effect_value 681356e0 #1"
+      "582532 behaviour_metric_delta rage_single_target",
+      "582532 behaviour_metric_delta rage_multi_target"
     ],
     "kind": "claim"
   },
   {
     "spell": 582532,
     "clause": "$?s92149[\r\n\r\nGenerates 1 Earthshaping.][]",
-    "labels": [],
+    "labels": [
+      "582532 behaviour_metric_delta earthshaping_stack"
+    ],
     "kind": "claim"
   },
   {
     "spell": 582532,
     "clause": "@ext:Shares a cooldown with other Seismic spells.:ext@",
     "labels": [
-      "582532 effect_value #2"
+      "582532 behaviour_metric_delta shared_refusal_crash",
+      "582532 behaviour_metric_delta shared_refusal_grasp"
     ],
     "kind": "claim"
   },
