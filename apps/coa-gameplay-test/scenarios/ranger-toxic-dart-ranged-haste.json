@@ -499,6 +499,18 @@
       "max": 16379
     },
     {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
       "action": "set_power",
       "actor": "caster",
       "power": 2,
