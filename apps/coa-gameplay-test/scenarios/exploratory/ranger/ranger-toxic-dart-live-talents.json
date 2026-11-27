@@ -1,0 +1,977 @@
+{
+  "schema": 1,
+  "name": "Ranger Toxic Dart tick count under the live talent set (807330)",
+  "contract": "Exploratory reproduction for the fix lane (Q-rg-15). Live logs show Toxic Dart 807330 with a constant count of periods per application (10 or 16) while its lifetime varies with the caster, which fits duration 24000 / (amplitude 3000 x (1 + summed SPELLMOD_ACTIVATION_TIME)) divided by haste. Four arms, each with the previous dart removed and Elude 801345 (form 30) and 823764 set, reading the dart amplitude and duration on the dummy and counting its periodic ticks over the full lifetime: control; Razorquills 705072 learned (-20%); 500022 set as well (Skirmisher -30%, summed -50%); ranged haste from Light Quiver 800261 (set) and Deft Hands 707417 (learned) on top. No judgement.",
+  "timeout_ms": 200000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 76",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 76,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 77",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 77,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 78",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 78,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 173",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 173,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 45",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 45,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "attack_power",
+      "actor": "caster",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged_attack_power",
+      "actor": "caster",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 1",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 2",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 2,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 3",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 3,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 4",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 4,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 5",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 5,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 6",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 6,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 0",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 1",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 2",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 2,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 3",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 3,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 4",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 4,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "weapon_damage_min",
+      "actor": "caster",
+      "metric": "weapon_damage_min",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "known_aura 887009",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 887009,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807330,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "caster"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "control ranged attack_time_ms",
+      "actor": "caster",
+      "metric": "attack_time_ms",
+      "hand": 2,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control cast_speed_multiplier",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control razorquills aura",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 705072,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control 500022 aura",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 500022,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "save_as": "ticks_7"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807330,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "control cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control amplitude",
+      "actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control duration",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "ms": 24700
+    },
+    {
+      "action": "assert",
+      "label": "control dart left",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control periodic ticks",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "relative_to": "ticks_7",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control median interval",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control first tick",
+      "actor": "caster",
+      "metric": "event_first_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 705072
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807330,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "caster"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "razorquills ranged attack_time_ms",
+      "actor": "caster",
+      "metric": "attack_time_ms",
+      "hand": 2,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills cast_speed_multiplier",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills razorquills aura",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 705072,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 aura",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 500022,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "save_as": "ticks_11"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807330,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "razorquills cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills amplitude",
+      "actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills duration",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "ms": 24700
+    },
+    {
+      "action": "assert",
+      "label": "razorquills dart left",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills periodic ticks",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "relative_to": "ticks_11",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills median interval",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills first tick",
+      "actor": "caster",
+      "metric": "event_first_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500022,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807330,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "caster"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 ranged attack_time_ms",
+      "actor": "caster",
+      "metric": "attack_time_ms",
+      "hand": 2,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 cast_speed_multiplier",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 razorquills aura",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 705072,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 500022 aura",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 500022,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "save_as": "ticks_22"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807330,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 amplitude",
+      "actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 duration",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "ms": 24700
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 dart left",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 periodic ticks",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "relative_to": "ticks_22",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 median interval",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills and 500022 first tick",
+      "actor": "caster",
+      "metric": "event_first_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 800261,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 707417
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807330,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "caster"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste ranged attack_time_ms",
+      "actor": "caster",
+      "metric": "attack_time_ms",
+      "hand": 2,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste cast_speed_multiplier",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste razorquills aura",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 705072,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste 500022 aura",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 500022,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "save_as": "ticks_35"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807330
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807330,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste cast_failure",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste amplitude",
+      "actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste duration",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "ms": 24700
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste dart left",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 807330,
+      "caster": "caster",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste periodic ticks",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 807330,
+      "target": "dummy",
+      "periodic": true,
+      "relative_to": "ticks_35",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste median interval",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "razorquills 500022 and ranged haste first tick",
+      "actor": "caster",
+      "metric": "event_first_ms",
+      "stream": "spell_damage",
+      "spell": 807330,
+      "target": "dummy",
+      "since_spell": 807330,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    }
+  ]
+}
