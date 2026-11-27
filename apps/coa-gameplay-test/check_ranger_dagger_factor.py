@@ -1,4 +1,4 @@
-CLI_DESCRIPTION = """Judge the Ranger dagger weapon factor of Assault with a dagger in either hand."""
+CLI_DESCRIPTION = """Judge the Ranger dagger weapon factor of Assault or Flank with a dagger in either hand."""
 
 import argparse
 import math
@@ -11,9 +11,12 @@ ARMS = ('dag', 'pol', 'mix', 'ss')
 MINIMUM_SAMPLES = 10
 NO_BONUS = 1.0
 WEAPON_DAMAGE = {2534: (28.46, 45.46), 886: (19.4, 31.1), 15811: (77.24, 108.2)}
+NORMALIZED_SPEED = {2534: 1.7, 886: 2.4, 15811: 3.3}
+ATTACK_POWER_PER_DAMAGE = 14.0
 EQUIPMENT = {'dag': (2534, 2534), 'pol': (15811, 0), 'mix': (886, 2534), 'ss': (886, 886)}
 SPELLS = {
     'assault': {'spell': 503103, 'factor': 1.75, 'school_mean': 179.0, 'attack_power_coefficient': 1.0},
+    'flank': {'spell': 582530, 'factor': 2.0, 'percent': 1.5, 'flat_mean': 165.5},
 }
 
 
@@ -71,21 +74,38 @@ def check(directory, mode):
              * reads[f'{arm} probe armor_reduced_damage {spell}'] / PROBE_BASE for arm in ARMS}
     print(f'{mode} {spell}: ' + ', '.join(f'{arm} n={len(v)} mean={fmean(v):.2f} k={scale[arm]:.4f}'
                                           for arm, v in found.items()))
-    school = {arm: config['school_mean'] + config['attack_power_coefficient'] * reads[f'{arm} attack_power']
-              for arm in ARMS}
-    weapon = {arm: reads[f'{arm} weapon_damage_min 0'] + half_range(EQUIPMENT[arm][0]) for arm in ARMS}
+    if mode == 'assault':
+        school = {arm: config['school_mean'] + config['attack_power_coefficient'] * reads[f'{arm} attack_power']
+                  for arm in ARMS}
+        weapon = {arm: reads[f'{arm} weapon_damage_min 0'] + half_range(EQUIPMENT[arm][0]) for arm in ARMS}
 
-    def factor(arm):
-        term = arm_term(found[arm], school[arm], scale[arm])
-        return (term[0] / weapon[arm], term[1] / weapon[arm], term[2])
+        def factor(arm):
+            term = arm_term(found[arm], school[arm], scale[arm])
+            return (term[0] / weapon[arm], term[1] / weapon[arm], term[2])
 
-    polearm = factor('pol')
-    judge('Polearm factor (control)', interval(polearm[0], polearm[1] / polearm[0], polearm[2] - 1),
-          NO_BONUS, None)
-    judge('Daggers/Polearm factor ratio', ratio_interval(factor('dag'), polearm), config['factor'])
-    judge('Mixed/Sword+Sword factor ratio', ratio_interval(arm_term(found['mix'], school['mix'], scale['mix']),
-                                                           arm_term(found['ss'], school['ss'], scale['ss'])),
-          config['factor'])
+        polearm = factor('pol')
+        judge('Polearm factor (control)', interval(polearm[0], polearm[1] / polearm[0], polearm[2] - 1),
+              NO_BONUS, None)
+        judge('Daggers/Polearm factor ratio', ratio_interval(factor('dag'), polearm), config['factor'])
+        judge('Mixed/Sword+Sword factor ratio', ratio_interval(arm_term(found['mix'], school['mix'], scale['mix']),
+                                                               arm_term(found['ss'], school['ss'], scale['ss'])),
+              config['factor'])
+    else:
+        weapon = {arm: sum(WEAPON_DAMAGE[EQUIPMENT[arm][0]]) / 2 + reads[f'{arm} attack_power']
+                  / ATTACK_POWER_PER_DAMAGE * NORMALIZED_SPEED[EQUIPMENT[arm][0]] + config['flat_mean']
+                  for arm in ARMS}
+
+        def factor(arm):
+            term = arm_term(found[arm], 0.0, scale[arm])
+            return (term[0] / weapon[arm], term[1] / weapon[arm], term[2])
+
+        polearm = factor('pol')
+        judge('Polearm factor (control)', interval(polearm[0], polearm[1] / polearm[0], polearm[2] - 1),
+              config['percent'], None)
+        judge('Daggers/Polearm factor ratio', ratio_interval(factor('dag'), polearm), config['factor'])
+        judge('Mixed/Sword+Sword hit ratio', ratio_interval(arm_term(found['mix'], 0.0, scale['mix']),
+                                                            arm_term(found['ss'], 0.0, scale['ss'])),
+              config['factor'])
 
 
 def main():
