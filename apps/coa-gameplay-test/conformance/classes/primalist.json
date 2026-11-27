@@ -19889,7 +19889,7 @@
         {
           "spell": 582532,
           "target": "dummy",
-          "delay_ms": 1965,
+          "delay_ms": 1970,
           "in_before": true,
           "reset_cooldown": true
         }
@@ -19902,12 +19902,12 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 400,
+      "wait_ms": 200,
       "expire_ms": 1600,
       "game_time": {
         "after": [
-          2340,
-          2425
+          2170,
+          2205
         ]
       },
       "void_on_cast_failure": true,
@@ -19940,15 +19940,15 @@
             "before_expected": 1,
             "expected": 2,
             "tolerance": 0,
-            "source": "Second strike (instant Seismic Spike 582532 at delay_ms 1965 -> ~465 ms gap) landed in both phases"
+            "source": "Second strike (instant Seismic Spike 582532 at delay_ms 1970 -> ~470 ms gap) landed in both phases"
           }
         ]
       },
-      "observe_source": "Lower bracket for 500 ms ICD on Earthmother's Pendant 504446 (pending_db_world/rev_1789936967260477700.sql spell_proc Cooldown 500 ms; must exclude -10% = 450 ms). Smite 585 (1500 ms cast, 1250 ms GCD already clear before cast end, Speed 0.0 zero projectile flight -> lands at ~1500 ms; +200 SP guarantees >= 100 damage so floor(10%) >= 10 heal) is followed at delay_ms 1965 (~465 ms gap, strictly inside (450, 500) ms) by instant Speed 0 Seismic Spike 582532. Both strikes land in both phases (confirmed by ally_arm spell_damage_count 1 -> 2 each) inside game_time [2340, 2425] ms: control heals 0; treatment heals exact 1 (second strike blocked by 500 ms ICD). Paired with icd_allowed. Reference search 2026-11-27: see melee_heal_ratio."
+      "observe_source": "Lower bracket for 500 ms ICD on Earthmother's Pendant 504446 (pending_db_world/rev_1789936967260477700.sql spell_proc Cooldown 500 ms; must exclude -10% = 450 ms). Smite 585 (1500 ms cast, 1250 ms GCD already clear before cast end, Speed 0.0 zero projectile flight -> lands at ~1500 ms; +200 SP guarantees >= 100 damage so floor(10%) >= 10 heal) is followed at delay_ms 1970 by instant Speed 0 Seismic Spike 582532 and wait_ms 200 before game_time after. Subtracting wait_ms 200 and cast 1500 from game_time [2170, 2205] bounds the inter-strike gap to [470, 505] ms (~[461, 496] ms after ~9 ms wait-tick overhead), strictly excluding <= 450 ms (-10%). Both strikes land in both phases (ally_arm spell_damage_count 1 -> 2 each): control heals 0; treatment heals exact 1 (second strike blocked by 500 ms ICD). Paired with icd_allowed. Reference search 2026-11-27: see melee_heal_ratio."
     },
     {
       "spell": 504446,
-      "name": "Earthmother's Pendant (500 ms ICD allows second strike at 530 ms)",
+      "name": "Earthmother's Pendant (500 ms ICD allows second strike at ~524 ms)",
       "kind": "metric_delta",
       "variant": "icd_allowed",
       "label_suffix": "icd_allowed",
@@ -19971,7 +19971,7 @@
         {
           "spell": 582532,
           "target": "dummy",
-          "delay_ms": 2030,
+          "delay_ms": 2015,
           "in_before": true,
           "reset_cooldown": true
         }
@@ -19984,12 +19984,12 @@
       "before_expected": 0,
       "expected": 2,
       "tolerance": 0,
-      "wait_ms": 400,
+      "wait_ms": 200,
       "expire_ms": 1600,
       "game_time": {
         "after": [
-          2405,
-          2490
+          2210,
+          2248
         ]
       },
       "void_on_cast_failure": true,
@@ -20022,11 +20022,11 @@
             "before_expected": 1,
             "expected": 2,
             "tolerance": 0,
-            "source": "Second strike (instant Seismic Spike 582532 at delay_ms 2030 -> ~530 ms gap) landed in both phases"
+            "source": "Second strike (instant Seismic Spike 582532 at delay_ms 2015 -> ~524 ms gap) landed in both phases"
           }
         ]
       },
-      "observe_source": "Upper bracket for 500 ms ICD on Earthmother's Pendant 504446 (must exclude +10% = 550 ms). Smite 585 (1500 ms cast, Speed 0 -> lands at ~1500 ms) is followed at delay_ms 2030 (~530 ms gap, strictly inside (500, 550) ms) by instant Speed 0 Seismic Spike 582532. Both strikes land in both phases inside game_time [2405, 2490] ms: control heals 0; treatment heals exact 2 (second strike succeeds past 500 ms ICD). Together with icd_blocked, brackets the 500 ms ICD inside [465, 530] ms, excluding 450 ms and 550 ms. Reference search 2026-11-27: see melee_heal_ratio."
+      "observe_source": "Upper bracket for 500 ms ICD on Earthmother's Pendant 504446 (must exclude +10% = 550 ms). Smite 585 (1500 ms cast, Speed 0 -> lands at ~1500 ms) is followed at delay_ms 2015 by instant Speed 0 Seismic Spike 582532 and wait_ms 200 before game_time after. Subtracting wait_ms 200 and cast 1500 from game_time [2210, 2248] bounds the inter-strike gap to [510, 548] ms (~[501, 539] ms after ~9 ms wait-tick overhead), strictly excluding >= 550 ms (+10%). Both strikes land in both phases: control heals 0; treatment heals exact 2 (second strike succeeds past 500 ms ICD). Together with icd_blocked, strictly brackets the 500 ms ICD inside (450, 550) ms. Reference search 2026-11-27: see melee_heal_ratio."
     },
     {
       "spell": 520464,
@@ -20165,7 +20165,7 @@
           }
         ]
       },
-      "observe_source": "$520465s1 = 10% (Spell.dbc 520465 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT BasePoints 9 + DieSides 1 = +10% healing received). Caster held at 2000/10000 HP (20% <= 35%, regen off), +20000 BH, precondition 984954 disables spell crits. Each phase casts Rock Barrier 503630 (zero stat/heal change, procs 520465 only after learning 520464; setup_wait_ms 1600 clears 1500 ms GCD) then Hand of the Earthmother 502808 on caster (base roll [6932, 7012], midpoint 6972). Control before learn heals >= 6932 with aura 520465 = 0; treatment after learn gains exact second heal floor([6932, 7012] * 1.10) = [7625, 7713] (expected_gain 7669 +- 45, excludes unbuffed [6932, 7012], +-10% of +10% at 7599/7739, and doubled 8366). Reference search 2026-11-27: see threshold_at_35."
+      "observe_source": "$520465s1 = 10% (Spell.dbc 520465 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT BasePoints 9 + DieSides 1 = +10% healing received). Caster held at 2000/10000 HP (20% <= 35%, regen off), +20000 BH, precondition 984954 disables spell crits. Each phase casts Rock Barrier 503630 (zero stat/heal change, procs 520465 only after learning 520464; setup_wait_ms 1600 clears 1500 ms GCD) then Hand of the Earthmother 502808 on caster (base roll [6932, 7012], midpoint 6972). Control before learn heals >= 6932 with aura 520465 = 0; treatment after learn gains exact second heal floor([6932, 7012] * 1.10) = [7625, 7713] (expected_gain 7669 +- 45 -> band [7624, 7714], cleanly excluding unbuffed 0x [6932, 7012] and doubled 2x [8319, 8415]). Reference search 2026-11-27: see threshold_at_35."
     },
     {
       "spell": 520464,
@@ -20288,12 +20288,6 @@
           0,
           "dummy",
           "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
         ]
       ],
       "metric": "spell_hit_bonus_taken",
@@ -20345,12 +20339,6 @@
           0,
           "dummy",
           "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
         ]
       ],
       "metric": "spell_hit_bonus_taken",
@@ -20401,12 +20389,6 @@
           555724,
           0,
           "dummy",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
           "caster"
         ]
       ],
@@ -20605,7 +20587,23 @@
         ]
       ],
       "ally_arm": {
-        "allies": 1
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 706494,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Witnesses that non-critical Rylak's Bite 706494 landed on dummy in both phases"
+          }
+        ]
       },
       "metric": "aura",
       "fields": {
@@ -20617,7 +20615,7 @@
       "wait_ms": 500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "Crit-gate control for Resources of the Earth 560548: with precondition 16255 (-100% crit), a non-critical Rylak's Bite 706494 leaves Replenishment 1257670 absent (0) on grouped ally both before and after learning 560548. Reference search 2026-11-27: see melee_crit."
+      "observe_source": "Crit-gate control for Resources of the Earth 560548: with precondition 16255 (-100% crit), a non-critical Rylak's Bite 706494 lands on dummy in both phases (ally_arm spell_damage_count 1 -> 2) and leaves Replenishment 1257670 absent (0) on grouped ally both before and after learning 560548. Reference search 2026-11-27: see melee_crit."
     },
     {
       "spell": 560548,
@@ -20636,6 +20634,24 @@
         "dy": 5,
         "grouped": false
       },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1257670
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Witnesses that forced melee crit Rylak's Bite 706494 procced Replenishment 1257670 on caster while ungrouped outsider at 5 yd received 0"
+          }
+        ]
+      },
       "metric": "aura",
       "fields": {
         "spell": 1257670
@@ -20646,7 +20662,7 @@
       "wait_ms": 500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "Outsider refusal arm for 'allies' on Resources of the Earth 560548 -> 1257670 (TARGET_UNIT_CASTER_AREA_RAID). An ungrouped player 5 yd away receives 0 Replenishment 1257670 on forced melee crit of Rylak's Bite 706494 before and after learn. Reference search 2026-11-27: see melee_crit."
+      "observe_source": "Outsider refusal arm for 'allies' on Resources of the Earth 560548 -> 1257670 (TARGET_UNIT_CASTER_AREA_RAID). On forced melee crit of Rylak's Bite 706494, caster receives Replenishment 1257670 (ally_arm 0 -> 1) while an ungrouped player 5 yd away receives 0 before and after learn. Reference search 2026-11-27: see melee_crit."
     },
     {
       "spell": 560548,
@@ -20677,7 +20693,7 @@
             "before_expected": 0,
             "expected": 124,
             "tolerance": 2,
-            "source": "Grouped L60 Primalist ally (max mana 2488) receives 5% = 124 mana on first 5 s tick of 1257670"
+            "source": "Grouped L60 Primalist ally (max mana 2489) receives 5% = 124 mana on first 5 s tick of 1257670"
           }
         ]
       },
@@ -20699,7 +20715,7 @@
       "wait_ms": 5600,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "$s1 = 5% (Spell.dbc 1257670 Effect[0] aura 24 converted to SPELL_AURA_OBS_MOD_POWER by AscensionResourceTalents.cpp:39-44, BasePoints 4 + DieSides 1 = 5% max mana, EffectAmplitude 5000 ms; regeneration left enabled so OBS_MOD_POWER ticks). By 5600 ms after forced melee crit 706494, 1 tick energizes caster by 0.05 +- 0.002 of live max_power(0) (excludes 0, 0.045, 0.055, and 0.10) and grouped ally by 124 +- 2 mana. Paired with replenish_total. Reference search 2026-11-27: see melee_crit."
+      "observe_source": "$s1 = 5% (Spell.dbc 1257670 Effect[0] aura 24 converted to SPELL_AURA_OBS_MOD_POWER by AscensionResourceTalents.cpp:39-44, BasePoints 4 + DieSides 1 = 5% max mana, EffectAmplitude 5000 ms; regeneration left enabled so OBS_MOD_POWER ticks). By 5600 ms after forced melee crit 706494, 1 tick energizes caster by 0.05 +- 0.002 of live max_power(0) (2489; excludes 0, 0.045, 0.055, and 0.10) and grouped ally by 124 +- 2 mana. Paired with replenish_total. Reference search 2026-11-27: see melee_crit."
     },
     {
       "spell": 560548,
@@ -20714,6 +20730,24 @@
       "measure_actor": "caster",
       "cast_power": 1000,
       "force_crit": "melee",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1257670
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Witnesses that Replenishment 1257670 is active on caster before its first 5 s tick"
+          }
+        ]
+      },
       "metric": "spell_energize_count",
       "fields": {
         "spell": 1257670,
@@ -20996,7 +21030,7 @@
     },
     {
       "spell": 681364,
-      "name": "Spiritbound (3 avoided attacks cut Seismic Spike 8000 ms CD to ready at 5150 ms)",
+      "name": "Spiritbound (3 avoided attacks cut Seismic Spike 582532 8000 ms CD to ready at ~5125 ms)",
       "kind": "metric_delta",
       "variant": "seismic_spike_cd_ready",
       "label_suffix": "seismic_spike_cd_ready",
@@ -21004,12 +21038,12 @@
       "setup_casts": [
         582532
       ],
-      "setup_wait_ms": 1300,
-      "trigger_spell": 807432,
+      "setup_wait_ms": 0,
+      "trigger_spell": 60235,
       "gate_spell": 681364,
       "target": "dummy",
       "measure_actor": "caster",
-      "cast_power": 2000,
+      "cast_power": 2489,
       "strike": {
         "spell": 11976,
         "health": 10000,
@@ -21027,7 +21061,7 @@
         {
           "spell": 582532,
           "target": "dummy",
-          "delay_ms": 2980,
+          "delay_ms": 4280,
           "in_before": true,
           "reset_cooldown": false
         }
@@ -21043,8 +21077,8 @@
       "expire_ms": 9000,
       "game_time": {
         "after": [
-          3800,
-          3985
+          5120,
+          5295
         ]
       },
       "ally_arm": {
@@ -21062,14 +21096,27 @@
             "expected": 3,
             "tolerance": 0,
             "source": "3 dodged 11976 strikes from passive striker proc 681365 exactly 3 times after learning 681364"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 60235
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Benign 0-GCD timing anchor 60235 succeeds cleanly in both phases"
           }
         ]
       },
-      "observe_source": "$/1000;681365s1 = 1 sec per avoided attack (Spell.dbc 681365 Effect[0..2] 165 BasePoints -1001 + 1 = -1000 ms; AscensionPrimalistGuidance.cpp:114-136 reduces Seismic Crash/Spike/Smash/Grasp CDs by 1000 ms). Seismic Spike 582532 (RecoveryTime 8000 ms) is cast as setup (setup_wait_ms 1300 clears 1250 ms GCD), then trigger 807432 anchors game_time at t = 0, followed by 3 dodged melee strikes 11976 from a passive striker (reaction 0, caster_avoidance dodge 100, after_trigger_ms 200 + 3 * 200 = 800 ms, exact 3 procs of 681365 -> -3000 ms -> 582532 ready at 5000 ms since setup = 3700 ms post-trigger). Re-casting 582532 without reset_cooldown at delay_ms 2980 (3780 ms post-trigger = 5080 ms since setup; game_time after [3800, 3985] = 5100..5285 ms since setup, strictly < 5300 ms = -10% of 3000 ms cut): refused with 67 (SPELL_FAILED_NOT_READY) before learn, succeeds (0) after learn. Paired with seismic_spike_cd_blocked and seismic_grasp_cd_ready. Reference search 2026-11-27: see dodge_rage."
+      "observe_source": "$/1000;681365s1 = 1 sec per avoided attack (Spell.dbc 681365 Effect[0..2] 165 BasePoints -1001 + 1 = -1000 ms; AscensionPrimalistGuidance.cpp:114-136 reduces 803981/804433/300693/807432 CDs by 1000 ms). Seismic Spike 582532 (RecoveryTime 8000 ms, Category 89) is cast as setup (setup_wait_ms 0), immediately followed by benign 0-GCD anchor 60235 (t_0 = 0, verified by spell_cast_count 1 -> 2), then 3 dodged melee strikes 11976 from a passive striker (reaction 0, caster_avoidance dodge 100, after_trigger_ms 200 + 3 * 200 = 800 ms, exact 3 procs of 681365 -> -3000 ms -> ready at 5000 ms). Re-casting 582532 without reset_cooldown at delay_ms 4280 followed by wait_ms 100: subtracting wait_ms 100 from game_time after [5120, 5295] bounds the re-cast to [5020, 5195] ms (strictly < 5300 ms = -10% of 3000 ms cut): refused with 67 (SPELL_FAILED_NOT_READY) before learn, succeeds (0) after learn. Paired with seismic_spike_cd_blocked and the remaining 5 Primalist Seismic abilities (503264, 300693, 807432, 681114, 572878). Reference search 2026-11-27: see dodge_rage."
     },
     {
       "spell": 681364,
-      "name": "Spiritbound (3 avoided attacks do not cut Seismic Spike CD past 3000 ms: still on CD at 4800 ms)",
+      "name": "Spiritbound (3 avoided attacks do not cut Seismic Spike CD past 3000 ms: still on CD at ~4805 ms)",
       "kind": "metric_delta",
       "variant": "seismic_spike_cd_blocked",
       "label_suffix": "seismic_spike_cd_blocked",
@@ -21077,12 +21124,12 @@
       "setup_casts": [
         582532
       ],
-      "setup_wait_ms": 1300,
-      "trigger_spell": 807432,
+      "setup_wait_ms": 0,
+      "trigger_spell": 60235,
       "gate_spell": 681364,
       "target": "dummy",
       "measure_actor": "caster",
-      "cast_power": 2000,
+      "cast_power": 2489,
       "strike": {
         "spell": 11976,
         "health": 10000,
@@ -21100,7 +21147,7 @@
         {
           "spell": 582532,
           "target": "dummy",
-          "delay_ms": 2650,
+          "delay_ms": 3960,
           "in_before": true,
           "reset_cooldown": false
         }
@@ -21116,8 +21163,8 @@
       "expire_ms": 9000,
       "game_time": {
         "after": [
-          3450,
-          3660
+          4820,
+          4980
         ]
       },
       "ally_arm": {
@@ -21135,14 +21182,27 @@
             "expected": 3,
             "tolerance": 0,
             "source": "Confirms exact 3 procs of 681365 fired from passive striker in after phase"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 60235
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Benign 0-GCD timing anchor 60235 succeeds cleanly in both phases"
           }
         ]
       },
-      "observe_source": "Upper-cut bound for Spiritbound 681364 (must exclude +10% of 3000 ms cut = 3300 ms -> ready at 4700 ms). After setup cast of Seismic Spike 582532 (setup_wait_ms 1300) + trigger 807432 + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365), re-casting 582532 at delay_ms 2650 (3450 ms post-trigger = 4750 ms since setup; game_time after [3450, 3660] = 4750..4960 ms > 4700 ms) is still refused with 67 (SPELL_FAILED_NOT_READY) in both phases. Together with seismic_spike_cd_ready, brackets the 3000 ms cooldown cut inside [2815, 3250] ms (within +-10% on both sides). Reference search 2026-11-27: see dodge_rage."
+      "observe_source": "Upper-cut bound for Spiritbound 681364 (must exclude +10% of 3000 ms cut = 3300 ms -> ready at 4700 ms). After setup cast of Seismic Spike 582532 (setup_wait_ms 0) + benign 0-GCD anchor 60235 (t_0 = 0) + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365), re-casting 582532 at delay_ms 3960 followed by wait_ms 100: subtracting wait_ms 100 (and ~9 ms wait-tick overhead) from game_time after [4820, 4980] bounds the re-cast to [4711, 4880] ms (strictly > 4700 ms, excluding +10% 3300 ms cut), where 582532 is still refused with 67 (SPELL_FAILED_NOT_READY) in both phases. Together with seismic_spike_cd_ready ([5020, 5195] ms), strictly brackets the 3000 ms cooldown cut inside [2805, 3289] ms (excluding +-10% on both sides). Reference search 2026-11-27: see dodge_rage."
     },
     {
       "spell": 681364,
-      "name": "Spiritbound (3 avoided attacks also cut Seismic Grasp 807432 8000 ms CD to ready at 5150 ms)",
+      "name": "Spiritbound (3 avoided attacks cut Seismic Grasp 807432 8000 ms CD to ready at ~5125 ms)",
       "kind": "metric_delta",
       "variant": "seismic_grasp_cd_ready",
       "label_suffix": "seismic_grasp_cd_ready",
@@ -21150,12 +21210,12 @@
       "setup_casts": [
         807432
       ],
-      "setup_wait_ms": 1300,
-      "trigger_spell": 582532,
+      "setup_wait_ms": 0,
+      "trigger_spell": 60235,
       "gate_spell": 681364,
       "target": "dummy",
       "measure_actor": "caster",
-      "cast_power": 2000,
+      "cast_power": 2489,
       "strike": {
         "spell": 11976,
         "health": 10000,
@@ -21173,7 +21233,7 @@
         {
           "spell": 807432,
           "target": "dummy",
-          "delay_ms": 2980,
+          "delay_ms": 4280,
           "in_before": true,
           "reset_cooldown": false
         }
@@ -21189,8 +21249,8 @@
       "expire_ms": 9000,
       "game_time": {
         "after": [
-          3800,
-          3985
+          5120,
+          5295
         ]
       },
       "ally_arm": {
@@ -21208,10 +21268,377 @@
             "expected": 3,
             "tolerance": 0,
             "source": "Confirms exact 3 dodged strikes from passive striker proc 681365 in after phase"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 60235
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Benign 0-GCD timing anchor 60235 succeeds cleanly in both phases"
           }
         ]
       },
-      "observe_source": "Second Seismic ability companion (AscensionPrimalistGuidance.cpp:128 reduces Seismic Grasp 807432 RecoveryTime 8000 ms by 1000 ms per 681365 proc). Setup cast 807432 (setup_wait_ms 1300) + trigger 582532 + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365): re-casting 807432 at delay_ms 2980 (5080 ms since setup; game_time after [3800, 3985] = 5100..5285 ms < 5300 ms) fails with 67 before learn and succeeds (0) after learn. Reference search 2026-11-27: see dodge_rage."
+      "observe_source": "Seismic Grasp 807432 (RecoveryTime 8000 ms, Category 89; AscensionPrimalistGuidance.cpp:128 reduces SeismicGrasp by 1000 ms per 681365 proc). Setup cast 807432 (setup_wait_ms 0) + benign 0-GCD anchor 60235 + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365): re-casting 807432 at delay_ms 4280 followed by wait_ms 100 (game_time after [5120, 5295] -> re-cast in [5020, 5195] ms < 5300 ms) fails with 67 before learn and succeeds (0) after learn. Reference search 2026-11-27: see dodge_rage."
+    },
+    {
+      "spell": 681364,
+      "name": "Spiritbound (3 avoided attacks cut Seismic Crash 503264 8000 ms CD to ready at ~5125 ms)",
+      "kind": "metric_delta",
+      "variant": "seismic_crash_cd_ready",
+      "label_suffix": "seismic_crash_cd_ready",
+      "quote": "and reduces the cooldown of your Seismic abilities by $/1000;681365s1 sec.",
+      "setup_casts": [
+        503264
+      ],
+      "setup_wait_ms": 0,
+      "trigger_spell": 60235,
+      "gate_spell": 681364,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2489,
+      "strike": {
+        "spell": 11976,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 3,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 503264,
+          "target": "dummy",
+          "delay_ms": 4280,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 503264
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 9000,
+      "game_time": {
+        "after": [
+          5120,
+          5295
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681365
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exact 3 dodged strikes proc 681365 in after phase"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 60235
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Benign 0-GCD timing anchor 60235 succeeds cleanly in both phases"
+          }
+        ]
+      },
+      "observe_source": "Seismic Crash 503264 (RecoveryTime 8000 ms, Category 89; 681365 Effect[0] MiscValue 803981 first rank, AscensionPrimalistGuidance.cpp:126). Setup cast 503264 (setup_wait_ms 0) + benign 0-GCD anchor 60235 + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365): re-casting 503264 at delay_ms 4280 followed by wait_ms 100 (game_time after [5120, 5295] -> re-cast in [5020, 5195] ms < 5300 ms) fails with 67 before learn and succeeds (0) after learn. Reference search 2026-11-27: see dodge_rage."
+    },
+    {
+      "spell": 681364,
+      "name": "Spiritbound (3 avoided attacks cut Seismic Smash 300693 8000 ms CD to ready at ~5125 ms)",
+      "kind": "metric_delta",
+      "variant": "seismic_smash_cd_ready",
+      "label_suffix": "seismic_smash_cd_ready",
+      "quote": "and reduces the cooldown of your Seismic abilities by $/1000;681365s1 sec.",
+      "setup_casts": [
+        300693
+      ],
+      "setup_wait_ms": 0,
+      "trigger_spell": 60235,
+      "gate_spell": 681364,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 11976,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 3,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 300693,
+          "target": "caster",
+          "delay_ms": 4280,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 300693
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 9000,
+      "game_time": {
+        "after": [
+          5120,
+          5295
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681365
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exact 3 dodged strikes proc 681365 in after phase"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 60235
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Benign 0-GCD timing anchor 60235 succeeds cleanly in both phases"
+          }
+        ]
+      },
+      "observe_source": "Seismic Smash 300693 (RecoveryTime 8000 ms, Category 89, 400 Rage, TargetA 54 cone; 681365 Effect[2] MiscValue 300693, AscensionPrimalistGuidance.cpp:126). refill_power_after_setup_casts {power: 1} with cast_power 1000 and disable_regeneration refills Rage to 1000 immediately after the setup cast (since setup_cast_steps resets Rage to 400 before casting 300693), so re-cast never fails on Rage. Setup cast 300693 (setup_wait_ms 0) + benign 0-GCD anchor 60235 + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365): re-casting 300693 at delay_ms 4280 followed by wait_ms 100 (game_time after [5120, 5295] -> re-cast in [5020, 5195] ms < 5300 ms) fails with 67 before learn and succeeds (0) after learn. Reference search 2026-11-27: see dodge_rage."
+    },
+    {
+      "spell": 681364,
+      "name": "Spiritbound (Seismic Tremor 681114 CD cut — literal tooltip vs 681365/Guidance omission defect)",
+      "kind": "metric_delta",
+      "variant": "seismic_tremor_cd_ready",
+      "label_suffix": "seismic_tremor_cd_ready",
+      "quote": "and reduces the cooldown of your Seismic abilities by $/1000;681365s1 sec.",
+      "setup_casts": [
+        681114
+      ],
+      "setup_wait_ms": 0,
+      "trigger_spell": 60235,
+      "gate_spell": 681364,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2489,
+      "strike": {
+        "spell": 11976,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 3,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 681114,
+          "target": "dummy",
+          "delay_ms": 4280,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 681114
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 9000,
+      "game_time": {
+        "after": [
+          5120,
+          5295
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681365
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exact 3 dodged strikes proc 681365 in after phase"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 60235
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Benign 0-GCD timing anchor 60235 succeeds cleanly in both phases"
+          }
+        ]
+      },
+      "observe_source": "G-23 full-set check for Seismic Tremor 681114 (SpellFamilyName 37, Category 89, CategoryRecoveryTime 8000 ms, matched by AscensionPrimalistEarthsGuidance.cpp:44-45 Seismic mask). Setup cast 681114 + benign 0-GCD anchor 60235 + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365) re-casts 681114 at delay_ms 4280 + wait_ms 100 (game_time after [5120, 5295] -> re-cast in [5020, 5195] ms < 5300 ms). Because 681365 and AscensionPrimalistGuidance.cpp:123-129 enumerate only 803981, 804433, 300693, and 807432 (omitting first-rank 680442 / 681114), expecting literal tooltip 0 honestly reproduces this server defect as an alert (measures 67 -> 67). Reference search 2026-11-27: see dodge_rage."
+    },
+    {
+      "spell": 681364,
+      "name": "Spiritbound (Seismic Wave 572878 CD cut — literal tooltip vs 681365/Guidance omission defect)",
+      "kind": "metric_delta",
+      "variant": "seismic_wave_cd_ready",
+      "label_suffix": "seismic_wave_cd_ready",
+      "quote": "and reduces the cooldown of your Seismic abilities by $/1000;681365s1 sec.",
+      "setup_casts": [
+        572878
+      ],
+      "setup_wait_ms": 0,
+      "trigger_spell": 60235,
+      "gate_spell": 681364,
+      "target": "caster",
+      "select_dummy": true,
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 11976,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 3,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 100,
+        "parry": 0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 572878,
+          "target": "caster",
+          "delay_ms": 4280,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572878
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 9000,
+      "game_time": {
+        "after": [
+          5120,
+          5295
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681365
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms exact 3 dodged strikes proc 681365 in after phase"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 60235
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Benign 0-GCD timing anchor 60235 succeeds cleanly in both phases"
+          }
+        ]
+      },
+      "observe_source": "G-23 full-set check for Seismic Wave 572878 (SpellFamilyName 37, Category 89, CategoryRecoveryTime 8000 ms, 400 Rage, TargetA 31/16, matched by AscensionPrimalistEarthsGuidance.cpp:44-45 Seismic mask). refill_power_after_setup_casts {power: 1} with cast_power 1000 and disable_regeneration refills Rage to 1000 immediately after the setup cast (since setup_cast_steps resets Rage to 400 before casting 572878), so re-cast never fails on Rage and refusal 67 is purely cooldown. Setup cast 572878 + benign 0-GCD anchor 60235 + 3 dodged 11976 strikes (reaction 0, exact 3 procs of 681365) re-casts 572878 at delay_ms 4280 + wait_ms 100 (game_time after [5120, 5295] -> re-cast in [5020, 5195] ms < 5300 ms). Because 681365 and AscensionPrimalistGuidance.cpp:123-129 enumerate only 803981, 804433, 300693, and 807432 (omitting first-rank 805462 / 572878), expecting literal tooltip 0 honestly reproduces this server defect as an alert (measures 67 -> 67). Reference search 2026-11-27: see dodge_rage."
     },
     {
       "spell": 681477,
@@ -21425,7 +21852,7 @@
           }
         ]
       },
-      "observe_source": "Stun companion for Natural Efficiency 706167 (AscensionPrimalistTalents.cpp:101 SPELL_AURA_MOD_STUN). Dummy casts non-triggered Stun 29896 (0 cost, 0 CD, aura 12 MOD_STUN, Mechanic 12, 10 s) at caster at 5000/10000 HP: control before learn heals 0; treatment heals exact 400 via 707806. Reference search 2026-11-27: see root_heal."
+      "observe_source": "Stun companion for Natural Efficiency 706167 (AscensionPrimalistTalents.cpp:110 SPELL_AURA_MOD_STUN). Dummy casts non-triggered Stun 29896 (0 cost, 0 CD, aura 12 MOD_STUN, Mechanic 12, 10 s) at caster at 5000/10000 HP: control before learn heals 0; treatment heals exact 400 via 707806. Reference search 2026-11-27: see root_heal."
     },
     {
       "spell": 706167,
@@ -21499,7 +21926,7 @@
           }
         ]
       },
-      "observe_source": "Incapacitate/confuse companion for Natural Efficiency 706167 (AscensionPrimalistTalents.cpp:102 SPELL_AURA_MOD_CONFUSE). Dummy casts non-triggered Confuse 42220 (0 cost, 0 CD, aura 5 MOD_CONFUSE, 5 s) at caster at 5000/10000 HP: control before learn heals 0; treatment heals exact 400 via 707806. Reference search 2026-11-27: see root_heal."
+      "observe_source": "Incapacitate/confuse companion for Natural Efficiency 706167 (AscensionPrimalistTalents.cpp:111 SPELL_AURA_MOD_CONFUSE). Dummy casts non-triggered Confuse 42220 (0 cost, 0 CD, aura 5 MOD_CONFUSE, 5 s) at caster at 5000/10000 HP: control before learn heals 0; treatment heals exact 400 via 707806. Reference search 2026-11-27: see root_heal."
     },
     {
       "spell": 706167,
@@ -21627,7 +22054,7 @@
       "wait_ms": 500,
       "expire_ms": 11000,
       "void_on_cast_failure": true,
-      "observe_source": "Literal tooltip of 706344 claims 'increases the Armor of yourself and your target by $706345s1%' (+10% on L60 Primalist baseline 130 Armor -> 143, expected_ratio 1.10 +- 0.008). Server Spell.dbc 706345 Effect[0] (TargetA 21 ally) and Effect[1] (TargetA 1 caster) use aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT (item armor only in StatSystem.cpp:393, SpellAuraEffects.cpp:4352) rather than aura 101 SPELL_AURA_MOD_RESISTANCE_PCT (total armor); on 16 item armor + 114 Agility armor = 130 total, aura 142 adds only +1.6 -> 131 (+0.77%). Expecting literal tooltip 1.10 reproduces this DBC-vs-tooltip mismatch honestly as an alert. Reference search 2026-11-27: coa-history 706345 has 592 applies / 391 refreshes / 593 removals across 27 logs; bindmysoul and coabuildhub 706344 match installed Spell.dbc verbatim."
+      "observe_source": "Literal tooltip of 706344 claims 'increases the Armor of yourself and your target by $706345s1%' (+10% on L60 Primalist baseline 130 Armor -> 143, expected_ratio 1.10 +- 0.008). AscensionPrimalistHeavyHanded.cpp:24-26 clears 706345 Effect[1] and sets Effect[0].TargetB = TARGET_UNIT_CASTER while keeping Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT (item armor only in StatSystem.cpp:393, SpellAuraEffects.cpp:4352) rather than aura 101 SPELL_AURA_MOD_RESISTANCE_PCT (total armor); on 16 item armor + 114 Agility armor = 130 total, aura 142 adds only +1.6 -> 131 (+0.77%). Expecting literal tooltip 1.10 reproduces this DBC-vs-tooltip mismatch honestly as an alert. Reference search 2026-11-27: coa-history 706345 has 592 applies / 391 refreshes / 593 removals across 27 logs; bindmysoul and coabuildhub 706344 match installed Spell.dbc verbatim."
     },
     {
       "spell": 706344,
@@ -21681,7 +22108,7 @@
       "wait_ms": 500,
       "expire_ms": 11000,
       "void_on_cast_failure": true,
-      "observe_source": "Self-armor companion for Heavy Handed 706344 (706345 Effect[1] TargetA 1 caster, aura 142 MOD_BASE_RESISTANCE_PCT). Expects literal tooltip +10% total Armor (130 -> 143, ratio 1.10 +- 0.008) on caster when casting Hand of the Earthmother 502808 on ally; expected to alert honestly on aura 142 (item-armor-only). Reference search 2026-11-27: see armor_target."
+      "observe_source": "Self-armor companion for Heavy Handed 706344 (AscensionPrimalistHeavyHanded.cpp:24-26 clears 706345 Effect[1] and sets Effect[0].TargetB = TARGET_UNIT_CASTER, applying Effect[0] aura 142 MOD_BASE_RESISTANCE_PCT to both ally and caster). Expects literal tooltip +10% total Armor (130 -> 143, ratio 1.10 +- 0.008) on caster when casting Hand of the Earthmother 502808 on ally; expected to alert honestly on aura 142 (item-armor-only). Reference search 2026-11-27: see armor_target."
     },
     {
       "spell": 706344,
@@ -21748,6 +22175,7 @@
       "expected": 0.4,
       "quote": "Reduces all damage taken by $s1%",
       "strike_spell": 92559,
+      "striker_spell_hit": true,
       "caster_health_pct": 100,
       "caster_max_health": 100000,
       "trials": 5,
@@ -21800,7 +22228,7 @@
           ]
         }
       ],
-      "observe_source": "$s1 = 60% (Spell.dbc 800094 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 all schools, BasePoints -61 + DieSides 1 = -60%, DurationIndex 1 = 10000 ms). Passive stationary striker casts Physical strike 92559 5 times (5 * 200 ms = 1000 ms << 10000 ms buff; precondition 33143 -1000% crit taken): treatment after real cast of 800094 takes exact 0.40x of control Physical damage. Paired with damage_taken_magic. Reference search 2026-11-27: coa-history 800094 has 20 casts / 20 applies / 19 removals across 9 logs; bindmysoul and coabuildhub 800094 match installed Spell.dbc verbatim."
+      "observe_source": "$s1 = 60% (Spell.dbc 800094 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 all schools, BasePoints -61 + DieSides 1 = -60%, DurationIndex 1 = 10000 ms). Passive stationary striker casts Physical strike 92559 5 times (striker_spell_hit true eliminates MagicSpellHitResult 3.99% miss; 5 * 200 ms = 1000 ms << 10000 ms buff; precondition 33143 -1000% crit taken): treatment after real cast of 800094 takes exact 0.40x of control Physical damage. Paired with damage_taken_magic. Reference search 2026-11-27: coa-history 800094 has 20 casts / 20 applies / 19 removals across 9 logs; bindmysoul and coabuildhub 800094 match installed Spell.dbc verbatim."
     },
     {
       "spell": 800094,
@@ -22265,6 +22693,24 @@
         "dy": 5,
         "grouped": false
       },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 802782
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Witnesses that Protective Roar 802782 applied to caster while ungrouped outsider at 5 yd received 0"
+          }
+        ]
+      },
       "metric": "aura",
       "fields": {
         "spell": 802782
@@ -22275,7 +22721,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Outsider refusal arm for Protective Roar 802782 (TARGET_UNIT_CASTER_AREA_RAID): an ungrouped player 5 yd away receives 0 aura 802782 on real cast of 802782. Reference search 2026-11-27: see rage_gain."
+      "observe_source": "Outsider refusal arm for Protective Roar 802782 (TARGET_UNIT_CASTER_AREA_RAID): real cast applies aura 802782 to caster (ally_arm 0 -> 1) while an ungrouped player 5 yd away receives 0. Reference search 2026-11-27: see rage_gain."
     },
     {
       "spell": 802782,
@@ -22436,7 +22882,23 @@
           10000,
           10000
         ],
-        "reach_source": "Spell.dbc 301307 TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 10 = 30 yd"
+        "reach_source": "Spell.dbc 301307 TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 10 = 30 yd",
+        "arms": [
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 802782
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "reach_source": "Spell.dbc 802782 TargetA 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 10 = 30 yd reaches raid subgroup 2 ally5",
+            "source": "Witnesses that Protective Roar 802782 reached raid subgroup 2 ally5 in both phases"
+          }
+        ]
       },
       "metric": "spell_heal_total",
       "fields": {

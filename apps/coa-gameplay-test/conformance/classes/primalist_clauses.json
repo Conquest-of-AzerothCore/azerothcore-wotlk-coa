@@ -3874,7 +3874,11 @@
     "labels": [
       "681364 behaviour_metric_delta seismic_spike_cd_ready",
       "681364 behaviour_metric_delta seismic_spike_cd_blocked",
-      "681364 behaviour_metric_delta seismic_grasp_cd_ready"
+      "681364 behaviour_metric_delta seismic_grasp_cd_ready",
+      "681364 behaviour_metric_delta seismic_crash_cd_ready",
+      "681364 behaviour_metric_delta seismic_smash_cd_ready",
+      "681364 behaviour_metric_delta seismic_tremor_cd_ready",
+      "681364 behaviour_metric_delta seismic_wave_cd_ready"
     ],
     "kind": "claim"
   },
