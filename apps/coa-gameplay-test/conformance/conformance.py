@@ -210,8 +210,11 @@ def add_passive(writer: ManifestWriter, spell: ClassSpell):
 
 
 def add_behaviour(writer: ManifestWriter, entry: dict):
-    class_file = for_entry(writer.class_file, entry['spell'])
+    class_file = for_entry(writer.class_file, entry['spell'], entry.get('weapon_set'))
     scenario, expectations = behaviour_scenario(class_file, entry)
+    if 'weapon_set' in entry:
+        scenario = {**scenario, 'contract': f'{scenario["contract"]} The entry starts from the {entry["weapon_set"]} '
+                                            f'weapon set (its weapon_set field), not its spell\'s set.'}
     key = scenario_key(class_file['name'], 'behaviour', entry['spell'], entry.get('kind', ''),
                         entry.get('variant', ''))
     parts = int(entry.get('parts', 1))

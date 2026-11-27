@@ -137,6 +137,10 @@ BEHAVIOUR_LABELS = {
     'mount_block': lambda entry: [f"{entry['spell']} mount_block {entry.get('mount_spell', 458)} {moment}"
                                   for moment in ('blocked', 'unmounted', 'allowed', 'mounted', 'held',
                                                  'dismounted')],
+    'crit_rate': lambda entry: [f"{entry['spell']} behaviour_crit_rate"
+                                + (f" {entry['label_suffix']}" if entry.get('label_suffix') else '')],
+    'stat_gain': lambda entry: [f"{entry['spell']} behaviour_metric_delta"
+                                + (f" {entry['label_suffix']}" if entry.get('label_suffix') else '')],
     'immunity': lambda entry: [f"{entry['spell']} immunity {subject} {moment}"
                                for subject, moments in ((entry['spell'], ('cast', 'applied')),
                                                         *((effect['spell'], ('without', 'with'))

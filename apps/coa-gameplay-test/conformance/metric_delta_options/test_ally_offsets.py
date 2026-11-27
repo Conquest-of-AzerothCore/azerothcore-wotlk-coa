@@ -38,6 +38,15 @@ class AllyOffsetsTests(unittest.TestCase):
         self.assertEqual(expectation.model['ally_offsets'], {'ally': 39.0, 'ally2': 41.0})
         self.assertIn('ally 39 yd, ally2 41 yd', scenario['contract'])
 
+    def test_an_ally_can_stand_beyond_a_100_yd_edge(self):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(19),
+                                                     offset_entry({'ally': 95, 'ally2': 105}))
+        run.validate(scenario)
+        moves = [(step['actor'], step['dx']) for step in scenario['steps'] if step['action'] == 'relocate']
+        self.assertEqual(moves, [('ally', 20.0)] * 4 + [('ally', 15.0)] + [('ally2', 20.0)] * 5 + [('ally2', 5.0)])
+        self.assertEqual(expectation.model['ally_offsets'], {'ally': 95.0, 'ally2': 105.0})
+        behaviour_scenario(load_fixture_class_file(19), offset_entry({'ally': 150}))
+
     def test_without_the_option_no_ally_moves(self):
         scenario, [expectation] = behaviour_scenario(load_fixture_class_file(19),
                                                      steed_entry(ally_arm={'allies': 2, 'arms': [HEALTH_ARM]}))
@@ -45,7 +54,7 @@ class AllyOffsetsTests(unittest.TestCase):
         self.assertNotIn('ally_offsets', expectation.model)
 
     def test_an_offset_is_positive_bounded_and_names_a_grouped_ally(self):
-        for raw in ({}, {'ally': 0}, {'ally': -3}, {'ally': 101}, {'ally': True}, {'caster': 5}, {'ally': 'far'}, 5):
+        for raw in ({}, {'ally': 0}, {'ally': -3}, {'ally': 151}, {'ally': True}, {'caster': 5}, {'ally': 'far'}, 5):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(19), offset_entry(raw))
         with self.assertRaises(ValueError):

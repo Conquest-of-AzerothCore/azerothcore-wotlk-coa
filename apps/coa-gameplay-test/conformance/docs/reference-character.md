@@ -50,7 +50,11 @@ the off-hand requirement, the ranged hand for a ranged weapon rank or an auto-re
 every hand's skill line in `skill_lines` and `reference_stats`. `base_steps` equips every hand of the set (slots 15,
 16, 17), the default set for a class file not yet armed. A behaviour, proc, trigger, target-gate or learned-hit
 entry starts from the set of its own spell (`for_entry`, the `spell` or `aura` of the entry); a spell it casts keeps
-that set when the set fits it and otherwise takes the first fitting set in the order above. The class file's `weapon` stays the default set's main hand
+that set when the set fits it and otherwise takes the first fitting set in the order above. A behaviour entry's optional
+`weapon_set` (a name of `weapon_sets`) replaces its spell's set for that entry only, and the contract says so; an
+unknown name, or a class file without sets, is refused (ADR
+[1351](../../../../docs/adr/1351-a-behaviour-entry-can-name-its-weapon-set.md)). The class file's `weapon` stays the
+default set's main hand
 (`check_weapon_sets` refuses another, an unknown set name or a hand in the wrong slot). Classes without `weapon_sets`
 keep `weapon` and `alternate_weapons`. The Witch Hunter (class 15) sets, from `item_template` on 2026-11-15:
 Black Knight 2529 Zweihander (two-hand sword, 73.62-103.34, 2800 ms), Inquisition two 2027 Scimitar (one-hand sword,

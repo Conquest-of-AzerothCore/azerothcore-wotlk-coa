@@ -9933,6 +9933,26 @@ class MountBlockScenarioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             behaviour_scenario(CLASS_FILE, entry)
 
+    def test_a_stated_refusal_code_replaces_22_in_the_blocked_reading_and_the_contract(self):
+        entry = {**r1a_entry(self.BRAND, 'mount_block'), 'blocked_result': 146}
+        scenario, expectations = behaviour_scenario(CLASS_FILE, entry)
+        self.assertEqual([e.displayed for e in expectations], ['146', '0', '0', '1', '1', '0'])
+        self.assertIn('refused with code 146 and not mounted', scenario['contract'])
+        self.assertEqual(scenario['steps'], self.scenario['steps'])
+        blocked = expectations[0]
+        for value, status in ((146.0, 'ok'), (22.0, 'alert'), (0.0, 'alert')):
+            with self.subTest(value=value):
+                verdict = judge_behaviour(base_verdict(blocked), FakeRun({blocked.label: value}), blocked)
+                self.assertEqual(verdict.status, status)
+        self.assertEqual(behaviour_scenario(CLASS_FILE, {**entry, 'blocked_result': 22}),
+                         (self.scenario, self.expectations))
+
+    def test_a_refusal_code_that_is_not_a_positive_integer_is_refused(self):
+        for blocked in (0, -1, True, '146', 146.0):
+            with self.subTest(blocked=blocked):
+                with self.assertRaisesRegex(ValueError, 'blocked_result is a positive SpellCastResult code'):
+                    behaviour_scenario(CLASS_FILE, {**r1a_entry(self.BRAND, 'mount_block'), 'blocked_result': blocked})
+
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
 class FleeBlockScenarioTests(unittest.TestCase):
@@ -13678,6 +13698,7 @@ from test_fixed_count_swing import FixedCountSwingTests  # noqa: E402,F401
 from test_cost_gate_relocate import CostGateRelocateBeforeAttemptTests  # noqa: E402,F401
 from test_cost_gate_aura_removal import CostGateCooldownOnEventTests  # noqa: E402,F401
 from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
+from test_p5_link_labels import P5LinkLabelTests  # noqa: E402,F401
 from test_opt_in_fixture_fields import CastAppliesAuraDummyDistanceTests  # noqa: E402,F401
 from test_required_aura_kept_stacks import (HitRatioKeepsArmStacksTests,  # noqa: E402,F401
                                             RequiredAuraKeepsEntryStacksTests, StacksSetSinceLastCastTests)
