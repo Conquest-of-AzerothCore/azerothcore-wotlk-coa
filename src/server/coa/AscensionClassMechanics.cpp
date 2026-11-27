@@ -175,6 +175,7 @@ constexpr uint32 SPELL_RANGER_MAXIMUM_POWER = 560688;
 constexpr uint32 SPELL_RANGER_MAXIMUM_POWER_EXTENSION = 560689;
 constexpr uint32 SPELL_RANGER_LETHAL_CUNNING = 704320;
 constexpr uint32 SPELL_RANGER_LETHAL_CUNNING_EFFECTS = 704321;
+constexpr uint32 SPELL_RANGER_LETHAL_CUNNING_ADVANTAGE = 524860;
 constexpr uint32 SPELL_RANGER_SKIRMISH = 802039;
 constexpr uint32 SPELL_RANGER_SEARING_QUIVER = 500103;
 constexpr uint32 SPELL_RANGER_POISON_QUIVER = 800260;
@@ -1630,8 +1631,12 @@ void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellI
         player->CastSpell(player, SPELL_RANGER_ELUDE_EFFECTS, true);
         player->CastSpell(player, SPELL_RANGER_ELUDE_SPEED_PENALTY, true);
         if (player->HasAura(SPELL_RANGER_LETHAL_CUNNING))
+        {
             player->CastSpell(player, SPELL_RANGER_LETHAL_CUNNING_EFFECTS,
                 true);
+            player->CastSpell(player, SPELL_RANGER_LETHAL_CUNNING_ADVANTAGE,
+                true);
+        }
     }
 
     else if (player->getClass() == CLASS_RANGER &&

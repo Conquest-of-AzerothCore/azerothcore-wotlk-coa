@@ -14,3 +14,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0005](0005-hunting-quiver-critical-chance-against-beasts-and-dragonkin.md) | Hunting Quiver raises critical strike chance against Beasts and Dragonkin | accepted |
 | [0008](0008-studded-arrows-exact-quick-shot-percent.md) | Studded Arrows raises Quick Shot damage by exactly its percent | accepted |
 | [0009](0009-searing-quiver-fire-share-counts-the-tuning-once.md) | Searing Quiver's Fire Arrows deal 15% of the shot the Ranger dealt | accepted |
+| [0011](0011-lethal-cunning-advantage-on-elude-entry.md) | Lethal Cunning grants an Advantage stack on entering Elude | accepted |
