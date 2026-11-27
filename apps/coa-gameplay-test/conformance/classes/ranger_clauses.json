@@ -301,9 +301,15 @@
     "spell": 504008,
     "clause": "Reduces the cooldown of Crippling Shot and Snapseed by $s1%.",
     "labels": [
-      "504008 effect_value e0 #0"
+      "504008 effect_value e0 #0",
+      "504008 cost_gate 804725 crippling_shot without",
+      "504008 cost_gate 804725 crippling_shot with",
+      "504008 cost_gate 804725 crippling_shot beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 504329,
@@ -316,8 +322,13 @@
   {
     "spell": 573246,
     "clause": "Generates 2 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573246 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-04"
   },
   {
     "spell": 573246,
@@ -364,9 +375,14 @@
     "spell": 520492,
     "clause": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
     "labels": [
-      "520492 spell_duration 804457 #2"
+      "520492 spell_duration 804457 #2",
+      "520492 behaviour_cast_applies_aura worn_out",
+      "520492 behaviour_expiry worn_out"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-05"
   },
   {
     "spell": 520568,
@@ -512,8 +528,13 @@
   {
     "spell": 520753,
     "clause": "Instantly generates 5 stacks of Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520753 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 520753,
@@ -547,9 +568,15 @@
     "spell": 520804,
     "clause": "Reduces the Focus cost of Toxic Dart by $s1.",
     "labels": [
-      "520804 effect_value e0 #0"
+      "520804 effect_value e0 #0",
+      "520804 cost_gate 807237 toxic_dart without",
+      "520804 cost_gate 807237 toxic_dart with",
+      "520804 cost_gate 807237 toxic_dart beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 520834,
@@ -677,9 +704,14 @@
     "spell": 524600,
     "clause": "Emanate an aura for $520084d,",
     "labels": [
-      "524600 spell_duration 520084 #0"
+      "524600 spell_duration 520084 #0",
+      "524600 behaviour_cast_applies_aura aura",
+      "524600 behaviour_expiry aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 524600,
@@ -693,9 +725,14 @@
     "spell": 524600,
     "clause": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
     "labels": [
-      "524600 spell_duration 573255 #2"
+      "524600 spell_duration 573255 #2",
+      "524600 behaviour_cast_applies_aura exhaustion",
+      "524600 behaviour_expiry exhaustion"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 524654,
@@ -894,8 +931,14 @@
   {
     "spell": 560495,
     "clause": "Removes the Focus cost of Snatch.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560495 cost_gate 803115 snatch without",
+      "560495 cost_gate 803115 snatch with"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-01"
   },
   {
     "spell": 560531,
@@ -1005,9 +1048,15 @@
     "spell": 560814,
     "clause": "Reduces the cooldown of Adrenaline Rush by $/1000;s1 sec.",
     "labels": [
-      "560814 effect_value e0 #0"
+      "560814 effect_value e0 #0",
+      "560814 cost_gate 520578 adrenaline_rush without",
+      "560814 cost_gate 520578 adrenaline_rush with",
+      "560814 cost_gate 520578 adrenaline_rush beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-01"
   },
   {
     "spell": 560959,
@@ -1045,9 +1094,14 @@
     "spell": 561106,
     "clause": "Increases the range of Snatch by $s1 yds.",
     "labels": [
-      "561106 effect_value e0 #0"
+      "561106 effect_value e0 #0",
+      "561106 behaviour_metric_delta range_extended",
+      "561106 behaviour_metric_delta range_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 561110,
@@ -1181,17 +1235,28 @@
     "spell": 573042,
     "clause": "Reduces the cooldown of Horn spells by $s1%.",
     "labels": [
-      "573042 effect_value e0 #0"
+      "573042 effect_value e0 #0",
+      "573042 cost_gate 800086 horn_of_war without",
+      "573042 cost_gate 800086 horn_of_war with",
+      "573042 cost_gate 800086 horn_of_war beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-01"
   },
   {
     "spell": 573043,
     "clause": "Increases the range of your ranged abilities by $s1 yds.",
     "labels": [
-      "573043 effect_value e0 #0"
+      "573043 effect_value e0 #0",
+      "573043 behaviour_metric_delta range_extended",
+      "573043 behaviour_metric_delta range_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 573043,
@@ -1304,9 +1369,14 @@
     "spell": 573069,
     "clause": "Increases the range of your ranged abilities by $s1 yds.",
     "labels": [
-      "573069 effect_value e0 #0"
+      "573069 effect_value e0 #0",
+      "573069 behaviour_metric_delta range_extended",
+      "573069 behaviour_metric_delta range_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 573069,
@@ -1320,9 +1390,15 @@
     "spell": 573074,
     "clause": "Reduces the cooldown of Horn spells by $s1%.",
     "labels": [
-      "573074 effect_value e0 #0"
+      "573074 effect_value e0 #0",
+      "573074 cost_gate 800086 horn_of_war without",
+      "573074 cost_gate 800086 horn_of_war with",
+      "573074 cost_gate 800086 horn_of_war beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-01"
   },
   {
     "spell": 582855,
@@ -1557,23 +1633,35 @@
     "spell": 705031,
     "clause": "Increases all party and raid member's melee and ranged haste by $s1%.",
     "labels": [
-      "705031 effect_value e0 #0"
+      "705031 effect_value e0 #0",
+      "705031 behaviour_party_stat_ratio",
+      "705031 behaviour_party_stat_ratio ranged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-05"
   },
   {
     "spell": 705031,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705031 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-05"
   },
   {
     "spell": 705031,
     "clause": "In addition, increases your critical strike chance by $s2%.",
     "labels": [
-      "705031 effect_value e1 #1"
+      "705031 effect_value e1 #1",
+      "705031 e1 melee_crit_chance_refreshed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 705032,
@@ -1617,9 +1705,11 @@
     "spell": 705039,
     "clause": "Increases your maximum Focus by $s1.",
     "labels": [
-      "705039 effect_value e0 #0"
+      "705039 effect_value e0 #0",
+      "705039 e0 max_power 2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 705044,
@@ -1749,9 +1839,15 @@
     "spell": 705067,
     "clause": "Reduces the cooldowns of Falcon's Call by $/1000;s1 sec.",
     "labels": [
-      "705067 effect_value e0 #0"
+      "705067 effect_value e0 #0",
+      "705067 cost_gate 804715 falcons_call without",
+      "705067 cost_gate 804715 falcons_call with",
+      "705067 cost_gate 804715 falcons_call beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-01"
   },
   {
     "spell": 705068,
@@ -1765,9 +1861,14 @@
     "spell": 705068,
     "clause": "and increases its range by $s2 yds.",
     "labels": [
-      "705068 effect_value e1 #1"
+      "705068 effect_value e1 #1",
+      "705068 behaviour_metric_delta range_extended",
+      "705068 behaviour_metric_delta range_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-04"
   },
   {
     "spell": 706399,
@@ -1892,9 +1993,12 @@
     "spell": 705092,
     "clause": "Increases your Agility and movement speed by $s1%.",
     "labels": [
-      "705092 effect_value e0 #0"
+      "705092 effect_value e0 #0",
+      "705092 e0 stat 1",
+      "705092 e1 run_speed_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 705094,
@@ -2006,17 +2110,28 @@
     "spell": 707417,
     "clause": "Increases your melee and ranged haste by $s1%.",
     "labels": [
-      "707417 effect_value e0 #0"
+      "707417 effect_value e0 #0",
+      "707417 behaviour_metric_delta melee_haste",
+      "707417 behaviour_metric_delta ranged_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-04"
   },
   {
     "spell": 707418,
     "clause": "Reduces the cooldown of Survival Potion by $s1%.",
     "labels": [
-      "707418 effect_value e0 #0"
+      "707418 effect_value e0 #0",
+      "707418 cost_gate 802839 survival_potion without",
+      "707418 cost_gate 802839 survival_potion with",
+      "707418 cost_gate 802839 survival_potion beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-01"
   },
   {
     "spell": 707534,
@@ -2069,9 +2184,12 @@
     "spell": 707848,
     "clause": "Increases your Agility and movement speed by $s1%.",
     "labels": [
-      "707848 effect_value e0 #0"
+      "707848 effect_value e0 #0",
+      "707848 e0 stat 1",
+      "707848 e1 run_speed_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 707849,
@@ -2125,9 +2243,12 @@
     "spell": 712477,
     "clause": "Increases your Agility and movement speed by $s1%.",
     "labels": [
-      "712477 effect_value e0 #0"
+      "712477 effect_value e0 #0",
+      "712477 e0 stat 1",
+      "712477 e1 run_speed_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 800077,
@@ -2188,18 +2309,27 @@
     "spell": 800084,
     "clause": "Thorns and leaves swirl around you, masking your movements for $d,",
     "labels": [
-      "800084 aura_duration_ms #0"
+      "800084 aura_duration_ms #0",
+      "800084 behaviour_cast_applies_aura duration",
+      "800084 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-05"
   },
   {
     "spell": 800084,
     "clause": "increasing your dodge chance by $s1%",
     "labels": [
       "800084 effect_value e0 #1",
-      "800084 aura_amount e0 #1"
+      "800084 aura_amount e0 #1",
+      "800084 behaviour_metric_delta dodge"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-05"
   },
   {
     "spell": 800084,
@@ -2220,8 +2350,13 @@
   {
     "spell": 800086,
     "clause": "Generates 1 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800086 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 800086,
@@ -2258,8 +2393,13 @@
   {
     "spell": 800088,
     "clause": "Generates 1 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800088 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 800088,
@@ -2398,24 +2538,44 @@
     "clause": "Increases melee and ranged haste by $s1%",
     "labels": [
       "800261 effect_value e0 #0",
-      "800261 aura_amount e0 #0"
+      "800261 aura_amount e0 #0",
+      "800261 behaviour_metric_delta melee_haste",
+      "800261 behaviour_metric_delta ranged_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-06"
   },
   {
     "spell": 800261,
     "clause": "and reduces the Focus costs of abilities by $s3%.",
     "labels": [
       "800261 effect_value e2 #1",
-      "800261 aura_amount e2 #1"
+      "800261 aura_amount e2 #1",
+      "800261 cost_gate 547205 hunting_shot without",
+      "800261 cost_gate 547205 hunting_shot with",
+      "800261 cost_gate 547205 hunting_shot beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-06"
   },
   {
     "spell": 800261,
     "clause": "Only 1 Quiver may be active at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800261 behaviour_exclusivity",
+      "500103 behaviour_exclusivity",
+      "800260 behaviour_exclusivity",
+      "800262 behaviour_exclusivity",
+      "801069 behaviour_exclusivity"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-06"
   },
   {
     "spell": 800261,
@@ -2692,8 +2852,13 @@
   {
     "spell": 801951,
     "clause": "Your senses heighten, causing you to instantly generate 5 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801951 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 801951,
@@ -3021,9 +3186,12 @@
     "spell": 805888,
     "clause": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
     "labels": [
-      "805888 effect_value e0 #0"
+      "805888 effect_value e0 #0",
+      "805888 e0 melee_hit_chance",
+      "805888 e0 spell_hit_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour"
   },
   {
     "spell": 805888,
@@ -3064,8 +3232,13 @@
   {
     "spell": 806359,
     "clause": "Generates 1 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806359 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 806359,
@@ -3103,8 +3276,13 @@
   {
     "spell": 806360,
     "clause": "Generates 1 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806360 behaviour_metric_delta advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
+    "source_prove": "prove-03"
   },
   {
     "spell": 806360,
