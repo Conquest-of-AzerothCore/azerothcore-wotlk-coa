@@ -11295,7 +11295,7 @@
       "aura": 804329,
       "aura_stacks": 1,
       "consumer": 501721,
-      "control_spell": 572732,
+      "control_spell": 501732,
       "chance_pct": 20,
       "trials": 300,
       "control_trials": 4,
@@ -11303,7 +11303,7 @@
         560701
       ],
       "parts": 50,
-      "observe_source": "AscensionClassMechanics.cpp:1479-1499: a completed Advantage consumer (CasterAuraSpell 804329; Skullpiercer 501721) rolls ApplySpellMod(582770, SPELLMOD_CHANCE_OF_SUCCESS) from 100 and casts Advantage Decrement 520618 only when roll_chance_f succeeds; Elven Tactics 560701 Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (MiscValue 18) BasePoints -21 + 1 = -20 on mask word 2 32768 (582770), so 80% consume and 20% keep. Advantage 804329 is set at one stack by harness set_aura before every cast (a precondition fixture) and read after it; a failed cast is no trial. Control: Quick Shot 572732 (a generator outside the consumer) keeps it every time. 560701 learned for real in both arms. Sizing: 50 parts of 300 casts (15000, the band needs 10618)."
+      "observe_source": "AscensionClassMechanics.cpp:1479-1499: a completed Advantage consumer (CasterAuraSpell 804329; Skullpiercer 501721) rolls ApplySpellMod(582770, SPELLMOD_CHANCE_OF_SUCCESS) from 100 and casts Advantage Decrement 520618 only when roll_chance_f succeeds; Elven Tactics 560701 Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (MiscValue 18) BasePoints -21 + 1 = -20 on mask word 2 32768 (582770), so 80% consume and 20% keep. Advantage 804329 is set at one stack by harness set_aura before every cast (a precondition fixture) and read after it; a failed cast is no trial. Control: Wild Strike 501732 (a melee generator at the 3 yd dummy, outside the consumer; Quick Shot 572732 is refused TOO_CLOSE 128 there) keeps it every time. 560701 learned for real in both arms. Sizing: 50 parts of 300 casts (15000, the band needs 10618)."
     },
     {
       "spell": 680470,
@@ -11370,6 +11370,223 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Outlaw 706277 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 19 + 1 = +20 ($s1%) on mask word 2 512 = SpellFamilyFlags[2] 512 of Footpad's Adaptation 523493 (Effect[1] aura 29 MOD_STAT all primary attributes, BasePoints 11 + 1 = +12, $s2). A real Footpad's Adaptation is cast on a grouped ally in both phases, Outlaw learned between them: the ally's Strength gain over its value before the first cast is 12 without Outlaw and floor(12 x 1.2) = 14 with it (engine integer percent modifier, tolerance 0.5)."
+    },
+    {
+      "spell": 707534,
+      "name": "Highlander (the ready aura makes the next Falconstrike free)",
+      "kind": "cost_gate",
+      "variant": "ready_free",
+      "label_suffix": "ready_free",
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "gated_spell": 806443,
+      "resource": "power",
+      "reduction": 30,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "talent_aura": 712427,
+      "cast_auras": [
+        {
+          "spell": 806443,
+          "auras": [
+            573060,
+            573338,
+            707534
+          ],
+          "reason": "Falconstrike 806443 is cast only while the talent 573060, its ready aura 573338 and Highlander 707534 (which makes the cast consume the ready aura 712427, spell_ascension_ranger_highlander, AscensionRangerFlowers.cpp:203-239) are on the caster; they are precondition fixtures set before every cast, the subject is the cost effect of 712427"
+        }
+      ],
+      "observe_source": "Highlander ready aura 712427 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -101 + 1 = -100% ($712427s2) on the Falconstrike mask; Falconstrike 806443 costs 30 Focus (Spell.dbc ManaCost 30, PowerType 2) and has RecoveryTime 6000. The caster's Focus is set to 0 (the reduced cost): the cast is refused without 712427 (control), goes through with it set, and the aura is consumed by that cast (AfterCast removes 712427 when Highlander was held), so the next attempt is refused."
+    },
+    {
+      "spell": 801435,
+      "name": "Knockout (the incapacitate lasts 4 s)",
+      "kind": "cast_applies_aura",
+      "variant": "incapacitate",
+      "label_suffix": "incapacitate",
+      "quote": "Knock an enemy out, incapacitating them for $706762d",
+      "expected_ms": 4000,
+      "applied_aura": 706762,
+      "target": "dummy",
+      "cast_spell": 801435,
+      "cast_target": "dummy",
+      "dummy_entry": 6,
+      "observe_source": "Knockout 801435 Effect[0] SPELL_EFFECT_FORCE_CAST 706763 and Effect[1] dummy: spell_ascension_ranger_knockout casts 706762 on the target (AscensionRangerTalents.cpp:277-281); 706762 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 35 = 4000 ms (SpellDuration.dbc), the $706762d of the tooltip. The dummy is the Kobold Vermin 6, a Humanoid (the creature entry of the damage_breaks entry). The readback reads the aura duration right after a real cast and the expiry pair reads it present just before 4 s and absent just after."
+    },
+    {
+      "spell": 801435,
+      "name": "Knockout (removes bleed and poison from the target)",
+      "kind": "dispel_removal",
+      "variant": "removes_bleed_poison",
+      "label_suffix": "removes_bleed_poison",
+      "quote": "removing bleed and poison effects from them",
+      "debuffs": [
+        2818,
+        772
+      ],
+      "wait_ms": 1000,
+      "arms": [
+        {
+          "name": "enemy",
+          "target": "dummy",
+          "removed": true,
+          "caster_removed": false
+        }
+      ],
+      "observe_source": "Knockout 801435 Effect[1] SPELL_EFFECT_DUMMY: the script of the cast removes the bleed and poison effects of the target. Deadly Poison 2818 (poison, Dispel 4) and Rend 772 (a physical bleed) are set on the caster and, as the target, on the dummy; Knockout is cast for real at the dummy: the dummy's two auras must be gone while the caster's stay."
+    },
+    {
+      "spell": 803115,
+      "name": "Snatch (a disarmed caster gets its weapon back)",
+      "kind": "metric_delta",
+      "variant": "returns_weapon",
+      "label_suffix": "returns_weapon",
+      "quote": "If you are disarmed, you also return your weapon to yourself.",
+      "trigger_spell": 803115,
+      "target": "dummy",
+      "target_entry": 38,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          676,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "measure_actor": "caster",
+      "fields": {
+        "spell": 676
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Snatch 803115 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 560496 on the caster: Snatch 560496 Effect[0] 108 SPELL_EFFECT_DISPEL_MECHANIC, EffectMiscValue 3 (disarm), TARGET_UNIT_CASTER. Disarm 676 (a disarm aura, mechanic 3) is set on the caster by a set_aura fixture at the start of each phase: present in the before phase (no cast, the control), gone after a real Snatch at the armed dummy (creature entry 38, which Snatch's disarm needs)."
+    },
+    {
+      "spell": 800685,
+      "name": "Backstep (ten Skydiver stacks: Skullpiercer deals +100% damage)",
+      "kind": "hit_ratio",
+      "variant": "skydiver_damage",
+      "label_suffix": "skydiver_damage",
+      "quote": "Your next Skullpiercer used before you hit the ground is instant and deals $800684s2% increased damage for every $800685T2 second you were in the air, stacking $800684u times.",
+      "effect": 0,
+      "expected": 2.0,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            800684,
+            10
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "expected_source": "Skydiver 800684 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER (damage), BasePoints 9 + 1 = +10% per stack ($800684s2), StackAmount 10, mask word 1 142606336 which holds Skullpiercer 501721 (SpellFamilyFlags[1] 134217728): ten stacks add +100%, so the mean non-critical Skullpiercer hit is twice the hit without them. Ten Skydiver stacks are set by harness set_aura before every treatment cast (a precondition fixture); Advantage, Skullpiercer's cast gate, is set by the cast step. Non-critical hits at the dummy 10 yd away; the armor and the class aura 887009 cancel alike."
+    },
+    {
+      "spell": 503453,
+      "name": "Snapseed (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "Toss a snapseed at an enemy, dealing ${$m1+0+$RAP*.3} Physical damage and knocking them back.",
+      "effect": 0,
+      "expected": 1.8427,
+      "observe_spell": 503453,
+      "learn": [
+        503453
+      ],
+      "cast_power": 100,
+      "dummy_distance": 4,
+      "void_on_cast_failure": true,
+      "target_auras": [
+        [
+          42716,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "expected_source": "Snapseed 503453 Effect[0] SCHOOL_DAMAGE BasePoints 254, DieSides 43 (roll 255 to 297, mean 276) plus RealPointsPerLevel 1.44167 from BaseLevel 54 (truncated 8 at level 60): flat part about 284; the tooltip adds $RAP*.3. Reference ranged attack power 240: 284 + 72 = 356; QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (RAP 1240): 284 + 372 = 656: ratio 1.8427 (band 2 points). The Knockback of the trigger 807167 would carry the dummy out of range after the first cast, so the dummy is rooted (Self Root Forever 42716 set on it by the caster before every cast: Spell::EffectKnockBack skips a rooted target) and stands 4 yd away; 823764 (beeg spellpen) removes the partial resists in both arms. Non-critical hits."
+    },
+    {
+      "spell": 524870,
+      "name": "Incendiary Shot (the next spender explodes for half its damage on a nearby enemy)",
+      "kind": "metric_delta",
+      "variant": "explosion",
+      "label_suffix": "explosion",
+      "quote": "and causing your next 3 direct damage Advantage spenders to deal $524869s1% of their damage to nearby enemies.",
+      "trigger_spell": 501721,
+      "gate_spell": 524870,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "area_dummies": [
+        12
+      ],
+      "setup_casts": [
+        524870,
+        572732
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 3200,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570182,
+        "target": "area1"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501721,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.06,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Incendiary Shot 524870 Effect[1] triggers Incendiary Arrows 524869 on the caster (3 charges, ProcCharges set by ApplyIncendiaryArrowsCharges, AscensionRangerArchery.cpp); each landed direct-damage Advantage spender then casts Incendiary Explosion 570182 (Fire, TARGET_UNIT_DEST_AREA_ENEMY, 8 yd) for 50% (524869 Effect[0] BasePoints 49 + 1, $524869s1) of the spender's damage. Skullpiercer 501721 is the spender (CasterAuraSpell Advantage, direct damage); the dummy stands 10 yd away and a second dummy 12 yd, inside the explosion radius. The before phase casts Skullpiercer alone (control: no explosion damage on the second dummy), the after phase first casts Incendiary Shot (setup, treatment only), a Quick Shot 572732 (setup: it refills the Advantage that Incendiary Shot spends, the spender's cast gate) and then Skullpiercer; the read is the explosion damage on the second dummy over the Skullpiercer damage on the first dummy, over the after phase. 823764 removes the partial resists."
     }
   ],
   "player_observations": [],
