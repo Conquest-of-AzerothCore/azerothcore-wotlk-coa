@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "name": "Ranger Adaptations need no form, Guise keeps Elude (803666, 680294, 523493, 523513, 520753)",
+  "contract": "Ranger ADR 0007 regression (owner ruling Q-rg-1 adapt_free: the Adaptations need no form, Toxic Dart and Guise keep Elude). Woodsman's Adaptation 803666 and Greater Woodsman's Adaptation 680294 carry Stances 134217728 (form 28) in Spell.dbc, but also SPELL_ATTR2_ALLOW_WHILE_NOT_SHAPESHIFTED, and Elude 801345 puts the Ranger in form 30, a stance (SpellShapeshiftForm flags1 0x9, SHAPESHIFT_FLAG_STANCE): SpellInfo::CheckShapeshift accepts them without a form and in Elude. Footpad's Adaptation 523493 and Greater Footpad's 523513 have no Stances. Guise 520753 (Stances form 30, no such attribute) is the control. One level-60 Ranger: Woodsman's (+232 attack power) and Greater Woodsman's are cast (cast_failure 0, buff present) outside any form; Guise is refused with SPELL_FAILED_ONLY_SHAPESHIFT (94); then, in Elude (a real cast first, then the aura set before each cast), Woodsman's, Greater Woodsman's, Footpad's and Greater Footpad's are cast and land, and Guise is cast and generates 5 Advantage. Run 20261127-211959 passed on the current server without a change.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 803666
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 680294
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 523493
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 523513
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 520753
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 801345
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "attack_power",
+      "save_as": "ap_alone"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Ranger is not in Elude",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Woodsman's Adaptation outside any form",
+      "actor": "ranger",
+      "spell": 803666,
+      "target": "ranger"
+    },
+    {
+      "action": "assert",
+      "label": "Woodsman's Adaptation outside any form: not refused",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 803666,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Woodsman's Adaptation outside any form: the buff lands",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 803666,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Woodsman's Adaptation adds its 232 attack power",
+      "actor": "ranger",
+      "metric": "attack_power",
+      "relative_to": "ap_alone",
+      "equals": 232
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 803666,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Greater Woodsman's Adaptation outside any form",
+      "actor": "ranger",
+      "spell": 680294
+    },
+    {
+      "action": "assert",
+      "label": "Greater Woodsman's Adaptation outside any form: not refused",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 680294,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Greater Woodsman's Adaptation outside any form: the buff lands",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 680294,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 680294,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Guise outside Elude",
+      "actor": "ranger",
+      "spell": 520753
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Guise keeps its Elude form: SPELL_FAILED_ONLY_SHAPESHIFT",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 520753,
+      "equals": 94
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "cast",
+      "label": "Enter Elude for real",
+      "actor": "ranger",
+      "spell": 801345
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Ranger is in Elude (real cast)",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Woodsman's Adaptation in Elude",
+      "actor": "ranger",
+      "spell": 803666,
+      "target": "ranger"
+    },
+    {
+      "action": "assert",
+      "label": "Woodsman's Adaptation in Elude: not refused",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 803666,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Woodsman's Adaptation in Elude: the buff lands",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 803666,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 803666,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Ranger is in Elude",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Greater Woodsman's Adaptation in Elude",
+      "actor": "ranger",
+      "spell": 680294
+    },
+    {
+      "action": "assert",
+      "label": "Greater Woodsman's Adaptation in Elude: not refused",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 680294,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Greater Woodsman's Adaptation in Elude: the buff lands",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 680294,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Ranger is in Elude",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Footpad's Adaptation in Elude",
+      "actor": "ranger",
+      "spell": 523493,
+      "target": "ranger"
+    },
+    {
+      "action": "assert",
+      "label": "Footpad's Adaptation in Elude: not refused",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 523493,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Footpad's Adaptation in Elude: the buff lands",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 523493,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Ranger is in Elude",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Greater Footpad's Adaptation in Elude",
+      "actor": "ranger",
+      "spell": 523513
+    },
+    {
+      "action": "assert",
+      "label": "Greater Footpad's Adaptation in Elude: not refused",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 523513,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Greater Footpad's Adaptation in Elude: the buff lands",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 523513,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Ranger is in Elude",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Guise in Elude",
+      "actor": "ranger",
+      "spell": 520753
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Guise is cast in Elude",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 520753,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Guise generates 5 Advantage",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 5,
+      "within_ms": 1000
+    }
+  ]
+}
