@@ -4577,6 +4577,82 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "705047 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2), TARGET_UNIT_CASTER (the Witch Hunter My Trusty Arbalest 503682 spell_hit_chance entry reads the same aura). The caster live melee hit chance is read around an Instinct 801434 cast (self, instant) before the passive is learned (control, the reference character has no hit rating) and after: gain 5 points."
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (one_tick_by_2100)",
+      "kind": "metric_delta",
+      "variant": "one_tick_by_2100",
+      "label_suffix": "one_tick_by_2100",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "observe_source": "Masterful Archery 680469 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 2000 ($T1), triggers 573450 whose Effect[0] 64 casts 680471 (StackAmount 5). Elude 801345 is set on the caster in both phases as the precondition 'While in Elude'; Instinct 801434 is the harmless self cast the scenario times from. The passive is learned, 500 ms pass (expire_ms), Instinct is cast and the stacks are read wait_ms later: read 2100 ms after the learn: the first tick (2000 ms) has run, so the period is at most 2100 ms (+5%); before phase has no passive: 0.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 680469,
+      "name": "Masterful Archery (no_second_tick_before_3900)",
+      "kind": "metric_delta",
+      "variant": "no_second_tick_before_3900",
+      "label_suffix": "no_second_tick_before_3900",
+      "quote": "While in Elude, gain a stack of Masterful Archery every $T1 sec.",
+      "trigger_spell": 801434,
+      "gate_spell": 680469,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680471
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "observe_source": "Masterful Archery 680469 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 2000 ($T1), triggers 573450 whose Effect[0] 64 casts 680471 (StackAmount 5). Elude 801345 is set on the caster in both phases as the precondition 'While in Elude'; Instinct 801434 is the harmless self cast the scenario times from. The passive is learned, 500 ms pass (expire_ms), Instinct is cast and the stacks are read wait_ms later: read 3900 ms after the learn: the second tick (4000 ms) has not run and one stack is present, so the period is above 1950 ms (-2.5%) and, with the first entry, within 5% of $T1 = 2000 ms; before phase has no passive: 0.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801345,
+      "name": "Elude (lasts)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Lasts $d.",
+      "trigger_spell": 801345,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 801345
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 60000,
+      "expire_ms": 500,
+      "observe_source": "Elude 801345 DurationIndex 21: SpellDuration.dbc row 21 reads Duration -1 and MaxDuration -1 (coa-dbc-viewer, /srv/coa/server-data/dbc, 2026-11-27), so $d is 'until cancelled' (the tooltip renders it unreadable). A real cast of 801345 (no cast in the before phase) leaves the aura on the caster 60000 ms later, with no cancel and no combat: it does not expire on a timer. The uncast before phase reads the aura absent."
     }
   ],
   "player_observations": [],
