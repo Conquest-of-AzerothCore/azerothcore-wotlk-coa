@@ -3,6 +3,7 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
+#include "SpellAuraEffects.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
@@ -153,6 +154,97 @@ class spell_ascension_ranger_burning_toxin : public SpellScript
     }
 };
 
+bool IsToxicDart(SpellInfo const* spellInfo)
+{
+    return spellInfo && (spellInfo->Id == 807237 || (spellInfo->Id >= 807324 && spellInfo->Id <= 807330)) &&
+        spellInfo->SpellFamilyName == uint32(CLASS_RANGER) + 6 &&
+        spellInfo->SpellFamilyFlags == flag96(32768, 0, 0) &&
+        spellInfo->Effects[EFFECT_0].Effect == SPELL_EFFECT_APPLY_AURA &&
+        spellInfo->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_PERIODIC_DAMAGE &&
+        spellInfo->GetMaxDuration() > 0;
+}
+
+bool IsRangerCaster(Unit const* caster)
+{
+    return caster && caster->IsPlayer() && caster->ToPlayer()->getClass() == CLASS_RANGER;
+}
+
+float RangedHasteFactor(Unit const* caster)
+{
+    float const factor = caster->m_modAttackSpeedPct[RANGED_ATTACK];
+    return std::isfinite(factor) && factor > 0.0f ? factor : 1.0f;
+}
+
+uint32 EffectMask(SpellInfo const* spellInfo)
+{
+    uint32 mask = 0;
+    for (uint8 index = 0; index < MAX_SPELL_EFFECTS; ++index)
+        if (spellInfo->Effects[index].IsEffect())
+            mask |= 1 << index;
+    return mask;
+}
+
+class spell_ascension_ranger_toxic_dart : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_ranger_toxic_dart);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return IsToxicDart(spellInfo);
+    }
+
+    bool Load() override
+    {
+        return IsRangerCaster(GetCaster());
+    }
+
+    void HasteDuration(SpellMissInfo missInfo)
+    {
+        Unit* caster = GetOriginalCaster();
+        Unit* target = GetHitUnit();
+        if (missInfo != SPELL_MISS_NONE || !caster || !target)
+            return;
+
+        SpellInfo const* spellInfo = GetSpellInfo();
+        int32 duration = spellInfo->GetMaxDuration();
+        if (Player* modOwner = caster->GetSpellModOwner())
+            modOwner->ApplySpellMod(spellInfo->Id, SPELLMOD_DURATION, duration);
+        duration = caster->ModSpellDuration(spellInfo, target, duration, spellInfo->IsPositive(),
+            EffectMask(spellInfo));
+        duration = int32(duration * RangedHasteFactor(caster));
+        if (duration > 0)
+            GetSpell()->SetSpellValue(SPELLVALUE_AURA_DURATION, duration);
+    }
+
+    void Register() override
+    {
+        BeforeHit += BeforeSpellHitFn(spell_ascension_ranger_toxic_dart::HasteDuration);
+    }
+};
+
+class aura_ascension_ranger_toxic_dart : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_ranger_toxic_dart);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return IsToxicDart(spellInfo);
+    }
+
+    void HastePeriod(AuraEffect const*, bool& isPeriodic, int32& amplitude)
+    {
+        Unit* caster = GetCaster();
+        if (isPeriodic && amplitude > 0 && IsRangerCaster(caster))
+            amplitude = std::max(1, int32(amplitude * RangedHasteFactor(caster)));
+    }
+
+    void Register() override
+    {
+        DoEffectCalcPeriodic += AuraEffectCalcPeriodicFn(aura_ascension_ranger_toxic_dart::HastePeriod, EFFECT_0,
+            SPELL_AURA_PERIODIC_DAMAGE);
+    }
+};
+
 class ranger_quick_witted_scaling : public UnitScript
 {
 public:
@@ -176,5 +268,6 @@ void AddAscensionRangerScalingScripts()
     RegisterSpellScript(spell_ascension_ranger_skullpiercer);
     RegisterSpellScript(spell_ascension_ranger_nerve_venom);
     RegisterSpellScript(spell_ascension_ranger_burning_toxin);
+    RegisterSpellAndAuraScriptPair(spell_ascension_ranger_toxic_dart, aura_ascension_ranger_toxic_dart);
     new ranger_quick_witted_scaling();
 }

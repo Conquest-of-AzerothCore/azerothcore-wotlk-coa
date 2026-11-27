@@ -71,9 +71,50 @@ class spell_ascension_ranger_assault : public SpellScript
         OnEffectLaunch += SpellEffectFn(spell_ascension_ranger_assault::ScaleWeaponDamage, EFFECT_2, SPELL_EFFECT_WEAPON_PERCENT_DAMAGE);
     }
 };
+
+class spell_ascension_ranger_flank : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_ranger_flank);
+
+    bool _scaled = false;
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo && (spellInfo->Id == 804940 || spellInfo->Id == 582530 ||
+            (spellInfo->Id >= 805082 && spellInfo->Id <= 805088)) &&
+            spellInfo->SpellFamilyName == uint32(CLASS_RANGER) + 6 &&
+            spellInfo->SpellFamilyFlags == flag96(0, 131072, 0) && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_MELEE &&
+            spellInfo->Effects[EFFECT_0].Effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG &&
+            spellInfo->Effects[EFFECT_1].Effect == SPELL_EFFECT_WEAPON_PERCENT_DAMAGE &&
+            spellInfo->Effects[EFFECT_1].BasePoints == 149 && spellInfo->Effects[EFFECT_1].DieSides == 1;
+    }
+
+    bool Load() override
+    {
+        return IsRangerCaster(GetCaster());
+    }
+
+    void ScaleWeaponDamage(SpellEffIndex)
+    {
+        if (_scaled)
+            return;
+        _scaled = true;
+
+        if (!HasDaggerInEitherHand(GetCaster() ? GetCaster()->ToPlayer() : nullptr))
+            return;
+
+        ScaleWeaponPercent(GetSpell(), EFFECT_1, SPELLVALUE_BASE_POINT1, 2, 1);
+    }
+
+    void Register() override
+    {
+        OnEffectLaunch += SpellEffectFn(spell_ascension_ranger_flank::ScaleWeaponDamage, EFFECT_1, SPELL_EFFECT_WEAPON_PERCENT_DAMAGE);
+    }
+};
 }
 
 void AddAscensionRangerAssaultScripts()
 {
     RegisterSpellScript(spell_ascension_ranger_assault);
+    RegisterSpellScript(spell_ascension_ranger_flank);
 }

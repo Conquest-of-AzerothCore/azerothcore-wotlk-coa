@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "name": "Ranger Horn of War and Horn of Alacrity do not stack with similar raid effects (800086, 806360)",
+  "contract": "Ranger ADR 0014 regression (claims 275, 390). Horn of War 800086 and Horn of Alacrity 806360: 'Emanate an aura for $d that grants 5% increased critical strike chance / haste to party and raid members. Does not stack with similar effects.' Owner Q-rg-10: the similar effects are the raid groups the data already has, 2000181 (critical strike) and 2000182 (haste), stack rule 3, where the strongest member applies. Horn of War is an area aura (effect 65) and needs only its spell_group row; Horn of Alacrity applies auras 192 and 216 with SPELL_EFFECT_APPLY_AURA on TARGET_UNIT_CASTER_AREA_RAID, which SpellMgr::IsEffectInSameEffectStackGroup now admits for groups 2000180-2000184 next to area auras. Four level-60 Ranger pairs, each Ranger grouped with its own ally (dagger 2534 main hand), crit fields primed by Night Stalker 300792. war: Chilling Presence 300958 (raid crit +3, group 2000181) gives the ally +3, then Horn of War: +5 in all, not +8. war_control: Horn of War alone gives +5. alacrity: Monster Hunting 300872 (raid melee and ranged haste +10%, group 2000182) gives the ally a 1/1.10 swing, then Horn of Alacrity: the swing stays 1/1.10 (stacked 1/1.155) and the ally's cast speed drops to 1/1.05, since Monster Hunting carries no spell haste. alacrity_control: the Horn alone gives a 1/1.05 swing and 1/1.05 cast speed. Before the fix (a2 prove-03, build 41d1b2a4d504): crit 8.2075 -> 13.2075 (+5 over Chilling Presence) and swing 1385.28 ms = 1600 / (1.10 x 1.05).",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "war_ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "war_ally",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "war_control_ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "war_control_ally",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "alacrity_ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "alacrity_ally",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "alacrity_control_ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "alacrity_control_ally",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "Let level scaling settle"
+    },
+    {
+      "action": "group",
+      "actor": "war_ranger",
+      "target": "war_ally"
+    },
+    {
+      "action": "add_item",
+      "actor": "war_ally",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "war_ally",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "war_ranger",
+      "spell": 800086
+    },
+    {
+      "action": "learn",
+      "label": "Prime the crit field with a learn",
+      "actor": "war_ally",
+      "spell": 300792
+    },
+    {
+      "action": "unlearn",
+      "label": "Prime the crit field with an unlearn",
+      "actor": "war_ally",
+      "spell": 300792
+    },
+    {
+      "action": "learn",
+      "label": "Prime the crit field with a learn",
+      "actor": "war_ranger",
+      "spell": 300792
+    },
+    {
+      "action": "unlearn",
+      "label": "Prime the crit field with an unlearn",
+      "actor": "war_ranger",
+      "spell": 300792
+    },
+    {
+      "action": "group",
+      "actor": "war_control_ranger",
+      "target": "war_control_ally"
+    },
+    {
+      "action": "add_item",
+      "actor": "war_control_ally",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "war_control_ally",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "war_control_ranger",
+      "spell": 800086
+    },
+    {
+      "action": "learn",
+      "label": "Prime the crit field with a learn",
+      "actor": "war_control_ally",
+      "spell": 300792
+    },
+    {
+      "action": "unlearn",
+      "label": "Prime the crit field with an unlearn",
+      "actor": "war_control_ally",
+      "spell": 300792
+    },
+    {
+      "action": "learn",
+      "label": "Prime the crit field with a learn",
+      "actor": "war_control_ranger",
+      "spell": 300792
+    },
+    {
+      "action": "unlearn",
+      "label": "Prime the crit field with an unlearn",
+      "actor": "war_control_ranger",
+      "spell": 300792
+    },
+    {
+      "action": "group",
+      "actor": "alacrity_ranger",
+      "target": "alacrity_ally"
+    },
+    {
+      "action": "add_item",
+      "actor": "alacrity_ally",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "alacrity_ally",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "alacrity_ranger",
+      "spell": 806360
+    },
+    {
+      "action": "learn",
+      "label": "Prime the crit field with a learn",
+      "actor": "alacrity_ally",
+      "spell": 300792
+    },
+    {
+      "action": "unlearn",
+      "label": "Prime the crit field with an unlearn",
+      "actor": "alacrity_ally",
+      "spell": 300792
+    },
+    {
+      "action": "learn",
+      "label": "Prime the crit field with a learn",
+      "actor": "alacrity_ranger",
+      "spell": 300792
+    },
+    {
+      "action": "unlearn",
+      "label": "Prime the crit field with an unlearn",
+      "actor": "alacrity_ranger",
+      "spell": 300792
+    },
+    {
+      "action": "group",
+      "actor": "alacrity_control_ranger",
+      "target": "alacrity_control_ally"
+    },
+    {
+      "action": "add_item",
+      "actor": "alacrity_control_ally",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "alacrity_control_ally",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "alacrity_control_ranger",
+      "spell": 806360
+    },
+    {
+      "action": "learn",
+      "label": "Prime the crit field with a learn",
+      "actor": "alacrity_control_ally",
+      "spell": 300792
+    },
+    {
+      "action": "unlearn",
+      "label": "Prime the crit field with an unlearn",
+      "actor": "alacrity_control_ally",
+      "spell": 300792
+    },
+    {
+      "action": "learn",
+      "label": "Prime the crit field with a learn",
+      "actor": "alacrity_control_ranger",
+      "spell": 300792
+    },
+    {
+      "action": "unlearn",
+      "label": "Prime the crit field with an unlearn",
+      "actor": "alacrity_control_ranger",
+      "spell": 300792
+    },
+    {
+      "action": "wait",
+      "ms": 1000,
+      "label": "Let the recomputed fields settle"
+    },
+    {
+      "action": "snapshot",
+      "label": "war ally melee crit before",
+      "actor": "war_ally",
+      "metric": "melee_crit_chance",
+      "save_as": "war_crit"
+    },
+    {
+      "action": "snapshot",
+      "label": "war ally main-hand attack time before",
+      "actor": "war_ally",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "save_as": "war_swing"
+    },
+    {
+      "action": "assert",
+      "label": "war ally cast speed before",
+      "actor": "war_ally",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9999,
+      "max": 1.0001
+    },
+    {
+      "action": "snapshot",
+      "label": "war_control ally melee crit before",
+      "actor": "war_control_ally",
+      "metric": "melee_crit_chance",
+      "save_as": "war_control_crit"
+    },
+    {
+      "action": "snapshot",
+      "label": "war_control ally main-hand attack time before",
+      "actor": "war_control_ally",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "save_as": "war_control_swing"
+    },
+    {
+      "action": "assert",
+      "label": "war_control ally cast speed before",
+      "actor": "war_control_ally",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9999,
+      "max": 1.0001
+    },
+    {
+      "action": "snapshot",
+      "label": "alacrity ally melee crit before",
+      "actor": "alacrity_ally",
+      "metric": "melee_crit_chance",
+      "save_as": "alacrity_crit"
+    },
+    {
+      "action": "snapshot",
+      "label": "alacrity ally main-hand attack time before",
+      "actor": "alacrity_ally",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "save_as": "alacrity_swing"
+    },
+    {
+      "action": "assert",
+      "label": "alacrity ally cast speed before",
+      "actor": "alacrity_ally",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9999,
+      "max": 1.0001
+    },
+    {
+      "action": "snapshot",
+      "label": "alacrity_control ally melee crit before",
+      "actor": "alacrity_control_ally",
+      "metric": "melee_crit_chance",
+      "save_as": "alacrity_control_crit"
+    },
+    {
+      "action": "snapshot",
+      "label": "alacrity_control ally main-hand attack time before",
+      "actor": "alacrity_control_ally",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "save_as": "alacrity_control_swing"
+    },
+    {
+      "action": "assert",
+      "label": "alacrity_control ally cast speed before",
+      "actor": "alacrity_control_ally",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9999,
+      "max": 1.0001
+    },
+    {
+      "action": "learn",
+      "label": "war: the raid member aura of the group",
+      "actor": "war_ranger",
+      "spell": 300958
+    },
+    {
+      "action": "learn",
+      "label": "alacrity: the raid member aura of the group",
+      "actor": "alacrity_ranger",
+      "spell": 300872
+    },
+    {
+      "action": "wait",
+      "ms": 2000,
+      "label": "Let the member area auras settle"
+    },
+    {
+      "action": "assert",
+      "label": "war ally carries Chilling Presence",
+      "actor": "war_ally",
+      "metric": "aura",
+      "spell": 300958,
+      "caster": "war_ranger",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "war ally crit +3 from Chilling Presence",
+      "actor": "war_ally",
+      "metric": "melee_crit_chance",
+      "relative_to": "war_crit",
+      "min": 2.99,
+      "max": 3.01
+    },
+    {
+      "action": "assert",
+      "label": "alacrity ally carries Monster Hunting",
+      "actor": "alacrity_ally",
+      "metric": "aura",
+      "spell": 300872,
+      "caster": "alacrity_ranger",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "alacrity ally swing 1/1.10 from Monster Hunting",
+      "actor": "alacrity_ally",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "ratio_to": "alacrity_swing",
+      "min": 0.9086,
+      "max": 0.9096
+    },
+    {
+      "action": "set_power",
+      "actor": "war_ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "war: the Ranger sounds the Horn",
+      "actor": "war_ranger",
+      "spell": 800086
+    },
+    {
+      "action": "set_power",
+      "actor": "war_control_ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "war_control: the Ranger sounds the Horn",
+      "actor": "war_control_ranger",
+      "spell": 800086
+    },
+    {
+      "action": "set_power",
+      "actor": "alacrity_ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "alacrity: the Ranger sounds the Horn",
+      "actor": "alacrity_ranger",
+      "spell": 806360
+    },
+    {
+      "action": "set_power",
+      "actor": "alacrity_control_ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "alacrity_control: the Ranger sounds the Horn",
+      "actor": "alacrity_control_ranger",
+      "spell": 806360
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: war Horn reaches the ally",
+      "actor": "war_ally",
+      "metric": "aura",
+      "spell": 800086,
+      "caster": "war_ranger",
+      "within_ms": 3000,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: war_control Horn reaches the ally",
+      "actor": "war_control_ally",
+      "metric": "aura",
+      "spell": 800086,
+      "caster": "war_control_ranger",
+      "within_ms": 3000,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: alacrity Horn reaches the ally",
+      "actor": "alacrity_ally",
+      "metric": "aura",
+      "spell": 806360,
+      "caster": "alacrity_ranger",
+      "within_ms": 3000,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: alacrity_control Horn reaches the ally",
+      "actor": "alacrity_control_ally",
+      "metric": "aura",
+      "spell": 806360,
+      "caster": "alacrity_control_ranger",
+      "within_ms": 3000,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000,
+      "label": "Give the area aura updates time to settle"
+    },
+    {
+      "action": "assert",
+      "label": "war ally Horn of War carries +5",
+      "actor": "war_ally",
+      "metric": "aura_amount",
+      "spell": 800086,
+      "caster": "war_ranger",
+      "effect": 0,
+      "min": 5,
+      "max": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: war ally crit is +5 in all, Horn of War over Chilling Presence (stacked +8)",
+      "actor": "war_ally",
+      "metric": "melee_crit_chance",
+      "relative_to": "war_crit",
+      "min": 4.99,
+      "max": 5.01
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: war_control ally crit +5 from Horn of War alone",
+      "actor": "war_control_ally",
+      "metric": "melee_crit_chance",
+      "relative_to": "war_control_crit",
+      "min": 4.99,
+      "max": 5.01
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: alacrity ally swing stays 1/1.10, Monster Hunting over the Horn (stacked 1/1.155 = 0.8658)",
+      "actor": "alacrity_ally",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "ratio_to": "alacrity_swing",
+      "min": 0.9086,
+      "max": 0.9096
+    },
+    {
+      "action": "assert",
+      "label": "alacrity ally spell haste +5 from the Horn (Monster Hunting has none)",
+      "actor": "alacrity_ally",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9519,
+      "max": 0.9529
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: alacrity_control ally swing 1/1.05 from the Horn alone",
+      "actor": "alacrity_control_ally",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "ratio_to": "alacrity_control_swing",
+      "min": 0.9519,
+      "max": 0.9529
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: alacrity_control ally spell haste +5 from the Horn alone",
+      "actor": "alacrity_control_ally",
+      "metric": "cast_speed_multiplier",
+      "min": 0.9519,
+      "max": 0.9529
+    }
+  ]
+}

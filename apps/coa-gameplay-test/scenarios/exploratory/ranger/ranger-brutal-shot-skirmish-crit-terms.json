@@ -1,0 +1,7068 @@
+{
+  "schema": 1,
+  "name": "Ranger Brutal Shot critical chance terms under Skirmish (570014)",
+  "contract": "Exploratory reproduction for the fix lane (claim 139). Brutal Shot 570014 \"While Skirmish is active this ability is guaranteed to critically strike\" read 264 of 281 and 271 of 286 critical hits in the a3 prove-03 pair. Same caster, equipment, skills and level-60 dummy 36 at 15 yd as that scenario. Reads the terms of the critical chance with and without Skirmish 802039 (and its linked 803335, the +100 SPELLMOD_CRITICAL_CHANCE on Brutal Shot): weapon skill for the ranged and main hand, level for the target, the melee field, the ranged chance against the dummy, and the done/taken spell probes (those probes pass BASE_ATTACK). Then 100 casts with 803335 read before and after each cast and the cumulative hit and critical counts after each, so every non-critical hit can be matched to the state of the modifier. No judgement: the reads feed a fix note.",
+  "timeout_ms": 600000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 15.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 76",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 76,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 77",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 77,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 78",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 78,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 173",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 173,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "skill 45",
+      "actor": "caster",
+      "metric": "skill_value",
+      "skill": 45,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "attack_power",
+      "actor": "caster",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ranged_attack_power",
+      "actor": "caster",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 1",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 2",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 2,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 3",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 3,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 4",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 4,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 5",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 5,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "spell_power 6",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 6,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 0",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 1",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 2",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 2,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 3",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 3,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "stat 4",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 4,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "weapon_damage_min",
+      "actor": "caster",
+      "metric": "weapon_damage_min",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "known_aura 887009",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 887009,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "weapon_skill_for_target 2",
+      "actor": "caster",
+      "metric": "weapon_skill_for_target",
+      "target": "dummy",
+      "hand": 2,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "weapon_skill_for_target 0",
+      "actor": "caster",
+      "metric": "weapon_skill_for_target",
+      "target": "dummy",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "level_for_target",
+      "actor": "caster",
+      "metric": "level_for_target",
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dummy level",
+      "actor": "dummy",
+      "metric": "level",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control aura 802039",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 802039,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control melee_crit_chance",
+      "actor": "caster",
+      "metric": "melee_crit_chance",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control ranged_taken_crit_chance",
+      "actor": "caster",
+      "metric": "ranged_taken_crit_chance",
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control spell_done_crit_chance",
+      "actor": "caster",
+      "metric": "spell_done_crit_chance",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control spell_done_crit_chance_scripted",
+      "actor": "caster",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "control spell_taken_crit_chance",
+      "actor": "caster",
+      "metric": "spell_taken_crit_chance",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "skirmish aura 802039",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 802039,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "skirmish aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "skirmish melee_crit_chance",
+      "actor": "caster",
+      "metric": "melee_crit_chance",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "skirmish ranged_taken_crit_chance",
+      "actor": "caster",
+      "metric": "ranged_taken_crit_chance",
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "skirmish spell_done_crit_chance",
+      "actor": "caster",
+      "metric": "spell_done_crit_chance",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "skirmish spell_done_crit_chance_scripted",
+      "actor": "caster",
+      "metric": "spell_done_crit_chance_scripted",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "skirmish spell_taken_crit_chance",
+      "actor": "caster",
+      "metric": "spell_taken_crit_chance",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #0 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #0",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #0",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #0 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #1 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #1",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #1",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #1 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #2 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #2",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #2",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #2 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #3 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #3",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #3",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #3 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #4 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #4",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #4",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #4 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #5 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #5",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #5",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #5 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #6 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #6",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #6",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #6 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #7 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #7",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #7",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #7 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #8 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #8",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #8",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #8 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #9 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #9",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #9",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #9 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #10 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #10",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #10",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #10 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #11 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #11",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #11",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #11 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #12 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #12",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #12",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #12 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #13 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #13",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #13",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #13 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #14 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #14",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #14",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #14 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #15 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #15",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #15",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #15 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #16 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #16",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #16",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #16 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #17 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #17",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #17",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #17 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #18 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #18",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #18",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #18 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #19 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #19",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #19",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #19 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #20 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #20",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #20",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #20 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #21 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #21",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #21",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #21 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #22 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #22",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #22",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #22 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #23 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #23",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #23",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #23 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #24 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #24",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #24",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #24 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #25 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #25",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #25",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #25 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #26 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #26",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #26",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #26 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #27 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #27",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #27",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #27 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #28 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #28",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #28",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #28 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #29 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #29",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #29",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #29 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #30 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #30",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #30",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #30 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #31 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #31",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #31",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #31 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #32 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #32",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #32",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #32 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #33 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #33",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #33",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #33 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #34 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #34",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #34",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #34 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #35 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #35",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #35",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #35 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #36 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #36",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #36",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #36 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #37 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #37",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #37",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #37 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #38 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #38",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #38",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #38 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #39 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #39",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #39",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #39 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #40 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #40",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #40",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #40 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #41 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #41",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #41",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #41 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #42 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #42",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #42",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #42 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #43 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #43",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #43",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #43 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #44 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #44",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #44",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #44 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #45 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #45",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #45",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #45 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #46 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #46",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #46",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #46 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #47 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #47",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #47",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #47 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #48 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #48",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #48",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #48 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #49 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #49",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #49",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #49 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #50 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #50",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #50",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #50 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #51 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #51",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #51",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #51 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #52 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #52",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #52",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #52 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #53 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #53",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #53",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #53 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #54 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #54",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #54",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #54 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #55 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #55",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #55",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #55 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #56 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #56",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #56",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #56 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #57 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #57",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #57",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #57 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #58 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #58",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #58",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #58 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #59 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #59",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #59",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #59 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #60 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #60",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #60",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #60 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #61 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #61",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #61",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #61 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #62 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #62",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #62",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #62 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #63 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #63",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #63",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #63 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #64 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #64",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #64",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #64 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #65 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #65",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #65",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #65 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #66 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #66",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #66",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #66 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #67 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #67",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #67",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #67 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #68 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #68",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #68",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #68 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #69 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #69",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #69",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #69 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #70 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #70",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #70",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #70 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #71 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #71",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #71",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #71 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #72 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #72",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #72",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #72 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #73 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #73",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #73",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #73 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #74 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #74",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #74",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #74 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #75 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #75",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #75",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #75 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #76 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #76",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #76",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #76 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #77 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #77",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #77",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #77 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #78 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #78",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #78",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #78 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #79 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #79",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #79",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #79 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #80 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #80",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #80",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #80 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #81 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #81",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #81",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #81 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #82 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #82",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #82",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #82 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #83 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #83",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #83",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #83 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #84 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #84",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #84",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #84 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #85 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #85",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #85",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #85 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #86 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #86",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #86",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #86 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #87 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #87",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #87",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #87 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #88 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #88",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #88",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #88 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #89 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #89",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #89",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #89 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #90 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #90",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #90",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #90 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #91 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #91",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #91",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #91 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #92 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #92",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #92",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #92 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #93 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #93",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #93",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #93 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #94 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #94",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #94",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #94 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #95 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #95",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #95",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #95 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #96 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #96",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #96",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #96 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #97 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #97",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #97",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #97 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #98 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #98",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #98",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #98 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 802039,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 570014
+    },
+    {
+      "action": "assert",
+      "label": "before #99 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 570014,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3600
+    },
+    {
+      "action": "assert",
+      "label": "hits #99",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "crits #99",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 570014,
+      "target": "dummy",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "after #99 aura 803335",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803335,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast_count",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 570014,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    }
+  ]
+}

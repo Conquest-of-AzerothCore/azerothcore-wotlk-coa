@@ -704,6 +704,15 @@
       "args": [
         "assault"
       ]
+    },
+    {
+      "script": "check_ranger_dagger_factor.py",
+      "scenarios": [
+        "ranger-flank-dagger-either-hand"
+      ],
+      "args": [
+        "flank"
+      ]
     }
   ]
 }

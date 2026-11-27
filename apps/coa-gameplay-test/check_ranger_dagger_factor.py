@@ -5,7 +5,8 @@ import math
 from pathlib import Path
 from statistics import fmean, variance
 
-from check_ranger_power_coefficients import BAND, PROBE_BASE, TWO_SIDED_99, load, samples, student_t_quantile
+from check_ranger_power_coefficients import (BAND, PRECISION_SHARE, PROBE_BASE, TWO_SIDED_99, load, samples,
+                                            student_t_quantile)
 
 ARMS = ('dag', 'pol', 'mix', 'ss')
 MINIMUM_SAMPLES = 10
@@ -13,6 +14,7 @@ NO_BONUS = 1.0
 WEAPON_DAMAGE = {2534: (28.46, 45.46), 886: (19.4, 31.1), 15811: (77.24, 108.2)}
 NORMALIZED_SPEED = {2534: 1.7, 886: 2.4, 15811: 3.3}
 ATTACK_POWER_PER_DAMAGE = 14.0
+TABLE_TOLERANCE = 0.01
 EQUIPMENT = {'dag': (2534, 2534), 'pol': (15811, 0), 'mix': (886, 2534), 'ss': (886, 886)}
 SPELLS = {
     'assault': {'spell': 503103, 'factor': 1.75, 'school_mean': 179.0, 'attack_power_coefficient': 1.0},
@@ -42,7 +44,7 @@ def arm_term(found, offset, scale):
     return (mean / scale - offset, error / scale, len(found))
 
 
-def judge(name, measured, expected, no_bonus=NO_BONUS):
+def judge(name, measured, expected, no_bonus=NO_BONUS, sized=False):
     value, low, high = measured
     band = (expected * (1 - BAND), expected * (1 + BAND))
     print(f'{name} {value:.4f} [{low:.4f}, {high:.4f}] against {expected:g} (band {band[0]:.4f}-{band[1]:.4f})')
@@ -50,6 +52,28 @@ def judge(name, measured, expected, no_bonus=NO_BONUS):
         raise ValueError(f'{name} {value:.4f} outside {band[0]:.4f}-{band[1]:.4f}')
     if no_bonus is not None and low <= no_bonus <= high:
         raise ValueError(f'{name} interval holds the no-bonus value {no_bonus:g}')
+    if sized and (high - low) / 2 > PRECISION_SHARE * (band[1] - band[0]) / 2:
+        raise ValueError(f'{name} 99% half-width {(high - low) / 2:.4f} exceeds '
+                         f'{PRECISION_SHARE * (band[1] - band[0]) / 2:.4f}')
+
+
+def print_weapon_reads(reads):
+    print('weapon damage ' + ', '.join(
+        f'{arm} main {reads[f"{arm} weapon_damage_min 0"]:.3f}-{reads[f"{arm} weapon_damage_max 0"]:.3f} '
+        f'off {reads[f"{arm} weapon_damage_min 1"]:.3f}-{reads[f"{arm} weapon_damage_max 1"]:.3f}'
+        for arm in ARMS))
+
+
+def normalized_weapon_mean(reads, arm):
+    item = EQUIPMENT[arm][0]
+    power = reads[f'{arm} attack_power'] / ATTACK_POWER_PER_DAMAGE
+    speed = reads[f'{arm} attack_time_ms 0'] / 1000.0
+    base = [reads[f'{arm} weapon_damage_{edge} 0'] - power * speed for edge in ('min', 'max')]
+    if any(abs(found - table) > TABLE_TOLERANCE for found, table in zip(base, WEAPON_DAMAGE[item])):
+        raise ValueError(f'{arm}: main-hand base damage {base[0]:.3f}-{base[1]:.3f} read at {speed:g} s does not '
+                         f'match item {item} {WEAPON_DAMAGE[item][0]:g}-{WEAPON_DAMAGE[item][1]:g}')
+    rolled = [math.trunc(edge + power * NORMALIZED_SPEED[item]) for edge in base]
+    return sum(rolled) / 2
 
 
 def check(directory, mode):
@@ -65,7 +89,7 @@ def check(directory, mode):
     for arm, values in found.items():
         if len(values) < MINIMUM_SAMPLES:
             raise ValueError(f'{arm}: {len(values)} samples, fewer than {MINIMUM_SAMPLES}')
-    probe = 'melee_spell_damage_done_scripted' if mode == 'assault' else 'melee_spell_damage_done'
+    probe = 'melee_spell_damage_done_scripted'
     scale = {arm: reads[f'{arm} probe {probe} {spell}'] / PROBE_BASE
              * reads[f'{arm} probe armor_reduced_damage {spell}'] / PROBE_BASE for arm in ARMS}
     print(f'{mode} {spell}: ' + ', '.join(f'{arm} n={len(v)} mean={fmean(v):.2f} k={scale[arm]:.4f}'
@@ -75,10 +99,7 @@ def check(directory, mode):
                   for arm in ARMS}
         weapon = {arm: (reads[f'{arm} weapon_damage_min 0'] + reads[f'{arm} weapon_damage_max 0']) / 2
                   for arm in ARMS}
-        print('weapon damage ' + ', '.join(
-            f'{arm} main {reads[f"{arm} weapon_damage_min 0"]:.3f}-{reads[f"{arm} weapon_damage_max 0"]:.3f} '
-            f'off {reads[f"{arm} weapon_damage_min 1"]:.3f}-{reads[f"{arm} weapon_damage_max 1"]:.3f}'
-            for arm in ARMS))
+        print_weapon_reads(reads)
 
         def factor(arm):
             term = arm_term(found[arm], school[arm], scale[arm])
@@ -93,21 +114,22 @@ def check(directory, mode):
                                                                arm_term(found['ss'], school['ss'], scale['ss'])),
               config['factor'])
     else:
-        weapon = {arm: sum(WEAPON_DAMAGE[EQUIPMENT[arm][0]]) / 2 + reads[f'{arm} attack_power']
-                  / ATTACK_POWER_PER_DAMAGE * NORMALIZED_SPEED[EQUIPMENT[arm][0]] + config['flat_mean']
-                  for arm in ARMS}
+        print_weapon_reads(reads)
+        weapon = {arm: normalized_weapon_mean(reads, arm) + config['flat_mean'] for arm in ARMS}
+        print('normalized weapon + flat ' + ', '.join(f'{arm} {value:.2f}' for arm, value in weapon.items()))
 
         def factor(arm):
             term = arm_term(found[arm], 0.0, scale[arm])
             return (term[0] / weapon[arm], term[1] / weapon[arm], term[2])
 
-        polearm = factor('pol')
-        judge('Polearm factor (control)', interval(polearm[0], polearm[1] / polearm[0], polearm[2] - 1),
-              config['percent'], None)
-        judge('Daggers/Polearm factor ratio', ratio_interval(factor('dag'), polearm), config['factor'])
-        judge('Mixed/Sword+Sword hit ratio', ratio_interval(arm_term(found['mix'], 0.0, scale['mix']),
-                                                            arm_term(found['ss'], 0.0, scale['ss'])),
-              config['factor'])
+        for arm, name in (('pol', 'Polearm'), ('ss', 'Sword+Sword')):
+            control = factor(arm)
+            judge(f'{name} factor (control)', interval(control[0], control[1] / control[0], control[2] - 1),
+                  config['percent'], None)
+        judge('Daggers/Polearm factor ratio', ratio_interval(factor('dag'), factor('pol')), config['factor'],
+              sized=True)
+        judge('Mixed/Sword+Sword factor ratio', ratio_interval(factor('mix'), factor('ss')), config['factor'],
+              sized=True)
 
 
 def main():

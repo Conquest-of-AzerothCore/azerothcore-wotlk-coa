@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Flank dagger bonus with a dagger in either hand (582530)",
-  "contract": "Ranger ADR 0004 regression for Flank (inert until its spell_script_names binding, owner question Q-r2-1). Flank 582530 (rank of 804940, learn 58) \"$s2% Weapon Damage (${$m2*2}% if a dagger is equipped) plus ${$m1+0} Physical damage\" in four arms behind their own level-60 dummy 36: Daggers, Polearm (control), Mixed (sword 886 main hand, dagger 2534 off hand) and Sword + Sword (886 both hands, control). Fixtures by harness set_aura: Elude 801345 (form 30 and stealth) before each Flank, Advantage 804329 at 0 stacks. Samples are non-critical, non-blocked hits read per cast. Expected: Mixed / Sword + Sword hit ratio 2.0 (hit = k x (W + F) x f, same main hand), Daggers/Polearm f ratio 2.0 by the validated model. Before the fix Daggers/Polearm measured 0.981 (pair 20261127-163802/-163841 on rev 1c5cf3880b1b).",
+  "contract": "Ranger ADR 0004 regression for Flank (spell_script_names binding rev_20261127_07_ranger_flank_dagger_script.sql, owner Q-sql-1). Flank 582530 (rank of 804940, learn 58) \"$s2% Weapon Damage (${$m2*2}% if a dagger is equipped) plus ${$m1+0} Physical damage\" in four arms behind their own level-60 dummy 36: Daggers, Polearm (control), Mixed (sword 886 main hand, dagger 2534 off hand) and Sword + Sword (886 both hands, control). Fixtures by harness set_aura: Elude 801345 (form 30 and stealth) before each Flank, Advantage 804329 at 0 stacks. Samples are non-critical, non-blocked hits read per cast. Model: hit = k x (W + F) x f, k = scripted melee probe (melee_spell_damage_done_scripted, which runs UnitScript::ModifySpellDamageTaken as Unit::CalculateSpellDamageTaken does, so it carries the PvE Power +48 of each Black Metal Shortsword 886, equip spell 101648) / 1000 x armor read / 1000; F = Effect[0] mean 165.5 (BasePoints 134 + level term 4 + roll mean 27.5); W = the normalized main-hand roll mean: the base weapon damage is derived from the read main-hand minimum and maximum less attack power / 14 x the read attack time, cross-checked against the item table, then attack power / 14 x the normalized speed (dagger 1.7, one-hand 2.4, two-hand 3.3) is added and each edge truncated as the roll does. Both hands' minimum and maximum weapon damage are read in every arm. 60 casts per arm. check_ranger_dagger_factor.py flank judges the Polearm f and the Sword + Sword f (controls, no dagger) inside the G-19 band around 1.5, and the Daggers/Polearm and Mixed/Sword + Sword f ratios inside the band around 2.0 with the 99% interval excluding 1.0 and its half-width at most 0.8 of the half band. The unscripted probe of the first version read the same k in every arm and left a PvE Power factor 1.024 / 1.048 in the Mixed / Sword + Sword ratio. Before the fix Daggers/Polearm measured 0.981 (pair 20261127-163802/-163841 on rev 1c5cf3880b1b).",
   "timeout_ms": 600000,
   "players": [
     {
@@ -246,6 +246,42 @@
     },
     {
       "action": "assert",
+      "label": "dag weapon_damage_max 0",
+      "actor": "dag",
+      "metric": "weapon_damage_max",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag weapon_damage_min 1",
+      "actor": "dag",
+      "metric": "weapon_damage_min",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag weapon_damage_max 1",
+      "actor": "dag",
+      "metric": "weapon_damage_max",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag attack_time_ms 0",
+      "actor": "dag",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "dag first_rank_spell 582530",
       "actor": "dag",
       "metric": "first_rank_spell",
@@ -291,6 +327,16 @@
       "label": "dag probe melee_spell_damage_done 582530",
       "actor": "dag",
       "metric": "melee_spell_damage_done",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag probe melee_spell_damage_done_scripted 582530",
+      "actor": "dag",
+      "metric": "melee_spell_damage_done_scripted",
       "spell": 582530,
       "target": "dummy_dag",
       "min": -1000000000000000,
@@ -456,6 +502,42 @@
     },
     {
       "action": "assert",
+      "label": "pol weapon_damage_max 0",
+      "actor": "pol",
+      "metric": "weapon_damage_max",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol weapon_damage_min 1",
+      "actor": "pol",
+      "metric": "weapon_damage_min",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol weapon_damage_max 1",
+      "actor": "pol",
+      "metric": "weapon_damage_max",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol attack_time_ms 0",
+      "actor": "pol",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "pol first_rank_spell 582530",
       "actor": "pol",
       "metric": "first_rank_spell",
@@ -501,6 +583,16 @@
       "label": "pol probe melee_spell_damage_done 582530",
       "actor": "pol",
       "metric": "melee_spell_damage_done",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol probe melee_spell_damage_done_scripted 582530",
+      "actor": "pol",
+      "metric": "melee_spell_damage_done_scripted",
       "spell": 582530,
       "target": "dummy_pol",
       "min": -1000000000000000,
@@ -677,6 +769,42 @@
     },
     {
       "action": "assert",
+      "label": "mix weapon_damage_max 0",
+      "actor": "mix",
+      "metric": "weapon_damage_max",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix weapon_damage_min 1",
+      "actor": "mix",
+      "metric": "weapon_damage_min",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix weapon_damage_max 1",
+      "actor": "mix",
+      "metric": "weapon_damage_max",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix attack_time_ms 0",
+      "actor": "mix",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "mix first_rank_spell 582530",
       "actor": "mix",
       "metric": "first_rank_spell",
@@ -722,6 +850,16 @@
       "label": "mix probe melee_spell_damage_done 582530",
       "actor": "mix",
       "metric": "melee_spell_damage_done",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix probe melee_spell_damage_done_scripted 582530",
+      "actor": "mix",
+      "metric": "melee_spell_damage_done_scripted",
       "spell": 582530,
       "target": "dummy_mix",
       "min": -1000000000000000,
@@ -899,6 +1037,42 @@
     },
     {
       "action": "assert",
+      "label": "ss weapon_damage_max 0",
+      "actor": "ss",
+      "metric": "weapon_damage_max",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss weapon_damage_min 1",
+      "actor": "ss",
+      "metric": "weapon_damage_min",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss weapon_damage_max 1",
+      "actor": "ss",
+      "metric": "weapon_damage_max",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss attack_time_ms 0",
+      "actor": "ss",
+      "metric": "attack_time_ms",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "ss first_rank_spell 582530",
       "actor": "ss",
       "metric": "first_rank_spell",
@@ -944,6 +1118,16 @@
       "label": "ss probe melee_spell_damage_done 582530",
       "actor": "ss",
       "metric": "melee_spell_damage_done",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss probe melee_spell_damage_done_scripted 582530",
+      "actor": "ss",
+      "metric": "melee_spell_damage_done_scripted",
       "spell": 582530,
       "target": "dummy_ss",
       "min": -1000000000000000,
@@ -10401,6 +10585,4726 @@
     {
       "action": "assert",
       "label": "ss 582530 count #39",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #40",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #40",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #40",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #40",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #40",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #40",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #40",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #40",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #41",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #41",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #41",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #41",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #41",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #41",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #41",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #41",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #42",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #42",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #42",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #42",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #42",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #42",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #42",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #42",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #43",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #43",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #43",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #43",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #43",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #43",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #43",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #43",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #44",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #44",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #44",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #44",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #44",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #44",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #44",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #44",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #45",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #45",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #45",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #45",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #45",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #45",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #45",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #45",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #46",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #46",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #46",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #46",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #46",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #46",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #46",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #46",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #47",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #47",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #47",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #47",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #47",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #47",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #47",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #47",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #48",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #48",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #48",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #48",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #48",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #48",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #48",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #48",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #49",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #49",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #49",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #49",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #49",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #49",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #49",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #49",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #50",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #50",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #50",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #50",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #50",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #50",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #50",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #50",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #51",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #51",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #51",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #51",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #51",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #51",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #51",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #51",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #52",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #52",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #52",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #52",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #52",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #52",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #52",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #52",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #53",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #53",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #53",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #53",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #53",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #53",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #53",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #53",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #54",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #54",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #54",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #54",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #54",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #54",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #54",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #54",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #55",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #55",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #55",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #55",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #55",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #55",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #55",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #55",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #56",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #56",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #56",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #56",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #56",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #56",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #56",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #56",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #57",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #57",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #57",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #57",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #57",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #57",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #57",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #57",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #58",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #58",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #58",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #58",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #58",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #58",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #58",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #58",
+      "actor": "ss",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "dag",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dag",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dag",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dag",
+      "spell": 582530,
+      "target": "dummy_dag"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 total #59",
+      "actor": "dag",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag 582530 count #59",
+      "actor": "dag",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_dag",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "pol",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pol",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pol",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pol",
+      "spell": 582530,
+      "target": "dummy_pol"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 total #59",
+      "actor": "pol",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol 582530 count #59",
+      "actor": "pol",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_pol",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "mix",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "mix",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mix",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mix",
+      "spell": 582530,
+      "target": "dummy_mix"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 total #59",
+      "actor": "mix",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix 582530 count #59",
+      "actor": "mix",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "dummy_mix",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ss",
+      "power": 2,
+      "value": 60
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ss",
+      "spell": 582530
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ss",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ss",
+      "spell": 582530,
+      "target": "dummy_ss"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 total #59",
+      "actor": "ss",
+      "metric": "spell_damage_total",
+      "spell": 582530,
+      "target": "dummy_ss",
+      "critical": false,
+      "blocked": false,
+      "periodic": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss 582530 count #59",
       "actor": "ss",
       "metric": "spell_damage_count",
       "spell": 582530,

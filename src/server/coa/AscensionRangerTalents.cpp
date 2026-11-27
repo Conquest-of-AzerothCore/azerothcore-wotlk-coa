@@ -47,7 +47,9 @@ enum RangerTalentSpells : uint32
     SPELL_BARBED_QUILLS = 800077,
     SPELL_BARBED_QUILLS_BLEED = 801472,
     SPELL_BARBED_QUILLS_SPREAD = 560965,
-    SPELL_BARBED_QUILLS_EXTEND = 561161
+    SPELL_BARBED_QUILLS_EXTEND = 561161,
+    SPELL_RAPID_STRIKES = 560341,
+    SPELL_RAPID_STRIKE = 560342
 };
 
 enum RangerTalentRankChains : uint32
@@ -434,6 +436,52 @@ class aura_ascension_ranger_dirty_blades : public AuraScript
     }
 };
 
+class aura_ascension_ranger_rapid_strikes : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_ranger_rapid_strikes);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo->Id == SPELL_RAPID_STRIKES &&
+            spellInfo->Effects[EFFECT_0].IsAura(AuraType(354)) &&
+            spellInfo->Effects[EFFECT_0].TriggerSpell == SPELL_RAPID_STRIKE &&
+            ValidateSpellInfo({SPELL_RAPID_STRIKE});
+    }
+
+    bool Load() override
+    {
+        Unit* ranger = GetUnitOwner();
+        return ranger && ranger->IsPlayer() && ranger->getClass() == CLASS_RANGER && GetCaster() == ranger;
+    }
+
+    bool CheckProc(ProcEventInfo& event)
+    {
+        DamageInfo const* damage = event.GetDamageInfo();
+        Unit* victim = event.GetActionTarget();
+        return event.GetActor() == GetTarget() && victim && GetTarget()->IsValidAttackTarget(victim) &&
+            damage && damage->GetDamage() > 0 &&
+            (event.GetTypeMask() & (PROC_FLAG_DONE_MELEE_AUTO_ATTACK | PROC_FLAG_DONE_RANGED_AUTO_ATTACK)) &&
+            (event.GetHitMask() & (PROC_HIT_NORMAL | PROC_HIT_CRITICAL | PROC_HIT_ABSORB));
+    }
+
+    void Strike(AuraEffect const* effect, ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        uint64 const amount = uint64(event.GetDamageInfo()->GetDamage()) *
+            uint64(std::max(effect->GetAmount(), 0)) / 100;
+        if (amount)
+            GetTarget()->CastCustomSpell(SPELL_RAPID_STRIKE, SPELLVALUE_BASE_POINT0,
+                int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())), event.GetActionTarget(),
+                true, nullptr, effect);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_ranger_rapid_strikes::CheckProc);
+        OnEffectProc += AuraEffectProcFn(aura_ascension_ranger_rapid_strikes::Strike, EFFECT_0, AuraType(354));
+    }
+};
+
 class spell_ascension_ranger_dirty_blades : public SpellScript
 {
     PrepareSpellScript(spell_ascension_ranger_dirty_blades);
@@ -579,6 +627,7 @@ void AddSC_AscensionRangerTalents()
     RegisterSpellScript(spell_ascension_ranger_frenzy);
     RegisterSpellScript(aura_ascension_ranger_dirty_blades);
     RegisterSpellScript(spell_ascension_ranger_dirty_blades);
+    RegisterSpellScript(aura_ascension_ranger_rapid_strikes);
     RegisterSpellScript(aura_ascension_ranger_guidance);
     RegisterSpellScript(aura_ascension_ranger_barbed_quills);
     new ranger_wingman_companions();
