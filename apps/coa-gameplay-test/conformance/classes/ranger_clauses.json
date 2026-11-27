@@ -2522,9 +2522,18 @@
     "spell": 705050,
     "clause": "Increases your damage against bleeding or Poisoned targets by $s1%.",
     "labels": [
-      "705050 effect_value e0 #0"
+      "705050 effect_value e0 #0",
+      "705050 behaviour_hit_ratio bleeding",
+      "705050 behaviour_hit_ratio poisoned",
+      "705050 behaviour_hit_ratio poisoned_skullpiercer",
+      "705050 behaviour_hit_ratio unpoisoned_skullpiercer"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner5/prove-01",
+    "claim_index": 205,
+    "note": "Owner ruling Q-rg-19 all_abilities (Ranger ADR 0020): poisoned (Quick Shot vs a real Poison Quiver) +5.20/+5.01%, poisoned_skullpiercer +4.89/+4.99%, unpoisoned_skullpiercer ~0, bleeding +4.52/+4.46%; data label ok in c0b."
   },
   {
     "spell": 705053,
@@ -3202,9 +3211,18 @@
     "spell": 707850,
     "clause": "Increases your damage against bleeding or Poisoned enemies by $s1%.",
     "labels": [
-      "707850 effect_value e0 #0"
+      "707850 effect_value e0 #0",
+      "707850 behaviour_hit_ratio bleeding",
+      "707850 behaviour_hit_ratio poisoned",
+      "707850 behaviour_hit_ratio poisoned_skullpiercer",
+      "707850 behaviour_hit_ratio unpoisoned_skullpiercer"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner5/prove-01",
+    "claim_index": 257,
+    "note": "Owner ruling Q-rg-19 all_abilities (Ranger ADR 0020): poisoned (Quick Shot vs a real Poison Quiver) +10.23/+9.82%, poisoned_skullpiercer +10.05/+10.00%, unpoisoned_skullpiercer ~0, bleeding +9.65/+9.45%; data label ok in c0b."
   },
   {
     "spell": 707884,
@@ -3925,9 +3943,17 @@
     "clause": "Increases your Physical damage and your critical damage by $s2%.",
     "labels": [
       "801069 effect_value e1 #0",
-      "801069 aura_amount e1 #0"
+      "801069 aura_amount e1 #0",
+      "801069 behaviour_hit_ratio physical_damage",
+      "801069 behaviour_hit_ratio critical",
+      "801069 behaviour_hit_ratio nature_critical"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner5/prove-02",
+    "claim_index": 317,
+    "note": "Owner ruling Q-inv9-1 all_schools (Ranger ADR 0021): critical (forced ranged crit Quick Shot) +21.07/+20.68% vs +21, nature_critical (forced ranged crit Falconstrike) +9.31/+10.26% vs +10, physical_damage +9.58/+9.94%; data labels ok in c0b."
   },
   {
     "spell": 801069,
