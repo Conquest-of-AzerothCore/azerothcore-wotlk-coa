@@ -4275,6 +4275,10 @@ class CostGateSpec:
     area_dummies: tuple[float, ...] = ()
     priming_arm_states: tuple[tuple[int, str, int], ...] = ()
     relocate_before_attempt: float | None = None
+    rooted_dummy: bool = False
+
+
+COST_GATE_DUMMY_ROOT = 42716
 
 
 @dataclass(frozen=True)
@@ -4539,6 +4543,9 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                                  if after_casts(arm) else 0)
 
     steps = base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': spec.gated_spell}]
+    if spec.rooted_dummy:
+        steps.append({'action': 'set_aura', 'actor': CASTER, 'target': TARGET, 'caster': TARGET,
+                      'spell': COST_GATE_DUMMY_ROOT, 'stacks': 1})
     steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in dict.fromkeys(
         spell for spell, _ in spec.setup_casts + spec.after_casts if spell != spec.spell)]
     steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in spec.learn]
@@ -4714,6 +4721,10 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                                  f'{spec.relocate_before_attempt:g} yd along x from where it stands, facing unchanged '
                                  f'(the dummy stands on +x), so a dash among the earlier casts does not leave the '
                                  f'dummy behind it or out of range.')
+    if spec.rooted_dummy:
+        scenario['contract'] += (f' The dummy is rooted (Self Root Forever {COST_GATE_DUMMY_ROOT}) before the arms, '
+                                 f'so a knockback of the gated spell leaves it in place (Spell::EffectKnockBack '
+                                 f'skips a rooted target).')
     if spec.target_entry is not None:
         scenario['creatures'][0]['entry'] = spec.target_entry
         scenario['contract'] += f' The dummy is creature entry {spec.target_entry}.'
@@ -4749,7 +4760,15 @@ def cost_gate_spec(entry: dict) -> CostGateSpec:
                         entry.get('caster_health_pct'), bool(entry.get('refused_with', False)),
                         cost_gate_extra_reads(entry), entry.get('only_arm'), cost_gate_priming_reads(entry),
                         cost_gate_area_dummies(entry), cost_gate_priming_arm_states(entry),
-                        cost_gate_relocate_before_attempt(entry))
+                        cost_gate_relocate_before_attempt(entry), cost_gate_rooted_dummy(entry))
+
+
+def cost_gate_rooted_dummy(entry: dict) -> bool:
+    raw = entry.get('rooted_dummy', False)
+    if type(raw) is not bool or (raw and entry.get('target', TARGET) != TARGET):
+        raise ValueError(f'{entry["spell"]} cost_gate rooted_dummy is a boolean and needs the dummy as the target, '
+                         f'not {raw!r} with target {entry.get("target", TARGET)!r}')
+    return raw
 
 
 def cost_gate_relocate_before_attempt(entry: dict) -> float | None:

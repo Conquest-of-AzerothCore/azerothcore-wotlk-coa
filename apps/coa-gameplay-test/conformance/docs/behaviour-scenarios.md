@@ -1142,6 +1142,11 @@ before each judged attempt of the gated spell, facing unchanged. It is for a coo
 the caster (a dash past the dummy); with `only_arm` every arm starts from the fixture position, so one shift undoes the
 dash. Reachwalker 705135 (Chaos Rush before Felhoof Charge) uses it.
 
+`rooted_dummy` (`true`, dummy target only) roots the dummy once before the first arm with Self Root Forever 42716
+(`set_aura` with the dummy as target and caster, as `aggro_redirect`'s `rooted`). `Spell::EffectKnockBack` skips a
+rooted target, so a gated spell that knocks the dummy back leaves it in range for the next attempt. Ranger Snapseed
+804027 (Effect[2] triggers the knockback 807167) uses it.
+
 `forced_roll` (a talent id, ADR 0545) adds the forcing fixture of mentor ruling N-a1 to a cost gate whose opening
 needs a proc: a SPELLMOD_CHANCE_OF_SUCCESS +1000% spell modifier mutant on that talent right after the learns, so its
 roll lands on every setup or after cast, removed at the end and read gone (the `released` label, 0). It is for effect
@@ -1445,7 +1450,11 @@ except for a single-arm `cast_applies_aura` whose cast spell applies its own aur
 Speed 0, `expiry.lands_within_its_cast_step`; ADR 0143). That arm has no applied assert and is timed from the cast
 itself (`expiry.act_anchored_arm`): the before reading `floor(shift) - 26` ms before `E`, the after reading 26 ms after
 it (`expiry.act_margins_of`), which leaves a judgeable pair down to about 2.54 s. Beckon 804914's 3000 ms taunt is
-read on the dummy 2876 ms and 3026 ms after the cast.
+read on the dummy 2876 ms and 3026 ms after the cast. The same holds for an aura the instant cast spell triggers
+through `SPELL_EFFECT_TRIGGER_SPELL` (64) when the triggered spell has cast time 0 and Speed 0: the trigger runs at
+launch (`Spell::EffectTriggerSpell` handles only the launch modes), whatever the cast spell's own Speed. Ranger Snatch
+803115 triggers its 4000 ms disarm 803123 and is read 174 ms before and 26 ms after the end; Cutthroat 800359's
+1000 ms stun 805958 stays `unmodelled` (a 50 ms shift is two steps).
 An aura that travels to its target after the cast (`Speed` above 0) sets `read_after_ms` on the entry (ADR 0880):
 `cast_applies_aura` waits that long, above 0 and below the cast spell's cast time plus the 500 ms band (ADR 0973),
 before its after read, and the single-arm expiry polls the aura right after the cast, times the pair from that poll
