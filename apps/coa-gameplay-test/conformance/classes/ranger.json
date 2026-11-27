@@ -11122,6 +11122,45 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "707319 triggers Instinctual Combatant 520572 on an Instinct 801434 cast (ProcCharges 3, +100 critical chance on Skullpiercer and Assault, AscensionClassMechanics.cpp:668-700). Assault 503103 is usable on enemies below 20% health only: the dummy is held at 19% (before) and 15% (after). The talent is known throughout; Thundering Strikes 16255 (aura 290 SPELL_AURA_MOD_CRIT_PCT) is set at -100% on the caster in both phases so the natural melee critical chance of Assault is 0 (the Bloodmage Relentless and Cultist damage_can_crit entries use the same fixture; a bare control Assault read one natural critical hit in prove-03 run 1). The before phase casts the trigger Instinct alone (no Assault: 0 critical hits); the after phase casts Instinct, three Assaults (setup casts, 2500 ms apart, Focus refilled, the Advantage each needs set as a fixture) and Instinct again as the trigger: all three Assault hits are critical (3). Residual: with the natural chance suppressed, a false pass needs three natural critical hits."
+    },
+    {
+      "spell": 705085,
+      "kind": "flat_chance_rate",
+      "variant": "refund_rate",
+      "label_suffix": "refund_rate",
+      "name": "Rub It In (each Advantage stack spent refunds a stack 20% of the time)",
+      "quote": "Each stack of Advantage spent now gives you a 20% chance to refund 1 stack of Advantage.",
+      "chance_pct": 20,
+      "trigger_spell": 501721,
+      "trigger_target": "dummy",
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "attempt_auras": [
+        {
+          "spell": 804329,
+          "stacks": 1,
+          "source": "Advantage 804329 held at exactly one stack before each cast (a precondition fixture, not the claim): a Skullpiercer spends every stack the caster holds (HandleRangerAdvantageSpent, AscensionClassMechanics.cpp:955-962), so one stack is one 20% roll; Skullpiercer's CasterAuraSpell is Advantage, which the Ranger would otherwise build with Quick Shots between casts"
+        }
+      ],
+      "cast_wait_ms": 2000,
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 501721
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 524659
+      },
+      "cycles": 450,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Skullpiercer 501721 is a single-target ranged shot (no chain, no radius) cast at the stream's own dummy by id; the Advantage fixture and the Advantage increment 524659 are auras and casts on the caster itself, and Rub It In acts only on the owner (HandleRangerAdvantageSpent reads the casting player)."
+      },
+      "observe_source": "Rub It In 705085 Effect[0] BasePoints 19 + 1 = 20 (the tooltip's 20%); HandleRangerAdvantageSpent (AscensionClassMechanics.cpp:955-962) rolls roll_chance_i(20) once per Advantage stack spent and each success calls AddRangerAdvantage, a triggered cast of Advantage Increment 524659. A forced_roll mutant does not reach that roll, so the rate is measured: one cycle holds Advantage at one stack, casts Skullpiercer at the stream's dummy (the trial is that cast, spending one stack) and counts the casts of 524659 (the event). Control: the talent unlearned for two cycles per stream and part: no refund may appear."
     }
   ],
   "player_observations": [],
