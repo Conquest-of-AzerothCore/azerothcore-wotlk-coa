@@ -814,6 +814,85 @@
       "target": "dummy",
       "dummy_distance": 10,
       "observe_source": "$s3 = 15 (800261 Effect[2] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -16 + 1 = -15%). Hunting Shot 547205 (ManaCost 40, PowerType 2 Focus) costs 34 after a Light Quiver cast (15% of 40 = 6). Arms: 34 Focus without the quiver cast refused, 34 after one goes through, 33 refused. G-23 subset: 1 of the abilities with a Focus cost."
+    },
+    {
+      "spell": 705031,
+      "name": "Double The Pace (party haste)",
+      "kind": "party_stat_ratio",
+      "quote": "Increases all party and raid member's melee and ranged haste by $s1%.",
+      "expected": 0.9090909090909091,
+      "metric": "attack_time_ms",
+      "radius": 100.0,
+      "radius_reason": "705031 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = 10 ($s1), EffectRadiusIndex 287 = SpellRadius.dbc 100 yd. The grouped ally 3 yd from the caster reads its attack time before and after the learn (x 1/1.10); a second grouped ally 115 yd away must show no change. One aura 192 effect holds the melee and the ranged haste (AuraEffect::HandleModMeleeRangedSpeedPct applies one amount to the base, off-hand and ranged attack times)."
+    },
+    {
+      "spell": 705031,
+      "name": "Double The Pace (party ranged haste)",
+      "kind": "party_stat_ratio",
+      "quote": "Increases all party and raid member's melee and ranged haste by $s1%.",
+      "expected": 0.9090909090909091,
+      "metric": "attack_time_ms",
+      "radius": 100.0,
+      "radius_reason": "705031 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = 10 ($s1), EffectRadiusIndex 287 = SpellRadius.dbc 100 yd. The grouped ally 3 yd from the caster reads its attack time before and after the learn (x 1/1.10); a second grouped ally 115 yd away must show no change. One aura 192 effect holds the melee and the ranged haste (AuraEffect::HandleModMeleeRangedSpeedPct applies one amount to the base, off-hand and ranged attack times). Ranged half of the clause: hand 2, the ratio after/before is 1/1.10 whatever the base.",
+      "variant": "ranged",
+      "label_suffix": "ranged",
+      "metric_fields": {
+        "hand": 2
+      }
+    },
+    {
+      "spell": 705031,
+      "name": "Double The Pace group stack cap",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300872,
+      "partner_effect": 0,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "melee_hit",
+        "hand": 0,
+        "since_spell": 802277
+      },
+      "marker_spell": 802277,
+      "swing_ms": 30000,
+      "wait_ms": 2000,
+      "tolerance": 50,
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql spell_group 2000182, stack_rule 3 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists Double The Pace 705031 and Monster Hunting 300872; both are Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, EffectBasePoints[0] 9 (+10%), and Effect[0] 65 reaches the caster. The caster swings at the dummy for 30 s in each phase after a cast of Pyro Tonic 802277 (marker only); the median main-hand swing interval since that cast must read the single +10%, not the sum, with 300872 learned as a partner (same entry shape as Witch Hunter Monster Hunting 300872 with 300876)."
+    },
+    {
+      "spell": 800084,
+      "name": "Briar Veil (dodge chance +50%)",
+      "kind": "metric_delta",
+      "variant": "dodge",
+      "label_suffix": "dodge",
+      "quote": "increasing your dodge chance by $s1%",
+      "trigger_spell": 800084,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "dodge_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 50,
+      "expected_gain": 50,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 50 (800084 Effect[0] aura 49 SPELL_AURA_MOD_DODGE_PERCENT, BasePoints 49 + 1 = 50, MiscValue 127, TARGET_UNIT_CASTER). The live dodge chance of the caster is read before (no cast, the control) and after one real cast of 800084: expected gain +50 points (tolerance 0.01)."
+    },
+    {
+      "spell": 520492,
+      "name": "Frenzy (Worn Out lasts 300 s)",
+      "kind": "cast_applies_aura",
+      "variant": "worn_out",
+      "label_suffix": "worn_out",
+      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+      "expected_ms": 300000,
+      "applied_aura": 804457,
+      "target": "caster",
+      "cast_spell": 520492,
+      "cast_target": "caster",
+      "observe_source": "520492 Effect[2] 64 SPELL_EFFECT_TRIGGER_SPELL casts Worn Out 804457 (DurationIndex 5 = 300000 ms, Spell.dbc, the $804457d of the tooltip) on TARGET_UNIT_CASTER_AREA_RAID. The entry casts 520492 at the caster and reads 804457 on it; its expiry pair times the aura from the cast."
     }
   ],
   "player_observations": [],
