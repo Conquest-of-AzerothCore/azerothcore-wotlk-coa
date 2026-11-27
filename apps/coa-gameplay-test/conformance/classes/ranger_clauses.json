@@ -588,9 +588,14 @@
     "spell": 520585,
     "clause": "Instantly dispels all movement slowing effects from allies within $a1 yds",
     "labels": [
-      "520585 effect_radius e0 #0"
+      "520585 effect_radius e0 #0",
+      "520585 behaviour_metric_delta ally_snare"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 53
   },
   {
     "spell": 520585,
@@ -613,9 +618,14 @@
     "spell": 520615,
     "clause": "Increases your Focus regeneration by $s1%.",
     "labels": [
-      "520615 effect_value e0 #0"
+      "520615 effect_value e0 #0",
+      "520615 behaviour_metric_delta focus_regen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 56
   },
   {
     "spell": 520621,
@@ -758,9 +768,14 @@
     "spell": 520878,
     "clause": "Increases your Focus regeneration by $s1%.",
     "labels": [
-      "520878 effect_value e0 #0"
+      "520878 effect_value e0 #0",
+      "520878 behaviour_metric_delta focus_regen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 69
   },
   {
     "spell": 520879,
@@ -1001,9 +1016,19 @@
     "clause": "Elude no longer reduces your movement speed and now regenerates $524863s1% maximum health every $t1 sec.",
     "labels": [
       "524864 effect_value 524863e0 #0",
+      "524864 behaviour_metric_delta elude_speed",
+      "524864 behaviour_metric_delta heal_first_tick",
+      "524864 behaviour_metric_delta heal_before_tick"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 89,
+    "dropped_labels": [
       "524864 aura_amplitude_ms #1"
     ],
-    "kind": "claim"
+    "reason": "the data label aura_amplitude_ms was unmodelled; the 3000 ms period is read as the first heal tick 3000 ms after the learn (heal_first_tick: 300 healed 4000 ms after it) against no tick 2000 ms after it (heal_before_tick: 0)"
   },
   {
     "spell": 524867,
@@ -1150,9 +1175,15 @@
     "clause": "Increases your damage dealt by $705046s1% for $705046d after leaving Elude.",
     "labels": [
       "560340 effect_value 705046e0 #0",
-      "560340 spell_duration 705046 #1"
+      "560340 spell_duration 705046 #1",
+      "560340 behaviour_metric_delta exit_aura",
+      "560340 behaviour_hit_ratio exit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 106
   },
   {
     "spell": 560341,
@@ -1261,18 +1292,28 @@
     "clause": "dealing ${$586212m1*$<scalingbp>+$RAP*.15} Nature damage every $586212T1 sec.",
     "labels": [
       "560802 effect_value 586212e0 #1",
-      "560802 aura_amplitude_ms #2"
+      "560802 aura_amplitude_ms #2",
+      "560802 behaviour_hit_ratio tick_rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 117
   },
   {
     "spell": 560805,
     "clause": "Mark an enemy for total destruction, increasing your allies ranged attack power against the target by ${$m1+$ppl1}",
     "labels": [
       "560805 effect_value e0 #0",
-      "560805 aura_amount e0 #0"
+      "560805 aura_amount e0 #0",
+      "560805 behaviour_hit_ratio rap_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 118
   },
   {
     "spell": 560805,
@@ -1286,16 +1327,38 @@
   {
     "spell": 560805,
     "clause": "The marked target can always be seen by the Ranger whether it stealths or turns invisible",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560805 behaviour_detection stealth hidden",
+      "560805 behaviour_detection stealth revealed",
+      "560805 behaviour_detection stealth unrevealed",
+      "560805 behaviour_detection invisibility hidden",
+      "560805 behaviour_detection invisibility revealed",
+      "560805 behaviour_detection invisibility unrevealed"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 120
   },
   {
     "spell": 560805,
     "clause": "@ext:A Branded target cannot be affected by Thalassian Brand again for $570167d.:ext@",
     "labels": [
+      "560805 behaviour_metric_delta branded_applied",
+      "560805 behaviour_metric_delta branded_refused",
+      "560805 behaviour_cast_applies_aura branded_duration",
+      "560805 behaviour_expiry branded_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 121,
+    "dropped_labels": [
       "560805 effect_value #3"
     ],
-    "kind": "claim"
+    "reason": "the data label effect_value #3 (the Branded duration $570167d inside @ext markup) was unmodelled; the 90000 ms duration is read as the expiry pair of the Branded aura 570167 on the dummy (branded_duration)"
   },
   {
     "spell": 560810,
@@ -1652,9 +1715,14 @@
     "clause": "and increase their Magic damage taken by $803505s2% for $803505d.",
     "labels": [
       "573059 effect_value 803505e1 #2",
-      "573059 spell_duration 803505 #3"
+      "573059 spell_duration 803505 #3",
+      "573059 behaviour_metric_delta gut_aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 153
   },
   {
     "spell": 573060,
@@ -2056,9 +2124,15 @@
     "spell": 705026,
     "clause": "Reduces the cast time of your Bushcraft abilities by $s1%.",
     "labels": [
-      "705026 effect_value e0 #0"
+      "705026 effect_value e0 #0",
+      "705026 behaviour_metric_delta cast_halved",
+      "705026 behaviour_metric_delta cast_not_early"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 189
   },
   {
     "spell": 705028,
@@ -2402,17 +2476,28 @@
     "clause": "In addition, critical strikes with Falconstrike now increase the damage of subsequent Falconstrikes by $705078s1% for $705078d,",
     "labels": [
       "705071 effect_value 705078e0 #1",
-      "705071 spell_duration 705078 #2"
+      "705071 spell_duration 705078 #2",
+      "705071 behaviour_metric_delta crit_stack",
+      "705071 behaviour_hit_ratio stack_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 222
   },
   {
     "spell": 705071,
     "clause": "stacking $705078u times.",
     "labels": [
-      "705071 max_stacks 705078 #3"
+      "705071 max_stacks 705078 #3",
+      "705071 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 223
   },
   {
     "spell": 705072,
@@ -2450,9 +2535,14 @@
     "clause": "Periodic damage dealt now has a $h% chance to summon a War Falcon to aid you in battle for $520588d.",
     "labels": [
       "705075 effect_value #0",
-      "705075 spell_duration 520588 #1"
+      "705075 spell_duration 520588 #1",
+      "705075 behaviour_metric_delta falcon_summoned"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 227
   },
   {
     "spell": 705076,
@@ -2542,9 +2632,14 @@
     "spell": 705098,
     "clause": "Reduces all damage taken by $680278s3% for each War Falcon or Dragonhawk you have active.",
     "labels": [
-      "705098 effect_value 680278e2 #0"
+      "705098 effect_value 680278e2 #0",
+      "705098 behaviour_hit_ratio one_falcon"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-15",
+    "claim_index": 235
   },
   {
     "spell": 706277,
@@ -2943,17 +3038,27 @@
     "spell": 800084,
     "clause": "and causing dodging attacks to restore $803288s1% maximum health",
     "labels": [
-      "800084 effect_value 803288e0 #2"
+      "800084 effect_value 803288e0 #2",
+      "800084 behaviour_metric_delta dodge_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 271
   },
   {
     "spell": 800084,
     "clause": "and $803288s2 Focus.",
     "labels": [
-      "800084 effect_value 803288e1 #3"
+      "800084 effect_value 803288e1 #3",
+      "800084 behaviour_metric_delta dodge_focus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 272
   },
   {
     "spell": 800086,
@@ -3375,23 +3480,40 @@
     "spell": 802397,
     "clause": "Launch a hook at a target attempting to lodge it into an open wound, dealing ${$m1+$AP*0.4785} Physical damage.",
     "labels": [
-      "802397 effect_value e0 #0"
+      "802397 effect_value e0 #0",
+      "802397 behaviour_hit_ratio ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 312
   },
   {
     "spell": 802397,
     "clause": "If the target is bleeding, you can reactivate this to pull yourself to them, dealing $803852s1% Weapon Damage",
     "labels": [
-      "802397 effect_value 803852e0 #1"
+      "802397 effect_value 803852e0 #1",
+      "802397 behaviour_metric_delta pull_distance",
+      "802397 behaviour_metric_delta pull_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 313
   },
   {
     "spell": 802397,
     "clause": "and generating 2 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802397 behaviour_metric_delta pull_advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 314
   },
   {
     "spell": 800685,
@@ -3593,9 +3715,14 @@
     "spell": 801468,
     "clause": "Critical strikes with direct damaging abilities now generate $801471s1 Focus.",
     "labels": [
-      "801468 effect_value 801471e0 #0"
+      "801468 effect_value 801471e0 #0",
+      "801468 behaviour_metric_delta crit_focus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 334
   },
   {
     "spell": 801951,
@@ -3683,9 +3810,17 @@
     "spell": 802839,
     "clause": "Drink a survival potion, dispelling all poison and disease effects and removing $704341s3 poison",
     "labels": [
-      "802839 effect_value 704341e2 #0"
+      "802839 effect_value 704341e2 #0",
+      "802839 behaviour_dispel_removal 2818 self caster",
+      "802839 behaviour_dispel_removal 2818 self target",
+      "802839 behaviour_dispel_removal 55095 self caster",
+      "802839 behaviour_dispel_removal 55095 self target"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 342
   },
   {
     "spell": 802839,
@@ -3956,19 +4091,36 @@
     "spell": 804715,
     "clause": "Call down war falcons upon a targeted area, slowing up to $?s705068[10][$i] enemies within the area by $800252s2% for $800252d.",
     "labels": [
-      "804715 effect_value #0",
       "804715 effect_value 800252e1 #1",
-      "804715 spell_duration 800252 #2"
+      "804715 spell_duration 800252 #2",
+      "804715 behaviour_metric_delta falcons_cap",
+      "804715 behaviour_metric_delta slow_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 370,
+    "dropped_labels": [
+      "804715 effect_value #0"
+    ],
+    "reason": "the data label effect_value #0 (the enemy count $?s705068[10][$i]) was unmodelled; the cap of 8 enemies is read as 8 owned Falcons with nine enemies in the area (falcons_cap); the 10 of Falcon's Call talent 705068 is not measured here"
   },
   {
     "spell": 804715,
     "clause": "A Falcon is summoned for each enemy affected for $d.",
     "labels": [
+      "804715 behaviour_metric_delta falcons_last"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 371,
+    "dropped_labels": [
       "804715 aura_duration_ms #3"
     ],
-    "kind": "claim"
+    "reason": "the data label aura_duration_ms was unmodelled; the Falcon lifetime is read as owned Falcons held to 12000 ms and gone after it (falcons_last)"
   },
   {
     "spell": 804725,
@@ -4184,17 +4336,29 @@
     "spell": 806448,
     "clause": "Shoot a magical arrow, dealing ${$m1+0+$RAP*0.35} Physical damage",
     "labels": [
-      "806448 effect_value e0 #0"
+      "806448 effect_value e0 #0",
+      "806448 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 393
   },
   {
     "spell": 806448,
     "clause": "and reducing the cooldown of active Horn spells by $/1000;520614s2 sec.",
     "labels": [
-      "806448 effect_value 520614e1 #1"
+      "806448 effect_value 520614e1 #1",
+      "806448 cost_gate 800086 horn_cut without",
+      "806448 cost_gate 800086 horn_cut with",
+      "806448 cost_gate 800086 horn_cut beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-14",
+    "claim_index": 394
   },
   {
     "spell": 806448,
