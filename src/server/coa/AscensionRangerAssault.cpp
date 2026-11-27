@@ -10,6 +10,29 @@
 
 namespace
 {
+bool IsDagger(Item const* weapon)
+{
+    return weapon && weapon->GetTemplate()->SubClass == ITEM_SUBCLASS_WEAPON_DAGGER;
+}
+
+bool HasDaggerInEitherHand(Player const* player)
+{
+    return player && (IsDagger(player->GetWeaponForAttack(BASE_ATTACK, true)) ||
+        IsDagger(player->GetWeaponForAttack(OFF_ATTACK, true)));
+}
+
+bool IsRangerCaster(Unit const* caster)
+{
+    return caster && caster->IsPlayer() && caster->ToPlayer()->getClass() == CLASS_RANGER;
+}
+
+void ScaleWeaponPercent(Spell* spell, SpellEffIndex effect, SpellValueMod basePoint, int64 numerator,
+    int64 denominator)
+{
+    int64 const percent = (int64(spell->GetSpellValue()->EffectBasePoints[effect]) + 1) * numerator / denominator;
+    spell->SetSpellValue(basePoint, int32(std::clamp<int64>(percent, 0, std::numeric_limits<int32>::max())));
+}
+
 class spell_ascension_ranger_assault : public SpellScript
 {
     PrepareSpellScript(spell_ascension_ranger_assault);
@@ -28,8 +51,7 @@ class spell_ascension_ranger_assault : public SpellScript
 
     bool Load() override
     {
-        Unit* caster = GetCaster();
-        return caster && caster->IsPlayer() && caster->ToPlayer()->getClass() == CLASS_RANGER;
+        return IsRangerCaster(GetCaster());
     }
 
     void ScaleWeaponDamage(SpellEffIndex)
@@ -38,13 +60,10 @@ class spell_ascension_ranger_assault : public SpellScript
             return;
         _scaled = true;
 
-        Player* caster = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
-        Item* weapon = caster ? caster->GetWeaponForAttack(BASE_ATTACK, true) : nullptr;
-        if (!weapon || weapon->GetTemplate()->SubClass != ITEM_SUBCLASS_WEAPON_DAGGER)
+        if (!HasDaggerInEitherHand(GetCaster() ? GetCaster()->ToPlayer() : nullptr))
             return;
 
-        int64 const percent = (int64(GetSpellValue()->EffectBasePoints[EFFECT_2]) + 1) * 7 / 4;
-        GetSpell()->SetSpellValue(SPELLVALUE_BASE_POINT2, int32(std::clamp<int64>(percent, 0, std::numeric_limits<int32>::max())));
+        ScaleWeaponPercent(GetSpell(), EFFECT_2, SPELLVALUE_BASE_POINT2, 7, 4);
     }
 
     void Register() override
