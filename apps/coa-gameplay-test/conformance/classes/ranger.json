@@ -4898,6 +4898,48 @@
       "trigger_only_after": true,
       "before_expected": 1,
       "gate_spell": 503103
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 807330,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 807330,
+        "target": "dummy",
+        "since_spell": 807330
+      },
+      "before_expected": 3000,
+      "tolerance": 100,
+      "wait_ms": 7500,
+      "expire_ms": 25000,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "spell": 705055,
+      "name": "Lethal Wounds (Toxic Dart ticks every 2400 ms)",
+      "variant": "tick_rate",
+      "label_suffix": "tick_rate",
+      "quote": "Increases the tick rate of your periodic damage effects by $s1%.",
+      "gate_spell": 705055,
+      "expected": 2400,
+      "observe_source": "Lethal Wounds 705055 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20% ($s1 = 20), no class mask (applies to every periodic effect of the caster). Toxic Dart 807330 (SpellFamilyFlags[0] 32768, Stances 536870912 = form 30, so Elude 801345 is set on the caster as a precondition fixture, with the spell penetration fixture 823764) has Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 106 = 24000 ms and AttributesEx5 512 (a tick at the cast). It is cast at a dummy 15 yd away (a 5 yd minimum range) and the median interval of the 807330 damage events on the dummy since the cast is read 7500 ms later (about 3 ticks): 3000 ms before the learn (control: 705055 not learned) and 3000 x 0.8 = 2400 ms after, within 100 ms (about 4% of 2400; excludes 2160 and 2640, 10% off). expire_ms 25000 ends the first 24000 ms aura before the second cast. The passive's own claim also names Viper's Bite, whose 250 ms trigger keeps its period (lot A Q-A2, owner question): not read here."
     }
   ],
   "player_observations": [],
