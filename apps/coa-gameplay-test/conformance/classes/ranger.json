@@ -10656,6 +10656,472 @@
       "trials": 100,
       "parts": 2,
       "expected_source": "560722 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, BasePoints 24 + 1 = +25% ($560722s1), EffectSpellClassMask word 1 134250496 = Skullpiercer (134217728) and Assault (32768) among the Advantage spenders. The debuff 560722 is set on the dummy by the caster before every cast in both arms and its effect amount is set to 0 in the control arm (the Purity 680544 purity_damage shape): a non-critical Skullpiercer 501721 reads x1.25 against the control without it."
+    },
+    {
+      "spell": 800093,
+      "name": "Skewer (damage, +1000 attack power)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "Swing your spear at all enemies in front of you dealing $s1% Weapon Damage",
+      "expected": 2.4524,
+      "observe_spell": 800093,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 1,
+      "expected_source": "Skewer 800093 Effect[0] 31 WEAPON_PERCENT_DAMAGE 199 + 1 = 200% ($s1) and Effect[2] 121 NORMALIZED_WEAPON_DMG with BasePoints 0 + 1 = 1 flat: the stock Spell::EffectWeaponDmg path totals (weapon + attack power / 14 x normalized speed + flat) x 2.0 (the percent multiplies the whole sum). The Polearm set's main hand 15811 (77.24 to 108.2, mean 92.72, normalized speed 3.3; spell_weapon_sets 800093) plus melee attack power / 14 x 3.3: reference attack power 291: 92.72 + 68.59 + 1 = 162.31; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1291): 92.72 + 304.31 + 1 = 398.03; ratio 2.4524 (+145%). The 200%, the armor and the class aura 887009 cancel alike. Non-critical hits at the dummy 3 yd in front of the caster."
+    },
+    {
+      "spell": 800093,
+      "name": "Skewer (the reactivation pulls the marked enemy to the caster)",
+      "kind": "metric_delta",
+      "variant": "pull_distance",
+      "label_suffix": "pull_distance",
+      "quote": "You may reactivate the ability to pull all marked enemies to your location.",
+      "trigger_spell": 800148,
+      "cast_in_before": false,
+      "setup_casts": [
+        800093
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "target": "dummy",
+      "dummy_distance": 6,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 6,
+      "expected": 1.5,
+      "tolerance": 1.5,
+      "void_on_cast_failure": true,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "Skewer (Pull) 800148 (TargetAuraSpell 800095, Effect[0] 145 SPELL_EFFECT_PULL_TOWARDS_DEST with ImplicitTargetB DEST_CASTER, Effect[2] REMOVE_AURA of 800095; EquippedItemSubClassMask 64 polearm): the pull of the marked enemy to the caster's location (the Tinker #2083 scenario tinker-w5-skewer-mark runs the same cast). A Skewer 800093 setup cast marks the dummy 6 yd away (cone, 10000 ms), then the pull is the timed cast: the 2D distance from the caster to the dummy reads 6 before (the uncast before phase) and at most 3 yd after (the enemy pulled next to the Ranger)."
+    },
+    {
+      "spell": 806978,
+      "kind": "metric_delta",
+      "trigger_spell": 681235,
+      "gate_spell": 806978,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          681787,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "name": "Dirty Fighter (Sucker Punch hits the target)",
+      "variant": "punch_hit",
+      "label_suffix": "punch_hit",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681235,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The quote is the text of 806978 the generator can match; the claim is the pulled-in sentence of Sucker Punch 681235 named by the entry. Dirty Fighter 806978 is a passive aura the caster holds (learned at the start); Sucker Punch 681235 (SpellFamilyFlags[1] 32768 = Assault, melee, Focus 25) is castable only while the caster holds the talent and Playing Dirty 681787 by itself (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34): Playing Dirty is set on the caster as a precondition fixture in both phases (the counter entries prove that two critical hits grant it) and the punch is cast at the dummy in the after phase only. The punch lands one damage hit on the dummy (no hit before, the control)."
+    },
+    {
+      "spell": 806978,
+      "kind": "metric_delta",
+      "trigger_spell": 681235,
+      "gate_spell": 806978,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          681787,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "name": "Dirty Fighter (Sucker Punch generates 5 stacks of Advantage)",
+      "variant": "punch_advantage",
+      "label_suffix": "punch_advantage",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "The quote is the text of 806978 the generator can match; the claim is the pulled-in sentence of Sucker Punch 681235 named by the entry. Dirty Fighter 806978 is a passive aura the caster holds (learned at the start); Sucker Punch 681235 (SpellFamilyFlags[1] 32768 = Assault, melee, Focus 25) is castable only while the caster holds the talent and Playing Dirty 681787 by itself (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34): Playing Dirty is set on the caster as a precondition fixture in both phases (the counter entries prove that two critical hits grant it) and the punch is cast at the dummy in the after phase only. Advantage 804329 reads 0 stacks before and 5 after the punch (Effect[2] 183 SPELL_EFFECT_ASCENSION_TRIGGER_DELAYED triggers 681786)."
+    },
+    {
+      "spell": 806978,
+      "name": "Dirty Fighter (the Sucker Punch crit buff lasts 8 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "crit_buff",
+      "label_suffix": "crit_buff",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "expected_ms": 8000,
+      "applied_aura": 681498,
+      "target": "caster",
+      "cast_spell": 681235,
+      "cast_target": "dummy",
+      "dummy_distance": 3,
+      "caster_auras": [
+        806978,
+        681787
+      ],
+      "observe_source": "The quote is the text of 806978 the generator can match; the claim is the pulled-in sentence of Sucker Punch 681235 named by the entry. Dirty Fighter 806978 is a passive aura the caster holds (learned at the start); Sucker Punch 681235 (SpellFamilyFlags[1] 32768 = Assault, melee, Focus 25) is castable only while the caster holds the talent and Playing Dirty 681787 by itself (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34): Playing Dirty is set on the caster as a precondition fixture in both phases (the counter entries prove that two critical hits grant it) and the punch is cast at the dummy in the after phase only. Sucker Punch Effect[1] triggers 681498 (DurationIndex 31 = 8000 ms, $681498d) on the caster: one real punch with the talent aura and Playing Dirty set as fixtures; the aura 681498 on the caster ends 8000 ms after the cast (the expiry pair)."
+    },
+    {
+      "spell": 806978,
+      "kind": "metric_delta",
+      "trigger_spell": 681235,
+      "gate_spell": 806978,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          681787,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "name": "Dirty Fighter (Assault critical strike chance +10% after the punch)",
+      "variant": "assault_crit_gain",
+      "label_suffix": "assault_crit_gain",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 503103,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "observe_source": "The quote is the text of 806978 the generator can match; the claim is the pulled-in sentence of Sucker Punch 681235 named by the entry. Dirty Fighter 806978 is a passive aura the caster holds (learned at the start); Sucker Punch 681235 (SpellFamilyFlags[1] 32768 = Assault, melee, Focus 25) is castable only while the caster holds the talent and Playing Dirty 681787 by itself (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34): Playing Dirty is set on the caster as a precondition fixture in both phases (the counter entries prove that two critical hits grant it) and the punch is cast at the dummy in the after phase only. 681498 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 SPELLMOD_CRITICAL_CHANCE, BasePoints 9 + 1 = +10 ($681498s1) on mask word 1 32768 (Assault): the crit chance of Assault 503103 reads the same before the punch and 10 points higher after it (gain 10)."
+    },
+    {
+      "spell": 806978,
+      "name": "Dirty Fighter (Sucker Punch takes the modifiers of Assault: Wild Strike and Assault crit +10%)",
+      "kind": "metric_delta",
+      "variant": "punch_scales",
+      "label_suffix": "punch_scales",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "trigger_spell": 60235,
+      "gate_spell": 801438,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 681235,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Sucker Punch 681235 carries SpellFamilyFlags[1] 32768 like Assault 503103/803108, so the spell modifiers aimed at Assault reach it: Wild Strike and Assault crit passive 801438 (Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE +10 on Wild Strike and Assault, a conformant claim of its own) is learned between the phases and the crit chance of Sucker Punch reads 10 points higher (the c0b spell_modifier 681235 read 1000 -> 1010)."
+    },
+    {
+      "spell": 803114,
+      "name": "Bounty Hunter (damage dealt by Rusty Shiv marks the target)",
+      "kind": "metric_delta",
+      "variant": "shiv_debuff",
+      "label_suffix": "shiv_debuff",
+      "quote": "Damage dealt by Flank and Rusty Shiv now increases the target's damage taken from your Advantage spenders by $560722s1% for $560722d.",
+      "trigger_spell": 561315,
+      "gate_spell": 803114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "after_trigger_casts": [
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 1700
+        }
+      ],
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 560722,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Rusty Shiv 561315 (DurationIndex 1 = 10000 ms) accumulates 20% of the damage the caster deals to the target and pays it at the end through Rusty Shiv 681459 (AscensionRangerDamage.cpp:60-160); a hit of 681459 with Bounty Hunter 803114 known casts the debuff 560722 on the target (HandleRangerBountyHunterHit, AscensionClassMechanics.cpp:947-952). Rusty Shiv carries Stances 536870912 (shapeshift form 30, SPELL_FAILED_ONLY_SHAPESHIFT 94 unaided in prove-02): Elude 801345 (Effect[2] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 30) is set on the caster at the start of each phase, as the Toxic Dart, Flank and Blackjack cost entries set it. The dummy stays at the melee default distance of 3 yd (the shiv is a melee spell, OUT_OF_RANGE 97 at 6 yd in prove-03). The caster casts the shiv at the dummy, then a Wild Strike 501732 (a melee dagger strike, learned) 1700 ms later, whose damage the shiv accumulates; 10500 ms after the shiv the debuff 560722 by the caster is read on the dummy: absent before (control, nothing cast) and present after.",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        501732
+      ]
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (three of four Skullpiercers after Instinct are critical)",
+      "kind": "metric_delta",
+      "variant": "sp_four",
+      "label_suffix": "sp_four",
+      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        501721
+      ],
+      "target": "caster",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 501721,
+          "target": "dummy",
+          "delay_ms": 1700
+        },
+        {
+          "spell": 501721,
+          "target": "dummy",
+          "delay_ms": 1700
+        },
+        {
+          "spell": 501721,
+          "target": "dummy",
+          "delay_ms": 1700
+        },
+        {
+          "spell": 501721,
+          "target": "dummy",
+          "delay_ms": 1700
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501721,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707319 Effect[2] aura 42 PROC_TRIGGER_SPELL triggers Instinctual Combatant 520572 when Instinct 801434 is cast (DurationIndex 18 = 20000 ms, ProcCharges 3 set by ApplyRangerInstinctualCombatantContract, AscensionClassMechanics.cpp:668-700; Effect[1] aura 107 SPELLMOD_CRITICAL_CHANCE BasePoints 99 + 1 = +100 on mask word 1 134250496 = Skullpiercer 134217728 and Assault 32768). The talent is learned at the start; Instinct is cast, then four Skullpiercers 501721 (learned; the Advantage each needs is set as a fixture before each) 1700 ms apart: the critical Skullpiercer hits read exactly 3 (the guarantee covers the next 3, not the fourth). The reference character has no natural ranged critical chance (the earlier crit_rate arms read 0 in the control): the control reads 0 with nothing cast. Residual: none, ranged critical chance 0."
+    },
+    {
+      "spell": 800093,
+      "kind": "metric_delta",
+      "trigger_spell": 800093,
+      "gate_spell": 800148,
+      "learn": [
+        802397
+      ],
+      "target": "dummy",
+      "dummy_distance": 6,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802397
+      },
+      "quote": "Each enemy pulled reduces the cooldown of your Hookshot by 3 sec.",
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "name": "Hookshot cooldown cut by a pull: an attempt 300 ms after the reduced cooldown goes through",
+      "variant": "hookshot_cut_open",
+      "label_suffix": "hookshot_cut_open",
+      "after_trigger_casts": [
+        {
+          "spell": 802397,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 800148,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 802397,
+          "target": "dummy",
+          "delay_ms": 20700,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "before_expected": 67,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          23900,
+          25000
+        ]
+      },
+      "observe_source": "Skewer (Pull) 800148 Effect[1] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -3001 + 1 = -3000 ms, MiscValue 800360 (the Hookshot chain root), once per enemy pulled by Effect[0]; Hookshot 802397 RecoveryTime 25000. Timeline in both phases (the Relentless 704652 cooldown-cut shape): Skewer (trigger) marks the dummy 6 yd away at t0, a Hookshot priming cast 1600 ms later (cooldown reset first), the pull 1600 ms after that (800148 is the gate: unlearned in the before phase, whose cast is dropped, learned in the after phase, so the control differs by the pull alone), then a Hookshot attempt without a cooldown reset: 22300 ms after the priming cast (25000 - 3000 + 300): refused 67 without the pull (control), accepted (0) with it."
+    },
+    {
+      "spell": 800093,
+      "kind": "metric_delta",
+      "trigger_spell": 800093,
+      "gate_spell": 800148,
+      "learn": [
+        802397
+      ],
+      "target": "dummy",
+      "dummy_distance": 6,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802397
+      },
+      "quote": "Each enemy pulled reduces the cooldown of your Hookshot by 3 sec.",
+      "wait_ms": 250,
+      "expire_ms": 3000,
+      "name": "Hookshot cooldown cut by a pull: an attempt 300 ms before the reduced cooldown is still refused",
+      "variant": "hookshot_cut_early",
+      "label_suffix": "hookshot_cut_early",
+      "after_trigger_casts": [
+        {
+          "spell": 802397,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 800148,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": true
+        },
+        {
+          "spell": 802397,
+          "target": "dummy",
+          "delay_ms": 20100,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "before_expected": 67,
+      "expected": 67,
+      "game_time": {
+        "after": [
+          23300,
+          24400
+        ]
+      },
+      "observe_source": "Skewer (Pull) 800148 Effect[1] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -3001 + 1 = -3000 ms, MiscValue 800360 (the Hookshot chain root), once per enemy pulled by Effect[0]; Hookshot 802397 RecoveryTime 25000. Timeline in both phases (the Relentless 704652 cooldown-cut shape): Skewer (trigger) marks the dummy 6 yd away at t0, a Hookshot priming cast 1600 ms later (cooldown reset first), the pull 1600 ms after that (800148 is the gate: unlearned in the before phase, whose cast is dropped, learned in the after phase, so the control differs by the pull alone), then a Hookshot attempt without a cooldown reset: 21700 ms after the priming cast (25000 - 3000 - 300): refused 67 in both phases, so the cut is no larger than 3000 ms."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (three Assaults after Instinct are critical)",
+      "kind": "metric_delta",
+      "variant": "assault_three",
+      "label_suffix": "assault_three",
+      "quote": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "setup_casts": [
+        801434,
+        503103,
+        503103,
+        503103
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "trigger_reset_after_setup": true,
+      "target": "dummy",
+      "phase_target_health_pct": [
+        19,
+        15
+      ],
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 503103,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707319 triggers Instinctual Combatant 520572 on an Instinct 801434 cast (ProcCharges 3, +100 critical chance on Skullpiercer and Assault, AscensionClassMechanics.cpp:668-700). Assault 503103 is usable on enemies below 20% health only: the dummy is held at 19% (before) and 15% (after). The talent is known throughout; Thundering Strikes 16255 (aura 290 SPELL_AURA_MOD_CRIT_PCT) is set at -100% on the caster in both phases so the natural melee critical chance of Assault is 0 (the Bloodmage Relentless and Cultist damage_can_crit entries use the same fixture; a bare control Assault read one natural critical hit in prove-03 run 1). The before phase casts the trigger Instinct alone (no Assault: 0 critical hits); the after phase casts Instinct, three Assaults (setup casts, 2500 ms apart, Focus refilled, the Advantage each needs set as a fixture) and Instinct again as the trigger: all three Assault hits are critical (3). Residual: with the natural chance suppressed, a false pass needs three natural critical hits."
     }
   ],
   "player_observations": [],
