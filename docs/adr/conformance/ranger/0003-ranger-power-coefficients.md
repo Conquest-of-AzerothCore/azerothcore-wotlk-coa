@@ -59,7 +59,9 @@ attack power; the flag without the row adds nothing (M-r2-4).
   `check_ranger_power_coefficients.py`: the stated-stat slope inside the G-19 band around coefficient x m (m = base
   probe / (1000 + coefficient x base stat), times the armor read for Physical direct hits), its 99% half-width at
   most 0.8 of half the band, and the other-stat slope interval holding 0 (the control; for `586212` the attack power
-  arm proves the stat flag). Nature and Fire hits are read with `resisted: false`. Incendiary Shot and Quel'dorei
+  arm proves the stat flag). Direct Nature and Fire hits are read as landed plus resisted damage
+  (`spell_damage_with_resist_total` over `spell_log_count`), because the dummy partially resists most of them (12%
+  average resist); periodic ticks carry no resisted amount, so Quel'dorei Poison's ticks include it. Incendiary Shot and Quel'dorei
   Poison set their fixtures to amounts 10000 and 5000 (harness `set_aura` `amount`) and cast 20 and 10 times per arm
   for that precision. Serrated Shot's scenario stays as the positive control of an existing row.
 - Hits of these spells grow by the stated power term, ranks included by the first-rank fallback.

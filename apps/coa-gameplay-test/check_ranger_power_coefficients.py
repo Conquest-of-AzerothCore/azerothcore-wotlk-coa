@@ -128,7 +128,8 @@ def check(directory, spell):
     value, low, high = slope(arms[stated], arms['base'], stats[stated, stated] - stats['base', stated])
     control, control_low, control_high = slope(arms[other], arms['base'], stats[other, other] - stats['base', other])
     counts = ', '.join(f'{arm} n={len(found)} mean={fmean(found):.2f}' for arm, found in arms.items())
-    print(f'{spell}: {counts}; m={multiplier:.5f}')
+    resist = ', '.join(f'{arm} {reads[f"{arm} resist chance"]:g}%' for arm in arms if f'{arm} resist chance' in reads)
+    print(f'{spell}: {counts}; m={multiplier:.5f}' + (f'; average resist {resist}' if resist else ''))
     print(f'{STAT_READS[stated]} slope {value:.5f} [{low:.5f}, {high:.5f}] against {expected:.5f} '
           f'(band {low_band:.5f}-{high_band:.5f})')
     print(f'control {STAT_READS[other]} slope {control:.5f} [{control_low:.5f}, {control_high:.5f}]')

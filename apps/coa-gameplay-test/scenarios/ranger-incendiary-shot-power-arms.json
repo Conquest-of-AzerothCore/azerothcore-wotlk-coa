@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Incendiary Shot power coefficient arms (524870)",
-  "contract": "Ranger ADR 0003 regression (Incendiary Shot 524870, first rank, level 60): the tooltip names ranged attack power x 0.27, carried by spell_bonus_data ap_bonus. Three arms, each with its own level-60 dummy 36: base (Daggers set), rap (fixture QA Test +1000 RaP 300114 by harness set_aura, Effect[0] aura 124) and ap (fixture Test Blessing of Might 619740 by harness set_aura, Effect[0] aura 99). Both fixtures carry amount 10000 (harness set_aura amount) for the stat contrast that M-r2-5 point 4 asks. Samples are non-critical, non-resisted Fire direct hits read per cast. check_ranger_power_coefficients.py judges the stated-stat slope inside the G-19 band around coefficient x m (m = base probe / (1000 + coefficient x base stat), times the armor read for a Physical direct hit), its 99% half-width at most 0.8 of half the band, and the other-stat control slope interval holding 0. Before the fix both slopes were 0 (pair 20261127-162923/-163256 on rev 1c5cf3880b1b).",
+  "contract": "Ranger ADR 0003 regression (Incendiary Shot 524870, first rank, level 60): the tooltip names ranged attack power x 0.27, carried by spell_bonus_data ap_bonus. Three arms, each with its own level-60 dummy 36: base (Daggers set), rap (fixture QA Test +1000 RaP 300114 by harness set_aura, Effect[0] aura 124) and ap (fixture Test Blessing of Might 619740 by harness set_aura, Effect[0] aura 99). Both fixtures carry amount 10000 (harness set_aura amount) for the stat contrast that M-r2-5 point 4 asks. Samples are non-critical, landed plus resisted (spell_damage_with_resist_total over spell_log_count) Fire direct hits read per cast. check_ranger_power_coefficients.py judges the stated-stat slope inside the G-19 band around coefficient x m (m = base probe / (1000 + coefficient x base stat), times the armor read for a Physical direct hit), its 99% half-width at most 0.8 of half the band, and the other-stat control slope interval holding 0. Before the fix both slopes were 0 (pair 20261127-162923/-163256 on rev 1c5cf3880b1b).",
   "timeout_ms": 600000,
   "players": [
     {
@@ -595,29 +595,23 @@
       "action": "assert",
       "label": "base 524870 total #0",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #0",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -650,29 +644,23 @@
       "action": "assert",
       "label": "rap 524870 total #0",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #0",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -705,29 +693,23 @@
       "action": "assert",
       "label": "ap 524870 total #0",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #0",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -760,29 +742,23 @@
       "action": "assert",
       "label": "base 524870 total #1",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #1",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -815,29 +791,23 @@
       "action": "assert",
       "label": "rap 524870 total #1",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #1",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -870,29 +840,23 @@
       "action": "assert",
       "label": "ap 524870 total #1",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #1",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -925,29 +889,23 @@
       "action": "assert",
       "label": "base 524870 total #2",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #2",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -980,29 +938,23 @@
       "action": "assert",
       "label": "rap 524870 total #2",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #2",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1035,29 +987,23 @@
       "action": "assert",
       "label": "ap 524870 total #2",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #2",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1090,29 +1036,23 @@
       "action": "assert",
       "label": "base 524870 total #3",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #3",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1145,29 +1085,23 @@
       "action": "assert",
       "label": "rap 524870 total #3",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #3",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1200,29 +1134,23 @@
       "action": "assert",
       "label": "ap 524870 total #3",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #3",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1255,29 +1183,23 @@
       "action": "assert",
       "label": "base 524870 total #4",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #4",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1310,29 +1232,23 @@
       "action": "assert",
       "label": "rap 524870 total #4",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #4",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1365,29 +1281,23 @@
       "action": "assert",
       "label": "ap 524870 total #4",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #4",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1420,29 +1330,23 @@
       "action": "assert",
       "label": "base 524870 total #5",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #5",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1475,29 +1379,23 @@
       "action": "assert",
       "label": "rap 524870 total #5",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #5",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1530,29 +1428,23 @@
       "action": "assert",
       "label": "ap 524870 total #5",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #5",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1585,29 +1477,23 @@
       "action": "assert",
       "label": "base 524870 total #6",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #6",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1640,29 +1526,23 @@
       "action": "assert",
       "label": "rap 524870 total #6",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #6",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1695,29 +1575,23 @@
       "action": "assert",
       "label": "ap 524870 total #6",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #6",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1750,29 +1624,23 @@
       "action": "assert",
       "label": "base 524870 total #7",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #7",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1805,29 +1673,23 @@
       "action": "assert",
       "label": "rap 524870 total #7",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #7",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1860,29 +1722,23 @@
       "action": "assert",
       "label": "ap 524870 total #7",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #7",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1915,29 +1771,23 @@
       "action": "assert",
       "label": "base 524870 total #8",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #8",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -1970,29 +1820,23 @@
       "action": "assert",
       "label": "rap 524870 total #8",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #8",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2025,29 +1869,23 @@
       "action": "assert",
       "label": "ap 524870 total #8",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #8",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2080,29 +1918,23 @@
       "action": "assert",
       "label": "base 524870 total #9",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #9",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2135,29 +1967,23 @@
       "action": "assert",
       "label": "rap 524870 total #9",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #9",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2190,29 +2016,23 @@
       "action": "assert",
       "label": "ap 524870 total #9",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #9",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2245,29 +2065,23 @@
       "action": "assert",
       "label": "base 524870 total #10",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #10",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2300,29 +2114,23 @@
       "action": "assert",
       "label": "rap 524870 total #10",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #10",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2355,29 +2163,23 @@
       "action": "assert",
       "label": "ap 524870 total #10",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #10",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2410,29 +2212,23 @@
       "action": "assert",
       "label": "base 524870 total #11",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #11",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2465,29 +2261,23 @@
       "action": "assert",
       "label": "rap 524870 total #11",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #11",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2520,29 +2310,23 @@
       "action": "assert",
       "label": "ap 524870 total #11",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #11",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2575,29 +2359,23 @@
       "action": "assert",
       "label": "base 524870 total #12",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #12",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2630,29 +2408,23 @@
       "action": "assert",
       "label": "rap 524870 total #12",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #12",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2685,29 +2457,23 @@
       "action": "assert",
       "label": "ap 524870 total #12",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #12",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2740,29 +2506,23 @@
       "action": "assert",
       "label": "base 524870 total #13",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #13",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2795,29 +2555,23 @@
       "action": "assert",
       "label": "rap 524870 total #13",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #13",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2850,29 +2604,23 @@
       "action": "assert",
       "label": "ap 524870 total #13",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #13",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2905,29 +2653,23 @@
       "action": "assert",
       "label": "base 524870 total #14",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #14",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -2960,29 +2702,23 @@
       "action": "assert",
       "label": "rap 524870 total #14",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #14",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3015,29 +2751,23 @@
       "action": "assert",
       "label": "ap 524870 total #14",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #14",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3070,29 +2800,23 @@
       "action": "assert",
       "label": "base 524870 total #15",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #15",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3125,29 +2849,23 @@
       "action": "assert",
       "label": "rap 524870 total #15",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #15",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3180,29 +2898,23 @@
       "action": "assert",
       "label": "ap 524870 total #15",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #15",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3235,29 +2947,23 @@
       "action": "assert",
       "label": "base 524870 total #16",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #16",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3290,29 +2996,23 @@
       "action": "assert",
       "label": "rap 524870 total #16",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #16",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3345,29 +3045,23 @@
       "action": "assert",
       "label": "ap 524870 total #16",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #16",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3400,29 +3094,23 @@
       "action": "assert",
       "label": "base 524870 total #17",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #17",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3455,29 +3143,23 @@
       "action": "assert",
       "label": "rap 524870 total #17",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #17",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3510,29 +3192,23 @@
       "action": "assert",
       "label": "ap 524870 total #17",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #17",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3565,29 +3241,23 @@
       "action": "assert",
       "label": "base 524870 total #18",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #18",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3620,29 +3290,23 @@
       "action": "assert",
       "label": "rap 524870 total #18",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #18",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3675,29 +3339,23 @@
       "action": "assert",
       "label": "ap 524870 total #18",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #18",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3730,29 +3388,23 @@
       "action": "assert",
       "label": "base 524870 total #19",
       "actor": "base",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "base 524870 count #19",
       "actor": "base",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_base",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3785,29 +3437,23 @@
       "action": "assert",
       "label": "rap 524870 total #19",
       "actor": "rap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "rap 524870 count #19",
       "actor": "rap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_rap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "set_power",
@@ -3840,29 +3486,23 @@
       "action": "assert",
       "label": "ap 524870 total #19",
       "actor": "ap",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
       "label": "ap 524870 count #19",
       "actor": "ap",
-      "metric": "spell_damage_count",
+      "metric": "spell_log_count",
       "spell": 524870,
       "target": "dummy_ap",
       "critical": false,
-      "periodic": false,
-      "blocked": false,
       "min": -1000000000000000,
-      "max": 1000000000000000,
-      "resisted": false
+      "max": 1000000000000000
     },
     {
       "action": "assert",
@@ -3946,6 +3586,16 @@
     },
     {
       "action": "assert",
+      "label": "base resist chance",
+      "actor": "base",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "dummy_base",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "base 524870 critical count",
       "actor": "base",
       "metric": "spell_damage_count",
@@ -3968,6 +3618,16 @@
     },
     {
       "action": "assert",
+      "label": "rap resist chance",
+      "actor": "rap",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "dummy_rap",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "rap 524870 critical count",
       "actor": "rap",
       "metric": "spell_damage_count",
@@ -3985,6 +3645,16 @@
       "spell": 524870,
       "target": "dummy_rap",
       "resisted": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap resist chance",
+      "actor": "ap",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "dummy_ap",
       "min": -1000000000000000,
       "max": 1000000000000000
     },
