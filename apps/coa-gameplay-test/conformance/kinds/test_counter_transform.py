@@ -16,6 +16,9 @@ DIRTY_FIGHTER = {'spell': 806978, 'kind': 'counter_transform', 'name': 'Dirty Fi
                  'counted_spell': 802036, 'replaced_spell': 803108, 'replacement': 681235, 'transforms': 'next',
                  'force_crit': 'ranged'}
 
+DIRTY_FIGHTER_ASSAULT = {**DIRTY_FIGHTER, 'counted_spell': 803108, 'force_crit': 'melee',
+                         'label_suffix': 'counter_transform_assault'}
+
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class CounterTransformTests(unittest.TestCase):
@@ -74,6 +77,30 @@ class CounterTransformTests(unittest.TestCase):
         self.assertIn('not the subject of any check', dirty['contract'])
         falcon, _ = self.built(FALCONSTRIKE)
         self.assertNotIn('Precondition fixtures', falcon['contract'])
+
+    def test_a_counted_spell_with_a_target_health_state_brings_the_dummy_low_once_before_the_first_cast(self):
+        scenario, expectation = self.built(DIRTY_FIGHTER_ASSAULT)
+        run.validate(scenario)
+        steps = scenario['steps']
+        health = [index for index, step in enumerate(steps) if step['action'] == 'set_health_pct']
+        self.assertEqual(len(health), 1)
+        self.assertEqual((steps[health[0]]['target'], steps[health[0]]['pct']), ('dummy', 15))
+        first_cast = next(index for index, step in enumerate(steps) if step['action'] == 'cast')
+        self.assertLess(health[0], first_cast)
+        self.assertIn('brought to 15% of its health before the first counted cast (803108 TargetAuraState 2)',
+                      scenario['contract'])
+        self.assertEqual(expectation.label, '806978 behaviour_metric_delta counter_transform_assault')
+        self.assertEqual(scenario['players'][0]['melee_crit_rating'], 100000)
+        for entry in (DIRTY_FIGHTER, FALCONSTRIKE):
+            with self.subTest(spell=entry['counted_spell']):
+                other, _ = self.built(entry)
+                self.assertFalse([step for step in other['steps'] if step['action'] == 'set_health_pct'])
+                self.assertNotIn('of its health', other['contract'])
+
+    def test_the_assault_arm_reads_ok_and_its_refused_or_early_casts_do_not(self):
+        self.assertEqual(self.judged(DIRTY_FIGHTER_ASSAULT), 'ok')
+        self.assertEqual(self.judged(DIRTY_FIGHTER_ASSAULT, transform_at=1), 'alert')
+        self.assertEqual(self.judged(DIRTY_FIGHTER_ASSAULT, missed_crit=1), 'unmeasured')
 
     def test_the_stated_transform_and_its_consumption_read_ok(self):
         self.assertEqual(self.judged(FALCONSTRIKE), 'ok')

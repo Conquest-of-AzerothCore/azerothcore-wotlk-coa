@@ -1063,7 +1063,9 @@ the same cast refused without the group. Judged exactly (`compare.behaviour_cast
 "Reduces the Energy cost of X by 5" and "Reduces the cooldown of X by 5 sec" state a reduction that decides whether
 a cast goes through. `cost_gate_scenario` attempts `gated_spell` at the reduced level: `resource: "power"` sets the
 caster's power to the reduced cost (rounded up; regeneration is off), `resource: "cooldown"` attempts it
-`reduction` less than its cooldown plus `margin_ms` (500) after a priming cast. An optional `caster_health_pct`
+`reduction` less than its cooldown plus `margin_ms` (500) after a priming cast. A cooldown gate whose `gated_spell`
+has `SPELL_ATTR0_COOLDOWN_ON_EVENT` and a self aura (ADR 1349) cancels that aura right after each priming cast, so the
+cooldown runs from there (Elude 801345). An optional `caster_health_pct`
 (ADR 1197, 1-99, with `after_casts`) sets the caster to that percent of the health fixture before every arm's after
 casts, so a heal among them is effective (a proc on an effective heal, Hope 300349). Arms, each with its own
 `cast_failure` reading `<spell> cost_gate <gated>[ <label_suffix>] <arm>`. An optional `target_entry` (ADR 0737, dummy

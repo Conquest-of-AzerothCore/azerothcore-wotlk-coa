@@ -24,7 +24,7 @@ from tooltip import COLOR_CODE, SKILL_PER_LEVEL, CasterStats, Records, Tooltip, 
 from values import (ALLY, CAST_MARGIN_MS, CHARGE_OFFSET_YD, DUMMY_DISTANCE, DUMMY_ENTRY, DUMMY_HEALTH,
                     FORCE_CRIT_RATINGS, RANGED_FORCE_CRIT,
                     FORCED_CRIT_RATING, GCD_WAIT_MS, TARGET_STATE_AURAS, Expectation, TARGET, armed_for,
-                    cast_distance, closes_distance, dataset, facts_of,
+                    cast_distance, closes_distance, cooldown_starts_on_aura_removal, dataset, facts_of,
                     FIXTURE_MAX_HEALTH, fixture_health_step, required_aura_steps,
                     pay_power_steps, required_target_health_steps)
 
@@ -4475,6 +4475,12 @@ def cost_gate_arms(spec: CostGateSpec, base: float) -> list[CostGateArm]:
     return arms
 
 
+def cost_gate_aura_removal(records: Records, spec: CostGateSpec, facts) -> list[dict]:
+    if spec.resource != 'cooldown' or not cooldown_starts_on_aura_removal(records, spec.gated_spell, facts):
+        return []
+    return [{'action': 'cancel_aura', 'actor': CASTER, 'spell': spec.gated_spell}]
+
+
 def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list[Expectation]]:
     if spec.resource not in COST_GATE_RESOURCES:
         raise ValueError(f'{spec.spell} cost_gate resource {spec.resource!r} is not one of '
@@ -4645,6 +4651,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                       + [measurement(f'{label} priming {aura}', CASTER, 'aura', spell=aura)
                          for aura, _ in spec.priming_reads]
                       + [{'action': 'cast', 'actor': CASTER, 'spell': spec.gated_spell, 'target': spec.target}]
+                      + cost_gate_aura_removal(records, spec, facts)
                       + ([measurement(f'{label} cooldown', CASTER, 'cooldown_ms', spell=spec.gated_spell)]
                          if spec.removal_wait_ms is not None else [])
                       + after(arm)
@@ -4697,6 +4704,10 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                     f'reduction it must be refused again, proving the "{spec.quote}" clause.'
                     + (f' The dummy is set to {spec.target_health_pct}% health before the arms.'
                        if spec.target_health_pct is not None else '')
+                    + (f' {spec.gated_spell} starts its cooldown when its own aura ends '
+                       f'(SPELL_ATTR0_COOLDOWN_ON_EVENT): that aura is cancelled right after each cast, so the '
+                       f'cooldown runs from there.'
+                       if cost_gate_aura_removal(records, spec, facts) else '')
                     + (f' The caster is set to {spec.caster_health_pct}% health before every arm\'s after casts, so '
                        f'a heal among them is effective.' if spec.caster_health_pct is not None else '')
                     + (f' The talent aura {spec.talent_aura} comes from a real cast of it at the caster, read present '
