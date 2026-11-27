@@ -76,18 +76,30 @@
     "spell": 92117,
     "clause": "When an ally runs over the flower, they consume it to heal for $561007s2% maximum health",
     "labels": [
-      "92117 effect_value 561007e1 #0"
+      "92117 effect_value 561007e1 #0",
+      "561005 behaviour_metric_delta pickup_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 6,
+    "note": "Counted pair of record is prove-02 (ok/ok). prove-01 flipped these two labels (ok, then unmeasured: the pickup landed before the first poll, a tool race, never a false pass)."
   },
   {
     "spell": 92117,
     "clause": "and gain $561007s1% increased movement speed for $561007d.",
     "labels": [
       "92117 effect_value 561007e0 #1",
-      "92117 spell_duration 561007 #2"
+      "92117 spell_duration 561007 #2",
+      "561005 behaviour_metric_delta pickup_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 7,
+    "note": "Counted pair of record is prove-02 (ok/ok). prove-01 flipped these two labels (ok, then unmeasured: the pickup landed before the first poll, a tool race, never a false pass)."
   },
   {
     "spell": 300460,
@@ -259,9 +271,16 @@
     "clause": "repeating every $t1 sec for $d.",
     "labels": [
       "575836 aura_amplitude_ms #1",
-      "575836 aura_duration_ms #2"
+      "575836 aura_duration_ms #2",
+      "575836 behaviour_metric_delta period",
+      "575836 behaviour_metric_delta stack_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 22,
+    "note": "Duration 4000 + 4000 per Advantage stack: 7500 within 500 with one stack, 23500 with five (named fixture); period 3000 (existing entry). The same stack_duration entry also measures claim 23's clause (not claimed here)."
   },
   {
     "spell": 575836,
@@ -1550,8 +1569,15 @@
   {
     "spell": 570014,
     "clause": "While Skirmish is active this ability is guaranteed to critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "570014 behaviour_crit_rate skirmish_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 139,
+    "note": "crit_rate with refresh true on the Skirmish arm (ADR 1342): 100% of hits critical with Skirmish, control without it."
   },
   {
     "spell": 570015,
@@ -1728,9 +1754,17 @@
     "spell": 573060,
     "clause": "Every 5th Quick Shot within $573248d transforms into Falconstrike.",
     "labels": [
-      "573060 spell_duration 573248 #0"
+      "573060 spell_duration 573248 #0",
+      "573060 behaviour_metric_delta counter_transform",
+      "573060 behaviour_cast_applies_aura counter_window",
+      "573060 behaviour_expiry counter_window"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 154,
+    "note": "Transform after 4 Quick Shots (the 'itself' reading, mentor G-38) and the counter window 573248 (15000 ms) by an expiry pair. Claim 156 does not take the label."
   },
   {
     "spell": 573060,
@@ -2227,9 +2261,17 @@
     "spell": 705034,
     "clause": "While in Elude, your critical strike chance is now increased by $s1%.",
     "labels": [
-      "705034 effect_value e0 #0"
+      "705034 effect_value e0 #0",
+      "705034 behaviour_metric_delta in_elude",
+      "705034 behaviour_metric_delta outside_elude",
+      "705034 behaviour_metric_delta elude_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 198,
+    "note": "Elude as a named set_aura fixture (in_elude, outside_elude control) and a real Elude cast (elude_cast); trigger Adrenaline Rush 520578 (fix lane N18); +20 in Elude, 0 outside."
   },
   {
     "spell": 705039,
@@ -2362,14 +2404,17 @@
       "705055 effect_value e0 #0",
       "705055 behaviour_metric_delta toxic_dart_control",
       "705055 behaviour_metric_delta toxic_dart",
-      "705055 behaviour_metric_delta serrated_shot"
+      "705055 behaviour_metric_delta serrated_shot",
+      "705055 behaviour_metric_delta flare_period",
+      "705055 behaviour_metric_delta quel_dorei_control",
+      "705055 behaviour_metric_delta quel_dorei"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-10",
+    "source_prove": "prove-04",
     "claim_index": 213,
-    "note": "Toxic Dart (hit_period, 3000 -> 2400 ms) and Serrated Shot (event_interval_median_ms, 3000 -> 2400 ms) carry the claim; Viper's Bite stays out (lot A question Q-A2)."
+    "note": "Mask [134316032, 3321889792, 2147484896] covers 26 periodic spell ids. In game: Toxic Dart (direct unit aura), Serrated Shot, Enchanted Flare (persistent area aura, scripted) and Quel'dorei Poison (proc-applied, scripted), each 3000/2000 -> 2400/1600. Untested: Poison Quiver 500104, Pierced 782754, Barbed Quills 801472 (cast by Ranger code, periods computed by the stock path; Barbed Quills' spread copies the periodic timer, AscensionRangerTalents.cpp:183), Toxishot 681293, Ravaging Venom, Elemental Shot, Venom Injection, Serrations. Mentor to confirm the split meets G-23."
   },
   {
     "spell": 705061,
@@ -2505,14 +2550,15 @@
     "labels": [
       "705072 effect_value e0 #0",
       "705072 behaviour_metric_delta tick_period_control",
-      "705072 behaviour_metric_delta tick_period"
+      "705072 behaviour_metric_delta tick_period",
+      "705072 behaviour_metric_delta flare_period"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-10",
+    "source_prove": "prove-02",
     "claim_index": 224,
-    "note": "Toxic Dart half only: the Emerald Arrow half of the clause (804712, 806921-806925) is a held spell and is not measured. The pair reads Toxic Dart at 10 yd, 3000 ms without 705072 and 2400 ms with it (the data reading, -20% SPELLMOD_ACTIVATION_TIME)."
+    "note": "Toxic Dart (hit_period 3000 -> 2400) and Enchanted Flare 801935 (persistent area aura, scripted, 2000 -> 1600; 5 Advantage stacks as a named fixture): every periodic spell under mask words 0 32768 / 2 64 is covered (G-23)."
   },
   {
     "spell": 705074,
@@ -2526,9 +2572,16 @@
     "spell": 705074,
     "clause": "and summon a War Falcon for $520558d.",
     "labels": [
-      "705074 spell_duration 520558 #1"
+      "705074 spell_duration 520558 #1",
+      "705074 behaviour_metric_delta falcon_lasts",
+      "705074 behaviour_metric_delta falcon_one_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 226,
+    "note": "War Falcon at 5 Advantage stacks (set by after_auras, named fixture) lives 6 s (1 at game_time 5200-5900, 0 at 6300-7000); one stack summons none (control)."
   },
   {
     "spell": 705075,
@@ -3217,18 +3270,30 @@
     "spell": 800150,
     "clause": "When an ally runs over the flower, they consume it to heal for $561007s2% maximum health",
     "labels": [
-      "800150 effect_value 561007e1 #1"
+      "800150 effect_value 561007e1 #1",
+      "561005 behaviour_metric_delta herald_pickup_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 289,
+    "note": "Counted pair prove-02 ok/ok (prove-01 ok/ok too). Same first-poll race as claims 6 and 7 in the kind."
   },
   {
     "spell": 800150,
     "clause": "and gain $561007s1% increased movement speed for $561007d.",
     "labels": [
       "800150 effect_value 561007e0 #2",
-      "800150 spell_duration 561007 #3"
+      "800150 spell_duration 561007 #3",
+      "561005 behaviour_metric_delta herald_pickup_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 290,
+    "note": "Counted pair prove-02 ok/ok (prove-01 ok/ok too). Same first-poll race as claims 6 and 7 in the kind."
   },
   {
     "spell": 800150,
@@ -3773,8 +3838,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06",
-    "claim_index": 339
+    "source_prove": "prove-01",
+    "claim_index": 339,
+    "note": "Re-proved after ADR 1346: the cast now carries the entry's 3 Advantage stacks."
   },
   {
     "spell": 802039,
@@ -4083,9 +4149,15 @@
     "spell": 806924,
     "clause": "lasting $/1000;801700s1 sec for each stack of Advantage.",
     "labels": [
-      "806924 effect_value 801700e0 #3"
+      "806924 effect_value 801700e0 #3",
+      "806924 behaviour_metric_delta flare_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 369,
+    "note": "Counted ticks of the flare 801935 (2 s amplitude): 1 with one stack, +5 with five (named fixture): 2 s of flare per stack. The flare aura duration read at 4600 ms alerted in prove-01 (read before the flare landed) and was replaced."
   },
   {
     "spell": 804715,
@@ -4406,9 +4478,17 @@
     "clause": "Every 2nd critical strike with Skullpiercer or Assault within $684329d now transforms your next Assault within $681787d into Sucker Punch.",
     "labels": [
       "806978 spell_duration 684329 #0",
-      "806978 spell_duration 681787 #1"
+      "806978 spell_duration 681787 #1",
+      "806978 behaviour_metric_delta counter_transform",
+      "806978 behaviour_cast_applies_aura counter_window",
+      "806978 behaviour_expiry counter_window"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 399,
+    "note": "Skullpiercer arm only: transform after 2 forced crits, counter 684329 window 30000 ms by an expiry pair. Not proven: the Playing Dirty 681787 window (15000 ms) and the Assault arm (Assault is usable below 20% health only and counter_transform has no target-health step). The clause stays data until they are."
   },
   {
     "spell": 806978,
