@@ -95,13 +95,14 @@
       {
         "claim": "All melee damage, or healing done, now has a $92150h% chance to grant you Aftershock",
         "labels": [
-          "92150 effect_value #0"
+          "92150 proc_rate 301086 520566",
+          "92150 proc_rate 301086 502808"
         ]
       },
       {
         "claim": "for $301086d",
         "labels": [
-          "92150 spell_duration 301086 #1"
+          "92150 behaviour_metric_delta aftershock_duration"
         ]
       }
     ]
@@ -114,12 +115,18 @@
       {
         "claim": "within $301086d",
         "labels": [
-          "92150 spell_duration 301086 #2"
+          "92150 cost_gate 520745 earthquake_cost_within held",
+          "92150 cost_gate 520745 earthquake_cost_within expired",
+          "92150 cost_gate 520745 earthquake_cost_within released",
+          "92150 behaviour_metric_delta aftershock_duration"
         ]
       },
       {
         "claim": "Your next Geode Barrage or Earthquake is now instant cast",
-        "labels": []
+        "labels": [
+          "92150 behaviour_metric_delta geode_barrage_instant",
+          "92150 behaviour_metric_delta earthquake_instant"
+        ]
       }
     ]
   },
@@ -127,7 +134,12 @@
     "spell": 92150,
     "clause": "and costs $s3% less.",
     "labels": [
-      "92150 effect_value 301086e2 #3"
+      "92150 cost_gate 520745 earthquake_cost_within without",
+      "92150 cost_gate 520745 earthquake_cost_within with",
+      "92150 cost_gate 520745 earthquake_cost_within beyond",
+      "92150 cost_gate 520745 earthquake_cost_within next",
+      "92150 cost_gate 520745 earthquake_cost_within released",
+      "92150 behaviour_metric_delta geode_barrage_cost"
     ],
     "kind": "claim"
   },
@@ -1153,7 +1165,7 @@
     "spell": 503721,
     "clause": "Mark a location as your Grove for $505208d.",
     "labels": [
-      "503721 spell_duration 505208 #0"
+      "503721 behaviour_metric_delta grove_duration"
     ],
     "kind": "claim"
   },
@@ -1161,7 +1173,7 @@
     "spell": 503721,
     "clause": "Allies within gain $505208s3% movement speed",
     "labels": [
-      "503721 effect_value 505208e2 #1"
+      "503721 behaviour_metric_delta ally_speed"
     ],
     "kind": "claim"
   },
@@ -1173,13 +1185,14 @@
       {
         "claim": "and are healed for ${$505208m1+$505208ppl1+$AP*.25}",
         "labels": [
-          "503721 effect_value 505208e0 #2"
+          "503721 behaviour_metric_delta ally_heal_base",
+          "503721 behaviour_metric_delta ally_heal_ap"
         ]
       },
       {
         "claim": "every $505208t1 sec",
         "labels": [
-          "503721 aura_amplitude_ms #3"
+          "503721 behaviour_metric_delta ally_heal_period"
         ]
       }
     ]
@@ -1191,11 +1204,21 @@
     "claims": [
       {
         "claim": "removing 1 poison effect.",
-        "labels": []
+        "labels": [
+          "503721 periodic_dispel poison control",
+          "503721 periodic_dispel poison before_first",
+          "503721 periodic_dispel poison after_1",
+          "503721 periodic_dispel poison after_2"
+        ]
       },
       {
         "claim": "removing 1 disease effect.",
-        "labels": []
+        "labels": [
+          "503721 periodic_dispel disease control",
+          "503721 periodic_dispel disease before_first",
+          "503721 periodic_dispel disease after_1",
+          "503721 periodic_dispel disease after_2"
+        ]
       }
     ]
   },
@@ -1203,7 +1226,7 @@
     "spell": 503721,
     "clause": "Enemies within are slowed by $504824s3%",
     "labels": [
-      "503721 effect_value 504824e2 #4"
+      "503721 behaviour_metric_delta enemy_slow"
     ],
     "kind": "claim"
   },
@@ -1215,13 +1238,14 @@
       {
         "claim": "and take ${$504824m1+$504824ppl1+$AP*.45} Nature damage",
         "labels": [
-          "503721 effect_value 504824e0 #5"
+          "503721 behaviour_metric_delta enemy_dmg_base",
+          "503721 behaviour_metric_delta enemy_dmg_ap"
         ]
       },
       {
         "claim": "every $504824t2 sec",
         "labels": [
-          "503721 aura_amplitude_ms #6"
+          "503721 behaviour_metric_delta enemy_dmg_period"
         ]
       }
     ]
@@ -1230,7 +1254,7 @@
     "spell": 503721,
     "clause": "and are rooted for $504825d.",
     "labels": [
-      "503721 spell_duration 504825 #7"
+      "503721 behaviour_metric_delta enemy_root"
     ],
     "kind": "claim"
   },
@@ -1443,12 +1467,14 @@
       {
         "claim": "for $d",
         "labels": [
-          "504222 aura_duration_ms #0"
+          "504222 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Funnel nature's fury into yourself, transforming into an Ancient of War",
-        "labels": []
+        "labels": [
+          "504222 behaviour_metric_delta transform"
+        ]
       }
     ]
   },
@@ -1456,8 +1482,8 @@
     "spell": 504222,
     "clause": "While active, your Hammer of Life effectiveness is increased by $s2%",
     "labels": [
-      "504222 effect_value e1 #1",
-      "504222 aura_amount e1 #1"
+      "504222 behaviour_metric_delta hammer_heal_boost",
+      "504222 behaviour_metric_delta hammer_dmg_boost"
     ],
     "kind": "claim"
   },
@@ -1465,8 +1491,9 @@
     "spell": 504222,
     "clause": "and nearby party members have their critical strike chance increased by $s1%.",
     "labels": [
-      "504222 effect_value e0 #2",
-      "504222 aura_amount e0 #2"
+      "504222 behaviour_metric_delta party_melee_crit",
+      "504222 behaviour_metric_delta party_spell_crit",
+      "504222 behaviour_metric_delta party_crit_outsider"
     ],
     "kind": "claim"
   },
@@ -1474,7 +1501,7 @@
     "spell": 504222,
     "clause": "While transformed, your movement speed is reduced by $504369s1%.",
     "labels": [
-      "504222 effect_value 504369e0 #3"
+      "504222 behaviour_metric_delta movement_slow"
     ],
     "kind": "claim"
   },
@@ -4840,12 +4867,14 @@
       {
         "claim": "Your Geode Barrage now heals all allies equal to $s3% of the damage dealt.",
         "labels": [
-          "707560 effect_value e2 #0"
+          "707560 behaviour_metric_delta heal_share"
         ]
       },
       {
         "claim": "within 20 yds",
-        "labels": []
+        "labels": [
+          "707560 behaviour_metric_delta radius_20yd"
+        ]
       }
     ]
   },
@@ -5256,13 +5285,13 @@
       {
         "claim": "Create a Sacred Grove in a $a2 yd radius around you",
         "labels": [
-          "800180 effect_radius e1 #0"
+          "800180 behaviour_metric_delta radius_15yd"
         ]
       },
       {
         "claim": "for $800180d",
         "labels": [
-          "800180 aura_duration_ms #1"
+          "800180 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -5271,7 +5300,9 @@
     "spell": 800180,
     "clause": "instantly healing all nearby party and raid members for ${$m1*$<scalingbp>+$AP*1}.",
     "labels": [
-      "800180 effect_value e0 #2"
+      "800180 behaviour_metric_delta instant_heal_base",
+      "800180 behaviour_metric_delta instant_heal_ap",
+      "800180 behaviour_metric_delta instant_heal_outsider"
     ],
     "kind": "claim"
   },
@@ -5289,7 +5320,7 @@
       {
         "claim": "receive $800186s3% increased healing",
         "labels": [
-          "800180 effect_value 800186e2 #4"
+          "800180 behaviour_hit_ratio healing_received"
         ]
       }
     ]
@@ -5298,7 +5329,7 @@
     "spell": 800180,
     "clause": "and regain $800179s1% of their missing health,",
     "labels": [
-      "800180 effect_value 800179e0 #5"
+      "800180 behaviour_metric_delta missing_health"
     ],
     "kind": "claim"
   },
@@ -5310,16 +5341,22 @@
       {
         "claim": "every $800186t1 sec",
         "labels": [
-          "800180 aura_amplitude_ms #6"
+          "800180 behaviour_metric_delta recovery_period"
         ]
       },
       {
         "claim": "regain Rage",
-        "labels": []
+        "labels": [
+          "800180 behaviour_metric_delta missing_rage",
+          "800180 behaviour_metric_delta missing_rage_half"
+        ]
       },
       {
         "claim": "and mana",
-        "labels": []
+        "labels": [
+          "800180 behaviour_metric_delta missing_mana",
+          "800180 behaviour_metric_delta missing_mana_half"
+        ]
       }
     ]
   },
@@ -5751,7 +5788,8 @@
     "spell": 803973,
     "clause": "Your melee attacks and abilities now heal up to $806073i nearby allies",
     "labels": [
-      "803973 effect_value #0"
+      "803973 behaviour_metric_delta heal_cap_ability",
+      "803973 behaviour_metric_delta heal_cap_auto"
     ],
     "kind": "claim"
   },
@@ -5763,13 +5801,14 @@
       {
         "claim": "and damage up to $807651i nearby enemies",
         "labels": [
-          "803973 effect_value #1"
+          "803973 behaviour_metric_delta dmg_cap_enemies"
         ]
       },
       {
         "claim": "equal to $s1% of the damage dealt",
         "labels": [
-          "803973 effect_value e0 #2"
+          "803973 behaviour_metric_delta heal_share_20",
+          "803973 behaviour_metric_delta dmg_share_20"
         ]
       }
     ]
@@ -6065,12 +6104,14 @@
       {
         "claim": "for $d",
         "labels": [
-          "805105 aura_duration_ms #0"
+          "805105 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Funnel nature's energies into yourself, transforming into an Ancient of Lore",
-        "labels": []
+        "labels": [
+          "805105 behaviour_metric_delta transform"
+        ]
       }
     ]
   },
@@ -6082,25 +6123,32 @@
       {
         "claim": "While active, your stats are increased by $s2%: Strength",
         "labels": [
-          "805105 effect_value e1 #1",
-          "805105 aura_amount e1 #1"
+          "805105 behaviour_metric_delta stat_str"
         ]
       },
       {
         "claim": "While active, your stats are increased by $s2%: Agility",
-        "labels": []
+        "labels": [
+          "805105 behaviour_metric_delta stat_agi"
+        ]
       },
       {
         "claim": "While active, your stats are increased by $s2%: Stamina",
-        "labels": []
+        "labels": [
+          "805105 behaviour_metric_delta stat_sta"
+        ]
       },
       {
         "claim": "While active, your stats are increased by $s2%: Intellect",
-        "labels": []
+        "labels": [
+          "805105 behaviour_metric_delta stat_int"
+        ]
       },
       {
         "claim": "While active, your stats are increased by $s2%: Spirit",
-        "labels": []
+        "labels": [
+          "805105 behaviour_metric_delta stat_spi"
+        ]
       }
     ]
   },
@@ -6108,8 +6156,8 @@
     "spell": 805105,
     "clause": "and nearby party members have their costs reduced by $s1%.",
     "labels": [
-      "805105 effect_value e0 #2",
-      "805105 aura_amount e0 #2"
+      "805105 behaviour_metric_delta party_cost",
+      "805105 behaviour_metric_delta party_cost_outsider"
     ],
     "kind": "claim"
   },
@@ -6117,7 +6165,7 @@
     "spell": 805105,
     "clause": "While transformed, your movement speed is reduced by $504369s1%.",
     "labels": [
-      "805105 effect_value 504369e0 #3"
+      "805105 behaviour_metric_delta movement_slow"
     ],
     "kind": "claim"
   },
@@ -6864,16 +6912,20 @@
       {
         "claim": "Healing allies with Seismic Wave now heals them for an additional $s1% of the healing done",
         "labels": [
-          "807466 effect_value e0 #0"
+          "807466 behaviour_metric_delta hot_share"
         ]
       },
       {
         "claim": "every 3 sec",
-        "labels": []
+        "labels": [
+          "807466 behaviour_metric_delta hot_period"
+        ]
       },
       {
         "claim": "for 9 sec.",
-        "labels": []
+        "labels": [
+          "807466 behaviour_metric_delta hot_duration"
+        ]
       }
     ]
   },
@@ -6881,7 +6933,8 @@
     "spell": 807467,
     "clause": "Emanate an aura for $537250d,",
     "labels": [
-      "807467 spell_duration 537250 #0"
+      "807467 behaviour_cast_applies_aura duration",
+      "807467 behaviour_expiry duration"
     ],
     "kind": "claim"
   },
@@ -6889,7 +6942,10 @@
     "spell": 807467,
     "clause": "causing allied players to deal ${$AP*0.35} additional damage as Froststorm Damage when they deal direct damage.",
     "labels": [
-      "807467 effect_value #1"
+      "807467 behaviour_metric_delta froststorm_base",
+      "807467 behaviour_metric_delta froststorm_ap",
+      "807467 behaviour_metric_delta ally_froststorm_damage",
+      "807467 behaviour_metric_delta periodic_no_proc"
     ],
     "kind": "claim"
   },
@@ -6897,7 +6953,9 @@
     "spell": 807467,
     "clause": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
     "labels": [
-      "807467 spell_duration 573255 #2"
+      "807467 behaviour_cast_applies_aura exhaustion_duration",
+      "807467 behaviour_expiry exhaustion_duration",
+      "807467 behaviour_metric_delta exhaustion_blocks"
     ],
     "kind": "claim"
   },

@@ -680,6 +680,98 @@
         }
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 92150,
+      "name": "Grove Training (melee damage 10% chance to grant Aftershock)",
+      "tooltip": "|cFF66DDFFLevel 10 Passive|r\r\nAll melee damage, or healing done, now has a $92150h% chance to grant you |cffffffffAftershock|r for $301086d.@s:301086:0@",
+      "chance_token": "$92150h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 520566
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "All melee damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 301086,
+      "events_per_proc": 1,
+      "proc_spell_source": "92150 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 301086 (Aftershock); Spell.dbc.",
+      "handler": "Native spell_proc row data/sql/updates/pending_db_world/rev_20261126_13112_grove_training_triggered_procs.sql:7 (SpellId 92150, ProcFlags 17428 = DONE_MELEE_AUTO_ATTACK|DONE_SPELL_MELEE_DMG_CLASS|DONE_PERIODIC|DONE_SPELL_MAGIC_DMG_CLASS_POS, SpellTypeMask 3 DAMAGE|HEAL, SpellPhaseMask 2 HIT, AttributesMask 2 TRIGGERED_CAN_PROC, Chance 0 -> Spell.dbc ProcChance 10 = $92150h). Trigger: Wildclaw 520566 (instant melee damage ability, Grovekeeper 2533 War Maul 2H). Sized with residual_target 0.001, min_detectable 5 points (band 2 points on 10%). Paired with healing-done proc entry on Hand of the Earthmother 502808. Reference search 2026-11-27: coa-history 92150 0 events (passive), Aftershock 301086 10663 SPELL_AURA_APPLIED / 9153 SPELL_AURA_REFRESH / 10670 SPELL_AURA_REMOVED across 37-41 logs; bindmysoul talents.normalized.json 31-84-10-0 and coabuildhub spells_master_index.json 92150 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "92150": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "92150": {
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 17428,
+          "SpellTypeMask": 3,
+          "SpellPhaseMask": 2,
+          "HitMask": 0,
+          "AttributesMask": 2,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 92150,
+      "name": "Grove Training (healing done 10% chance to grant Aftershock)",
+      "tooltip": "|cFF66DDFFLevel 10 Passive|r\r\nAll melee damage, or healing done, now has a $92150h% chance to grant you |cffffffffAftershock|r for $301086d.@s:301086:0@",
+      "chance_token": "$92150h",
+      "band": true,
+      "baseline": true,
+      "trial": "effective_heal",
+      "trigger": {
+        "action": "cast",
+        "spell": 502808,
+        "target": "ally"
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "or healing done",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 301086,
+      "events_per_proc": 1,
+      "proc_spell_source": "92150 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 301086 (Aftershock); Spell.dbc.",
+      "handler": "Same spell_proc row rev_20261126_13112_grove_training_triggered_procs.sql:7 (ProcFlags 17428 includes DONE_SPELL_MAGIC_DMG_CLASS_POS 0x4000, SpellTypeMask 3 DAMAGE|HEAL, Chance 0 -> DBC ProcChance 10 = $92150h). Trigger: Hand of the Earthmother 502808 cast on injured grouped ally. Sized with residual_target 0.001, min_detectable 5 points (band 2 points on 10%). Paired with melee-damage Wildclaw 520566 entry. Reference search 2026-11-27: see melee-damage entry.",
+      "dbc": {
+        "92150": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "92150": {
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 17428,
+          "SpellTypeMask": 3,
+          "SpellPhaseMask": 2,
+          "HitMask": 0,
+          "AttributesMask": 2,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [
@@ -24079,6 +24171,3048 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "$807434u = 5 (Spell.dbc 807434 StackAmount 5). Places 1 primary dummy (3 yd) + 6 area_dummies (4.0..6.5 yd) = 7 enemies inside the 10 yd frontal cone: companion arm confirms 7 casts of 807434 on pulse 1 (> 5), while aura_stacks caps strictly at 5 (0 in uncast control, tol 0; excludes 4, 6, and uncapped 7). Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 92150,
+      "name": "Grove Training (Aftershock lasts 15 sec)",
+      "kind": "last_application_expiry",
+      "variant": "aftershock_duration",
+      "label_suffix": "aftershock_duration",
+      "quote": "All melee damage, or healing done, now has a $92150h% chance to grant you Aftershock for $301086d.",
+      "gate_spell": 92150,
+      "trigger_spell": 520566,
+      "forced_roll": 92150,
+      "repeat": {
+        "count": 2,
+        "every_ms": 2000
+      },
+      "aura": 301086,
+      "caster": true,
+      "expected_ms": 15000,
+      "control_window_ms": 5000,
+      "window_ms": 21000,
+      "poll_ms": 200,
+      "observe_source": "$301086d = 15000 ms (Spell.dbc 301086 DurationIndex 8 = 15000 ms; 92150 Effect[0] aura 42 -> 301086; rev_20261126_13112_grove_training_triggered_procs.sql:7). Forcing fixture forced_roll 92150 (10% rate proved separately by 92150 proc_rate entries); 2 Wildclaw 520566 casts 2000 ms apart grant/refresh 301086; control (92150 unlearned) records 0 applies; treatment brackets expiry from last apply inside G-19 +-5% [14250, 15750] ms (strictly excluding -10% 13500 ms and +10% 16500 ms). Reference search 2026-11-27: coa-history 301086 10663 applies / 9153 refreshes / 10670 removals across 37-41 logs; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 92150,
+      "name": "Grove Training (Earthquake -75% cost within 15 sec and consumed on next cast)",
+      "kind": "cost_gate",
+      "variant": "earthquake_cost_within",
+      "label_suffix": "earthquake_cost_within",
+      "quote": "All melee damage, or healing done, now has a $92150h% chance to grant you Aftershock for $301086d.",
+      "gated_spell": 520745,
+      "resource": "power",
+      "reduction": 187.5,
+      "target": "dummy",
+      "setup_casts": [
+        [
+          520566,
+          "dummy"
+        ]
+      ],
+      "forced_roll": 92150,
+      "next_arm": true,
+      "aura_duration_ms": 15000,
+      "duration_margin_ms": 500,
+      "observe_source": "Aftershock 301086 (embedded via @s:301086:0@ in 92150) Effect[2] aura 108 SPELLMOD_COST (MiscValue 14) BasePoints -76 + DieSides 1 = -75% ($s3) on mask [0x800, 0, 0x10000000] matching Earthquake 520745 (PowerType 1 Rage, ManaCost 250 -> 62.5 -> 62/63 raw Rage; DurationIndex 8 = 15000 ms; ProcCharges 1 at AscensionPrimalistSeismicResources.cpp:68 + rev_1789904510221934100.sql:8). Setup cast Wildclaw 520566 with forced_roll 92150 earns real 301086: without refused at 63 Rage, with accepted at 63 Rage, beyond refused at 61 Rage, next refused after consumption, held accepted at 14500 ms and expired refused at 15500 ms (strictly excluding -10% 13500 ms and +10% 16500 ms). Paired with geode_barrage_cost (502776 percent-of-base-Mana cost). Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 92150,
+      "name": "Grove Training (Aftershock reduces Geode Barrage mana cost by 75%)",
+      "kind": "metric_delta",
+      "variant": "geode_barrage_cost",
+      "label_suffix": "geode_barrage_cost",
+      "quote": "All melee damage, or healing done, now has a $92150h% chance to grant you Aftershock for $301086d.",
+      "trigger_spell": 502776,
+      "gate_spell": 92150,
+      "forced_roll": 92150,
+      "setup_casts": [
+        706494
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Aftershock 301086 (ProcCharges 1, AscensionPrimalistSeismicResources.cpp:68) is absent before learning 92150 and consumed by Geode Barrage 502776 after learning 92150"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 502776
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Exactly 1 Geode Barrage 502776 cast completes in each phase (cumulative 1 before, 2 after)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803138,
+              "target": "dummy"
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "All 3 channeled bolts of Geode Barrage 803138 land in each phase (cumulative 3 before, 6 after)"
+          }
+        ]
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1348,
+      "expected": 1462,
+      "tolerance": 1,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aftershock 301086 Effect[2] aura 108 SPELLMOD_COST (MiscValue 14) BasePoints -76 + DieSides 1 = -75% ($s3) on mask [0x800, 0, 0x10000000] matching Geode Barrage 502776 (PowerType 0 Mana, ManaCostPercentage 12, CastingTimeIndex 19 = 2500 ms cast + DurationIndex 36 = 1000 ms channel firing 3 bolts of 803138; SpellInfo::CalcPowerCost at SpellInfo.cpp:3220-3264). Level-60 Primalist base mana is 1268 (500943 spell_cost precedent): unreduced 12% cost is int32(1268 * 12 / 100) = 152 mana, and -75% cost is int32(152 * 25 / 100) = 38 mana. Both phases set mana to 1500 with regeneration disabled and cast Rylak's Bite 706494 (PowerType 1 Rage, 200 raw Rage, no offhand sub-trigger so void_on_cast_failure holds and mana is untouched) with forced_roll 92150 before casting 502776 (wait_ms 4200 completes both 3500 ms unreduced and 1000 ms instant casts): before (92150 unlearned) ends at 1500 - 152 = 1348 mana; after (92150 learned, 301086 granted and consumed to 0) ends at 1500 - 38 = 1462 mana (tol 1 strictly excludes 0% discount 1348, -10% relative 1451, +10% relative 1474, and free/2x 1500). Paired with earthquake_cost_within (flat Rage 520745). Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 92150,
+      "name": "Grove Training (Aftershock makes next Geode Barrage instant cast and consumes charge)",
+      "kind": "metric_delta",
+      "variant": "geode_barrage_instant",
+      "label_suffix": "geode_barrage_instant",
+      "quote": "All melee damage, or healing done, now has a $92150h% chance to grant you Aftershock for $301086d.",
+      "trigger_spell": 502776,
+      "gate_spell": 92150,
+      "forced_roll": 92150,
+      "setup_casts": [
+        706494
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 2000,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Aftershock 301086 (ProcCharges 1, AscensionPrimalistSeismicResources.cpp:68) is absent without 92150 and consumed by the instant Geode Barrage cast with 92150"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803138,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "At 1500 ms before, normal Geode Barrage (2500 ms cast + 1000 ms channel) has landed 0 bolts (then finishes its 3 bolts during expire_ms 5000); at 1500 ms after, instant Geode Barrage (0 ms cast + 1000 ms channel) has already landed its 3 bolts too (cumulative 6)"
+          }
+        ]
+      },
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 5000,
+      "void_on_cast_failure": true,
+      "observe_source": "Aftershock 301086 Effect[0] aura 108 SPELLMOD_CASTING_TIME (MiscValue 10) BasePoints -101 + DieSides 1 = -100% on mask [0x800, 0, 0x10000000] matching Geode Barrage 502776 (CastingTimeIndex 19 = 2500 ms cast + DurationIndex 36 = 1000 ms channel firing 3 bolts of 803138; Spell.dbc). Setup cast Rylak's Bite 706494 (clean single-target melee ability, no offhand sub-trigger) with forced_roll 92150: control (92150 unlearned) reads 301086 == 0, casting == 1, and 0 bolts landed at 1500 ms (still in 2500 ms cast; its 3 bolts finish during expire_ms 5000); after learning 92150, setup grants 301086, Geode Barrage cast time drops to 0 ms so its 1000 ms channel finishes before 1500 ms (casting == 0, cumulative 6 bolts of 803138 landed, and 301086 consumed to 0). Paired with earthquake_instant. Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 92150,
+      "name": "Grove Training (Aftershock makes next Earthquake instant cast and consumes charge)",
+      "kind": "metric_delta",
+      "variant": "earthquake_instant",
+      "label_suffix": "earthquake_instant",
+      "quote": "All melee damage, or healing done, now has a $92150h% chance to grant you Aftershock for $301086d.",
+      "trigger_spell": 520745,
+      "gate_spell": 92150,
+      "forced_roll": 92150,
+      "setup_casts": [
+        706494
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 400,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Aftershock 301086 (ProcCharges 1) is absent without 92150 and consumed by the instant Earthquake cast with 92150"
+          }
+        ]
+      },
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 12000,
+      "void_on_cast_failure": true,
+      "observe_source": "Aftershock 301086 Effect[0] aura 108 SPELLMOD_CASTING_TIME -100% on mask [0x800, 0, 0x10000000] matching Earthquake 520745 (CastingTimeIndex 5 = 2000 ms, PowerType 1 Rage ManaCost 250; Spell.dbc). Setup cast Rylak's Bite 706494 with forced_roll 92150: control (92150 unlearned) reads 301086 == 0 and casting == 1 at 300 ms; after learning 92150, setup grants 301086, Earthquake casts instantly (casting == 0 at 300 ms), and 301086 is consumed to 0 (before any Earthquake periodic tick at >= 1000 ms). Paired with geode_barrage_instant. Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 303014,
+      "name": "Power Hammer (+25% Rage from melee damage while 2H War Maul is equipped)",
+      "kind": "metric_delta",
+      "variant": "rage_2h",
+      "label_suffix": "rage_2h",
+      "quote": "You now generate $s2% more Rage from damage dealt, increased by $303030s1% while a two-handed weapon is equipped.",
+      "trigger_spell": 303014,
+      "gate_spell": 303014,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "force_crit": "melee",
+      "player_attack_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras_present": [
+        {
+          "aura": 303030,
+          "source": "AscensionPrimalistPowerHammer.cpp:19-22 casts TwoHandedRage 303030 (+15% au=213) while INVTYPE_2HWEAPON 2533 War Maul is equipped"
+        }
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 380,
+      "expected": 855,
+      "expected_ratio": 2.25,
+      "tolerance": 0.06,
+      "wait_ms": 110000,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 10 (303014 Effect[1] aura 213 SPELL_AURA_MOD_RAGE_FROM_DAMAGE_DEALT BasePoints 9 + DieSides 1 = +10%) + $303030s1 = 15 (303030 Effect[0] aura 213 BasePoints 14 + DieSides 1 = +15%, applied on learn/equip by AscensionPrimalistPowerHammer.cpp:15-25 while INVTYPE_2HWEAPON 2533 War Maul is equipped in frozen Grovekeeper set) = +25% combined in Unit::RewardRage (Unit.cpp:17797). Wait_ms 110000 drains starting Rage out of combat before the before swings, combat holds Rage undecayed between phases; at player_attack_power 1000 (total AP 1126, 2H War Maul 84.53-119.41 speed 3.3s, 2 forced crits per phase), Unit::RewardRage yields before in [396, 414] raw Rage and after delta 1.25x in [495, 517] -> cumulative power in [891, 931] (< 1000 cap), cumulative ratio after/before = 1 + 1.25 = 2.25 +- 0.06 ([2.19, 2.31], strictly excluding 2.00 unmodified, 2.10 +10%-only, 2.15 +15%-only, and 2.50 doubled). Separating +10% standalone and proving non-2H negative control require a per-entry weapon_set tool extension (clauses left uncounted as tool gap). Reference search 2026-11-27: coa-history 303014/303030 0 events in 186 logs (passive); bindmysoul 31-84-4-3 and coabuildhub 303014 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (Grove persists 20 sec)",
+      "kind": "metric_delta",
+      "variant": "grove_duration",
+      "label_suffix": "grove_duration",
+      "quote": "Mark a location as your Grove for $505208d.",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "measure_actor": "ally",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "select_dummy": true,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 504824
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Hostile persistent area aura 504824 (DurationIndex 18 = 20000 ms) is also active on dummy inside Grove at 18800 ms"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 505208
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 18800,
+      "expire_ms": 500,
+      "expiry_wait_ms": 2200,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          18200,
+          19500
+        ],
+        "expired": [
+          20400,
+          21800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$505208d = 20000 ms (Spell.dbc 503721 Effect[0] triggers 504824 DurationIndex 18 = 20000 ms and Effect[1] triggers 505208 DurationIndex 18 = 20000 ms; AscensionPrimalistGrove.cpp:16-25 sets TargetB TARGET_UNIT_DEST_AREA_ALLY on 505208). Uncast control reads 0; real cast of 503721 keeps 505208 on grouped ally (and 504824 on dummy) at game_time [18200, 19500] ms and expires 505208 to 0 at [20400, 21800] ms, strictly excluding -10% (18000 ms) and +10% (22000 ms). Reference search 2026-11-27: coa-history 503721 39 casts, 505208 1160 applies / 2156 periodic heals, 504824 265 applies / 477 periodic dmg, 504825 345 applies across 5 logs; bindmysoul 31-87-1-8 and coabuildhub 503721 match (coabuildhub misparses DieSides 8 as ppl, server DBC ppl=0.0 governs); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (allies within Grove gain +30% movement speed)",
+      "kind": "metric_delta",
+      "variant": "ally_speed",
+      "label_suffix": "ally_speed",
+      "quote": "Allies within gain $505208s3% movement speed",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0.25,
+            "source": "Grouped ally stands inside the 15 yd Grove at caster spawn (0 yd)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 20,
+            "expected": 20,
+            "tolerance": 0.25,
+            "source": "Control ally2 stands at 20 yd, outside the 15 yd Grove (+ 1.5 yd combat reach = 16.5 yd)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "run_speed_rate",
+            "before_expected": 1.0,
+            "expected": 1.0,
+            "tolerance": 0.005,
+            "source": "Ally2 outside the Grove receives no movement speed increase"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally2": 20
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "expected_ratio": 1.3,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$505208s3 = 30 (Spell.dbc 505208 Effect[2] 27 PERSISTENT_AREA_AURA, aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 29 + DieSides 1 = +30%, EffectRadiusIndex 18 = 15 yd). Uncast control reads 1.0; after real cast of 503721, grouped ally inside Grove (0 yd, verified via distance_2d) reads run_speed_rate 1.30 +- 0.005 (ratio 1.30, excluding 1.00 and 1.60), while grouped ally2 at 20 yd (verified via distance_2d) remains 1.00. Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (allies healed for 404..411 + 25% AP per tick at reference AP)",
+      "kind": "metric_delta",
+      "variant": "ally_heal_base",
+      "label_suffix": "ally_heal_base",
+      "quote": "and are healed for ${$505208m1+$505208ppl1+$AP*.25} every $505208t1 sec,",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "control_wait": true,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 505208,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 periodic heal tick of 505208 on grouped ally inside wait_ms 5800 (tick 1 at 5000 ms, before tick 2 at 10000 ms)"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 505208,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 439,
+      "after_at_least": 434,
+      "after_at_most": 444,
+      "wait_ms": 5800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$505208m1+$505208ppl1+$AP*.25} at reference AP 126.0 (Spell.dbc 505208 Effect[0] aura 8 PERIODIC_HEAL, BasePoints 403 + DieSides 8 = 404..411, EffectRealPointsPerLevel 0.0 -> ppl1 = 0, Amplitude 5000 ms; rev_1789889518290347600.sql:5 spell_bonus_data 505208 ap_dot_bonus = 0.25): 404..411 + 126*0.25 = 435.5..442.5 -> [434, 444] per tick (excludes 0, 404 unscaled base if compared with AP arm, and doubled 878). Timed uncast control reads 0; 1 tick on injured grouped ally at wait_ms 5800. Paired with ally_heal_ap. Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (ally heal scales with +25% AP at +2000 AP)",
+      "kind": "metric_delta",
+      "variant": "ally_heal_ap",
+      "label_suffix": "ally_heal_ap",
+      "quote": "and are healed for ${$505208m1+$505208ppl1+$AP*.25} every $505208t1 sec,",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "player_attack_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "control_wait": true,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 505208,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 periodic heal tick of 505208 on grouped ally at wait_ms 5800"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 505208,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 939,
+      "after_at_least": 934,
+      "after_at_most": 944,
+      "wait_ms": 5800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm for Grove Guardian 505208 (ap_dot_bonus = 0.25 in rev_1789889518290347600.sql:5): with player_attack_power 2000 (total AP 2126.0), 404..411 + 2126*0.25 = 935.5..942.5 -> [934, 944] (strictly excludes unscaled 435..442 and 2x AP 1435..1442). Paired with ally_heal_base. Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (ally heal ticks every 5 sec)",
+      "kind": "metric_delta",
+      "variant": "ally_heal_period",
+      "label_suffix": "ally_heal_period",
+      "quote": "and are healed for ${$505208m1+$505208ppl1+$AP*.25} every $505208t1 sec,",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_heal",
+        "spell": 505208,
+        "target": "ally",
+        "since_spell": 503721
+      },
+      "before_expected": 5000,
+      "expected": 5000,
+      "tolerance": 250,
+      "wait_ms": 16500,
+      "expire_ms": 5000,
+      "void_on_cast_failure": true,
+      "observe_source": "$505208t1 = 5000 ms (Spell.dbc 505208 Effect[0] aura 8 PERIODIC_HEAL EffectAmplitude 5000 ms, DurationIndex 18 = 20000 ms). Waits 16500 ms (3 ticks at 5000, 10000, 15000 ms -> 2 intervals) and reads event_interval_median_ms of 505208 spell_heal events on grouped ally since 503721 cast: 5000 +- 250 ms (5% band strictly excludes 4500 and 5500 ms, +-10% on both sides; uncast control is ally_heal_base). Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (removes 1 poison effect per pulse)",
+      "kind": "periodic_dispel",
+      "variant": "dispel_poison",
+      "label_suffix": "dispel_poison",
+      "label_tag": "poison",
+      "quote": "removing 1 poison and disease effect.",
+      "debuffs": [
+        2818,
+        25810
+      ],
+      "period_ms": 5000,
+      "margin_ms": 300,
+      "power": 2000,
+      "observe_source": "503721 Effect[1] -> 505208 Effect[1] aura 23 PERIODIC_TRIGGER_SPELL (Amplitude 5000 ms) -> 505209 Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (DISPEL_POISON), BasePoints 0 + DieSides 1 = 1 per pulse (Spell.dbc). Fixtures: Deadly Poison 2818 and Mind-numbing Poison 25810 (both Dispel 4, DurationIndex 29 = 12000 ms > 10300 ms window). Control keeps both at 10300 ms; with 503721, 2 remain at 4700 ms, 1 at 5300 ms, and 0 at 10300 ms (margin 300 ms = 6% < 10%). Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (removes 1 disease effect per pulse)",
+      "kind": "periodic_dispel",
+      "variant": "dispel_disease",
+      "label_suffix": "dispel_disease",
+      "label_tag": "disease",
+      "quote": "removing 1 poison and disease effect.",
+      "debuffs": [
+        55095,
+        55078
+      ],
+      "period_ms": 5000,
+      "margin_ms": 300,
+      "power": 2000,
+      "observe_source": "503721 Effect[1] -> 505208 Effect[1] aura 23 PERIODIC_TRIGGER_SPELL (Amplitude 5000 ms) -> 505209 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (DISPEL_DISEASE), BasePoints 0 + DieSides 1 = 1 per pulse (Spell.dbc). Fixtures: Frost Fever 55095 and Blood Plague 55078 (both Dispel 3, DurationIndex 8 = 15000 ms > 10300 ms window). Control keeps both at 10300 ms; with 503721, 2 remain at 4700 ms, 1 at 5300 ms, and 0 at 10300 ms. Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (enemies within Grove are slowed by 30%)",
+      "kind": "metric_delta",
+      "variant": "enemy_slow",
+      "label_suffix": "enemy_slow",
+      "quote": "Enemies within are slowed by $504824s3%",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 5,
+            "dy": 0,
+            "before_expected": 1.14286,
+            "expected": 0.800002,
+            "tolerance": 0.005
+          },
+          {
+            "dx": 20,
+            "dy": 0,
+            "before_expected": 1.14286,
+            "expected": 1.14286,
+            "tolerance": 0.005
+          }
+        ]
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.800002,
+      "expected_ratio": 0.7,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$504824s3 = 30 (Spell.dbc 504824 Effect[2] 27 PERSISTENT_AREA_AURA, aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -31 + DieSides 1 = -30%, EffectRadiusIndex 18 = 15 yd). Dummy creature 36 base creature_template speed_run is 1.14286 (0.7 * 1.14286 = 0.800002): uncast control reads 1.14286; after real cast of 503721, dummy at 3 yd and placed area1 at (5, 0) inside the Grove read run_speed_rate 0.800002 +- 0.005 (ratio 0.70, excluding 1.00 and 0.40), while placed area2 at (20, 0) outside the 15 yd Grove remains 1.14286. Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (enemies take 504..511 + 45% AP Nature damage at reference AP)",
+      "kind": "metric_delta",
+      "variant": "enemy_dmg_base",
+      "label_suffix": "enemy_dmg_base",
+      "quote": "and take ${$504824m1+$504824ppl1+$AP*.45} Nature damage every $504824t2 sec",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504824,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 Nature periodic damage tick of 504824 on dummy inside wait_ms 5800"
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504824,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 480,
+      "after_at_least": 475,
+      "after_at_most": 484,
+      "wait_ms": 5800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$504824m1+$504824ppl1+$AP*.45} at reference AP 126.0 (Spell.dbc 504824 Effect[0] aura 3 PERIODIC_DAMAGE, SchoolMask 8 Nature [SMSG_PERIODICAURALOG omits schoolMask in CoAGameplayTest.cpp:1471-1487], BasePoints 503 + DieSides 8 = 504..511, EffectRealPointsPerLevel 0.0 -> ppl1 = 0, Amplitude 5000 ms; rev_1789889518290347600.sql:6 ap_dot_bonus = 0.45): raw 504..511 + 126*0.45 = 560.7..567.7; multiplied by Primalist class tuning aura 887019 (-15% PvE damage done, AscensionClassTuning.h:40 -> 0.85x) = 476.6..482.5 -> [475, 484] (823764 prevents Nature resist; excludes 0 and doubled 960). Uncast control reads 0; 1 tick at wait_ms 5800. Paired with enemy_dmg_ap. Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (enemy Nature damage scales with +45% AP at +2000 AP)",
+      "kind": "metric_delta",
+      "variant": "enemy_dmg_ap",
+      "label_suffix": "enemy_dmg_ap",
+      "quote": "and take ${$504824m1+$504824ppl1+$AP*.45} Nature damage every $504824t2 sec",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504824,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 Nature periodic damage tick of 504824 on dummy at wait_ms 5800"
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504824,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1245,
+      "after_at_least": 1240,
+      "after_at_most": 1249,
+      "wait_ms": 5800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm for Grove Guardian 504824 (ap_dot_bonus = 0.45 in rev_1789889518290347600.sql:6): with player_attack_power 2000 (total AP 2126.0), (504..511 + 2126*0.45) * 0.85 class tuning 887019 (AscensionClassTuning.h:40) = 1460.7..1467.7 * 0.85 = 1241.6..1247.5 -> [1240, 1249] (823764 no resist; strictly excludes base 476..482 and 2x AP 2006..2012). Paired with enemy_dmg_base. Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (enemy damage ticks every 5 sec)",
+      "kind": "metric_delta",
+      "variant": "enemy_dmg_period",
+      "label_suffix": "enemy_dmg_period",
+      "quote": "and take ${$504824m1+$504824ppl1+$AP*.45} Nature damage every $504824t2 sec",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 504824,
+        "target": "dummy",
+        "since_spell": 503721
+      },
+      "before_expected": 5000,
+      "expected": 5000,
+      "tolerance": 250,
+      "wait_ms": 16500,
+      "expire_ms": 5000,
+      "void_on_cast_failure": true,
+      "observe_source": "$504824t2 = 5000 ms (Spell.dbc 504824 Effect[0] & Effect[1] EffectAmplitude 5000 ms, DurationIndex 18 = 20000 ms). Waits 16500 ms (3 ticks at 5000, 10000, 15000 ms -> 2 intervals) and reads event_interval_median_ms of 504824 spell_damage events on dummy since 503721 cast: 5000 +- 250 ms (5% band strictly excludes 4500 and 5500 ms, +-10% on both sides; uncast control is enemy_dmg_base). Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 503721,
+      "name": "Grove Guardian (enemies within Grove are rooted for 2 sec)",
+      "kind": "metric_delta",
+      "variant": "enemy_root",
+      "label_suffix": "enemy_root",
+      "quote": "and are rooted for $504825d.",
+      "trigger_spell": 503721,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 504825
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Grove Guardian root aura 504825 is present on dummy at 6850 ms (1850 ms after tick 1 at 5000 ms)"
+          }
+        ]
+      },
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 6850,
+      "expire_ms": 500,
+      "expiry_wait_ms": 300,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          6820,
+          6950
+        ],
+        "expired": [
+          7050,
+          7180
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$504825d = 2000 ms (Spell.dbc 504824 Effect[1] PERIODIC_TRIGGER_SPELL Amplitude 5000 ms -> 504825 Effect[0] aura 26 SPELL_AURA_MOD_ROOT Mechanic 7, DurationIndex 39 = 2000 ms). Uncast control reads rooted == 0; after real cast of 503721, tick 1 applies 504825 at 5000 ms; dummy reads rooted == 1 (and aura 504825 == 1) at game_time [6820, 6950] ms (1820..1950 ms elapsed, strictly excluding -10% 1800 ms) and rooted == 0 at [7050, 7180] ms (2050..2180 ms elapsed, strictly excluding +10% 2200 ms, well before tick 2 at 10000 ms). Reference search 2026-11-27: see grove_duration."
+    },
+    {
+      "spell": 504222,
+      "name": "Ancient of War (duration 20 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Funnel nature's fury into yourself, transforming into an Ancient of War for $d.",
+      "trigger_spell": 504222,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 504222
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 18800,
+      "expire_ms": 500,
+      "expiry_wait_ms": 2200,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          18200,
+          19500
+        ],
+        "expired": [
+          20400,
+          21800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 20000 ms (Spell.dbc 504222 DurationIndex 18 = 20000 ms). Uncast control reads 0; real cast of 504222 holds aura 504222 at game_time [18200, 19500] ms and expires to 0 at [20400, 21800] ms, strictly excluding -10% (18000 ms) and +10% (22000 ms). Reference search 2026-11-27: coa-history 504222 67 casts / 2540 applies / 2540 removals across 9 logs; bindmysoul 31-84-2-9a and coabuildhub 504222 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504222,
+      "name": "Ancient of War (transforms caster into display 111212)",
+      "kind": "metric_delta",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Funnel nature's fury into yourself, transforming into an Ancient of War for $d.",
+      "trigger_spell": 504222,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "display_id",
+      "fields": {},
+      "before_expected": 49,
+      "expected": 111212,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 20500,
+      "after_expiry_expected": 49,
+      "void_on_cast_failure": true,
+      "observe_source": "504222 Effect[2] aura 56 SPELL_AURA_TRANSFORM MiscValue 346922 (creature 346922 'Ancient of War', CreatureDisplayID 111212 in rev_20261014_05_ancient_of_war_form_creature.sql:12; Spell.dbc). Uncast control reads Human male display_id 49; real cast of 504222 transforms display_id to 111212 and reverts to 49 on expiry (21000 ms). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 504222,
+      "name": "Ancient of War (Hammer of Life heal effectiveness +30%)",
+      "kind": "metric_delta",
+      "variant": "hammer_heal_boost",
+      "label_suffix": "hammer_heal_boost",
+      "quote": "While active, your Hammer of Life effectiveness is increased by $s2%",
+      "trigger_spell": 706494,
+      "learn": [
+        803973
+      ],
+      "setup_casts": [
+        504222
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 500,
+      "player_attack_power": 20000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806073,
+        "target": "ally"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 706494,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0.195,
+      "expected": 0.2535,
+      "expected_ratio": 1.3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 30 (Spell.dbc 504222 Effect[1] rewritten from ADD_FLAT_MODIFIER to ADD_PCT_MODIFIER at AscensionPrimalistAncientWar.cpp:24-26, MiscValue 3 SPELLMOD_EFFECT1, BasePoints 29 + DieSides 1 = +30%, ClassMask [0, 0x200000, 0] matching Hammer of Life 803973 Effect[0] BasePoints 19 + 1 = 20%; SpellAuraEffects.cpp:969-972 recalculates 803973 Effect[0] 20% -> 26%; AscensionPrimalistSecondary.cpp:197 casts 806073 heal for floor(damage * amount / 100)). Rylak's Bite 706494 at +20000 AP (33143 no crit, 823764 no resist) yields 806073 heal / 706494 damage >= 0.195 (~0.20, integer floor) before 504222 and ~0.26 after real cast of 504222 (ratio 1.30 +- 0.01, strictly excluding 1.00, 1.27, 1.33, and 1.60). Paired with hammer_dmg_boost. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 504222,
+      "name": "Ancient of War (Hammer of Life damage effectiveness +30%)",
+      "kind": "metric_delta",
+      "variant": "hammer_dmg_boost",
+      "label_suffix": "hammer_dmg_boost",
+      "quote": "While active, your Hammer of Life effectiveness is increased by $s2%",
+      "trigger_spell": 706494,
+      "learn": [
+        803973
+      ],
+      "setup_casts": [
+        504222
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 500,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807651,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 706494,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0.195,
+      "expected": 0.2535,
+      "expected_ratio": 1.3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion Hammer of Life damage 807651 arm for Ancient of War 504222 (+30% effectiveness on 803973 Effect[0], 20% -> 26%; AscensionPrimalistSecondary.cpp:197-204). Rylak's Bite 706494 at +20000 AP (33143 no crit, 823764 no resist; 807651 carries SPELL_ATTR3_IGNORE_CASTER_MODIFIERS so 887019 does not double-scale it) yields 807651 damage / 706494 damage >= 0.195 (~0.20, integer floor) before 504222 and ~0.26 after real cast of 504222 (ratio 1.30 +- 0.01, excluding 1.00 and 1.60). Paired with hammer_heal_boost. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 504222,
+      "name": "Ancient of War (nearby party members gain +20% melee crit chance)",
+      "kind": "metric_delta",
+      "variant": "party_melee_crit",
+      "label_suffix": "party_melee_crit",
+      "quote": "and nearby party members have their critical strike chance increased by $s1%.",
+      "trigger_spell": 504222,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 5,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0.25,
+            "source": "Party ally stands at 0 yd inside the 20 yd party area aura"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 25,
+            "expected": 25,
+            "tolerance": 0.25,
+            "source": "Far party ally2 stands at 25 yd, outside the 20 yd party area aura"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 504222
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Party ally2 at 25 yd (outside 20 yd radius) does not receive 504222"
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 504222
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "reach_source": "504222 Effect[0] is 35 SPELL_EFFECT_APPLY_AREA_AURA_PARTY (not RAID), verifying raid subgroup 2 ally5 stays 0",
+            "source": "Raid subgroup 2 ally5 does not receive party-only 504222"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally2": 25
+      },
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (Spell.dbc 504222 Effect[0] 35 SPELL_EFFECT_APPLY_AREA_AURA_PARTY, aura 290 SPELL_AURA_MOD_CRIT_PCT, MiscValue 127 all schools, BasePoints 19 + DieSides 1 = +20%, EffectRadiusIndex 9 = 20 yd). Uncast control reads baseline; real cast of 504222 raises party ally (0 yd) melee_crit_chance_refreshed by +20.0 +- 0.05 (excluding 0 and +40), while party ally2 at 25 yd (distance_2d verified) and raid subgroup 2 ally5 stay without aura 504222. Paired with party_spell_crit and party_crit_outsider. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 504222,
+      "name": "Ancient of War (nearby party members gain +20% spell crit chance)",
+      "kind": "metric_delta",
+      "variant": "party_spell_crit",
+      "label_suffix": "party_spell_crit",
+      "quote": "and nearby party members have their critical strike chance increased by $s1%.",
+      "trigger_spell": 504222,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell critical strike chance arm for Ancient of War 504222 Effect[0] (MiscValue 127 all schools, +20%): grouped party ally Nature spell_crit_chance (school 3) rises by +20.0 +- 0.05 (excluding 0 and +40). Paired with party_melee_crit and party_crit_outsider. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 504222,
+      "name": "Ancient of War (ungrouped outsider at 3 yd gains no crit chance)",
+      "kind": "metric_delta",
+      "variant": "party_crit_outsider",
+      "label_suffix": "party_crit_outsider",
+      "quote": "and nearby party members have their critical strike chance increased by $s1%.",
+      "trigger_spell": 504222,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": false
+      },
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ungrouped outsider control for Ancient of War 504222 Effect[0] (35 SPELL_EFFECT_APPLY_AREA_AURA_PARTY): same-faction ungrouped player at dy=3 yd receives 0 crit chance gain (tol 0.05). Paired with party_melee_crit and party_spell_crit. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 504222,
+      "name": "Ancient of War (movement speed reduced by 30% while transformed)",
+      "kind": "metric_delta",
+      "variant": "movement_slow",
+      "label_suffix": "movement_slow",
+      "quote": "While transformed, your movement speed is reduced by $504369s1%.",
+      "trigger_spell": 504222,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_auras_present": [
+        {
+          "aura": 504369,
+          "source": "aura_ascension_ancient_war::Apply (AscensionPrimalistAncientWar.cpp:36-40) casts Ancient Form slow 504369 (-30%)"
+        }
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.7,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 20500,
+      "after_expiry_expected": 1.0,
+      "void_on_cast_failure": true,
+      "observe_source": "$504369s1 = 30 (Spell.dbc 504369 Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -31 + DieSides 1 = -30%; applied/removed with 504222 Effect[2] transform by AscensionPrimalistAncientWar.cpp:36-53 + rev_1789953856262191400.sql). Uncast control reads 1.0; after real cast of 504222, 504369 is present and run_speed_rate reads 0.70 +- 0.005 (excluding 1.00 and 0.40), restoring to 1.00 on expiry. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 707560,
+      "name": "Druid Training (Geode Barrage heals all nearby allies for 10% of damage dealt)",
+      "kind": "metric_delta",
+      "variant": "heal_share",
+      "label_suffix": "heal_share",
+      "quote": "Your Geode Barrage now heals all allies within 20 yds equal to $s3% of the damage dealt.",
+      "trigger_spell": 502776,
+      "gate_spell": 707560,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "player_spell_power": 10000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 712433,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "3 Geode Barrage 803138 hits trigger 3 Mountain's Reverence 712433 heals on ally after learning 707560"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 712433,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "All allies within 20 yds (second grouped ally2 too) receive all 3 heals of 712433"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_total",
+            "count_metric": "spell_heal_count",
+            "fields": {
+              "spell": 712433,
+              "target": "ally2"
+            },
+            "source": "Mountain's Reverence 712433 heal total on ally2"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 803138,
+              "target": "dummy"
+            },
+            "source": "Geode Barrage 803138 damage total on dummy"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 2,
+            "denominator": 3,
+            "expected": 0.1,
+            "tolerance": 0.005,
+            "source": "Second ally2 also receives 10% of 803138 damage dealt (AscensionPrimalistDruidTraining.cpp:35-39)"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 712433,
+        "target": "ally"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 803138,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.005,
+      "wait_ms": 4200,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = 10 (Spell.dbc 707560 Effect[2] aura 354 BasePoints 9 + DieSides 1 = 10%, TriggerSpell 712433 Mountain's Reverence; rev_1789946748544727900.sql:7 spell_proc Mask0 4096 = 803138; AscensionPrimalistDruidTraining.cpp:32-40 casts 712433 with floor(damage * 10 / 100)). Casts Geode Barrage 502776 (2500 ms cast + 1000 ms channel = 3 bolts of 803138, wait_ms 4200, +10000 SP fixture so integer truncation < 0.0005, 823764 no resist, 33143 no crit): 0 heal before learning 707560; after real learn, both grouped ally and ally2 receive 3 heals of 712433 each equaling 0.10 +- 0.005 of 803138 damage (strictly excluding 0, 0.09, 0.11, and 0.20). Reference search 2026-11-27: coa-history 707560 0 events (passive), 712433 131620 SPELL_HEAL events across 16 logs; bindmysoul 31-84-6-7 and coabuildhub 707560 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707560,
+      "name": "Druid Training (Geode Barrage heal reaches allies within 20 yds and excludes beyond 20 yds)",
+      "kind": "metric_delta",
+      "variant": "radius_20yd",
+      "label_suffix": "radius_20yd",
+      "quote": "Your Geode Barrage now heals all allies within 20 yds equal to $s3% of the damage dealt.",
+      "trigger_spell": 502776,
+      "gate_spell": 707560,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 19,
+            "expected": 19,
+            "tolerance": 0.25,
+            "source": "Inside ally at 19 yd (inside 20.0 yd edge, strictly excluding -10% 18 yd)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 21,
+            "expected": 21,
+            "tolerance": 0.25,
+            "source": "Outside ally2 at 21 yd (past 20.0 yd edge, strictly excluding +10% 22 yd)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 712433,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Outside ally2 at 21 yd receives 0 heals of 712433"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 19,
+        "ally2": 21
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 712433,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 4200,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "712433 Effect[0] TargetA 22 TARGET_SRC_CASTER, TargetB 30 TARGET_UNIT_SRC_AREA_ALLY, EffectRadiusIndex 9 = 20.0 yd (Spell.dbc). Player-to-player TARGET_UNIT_SRC_AREA_ALLY adds no combat reach (Spell.cpp:9481-9483) and no leeway (Spell.cpp:1396-1405), so exact edge is 20.0 yd. Grouped ally at 19 yd (verified via distance_2d, dz 0) receives 3 heals of 712433 (0 before learn), while grouped ally2 at 21 yd (verified via distance_2d, dz 0) receives 0 heals (bracketing 20.0 yd strictly inside +-10% [18, 22] yd). Reference search 2026-11-27: see heal_share."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (15 yd radius brackets inside vs outside ally)",
+      "kind": "metric_delta",
+      "variant": "radius_15yd",
+      "label_suffix": "radius_15yd",
+      "quote": "Create a Sacred Grove in a $a2 yd radius around you for $800180d,",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "precondition": true,
+            "source": "Player combat reach 1.5 yd adds to DynamicObject 15.0 yd radius (effective edge 16.5 yd, G-29)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "precondition": true,
+            "source": "Player combat reach 1.5 yd on outside ally2 (effective edge 16.5 yd, G-29)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 15.5,
+            "expected": 15.5,
+            "tolerance": 0.25,
+            "source": "Inside ally stands at 15.5 yd (1.0 yd inside 16.5 yd edge, strictly above -10% 14.85 yd)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 17.5,
+            "expected": 17.5,
+            "tolerance": 0.25,
+            "source": "Outside ally2 stands at 17.5 yd (1.0 yd past 16.5 yd edge, strictly below +10% 18.15 yd)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 800186
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Ally2 at 17.5 yd (beyond 16.5 yd effective edge) does not receive Grove Blessing 800186"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 15.5,
+        "ally2": 17.5
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800186
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$a2 = 15 yd (Spell.dbc 800180 Effect[1] 27 PERSISTENT_AREA_AURA EffectRadiusIndex 18 = 15.0 yd; AscensionPrimalistSacredGrove.cpp:31-32 TargetB TARGET_DEST_DYNOBJ_ALLY; DynObjAura::FillTargetMap SpellAuras.cpp:3054 AnyFriendlyUnitInObjectRangeCheck uses WorldObject::IsWithinDistInMap adding target combat reach 1.5 yd, effective edge 16.5 yd per G-29). Uncast control reads 0; after real cast of 800180, ally at 15.5 yd receives 800186 (1) while ally2 at 17.5 yd receives 0 (positions and combat reaches verified, dz 0; brackets 16.5 yd strictly inside +-10% [14.85, 18.15] yd). Reference search 2026-11-27: coa-history 800180 77 casts / 597 heals / 817 applies, 800186 1365 applies, 800179 7114 energizes / 1241 heals across 19 logs; bindmysoul 31-84-4-5 and coabuildhub 800180 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (persists 16 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Create a Sacred Grove in a $a2 yd radius around you for $800180d,",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "ally",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 800186
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 15000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14600,
+          15500
+        ],
+        "expired": [
+          16400,
+          17400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$800180d = 16000 ms (Spell.dbc 800180 & 800186 DurationIndex 387 = 16000 ms; AscensionPrimalistSacredGrove.cpp:69-82 binds 800186 to 800180 duration). Uncast control reads 0; real cast of 800180 keeps 800186 on grouped ally at game_time [14600, 15500] ms and expires to 0 at [16400, 17400] ms, strictly excluding -10% (14400 ms) and +10% (17600 ms). Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (instant heal on raid subgroup 2 ally at reference AP)",
+      "kind": "metric_delta",
+      "variant": "instant_heal_base",
+      "label_suffix": "instant_heal_base",
+      "quote": "instantly healing all nearby party and raid members for ${$m1*$<scalingbp>+$AP*1}.",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 5,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "reach_source": "800180 Effect[0] is SPELL_EFFECT_HEAL TargetA 22 TARGET_SRC_CASTER TargetB 56 TARGET_UNIT_CASTER_AREA_RAID (RadiusIndex 18 = 15 yd, Spell.dbc), reaching raid subgroup 2 ally5",
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 800180,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Party ally receives 1 instant heal of 800180"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 800180,
+              "target": "ally5"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "reach_source": "800180 Effect[0] TargetB 56 TARGET_UNIT_CASTER_AREA_RAID reaches raid subgroup 2 ally5",
+            "source": "Raid subgroup 2 ally5 receives 1 instant heal of 800180"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 800180,
+        "target": "ally5"
+      },
+      "before_expected": 0,
+      "expected": 2152,
+      "after_at_least": 2102,
+      "after_at_most": 2201,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$m1*$<scalingbp>+$AP*1} at reference AP 126.0 (Spell.dbc 800180 Effect[0] 10 SPELL_EFFECT_HEAL, BasePoints 2001 + DieSides 100 = 2002..2101; AscensionScalingBaseData.h:192 {800180, 1} & AscensionScalingBase.cpp:15 scalingbp(60) = 0.9874309669 -> 1976.84..2074.59; rev_1789953855057652300.sql:11 spell_bonus_data ap_bonus = 1.0 -> +126.0 = 2102.84..2200.59 -> [2102, 2201]; 16255=-100 prevents crit). Uncast control reads 0; real cast of 800180 heals both party ally and raid subgroup 2 ally5 once inside [2102, 2201] (excludes 0 and doubled 4300+). Paired with instant_heal_ap and instant_heal_outsider. Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (instant heal scales with +100% AP at +2000 AP)",
+      "kind": "metric_delta",
+      "variant": "instant_heal_ap",
+      "label_suffix": "instant_heal_ap",
+      "quote": "instantly healing all nearby party and raid members for ${$m1*$<scalingbp>+$AP*1}.",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "player_attack_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 800180,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Grouped ally receives 1 instant heal of 800180"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 800180,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 4152,
+      "after_at_least": 4102,
+      "after_at_most": 4201,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm for Sacred Grove 800180 Effect[0] (ap_bonus = 1.0 in rev_1789953855057652300.sql:11): with player_attack_power 2000 (total AP 2126.0, 16255=-100 no crit), 1976.84..2074.59 + 2126 = 4102.84..4200.59 -> [4102, 4201] (strictly excludes base 2102..2201 and 2x AP 6102..6201). Paired with instant_heal_base and instant_heal_outsider. Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (ungrouped outsider at 3 yd receives no instant heal)",
+      "kind": "metric_delta",
+      "variant": "instant_heal_outsider",
+      "label_suffix": "instant_heal_outsider",
+      "quote": "instantly healing all nearby party and raid members for ${$m1*$<scalingbp>+$AP*1}.",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": false
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 800180,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ungrouped outsider control for Sacred Grove 800180 Effect[0] (TargetB 56 TARGET_UNIT_CASTER_AREA_RAID): same-faction ungrouped player at dy=3 yd receives 0 heals of 800180. Paired with instant_heal_base and instant_heal_ap. Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (allies in the grove receive +25% increased healing)",
+      "kind": "hit_ratio",
+      "variant": "healing_received",
+      "label_suffix": "healing_received",
+      "quote": "While active, up to $i allies in the grove receive $800186s3% increased healing,",
+      "expected": 1.25,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "observe_spell": 502808,
+      "learn": [
+        502808,
+        800180
+      ],
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "control": {},
+      "treatment": {
+        "casts": [
+          {
+            "spell": 800180,
+            "target": "caster",
+            "power": 2000
+          }
+        ]
+      },
+      "trials": 30,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 400,
+      "ally_distance": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "$800186s3 = 25 (Spell.dbc 800186 Effect[2] BasePoints 24 + DieSides 1 = +25%, rewritten from SPELL_AURA_MOD_HEALING_DONE_PERCENT to SPELL_AURA_MOD_HEALING_PCT healing received at AscensionPrimalistSacredGrove.cpp:40). Hand of the Earthmother 502808 heals on grouped ally at 5 yd (50% HP, +20000 SP precondition fixture) without vs with real cast of Sacred Grove 800180 measure ratio 1.25 (G-19 band +23% to +27%, strictly excluding 1.00 and 1.50). Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (allies regain 3% of missing health per 2 sec tick)",
+      "kind": "metric_delta",
+      "variant": "missing_health",
+      "label_suffix": "missing_health",
+      "quote": "and regain $800179s1% of their missing health,",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          10000,
+          1010000
+        ],
+        "control_wait": true,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 800179,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 Sacred Grove recovery tick 800179 on grouped ally inside wait_ms 2800 (tick 1 at 2000 ms, before tick 2 at 4000 ms)"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 800179,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 37418,
+      "after_at_least": 37350,
+      "after_at_most": 37500,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$800179s1 = 3 (Spell.dbc 800179 Effect[0] BasePoints 2 + DieSides 1 = 3%, rewritten to SPELL_EFFECT_HEAL CANT_CRIT with spell_ascension_sacred_grove_recovery::Amount computing floor((max - current) * 3 / 100) at AscensionPrimalistSacredGrove.cpp:46-52, 98-109). Ally starts at 10000 / 1010000 HP (1000000 missing); 800180 Effect[0] instant heal restores ~2152 (16255=-100 no crit), leaving ~997848 missing -> 3% base = ~29935; because 800179 lacks SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS, Sacred Grove's own 800186 Effect[2] SPELL_AURA_MOD_HEALING_PCT (+25% healing received) multiplies the heal in Unit::SpellHealingBonusTaken (Unit.cpp:11120; Vital Shield 504849 Q-b1-2 self-scaling precedent): floor(29935 * 1.25) = 37418 ([37350, 37500], strictly excluding 0, 29935 unboosted, and 74836 doubled). Timed uncast control reads 0. Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (recovery ticks every 2 sec)",
+      "kind": "metric_delta",
+      "variant": "recovery_period",
+      "label_suffix": "recovery_period",
+      "quote": "Rage, and mana every $800186t1 sec.",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_heal",
+        "spell": 800179,
+        "target": "ally",
+        "since_spell": 800180
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "tolerance": 100,
+      "wait_ms": 8800,
+      "expire_ms": 17000,
+      "void_on_cast_failure": true,
+      "observe_source": "$800186t1 = 2000 ms (Spell.dbc 800186 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL -> 800179, EffectAmplitude 2000 ms, DurationIndex 387 = 16000 ms). Waits 8800 ms (4 ticks at 2000, 4000, 6000, 8000 ms -> 3 intervals) and reads event_interval_median_ms of 800179 spell_heal events on grouped ally since 800180 cast: 2000 +- 100 ms (5% band strictly excludes 1800 and 2200 ms, +-10% on both sides; uncast control is missing_health). Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (allies regain 3% of missing Rage per 2 sec tick)",
+      "kind": "metric_delta",
+      "variant": "missing_rage",
+      "label_suffix": "missing_rage",
+      "quote": "Rage, and mana every $800186t1 sec.",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            1,
+            0
+          ]
+        ],
+        "control_wait": true,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 800179,
+              "power": 1,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 Rage energize tick of 800179 on grouped ally at wait_ms 2800"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 1
+            },
+            "before_expected": 0,
+            "expected": 30,
+            "tolerance": 0,
+            "source": "Grouped ally live Rage pool rises 0 -> 30 raw Rage (3% of 1000 missing raw Rage)"
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800179,
+        "power": 1,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800179 Effect[2] SPELL_EFFECT_ENERGIZE (rewritten from ENERGIZE_PCT at AscensionPrimalistSacredGrove.cpp:48-49), MiscValue 1 POWER_RAGE, BasePoints 2 + DieSides 1 = 3% of missing Rage (Amount at :98-109). Ally starts at 0 / 1000 raw Rage (disable_regeneration true): timed uncast control reads 0; after real cast of 800180 and 1 tick at 2000 ms (wait_ms 2800), spell_energize_total(800179, power=1, target=ally) reads exact 30 raw Rage and ally Rage pool rises 0 -> 30 (paired with missing_rage_half proving missing-resource scaling). Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (allies at half Rage regain 3% of missing Rage = 15 raw Rage)",
+      "kind": "metric_delta",
+      "variant": "missing_rage_half",
+      "label_suffix": "missing_rage_half",
+      "quote": "Rage, and mana every $800186t1 sec.",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            1,
+            500
+          ]
+        ],
+        "control_wait": true,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 1
+            },
+            "before_expected": 500,
+            "expected": 515,
+            "tolerance": 0,
+            "source": "Grouped ally at 500/1000 raw Rage gains 15 raw Rage (3% of 500 missing, not 30 of 1000 max)"
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800179,
+        "power": 1,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Missing-resource contrast arm for Sacred Grove 800179 Effect[2]: ally starts at 500 / 1000 raw Rage (500 missing), so 1 tick restores floor(500 * 3 / 100) = 15 raw Rage (strictly distinguishing missing Rage 15 from max Rage 30). Paired with missing_rage. Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (allies regain 3% of missing mana per 2 sec tick)",
+      "kind": "metric_delta",
+      "variant": "missing_mana",
+      "label_suffix": "missing_mana",
+      "quote": "Rage, and mana every $800186t1 sec.",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ],
+        "control_wait": true,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 800179,
+              "power": 0,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 Mana energize tick of 800179 on grouped ally at wait_ms 2800"
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800179,
+        "power": 0,
+        "target": "ally"
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.03,
+      "tolerance": 0.001,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800179 Effect[1] SPELL_EFFECT_ENERGIZE MiscValue 0 POWER_MANA BasePoints 2 + DieSides 1 = 3% of missing mana (AscensionPrimalistSacredGrove.cpp:48-49, 98-109). Identical level-60 Primalist ally starts at 0 mana (100% missing, disable_regeneration true): timed uncast control reads 0; after real cast of 800180 and 1 tick at 2000 ms (wait_ms 2800), spell_energize_total(800179, power=0, target=ally) / max_power(0) reads 0.03 +- 0.001 (excluding 0, 0.027, 0.033, and 0.06). Paired with missing_mana_half (1244/2489 -> 37, strictly distinguishing missing mana from max mana). Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (allies at half mana regain 3% of missing mana = 37 mana)",
+      "kind": "metric_delta",
+      "variant": "missing_mana_half",
+      "label_suffix": "missing_mana_half",
+      "quote": "Rage, and mana every $800186t1 sec.",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            1244
+          ]
+        ],
+        "control_wait": true,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "max_power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2489,
+            "expected": 2489,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Grouped level-60 Primalist ally max mana is 2489, so starting at 1244 leaves exact 1245 missing mana"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 800179,
+              "power": 0,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 Mana energize tick of 800179 on grouped ally at wait_ms 2800"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 1244,
+            "expected": 1281,
+            "tolerance": 0,
+            "source": "Grouped ally live mana pool rises 1244 -> 1281 (+37 = 3% of 1245 missing mana, strictly excluding +74 = 3% of 2489 max mana)"
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800179,
+        "power": 0,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 37,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Missing-resource contrast arm for Sacred Grove 800179 Effect[1] (AscensionPrimalistSacredGrove.cpp:48-49, 98-109, 115-116 rewrites ENERGIZE_PCT to ENERGIZE and computes floor((max - current) * 3 / 100)): grouped level-60 Primalist ally (max_power(0) == 2489 precondition verified) starts at 1244 mana (1245 missing, disable_regeneration true). Timed uncast control reads 0; after real cast of 800180 and 1 tick at 2000 ms (wait_ms 2800), spell_energize_total(800179, power=0, target=ally) reads exact 37 (tol 0) and ally live mana rises 1244 -> 1281 (strictly excluding 0, +-10% [33.3, 40.7], and stock 3% of max mana / 2x = 74; mirrors missing_rage_half and 706340 hawk_missing_mana). Paired with missing_mana. Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 803973,
+      "name": "Hammer of Life (melee ability heals up to 3 of 5 nearby allies)",
+      "kind": "metric_delta",
+      "variant": "heal_cap_ability",
+      "label_suffix": "heal_cap_ability",
+      "quote": "Your melee attacks and abilities now heal up to $806073i nearby allies",
+      "trigger_spell": 706494,
+      "gate_spell": 803973,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 500,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806073
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$806073i = 3 (Spell.dbc 806073 MaxAffectedTargets 3, TargetA 22 TARGET_SRC_CASTER, TargetB 30 TARGET_UNIT_SRC_AREA_ALLY, RadiusIndex 13 = 10 yd; 803973 Effect[0] aura 354 -> 806073 via aura_ascension_hammer_of_life at AscensionPrimalistSecondary.cpp:180-205 + rev_20260916_72 & rev_20261027_65). Caster + 4 grouped injured allies stand inside 10 yd (5 candidates, headroom 2 past cap 3): Rylak's Bite 706494 triggers 0 heals of 806073 before learn and exact 3 heals across all friendly targets after real learn (excluding 0, 1, 2, 4, 5). Paired with heal_cap_auto. Reference search 2026-11-27: coa-history 803973 0 events (passive), 806073 49384 SPELL_HEAL across 30 logs, 807651 30730 SPELL_DAMAGE across 30 logs; bindmysoul 31-84-4-0 and coabuildhub 803973 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803973,
+      "name": "Hammer of Life (melee auto-attack heals up to 3 of 5 nearby allies per swing)",
+      "kind": "metric_delta",
+      "variant": "heal_cap_auto",
+      "label_suffix": "heal_cap_auto",
+      "quote": "Your melee attacks and abilities now heal up to $806073i nearby allies",
+      "trigger_spell": 803973,
+      "gate_spell": 803973,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806073
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_count",
+        "fields": {
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Melee auto-attack arm for Hammer of Life 803973 (spell_proc ProcFlags 20 = DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS, rev_20260916_72): with caster + 4 grouped allies (5 candidates inside 10 yd), auto-attack swings trigger 0 heals per swing before learn and exact 3 heals of 806073 per landed swing after real learn. Paired with heal_cap_ability. Reference search 2026-11-27: see heal_cap_ability."
+    },
+    {
+      "spell": 803973,
+      "name": "Hammer of Life (damages up to 3 of 5 nearby enemies)",
+      "kind": "metric_delta",
+      "variant": "dmg_cap_enemies",
+      "label_suffix": "dmg_cap_enemies",
+      "quote": "and damage up to $807651i nearby enemies equal to $s1% of the damage dealt.",
+      "trigger_spell": 706494,
+      "gate_spell": 803973,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 500,
+      "area_dummies": [
+        4.0,
+        4.5,
+        5.0,
+        5.5
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807651,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$807651i = 3 (Spell.dbc 807651 MaxAffectedTargets 3, TargetA 22 TARGET_SRC_CASTER, TargetB 15 TARGET_UNIT_SRC_AREA_ENEMY, RadiusIndex 13 = 10 yd; cast by AscensionPrimalistSecondary.cpp:203-204). 5 enemies stand inside 10 yd (primary dummy at 3 yd + 4 area_dummies at 4.0..5.5 yd, headroom 2 past cap 3, 823764 no resist): single-target Rylak's Bite 706494 triggers 0 hits of 807651 before learn and exact 3 hits summed across the 5 enemies via area_sum after real learn. Reference search 2026-11-27: see heal_cap_ability."
+    },
+    {
+      "spell": 803973,
+      "name": "Hammer of Life (heals nearby ally for 20% of melee damage dealt)",
+      "kind": "metric_delta",
+      "variant": "heal_share_20",
+      "label_suffix": "heal_share_20",
+      "quote": "and damage up to $807651i nearby enemies equal to $s1% of the damage dealt.",
+      "trigger_spell": 706494,
+      "gate_spell": 803973,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 500,
+      "player_attack_power": 20000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806073,
+        "target": "ally"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 706494,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (Spell.dbc 803973 Effect[0] aura 354 BasePoints 19 + DieSides 1 = 20%; AscensionPrimalistSecondary.cpp:197-202 copies floor(damage * 20 / 100) into 806073 heal, which carries CANT_CRIT and IGNORE_CASTER_MODIFIERS). Rylak's Bite 706494 at +20000 AP (33143 no crit, 823764 no resist): ratio 806073 heal / 706494 damage reads 0 before learn and 0.20 +- 0.005 after real learn (strictly excluding 0, 0.18, 0.22, and 0.40). Paired with dmg_share_20. Reference search 2026-11-27: see heal_cap_ability."
+    },
+    {
+      "spell": 803973,
+      "name": "Hammer of Life (damages nearby enemy for 20% of melee damage dealt)",
+      "kind": "metric_delta",
+      "variant": "dmg_share_20",
+      "label_suffix": "dmg_share_20",
+      "quote": "and damage up to $807651i nearby enemies equal to $s1% of the damage dealt.",
+      "trigger_spell": 706494,
+      "gate_spell": 803973,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 500,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807651,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 706494,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (AscensionPrimalistSecondary.cpp:197-216 uses Effect[0]'s 20% for both 806073 heal and 807651 damage and suppresses Effect[2]'s 30% default proc; 807651 carries CANT_CRIT and IGNORE_CASTER_MODIFIERS, skipping 887019 double-scaling). Rylak's Bite 706494 at +20000 AP (33143 no crit, 823764 no resist): ratio 807651 damage / 706494 damage reads 0 before learn and 0.20 +- 0.005 after real learn (strictly excluding 0, 0.18, 0.22, 0.30, and 0.40). Paired with heal_share_20. Reference search 2026-11-27: see heal_cap_ability."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (duration 20 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Funnel nature's energies into yourself, transforming into an Ancient of Lore for $d.",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805105
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 18800,
+      "expire_ms": 500,
+      "expiry_wait_ms": 2200,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          18200,
+          19500
+        ],
+        "expired": [
+          20400,
+          21800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 20000 ms (Spell.dbc 805105 DurationIndex 18 = 20000 ms). Uncast control reads 0; real cast of 805105 holds aura 805105 at game_time [18200, 19500] ms and expires to 0 at [20400, 21800] ms, strictly excluding -10% (18000 ms) and +10% (22000 ms). Reference search 2026-11-27: coa-history 805105 0 events in 186 logs (positive control 504222 Ancient of War 67 casts / 2540 applies); bindmysoul 31-84-2-9b and coabuildhub 805105 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (transforms caster into display 111213)",
+      "kind": "metric_delta",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Funnel nature's energies into yourself, transforming into an Ancient of Lore for $d.",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "display_id",
+      "fields": {},
+      "before_expected": 49,
+      "expected": 111213,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 20500,
+      "after_expiry_expected": 49,
+      "void_on_cast_failure": true,
+      "observe_source": "805105 Effect[2] aura 56 SPELL_AURA_TRANSFORM MiscValue 346852 (creature 346852 'Ancient of Lore', CreatureDisplayID 111213 in rev_1789379311228000700.sql:223; Spell.dbc). Uncast control reads Human male display_id 49; real cast of 805105 transforms display_id to 111213 and reverts to 49 on expiry (21000 ms). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (+20% Strength)",
+      "kind": "metric_delta",
+      "variant": "stat_str",
+      "label_suffix": "stat_str",
+      "quote": "While active, your stats are increased by $s2%",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 73.0,
+      "expected": 87.6,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 20 (Spell.dbc 805105 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 all stats, BasePoints 19 + DieSides 1 = +20%). Uncast control reads stat_exact stat 0 (Strength) = 73.0; real cast of 805105 raises it to 87.6 (ratio 1.20 +- 0.005, strictly excluding 1.00, 1.18, 1.22, and 1.40). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (+20% Agility)",
+      "kind": "metric_delta",
+      "variant": "stat_agi",
+      "label_suffix": "stat_agi",
+      "quote": "While active, your stats are increased by $s2%",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 57.0,
+      "expected": 68.4,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 20 (Spell.dbc 805105 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 all stats, BasePoints 19 + DieSides 1 = +20%). Uncast control reads stat_exact stat 1 (Agility) = 57.0; real cast of 805105 raises it to 68.4 (ratio 1.20 +- 0.005, strictly excluding 1.00, 1.18, 1.22, and 1.40). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (+20% Stamina)",
+      "kind": "metric_delta",
+      "variant": "stat_sta",
+      "label_suffix": "stat_sta",
+      "quote": "While active, your stats are increased by $s2%",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75.0,
+      "expected": 90.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 20 (Spell.dbc 805105 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 all stats, BasePoints 19 + DieSides 1 = +20%). Uncast control reads stat_exact stat 2 (Stamina) = 75.0; real cast of 805105 raises it to 90 (ratio 1.20 +- 0.005, strictly excluding 1.00, 1.18, 1.22, and 1.40). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (+20% Intellect)",
+      "kind": "metric_delta",
+      "variant": "stat_int",
+      "label_suffix": "stat_int",
+      "quote": "While active, your stats are increased by $s2%",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 100.0,
+      "expected": 120.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 20 (Spell.dbc 805105 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 all stats, BasePoints 19 + DieSides 1 = +20%). Uncast control reads stat_exact stat 3 (Intellect) = 100.0; real cast of 805105 raises it to 120 (ratio 1.20 +- 0.005, strictly excluding 1.00, 1.18, 1.22, and 1.40). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (+20% Spirit)",
+      "kind": "metric_delta",
+      "variant": "stat_spi",
+      "label_suffix": "stat_spi",
+      "quote": "While active, your stats are increased by $s2%",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 108.14,
+      "expected": 129.78,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 20 (Spell.dbc 805105 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 all stats, BasePoints 19 + DieSides 1 = +20%). Uncast control reads stat_exact stat 4 (Spirit) = 108.15 (Human Primalist +3% The Human Spirit, float32 108.149994; before floor 108.14); real cast of 805105 raises it to 129.78 (ratio 1.20 +- 0.005, strictly excluding 1.00, 1.18, 1.22, and 1.40). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (nearby party members have costs reduced by 30%)",
+      "kind": "metric_delta",
+      "variant": "party_cost",
+      "label_suffix": "party_cost",
+      "quote": "and nearby party members have their costs reduced by $s1%.",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 5,
+        "ally_power": [
+          [
+            1,
+            1000
+          ]
+        ],
+        "ally_attacks": [
+          {
+            "spell": 572878,
+            "power": 0,
+            "source": "Seismic Wave 572878 (instant, PowerType 1 Rage flat 400 raw Rage, EquippedItemClass -1, SchoolMask 8) spends 400 Rage before 805105 and 280 Rage after (-30%)"
+          }
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0.25,
+            "source": "Party ally stands at 0 yd inside the 20 yd party area aura"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 25,
+            "expected": 25,
+            "tolerance": 0.25,
+            "source": "Far party ally2 stands at 25 yd, outside the 20 yd party area aura"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805105
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Far party ally2 at 25 yd does not receive 805105"
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805105
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "reach_source": "805105 Effect[0] is 35 SPELL_EFFECT_APPLY_AREA_AURA_PARTY (not RAID), verifying raid subgroup 2 ally5 stays 0",
+            "source": "Raid subgroup 2 ally5 does not receive party-only 805105"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally2": 25
+      },
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 600,
+      "expected": 720,
+      "expected_gain": 120,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 30 (Spell.dbc 805105 Effect[0] 35 SPELL_EFFECT_APPLY_AREA_AURA_PARTY, aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 all schools, BasePoints -31 + DieSides 1 = -30%, EffectRadiusIndex 9 = 20 yd). Party ally starts each phase at 1000 raw Rage (disable_regeneration true) and casts Seismic Wave 572878 (flat 400 raw Rage, instant, no weapon needed): uncast control ends at 600 Rage (400 spent); after real cast of 805105, ally ends at 720 Rage (280 spent, exact gain +120 = 30% of 400, excluding 0 and +240), while far party ally2 at 25 yd and raid subgroup 2 ally5 receive no 805105. Paired with party_cost_outsider. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (ungrouped outsider at 3 yd receives no cost aura)",
+      "kind": "metric_delta",
+      "variant": "party_cost_outsider",
+      "label_suffix": "party_cost_outsider",
+      "quote": "and nearby party members have their costs reduced by $s1%.",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "grouped_ally": {
+        "dy": 3,
+        "grouped": false
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805105
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ungrouped outsider control for Ancient of Lore 805105 Effect[0] (35 SPELL_EFFECT_APPLY_AREA_AURA_PARTY): same-faction ungrouped player at dy=3 yd receives 0 aura 805105. Paired with party_cost. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 805105,
+      "name": "Ancient of Lore (movement speed reduced by 30% while transformed)",
+      "kind": "metric_delta",
+      "variant": "movement_slow",
+      "label_suffix": "movement_slow",
+      "quote": "While transformed, your movement speed is reduced by $504369s1%.",
+      "trigger_spell": 805105,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_auras_present": [
+        {
+          "aura": 504369,
+          "source": "primalist_secondary_auras::OnAuraApply (AscensionPrimalistSecondary.cpp:41-48) adds 504369 (-30%) with 805105"
+        }
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.7,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 20500,
+      "after_expiry_expected": 1.0,
+      "void_on_cast_failure": true,
+      "observe_source": "$504369s1 = 30 (Spell.dbc 504369 Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED -30%; added/removed with 805105 by primalist_secondary_auras in AscensionPrimalistSecondary.cpp:41-59). Uncast control reads 1.0; after real cast of 805105, 504369 is present and run_speed_rate reads 0.70 +- 0.005 (excluding 1.00 and 0.40), restoring to 1.00 on expiry. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 807466,
+      "name": "Nature's Blessing (Seismic Wave heals allies for +20% of healing done per tick)",
+      "kind": "metric_delta",
+      "variant": "hot_share",
+      "label_suffix": "hot_share",
+      "quote": "Healing allies with Seismic Wave now heals them for an additional $s1% of the healing done every 3 sec for 9 sec.",
+      "trigger_spell": 572878,
+      "gate_spell": 807466,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 400,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 807561,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 tick of Nature's Blessing HoT 807561 on grouped ally at wait_ms 3600 (tick 1 at 3000 ms, before tick 2 at 6000 ms)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 572878,
+              "target": "ally"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "1 Seismic Wave 572878 heal lands on grouped ally per phase"
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807561,
+        "target": "ally"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 572878,
+          "target": "ally"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "tolerance": 0.005,
+      "wait_ms": 3600,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 20 (Spell.dbc 807466 Effect[0] aura 354 BasePoints 19 + DieSides 1 = 20%, TriggerSpell 807561; rev_1789881158805432000.sql:5-14 spell_proc Mask1 256 Seismic Wave + spell_bonus_data 807561 all 0; aura_ascension_natures_blessing at AscensionPrimalistSecondary.cpp:138-178 casts 807561 with floor(heal * 20 / 100) per 3s tick). Seismic Wave 572878 heal on injured grouped ally produces 0 HoT before learning 807466 and 0.20 +- 0.005 per tick after real learn (wait_ms 3600 = 1 tick, strictly excluding 0, 0.18, 0.22, and 0.40). Reference search 2026-11-27: coa-history 807466 0 events (passive), 807561 29082 SPELL_PERIODIC_HEAL / 4333 applies / 7627 refreshes across 18-19 logs; bindmysoul 31-84-0-7a and coabuildhub 807466 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807466,
+      "name": "Nature's Blessing (HoT ticks every 3 sec)",
+      "kind": "metric_delta",
+      "variant": "hot_period",
+      "label_suffix": "hot_period",
+      "quote": "Healing allies with Seismic Wave now heals them for an additional $s1% of the healing done every 3 sec for 9 sec.",
+      "trigger_spell": 572878,
+      "gate_spell": 807466,
+      "gate_timing": "start",
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 400,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_heal",
+        "spell": 807561,
+        "target": "ally",
+        "since_spell": 572878
+      },
+      "before_expected": 3000,
+      "expected": 3000,
+      "tolerance": 150,
+      "wait_ms": 9800,
+      "expire_ms": 10000,
+      "void_on_cast_failure": true,
+      "observe_source": "807561 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL EffectAmplitude 3000 ms, DurationIndex 105 = 9000 ms (Spell.dbc). Waits 9800 ms (3 ticks at 3000, 6000, 9000 ms -> 2 intervals) and reads event_interval_median_ms of 807561 spell_heal events on grouped ally since 572878 cast: 3000 +- 150 ms (5% band strictly excludes 2700 and 3300 ms, +-10% on both sides; unlearned control is hot_share). Reference search 2026-11-27: see hot_share."
+    },
+    {
+      "spell": 807466,
+      "name": "Nature's Blessing (HoT lasts 9 sec)",
+      "kind": "metric_delta",
+      "variant": "hot_duration",
+      "label_suffix": "hot_duration",
+      "quote": "Healing allies with Seismic Wave now heals them for an additional $s1% of the healing done every 3 sec for 9 sec.",
+      "trigger_spell": 572878,
+      "gate_spell": 807466,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_power": 400,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          100000
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807561
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8400,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1200,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8200,
+          8800
+        ],
+        "expired": [
+          9200,
+          9800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807561 DurationIndex 105 = 9000 ms (Spell.dbc). Uncast control reads 0 (unlearned control is hot_share); after Seismic Wave 572878 heal on grouped ally with 807466 learned, 807561 is present at game_time [8200, 8800] ms and expires to 0 at [9200, 9800] ms, strictly excluding -10% (8100 ms) and +10% (9900 ms). Reference search 2026-11-27: see hot_share."
+    },
+    {
+      "spell": 807467,
+      "name": "Neptulon's Wrath (aura 537250 lasts 15 sec on grouped ally)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Emanate an aura for $537250d,",
+      "expected_ms": 15000,
+      "applied_aura": 537250,
+      "target": "ally",
+      "cast_spell": 807467,
+      "cast_target": "ally",
+      "observe_source": "$537250d = 15000 ms (Spell.dbc 807467 Effect[0] triggers 537250 DurationIndex 8 = 15000 ms on raid, TargetB 56 TARGET_UNIT_CASTER_AREA_RAID RadiusIndex 12 = 100 yd). Exact Bloodmage 680679 precedent: real cast of 807467 with grouped ally reads 537250 absent before cast, present after, and expiry pair brackets 15000 ms. Reference search 2026-11-27: coa-history 807467 140 casts across 15 logs, 537252 20262 SPELL_DAMAGE across 14 logs; bindmysoul 31-84-10-8a and coabuildhub 807467 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 807467,
+      "name": "Neptulon's Wrath (caster deals 35% AP Froststorm damage at reference AP)",
+      "kind": "metric_delta",
+      "variant": "froststorm_base",
+      "label_suffix": "froststorm_base",
+      "quote": "causing allied players to deal ${$AP*0.35} additional damage as Froststorm Damage when they deal direct damage.",
+      "trigger_spell": 804433,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        807467
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 537252,
+        "target": "dummy",
+        "school_mask": 24
+      },
+      "before_expected": 0,
+      "expected": 37,
+      "after_at_least": 36,
+      "after_at_most": 38,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$AP*0.35} at reference AP 126.0 (AscensionPrimalistNeptulonWrath.cpp:29-36 adds AP*0.35 = 44.1 -> 44 to 807467 Effect[0] TRIGGER_SPELL_WITH_VALUE 537250; rev_1789953853862044800.sql:7-16 spell_proc 537250 + spell_bonus_data 537252 all 0; 537252 SchoolMask 24 = Nature|Frost Froststorm). Multiplied by Primalist class tuning aura 887019 (-15% PvE damage done, AscensionClassTuning.h:40 -> 0.85x): floor(44 * 0.85) = 37 ([36, 38], 823764 no resist, 33143 no crit; excludes 0 and doubled 74). Direct hit Seismic Spike 804433 triggers 0 before 807467 and 37 Froststorm damage after real cast of 807467. Paired with froststorm_ap, ally_froststorm_damage, and periodic_no_proc. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 807467,
+      "name": "Neptulon's Wrath (Froststorm damage scales with 35% AP at +2000 AP)",
+      "kind": "metric_delta",
+      "variant": "froststorm_ap",
+      "label_suffix": "froststorm_ap",
+      "quote": "causing allied players to deal ${$AP*0.35} additional damage as Froststorm Damage when they deal direct damage.",
+      "trigger_spell": 804433,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        807467
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "cast_power": 2000,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 537252,
+        "target": "dummy",
+        "school_mask": 24
+      },
+      "before_expected": 0,
+      "expected": 632,
+      "after_at_least": 625,
+      "after_at_most": 640,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm for Neptulon's Wrath 537252: at player_attack_power 2000 (total AP 2126.0), floor(2126 * 0.35) = 744; multiplied by Primalist class tuning aura 887019 (-15% PvE damage done, AscensionClassTuning.h:40 -> 0.85x) = 632.4 -> 632 ([625, 640], 823764 no resist, 33143 no crit; strictly excludes base 37 and 2x AP 1264). Paired with froststorm_base and ally_froststorm_damage. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 807467,
+      "name": "Neptulon's Wrath (grouped ally deals snapshotted 35% caster AP on direct hit)",
+      "kind": "metric_delta",
+      "variant": "ally_froststorm_damage",
+      "label_suffix": "ally_froststorm_damage",
+      "quote": "causing allied players to deal ${$AP*0.35} additional damage as Froststorm Damage when they deal direct damage.",
+      "trigger_spell": 807467,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "select_dummy": true,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            823764,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "ally_attacks": [
+          {
+            "spell": 66903,
+            "power": 0,
+            "source": "Hammer of the Righteous 66903 (flat 16000 Holy direct hit, 0 cost; 13600 after ally Primalist 887019 -15%) triggers Neptulon's Wrath 537250 -> 537252 on grouped ally"
+          }
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 537250,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms grouped ally receives Neptulon's Wrath aura 537250 from caster in treatment only"
+          }
+        ]
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 49986400,
+      "expected": 49972168,
+      "tolerance": 30,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Grouped ally arm for Neptulon's Wrath 807467 at caster AP 2126.0 (exact Bloodmage 680679 precedent): Primalist caster and ally both carry 887019 (-15% PvE damage done, AscensionClassTuning.h:40) and 823764 (no resist on caster's triggered aura proc 537252 via SpellAuraEffects.cpp:7288 or on ally); 33143 on dummy prevents crits. Ally casts flat 16000 direct hit 66903 in both phases: before 807467 dummy health drops by 16000*0.85 = 13600 to 49986400; after real cast of 807467 (ally holds 537250), ally direct hit drops dummy health by 13600 + floor(floor(2126*0.35)*0.85) = 13600 + 632 = 14232 to 49972168 (+-30, strictly excluding 49972800 [0 extra] and 49971536 [2x]). Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 807467,
+      "name": "Neptulon's Wrath (periodic damage does not trigger additional Froststorm damage)",
+      "kind": "metric_delta",
+      "variant": "periodic_no_proc",
+      "label_suffix": "periodic_no_proc",
+      "quote": "causing allied players to deal ${$AP*0.35} additional damage as Froststorm Damage when they deal direct damage.",
+      "trigger_spell": 803981,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        807467
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803981,
+              "target": "dummy"
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Seismic Crash 803981 (AttributesEx5 0x200 START_PERIODIC_AT_APPLY, 500 ms amplitude over 1000 ms) lands 3 periodic ticks per phase (0, 500, 1000 ms)"
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 537252,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Direct-damage-only control for Neptulon's Wrath 537250 (aura_ascension_neptulon_wrath::Check at AscensionPrimalistNeptulonWrath.cpp:70 rejects PROC_FLAG_DONE_PERIODIC). Seismic Crash 803981 (pure PERIODIC_DAMAGE aura 3, AttributesEx5 0x200 START_PERIODIC_AT_APPLY, 3 ticks at 0/500/1000 ms verified by companion arm) triggers 0 hits of 537252 both before and after real cast of 807467. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 807467,
+      "name": "Neptulon's Wrath (Exhaustion 573255 lasts 60 sec on grouped ally)",
+      "kind": "cast_applies_aura",
+      "variant": "exhaustion_duration",
+      "label_suffix": "exhaustion_duration",
+      "quote": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
+      "expected_ms": 60000,
+      "applied_aura": 573255,
+      "target": "ally",
+      "cast_spell": 807467,
+      "cast_target": "ally",
+      "observe_source": "$573255d = 60000 ms (Spell.dbc 573255 Exhaustion DurationIndex 3 = 60000 ms, triggered by 537250 Effect[1]). Exact Bloodmage 680679 precedent: real cast of 807467 with grouped ally reads 573255 absent before cast, present after, and expiry pair brackets 60000 ms. Reference search 2026-11-27: see duration."
+    },
+    {
+      "spell": 807467,
+      "name": "Neptulon's Wrath (Exhaustion prevents re-applying Neptulon's Wrath)",
+      "kind": "metric_delta",
+      "variant": "exhaustion_blocks",
+      "label_suffix": "exhaustion_blocks",
+      "quote": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
+      "trigger_spell": 807467,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": true,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 573255
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exhaustion 573255 applied by first real cast of 807467 remains active at 16500 ms"
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 537250
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 16000,
+      "observe_source": "807467 DBC ExcludeCasterAuraSpell = 573255 aborts cast 2 in Spell::CheckCast (Spell.cpp:5951-5952) with SPELL_FAILED_CASTER_AURASTATE (22) while Exhaustion 573255 is active on the caster (matching Bloodmage 680679 precedent; ally-side filtering via spell_ascension_neptulon_wrath::Select at AscensionPrimalistNeptulonWrath.cpp:43-50 and 537250->ExcludeTargetAuraSpell = 573255 at :85-86 is not reached on a same-caster recast). Before casts 807467 (ally gets 537250 and 573255); after expire_ms 16000, 537250 (15s) expires naturally while 573255 (60s) stays 1; recast attempt in after phase leaves 537250 == 0 while 573255 stays 1 (zero set_aura fixtures). Reference search 2026-11-27: see duration."
     }
   ],
   "player_observations": [],
