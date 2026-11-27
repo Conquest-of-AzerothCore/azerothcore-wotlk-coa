@@ -231,7 +231,38 @@
       "tooltip_words": "Wild Strike"
     }
   ],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 560341,
+      "name": "Rapid Strikes (melee auto attacks)",
+      "tooltip": "Melee and ranged auto attacks now have a $h% chance to strike an additional time for $s1% of the damage dealt.\r\n\r\nCan only occur once per sec.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "attack"
+      },
+      "trial_hand": "both",
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "trigger_text": "Melee and ranged auto attacks",
+      "event_metric": "spell_damage_count",
+      "proc_spell": 560342,
+      "events_per_proc": 1,
+      "proc_spell_source": "560341 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, EffectTriggerSpell 560342 (Rapid Strike, school damage, DmgClass 2); Spell.dbc.",
+      "handler": "None found: the core acts on aura 354 only for 277785, 280375, 277082, 280220, 280225, 280365, 281050, 289261 and 707615 (SpellAuraEffects.cpp:1316-1319) and no CoA code names 560341 or 560342 (aura354.json marks it stock, candidate_defect true; triage 'Rapid Strikes'). The entry measures whether the passive ever fires: 25% of the main-hand and off-hand auto attacks of the reference dual-dagger set.",
+      "dbc": {
+        "560341": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560341": {}
+      }
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
@@ -6073,6 +6104,751 @@
       "critical": false,
       "trials": 40,
       "expected_source": "Elusive Character 705046 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), BasePoints 9 + 1 = 10% ($705046s1): the damage of a hit made after leaving Elude is x1.10. Each trial sets Elude on the caster (both arms) and casts Quick Shot 572732 at the dummy 10 yd away, which ends Elude as it starts; the treatment arm also holds the dummy aura 560340 the class script checks (AscensionClassMechanics.cpp:470, as the Advantage stack of other entries is set), so 705046 is applied before the hit. Non-critical hits; the armor and the class aura 887009 cancel alike. Ratio 1.10 (+10%, band 2 points)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 705071,
+      "name": "Plumes of War (a critical Falconstrike adds a damage stack)",
+      "variant": "crit_stack",
+      "label_suffix": "crit_stack",
+      "quote": "critical strikes with Falconstrike now increase the damage of subsequent Falconstrikes by $705078s1% for $705078d,",
+      "trigger_spell": 806443,
+      "gate_spell": 705071,
+      "learn": [
+        573060
+      ],
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          573338,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705078
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "705071 Effect[2] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Plumes of War 705078 (Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 4 + 1 = +5% ($705078s1), StackAmount 5, DurationIndex 8 = 15000 ms); one Falconstrike 806443 (talent 573060 learned in both phases, ready aura 573338 set) is cast at the dummy under a forced melee crit rating: 705078 reads 0 stacks before the learn of 705071 (control) and 1 after."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 705071,
+      "name": "Plumes of War (the damage stack caps at 5)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $705078u times.",
+      "trigger_spell": 806443,
+      "gate_spell": 705071,
+      "learn": [
+        573060
+      ],
+      "force_crit": "melee",
+      "setup_casts": [
+        806443,
+        800086,
+        806443,
+        800086,
+        806443,
+        800086,
+        806443,
+        800086,
+        806443,
+        800086
+      ],
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          573338,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705078
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "observe_source": "705078 StackAmount 5 (Spell.dbc, $705078u): six Falconstrikes 806443 (five setup casts, each followed by a Horn of War 800086 setup cast that restores the ready aura 573338 as the script does, AscensionRangerFalconstrike.cpp:79-83, 1600 ms apart, and the timed one) under a forced melee crit rating each add a stack with 705071 learned: the aura reads 5 stacks after the sixth, the cap; without 705071 (control) 0. A cap above 5 would read 6."
+    },
+    {
+      "spell": 705071,
+      "name": "Plumes of War (three damage stacks: Falconstrike +15%)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "stack_damage",
+      "label_suffix": "stack_damage",
+      "quote": "increase the damage of subsequent Falconstrikes by $705078s1%",
+      "expected": 1.15,
+      "observe_spell": 806443,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "learn": [
+        573060
+      ],
+      "control": {
+        "auras": [
+          [
+            573338,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            573338,
+            1
+          ],
+          [
+            705078,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 11,
+      "expected_source": "705078 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER on the Falconstrike mask (SpellFamilyFlags[1] 4194304), BasePoints 4 + 1 = +5% per stack ($705078s1), the pct modifier scaling with the stack count: three stacks (set_aura 705078, the stack the passive adds) make a non-critical Falconstrike x1.15 against the control without them. The ready aura 573338 is set before each cast; the armor and the class aura 887009 cancel alike."
+    },
+    {
+      "spell": 806448,
+      "name": "Woodland Arrow (Horn cooldown reduced: 2 sec plus 2 sec for the priming Horn's Advantage stack)",
+      "kind": "cost_gate",
+      "variant": "horn_cut",
+      "label_suffix": "horn_cut",
+      "quote": "reducing the cooldown of active Horn spells by $/1000;520614s2 sec.",
+      "gated_spell": 800086,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "after_casts": [
+        [
+          806448,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 3000,
+      "observe_source": "Woodland Arrow 806448 Effect[2] 64 TRIGGER_SPELL casts Ranger Horn CD Reduction 2 520640 and Effect[1] casts 807001, whose MODIFY_COOLDOWN effects (effect 165, EffectMiscValue the Horn spell ids 800086 800088 806359 806360) carry BasePoints -2001 = 2000 ms (the contract of AscensionRangerSecondary.cpp ranger_secondary_contracts, OnLoadSpellCustomAttr), and the Advantage companion 520614 (Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints -2001 + 1 = -2000 per stack) adds 2000 ms per Advantage stack. A real Horn of War 800086 (RecoveryTime 60000) is the priming cast and generates one Advantage stack itself (the Horn of War advantage entry), so the arrow cast 3000 ms later cuts 2000 + 2000 = 4000 ms: the next Horn goes through 500 ms after the reduced cooldown (56000 ms) and is refused 500 ms before it; without the arrow (control) it is refused at 56500 ms. prove-05 read 'beyond' going through at 2500 ms below the 2000 ms cut, which is the one extra stack. The two-stack entry (horn_cut_advantage, 6000 ms) fixes the slope, so the intercept at no stack is the stated 2000 ms.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 806448,
+      "name": "Woodland Arrow (Horn cooldown reduction grows with Advantage: 2 stacks)",
+      "kind": "cost_gate",
+      "variant": "horn_cut_advantage",
+      "label_suffix": "horn_cut_advantage",
+      "quote": "Damage and cooldown reduction increased for each stack of Advantage.",
+      "gated_spell": 800086,
+      "resource": "cooldown",
+      "reduction": 6000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "after_casts": [
+        [
+          806448,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 3000,
+      "cast_auras": [
+        {
+          "spell": 806448,
+          "auras": [
+            804329
+          ],
+          "stacks": 2,
+          "reason": "Advantage 804329 stacks held on the caster before the Woodland Arrow cast: the arrow's cooldown effect carries -2000 ms per stack through the Advantage companion 520614 (Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints -2001 + 1 = -2000 per stack; AscensionRangerSecondary.cpp aura_ascension_ranger_advantage)"
+        }
+      ],
+      "observe_source": "As horn_cut with two Advantage stacks on the caster at the Woodland Arrow cast: 520640 and 807001 cut 2000 ms plus 2000 ms for each stack of the Advantage companion 520614 (Effect[1] aura 107 flat modifier of the effect amount, MiscValue 8, BasePoints -2001 + 1 = -2000 per stack, StackAmount 5): 6000 ms at two stacks. Horn of War 800086 (RecoveryTime 60000) is primed, the arrow cast 3000 ms later: the next Horn goes through 500 ms after the reduced cooldown (54000 ms) and is refused 500 ms before it."
+    },
+    {
+      "spell": 560805,
+      "name": "Thalassian Brand (the marked target is always seen)",
+      "kind": "detection",
+      "quote": "The marked target can always be seen by the Ranger whether it stealths or turns invisible",
+      "reveal_aura": 560805,
+      "hide_auras": [
+        [
+          2144558,
+          "stealth"
+        ],
+        [
+          8149,
+          "invisibility"
+        ]
+      ],
+      "observe_source": "560805 Effect[2] aura 68 SPELL_AURA_MOD_STALKED on TARGET_UNIT_TARGET_ENEMY (Spell.dbc): Unit::IsAlwaysDetectableFor (Unit.cpp:12358-12364) makes a unit carrying SPELL_AURA_MOD_STALKED always detectable by that aura's caster (the Crusader's Brand 300513 detection precedent, same aura 68). A dummy 10 yd away is hidden by Stealth Dummy 2144558 (aura 16) and then by Super Invis 8149 (aura 18); each time the brand is set on it with the caster as its caster, then removed; can_detect reads Unit::CanSeeOrDetect of the caster for the dummy."
+    },
+    {
+      "spell": 560805,
+      "name": "Thalassian Brand (ranged attack power of attackers +300: Precision Shot damage)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "rap_bonus",
+      "label_suffix": "rap_bonus",
+      "quote": "increasing your allies ranged attack power against the target by ${$m1+$ppl1}",
+      "expected": 1.1269,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            560805,
+            0,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            560805,
+            0,
+            299
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "expected_source": "560805 Effect[0] aura 127 SPELL_AURA_RANGED_ATTACK_POWER_ATTACKER_BONUS on TARGET_UNIT_TARGET_ENEMY, BasePoints 299 (amount 299 + the 1 of DieSides 1 = ${$m1+$ppl1} = 300 in the packet; the set amount is the stored aura amount, so the harness amount is 299 as the stock aura carries). The brand is set on the dummy by the caster before every cast, its Effect[0] amount 0 in the control arm and 299 in the treatment arm. Precision Shot 572113 (mean 1030.5 + $RAP*0.485, the entry's expected_source) reads RAP 240 plus the attacker bonus 300: (1030.5 + 0.485 x 540) / (1030.5 + 0.485 x 240) = 1292.4 / 1146.9 = 1.1269 (a +12.7% bonus, band 2 points). The armor and the class aura 887009 cancel alike; the Advantage stack 804329 (the cast gate) is set in both arms. Focus is set to 100 before each cast. A reading near 1 would mean the attacker bonus does not reach the shot damage."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 560805,
+      "name": "Thalassian Brand (Branded 570167 is applied with the brand)",
+      "variant": "branded_applied",
+      "label_suffix": "branded_applied",
+      "quote": "@ext:A Branded target cannot be affected by Thalassian Brand again for $570167d.:ext@",
+      "trigger_spell": 560805,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 570167,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "560805 carries ExcludeTargetAuraSpell 570167 (AscensionRangerSecondary.cpp:121, OnLoadSpellCustomAttr), and Spell::prepare pre-casts a negative ExcludeTargetAuraSpell on the target (Spell.cpp:9160-9162), so a real Thalassian Brand puts Branded 570167 (Effect[0] aura 4 SPELL_AURA_DUMMY, DurationIndex 23 = 90000 ms, aura is debuff) on the dummy: absent before the cast (control, nothing cast), present after."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "spell": 560805,
+      "name": "Thalassian Brand (a second brand on the same target is refused)",
+      "variant": "branded_refused",
+      "label_suffix": "branded_refused",
+      "quote": "@ext:A Branded target cannot be affected by Thalassian Brand again for $570167d.:ext@",
+      "trigger_spell": 560805,
+      "cast_power": 100,
+      "setup_casts": [
+        560805
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 560805
+      },
+      "before_expected": 0,
+      "expected": 111,
+      "observe_source": "ExcludeTargetAuraSpell 570167 on 560805 makes a second cast at a unit that holds Branded refuse with SPELL_FAILED_TARGET_AURASTATE (111, SharedDefines.h:1161). The harness resets the cooldown of 560805 (RecoveryTime 120000), makes a real cast at the dummy (setup, after phase only), then casts it again: the refusal reads 111 in the after phase and 0 (cast accepted) in the before phase, where the brand is cast once on a fresh dummy (the control)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 800084,
+      "name": "Briar Veil (a dodge restores 5 Focus)",
+      "variant": "dodge_focus",
+      "label_suffix": "dodge_focus",
+      "quote": "and causing dodging attacks to restore $803288s1% maximum health and $803288s2 Focus.",
+      "trigger_spell": 800084,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 800
+      },
+      "caster_avoidance": {
+        "dodge": 100
+      },
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 803288
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 1,
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "observe_source": "800084 Effect[2] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Briar Veil 803288 (Effect[0] SPELL_EFFECT_HEAL_PCT, BasePoints 1 + 1 = 2% of maximum health, $803288s1; Effect[1] SPELL_EFFECT_ENERGIZE, MiscValue 2 Focus, BasePoints 4 + 1 = 5, $803288s2); the proc fires on a dodged attack. Briar Veil is cast at the caster and a passive striker casts Speed Slash 2118233 (melee, the Blood Pact 801955 entry's strike) at the caster 800 ms later with the caster's dodge forced to 100 (set_combat_avoidance): one dodged swing. Control: the before phase casts nothing, the same strike is dodged with the aura absent: no 803288 event."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 800084,
+      "name": "Briar Veil (a dodge restores 2% maximum health)",
+      "variant": "dodge_heal",
+      "label_suffix": "dodge_heal",
+      "quote": "and causing dodging attacks to restore $803288s1% maximum health and $803288s2 Focus.",
+      "trigger_spell": 800084,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "strike": {
+        "spell": 2118233,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 800
+      },
+      "caster_avoidance": {
+        "dodge": 100
+      },
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 803288
+      },
+      "before_expected": 0,
+      "expected": 2000,
+      "tolerance": 1,
+      "observe_source": "800084 Effect[2] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Briar Veil 803288 (Effect[0] SPELL_EFFECT_HEAL_PCT, BasePoints 1 + 1 = 2% of maximum health, $803288s1; Effect[1] SPELL_EFFECT_ENERGIZE, MiscValue 2 Focus, BasePoints 4 + 1 = 5, $803288s2); the proc fires on a dodged attack. Briar Veil is cast at the caster and a passive striker casts Speed Slash 2118233 (melee, the Blood Pact 801955 entry's strike) at the caster 800 ms later with the caster's dodge forced to 100 (set_combat_avoidance): one dodged swing; the strike fixture sets the caster to 50000 of 100000 health so the heal is effective (2% of 100000 = 2000, prove-07 read 2000 with the 100000 maximum of the strike fixture). Control: the before phase casts nothing, the same strike is dodged with the aura absent: no 803288 event."
+    },
+    {
+      "spell": 560802,
+      "name": "Quel'dorei Poison (poison tick, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "tick_rap",
+      "label_suffix": "tick_rap",
+      "quote": "dealing ${$586212m1*$<scalingbp>+$RAP*.15} Nature damage every $586212T1 sec.",
+      "expected": 1.8147,
+      "observe_spell": 586212,
+      "cast_spell": 806448,
+      "cast_wait_ms": 8500,
+      "learn": [
+        560802
+      ],
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "expected_source": "560802 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Quel'dorei Poison 586212 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000 ms, DurationIndex 31 = 8000 ms), applied by the damage of Woodland Arrow 806448; the tick reads ${$586212m1*$<scalingbp>+$RAP*.15}: 184.115 at the reference ranged attack power 240 (packet token), of which $RAP*.15 is 36 and the rest 148.115 (the tooltip's own flat part). At RAP 1240 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) the tick reads 148.115 + 186 = 334.115: ratio 334.115 / 184.115 = 1.8147. 586212 has UseRangedAttackPowerForDamage (AscensionRangerSecondary.cpp:122-123). One Woodland Arrow per trial at the dummy 15 yd away, 8500 ms apart so the 8000 ms poison of one trial ends before the next; the non-critical ticks of 586212 are counted. Focus is set to 100 before each cast.",
+      "parts": 14
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 705075,
+      "name": "Falcon's Aid (a periodic damage tick summons a War Falcon, roll forced)",
+      "variant": "falcon_summoned",
+      "label_suffix": "falcon_summoned",
+      "quote": "Periodic damage dealt now has a $h% chance to summon a War Falcon to aid you in battle for $520588d.",
+      "trigger_spell": 575836,
+      "cast_power": 100,
+      "gate_spell": 705075,
+      "forced_roll": {
+        "talent": 705075
+      },
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50393
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "705075 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Falconstrike Summon 520588 (Effect[0] SPELL_EFFECT_SUMMON of creature 50393, DurationIndex 32 = 6000 ms); the spell_proc row of rev_20260921_40_ranger_dead_procs.sql (ProcFlags 262144 PROC_FLAG_DONE_PERIODIC, SpellPhaseMask 2) makes a periodic damage tick roll the 10% chance ($h, ProcChance 10). The roll is forced with the ADR 0588 spell-modifier mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 705075, set right after the base steps, removed and read gone at the end), so the claim read is the summon, not the 10%: Serrated Shot 575836 (a periodic damage over time, first tick at the apply, Effect[0] aura 3 EffectAmplitude 3000, SPELL_ATTR5_EXTRA_INITIAL_PERIOD) is cast at the dummy 10 yd away in both phases; 705075 is learned between the phases (the before phase is the control: no War Falcon 50393 is owned), the after phase owns one."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 573059,
+      "name": "Gutpiercer (a falcon's damage lands the resistance and magic-damage debuff, roll forced)",
+      "variant": "gut_aura",
+      "label_suffix": "gut_aura",
+      "quote": "Damage dealt by War Falcons and Dragonhawks now has a $h% chance to reduce the enemy's resistances by ${-($803505m1+$803505ppl1)} and increase their Magic damage taken by $803505s2% for $803505d.",
+      "trigger_spell": 572732,
+      "cast_power": 100,
+      "gate_spell": 573059,
+      "setup_casts": [
+        807119
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "forced_roll": {
+        "talent": 573059
+      },
+      "metric": "aura",
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 803505
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "573059 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Gutpiercer 803505 (Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE misc 126, BasePoints -21; Effect[1] aura 87 MOD_DAMAGE_PERCENT_TAKEN misc 126, BasePoints -3; DurationIndex 9 = 30000 ms); the spell_proc row of rev_20260921_40_ranger_dead_procs.sql (ProcFlags 20, the pet's done damage) makes damage by a War Falcon roll the 15% chance ($h, ProcChance 15). The roll is forced with the ADR 0588 mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 573059, removed at the end). 573059 is learned at the start (setup_only_after) so the aura is applied to the summon: the before phase summons nothing (control: no 803505 on the dummy), the after phase casts Falcon Diving 807119 (a real summon of a War Falcon 50393 at the caster, no Focus cost) and a Quick Shot 572732 at the dummy 10 yd away, which the falcon joins: 803505 must land on the dummy."
+    },
+    {
+      "spell": 560805,
+      "name": "Thalassian Brand (Branded lasts 90 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "branded_duration",
+      "label_suffix": "branded_duration",
+      "quote": "@ext:A Branded target cannot be affected by Thalassian Brand again for $570167d.:ext@",
+      "expected_ms": 90000,
+      "applied_aura": 570167,
+      "target": "dummy",
+      "cast_spell": 560805,
+      "cast_target": "dummy",
+      "observe_source": "570167 DurationIndex 23 = 90000 ms (SpellDuration.dbc row 23, $570167d). A real Thalassian Brand 560805 at the dummy puts Branded 570167 on it (the branded_applied entry; Spell::prepare pre-casts ExcludeTargetAuraSpell, Spell.cpp:9160-9162): the expiry pair times the aura on the dummy from the cast (the Crusader's Brand 300513 cast_applies_aura shape)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 802397,
+      "name": "Hookshot (the reactivation pulls the Ranger to a bleeding target)",
+      "variant": "pull_distance",
+      "label_suffix": "pull_distance",
+      "quote": "If the target is bleeding, you can reactivate this to pull yourself to them, dealing $803852s1% Weapon Damage",
+      "trigger_spell": 803852,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "setup_casts": [
+        575836,
+        802397
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "measure_actor": "caster",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 10,
+      "expected": 2.5,
+      "tolerance": 2.5,
+      "observe_source": "AscensionRangerHookshot.cpp: Hookshot 802397 latches onto a target that holds AURA_STATE_BLEEDING (Latch, :44-62), granting the ready aura 803857 and replacing the spell by Hooked 803852 (Effect[0] WEAPON_PERCENT_DAMAGE BasePoints 299 + 1 = 300%, Effect[1] TRIGGER_SPELL 803858, Effect[2] NORMALIZED_WEAPON_DMG), which pulls the caster to the target. The dummy stands 10 yd away and is made to bleed by a Serrated Shot 575836 setup cast (a periodic bleed), then Hookshot is cast as the second setup cast and the reactivation 803852 is the timed trigger; the 2D distance to the dummy reads 10 before (the uncast before phase) and at most 5 yd after (the Ranger pulled next to it)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 802397,
+      "name": "Hookshot (the reactivation hits for weapon damage)",
+      "variant": "pull_hit",
+      "label_suffix": "pull_hit",
+      "quote": "If the target is bleeding, you can reactivate this to pull yourself to them, dealing $803852s1% Weapon Damage",
+      "trigger_spell": 803852,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "setup_casts": [
+        575836,
+        802397
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803852,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "As pull_distance: the reactivation 803852 after a Hookshot latched onto the bleeding dummy lands one weapon-damage hit on it (its Effect[0] WEAPON_PERCENT_DAMAGE 300% and Effect[2] NORMALIZED_WEAPON_DMG); no 803852 hit before."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 802397,
+      "name": "Hookshot (the reactivation generates 2 Advantage)",
+      "variant": "pull_advantage",
+      "label_suffix": "pull_advantage",
+      "quote": "and generating 2 Advantage",
+      "trigger_spell": 803852,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "setup_casts": [
+        575836,
+        802397
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "AscensionCustomResourceData.h:236: {21, 803852, 803852, 804329, 2, AuraStacks}: a cast of Hooked 803852 generates 2 stacks of Advantage 804329 (StackAmount 5). Neither Serrated Shot 575836 nor Hookshot 802397 has a resource row, so the setup casts add none: the stacks read 0 before (the uncast before phase) and 2 after the reactivation."
+    },
+    {
+      "spell": 705098,
+      "name": "Wingman (one War Falcon: 2% less damage taken)",
+      "kind": "taken_hit",
+      "variant": "one_falcon",
+      "label_suffix": "one_falcon",
+      "cast_power": 1000,
+      "judge": "damage_ratio",
+      "expected": 0.98,
+      "quote": "Reduces all damage taken by $680278s3% for each War Falcon or Dragonhawk you have active.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "health_loss": true,
+      "learn": [
+        705098
+      ],
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "opening_casts": [
+            [
+              807119,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "705098 Effect[2] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127; the War Falcon 680278 (Effect[0] aura 4 SPELL_AURA_DUMMY area aura of the owner, script AscensionRangerTalents.cpp:40) makes each active War Falcon or Dragonhawk worth $680278s3 = 2%. Same read as the Deadly Defense 300580 one_summon entry: the passive striker casts Light of the Naaru 41394 (Holy, a fixed 1100) at the caster held at 100000 of 100000 health; control: no falcon, 1100; treatment: one War Falcon 50393 raised by a real Falcon Diving 807119 cast (opening cast, no Focus cost): 1078 (ratio 0.98)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804715,
+      "name": "Falcon's Call (a War Falcon per enemy up to 8 of 9)",
+      "variant": "falcons_cap",
+      "label_suffix": "falcons_cap",
+      "quote": "A Falcon is summoned for each enemy affected for $d.",
+      "trigger_spell": 804715,
+      "cast_power": 100,
+      "area_dummies": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13
+      ],
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50264
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "observe_source": "804715 Effect[0..2] (TRIGGER_SPELL 800252, TRIGGER_SPELL 800251, FORCE_CAST 800250) on TARGET_DEST_DEST and TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 13 = 10 yd (SpellRadius row 13), MaxAffectedTargets 8 ($i); 800251 Effect[0] SUMMON of creature 50264 (SummonProperties 61) on TARGET_DEST_TARGET_ENEMY: one Falcon per enemy hit. Falcon's Call is cast at the dummy 10 yd away and eight area dummies stand 5 to 13 yd from the caster, all within 10 yd of the dummy: nine enemies in the area, so the Falcons owned (creature 50264) read 8, the cap of 8 enemies, not 9; none before (the uncast before phase; prove-08 cast it in both phases and read 8, then 16: eight per cast).",
+      "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "wait_ms": 11300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804715,
+      "name": "Falcon's Call (the Falcons last 12 sec)",
+      "variant": "falcons_last",
+      "label_suffix": "falcons_last",
+      "quote": "A Falcon is summoned for each enemy affected for $d.",
+      "trigger_spell": 804715,
+      "cast_power": 100,
+      "area_dummies": [
+        8
+      ],
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50264
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 1300,
+      "game_time": {
+        "after": [
+          10800,
+          11800
+        ],
+        "expired": [
+          12200,
+          13200
+        ]
+      },
+      "observe_source": "804715 DurationIndex 29 = 12000 ms ($d, Spell.dbc) and 800251 DurationIndex 29: the two enemies (the dummy and one area dummy 8 yd from the caster, within the 10 yd of the area) each get a Falcon 50264 for 12000 ms from the cast: owned Falcons read 2 at 10800 to 11800 ms and 0 at 12200 to 13200 ms (game time), excluding 10% off on both sides (the Falcon Diving falcon_lasts shape)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804715,
+      "name": "Falcon's Call (the slow is 60%: movement speed 0.4 of normal)",
+      "variant": "slow_speed",
+      "label_suffix": "slow_speed",
+      "quote": "slowing up to $?s705068[10][$i] enemies within the area by $800252s2% for $800252d.",
+      "trigger_spell": 804715,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.142857,
+      "expected": 0.457143,
+      "tolerance": 0.002,
+      "observe_source": "800252 Effect[1] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -61 + 1 = -60% ($800252s2), TARGET_UNIT_TARGET_ENEMY, DurationIndex 28 = 5000 ms. The dummy (creature 36) runs at its template rate 8/7 = 1.142857 (the Crusader's Brand speed_cap entry), so 1.142857 x 0.4 = 0.457143 after one Falcon's Call at it, none before (uncast before phase)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "spell": 705026,
+      "name": "Camper (a Bushcraft cast completes within 1.5 s instead of 3 s)",
+      "variant": "cast_halved",
+      "label_suffix": "cast_halved",
+      "quote": "Reduces the cast time of your Bushcraft abilities by $s1%.",
+      "trigger_spell": 803869,
+      "gate_spell": 705026,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 803869
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "705026 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 10 SPELLMOD_CASTING_TIME, BasePoints -51 + 1 = -50% ($s1), EffectSpellClassMask word 2 134479872 = 134217728 | 262144 (the Bushcraft abilities listed by SpellFamilyFlags[2] 262144, among them Rider's Harness 803869, CastingTimeIndex 14 = 3000 ms). Rider's Harness 803869 (a trade skill create-item spell, reagent 2000155 x2 supplied by the cast's own reagent fixture) is cast at the caster in both phases and the SPELL_GO count of 803869 is read 2000 ms after the cast starts: 0 without Camper (the 3000 ms cast is still running), 1 after a real learn of 705026 (the cast completes at 1500 ms): a cut of 30% (2100 ms) would still read 0 and alerts; the cast_not_early entry reads at 1000 ms and excludes a cut of 70% or more.",
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "spell": 705026,
+      "name": "Camper (a Bushcraft cast is not complete at 1 s)",
+      "variant": "cast_not_early",
+      "label_suffix": "cast_not_early",
+      "quote": "Reduces the cast time of your Bushcraft abilities by $s1%.",
+      "trigger_spell": 803869,
+      "gate_spell": 705026,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 803869
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "As cast_halved with the SPELL_GO count of Rider's Harness 803869 read 1000 ms after the cast starts: 0 without Camper and 0 with it (the halved cast needs 1500 ms), so a cut of 70% or more (a 900 ms cast) reads 1 and alerts.",
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
