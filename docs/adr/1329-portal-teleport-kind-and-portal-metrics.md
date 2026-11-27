@@ -33,25 +33,29 @@ Add `apps/coa-gameplay-test/conformance/kinds/portal_teleport.py` (`ORDER = 65`,
 [doc](../../apps/coa-gameplay-test/conformance/docs/kinds/portal_teleport.md)):
 
 - Spawn `caster`, grouped `member`, and (when `party_only: true`, default) ungrouped `outsider` at `location`, verify
-  clean pre-cast baselines (0 portal objects, all players at `location`), grant DBC reagents via `reagent_steps`, cast
-  `spell`, and wait `cast_wait_ms` (default `cast_time_ms + 1000`).
+  clean pre-cast baselines (0 portal objects, all players including `caster` within `10 yd` of `location`), grant DBC
+  reagents via `reagent_steps`, cast `spell`, and wait `cast_wait_ms` (default `cast_time_ms + 1000`).
 - Verify `cast_failure == 0`, `nearby_gameobject_count == 1`, `owned_gameobject_count == 1`, and (when `duration_ms`
   is set or derived from DBC `SpellDuration`) `gameobject_remaining_ms` within
-  `[duration_ms - duration_tolerance_ms, duration_ms]`.
+  `[duration_ms - duration_tolerance_ms, min(duration_ms, duration_ms - cast_margin_ms + 1000)]`. Enforce
+  `duration_tolerance_ms * 10 < duration_ms`, `cast_margin_ms + 1000 <= duration_tolerance_ms`, and
+  `duration_ms > click_window_ms` so `±10%` duration mutants always alert and short portals do not expire mid-test.
 - When `party_only: true`, have `outsider` click `portal_entry` (`use_nearby_gameobject`, `owner: caster`) first and
   assert `outsider` stays on the start map within `10 yd` of `location`.
 - Have grouped `member` click `portal_entry` and assert `member` arrives at `destination` `(map, x, y)` within
-  `destination_tolerance_yd` (default `10 yd`) while `caster` stays on the start map.
+  `destination_tolerance_yd` (default `10 yd`) while `caster` stays on the start map within `10 yd` of `location`
+  (catching same-map self-teleport regressions).
 - When `check_expiry: true`, wait past `duration_ms + expiry_margin_ms` and assert both `owned_gameobject_count == 0`
   and `nearby_gameobject_count == 0`.
-- Register `nearby_gameobject_count` (`event`), `map_id` (`state`), and `position_y` (`state`) in the kind's
-  `METRIC_EVIDENCE` and `STATE_PROMISES` (leaving `owned_gameobject_count`, `gameobject_remaining_ms`, and
-  `position_x` in their existing option modules without override).
+- Register `nearby_gameobject_count` (`event`), `map_id` (`state`, `STATE_PROMISES: r'teleport\w*|return\w*'`), and
+  `position_y` (`state`, without `STATE_PROMISES`, parallel to `position_x` in `displacement.py`) on the kind module
+  without overriding any existing row.
 
 ## Consequences
 
 - Pure Python additive kind; zero C++ harness edits, zero edits to shared `behaviours.py` or `coverage.py`, and zero
   diff on finished-class snapshots.
 - Reusable for Primalist Dreamway portals, Mage portals, and other party-gated or open teleport gameobjects.
-- Unit tests in `kinds/test_portal_teleport.py` validate scenario generation, pass case, per-stage mutants (including
-  truncated runs), open-portal mode, coverage evidence rows, and invalid-spec refusals.
+- Unit tests in `kinds/test_portal_teleport.py` validate scenario generation, pass case, per-stage and `±10%` duration
+  mutants (including `cast_margin_ms`-tightened upper bounds and same-map `caster` displacement), open-portal mode,
+  coverage evidence rows, and invalid-spec refusals.

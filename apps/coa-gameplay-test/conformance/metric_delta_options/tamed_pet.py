@@ -38,13 +38,13 @@ METRIC_EVIDENCE = {
                      'pet_run_speed_rate', 'pet_free_talent_points', 'pet_distance', 'pet_stat'), 'state'),
 }
 STATE_PROMISES = {
-    'pet_power': r'mana|energy|rage|focus|power|\bcosts?',
-    'pet_max_power': r'mana|energy|rage|focus|power',
+    'pet_power': r'mana|energy|rage|focus|runic power|\bcosts?',
+    'pet_max_power': r'mana|energy|rage|focus|runic power',
     'pet_max_health': r'(?:maximum )?health',
     'pet_attack_power': r'attack power',
     'pet_attack_time_ms': r'haste|attack speed',
     'pet_run_speed_rate': r'movement speed|run speed|slow\w*',
-    'pet_free_talent_points': r'talent\w*|tame',
+    'pet_free_talent_points': r'talent\w*',
     'pet_distance': r'dash\w*|rush\w*|distance|range|toward\w*|charg\w*',
     'pet_stat': r'stamina|strength|agility|intellect|spirit',
 }
@@ -234,28 +234,43 @@ def has_dummy(spec) -> bool:
                 or any(TARGET in aura[2:] for aura in (*spec.phase_auras, *spec.after_auras)))
 
 
+def before_casts_trigger(spec) -> bool:
+    if spec.attack_swings:
+        return True
+    if spec.setup_only_after:
+        return spec.trigger_item is None
+    if spec.gate_timing == 'start':
+        return not spec.trigger_only_after
+    return spec.cast_in_before and not spec.trigger_only_after
+
+
 def check(spec, pet: TamedPet | None):
     if pet is None:
         return
     from behaviours import TARGET
     from profile import CASTER
     options = dict(spec.options)
-    if pet.specialization is not None and 'specialization' in options:
-        raise ValueError(f'{spec.spell} {NAME} already switches specialization; omit the separate specialization '
-                         f'option or set tamed_pet.specialization to null')
+    if 'specialization' in options:
+        raise ValueError(f'{spec.spell} {NAME} cannot combine with the separate specialization option because '
+                         f'switching specialization in the before phase removes the tamed pet; configure '
+                         f'tamed_pet.specialization instead')
     if 'pet_armor_arms' in options:
         raise ValueError(f'{spec.spell} {NAME} cannot combine with pet_armor_arms')
     if pet.target_pet and (spec.target != CASTER or spec.trigger_item is not None or spec.attack_swings):
         raise ValueError(f'{spec.spell} {NAME} target_pet rewrites a cast trigger with default target caster, '
                          f'no trigger_item and no attack_swings')
-    if pet.pet_attack_ms is not None and not has_dummy(spec):
-        raise ValueError(f'{spec.spell} {NAME} pet_attack_ms needs the dummy in its scenario')
+    if pet.pet_attack_ms is not None:
+        if not has_dummy(spec):
+            raise ValueError(f'{spec.spell} {NAME} pet_attack_ms needs the dummy in its scenario')
+        if not spec.attack_swings and pet.pet_attack_in_before and not before_casts_trigger(spec):
+            raise ValueError(f'{spec.spell} {NAME} pet_attack_in_before is true but the before phase does not cast '
+                             f'the trigger; set pet_attack_in_before to false')
     if pet.pet_casts:
         if spec.attack_swings:
             raise ValueError(f'{spec.spell} {NAME} pet_casts follows a trigger cast, not attack_swings')
         if any(cast.target == TARGET for cast in pet.pet_casts) and not has_dummy(spec):
             raise ValueError(f'{spec.spell} {NAME} pet_casts targets dummy without the dummy in its scenario')
-        if any(cast.in_before for cast in pet.pet_casts) and (not spec.cast_in_before or spec.trigger_only_after):
+        if any(cast.in_before for cast in pet.pet_casts) and not before_casts_trigger(spec):
             raise ValueError(f'{spec.spell} {NAME} pet_casts repeats in before only when before casts the trigger')
 
 
@@ -280,7 +295,10 @@ def pet_aura_step(aura: tuple[int, int, str]) -> dict:
 
 def phase_steps(spec, pet: TamedPet, after: bool) -> list[dict]:
     from profile import CASTER
-    steps = [pet_aura_step(aura) for aura in (*(pet.after_pet_auras if after else ()), *pet.pet_auras)]
+    steps = []
+    if pet.pet_attack_ms is not None and pet.pet_stance is not None and pet.pet_stance != 0:
+        steps.append({'action': 'pet_stance', 'actor': CASTER, 'stance': pet.pet_stance})
+    steps += [pet_aura_step(aura) for aura in (*(pet.after_pet_auras if after else ()), *pet.pet_auras)]
     if pet.pet_power is not None:
         steps.append({'action': 'set_power', 'actor': CASTER, 'power': pet.pet_power[0],
                       'value': pet.pet_power[1], 'pet': True})
@@ -313,9 +331,10 @@ def after_trigger_steps(spec, pet: TamedPet, after: bool) -> list[dict]:
 def attack_phase_steps(spec, pet: TamedPet, after: bool) -> list[dict]:
     from behaviours import TARGET
     from profile import CASTER
+    steps = phase_steps(spec, pet, after)
     if pet.pet_attack_ms is not None and (after or pet.pet_attack_in_before):
-        return [{'action': 'attack', 'actor': CASTER, 'target': TARGET, 'pet': True}]
-    return []
+        steps.append({'action': 'attack', 'actor': CASTER, 'target': TARGET, 'pet': True})
+    return steps
 
 
 def tame_setup_steps(spec, pet: TamedPet) -> list[dict]:
@@ -364,7 +383,6 @@ def fixtures(class_file: dict, spec, pet: TamedPet, scenario: dict):
          'distance': pet.distance})
     settled = len(base_steps(class_file))
     steps = list(scenario['steps'])
-    steps[settled:settled] = tame_setup_steps(spec, pet)
     if pet.target_pet:
         rewritten = []
         for step in steps:
@@ -375,6 +393,7 @@ def fixtures(class_file: dict, spec, pet: TamedPet, scenario: dict):
             else:
                 rewritten.append(step)
         steps = rewritten
+    steps[settled:settled] = tame_setup_steps(spec, pet)
     if pet.pet_attack_ms is not None and spec.attack_swings:
         stopped = []
         for step in steps:

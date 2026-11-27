@@ -1,11 +1,11 @@
 import unittest
 
 from behaviours import BEHAVIOUR_METRIC_DELTA, LEARNED_CONTRAST, behaviour_scenario
-from compare import judge_behaviour
+from compare import Verdict, judge_behaviour
 from coverage import (BEHAVIOUR, DATA, EVENT, METRIC_EVIDENCE, READBACK, STATE, STATE_PROMISES, clause_coverage,
                       metric_evidence, state_promises)
 from metric_delta_options import tamed_pet
-from profile import CASTER, DBC_DIR, load_fixture_class_file
+from profile import CASTER, DBC_DIR
 import run
 from test_behaviours import FakeRun, base_verdict
 
@@ -69,6 +69,19 @@ def mend_entry(**changes) -> dict:
         'metric': 'spell_heal_total', 'fields': {'spell': 570335, 'target': 'caster', 'target_pet': True},
         'gate_timing': 'start', 'trigger_only_after': True, 'wait_ms': 4000, 'expire_ms': 500,
         'tamed_pet': {'pet_health': [100, 10000], 'target_pet': True},
+        **changes,
+    }
+
+
+def swing_entry(**changes) -> dict:
+    return {
+        'spell': 803347, 'name': 'Bestial Wrath (auto swings)', 'kind': 'metric_delta',
+        'label_suffix': 'pet_swings',
+        'quote': 'When you critically strike, your pet restores $803348s1 Focus.',
+        'expected': 10, 'before_expected': 0, 'trigger_spell': 706342, 'attack_swings': 2, 'target': 'dummy',
+        'measure_actor': 'caster', 'metric': 'pet_melee_swings', 'fields': {}, 'wait_ms': 500, 'expire_ms': 2000,
+        'tamed_pet': {'pet_attack_ms': 1500, 'pet_stance': 1, 'pet_power': [2, 0], 'pet_health': [500, 5000],
+                      'pet_auras': [[82888, 1]], 'after_pet_auras': [[82888, 2, 'caster']]},
         **changes,
     }
 
@@ -138,8 +151,10 @@ class TamedPetTests(unittest.TestCase):
         self.assertEqual(judge_behaviour(base_verdict(dead_exp), FakeRun(r_ok), dead_exp).status, 'ok')
         r_alive = {**r_ok, r_model['tamed_pet']['state_label']: 1500.0}
         self.assertEqual(judge_behaviour(base_verdict(dead_exp), FakeRun(r_alive), dead_exp).status, 'unmeasured')
+        r_mutant = {**r_ok, r_model['after_label']: 0.0}
+        self.assertEqual(judge_behaviour(base_verdict(dead_exp), FakeRun(r_mutant), dead_exp).status, 'alert')
 
-    def test_target_pet_pet_health_pet_attack_and_pet_casts_validate(self):
+    def test_target_pet_pet_health_pet_attack_stance_and_pet_casts_validate(self):
         mend_scenario, _ = behaviour_scenario(PRIMALIST_FIXTURE, mend_entry())
         run.validate(mend_scenario, run.SIMULATED_CLOCK)
         mend_casts = [step for step in mend_scenario['steps']
@@ -151,18 +166,37 @@ class TamedPetTests(unittest.TestCase):
         self.assertEqual(len(pet_healths), 2)
 
         attack_entry = bestial_wrath_entry(
-            tamed_pet={'pet_attack_ms': 1500, 'pet_autocast': [[504669, False]],
+            tamed_pet={'pet_attack_ms': 1500, 'pet_stance': 1, 'pet_autocast': [[504669, False]],
                        'after_pet_auras': [[82888, 1, 'caster']], 'unlearn_after_tame': [92148],
                        'pet_casts': [{'spell': 504669, 'delay_ms': 200, 'target': 'dummy', 'in_before': True}]})
         attack_scenario, _ = behaviour_scenario(PRIMALIST_FIXTURE, attack_entry)
         run.validate(attack_scenario, run.SIMULATED_CLOCK)
         steps = attack_scenario['steps']
         self.assertEqual(sum(1 for step in steps if step['action'] == 'attack' and step.get('pet')), 2)
-        self.assertEqual(sum(1 for step in steps if step['action'] == 'pet_stance' and step['stance'] == 0), 3)
+        stances = [step['stance'] for step in steps if step['action'] == 'pet_stance']
+        self.assertEqual(stances, [1, 1, 0, 1, 0])
         self.assertEqual(sum(1 for step in steps if step['action'] == 'cast_charm' and step.get('pet')), 2)
         self.assertEqual(sum(1 for step in steps if step['action'] == 'unlearn' and step['spell'] == 92148), 1)
         self.assertEqual(sum(1 for step in steps if step['action'] == 'set_aura' and step.get('pet')
                              and step.get('caster') == CASTER), 1)
+
+    def test_attack_swings_keeps_pet_phase_fixtures_and_restores_stance(self):
+        scenario, _ = behaviour_scenario(PRIMALIST_FIXTURE, swing_entry())
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        self.assertEqual(sum(1 for step in steps if step['action'] == 'set_aura' and step.get('pet')), 3)
+        self.assertEqual(sum(1 for step in steps if step['action'] == 'set_power' and step.get('pet')), 2)
+        self.assertEqual(sum(1 for step in steps if step['action'] == 'set_health' and step.get('pet')), 2)
+        self.assertEqual(sum(1 for step in steps if step['action'] == 'attack' and step.get('pet')), 2)
+        stances = [step['stance'] for step in steps if step['action'] == 'pet_stance']
+        self.assertEqual(stances, [1, 1, 0, 1, 0])
+
+    def test_uncast_before_accepts_explicit_pet_attack_in_before_false(self):
+        entry = bestial_wrath_entry(cast_in_before=False, tamed_pet={'pet_attack_ms': 1500,
+                                                                     'pet_attack_in_before': False})
+        scenario, _ = behaviour_scenario(PRIMALIST_FIXTURE, entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        self.assertEqual(sum(1 for step in scenario['steps'] if step['action'] == 'attack' and step.get('pet')), 1)
 
     def test_pet_metrics_have_evidence_rows_and_do_not_override_base_tables(self):
         expected_classes = {
@@ -183,17 +217,24 @@ class TamedPetTests(unittest.TestCase):
                     self.assertNotIn(metric, STATE_PROMISES)
                     self.assertIn(metric, merged_promises)
         build = 'c' * 64
-        from compare import Verdict
-        speed_label = '806549 behaviour_metric_delta pet_speed'
-        speed_verdict = Verdict(speed_label, 'ok', 1.2, 1.2, 1.15, 1.25, '', 's', 806549, 806549,
-                                BEHAVIOUR_METRIC_DELTA, build=build,
-                                detail={'metric': 'pet_run_speed_rate', 'contrast': LEARNED_CONTRAST})
-        clauses = [{'spell': 806549, 'clause': 'and attack speed and movement speed by $s3%.', 'kind': 'claim',
-                    'labels': [speed_label]}]
-        self.assertEqual(clause_coverage(clauses, [speed_verdict], build).evidence[0][1], BEHAVIOUR)
-        wrong_clause = [{'spell': 806549, 'clause': 'increasing damage dealt by $s1%,', 'kind': 'claim',
-                         'labels': [speed_label]}]
-        self.assertEqual(clause_coverage(wrong_clause, [speed_verdict], build).evidence[0][1], DATA)
+        for metric, label, good_clause, bad_clause in (
+            ('pet_run_speed_rate', '806549 behaviour_metric_delta pet_speed',
+             'and attack speed and movement speed by $s3%.', 'increasing damage dealt by $s1%,'),
+            ('pet_power', '803347 behaviour_metric_delta pet_focus',
+             'Your pet restores $803348s1 Focus.', 'Increases pet attack power by 20%.'),
+            ('pet_max_power', '803347 behaviour_metric_delta pet_max_focus',
+             'Increases pet maximum Focus by 20.', 'Increases pet attack power by 20%.'),
+            ('pet_free_talent_points', '574301 behaviour_metric_delta pet_talents',
+             'Grants 1 additional talent point.', 'You may now tame beasts in Azeroth.'),
+        ):
+            verdict = Verdict(label, 'ok', 1.0, 1.0, 1.0, 1.0, '', 's', 806549, 806549,
+                              BEHAVIOUR_METRIC_DELTA, build=build,
+                              detail={'metric': metric, 'contrast': LEARNED_CONTRAST})
+            with self.subTest(metric=metric):
+                good = [{'spell': 806549, 'clause': good_clause, 'kind': 'claim', 'labels': [label]}]
+                bad = [{'spell': 806549, 'clause': bad_clause, 'kind': 'claim', 'labels': [label]}]
+                self.assertEqual(clause_coverage(good, [verdict], build).evidence[0][1], BEHAVIOUR)
+                self.assertEqual(clause_coverage(bad, [verdict], build).evidence[0][1], DATA)
 
     def test_refused_inputs(self):
         for bad in (
@@ -210,15 +251,20 @@ class TamedPetTests(unittest.TestCase):
             {'tamed_pet': {'pet_auras': [[82888, 1, 'dummy']]}},
             {'tamed_pet': {'pet_attack_in_before': False}},
             {'tamed_pet': {'pet_attack_ms': 1000}, 'target': 'caster', 'fields': {}},
+            {'tamed_pet': {'pet_attack_ms': 1000}, 'cast_in_before': False},
+            {'tamed_pet': {'pet_attack_ms': 1000}, 'gate_timing': 'start', 'trigger_only_after': True},
+            {'tamed_pet': {'pet_attack_ms': 1000}, 'setup_only_after': True, 'trigger_item': 17021,
+             'setup_casts': [574301]},
+            {'tamed_pet': {'pet_casts': [{'spell': 504669, 'delay_ms': 200, 'in_before': True}]},
+             'setup_only_after': True, 'trigger_item': 17021, 'setup_casts': [574301]},
             {'tamed_pet': {'target_pet': True}},
             {'tamed_pet': {'specialization': 59}, 'specialization': 59},
+            {'tamed_pet': {'specialization': None}, 'specialization': 59},
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 behaviour_scenario(PRIMALIST_FIXTURE, bestial_wrath_entry(**bad))
         with self.assertRaises(ValueError):
             tamed_pet.parse({'pet_autocast': [[504669, True], [504669, False]]})
-        fixture_class = load_fixture_class_file(23)
-        self.assertEqual(fixture_class['class_id'], 23)
 
 
 if __name__ == '__main__':
