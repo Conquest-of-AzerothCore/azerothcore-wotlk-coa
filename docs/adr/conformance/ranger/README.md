@@ -30,3 +30,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0021](0021-skirmishers-quiver-critical-damage-every-school.md) | Skirmisher's Quiver raises critical damage of every school | accepted |
 | [0022](0022-horn-of-perseverance-emanates-from-the-ranger.md) | Horn of Perseverance emanates from the Ranger | accepted |
 | [0023](0023-petals-reach-the-red-dream-flower.md) | Petals reach the red Dream Flower | accepted |
+| [0024](0024-skydiver-lasts-for-woodland-stalker-rangers.md) | Skydiver lasts through Backstep's leap for Rangers who know Woodland Stalker | accepted |

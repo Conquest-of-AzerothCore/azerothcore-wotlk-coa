@@ -4001,15 +4001,18 @@
     "spell": 800685,
     "clause": "$?s705034[\r\n\r\nYour next Skullpiercer used before you hit the ground is instant and deals $800684s2% increased damage for every $800685T2 second you were in the air, stacking $800684u times. \r\n\r\nSkullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.][]",
     "labels": [
+      "800685 behaviour_metric_delta skydiver_stacks",
+      "800685 behaviour_metric_delta skydiver_stacks_early",
+      "800685 behaviour_metric_delta skydiver_untalented",
       "800685 behaviour_hit_ratio skydiver_damage"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-05",
+    "source_prove": "owner7/prove-01",
     "claim_index": 316,
-    "reason": "Partial: only the damage half of the clause is behaviour (ten Skydiver stacks set by a fixture: +99.4% Skullpiercer damage vs +100%). The stacking half is not reproduced: after a real Backstep its own aura is present at 500 ms but Skydiver 800684 never applies (aura and stacks read 0 at 300, 500 and 1500 ms, prove-04/05); cause not established (the harness caster does not leap; defect lead, no fix). The instant-cast and cooldown-reset sentences are unmeasured.",
-    "dropped_labels": []
+    "note": "Ranger ADR 0024 (fix 1a956a243c): with Woodland Stalker 705034 a real Backstep builds Skydiver 800684 to 10 stacks at 1500 ms (10/10) and 5 at 400 ms (5/5, band 2-9); without 705034 0 stacks while Backstep 800685 is present (0/0); a real Backstep then Skullpiercer 501721 deals +99.05% / +99.83% against the same Skullpiercer without Backstep (stated +100%, band 5 points; no set_aura on Skydiver). No landing in the harness; airtime not modelled.",
+    "reason": "Partial: the stacking and damage halves are behaviour. The instant-cast part is vacuous on this data (Skullpiercer CastingTimeIndex 18 = -1000000 ms, CalcCastTime returns 0; spell_cast_time_ms 0 before and after Backstep, owner7 diag). \"Your next Skullpiercer\" consumption (N35) and the Backstep cooldown reset (N36) are reproduced as alerts and wait for the mentor (no change)."
   },
   {
     "spell": 801069,
