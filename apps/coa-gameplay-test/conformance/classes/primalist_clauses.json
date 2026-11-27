@@ -231,14 +231,17 @@
   {
     "spell": 300695,
     "clause": "Damage dealt by Primal Rush and Quake now grant Earth's Rage.",
-    "labels": [],
+    "labels": [
+      "300695 behaviour_metric_delta primal_rush_grant",
+      "300695 behaviour_metric_delta quake_grant"
+    ],
     "kind": "claim"
   },
   {
     "spell": 300695,
     "clause": "Increases movement speed by ${$m1}%",
     "labels": [
-      "300695 effect_value 806068e0 #0"
+      "300695 behaviour_metric_delta move_speed"
     ],
     "kind": "claim"
   },
@@ -250,13 +253,13 @@
       {
         "claim": "and haste by ${$m2}%",
         "labels": [
-          "300695 effect_value 806068e1 #1"
+          "300695 behaviour_metric_delta haste"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "300695 spell_duration 806068 #2"
+          "300695 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -265,7 +268,7 @@
     "spell": 300695,
     "clause": "stacking $u times.",
     "labels": [
-      "300695 max_stacks 806068 #3"
+      "300695 behaviour_metric_delta max_stacks"
     ],
     "kind": "claim"
   },
@@ -303,7 +306,9 @@
     "spell": 300728,
     "clause": "When Earthen Avatar, Bearskin or Rock Barrier is removed or expires, you now gain $503716s1% melee haste",
     "labels": [
-      "300728 effect_value 503716e0 #0"
+      "300728 behaviour_metric_delta bearskin_haste",
+      "300728 behaviour_metric_delta rock_barrier_haste",
+      "300728 behaviour_metric_delta earthen_avatar_haste"
     ],
     "kind": "claim"
   },
@@ -315,12 +320,14 @@
       {
         "claim": "for $503716d",
         "labels": [
-          "300728 spell_duration 503716 #1"
+          "300728 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "and parry chance",
-        "labels": []
+        "labels": [
+          "300728 behaviour_metric_delta parry"
+        ]
       }
     ]
   },
@@ -955,21 +962,25 @@
   {
     "spell": 503630,
     "clause": "2 Charges,",
-    "labels": [],
+    "labels": [
+      "503630 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
     "spell": 503630,
     "clause": "20 sec recharge",
-    "labels": [],
+    "labels": [
+      "503630 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
     "spell": 503630,
     "clause": "Raise rocks from beneath you, increasing your Armor by ${$m1+$STA*3}, scaling with your Stamina.",
     "labels": [
-      "503630 effect_value e0 #0",
-      "503630 aura_amount e0 #0"
+      "503630 behaviour_metric_delta armor_base",
+      "503630 behaviour_metric_delta armor_stamina"
     ],
     "kind": "claim"
   },
@@ -981,13 +992,13 @@
       {
         "claim": "or $d",
         "labels": [
-          "503630 aura_duration_ms #1"
+          "503630 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Lasts for $n attacks",
         "labels": [
-          "503630 effect_value #4"
+          "503630 behaviour_taken_hit charges_geode_rage"
         ]
       }
     ]
@@ -995,14 +1006,19 @@
   {
     "spell": 503630,
     "clause": "Expending a charge of Rock Barrier launches a Geode at the enemy.",
-    "labels": [],
+    "labels": [
+      "503630 behaviour_taken_hit charges_geode_rage"
+    ],
     "kind": "claim"
   },
   {
     "spell": 503630,
     "clause": "Hurl an enchanted stone at the target, dealing ${$m1*$<scalingbp>+$SP*0.349+$AP*.085} Physical Damage",
     "labels": [
-      "503630 effect_value 804002e0 #2"
+      "503630 behaviour_taken_hit charges_geode_rage",
+      "503630 behaviour_metric_delta geode_base",
+      "503630 behaviour_metric_delta geode_sp",
+      "503630 behaviour_metric_delta geode_ap"
     ],
     "kind": "claim"
   },
@@ -1010,7 +1026,7 @@
     "spell": 503630,
     "clause": "and generating $/10;s2 Rage.",
     "labels": [
-      "503630 effect_value 804002e1 #3"
+      "503630 behaviour_taken_hit charges_geode_rage"
     ],
     "kind": "claim"
   },
@@ -2330,7 +2346,11 @@
     "spell": 560298,
     "clause": "While your Rock Barrier is active, the Rage cost of Hand of the Earthmother is reduced by $s1%.",
     "labels": [
-      "560298 effect_value e0 #0"
+      "560298 cost_gate 502808 without",
+      "560298 cost_gate 502808 with",
+      "560298 cost_gate 502808 beyond",
+      "560298 cost_gate 502808 held",
+      "560298 cost_gate 502808 expired"
     ],
     "kind": "claim"
   },
@@ -3094,14 +3114,16 @@
   {
     "spell": 680406,
     "clause": "Reaching 5 stacks of Earth's Rage now grants Call of the Mountain.",
-    "labels": [],
+    "labels": [
+      "680406 behaviour_metric_delta grant_at_five"
+    ],
     "kind": "claim"
   },
   {
     "spell": 680406,
     "clause": "Increases your parry chance by $s1%,",
     "labels": [
-      "680406 effect_value 680472e0 #0"
+      "680406 behaviour_metric_delta parry"
     ],
     "kind": "claim"
   },
@@ -3109,7 +3131,7 @@
     "spell": 680406,
     "clause": "reduces damage taken by $s2%,",
     "labels": [
-      "680406 effect_value 680472e1 #1"
+      "680406 behaviour_hit_ratio damage_taken"
     ],
     "kind": "claim"
   },
@@ -3117,7 +3139,7 @@
     "spell": 680406,
     "clause": "and increases your damage dealt by $s3%.",
     "labels": [
-      "680406 effect_value 680472e2 #2"
+      "680406 behaviour_hit_ratio damage_dealt"
     ],
     "kind": "claim"
   },
@@ -3247,13 +3269,14 @@
       {
         "claim": "Become an avatar of the earth, increasing your damage dealt by $s1%",
         "labels": [
-          "680421 effect_value e0 #0",
-          "680421 aura_amount e0 #0"
+          "680421 behaviour_hit_ratio damage_dealt"
         ]
       },
       {
         "claim": "and reducing your damage taken by $s1%",
-        "labels": []
+        "labels": [
+          "680421 behaviour_hit_ratio damage_taken"
+        ]
       }
     ]
   },
@@ -3265,14 +3288,13 @@
       {
         "claim": "and increasing your melee haste by $s2%",
         "labels": [
-          "680421 effect_value e1 #1",
-          "680421 aura_amount e1 #1"
+          "680421 behaviour_metric_delta melee_haste"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "680421 aura_duration_ms #2"
+          "680421 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -3284,22 +3306,44 @@
     "claims": [
       {
         "claim": "Immune to stuns for the duration.",
-        "labels": []
+        "labels": [
+          "680421 immunity 680421 applied",
+          "680421 immunity 2880 without",
+          "680421 immunity 2880 with",
+          "680421 immunity 2880 control",
+          "680421 immunity 680421 expired"
+        ]
       },
       {
         "claim": "Immune to roots for the duration.",
-        "labels": []
+        "labels": [
+          "680421 immunity 680421 applied",
+          "680421 immunity 47021 without",
+          "680421 immunity 47021 with",
+          "680421 immunity 47021 control",
+          "680421 immunity 680421 expired"
+        ]
       },
       {
         "claim": "Immune to snares for the duration.",
-        "labels": []
+        "labels": [
+          "680421 immunity 680421 applied",
+          "680421 immunity 38767 without",
+          "680421 immunity 38767 with",
+          "680421 immunity 38767 control",
+          "680421 immunity 680421 expired"
+        ]
       }
     ]
   },
   {
     "spell": 680421,
     "clause": "Usable while stunned.",
-    "labels": [],
+    "labels": [
+      "680421 cast_state state",
+      "680421 cast_state control",
+      "680421 cast_state allowed"
+    ],
     "kind": "claim"
   },
   {
@@ -4138,14 +4182,17 @@
   {
     "spell": 706201,
     "clause": "Casting Seismic abilities now also grants 2 stacks of Earth's Rage.",
-    "labels": [],
+    "labels": [
+      "706201 behaviour_metric_delta seismic_spike_grant",
+      "706201 behaviour_metric_delta seismic_wave_grant"
+    ],
     "kind": "claim"
   },
   {
     "spell": 706201,
     "clause": "Increases movement speed by ${$m1}%",
     "labels": [
-      "706201 effect_value 806068e0 #0"
+      "706201 behaviour_metric_delta move_speed"
     ],
     "kind": "claim"
   },
@@ -4157,13 +4204,13 @@
       {
         "claim": "and haste by ${$m2}%",
         "labels": [
-          "706201 effect_value 806068e1 #1"
+          "706201 behaviour_metric_delta haste"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "706201 spell_duration 806068 #2"
+          "706201 behaviour_metric_delta duration"
         ]
       }
     ]
@@ -4172,7 +4219,7 @@
     "spell": 706201,
     "clause": "stacking $u times.",
     "labels": [
-      "706201 max_stacks 806068 #3"
+      "706201 behaviour_metric_delta max_stacks"
     ],
     "kind": "claim"
   },
@@ -4552,12 +4599,15 @@
       {
         "claim": "Damage dealt by Geode Barrage or Geodes now has a $h% chance to grant you Earthen Avatar",
         "labels": [
-          "707616 effect_value #0"
+          "707616 proc_rate",
+          "707616 behaviour_metric_delta geode_barrage_grant"
         ]
       },
       {
         "claim": "for 5 sec.",
-        "labels": []
+        "labels": [
+          "707616 behaviour_metric_delta grant_5s"
+        ]
       }
     ]
   },
@@ -4569,14 +4619,17 @@
       {
         "claim": "@s:680421:0@ (Earthen Avatar inline reference)",
         "labels": [
-          "707616 effect_value 680421e0 #1",
-          "707616 effect_value 680421e1 #2",
-          "707616 spell_duration 680421 #3"
+          "680421 behaviour_hit_ratio damage_dealt",
+          "680421 behaviour_hit_ratio damage_taken",
+          "680421 behaviour_metric_delta melee_haste",
+          "680421 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "If Earthen Avatar is already active triggering this effect will instead extend the duration by 5 sec.",
-        "labels": []
+        "labels": [
+          "707616 behaviour_metric_delta extend_5s"
+        ]
       }
     ]
   },
