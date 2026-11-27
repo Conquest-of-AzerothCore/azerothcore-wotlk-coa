@@ -10,7 +10,7 @@ import time
 from typing import Sequence
 
 from behaviours import behaviour_entries, behaviour_scenario, sized_behaviour
-from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells
+from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells, ranks_above_level
 from compare import (ALERTS_FILE, LEVERS_FILE, REPORT_FILE, STATUSES, SUPERSEDED_BY, VERDICTS_FILE, BuildMismatch,
                      ScenarioDrift, evaluate, literal_values, write_levers, write_outputs)
 from coverage import (COVERAGE_FILE, EvidenceError, clause_coverage, clause_coverage_lines, fragment_entries,
@@ -41,7 +41,8 @@ from triggers import (COOLDOWN_DELTA_KIND, COOLDOWN_GATE_KIND, DURATION_DELTA_KI
                       magnitude_ratio_scenario, self_trigger_scenario, shares_cooldown_effect, shares_trigger_aura,
                       trigger_entries, trigger_plan, trigger_scenario, trigger_status_expectation,
                       trigger_unmodelled_expectation)
-from values import Expectation, armed_for, dataset, static_conditional_known, structure_stats, value_scenario
+from values import (Expectation, armed_for, dataset, skip_ranks_above_level, static_conditional_known,
+                    structure_stats, value_scenario)
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import run
@@ -124,10 +125,10 @@ def add_periodic_total(writer: ManifestWriter, spell: ClassSpell, rank_id: int, 
         writer.add(f'{key}-part-{part}', 'periodic_total', spell, rank_id, expectations, scenario)
 
 
-def add_values(writer: ManifestWriter, spell: ClassSpell, dbc_dir: Path):
+def add_values(writer: ManifestWriter, spell: ClassSpell, dbc_dir: Path, skipped_ranks: frozenset[int] = frozenset()):
     class_file = writer.class_file
     records = records_of(class_file)
-    for rank_id in spell.ranks:
+    for rank_id in (rank for rank in spell.ranks if rank not in skipped_ranks):
         scenario, expectations, periodic_totals = value_scenario(class_file, spell, rank_id)
         armed_file = armed_for(class_file, records, rank_id)
         conditional_known = static_conditional_known(class_file, rank_id)
@@ -465,9 +466,11 @@ def generate(class_id: int, out: Path, spells: list[int] | None = None, procs: l
     chosen_learned_hits = learned_hit_entries(class_file, learned_hits) \
         if everything or learned_hits is not None else []
     generated_passives: set[int] = set()
+    skipped_ranks = (ranks_above_level(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'])
+                     if skip_ranks_above_level(class_file) else frozenset())
     if everything or spells is not None:
         for spell in selected_spells(class_file, dbc_dir, spells):
-            add_values(writer, spell, dbc_dir)
+            add_values(writer, spell, dbc_dir, skipped_ranks)
             if spell.passive:
                 add_passive(writer, spell)
                 generated_passives.add(spell.spell_id)

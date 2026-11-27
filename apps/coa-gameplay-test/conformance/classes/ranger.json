@@ -3,6 +3,8 @@
   "name": "Ranger",
   "race": 1,
   "level": 60,
+  "skip_ranks_above_level": true,
+  "missile_wait_at_melee_distance": true,
   "weapon": {
     "item": 2534,
     "slot": 15,
