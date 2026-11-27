@@ -328,7 +328,7 @@
     "spell": 300729,
     "clause": "Reduces the cost of your spells and abilities by $s1%.",
     "labels": [
-      "300729 effect_value e0 #0"
+      "300729 behaviour_metric_delta rage_cost"
     ],
     "kind": "claim"
   },
@@ -563,7 +563,7 @@
     "spell": 301354,
     "clause": "Increases your Strength by $s1%",
     "labels": [
-      "301354 effect_value e0 #0"
+      "301354 behaviour_metric_delta strength"
     ],
     "kind": "claim"
   },
@@ -571,7 +571,8 @@
     "spell": 301354,
     "clause": "and your hit chance by $s2%.",
     "labels": [
-      "301354 effect_value e1 #1"
+      "301354 behaviour_metric_delta melee_hit",
+      "301354 behaviour_metric_delta spell_hit"
     ],
     "kind": "claim"
   },
@@ -1247,7 +1248,7 @@
     "spell": 504197,
     "clause": "Increases your attack power by $s1%",
     "labels": [
-      "504197 effect_value e0 #0"
+      "504197 behaviour_metric_delta attack_power"
     ],
     "kind": "claim"
   },
@@ -1255,7 +1256,8 @@
     "spell": 504197,
     "clause": "and your chance to hit by $s2%.",
     "labels": [
-      "504197 effect_value e1 #1"
+      "504197 behaviour_metric_delta melee_hit",
+      "504197 behaviour_metric_delta spell_hit"
     ],
     "kind": "claim"
   },
@@ -1379,12 +1381,14 @@
       {
         "claim": "Increases your damage done by $s1%",
         "labels": [
-          "504223 effect_value e0 #0"
+          "504223 behaviour_hit_ratio damage_done"
         ]
       },
       {
         "claim": "Increases your healing done by $s1%",
-        "labels": []
+        "labels": [
+          "504223 behaviour_hit_ratio healing_done"
+        ]
       }
     ]
   },
@@ -1462,7 +1466,7 @@
   },
   {
     "spell": 504446,
-    "clause": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+    "clause": "With every strike, the Earthmother\u2019s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
     "labels": [
       "504446 effect_value e0 #0"
     ],
@@ -1605,7 +1609,7 @@
     "spell": 504881,
     "clause": "Increases your attack power by $s1%",
     "labels": [
-      "504881 effect_value e0 #0"
+      "504881 behaviour_metric_delta attack_power"
     ],
     "kind": "claim"
   },
@@ -1613,7 +1617,8 @@
     "spell": 504881,
     "clause": "and your chance to hit by $s2%.",
     "labels": [
-      "504881 effect_value e1 #1"
+      "504881 behaviour_metric_delta melee_hit",
+      "504881 behaviour_metric_delta spell_hit"
     ],
     "kind": "claim"
   },
@@ -1625,12 +1630,14 @@
       {
         "claim": "Increases your damage done by $s1%",
         "labels": [
-          "504882 effect_value e0 #0"
+          "504882 behaviour_hit_ratio damage_done"
         ]
       },
       {
         "claim": "Increases your healing done by $s1%",
-        "labels": []
+        "labels": [
+          "504882 behaviour_hit_ratio healing_done"
+        ]
       }
     ]
   },
@@ -2184,7 +2191,7 @@
     "spell": 560158,
     "clause": "Increases your maximum health by $s1%.",
     "labels": [
-      "560158 effect_value e0 #0"
+      "560158 behaviour_metric_delta max_health"
     ],
     "kind": "claim"
   },
@@ -2192,7 +2199,7 @@
     "spell": 560159,
     "clause": "Increases your maximum health by $s1%.",
     "labels": [
-      "560159 effect_value e0 #0"
+      "560159 behaviour_metric_delta max_health"
     ],
     "kind": "claim"
   },
@@ -2207,7 +2214,8 @@
     "spell": 560167,
     "clause": "Increases your armor penetration rating by $s1% of your Intellect.",
     "labels": [
-      "560167 effect_value e0 #0"
+      "560167 behaviour_metric_delta arp_base",
+      "560167 behaviour_metric_delta arp_int_boost"
     ],
     "kind": "claim"
   },
@@ -2523,7 +2531,7 @@
     "spell": 570157,
     "clause": "Increases the damage of your off hand weapon by $s1%",
     "labels": [
-      "570157 effect_value e0 #0"
+      "570157 behaviour_metric_delta offhand_damage"
     ],
     "kind": "claim"
   },
@@ -2531,7 +2539,8 @@
     "spell": 570157,
     "clause": "and your chance to hit by $s2%.",
     "labels": [
-      "570157 effect_value e1 #1"
+      "570157 behaviour_metric_delta melee_hit",
+      "570157 behaviour_metric_delta spell_hit"
     ],
     "kind": "claim"
   },
@@ -2550,16 +2559,24 @@
       {
         "claim": "Increases your parry rating by $s1% of your Strength",
         "labels": [
-          "570183 effect_value e0 #0"
+          "570183 behaviour_metric_delta parry_base",
+          "570183 behaviour_metric_delta parry_str_boost"
         ]
       },
       {
         "claim": "Increases your dodge rating by $s1% of your Strength",
-        "labels": []
+        "labels": [
+          "570183 behaviour_metric_delta dodge_base",
+          "570183 behaviour_metric_delta dodge_str_boost"
+        ]
       },
       {
         "claim": "Increases your haste rating by $s1% of your Strength",
-        "labels": []
+        "labels": [
+          "570183 behaviour_metric_delta haste_melee_base",
+          "570183 behaviour_metric_delta haste_melee_str_boost",
+          "570183 behaviour_metric_delta haste_spell_str_boost"
+        ]
       }
     ]
   },
@@ -2567,7 +2584,8 @@
     "spell": 570183,
     "clause": "and your attack power by $570270s1% of your Stamina.",
     "labels": [
-      "570183 effect_value 570270e0 #1"
+      "570183 behaviour_metric_delta ap_base",
+      "570183 behaviour_metric_delta ap_sta_boost"
     ],
     "kind": "claim"
   },
@@ -2575,7 +2593,7 @@
     "spell": 570225,
     "clause": "Increases the damage of your off hand weapon by $s1%",
     "labels": [
-      "570225 effect_value e0 #0"
+      "570225 behaviour_metric_delta offhand_damage"
     ],
     "kind": "claim"
   },
@@ -2583,7 +2601,8 @@
     "spell": 570225,
     "clause": "and your chance to hit by $s2%.",
     "labels": [
-      "570225 effect_value e1 #1"
+      "570225 behaviour_metric_delta melee_hit",
+      "570225 behaviour_metric_delta spell_hit"
     ],
     "kind": "claim"
   },
@@ -3704,7 +3723,7 @@
     "spell": 704096,
     "clause": "Increases your Strength by $s1%",
     "labels": [
-      "704096 effect_value e0 #0"
+      "704096 behaviour_metric_delta strength"
     ],
     "kind": "claim"
   },
@@ -3712,7 +3731,7 @@
     "spell": 704096,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "704096 effect_value e1 #1"
+      "704096 behaviour_metric_delta expertise"
     ],
     "kind": "claim"
   },
@@ -3963,7 +3982,8 @@
     "spell": 706162,
     "clause": "Increases your Armor by $s1% of your Intellect",
     "labels": [
-      "706162 effect_value e0 #0"
+      "706162 behaviour_metric_delta armor_base",
+      "706162 behaviour_metric_delta armor_int_boost"
     ],
     "kind": "claim"
   },
@@ -3971,7 +3991,7 @@
     "spell": 706162,
     "clause": "and reduces your damage taken by $s2%.",
     "labels": [
-      "706162 effect_value e1 #1"
+      "706162 behaviour_hit_ratio holy_taken"
     ],
     "kind": "claim"
   },
@@ -4582,7 +4602,7 @@
     "spell": 707812,
     "clause": "Increases your Strength by $s1%",
     "labels": [
-      "707812 effect_value e0 #0"
+      "707812 behaviour_metric_delta strength"
     ],
     "kind": "claim"
   },
@@ -4590,7 +4610,7 @@
     "spell": 707812,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "707812 effect_value e1 #1"
+      "707812 behaviour_metric_delta expertise"
     ],
     "kind": "claim"
   },
@@ -6162,16 +6182,22 @@
       {
         "claim": "Increases your critical strike chance by $s1%",
         "labels": [
-          "806533 effect_value e0 #0"
+          "806533 behaviour_metric_delta melee_crit",
+          "806533 behaviour_metric_delta spell_crit"
         ]
       },
       {
         "claim": "Increases your spell haste by $s1%",
-        "labels": []
+        "labels": [
+          "806533 behaviour_metric_delta spell_haste"
+        ]
       },
       {
         "claim": "Increases your melee and ranged haste by $s1%",
-        "labels": []
+        "labels": [
+          "806533 behaviour_metric_delta melee_haste",
+          "806533 behaviour_metric_delta ranged_haste"
+        ]
       }
     ]
   },
