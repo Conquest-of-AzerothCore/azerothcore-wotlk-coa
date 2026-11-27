@@ -5258,18 +5258,18 @@
     },
     {
       "spell": 803115,
-      "name": "Snatch (disarm lasts 4 s)",
+      "name": "Snatch (disarm lasts 3 s)",
       "kind": "cast_applies_aura",
       "variant": "armed",
       "label_suffix": "armed",
       "quote": "Snatch an enemy's melee weapons, disarming them for $d.",
-      "expected_ms": 4000,
+      "expected_ms": 3000,
       "applied_aura": 803123,
       "target": "dummy",
       "cast_spell": 803115,
       "cast_target": "dummy",
       "dummy_entry": 38,
-      "observe_source": "803115 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 803123 (Snatch, Effect[1] aura 254 SPELL_AURA_MOD_DISARM_OFFHAND, Effect[2] aura 67 SPELL_AURA_MOD_DISARM, Mechanic disarm), TARGET_UNIT_TARGET_ENEMY; $d = 4000 (803115 DurationIndex 35, Spell.dbc), and ApplyAscensionRangerTalentContracts (AscensionRangerTalents.cpp:575-577) gives 803123 the DurationEntry of 803115. SpellInfo::CheckTarget refuses an unarmed target with SPELL_FAILED_TARGET_NO_WEAPONS (124), so the dummy is creature entry 38, whose creature_equip_template row (38, 1, 1896, 0, 0, 18019; data/sql/base/db_world/creature_equip_template.sql:42) holds item 1896 in the main-hand slot; the default entry 36 has no row and never receives the disarm (tool lane run 20261127-172233 read 803123 absent after a cast on entry 36, run 20261127-173612 read 4000 ms on entry 38). The readback reads the aura duration right after a real cast and the expiry pair reads it present just before 4 s and absent just after. Reference search 2026-11-27: coa-history 803115: 3 player casts, 2 minion casts, 1 SPELL_MISSED in 2 logs, no aura event of 803123 recorded (a disarm of a monster leaves no player-visible aura line), so the log gives no duration."
+      "observe_source": "803115 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 803123 (Snatch, Effect[1] aura 254 SPELL_AURA_MOD_DISARM_OFFHAND, Effect[2] aura 67 SPELL_AURA_MOD_DISARM, Mechanic disarm), TARGET_UNIT_TARGET_ENEMY; $d = 4000 (803115 DurationIndex 35, Spell.dbc) but the disarm 803123 has its own DurationIndex 27 = 3000 ms; owner ruling Q-rg-3 follow_3s (2026-11-27): the disarm lasts 3 s like the data and the live log, so expected_ms is 3000 (Ranger ADR 0015 dropped the load-time copy of 803115's DurationEntry; the tooltip's 4 sec waits for the client-text pass). SpellInfo::CheckTarget refuses an unarmed target with SPELL_FAILED_TARGET_NO_WEAPONS (124), so the dummy is creature entry 38, whose creature_equip_template row (38, 1, 1896, 0, 0, 18019; data/sql/base/db_world/creature_equip_template.sql:42) holds item 1896 in the main-hand slot; the default entry 36 has no row and never receives the disarm (tool lane run 20261127-172233 read 803123 absent after a cast on entry 36, run 20261127-173612 read 4000 ms on entry 38 before the fix). The readback reads the aura duration right after a real cast and the expiry pair reads it present just before 3 s and absent just after. Reference search 2026-11-27: coa-history 803115: 3 player casts, 2 minion casts, 1 SPELL_MISSED in 2 logs; coa-history 803123: 1 SPELL_AURA_APPLIED and 1 SPELL_AURA_REMOVED in 1 log, 2.94 s apart (owner page Q-rg-3)."
     },
     {
       "spell": 803113,

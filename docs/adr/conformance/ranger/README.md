@@ -21,3 +21,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0012](0012-rapid-strikes-strikes-on-auto-attacks.md) | Rapid Strikes strikes again on melee and ranged auto attacks | accepted |
 | [0013](0013-skirmisher-carries-its-toxic-dart-aura.md) | Skirmisher carries its Toxic Dart damage and tick rate aura | accepted |
 | [0014](0014-horns-join-the-raid-critical-and-haste-groups.md) | Horn of War and Horn of Alacrity join the raid critical strike and haste groups | accepted |
+| [0015](0015-snatch-disarm-lasts-three-seconds.md) | Snatch's disarm lasts 3 seconds | accepted |
