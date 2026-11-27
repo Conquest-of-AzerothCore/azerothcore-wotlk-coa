@@ -10740,7 +10740,82 @@
       "next_arm": true,
       "aura_duration_ms": 15000,
       "duration_margin_ms": 500,
-      "observe_source": "Aftershock 301086 (embedded via @s:301086:0@ in 92150) Effect[2] aura 108 SPELLMOD_COST (MiscValue 14) BasePoints -76 + DieSides 1 = -75% ($s3) on mask [0x800, 0, 0x10000000] matching Earthquake 520745 (PowerType 1 Rage, ManaCost 250 -> 62.5 -> 62/63 raw Rage; DurationIndex 8 = 15000 ms; ProcCharges 1 at AscensionPrimalistSeismicResources.cpp:68 + rev_1789904510221934100.sql:8). Setup cast Wildclaw 520566 with forced_roll 92150 earns real 301086: without refused at 63 Rage, with accepted at 63 Rage, beyond refused at 61 Rage, next refused after consumption, held accepted at 14500 ms and expired refused at 15500 ms (strictly excluding -10% 13500 ms and +10% 16500 ms). Reference search 2026-11-27: see aftershock_duration."
+      "observe_source": "Aftershock 301086 (embedded via @s:301086:0@ in 92150) Effect[2] aura 108 SPELLMOD_COST (MiscValue 14) BasePoints -76 + DieSides 1 = -75% ($s3) on mask [0x800, 0, 0x10000000] matching Earthquake 520745 (PowerType 1 Rage, ManaCost 250 -> 62.5 -> 62/63 raw Rage; DurationIndex 8 = 15000 ms; ProcCharges 1 at AscensionPrimalistSeismicResources.cpp:68 + rev_1789904510221934100.sql:8). Setup cast Wildclaw 520566 with forced_roll 92150 earns real 301086: without refused at 63 Rage, with accepted at 63 Rage, beyond refused at 61 Rage, next refused after consumption, held accepted at 14500 ms and expired refused at 15500 ms (strictly excluding -10% 13500 ms and +10% 16500 ms). Paired with geode_barrage_cost (502776 percent-of-base-Mana cost). Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 92150,
+      "name": "Grove Training (Aftershock reduces Geode Barrage mana cost by 75%)",
+      "kind": "metric_delta",
+      "variant": "geode_barrage_cost",
+      "label_suffix": "geode_barrage_cost",
+      "quote": "All melee damage, or healing done, now has a $92150h% chance to grant you Aftershock for $301086d.",
+      "trigger_spell": 502776,
+      "gate_spell": 92150,
+      "forced_roll": 92150,
+      "setup_casts": [
+        706494
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Aftershock 301086 (ProcCharges 1, AscensionPrimalistSeismicResources.cpp:68) is absent before learning 92150 and consumed by Geode Barrage 502776 after learning 92150"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 502776
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Exactly 1 Geode Barrage 502776 cast completes in each phase (cumulative 1 before, 2 after)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803138,
+              "target": "dummy"
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "All 3 channeled bolts of Geode Barrage 803138 land in each phase (cumulative 3 before, 6 after)"
+          }
+        ]
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1348,
+      "expected": 1462,
+      "tolerance": 1,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aftershock 301086 Effect[2] aura 108 SPELLMOD_COST (MiscValue 14) BasePoints -76 + DieSides 1 = -75% ($s3) on mask [0x800, 0, 0x10000000] matching Geode Barrage 502776 (PowerType 0 Mana, ManaCostPercentage 12, CastingTimeIndex 19 = 2500 ms cast + DurationIndex 36 = 1000 ms channel firing 3 bolts of 803138; SpellInfo::CalcPowerCost at SpellInfo.cpp:3220-3264). Level-60 Primalist base mana is 1268 (500943 spell_cost precedent): unreduced 12% cost is int32(1268 * 12 / 100) = 152 mana, and -75% cost is int32(152 * 25 / 100) = 38 mana. Both phases set mana to 1500 with regeneration disabled and cast Rylak's Bite 706494 (PowerType 1 Rage, 200 raw Rage, no offhand sub-trigger so void_on_cast_failure holds and mana is untouched) with forced_roll 92150 before casting 502776 (wait_ms 4200 completes both 3500 ms unreduced and 1000 ms instant casts): before (92150 unlearned) ends at 1500 - 152 = 1348 mana; after (92150 learned, 301086 granted and consumed to 0) ends at 1500 - 38 = 1462 mana (tol 1 strictly excludes 0% discount 1348, -10% relative 1451, +10% relative 1474, and free/2x 1500). Paired with earthquake_cost_within (flat Rage 520745). Reference search 2026-11-27: see aftershock_duration."
     },
     {
       "spell": 92150,
@@ -11966,7 +12041,7 @@
       "wait_ms": 4200,
       "expire_ms": 1000,
       "void_on_cast_failure": true,
-      "observe_source": "712433 Effect[0] TargetA 22 TARGET_SRC_CASTER, TargetB 30 TARGET_UNIT_SRC_AREA_ALLY, EffectRadiusIndex 9 = 20.0 yd (Spell.dbc). Player-to-player TARGET_UNIT_SRC_AREA_ALLY adds no combat reach (Spell.cpp:9439-9441) and no leeway (Spell.cpp:1391-1394), so exact edge is 20.0 yd. Grouped ally at 19 yd (verified via distance_2d, dz 0) receives 3 heals of 712433 (0 before learn), while grouped ally2 at 21 yd (verified via distance_2d, dz 0) receives 0 heals (bracketing 20.0 yd strictly inside +-10% [18, 22] yd). Reference search 2026-11-27: see heal_share."
+      "observe_source": "712433 Effect[0] TargetA 22 TARGET_SRC_CASTER, TargetB 30 TARGET_UNIT_SRC_AREA_ALLY, EffectRadiusIndex 9 = 20.0 yd (Spell.dbc). Player-to-player TARGET_UNIT_SRC_AREA_ALLY adds no combat reach (Spell.cpp:9481-9483) and no leeway (Spell.cpp:1396-1405), so exact edge is 20.0 yd. Grouped ally at 19 yd (verified via distance_2d, dz 0) receives 3 heals of 712433 (0 before learn), while grouped ally2 at 21 yd (verified via distance_2d, dz 0) receives 0 heals (bracketing 20.0 yd strictly inside +-10% [18, 22] yd). Reference search 2026-11-27: see heal_share."
     },
     {
       "spell": 800180,
@@ -12590,7 +12665,88 @@
       "wait_ms": 2800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "800179 Effect[1] SPELL_EFFECT_ENERGIZE MiscValue 0 POWER_MANA BasePoints 2 + DieSides 1 = 3% of missing mana (AscensionPrimalistSacredGrove.cpp:48-49, 98-109). Identical level-60 Primalist ally starts at 0 mana (100% missing, disable_regeneration true): timed uncast control reads 0; after real cast of 800180 and 1 tick at 2000 ms (wait_ms 2800), spell_energize_total(800179, power=0, target=ally) / max_power(0) reads 0.03 +- 0.001 (excluding 0, 0.027, 0.033, and 0.06). Reference search 2026-11-27: see radius_15yd."
+      "observe_source": "800179 Effect[1] SPELL_EFFECT_ENERGIZE MiscValue 0 POWER_MANA BasePoints 2 + DieSides 1 = 3% of missing mana (AscensionPrimalistSacredGrove.cpp:48-49, 98-109). Identical level-60 Primalist ally starts at 0 mana (100% missing, disable_regeneration true): timed uncast control reads 0; after real cast of 800180 and 1 tick at 2000 ms (wait_ms 2800), spell_energize_total(800179, power=0, target=ally) / max_power(0) reads 0.03 +- 0.001 (excluding 0, 0.027, 0.033, and 0.06). Paired with missing_mana_half (1244/2489 -> 37, strictly distinguishing missing mana from max mana). Reference search 2026-11-27: see radius_15yd."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (allies at half mana regain 3% of missing mana = 37 mana)",
+      "kind": "metric_delta",
+      "variant": "missing_mana_half",
+      "label_suffix": "missing_mana_half",
+      "quote": "Rage, and mana every $800186t1 sec.",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            1244
+          ]
+        ],
+        "control_wait": true,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "max_power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 2489,
+            "expected": 2489,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Grouped level-60 Primalist ally max mana is 2489, so starting at 1244 leaves exact 1245 missing mana"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_count",
+            "fields": {
+              "spell": 800179,
+              "power": 0,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 Mana energize tick of 800179 on grouped ally at wait_ms 2800"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "power",
+            "fields": {
+              "power": 0
+            },
+            "before_expected": 1244,
+            "expected": 1281,
+            "tolerance": 0,
+            "source": "Grouped ally live mana pool rises 1244 -> 1281 (+37 = 3% of 1245 missing mana, strictly excluding +74 = 3% of 2489 max mana)"
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800179,
+        "power": 0,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 37,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Missing-resource contrast arm for Sacred Grove 800179 Effect[1] (AscensionPrimalistSacredGrove.cpp:48-49, 98-109, 115-116 rewrites ENERGIZE_PCT to ENERGIZE and computes floor((max - current) * 3 / 100)): grouped level-60 Primalist ally (max_power(0) == 2489 precondition verified) starts at 1244 mana (1245 missing, disable_regeneration true). Timed uncast control reads 0; after real cast of 800180 and 1 tick at 2000 ms (wait_ms 2800), spell_energize_total(800179, power=0, target=ally) reads exact 37 (tol 0) and ally live mana rises 1244 -> 1281 (strictly excluding 0, +-10% [33.3, 40.7], and stock 3% of max mana / 2x = 74; mirrors missing_rage_half and 706340 hawk_missing_mana). Paired with missing_mana. Reference search 2026-11-27: see radius_15yd."
     },
     {
       "spell": 803973,
@@ -12975,14 +13131,14 @@
       "fields": {
         "stat": 4
       },
-      "before_expected": 108.0,
-      "expected": 129.6,
+      "before_expected": 108.14,
+      "expected": 129.78,
       "expected_ratio": 1.2,
       "tolerance": 0.005,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$s2 = 20 (Spell.dbc 805105 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 all stats, BasePoints 19 + DieSides 1 = +20%). Uncast control reads stat_exact stat 4 (Spirit) = 108.0; real cast of 805105 raises it to 129.6 (ratio 1.20 +- 0.005, strictly excluding 1.00, 1.18, 1.22, and 1.40). Reference search 2026-11-27: see duration."
+      "observe_source": "$s2 = 20 (Spell.dbc 805105 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 all stats, BasePoints 19 + DieSides 1 = +20%). Uncast control reads stat_exact stat 4 (Spirit) = 108.15 (Human Primalist +3% The Human Spirit, float32 108.149994; before floor 108.14); real cast of 805105 raises it to 129.78 (ratio 1.20 +- 0.005, strictly excluding 1.00, 1.18, 1.22, and 1.40). Reference search 2026-11-27: see duration."
     },
     {
       "spell": 805105,
@@ -13581,7 +13737,7 @@
       "expected": 0,
       "wait_ms": 500,
       "expire_ms": 16000,
-      "observe_source": "spell_ascension_neptulon_wrath::Select (AscensionPrimalistNeptulonWrath.cpp:43-50) and ExcludeTargetAuraSpell = 573255 (:85-86) block 537250 while Exhaustion 573255 is active. Exact Bloodmage 680679 precedent: before casts 807467 (ally gets 537250 and 573255); after expire_ms 16000, 537250 (15s) expires naturally while 573255 (60s) stays 1; recast attempt in after phase leaves 537250 == 0 while 573255 stays 1 (zero set_aura fixtures). Reference search 2026-11-27: see duration."
+      "observe_source": "807467 DBC ExcludeCasterAuraSpell = 573255 aborts cast 2 in Spell::CheckCast (Spell.cpp:5951-5952) with SPELL_FAILED_CASTER_AURASTATE (22) while Exhaustion 573255 is active on the caster (matching Bloodmage 680679 precedent; ally-side filtering via spell_ascension_neptulon_wrath::Select at AscensionPrimalistNeptulonWrath.cpp:43-50 and 537250->ExcludeTargetAuraSpell = 573255 at :85-86 is not reached on a same-caster recast). Before casts 807467 (ally gets 537250 and 573255); after expire_ms 16000, 537250 (15s) expires naturally while 573255 (60s) stays 1; recast attempt in after phase leaves 537250 == 0 while 573255 stays 1 (zero set_aura fixtures). Reference search 2026-11-27: see duration."
     }
   ],
   "player_observations": [],

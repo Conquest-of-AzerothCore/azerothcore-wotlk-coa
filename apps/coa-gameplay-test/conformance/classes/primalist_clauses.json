@@ -126,7 +126,8 @@
       "92150 cost_gate 520745 earthquake_cost_within with",
       "92150 cost_gate 520745 earthquake_cost_within beyond",
       "92150 cost_gate 520745 earthquake_cost_within next",
-      "92150 cost_gate 520745 earthquake_cost_within released"
+      "92150 cost_gate 520745 earthquake_cost_within released",
+      "92150 behaviour_metric_delta geode_barrage_cost"
     ],
     "kind": "claim"
   },
@@ -5110,7 +5111,8 @@
       {
         "claim": "and mana",
         "labels": [
-          "800180 behaviour_metric_delta missing_mana"
+          "800180 behaviour_metric_delta missing_mana",
+          "800180 behaviour_metric_delta missing_mana_half"
         ]
       }
     ]
