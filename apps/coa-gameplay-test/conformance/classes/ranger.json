@@ -11625,6 +11625,48 @@
       "trials": 300,
       "cast_power": 100,
       "observe_source": "Sucker Punch 681235 carries SpellFamilyFlags[1] 32768 like Assault 503103/803108. Instinctual Combatant 520572 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 99 + 1 = +100, EffectSpellClassMask word 1 134250498 (holds 32768): the guaranteed critical strike meant for Assault. Sucker Punch needs Playing Dirty 681787 on the caster (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34), a precondition fixture set before every cast in both arms. The treatment arm also sets 520572 (removed and set again before each cast, refresh) and every Sucker Punch must critically strike; the control arm casts without it (the reference character has no natural melee critical chance on the dummy). A modifier aimed at Assault that reaches the punch is the behaviour the sentence promises."
+    },
+    {
+      "spell": 807493,
+      "name": "Opportunist (Precision Shot critical share +50 points against a full-health dummy, pooled)",
+      "kind": "hit_ratio",
+      "variant": "opportunist_crit_rate",
+      "label_suffix": "opportunist_crit_rate",
+      "quote": "Increases the critical strike chance of Precision Shot by $s1% on enemies above 80% health.",
+      "expected": 1.0,
+      "observe_spell": 572113,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ],
+        "learn": [
+          807493
+        ]
+      },
+      "rate": "critical",
+      "expected_points": 50,
+      "trials": 160,
+      "parts": 75,
+      "streams": 8,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Precision Shot 572113 (Effect[0] EffectImplicitTargetA 6, no radius, no chain target; Effects 1 and 2 are auras on the struck enemy) is cast at the stream's own dummy by id; Opportunist 807493 changes the crit chance of its owner's Precision Shot against enemies above 80% health only (AscensionConditionalCombatData.h row 807493), and the streams are never grouped"
+      },
+      "observe_source": "Opportunist 807493 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1 = +50 ($s1), EffectSpellClassMask word 1 8388608 (Precision Shot, SpellFamilyFlags[1]); the conditional combat rule of AscensionConditionalCombatData.h adds the crit chance against targets above 80% health. The dummy stays at full health (above 80%). Precision Shot is cast by id at the dummy 15 yd away (minimum range 8 yd), Advantage 804329 (its cast gate) set in both arms; the control arm lacks Opportunist, the treatment arm learns it for real and unlearns it at the arm end. The share of critical hits of the treatment arm must exceed the control arm's by 50 points inside the band of 2.5 points (the larger of 5% and 2 points). Earlier single-scenario pilots (lot-a2f prove-07): crit_rate +51.07 points (99% +43.10 to +58.65, 280 hits per arm), not final for lack of hits. Sizing: 75 parts x 160 trials per arm (12000), half-width of the difference about 1.2 points at 50%."
     }
   ],
   "player_observations": [],
