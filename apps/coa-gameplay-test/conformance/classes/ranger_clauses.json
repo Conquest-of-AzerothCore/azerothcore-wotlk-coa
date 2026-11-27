@@ -315,9 +315,13 @@
     "spell": 504329,
     "clause": "Your Survival Potion now also heals you for $504328s1% of your maximum health with each tick.",
     "labels": [
-      "504329 effect_value 504328e0 #0"
+      "504329 effect_value 504328e0 #0",
+      "504329 behaviour_metric_delta tick_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-08"
   },
   {
     "spell": 573246,
@@ -327,8 +331,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
-    "source_prove": "prove-04"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01"
   },
   {
     "spell": 573246,
@@ -342,8 +346,14 @@
   {
     "spell": 573246,
     "clause": "Only usable on enemies below 20% health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573246 cast_gate blocked",
+      "573246 cast_gate allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01"
   },
   {
     "spell": 520353,
@@ -367,9 +377,14 @@
     "labels": [
       "520492 effect_value e0 #0",
       "520492 aura_amount e0 #0",
-      "520492 aura_duration_ms #1"
+      "520492 aura_duration_ms #1",
+      "520492 behaviour_metric_delta ally_haste",
+      "520492 behaviour_metric_delta ally_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06"
   },
   {
     "spell": 520492,
@@ -432,9 +447,24 @@
     "labels": [
       "520578 effect_value e0 #0",
       "520578 aura_amount e0 #0",
-      "520578 aura_duration_ms #1"
+      "520578 aura_duration_ms #1",
+      "520578 self cast_failure",
+      "520578 behaviour_dispel_removal 31589 self caster",
+      "520578 behaviour_dispel_removal 18267 self caster",
+      "520578 behaviour_dispel_removal 2818 self caster",
+      "520578 behaviour_dispel_removal 55095 self caster",
+      "520578 behaviour_dispel_removal 31589 self target",
+      "520578 behaviour_dispel_removal 18267 self target",
+      "520578 behaviour_dispel_removal 2818 self target",
+      "520578 behaviour_dispel_removal 55095 self target",
+      "520578 behaviour_metric_delta speed",
+      "520578 behaviour_cast_applies_aura duration",
+      "520578 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05"
   },
   {
     "spell": 520578,
@@ -521,9 +551,21 @@
     "clause": "causing them to become immune to roots and snares, and allowing their critical strikes to increase their movement speed by $520629s1% for $520629d.",
     "labels": [
       "520628 effect_value 520629e0 #3",
-      "520628 spell_duration 520629 #4"
+      "520628 spell_duration 520629 #4",
+      "520628 immunity 520628 cast",
+      "520628 immunity 520628 applied",
+      "520628 immunity 47021 without",
+      "520628 immunity 47021 with",
+      "520628 immunity 47021 control",
+      "520628 immunity 38767 without",
+      "520628 immunity 38767 with",
+      "520628 immunity 38767 control",
+      "520628 immunity 520628 expired"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05"
   },
   {
     "spell": 520753,
@@ -1062,9 +1104,13 @@
     "spell": 560959,
     "clause": "Increases the dodge chance provided by Briar Veil by $s1%.",
     "labels": [
-      "560959 effect_value e0 #0"
+      "560959 effect_value e0 #0",
+      "560959 behaviour_metric_delta briar_veil"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05"
   },
   {
     "spell": 561186,
@@ -1131,9 +1177,13 @@
     "spell": 561320,
     "clause": "Increases the movement speed granted by Adrenaline Rush by $s2%.",
     "labels": [
-      "561320 effect_value e1 #0"
+      "561320 effect_value e1 #0",
+      "561320 behaviour_metric_delta ar_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02"
   },
   {
     "spell": 561395,
@@ -1545,9 +1595,14 @@
     "labels": [
       "681539 effect_value e2 #0",
       "681539 aura_amount e2 #0",
-      "681539 aura_duration_ms #1"
+      "681539 aura_duration_ms #1",
+      "681539 behaviour_metric_delta ally_resist",
+      "681539 behaviour_metric_delta ally_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-09"
   },
   {
     "spell": 681539,
@@ -1884,9 +1939,15 @@
     "labels": [
       "706399 effect_value e0 #1",
       "706399 aura_amount e0 #1",
-      "706399 aura_duration_ms #2"
+      "706399 aura_duration_ms #2",
+      "706399 behaviour_metric_delta ally_ap",
+      "706399 behaviour_metric_delta ally_sp",
+      "706399 behaviour_metric_delta ally_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07"
   },
   {
     "spell": 706399,
@@ -2004,9 +2065,13 @@
     "spell": 705094,
     "clause": "You now emanate an aura around you, increasing the Armor of party and raid members by ${$m1}.",
     "labels": [
-      "705094 effect_value e0 #0"
+      "705094 effect_value e0 #0",
+      "705094 behaviour_metric_delta ally_armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06"
   },
   {
     "spell": 705094,
@@ -2355,8 +2420,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
-    "source_prove": "prove-03"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07"
   },
   {
     "spell": 800086,
@@ -2364,9 +2429,14 @@
     "labels": [
       "800086 aura_duration_ms #0",
       "800086 effect_value e0 #1",
-      "800086 aura_amount e0 #1"
+      "800086 aura_amount e0 #1",
+      "800086 behaviour_metric_delta ally_crit",
+      "800086 behaviour_metric_delta ally_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07"
   },
   {
     "spell": 800086,
@@ -2386,9 +2456,12 @@
     "spell": 800086,
     "clause": "@ext:All Ranger's Horn spells share a cooldown.:ext@",
     "labels": [
-      "800086 effect_value #3"
+      "800086 behaviour_metric_delta shared_refused_800088"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-07"
   },
   {
     "spell": 800088,
@@ -2398,8 +2471,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
-    "source_prove": "prove-03"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02"
   },
   {
     "spell": 800088,
@@ -2431,9 +2504,12 @@
     "spell": 800088,
     "clause": "@ext:All Ranger's Horn spells share a cooldown.:ext@",
     "labels": [
-      "800088 effect_value #4"
+      "800088 behaviour_metric_delta shared_refused_800086"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02"
   },
   {
     "spell": 800093,
@@ -2574,16 +2650,19 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
-    "source_prove": "prove-06"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02"
   },
   {
     "spell": 800261,
     "clause": "@ext:Shares a cooldown with other Quivers.:ext@",
     "labels": [
-      "800261 effect_value #2"
+      "800261 behaviour_metric_delta shared_refused_800260"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02"
   },
   {
     "spell": 800262,
@@ -2928,8 +3007,13 @@
   {
     "spell": 802839,
     "clause": "$?s504329[\r\nIn addition, restore $504328s1% of your maximum health  with each tick.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504329 behaviour_metric_delta tick_heal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-08"
   },
   {
     "spell": 803104,
@@ -2994,8 +3078,14 @@
   {
     "spell": 503103,
     "clause": "Only usable on enemies below 20% health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "503103 cast_gate blocked",
+      "503103 cast_gate allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01"
   },
   {
     "spell": 803113,
@@ -3237,8 +3327,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
-    "source_prove": "prove-03"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02"
   },
   {
     "spell": 806359,
@@ -3269,9 +3359,12 @@
     "spell": 806359,
     "clause": "@ext:All Ranger's Horn spells share a cooldown.:ext@",
     "labels": [
-      "806359 effect_value #4"
+      "806359 behaviour_metric_delta shared_refused_800088"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02"
   },
   {
     "spell": 806360,
@@ -3281,8 +3374,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "d3dd607291d2d6793f72c7b13537f94fd7748d40a79a326db6a8b4cb2ed41068",
-    "source_prove": "prove-03"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06"
   },
   {
     "spell": 806360,
@@ -3290,9 +3383,14 @@
     "labels": [
       "806360 aura_duration_ms #0",
       "806360 effect_value e0 #1",
-      "806360 aura_amount e0 #1"
+      "806360 aura_amount e0 #1",
+      "806360 behaviour_metric_delta ally_haste",
+      "806360 behaviour_metric_delta ally_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06"
   },
   {
     "spell": 806360,
@@ -3314,9 +3412,12 @@
     "spell": 806360,
     "clause": "@ext:All Ranger's Horn spells share a cooldown.\r\n:ext@",
     "labels": [
-      "806360 effect_value #4"
+      "806360 behaviour_metric_delta shared_refused_800086"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06"
   },
   {
     "spell": 806448,
