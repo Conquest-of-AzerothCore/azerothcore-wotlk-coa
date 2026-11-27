@@ -180,6 +180,7 @@ def owned_spawn_pickup_scenario(class_file: dict, spec: OwnedSpawnPickupSpec) ->
                 measurement(read_label(spec, 'control aura'), ALLY, 'aura', **pickup),
                 measurement(read_label(spec, 'control heal'), ALLY, 'spell_heal_total', **pickup,
                             caster_entry=spec.entry, target=ALLY),
+                measurement(read_label(spec, 'placed at'), CASTER, 'game_time_ms'),
                 place(spec, chain, ALLY, spec.inside_yd, ALLY_BEARING)]
              + position_steps(spec, 'treatment start'))
     marks = []
@@ -225,7 +226,9 @@ def owned_spawn_pickup_scenario(class_file: dict, spec: OwnedSpawnPickupSpec) ->
                      f'the creature must be consumed and {chain.pickup_spell} applied to the ally. The 2D '
                      f'distances are read in the control arm, and the inside distance is taken from the ally\'s '
                      f'position after its placement and the creature\'s position read at the end of the control '
-                     f'(it must not move), because the pickup can land before a later read; {spec.owner_aura} is '
+                     f'(it must not move), because the pickup can land before a later read; the game time is read '
+                     f'just before the inside placement, so a pickup before the first poll is bracketed from the '
+                     f'placement; {spec.owner_aura} is '
                      f'read on the caster in both '
                      f'arms. Judged: {measured_text}.'),
         'players': [player_fixture(class_file), {**player_fixture(class_file), 'id': ALLY}],
@@ -240,6 +243,7 @@ def owned_spawn_pickup_scenario(class_file: dict, spec: OwnedSpawnPickupSpec) ->
              'inside': {axis: read_label(spec, f'treatment start ally {axis}') for axis in AXES},
              'reads': {read: read_label(spec, read)
                        for read in ('spawn count', 'control owner aura', 'control speed before', 'control count',
+                                    'placed at',
                                     'control aura', 'control heal', 'treatment aura', 'treatment heal',
                                     'treatment max health', 'treatment speed', 'treatment owner aura')},
              'polls': marks}
@@ -270,16 +274,14 @@ def layout_fault(model: dict, values: dict) -> str | None:
 def pickup_poll(model: dict, values: dict) -> tuple[int, float, float] | str:
     marks = model['polls']
     counts = [values[count] for _, count, _ in marks]
-    if counts[0] != 1:
-        return 'unmeasured', (f'the pickup edge is not bracketed: the creature count was {counts[0]:g} at the first '
-                              f'poll after the inside placement')
+    placed_at = values[model['reads']['placed at']]
     gone = next((index for index, value in enumerate(counts) if value == 0), None)
     if gone is None:
         return 'alert', (f'the creature was not consumed within {len(marks)} polls '
-                         f'({values[marks[-1][0]] - values[marks[0][0]]:g} ms) with the ally inside the radius')
+                         f'({values[marks[-1][0]] - placed_at:g} ms) with the ally inside the radius')
     if any(value != 0 for value in counts[gone:]) or any(value != 1 for value in counts[:gone]):
         return 'unmeasured', f'the polled creature count is not one then none: {counts}'
-    return gone, values[marks[gone - 1][0]], values[marks[gone][0]]
+    return gone, placed_at if gone == 0 else values[marks[gone - 1][0]], values[marks[gone][0]]
 
 
 def owned_spawn_pickup_verdict(base, run, model: dict):
@@ -316,8 +318,8 @@ def owned_spawn_pickup_verdict(base, run, model: dict):
         return replace(base, status='alert', explanation='the creature was consumed but the ally holds no pickup aura')
     pickup_text = (f'the ally beyond the {model["radius"]:g} yd radius got nothing and the creature stayed; placed '
                    f'inside, it '
-                   f'consumed the creature in ({before_at - values[model["polls"][0][0]]:g}, '
-                   f'{after_at - values[model["polls"][0][0]]:g}] ms')
+                   f'consumed the creature in ({before_at - read["placed at"]:g}, '
+                   f'{after_at - read["placed at"]:g}] ms after the placement')
     if model['measure'] == 'heal':
         return heal_verdict(base, read, model, pickup_text)
     return speed_verdict(base, read, model, pickup_text, remaining, after_at - before_at)

@@ -16,7 +16,8 @@ creature's lifetime is `spawn_spell`'s duration, and the scenario's waits after 
 Control: for three periods plus 200 ms the ally stays `beyond_yd` away; the creature must remain, and the ally gets
 neither the pickup aura nor its heal. Treatment: the same ally is placed `inside_yd` from the creature; the creature
 count, game time and the pickup aura's remaining duration on the ally are polled every 25 ms for one period plus
-200 ms. The creature must go exactly once and the aura be on the ally from then on. The 2D distances
+200 ms. The game time is also read just before the inside placement (ADR 1347): a pickup that lands before the first
+poll is bracketed from that read. The creature must go exactly once and the aura be on the ally from then on. The 2D distances
 (`owned_creature_distance_2d`) and the creature's position are read in the control arm; the inside distance comes from
 the ally's position after its placement and the creature's position at the end of the control (the creature must not
 move), because the pickup can land before a later distance read. `owner_aura` is read on the caster in both arms.
@@ -26,8 +27,7 @@ percent of the ally's maximum health, floored, within 1. `measure: "speed"` judg
 1 plus the stated percent after, within 0.001) and the aura's duration, bracketed by the remaining duration at the
 first poll that sees the creature gone and the poll gap before it, against the G-19 band. A broken fixture (no
 creature after the placements, no owner aura, a unit off its side of the radius, the creature gone in the control
-with nobody picking it up, the creature already gone at the first poll so the pickup edge is not bracketed) is
-unmeasured; a pickup beyond the radius or none inside it alerts.
+with nobody picking it up, a polled count that is not one then none) is unmeasured; a pickup beyond the radius or none inside it alerts.
 
 `ally_grouped: false` leaves the ally out of the caster's group: the mutant, since a script that keeps raid members only
 then never hands the pickup over and the treatment alerts.

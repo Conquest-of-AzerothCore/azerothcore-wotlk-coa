@@ -15,6 +15,7 @@ SPEED_ENTRY = {**HEAL_ENTRY, 'quote': 'and gain $561007s1% increased movement sp
                'measure': 'speed'}
 MAX_HEALTH = 4321.0
 CENTRE = (-8900.0, -120.0)
+PLACED_AT = 49950.0
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -32,7 +33,7 @@ class OwnedSpawnPickupTests(unittest.TestCase):
                   model['reads']['control aura']: 0.0, model['reads']['control heal']: 0.0,
                   model['reads']['treatment aura']: 1.0, model['reads']['treatment heal']: 216.0,
                   model['reads']['treatment max health']: MAX_HEALTH, model['reads']['treatment speed']: 1.4,
-                  model['reads']['treatment owner aura']: 1.0}
+                  model['reads']['treatment owner aura']: 1.0, model['reads']['placed at']: PLACED_AT}
         for moment, units in model['distances'].items():
             for unit, label in units.items():
                 values[label] = 3.0 + (unit != 'ally')
@@ -88,13 +89,28 @@ class OwnedSpawnPickupTests(unittest.TestCase):
                 self.assertEqual(self.judged(entry, gone_at=None).status, 'alert')
                 self.assertEqual(self.judged(entry, treatment_aura=0.0).status, 'alert')
 
-    def test_a_creature_already_gone_at_the_first_poll_is_unmeasured_not_an_alert(self):
+    def test_the_game_time_is_read_just_before_the_inside_placement(self):
+        scenario, expectation = self.built(HEAL_ENTRY)
+        steps = scenario['steps']
+        placements = [index for index, step in enumerate(steps) if step['action'] == 'relocate']
+        mark = steps[placements[-1] - 1]
+        self.assertEqual((mark['action'], mark.get('metric'), mark.get('label')),
+                         ('assert', 'game_time_ms', expectation.model['reads']['placed at']))
+        self.assertIn('bracketed from the placement', scenario['contract'])
+
+    def test_a_pickup_before_the_first_poll_is_bracketed_from_the_placement(self):
         for entry in (HEAL_ENTRY, SPEED_ENTRY):
             with self.subTest(measure=entry['measure']):
                 verdict = self.judged(entry, gone_at=0)
-                self.assertEqual(verdict.status, 'unmeasured')
-                self.assertIn('not bracketed', verdict.explanation)
+                self.assertEqual(verdict.status, 'ok', verdict.explanation)
+                self.assertIn('in (0, 50] ms after the placement', verdict.explanation)
                 self.assertEqual(self.judged(entry, gone_at=1).status, 'ok')
+        self.assertEqual(self.judged(SPEED_ENTRY, gone_at=0).detail['duration_ms'], [4995.0, 5045.0])
+
+    def test_a_wrong_pickup_before_the_first_poll_still_alerts(self):
+        self.assertEqual(self.judged(HEAL_ENTRY, gone_at=0, treatment_heal=432.0).status, 'alert')
+        self.assertEqual(self.judged(SPEED_ENTRY, gone_at=0, treatment_speed=1.3).status, 'alert')
+        self.assertEqual(self.judged(HEAL_ENTRY, gone_at=0, treatment_aura=0.0).status, 'alert')
 
     def test_a_wrong_heal_speed_or_duration_alerts(self):
         self.assertEqual(self.judged(HEAL_ENTRY, treatment_heal=432.0).status, 'alert')
