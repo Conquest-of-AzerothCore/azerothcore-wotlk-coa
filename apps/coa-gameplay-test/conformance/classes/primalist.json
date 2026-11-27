@@ -10604,6 +10604,2050 @@
       "trials": 20,
       "void_on_cast_failure": true,
       "observe_source": "$805644s3 = 5% more damage per stack (Spell.dbc 805644 Effect[2] aura 108 ADD_PCT_MODIFIER MiscValue 0 SPELLMOD_DAMAGE BasePoints 4 + DieSides 1 = +5% per stack on EffectSpellClassMask 1 Wildclaw 520566). Earned via real avoided_grant (6 stationary strikers 36 with 42716/62531/2116852, dodge 100 / parry 0 for 2000 ms + 1000 ms lead -> >= 12 dodges per trial, capping 805644 at 5 stacks = +25% before every treatment Wildclaw cast; read present in treatment and absent in control, else void). At attack_power 10000, 20 non-crit trials of Wildclaw 520566 (cast_power 1000) at striker measure ratio 1.25 (+25%, G-19 band +23% to +27%, excludes 0% and +50%). Reference search 2026-11-27: see duration_held."
+    },
+    {
+      "spell": 500935,
+      "name": "Boon of the Turtle (Physical damage taken -10%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken_physical",
+      "label_suffix": "damage_taken_physical",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "Reduces your damage taken by $s3%",
+      "strike_spell": 42395,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 2200,
+      "arms": [
+        {
+          "name": "control",
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "opening_casts": [
+            [
+              500935,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s3 = 10 (Spell.dbc 500935 Effect[2] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127 all schools, BasePoints -11 + DieSides 1 = -10%; instant, DurationIndex 21 permanent, 14% base mana; AscensionPrimalistBoons.cpp:48-109 aura_ascension_primalist_boon leaves amount at -10 without Primal Convergence 800181). Lacerating Slash 42395 (fixed 1735 Physical bleed every 2000 ms, ignores armor) strikes control (no Boon) vs treatment (real opening cast of 500935): expected ratio 0.90 (G-19 band +-2 pts -> [0.88, 0.92]). Reference search 2026-11-27: coa-history 500935 has 107 casts and 2679 DAMAGE_SHIELD events across 17 logs; bindmysoul/coabuildhub match tooltip; installed server Spell.dbc governs."
+    },
+    {
+      "spell": 500935,
+      "name": "Boon of the Turtle (Magic damage taken -10%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken_magic",
+      "label_suffix": "damage_taken_magic",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "Reduces your damage taken by $s3%",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 300,
+      "arms": [
+        {
+          "name": "control",
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "opening_casts": [
+            [
+              500935,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s3 = 10 (Spell.dbc 500935 Effect[2] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 all schools, -10%). Light of the Naaru 41394 (fixed 1100 Holy magic damage) strikes control (no Boon) vs treatment (real opening cast of 500935): expected ratio 0.90. Reference search 2026-11-27: see damage_taken_physical."
+    },
+    {
+      "spell": 500935,
+      "name": "Boon of the Turtle (Nature damage shield triggers on melee strikes)",
+      "kind": "metric_delta",
+      "variant": "shield_hits",
+      "label_suffix": "shield_hits",
+      "quote": "and causes you to deal $s2 Nature damage to melee attackers.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "setup_casts": [
+        500935
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1200,
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 8,
+        "wait_ms": 300
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_at_most": 1000,
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 591
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "500935 Effect[1] aura 15 SPELL_AURA_DAMAGE_SHIELD, BasePoints 3, DieSides 0, BaseLevel 4, RealPointsPerLevel 0.75 (level 60 base = 3 + int32(56*0.75) = 45 Nature; SchoolMask 8; Spell.dbc). Unit::DealDamageShieldDamage (Unit.cpp:2341-2393) emits SMSG_SPELLDAMAGESHIELD (opcode 591, spell id at u32 index 4, damage at index 5; Bloodmage 501667 / Necromancer 501965 precedent). Hostile striker casts melee Strike 11976 8 times 300 ms apart in both phases with 823764 preventing partial resist: 0 packets before (control without 500935), >= 1 after real cast of 500935. Residual false-fail sizing: 8 strikes of 11976 + white swings against ~21% total melee avoidance (~10.9% dodge + ~5% parry + ~5% miss) gives P(0 hits) <= 0.21^8 ~= 3.8e-6 << 0.1%. Reference search 2026-11-27: coa-history 500935 has 2679 DAMAGE_SHIELD events across 17 logs."
+    },
+    {
+      "spell": 500935,
+      "name": "Boon of the Turtle (damage shield spell id in SMSG_SPELLDAMAGESHIELD)",
+      "kind": "metric_delta",
+      "variant": "shield_spell",
+      "label_suffix": "shield_spell",
+      "quote": "and causes you to deal $s2 Nature damage to melee attackers.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "setup_casts": [
+        500935
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1200,
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 8,
+        "wait_ms": 300
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "before_expected": -1,
+      "expected": 500935,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 591,
+        "index": 4
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "500935 SMSG_SPELLDAMAGESHIELD (opcode 591) spell word (u32 index 4): -1 before (no packet without 500935), 500935 after real cast of 500935. Reference search 2026-11-27: see shield_hits."
+    },
+    {
+      "spell": 500935,
+      "name": "Boon of the Turtle (damage shield Nature damage amount)",
+      "kind": "metric_delta",
+      "variant": "shield_damage",
+      "label_suffix": "shield_damage",
+      "quote": "and causes you to deal $s2 Nature damage to melee attackers.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "setup_casts": [
+        500935
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1200,
+      "strike": {
+        "spell": 11976,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 8,
+        "wait_ms": 300
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "before_expected": -1,
+      "expected": 38,
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 591,
+        "index": 5
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 45 at level 60 (Spell.dbc 500935 Effect[1] aura 15 BasePoints 3 + int32((60-4)*0.75) = 45 Nature at 0 SP). Unit::DealDamageShieldDamage (Unit.cpp:2367) calls SpellDamageBonusDone against the non-player creature striker, where Primalist's active -15% PvE class tuning aura 887019 (AscensionClassTuning.h:40, aura 341 SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT, Unit.cpp:10043-10060) scales 45 * 0.85 -> 38. SMSG_SPELLDAMAGESHIELD (opcode 591) damage word (u32 index 5): -1 before (no packet), 38 after real cast of 500935 with 823764 preventing partial resist. Reference search 2026-11-27: see shield_hits."
+    },
+    {
+      "spell": 500935,
+      "name": "Boon mutual exclusivity",
+      "kind": "exclusivity",
+      "quote": "Only 1 Boon may be active at a time.",
+      "chain": [
+        500935,
+        500939,
+        500943,
+        504856,
+        800137
+      ],
+      "wait_ms": 1500,
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260907_02_exclusive_self_buffs.sql spell_group 1132 (stack_rule 2, SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists all five Primalist Boons: Turtle 500935, Bear 500939, Hawk 500943, Lion 504856, and Wolf 800137 (each instant, DurationIndex 21 permanent, 14% base mana, CategoryRecoveryTime 1000 ms). Casts each Boon in turn and loops back to 500935, verifying each cast removes the previous Boon and keeps only itself. Reference search 2026-11-27: coa-history shows all 5 Boons cast in live logs; installed Spell.dbc and pending_db_world govern."
+    },
+    {
+      "spell": 500939,
+      "name": "Boon of the Bear (melee attack power +10%)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Increases your melee attack power, your melee haste, and your rage generated from auto attacks by $s2%.",
+      "trigger_spell": 500939,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 126.0,
+      "expected": 138.6,
+      "expected_ratio": 1.1,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 10 (Spell.dbc 500939 Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 9 + DieSides 1 = +10%; instant, 14% base mana, DurationIndex 21 permanent; AscensionPrimalistBoons.cpp:48-109 leaves +10% without Primal Convergence 800181). Control skips cast (baseline Wildwalker AP 126.0); treatment casts 500939 for real and reads live attack_power 138.6 (ratio 1.10, tol 0.005 excludes 1.00 and 1.20). Reference search 2026-11-27: coa-history 500939 has 70 casts across 23 logs; bindmysoul/coabuildhub match tooltip."
+    },
+    {
+      "spell": 500939,
+      "name": "Boon of the Bear (melee haste +10%)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "Increases your melee attack power, your melee haste, and your rage generated from auto attacks by $s2%.",
+      "trigger_spell": 500939,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3300,
+      "expected": 3000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 10 (Spell.dbc 500939 Effect[2] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 9 + DieSides 1 = +10%). Control skips cast (Wildwalker 2H War Maul 2533 base attack time 3300 ms); treatment casts 500939 for real and reads attack_time_ms hand 0 = 3300 / 1.10 = 3000 ms (tol 1 ms excludes 3300 ms and +-1% haste). Reference search 2026-11-27: see attack_power."
+    },
+    {
+      "spell": 500939,
+      "name": "Boon of the Bear (Rage generated from auto attacks +10%)",
+      "kind": "metric_delta",
+      "variant": "rage_from_auto_attacks",
+      "label_suffix": "rage_from_auto_attacks",
+      "quote": "Increases your melee attack power, your melee haste, and your rage generated from auto attacks by $s2%.",
+      "trigger_spell": 500939,
+      "gate_spell": 500939,
+      "gate_cast": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 2,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_total",
+        "fields": {
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0.6,
+      "expected": 0.66,
+      "expected_ratio": 1.1,
+      "tolerance": 0.015,
+      "wait_ms": 110000,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 10 (Spell.dbc 500939 Effect[1] aura 213 SPELL_AURA_MOD_RAGE_FROM_DAMAGE_DEALT, BasePoints 9 + DieSides 1 = +10%; Unit::RewardRage at Unit.cpp:17780-17811). At level 60 (rageconversion = 230.6) with base Wildwalker AP 126 and 2H War Maul 2533 (3300 ms before, 3000 ms after) under force_crit melee, measured runs record 412-434 melee damage (267-280 Rage) over 2 swings in before and 560-646 melee damage (399-459 Rage) over 3 swings in after (+10% melee haste fits a 3rd swing in 6600 ms, which ratio_to_metric with increments: true cancels cleanly), yielding raw Rage per damage ~0.645-0.648 before and ~0.711-0.713 after (exact ratio 1.10, tol 0.015 excludes 1.00 and 1.20; cumulative Rage 679-726 < 1000 cap). Caster spawns at 1000 Rage; wait_ms 110000 drains Rage to 0 out of combat before the before phase while combat with the stationary dummy keeps Rage undecayed between phases (Bloodmage 572800 precedent); gate_cast casts 500939 (mana cost, zero Rage touched) between phases with void_on_cast_failure true. Reference search 2026-11-27: see attack_power."
+    },
+    {
+      "spell": 500943,
+      "name": "Boon of the Hawk (spell haste +12%)",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Increases your spell haste by $s2%,",
+      "trigger_spell": 500943,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.892857,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 12 (Spell.dbc 500943 Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS, BasePoints 11 + DieSides 1 = +12%; instant, 14% base mana, DurationIndex 21 permanent). Control skips cast (baseline cast_speed_multiplier 1.0); treatment casts 500943 for real and reads 1 / 1.12 = 0.892857 (tol 0.001 excludes 1.0 and +-1% spell haste). Reference search 2026-11-27: coa-history 500943 has 1 cast and child 997800 has 1027 SPELL_HEAL events across 11 logs; bindmysoul/coabuildhub match tooltip."
+    },
+    {
+      "spell": 500943,
+      "name": "Boon of the Hawk (ability Rage cost -10%)",
+      "kind": "metric_delta",
+      "variant": "ability_cost",
+      "label_suffix": "ability_cost",
+      "quote": "reduces the cost of spells and abilities by $s1%,",
+      "trigger_spell": 706494,
+      "target": "dummy",
+      "setup_casts": [
+        500943
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "setup_only_after": true,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 200,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (Spell.dbc 500943 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 all schools, BasePoints -11 + DieSides 1 = -10%). Rylak's Bite R7 706494 (PowerType 1 Rage, ManaCost 200 raw Rage, 2 charges, no offhand trigger) is cast at dummy from 200 raw Rage (matching pay_power_steps after setup_casts) with regeneration disabled: before phase (no 500943) spends 200 -> 0 Rage; after phase (real cast of 500943, which uses mana and does not touch Rage) spends int32(200 * 0.90) = 180 -> 20 Rage remaining (tol 0.5 excludes 0 and 40). Reference search 2026-11-27: see spell_haste."
+    },
+    {
+      "spell": 500943,
+      "name": "Boon of the Hawk (spell mana cost -10%)",
+      "kind": "metric_delta",
+      "variant": "spell_cost",
+      "label_suffix": "spell_cost",
+      "quote": "reduces the cost of spells and abilities by $s1%,",
+      "trigger_spell": 570755,
+      "target": "caster",
+      "setup_casts": [
+        500943
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "setup_only_after": true,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "cast_power": 1500,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1196,
+      "expected": 1050,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (Spell.dbc 500943 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT MiscValue 127 -10%). Level-60 Primalist base mana is 1268: Earthen Endurance R4 570755 (instant, 24% base mana) costs int32(1268*0.24) = 304 mana, and Boon of the Hawk 500943 (instant, 14% base mana) costs int32(1268*0.14) = 177 mana. Cast at caster from cast_power 1500 with regeneration disabled: before phase spends 304 -> 1196 mana; after phase casts 500943 (-177) then 570755 at -10% (int32(304*0.90) = 273) -> 1500 - 177 - 273 = 1050 mana (tol 1 excludes 1019 = no discount and 1081 = -20%; Witch Doctor 800195 cost_spent precedent). Reference search 2026-11-27: see spell_haste."
+    },
+    {
+      "spell": 500943,
+      "name": "Boon of the Hawk (regenerates 1% maximum health per tick)",
+      "kind": "metric_delta",
+      "variant": "periodic_heal",
+      "label_suffix": "periodic_heal",
+      "quote": "and causes you to regenerate $s3% of maximum health every $t3 sec.",
+      "trigger_spell": 500943,
+      "target": "caster",
+      "cast_in_before": false,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 997800,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = 1, $t3 = 5 (Spell.dbc 500943 Effect[2] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, BasePoints 0 + DieSides 1 = 1%, Amplitude 5000 ms, AttributesEx5 0x20 without 0x200 initial tick, TriggerSpell 997800 SPELL_EFFECT_HEAL_PCT). Caster is held at 5000/10000 HP with regeneration disabled: uncast control reads 0; after real cast of 500943 and 5500 ms wait (1 tick at 5000 ms), spell_heal_total of 997800 reads exactly 100 (1% of 10000). Reference search 2026-11-27: coa-history 997800 has 1027 SPELL_HEAL events across 11 logs."
+    },
+    {
+      "spell": 500943,
+      "name": "Boon of the Hawk (no heal tick before 5 sec)",
+      "kind": "metric_delta",
+      "variant": "period_lower",
+      "label_suffix": "period_lower",
+      "quote": "and causes you to regenerate $s3% of maximum health every $t3 sec.",
+      "trigger_spell": 500943,
+      "target": "caster",
+      "cast_in_before": false,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 997800,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4750,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4600,
+          4900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$t3 = 5 (Spell.dbc 500943 Effect[2] Amplitude 5000 ms, AttributesEx5 0x20 without SPELL_ATTR5_EXTRA_INITIAL_PERIOD 0x200). Lower bracket: real cast of 500943 read at wait_ms 4750 (game_time [4600, 4900] ms, before 5000 ms) has 0 ticks of 997800. Reference search 2026-11-27: see periodic_heal."
+    },
+    {
+      "spell": 500943,
+      "name": "Boon of the Hawk (first heal tick arrives by 5.25 sec)",
+      "kind": "metric_delta",
+      "variant": "period_upper",
+      "label_suffix": "period_upper",
+      "quote": "and causes you to regenerate $s3% of maximum health every $t3 sec.",
+      "trigger_spell": 500943,
+      "target": "caster",
+      "cast_in_before": false,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 997800,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5250,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5100,
+          5400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$t3 = 5 (Spell.dbc 500943 Effect[2] Amplitude 5000 ms). Upper bracket: real cast of 500943 read at wait_ms 5250 (game_time [5100, 5400] ms, right after 5000 ms) has exactly 1 tick of 997800. Combined with period_lower [4600, 4900] -> 0 and period_two_ticks [10100, 10500] -> 2, brackets the 5000 ms period to +-5%. Reference search 2026-11-27: see periodic_heal."
+    },
+    {
+      "spell": 500943,
+      "name": "Boon of the Hawk (second heal tick arrives by 10.3 sec)",
+      "kind": "metric_delta",
+      "variant": "period_two_ticks",
+      "label_suffix": "period_two_ticks",
+      "quote": "and causes you to regenerate $s3% of maximum health every $t3 sec.",
+      "trigger_spell": 500943,
+      "target": "caster",
+      "cast_in_before": false,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 997800,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 10300,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          10100,
+          10500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$t3 = 5 (Spell.dbc 500943 Effect[2] Amplitude 5000 ms). Second-tick proof: real cast of 500943 read at wait_ms 10300 (game_time [10100, 10500] ms, right after 2*5000 ms) has exactly 2 ticks of 997800, proving recurring 5000 ms cadence rather than a one-shot delayed heal. Reference search 2026-11-27: see periodic_heal."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (charm resist +40%)",
+      "kind": "taken_hit",
+      "variant": "charm_resist",
+      "label_suffix": "charm_resist",
+      "judge": "resist_rate",
+      "expected_points": 40,
+      "quote": "Increases your chance to resist fear, charm, and sleep effects by $s1%",
+      "strike_spell": 6358,
+      "striker_entry": 929,
+      "trials": 800,
+      "parts": 36,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              504856,
+              1
+            ],
+            [
+              505217,
+              0
+            ]
+          ]
+        }
+      ],
+      "observe_source": "$s1 = 40 (Spell.dbc 504856 Effect[0] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE MiscValue 1 MECHANIC_CHARM, BasePoints 39 + DieSides 1 = +40%). Unit::MagicSpellHitResult (Unit.cpp:4056) adds victim->GetMechanicResistChance(spell)*100 (Unit.cpp:3726-3744) to the resist roll of a magic-class spell. Striker entry 929 (Dreadlord Malganis, faction 14, scriptless, type_flags 4 CREATURE_TYPE_FLAG_BOSS_MOB -> isWorldBoss() true) avoids player diminishing-returns immunity (Spell.cpp:3185 skips IncrDiminishing for world bosses; Creature::getLevelForTarget sets level 63 -> 1% base miss rate in both arms, additive +40 pts in treatment -> 41%). Seduction 6358 (DmgClass 1 magic, Mechanic 1 Charm, Aura 12 stun so caster never wanders, creature cast is TRIGGERED_FULL_MASK instant, Shadow school 32, 0 Shadow resist on caster) is cast 800 times per part. Treatment sets [504856, 1] then immediately clears linked periodic dispel [505217, 0] (rev_1789879777708923900.sql spell_linked_spell 504856->505217) so 505217's 3s dispel pulse cannot remove landed debuffs during the 300 ms strike wait (periodic dispel is proven separately by dispel_charm/fear/sleep/radius/period entries). Precondition fixture note: resist_rate arm steps emit only set_aura (Witch Doctor 804226 / Bloodmage 560074 precedent). Sizing: 36 parts x 800 trials = 28800 per arm (control p ~ 0.01, treatment p ~ 0.41): se = sqrt((0.01*0.99 + 0.41*0.59)/28800)*100 = 0.296 pts, 99% half-width = 0.762 <= 1.0 pt power_limit (band +-2 pts -> [38, 42]), margin 4.19 se -> residual false-fail ~5.6e-5 per pair (<= 0.1%). Reference search 2026-11-27: coa-history 504856 has 15 casts and 505217 has 164 applies."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (fear resist +40%)",
+      "kind": "taken_hit",
+      "variant": "fear_resist",
+      "label_suffix": "fear_resist",
+      "judge": "resist_rate",
+      "expected_points": 40,
+      "quote": "Increases your chance to resist fear, charm, and sleep effects by $s1%",
+      "strike_spell": 3109,
+      "striker_entry": 929,
+      "trials": 800,
+      "parts": 36,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              504856,
+              1
+            ],
+            [
+              505217,
+              0
+            ]
+          ]
+        }
+      ],
+      "observe_source": "$s1 = 40 (Spell.dbc 504856 Effect[1] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE MiscValue 5 MECHANIC_FEAR, BasePoints 39 + DieSides 1 = +40%). Presence of Death 3109 (DmgClass 1 magic, Mechanic 5 Fear, Aura 12 stun so caster never wanders out of range, TargetA 16 5 yd around caster, Shadow school 32, Dur 10000 ms) cast by world-boss striker 929 (avoids DR at Spell.cpp:3185; control p ~ 0.01, treatment p ~ 0.41); treatment clears linked 505217 so periodic dispel cannot interfere during the 300 ms wait. Sizing: 36 parts x 800 = 28800 per arm (se 0.296 pts, 99% half-width 0.762 <= 1.0 pt; see charm_resist). Reference search 2026-11-27: see charm_resist."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (sleep resist +40%)",
+      "kind": "taken_hit",
+      "variant": "sleep_resist",
+      "label_suffix": "sleep_resist",
+      "judge": "resist_rate",
+      "expected_points": 40,
+      "quote": "Increases your chance to resist fear, charm, and sleep effects by $s1%",
+      "strike_spell": 9159,
+      "striker_entry": 929,
+      "trials": 800,
+      "parts": 36,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              504856,
+              1
+            ],
+            [
+              505217,
+              0
+            ]
+          ]
+        }
+      ],
+      "observe_source": "$s1 = 40 (Spell.dbc 504856 Effect[2] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE MiscValue 10 MECHANIC_SLEEP, BasePoints 39 + DieSides 1 = +40%). Sleep 9159 (DmgClass 1 magic, Mechanic 10 Sleep, Aura 12 stun so caster never wanders, instant, Shadow school 32, Dur 10000 ms) cast by world-boss striker 929 (avoids DR at Spell.cpp:3185; control p ~ 0.01, treatment p ~ 0.41); treatment clears linked 505217 so periodic dispel cannot interfere during the 300 ms wait. Sizing: 36 parts x 800 = 28800 per arm (se 0.296 pts, 99% half-width 0.762 <= 1.0 pt; see charm_resist). Reference search 2026-11-27: see charm_resist."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (dispels exactly 1 fear from party member per pulse)",
+      "kind": "metric_delta",
+      "variant": "dispel_fear_count",
+      "label_suffix": "dispel_fear_count",
+      "quote": "and causes you to dispel $853226s1 fear,",
+      "trigger_spell": 504856,
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 3109
+      },
+      "fields_sum": {
+        "spell": 65931
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3100,
+          3800
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "control_wait": true,
+        "ally_auras": [
+          [
+            3109,
+            1,
+            "ally",
+            "dummy"
+          ],
+          [
+            65931,
+            1,
+            "ally",
+            "dummy"
+          ]
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$853226s1 = 1 (rev_1789879777708923900.sql spell_linked_spell 504856->505217 type 2; Spell.dbc 505217 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL Amplitude 3000 ms AttributesEx5 0x20 triggers 853226; 853226 Effect[1] = 108 SPELL_EFFECT_DISPEL_MECHANIC MiscValue 5 MECHANIC_FEAR BasePoints 0 + DieSides 1 = 1, TARGET_UNIT_SRC_AREA_PARTY Radius 30 yd; Effect[0] is MiscValue 1 MECHANIC_CHARM and Effect[2] is MiscValue 10 MECHANIC_SLEEP). Grouped ally holds two stationary Mechanic-5 Fear debuffs from hostile dummy: Presence of Death 3109 (Dur 10000 ms, Aura 12 stun) and Intimidating Shout 65931 (Dur 8000 ms, Aura 12 stun). Uncast control (control_wait true, 3400 ms) keeps both debuffs (sum 2); treatment casts 504856 for real and after 1 pulse (wait_ms 3400, game_time [3100, 3800] ms) should read sum 1 (1 fear dispelled per pulse). KNOWN SERVER DEFECT: Spell::EffectDispelMechanic (src/server/game/Spells/SpellEffects.cpp:6306) checks raw m_spellInfo->Effects[effIndex].BasePoints == 1 instead of resolved damage/CalcValue(), so 853226 (BasePoints 0, DieSides 1 -> CalcValue 1) never breaks and removes ALL matching Fear auras (reads 0 instead of 1 -> genuine ALERT). Reference search 2026-11-27: see charm_resist."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (dispels charm from party member)",
+      "kind": "metric_delta",
+      "variant": "dispel_charm",
+      "label_suffix": "dispel_charm",
+      "quote": "charm, and sleep effect from party members within $505217a1 yds every $505217t1 sec.",
+      "trigger_spell": 504856,
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 6358
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3100,
+          3800
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "control_wait": true,
+        "ally_auras": [
+          [
+            6358,
+            1,
+            "ally",
+            "dummy"
+          ]
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 853226 Effect[0] = 108 SPELL_EFFECT_DISPEL_MECHANIC MiscValue 1 MECHANIC_CHARM BasePoints 0 + DieSides 1 = 1 (Effect[1] is MiscValue 5 MECHANIC_FEAR, Effect[2] is MiscValue 10 MECHANIC_SLEEP), triggered by 505217 every 3000 ms while 504856 is active. Grouped ally holds stationary Mechanic-1 Charm debuff Seduction 6358 (Dur 15000 ms, Aura 12 stun) from dummy: uncast control keeps 1 at 3400 ms; real cast of 504856 dispels it to 0 at wait_ms 3400 (game_time [3100, 3800] ms). Reference search 2026-11-27: see charm_resist."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (dispels sleep from party member)",
+      "kind": "metric_delta",
+      "variant": "dispel_sleep",
+      "label_suffix": "dispel_sleep",
+      "quote": "charm, and sleep effect from party members within $505217a1 yds every $505217t1 sec.",
+      "trigger_spell": 504856,
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 9159
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3100,
+          3800
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "control_wait": true,
+        "ally_auras": [
+          [
+            9159,
+            1,
+            "ally",
+            "dummy"
+          ]
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 853226 Effect[2] = 108 SPELL_EFFECT_DISPEL_MECHANIC MiscValue 10 MECHANIC_SLEEP BasePoints 0 + DieSides 1 = 1, triggered by 505217 every 3000 ms while 504856 is active. Grouped ally holds stationary Mechanic-10 Sleep debuff Sleep 9159 (Dur 10000 ms, Aura 12 stun) from dummy: uncast control keeps 1 at 3400 ms; real cast of 504856 dispels it to 0 at wait_ms 3400 (game_time [3100, 3800] ms). Reference search 2026-11-27: see charm_resist."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (dispel reaches 29 yd inside 30 yd and misses 31 yd outside)",
+      "kind": "metric_delta",
+      "variant": "dispel_radius",
+      "label_suffix": "dispel_radius",
+      "quote": "charm, and sleep effect from party members within $505217a1 yds every $505217t1 sec.",
+      "trigger_spell": 504856,
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 6358
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3100,
+          3800
+        ]
+      },
+      "ally_offsets": {
+        "ally": 29,
+        "ally2": 31
+      },
+      "ally_arm": {
+        "allies": 2,
+        "control_wait": true,
+        "ally_auras": [
+          [
+            6358,
+            1,
+            "ally",
+            "dummy"
+          ],
+          [
+            6358,
+            1,
+            "ally2",
+            "dummy"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 6358
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "ally2 stands at 31 yd, beyond 853226's exact 30.0 yd TARGET_UNIT_SRC_AREA_PARTY radius between players (Spell.cpp:9475-9490 adds no combat reach for player targets), so 6358 stays 1 in both phases."
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 29,
+            "expected": 29,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 29 yd along x from the shared spawn, dz 0; the caster stays."
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 31,
+            "expected": 31,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 31 yd along x from the shared spawn, dz 0; the caster stays."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$505217a1 = 30 yd (Spell.dbc 505217 EffectRadiusIndex[0] 10 = 30 yd, 853226 EffectRadiusIndex[0..2] 10 = 30 yd, TARGET_UNIT_SRC_AREA_PARTY). Spell.cpp:9475-9490 checks GetExactDist <= 30.0 with no combat reach added for player targets. ally_offsets relocates ally (29 yd) and ally2 (31 yd) along x from the shared spawn on flat ground (dz = 0 premise, so 3D distance equals 2D distance), verified by ally_arm distance_2d arms against caster (tol 0.25): ally at 29 yd is dispelled 1 -> 0 at 3400 ms; ally2 at 31 yd stays 1 -> 1, bracketing the 30 yd edge within +-1 yd. Reference search 2026-11-27: see charm_resist."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (no dispel pulse before 3 sec)",
+      "kind": "metric_delta",
+      "variant": "dispel_period_lower",
+      "label_suffix": "dispel_period_lower",
+      "quote": "charm, and sleep effect from party members within $505217a1 yds every $505217t1 sec.",
+      "trigger_spell": 504856,
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 6358
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2820,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2750,
+          2950
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "control_wait": true,
+        "ally_auras": [
+          [
+            6358,
+            1,
+            "ally",
+            "dummy"
+          ]
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$505217t1 = 3 sec (Spell.dbc 505217 Effect[0] Amplitude 3000 ms, AttributesEx5 0x20 without 0x200 initial tick). Lower bracket: real cast of 504856 read at wait_ms 2820 (game_time [2750, 2950] ms, strictly > 2700 ms = -10% and < 3000 ms) leaves 6358 on ally (1 -> 1). Reference search 2026-11-27: see charm_resist."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (first dispel pulse arrives by 3.15 sec)",
+      "kind": "metric_delta",
+      "variant": "dispel_period_upper",
+      "label_suffix": "dispel_period_upper",
+      "quote": "charm, and sleep effect from party members within $505217a1 yds every $505217t1 sec.",
+      "trigger_spell": 504856,
+      "target": "caster",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 6358
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3150,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3050,
+          3250
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "control_wait": true,
+        "ally_auras": [
+          [
+            6358,
+            1,
+            "ally",
+            "dummy"
+          ]
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$505217t1 = 3 sec (Spell.dbc 505217 Effect[0] Amplitude 3000 ms). Upper bracket: real cast of 504856 read at wait_ms 3150 (game_time [3050, 3250] ms, strictly > 3000 ms and < 3300 ms = +10%) dispels 6358 on ally (1 -> 0). Combined with dispel_period_lower [2750, 2950] -> 1 (> 2700 ms) and dispel_period_second [6100, 6550] -> 0 (< 6600 ms), strictly excludes +-10% off 3000 ms and proves recurring 3000 ms cadence. Reference search 2026-11-27: see charm_resist."
+    },
+    {
+      "spell": 504856,
+      "name": "Boon of the Lion (second dispel pulse at 6 sec removes debuff applied after first pulse)",
+      "kind": "metric_delta",
+      "variant": "dispel_period_second",
+      "label_suffix": "dispel_period_second",
+      "quote": "charm, and sleep effect from party members within $505217a1 yds every $505217t1 sec.",
+      "trigger_spell": 504856,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "strike": {
+        "spell": 65931,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 3500
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 65931
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expire_ms": 8500,
+      "game_time": {
+        "after": [
+          6100,
+          6550
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$505217t1 = 3 sec (Spell.dbc 505217 Amplitude 3000 ms). Intimidating Shout 65931 (Mechanic 5 Fear, Aura 12 stun, Dur 8000 ms, DmgClass 0 SPELL_DAMAGE_CLASS_NONE so Unit::SpellHitResult at Unit.cpp:4155-4165 returns SPELL_MISS_NONE and bypasses 504856's magic-class fear resist deterministically) is applied by striker at after_trigger_ms 3500 (strictly after the 1st pulse at 3000 ms). Uncast control keeps 65931 (1); after expire_ms 8500 lets the control debuff expire, treatment casts 504856, receives 65931 at 3500 ms, and waits 2700 ms (read at ~6420 ms, game_time [6100, 6550] ms, strictly < 6600 ms = +10%): the 2nd pulse at 6000 ms dispels 65931 to 0, proving true recurring 3000 ms periodicity independent of the dispel count-cap bug. Reference search 2026-11-27: see charm_resist."
+    },
+    {
+      "spell": 800137,
+      "name": "Boon of the Wolf (movement speed +25%)",
+      "kind": "metric_delta",
+      "variant": "movement_speed",
+      "label_suffix": "movement_speed",
+      "quote": "Increase your movement speed by $s1%",
+      "trigger_spell": 800137,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.25,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 25 (Spell.dbc 800137 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 24 + DieSides 1 = +25%; instant, 14% base mana, DurationIndex 21 permanent; AscensionPrimalistBoons.cpp:48-109 leaves +25% without Primal Convergence 800181). Control skips cast (run_speed_rate 1.0); treatment casts 800137 for real and reads 1.25 (tol 0.001 excludes 1.0 and +-1%). Reference search 2026-11-27: coa-history 800137 has 131 casts across 22 logs; bindmysoul/coabuildhub match tooltip."
+    },
+    {
+      "spell": 800137,
+      "name": "Boon of the Wolf (dodge chance +8%)",
+      "kind": "metric_delta",
+      "variant": "dodge_chance",
+      "label_suffix": "dodge_chance",
+      "quote": "and dodge chance by $s2%.",
+      "trigger_spell": 800137,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "dodge_chance",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 9.0,
+      "expected_gain": 8.0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 8 (Spell.dbc 800137 Effect[1] aura 49 SPELL_AURA_MOD_DODGE_PERCENT, BasePoints 7 + DieSides 1 = +8%). Control skips cast (baseline dodge_chance > 1.0); treatment casts 800137 for real and reads dodge_chance gain +8.0 points (tol 0.01 excludes 0 and +-1 pt). Reference search 2026-11-27: see movement_speed."
+    },
+    {
+      "spell": 800181,
+      "name": "Primal Convergence (doubles Boon of the Turtle damage reduction from -10% to -20%)",
+      "kind": "taken_hit",
+      "variant": "boon_turtle_effectiveness",
+      "label_suffix": "boon_turtle_effectiveness",
+      "judge": "damage_ratio",
+      "expected": 0.888889,
+      "quote": "Ascend into a primal convergence, increasing the effectiveness of your Boons by $s1% for $d.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 300,
+      "arms": [
+        {
+          "name": "control",
+          "opening_casts": [
+            [
+              500935,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 1
+            },
+            {
+              "metric": "aura",
+              "spell": 800181,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "opening_casts": [
+            [
+              500935,
+              "caster"
+            ],
+            [
+              800181,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 1
+            },
+            {
+              "metric": "aura",
+              "spell": 800181,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s1 = 100 (Spell.dbc 800181 Effect[0] aura 108 BasePoints 99 + DieSides 1 = +100%; instant, 33% base mana, DurationIndex 9 = 30000 ms, RecoveryTime 180000 ms). AscensionPrimalistBoons.cpp:58-62 (DoEffectCalcAmount calls AddPct(amount, convergence->GetAmount())) and :123-138 (Refresh recalculates active Boons on apply/remove). G-23 split: tests 2 of 5 Boons with distinct shapes (damage-taken modifier -10% -> -20% on 500935 and periodic max-HP heal 1% -> 2% on 500943), backed by the single shared aura_ascension_primalist_boon handler at AscensionPrimalistBoons.cpp:48-109 which scales all 5 Boons identically with no per-Boon convergence branch (AfterEffectRemove reversion at :146-147 is not separately verified). Light of the Naaru 41394 (fixed 1100 Holy magic) strikes control (real cast 500935 alone -> -10% = 990) vs treatment (real casts 500935 + 800181 -> -20% = 880): ratio 880 / 990 = 0.888889 (-11.11% change, G-19 band +-2 pts -> [0.8689, 0.9089], excludes 1.00 no boost and 0.7778 +200% boost). Reference search 2026-11-27: coa-history 800181 has 180 casts across 34 logs; bindmysoul/coabuildhub match tooltip."
+    },
+    {
+      "spell": 800181,
+      "name": "Primal Convergence (doubles Boon of the Hawk periodic heal from 1% to 2%)",
+      "kind": "metric_delta",
+      "variant": "boon_hawk_effectiveness",
+      "label_suffix": "boon_hawk_effectiveness",
+      "quote": "Ascend into a primal convergence, increasing the effectiveness of your Boons by $s1% for $d.",
+      "trigger_spell": 500943,
+      "target": "caster",
+      "setup_casts": [
+        800181
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "setup_only_after": true,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 997800,
+        "target": "caster"
+      },
+      "before_expected": 100,
+      "expected": 300,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 100 (Spell.dbc 800181 +100% Boon effectiveness; AscensionPrimalistBoons.cpp:58-62 doubles 500943 Effect[2] from 1% to 2% max HP; second Boon in G-23 2-of-5 Boons split across single shared aura_ascension_primalist_boon handler at :48-109, see boon_turtle_effectiveness). Caster is held at 5000/10000 HP with regeneration disabled: before phase casts 500943 alone and waits 5500 ms -> 1 tick of 997800 = 100; after phase casts 800181 (setup_wait_ms 1100, elapsed 7100 ms < 10000 ms so no extra tick before refresh) then refreshes 500943 and waits 5500 ms -> 1 boosted tick of 997800 = +200 -> cumulative 300 (strictly excludes 200 = no boost). Reference search 2026-11-27: see boon_turtle_effectiveness."
+    },
+    {
+      "spell": 800181,
+      "name": "Primal Convergence (duration 30 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Ascend into a primal convergence, increasing the effectiveness of your Boons by $s1% for $d.",
+      "trigger_spell": 800181,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 800181,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 28800,
+      "expiry_wait_ms": 2400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          28000,
+          29600
+        ],
+        "expired": [
+          30400,
+          32000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 30 sec (Spell.dbc 800181 DurationIndex 9 = 30000 ms). Uncast control reads aura 800181 = 0; after real cast of 800181, reads 1 at wait_ms 28800 (game_time [28000, 29600] ms, > 27000 ms = -10%) and 0 at +2400 ms expiry (game_time [30400, 32000] ms, < 33000 ms = +10%), bracketing 30000 ms within +-10%. Reference search 2026-11-27: see boon_turtle_effectiveness."
+    },
+    {
+      "spell": 704099,
+      "name": "Totem Warrior (Wildclaw extra strike deals 40% damage under Boon of the Bear)",
+      "kind": "metric_delta",
+      "variant": "extra_strike_ratio",
+      "label_suffix": "extra_strike_ratio",
+      "quote": "While you have Boon of the Bear active, Wildclaw will now strike an additional time for $s1% of the damage dealt with both weapons.",
+      "trigger_spell": 520566,
+      "gate_spell": 704099,
+      "target": "dummy",
+      "setup_casts": [
+        500939
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "player_attack_power": 1000,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 555732,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 520566,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.4,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 555732,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Totem Warrior 704099 fires 0 strikes of 555732 before learn and exactly 1 strike after learn on 1 Wildclaw 520566 hit with Boon of the Bear 500939 active."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Wildclaw 520566 lands 1 hit in each phase."
+          }
+        ]
+      },
+      "observe_source": "$s1 = 40 (Spell.dbc 704099 Effect[0] aura 354 BasePoints 39 + DieSides 1 = 40%, EffectTriggerSpell[0] 555732; rev_1789913110501354400.sql binds spell_ascension_totem_warrior to -800140 Wildclaw and 504240 Wildclaw Offhand). AscensionPrimalistSecondary.cpp:68-103 casts 555732 with SPELLVALUE_BASE_POINT0 = int32(GetHitDamage() * 40 / 100) when HasAura(500939) && HasAura(704099); :303-310 marks 555732 CANT_CRIT, IGNORE_CASTER_MODIFIERS, IGNORE_DAMAGE_TAKEN_MODIFIERS, BonusMultiplier=0, so 555732 bypasses armor (Unit.cpp:1708) and 887019, dealing exactly int32(Wildclaw_hit * 0.40). With player_attack_power 1000, Wildclaw 520566 deals ~400+ damage so 1-point integer floor is <= 0.0025; ratio_to_metric (increments true) divides 555732 damage by 520566 damage: 0 before learning 704099, 0.40 +- 0.005 after (excludes 0.36 and 0.44). Scope note: 704099 uses assigned Wildwalker 2H weapon set (War Maul 2533, off_hand null), so 520566 strikes main-hand only (520566 Effect[1] triggers offhand 504240 which logs expected SPELL_FAILED_DONT_REPORT (27) without an off-hand weapon, so void_on_cast_failure is omitted while ally_arm proves 520566 landed 1 hit per phase). Reference search 2026-11-27: coa-history 555732 has 5590 SPELL_DAMAGE events (0 crits) across 6 logs."
+    },
+    {
+      "spell": 704099,
+      "name": "Totem Warrior (requires Boon of the Bear active)",
+      "kind": "metric_delta",
+      "variant": "requires_bear",
+      "label_suffix": "requires_bear",
+      "quote": "While you have Boon of the Bear active, Wildclaw will now strike an additional time for $s1% of the damage dealt with both weapons.",
+      "trigger_spell": 520566,
+      "gate_spell": 704099,
+      "target": "dummy",
+      "setup_casts": [
+        500939
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "setup_only_after": true,
+      "cast_power": 1000,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 555732,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Wildclaw 520566 lands 1 hit in each phase (void_on_cast_failure omitted because 520566's triggered offhand 504240 emits expected SPELL_FAILED_DONT_REPORT under 2H War Maul)."
+          }
+        ]
+      },
+      "observe_source": "AscensionPrimalistSecondary.cpp:86-90 gates 555732 on !owner->HasAura(SPELL_BOON_OF_THE_BEAR, owner->GetGUID()) and owner->GetAuraEffect(SPELL_TOTEM_WARRIOR, EFFECT_0). With 704099 learned throughout: before phase casts Wildclaw 520566 without Boon of the Bear -> 0 hits of 555732 (ally_arm confirms Wildclaw hit); after phase casts real Boon of the Bear 500939 then Wildclaw 520566 -> 1 hit of 555732. Reference search 2026-11-27: see extra_strike_ratio."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Totemic Smash dispatches by active Boon, none without a Boon)",
+      "kind": "metric_delta",
+      "variant": "no_boon_control",
+      "label_suffix": "no_boon_control",
+      "quote": "Your Totemic Smash now applies an Empowered Boon based on your currently active Boon.",
+      "trigger_spell": 802557,
+      "gate_spell": 706340,
+      "target": "dummy",
+      "setup_casts": [
+        500939
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "setup_only_after": true,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 523524,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 523523,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "With Boon of the Bear 500939 active, Totemic Smash 802557 applies Empowered Boon of the Bear 523524 and never Empowered Boon of the Turtle 523523."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "rev_1789946746040139200.sql spell_proc on 706340 (Family 37, Mask2 16 matching Totemic Smash R7 802557, Chance 100) + AscensionPrimalistEmpoweredBoons.cpp:31-69 aura_ascension_empowered_boons maps active Boon 500939->523524, 500935->523523, 500943->523526, 800137->523527, 504856->505220 (0 if no Boon active). With 706340 learned throughout: before phase casts Totemic Smash 802557 with no Boon active -> 523524=0 and 523523=0; after phase casts real Boon of the Bear 500939 then 802557 -> 523524=1 and 523523=0. Combined with bear_wildclaw, turtle_damage_taken, hawk_missing_health, wolf_remove_movement_impairing, and lion_pet_focus, proves all 5 Boon dispatches and the no-Boon gate. Reference search 2026-11-27: coa-history 523524 has 617 applies, 505220 has 59 SPELL_ENERGIZE (exact 50 Focus); bindmysoul/coabuildhub match tooltip."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Bear: Wildclaw damage +10%)",
+      "kind": "hit_ratio",
+      "variant": "bear_wildclaw",
+      "label_suffix": "bear_wildclaw",
+      "quote": "Your Totemic Smash now applies an Empowered Boon based on your currently active Boon.@s:523524:0@",
+      "expected": 1.1,
+      "observe_spell": 520566,
+      "learn": [
+        500939,
+        802557,
+        520566
+      ],
+      "warmup": [
+        500939
+      ],
+      "fixture": {
+        "attack_power": 8000
+      },
+      "cast_power": 1000,
+      "control": {
+        "casts": [
+          {
+            "spell": 802557,
+            "target": "dummy",
+            "power": 1000
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706340
+        ],
+        "casts": [
+          {
+            "spell": 802557,
+            "target": "dummy",
+            "power": 1000
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "observe_source": "$s1 = 10 (Spell.dbc 523524 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 9 + DieSides 1 = +10%, EffectSpellClassMask[0]=1 matching Wildclaw R7 520566 SpellFamilyFlags[0]=524289, DurationIndex 31 = 8000 ms). Warmup casts permanent Boon of the Bear 500939 once per arm; fixture attack_power 8000 narrows War Maul 2533 weapon-roll relative spread so 20 trials per arm achieves 99% half-width <= 0.5 pts (well below 1.0 pt power_limit on +-2 pt band [1.08, 1.12]). Each trial casts real Totemic Smash 802557 (power 1000 Rage) then Wildclaw 520566 (power 1000 Rage): control without 706340 vs treatment with 706340 learned (procs 523524): expected ratio 1.10. Note: void_on_cast_failure is omitted because 520566 Effect[1] triggers offhand 504240 which emits expected SPELL_FAILED_DONT_REPORT (27) under 2H War Maul; hit_ratio requires all 20 control and 20 treatment hits of 520566. Reference search 2026-11-27: see no_boon_control."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Bear: Rylak's Bite damage +10%)",
+      "kind": "hit_ratio",
+      "variant": "bear_rylaks_bite",
+      "label_suffix": "bear_rylaks_bite",
+      "quote": "Your Totemic Smash now applies an Empowered Boon based on your currently active Boon.@s:523524:0@",
+      "expected": 1.1,
+      "observe_spell": 706494,
+      "learn": [
+        500939,
+        802557,
+        706494
+      ],
+      "warmup": [
+        500939
+      ],
+      "fixture": {
+        "attack_power": 8000
+      },
+      "cast_power": 1000,
+      "cast_wait_ms": 8000,
+      "control": {
+        "casts": [
+          {
+            "spell": 802557,
+            "target": "dummy",
+            "power": 1000
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706340
+        ],
+        "casts": [
+          {
+            "spell": 802557,
+            "target": "dummy",
+            "power": 1000
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 10 (Spell.dbc 523524 Effect[0] aura 108 SPELLMOD_DAMAGE +10%, EffectSpellClassMask[2]=64 matching Rylak's Bite R7 706494 SpellFamilyFlags[2]=64). Rylak's Bite carries 2 charges with 10 sec recharge; cast_wait_ms 8000 spaces trials to 11000 ms (1500+1500+8000 > 10000 ms) so every trial has a charge ready and 0 casts fail. Fixture attack_power 8000 narrows War Maul 2533 weapon-roll relative spread so 20 trials per arm achieves 99% half-width <= 0.5 pts (below 1.0 pt power_limit). Warmup casts permanent Boon of the Bear 500939 once per arm; each trial casts real Totemic Smash 802557 then Rylak's Bite 706494: control without 706340 vs treatment with 706340 learned: expected ratio 1.10 (G-19 band [1.08, 1.12]). Reference search 2026-11-27: see no_boon_control."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Bear: 523524 duration 8 sec)",
+      "kind": "metric_delta",
+      "variant": "bear_duration",
+      "label_suffix": "bear_duration",
+      "quote": "Your Totemic Smash now applies an Empowered Boon based on your currently active Boon.@s:523524:0@",
+      "trigger_spell": 802557,
+      "gate_spell": 706340,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "setup_casts": [
+        500939
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 523524,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7400,
+      "expiry_wait_ms": 1200,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7250,
+          7800
+        ],
+        "expired": [
+          8200,
+          8750
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 8 sec (Spell.dbc 523524 DurationIndex 31 = 8000 ms). With 706340 learned: uncast control reads 523524 = 0; after real Boon of the Bear 500939 + Totemic Smash 802557, reads 1 at wait_ms 7400 (game_time [7250, 7800] ms, strictly > 7200 ms = -10%) and 0 at +1200 ms expiry (game_time [8200, 8750] ms, strictly < 8800 ms = +10%), bracketing 8000 ms strictly within +-10%. Reference search 2026-11-27: see no_boon_control."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Turtle: damage taken -10%)",
+      "kind": "taken_hit",
+      "variant": "turtle_damage_taken",
+      "label_suffix": "turtle_damage_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "@s:523523:0@",
+      "strike_spell": 41394,
+      "learn": [
+        500935,
+        802557
+      ],
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "cast_power": 1000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 300,
+      "arms": [
+        {
+          "name": "control",
+          "opening_casts": [
+            [
+              500935,
+              "caster"
+            ]
+          ],
+          "casts": [
+            [
+              802557,
+              "dummy"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 1
+            },
+            {
+              "metric": "aura",
+              "spell": 523523,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            706340
+          ],
+          "opening_casts": [
+            [
+              500935,
+              "caster"
+            ]
+          ],
+          "casts": [
+            [
+              802557,
+              "dummy"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 500935,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "$s1 = 10 (Spell.dbc 523523 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 all schools, BasePoints -11 + DieSides 1 = -10%, DurationIndex 31 = 8000 ms). Both arms cast permanent Boon of the Turtle 500935 once in opening_casts and real Totemic Smash 802557 (Rage, cast_power 1000) at dummy before each 41394 strike: control (no 706340) takes 1100*0.90 = 990; treatment (706340 learned -> procs 523523) takes int32(1100.0f * (1.0f * 0.9f * 0.9f)) = int32(1100.0f * 0.80999994f) = 890 (float32 multiplication in Unit::SpellDamageBonusTaken, Unit.cpp:10117) -> ratio 890 / 990 = 0.89899 (within G-19 band [0.88, 0.92]). Reference search 2026-11-27: see no_boon_control."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Turtle: 523523 duration 8 sec)",
+      "kind": "metric_delta",
+      "variant": "turtle_duration",
+      "label_suffix": "turtle_duration",
+      "quote": "@s:523523:0@",
+      "trigger_spell": 802557,
+      "gate_spell": 706340,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "setup_casts": [
+        500935
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 523523,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 7400,
+      "expiry_wait_ms": 1200,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7250,
+          7800
+        ],
+        "expired": [
+          8200,
+          8750
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 8 sec (Spell.dbc 523523 DurationIndex 31 = 8000 ms). With 706340 learned: uncast control reads 523523 = 0; after real Boon of the Turtle 500935 + Totemic Smash 802557, reads 1 at wait_ms 7400 (game_time [7250, 7800] ms, strictly > 7200 ms = -10%) and 0 at +1200 ms expiry (game_time [8200, 8750] ms, strictly < 8800 ms = +10%), bracketing 8000 ms strictly within +-10%. Reference search 2026-11-27: see no_boon_control."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Hawk: regenerates 15% missing mana)",
+      "kind": "metric_delta",
+      "variant": "hawk_missing_mana",
+      "label_suffix": "hawk_missing_mana",
+      "quote": "@s:523526:0@",
+      "trigger_spell": 802557,
+      "gate_spell": 706340,
+      "target": "dummy",
+      "setup_casts": [
+        500943
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "phase_power": [
+        0,
+        600,
+        600
+      ],
+      "disable_regeneration": true,
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 523526,
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 307,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 15 (Spell.dbc 523526 Effect[0] BasePoints 14 + DieSides 1 = 15; AscensionPrimalistEmpoweredBoons.cpp:90-110 spell_ascension_empowered_hawk restores 15% of missing mana (max - cur) via Effect[0] ENERGIZE). Level-60 Primalist base mana 1268 + 20 + (100 - 20)*15 = 2488 max mana. Both phases set mana to 600 with regeneration disabled, cast Boon of the Hawk 500943 (in after, 500943 is already active from before so its 14% base mana cost 177 is reduced by -10% to 159, leaving cur = 600 - 159 = 441 and missing = 2488 - 441 = 2047), then cast Totemic Smash 802557 (Rage, cast_power 1000): before learning 706340 reads 0; after learning 706340 reads int32(2047 * 15 / 100) = 307 (tol 1, strictly distinct from 15% of max mana = 373). Reference search 2026-11-27: see no_boon_control."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Hawk: regenerates 15% missing health)",
+      "kind": "metric_delta",
+      "variant": "hawk_missing_health",
+      "label_suffix": "hawk_missing_health",
+      "quote": "@s:523526:0@",
+      "trigger_spell": 802557,
+      "gate_spell": 706340,
+      "target": "dummy",
+      "setup_casts": [
+        500943
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "caster_health": [
+        4000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 523526,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 900,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 15 (Spell.dbc 523526 Effect[1] BasePoints 14 + DieSides 1 = 15; AscensionPrimalistEmpoweredBoons.cpp:90-110 spell_ascension_empowered_hawk restores 15% of missing health (max - cur) via Effect[1] HEAL). Caster is held at 4000/10000 HP (missing 6000 HP) with regeneration disabled; setup_wait_ms 1100 + wait_ms 500 = 1600 ms < 5000 ms Boon of the Hawk periodic tick so 997800 never fires before Totemic Smash 802557. Before learning 706340 reads 0; after learning 706340 reads exactly 900 (15% of 6000 missing HP, strictly excluding 1500 = 15% of max HP). Reference search 2026-11-27: see no_boon_control."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Wolf: removes exactly 1 movement impairing effect)",
+      "kind": "metric_delta",
+      "variant": "wolf_remove_movement_impairing",
+      "label_suffix": "wolf_remove_movement_impairing",
+      "quote": "@s:523527:0@",
+      "trigger_spell": 802557,
+      "gate_spell": 706340,
+      "target": "dummy",
+      "setup_casts": [
+        800137
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          122,
+          1,
+          "caster",
+          "dummy"
+        ],
+        [
+          1715,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 122
+      },
+      "fields_sum": {
+        "spell": 1715
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistEmpoweredBoons.cpp:112-140 spell_ascension_empowered_wolf (523527) iterates negative auras on caster and removes the first matching MECHANIC_ROOT | MECHANIC_SNARE, then breaks. Both phases apply Frost Nova 122 (EffectMechanic[1] 7 Root, Dur 8000 ms) and Hamstring 1715 (EffectMechanic[0] 11 Snare, Dur 15000 ms) from hostile dummy, cast real Boon of the Wolf 800137, then cast Totemic Smash 802557: before learning 706340 sum reads 2 (both remain); after learning 706340 sum reads 1 (exactly 1 removed, excluding 0 and 2). Reference search 2026-11-27: see no_boon_control."
+    },
+    {
+      "spell": 706340,
+      "name": "Empowered Boons (Lion: regenerates 50 Focus for pet)",
+      "kind": "metric_delta",
+      "variant": "lion_pet_focus",
+      "label_suffix": "lion_pet_focus",
+      "quote": "@s:505220:0@",
+      "trigger_spell": 802557,
+      "gate_spell": 706340,
+      "target": "dummy",
+      "setup_casts": [
+        504856
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "tamed_pet": {
+        "pet_power": [
+          2,
+          10
+        ],
+        "unlearn_after_tame": [
+          706340
+        ]
+      },
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 505220,
+        "power": 2
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 50 (Spell.dbc 505220 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 2 POWER_FOCUS BasePoints 49 + DieSides 1 = 50, TargetA 5 TARGET_UNIT_PET; AscensionPrimalistEmpoweredBoons.cpp:54-56 triggers 505220 when Boon of the Lion 504856 is active). Tames Animal Spirit pet (tamed_pet default entry 1188, specialization 59 Wildwalker, pet Focus set to 10 in each phase; unlearn_after_tame [706340] clears the Level-50 Wildwalker passive auto-granted by specialization 59 switch so the before phase tests without 706340). Both phases cast real Boon of the Lion 504856 then Totemic Smash 802557 at dummy: before learning 706340 spell_energize_total of 505220 power 2 reads 0; after learning 706340 reads exactly 50 Focus. Reference search 2026-11-27: coa-history 505220 has 59 SPELL_ENERGIZE events (min=50, max=50)."
+    },
+    {
+      "spell": 504229,
+      "name": "Primal Totem (raid and party Strength +20%)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Summon a Primal Totem that increases the primary stats of party and raid members by $806694s1% within $806694a1 yds for $d.",
+      "trigger_spell": 504229,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "measure_actor": "ally5",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 73.0,
+      "expected": 87.6,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 806694 Effect[0]=65 SPELL_EFFECT_APPLY_AREA_AURA_RAID; SpellAuras.cpp:2934-2944 UnitAura::FillTargetMap uses AnyGroupedUnitInObjectRangeCheck(owner, owner, radius, true) (raid=true -> IsInRaidWith), reaching raid subgroup 2 (ally5) as well as party subgroup 1 (ally).",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "stat_exact",
+            "fields": {
+              "stat": 0
+            },
+            "before_expected": 73.0,
+            "expected": 87.6,
+            "tolerance": 0.05,
+            "source": "Party subgroup-1 ally receives +20% Strength (73.0 -> 87.6) from Primal Totem aura 806694."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$806694s1 = 20 (AscensionPrimalistTotem.cpp + rev_1789918811161441000.sql: 504229 instant 200 Rage summons creature 224861 for 15000 ms casting 806694 SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 all 5 primary stats, BasePoints 19 + DieSides 1 = +20%, Radius 40 yd). Uncast control reads Strength 73.0 on raid subgroup-2 ally5 and subgroup-1 ally; real cast of 504229 raises both to 87.6 (ratio 1.20, tol 0.005 excludes 1.00 and 1.18/1.22). Reference search 2026-11-27: coa-history 806694 has 383 SPELL_AURA_APPLIED events from minion across 9 logs; bindmysoul/coabuildhub match tooltip."
+    },
+    {
+      "spell": 504229,
+      "name": "Primal Totem (raid and party Agility +20%)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Summon a Primal Totem that increases the primary stats of party and raid members by $806694s1% within $806694a1 yds for $d.",
+      "trigger_spell": 504229,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "measure_actor": "ally5",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 57.0,
+      "expected": 68.4,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 806694 Effect[0]=65 SPELL_EFFECT_APPLY_AREA_AURA_RAID; SpellAuras.cpp:2934-2944 AnyGroupedUnitInObjectRangeCheck(owner, owner, radius, true) reaches raid subgroup 2 (ally5) and party subgroup 1 (ally).",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "stat_exact",
+            "fields": {
+              "stat": 1
+            },
+            "before_expected": 57.0,
+            "expected": 68.4,
+            "tolerance": 0.05,
+            "source": "Party subgroup-1 ally receives +20% Agility (57.0 -> 68.4) from Primal Totem aura 806694."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$806694s1 = 20 (Spell.dbc 806694 aura 137 MiscValue -1 +20%). Real cast of 504229 raises Agility on raid subgroup-2 ally5 and party subgroup-1 ally from 57.0 to 68.4 (ratio 1.20, tol 0.005). Reference search 2026-11-27: see strength."
+    },
+    {
+      "spell": 504229,
+      "name": "Primal Totem (raid and party Stamina +20%)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "Summon a Primal Totem that increases the primary stats of party and raid members by $806694s1% within $806694a1 yds for $d.",
+      "trigger_spell": 504229,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "measure_actor": "ally5",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 75.0,
+      "expected": 90.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 806694 Effect[0]=65 SPELL_EFFECT_APPLY_AREA_AURA_RAID; SpellAuras.cpp:2934-2944 AnyGroupedUnitInObjectRangeCheck(owner, owner, radius, true) reaches raid subgroup 2 (ally5) and party subgroup 1 (ally).",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "stat_exact",
+            "fields": {
+              "stat": 2
+            },
+            "before_expected": 75.0,
+            "expected": 90.0,
+            "tolerance": 0.05,
+            "source": "Party subgroup-1 ally receives +20% Stamina (75.0 -> 90.0) from Primal Totem aura 806694."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$806694s1 = 20 (Spell.dbc 806694 aura 137 MiscValue -1 +20%). Real cast of 504229 raises Stamina on raid subgroup-2 ally5 and party subgroup-1 ally from 75.0 to 90.0 (ratio 1.20, tol 0.005). Reference search 2026-11-27: see strength."
+    },
+    {
+      "spell": 504229,
+      "name": "Primal Totem (raid and party Intellect +20%)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Summon a Primal Totem that increases the primary stats of party and raid members by $806694s1% within $806694a1 yds for $d.",
+      "trigger_spell": 504229,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "measure_actor": "ally5",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 100.0,
+      "expected": 120.0,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 806694 Effect[0]=65 SPELL_EFFECT_APPLY_AREA_AURA_RAID; SpellAuras.cpp:2934-2944 AnyGroupedUnitInObjectRangeCheck(owner, owner, radius, true) reaches raid subgroup 2 (ally5) and party subgroup 1 (ally).",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "stat_exact",
+            "fields": {
+              "stat": 3
+            },
+            "before_expected": 100.0,
+            "expected": 120.0,
+            "tolerance": 0.05,
+            "source": "Party subgroup-1 ally receives +20% Intellect (100.0 -> 120.0) from Primal Totem aura 806694."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$806694s1 = 20 (Spell.dbc 806694 aura 137 MiscValue -1 +20%). Real cast of 504229 raises Intellect on raid subgroup-2 ally5 and party subgroup-1 ally from 100.0 to 120.0 (ratio 1.20, tol 0.005). Reference search 2026-11-27: see strength."
+    },
+    {
+      "spell": 504229,
+      "name": "Primal Totem (raid and party Spirit +20%)",
+      "kind": "metric_delta",
+      "variant": "spirit",
+      "label_suffix": "spirit",
+      "quote": "Summon a Primal Totem that increases the primary stats of party and raid members by $806694s1% within $806694a1 yds for $d.",
+      "trigger_spell": 504229,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "measure_actor": "ally5",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 108.15,
+      "expected": 129.78,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "Spell.dbc 806694 Effect[0]=65 SPELL_EFFECT_APPLY_AREA_AURA_RAID; SpellAuras.cpp:2934-2944 AnyGroupedUnitInObjectRangeCheck(owner, owner, radius, true) reaches raid subgroup 2 (ally5) and party subgroup 1 (ally).",
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "stat_exact",
+            "fields": {
+              "stat": 4
+            },
+            "before_expected": 108.15,
+            "expected": 129.78,
+            "tolerance": 0.05,
+            "source": "Party subgroup-1 ally receives +20% Spirit multiplicatively with Human 20598 +3% (105*1.03 = 108.15 -> 105*1.03*1.20 = 129.78, Unit::GetTotalAuraMultiplier at Unit.cpp:7127)."
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$806694s1 = 20 (Spell.dbc 806694 aura 137 MiscValue -1 +20%). Unit::GetTotalAuraMultiplier (Unit.cpp:7111-7129) multiplies 806694 +20% with Human racial The Human Spirit 20598 +3% (base 105 * 1.03 = 108.15 -> 108.15 * 1.20 = 129.78, tol 0.05 excluding +-1%; IEEE-754 float32 108.15f = 108.149994). Reference search 2026-11-27: see strength."
+    },
+    {
+      "spell": 504229,
+      "name": "Primal Totem (40 yd radius edge)",
+      "kind": "summon_edge",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "Summon a Primal Totem that increases the primary stats of party and raid members by $806694s1% within $806694a1 yds for $d.",
+      "summon_spell": 504229,
+      "summon_entry": 224861,
+      "radius": 40,
+      "role": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 806694
+      },
+      "inside_yd": -0.5,
+      "beyond_yd": 0.5,
+      "wait_ms": 2000,
+      "settle_ms": 1000,
+      "cell_search": true,
+      "observe_source": "$806694a1 = 40 yd (Spell.dbc 806694 EffectRadiusIndex[0] 23 = 40.0 yd; SpellAuras.cpp:2934-2944 UnitAura::FillTargetMap uses AnyGroupedUnitInObjectRangeCheck + Cell::VisitObjects with radius + combat reaches). Two grouped allies are placed 0.5 yd inside and 0.5 yd beyond the 40 yd edge from summoned totem 224861: inside holds aura 806694, beyond does not. Reference search 2026-11-27: see strength."
+    },
+    {
+      "spell": 504229,
+      "name": "Primal Totem (totem creature lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "totem_duration",
+      "label_suffix": "totem_duration",
+      "quote": "Summon a Primal Totem that increases the primary stats of party and raid members by $806694s1% within $806694a1 yds for $d.",
+      "trigger_spell": 504229,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 224861
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13800,
+          14800
+        ],
+        "expired": [
+          15200,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 15 sec (Spell.dbc 504229 DurationIndex 8 = 15000 ms; AscensionPrimalistTotem.cpp summons creature 224861 with TEMPSUMMON_TIMED_DESPAWN 15000 ms). Uncast control reads 0 owned 224861 creatures; after real cast of 504229, reads 1 at wait_ms 14200 (game_time [13800, 14800] ms, > 13500 ms = -10%) and 0 at +1600 ms expiry (game_time [15200, 16200] ms, < 16500 ms = +10%). Reference search 2026-11-27: see strength."
+    },
+    {
+      "spell": 504229,
+      "name": "Primal Totem (aura 806694 lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "aura_duration",
+      "label_suffix": "aura_duration",
+      "quote": "Summon a Primal Totem that increases the primary stats of party and raid members by $806694s1% within $806694a1 yds for $d.",
+      "trigger_spell": 504229,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 806694
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13800,
+          14800
+        ],
+        "expired": [
+          15200,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 15 sec (Spell.dbc 504229 DurationIndex 8 = 15000 ms). Uncast control reads aura 806694 = 0 on caster; after real cast of 504229, aura 806694 is present (1) at wait_ms 14200 (game_time [13800, 14800] ms) and gone (0) at +1600 ms expiry once totem 224861 despawns (game_time [15200, 16200] ms). Reference search 2026-11-27: see strength."
     }
   ],
   "player_observations": [],

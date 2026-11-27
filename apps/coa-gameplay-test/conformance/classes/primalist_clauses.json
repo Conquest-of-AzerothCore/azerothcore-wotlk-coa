@@ -817,8 +817,8 @@
     "spell": 500935,
     "clause": "Reduces your damage taken by $s3%",
     "labels": [
-      "500935 effect_value e2 #0",
-      "500935 aura_amount e2 #0"
+      "500935 behaviour_hit_ratio damage_taken_physical",
+      "500935 behaviour_hit_ratio damage_taken_magic"
     ],
     "kind": "claim"
   },
@@ -826,14 +826,18 @@
     "spell": 500935,
     "clause": "and causes you to deal $s2 Nature damage to melee attackers.",
     "labels": [
-      "500935 effect_value #1"
+      "500935 behaviour_metric_delta shield_hits",
+      "500935 behaviour_metric_delta shield_spell",
+      "500935 behaviour_metric_delta shield_damage"
     ],
     "kind": "claim"
   },
   {
     "spell": 500935,
     "clause": "Only 1 Boon may be active at a time.",
-    "labels": [],
+    "labels": [
+      "500935 behaviour_exclusivity"
+    ],
     "kind": "claim"
   },
   {
@@ -867,24 +871,29 @@
       {
         "claim": "Increases your rage generated from auto attacks by $s2%",
         "labels": [
-          "500939 effect_value e1 #0",
-          "500939 aura_amount e1 #0"
+          "500939 behaviour_metric_delta rage_from_auto_attacks"
         ]
       },
       {
         "claim": "Increases your melee attack power by $s2%",
-        "labels": []
+        "labels": [
+          "500939 behaviour_metric_delta attack_power"
+        ]
       },
       {
         "claim": "Increases your melee haste by $s2%",
-        "labels": []
+        "labels": [
+          "500939 behaviour_metric_delta melee_haste"
+        ]
       }
     ]
   },
   {
     "spell": 500939,
     "clause": "Only 1 Boon may be active at a time.",
-    "labels": [],
+    "labels": [
+      "500939 behaviour_exclusivity"
+    ],
     "kind": "claim"
   },
   {
@@ -929,8 +938,7 @@
     "spell": 500943,
     "clause": "Increases your spell haste by $s2%,",
     "labels": [
-      "500943 effect_value e1 #0",
-      "500943 aura_amount e1 #0"
+      "500943 behaviour_metric_delta spell_haste"
     ],
     "kind": "claim"
   },
@@ -938,8 +946,8 @@
     "spell": 500943,
     "clause": "reduces the cost of spells and abilities by $s1%,",
     "labels": [
-      "500943 effect_value e0 #1",
-      "500943 aura_amount e0 #1"
+      "500943 behaviour_metric_delta ability_cost",
+      "500943 behaviour_metric_delta spell_cost"
     ],
     "kind": "claim"
   },
@@ -951,14 +959,15 @@
       {
         "claim": "and causes you to regenerate $s3% of maximum health",
         "labels": [
-          "500943 effect_value e2 #2",
-          "500943 aura_amount e2 #2"
+          "500943 behaviour_metric_delta periodic_heal"
         ]
       },
       {
         "claim": "every $t3 sec",
         "labels": [
-          "500943 aura_amplitude_ms #3"
+          "500943 behaviour_metric_delta period_lower",
+          "500943 behaviour_metric_delta period_upper",
+          "500943 behaviour_metric_delta period_two_ticks"
         ]
       }
     ]
@@ -966,7 +975,9 @@
   {
     "spell": 500943,
     "clause": "Only 1 Boon may be active at a time.",
-    "labels": [],
+    "labels": [
+      "500943 behaviour_exclusivity"
+    ],
     "kind": "claim"
   },
   {
@@ -1480,36 +1491,45 @@
       {
         "claim": "increases the primary stats of party and raid members by $806694s1%: Strength",
         "labels": [
-          "504229 effect_value 806694e0 #0"
+          "504229 behaviour_metric_delta strength"
         ]
       },
       {
         "claim": "within $806694a1 yds",
         "labels": [
-          "504229 effect_radius 806694e0 #1"
+          "504229 behaviour_metric_delta radius"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "504229 aura_duration_ms #2"
+          "504229 behaviour_metric_delta totem_duration",
+          "504229 behaviour_metric_delta aura_duration"
         ]
       },
       {
         "claim": "increases the primary stats of party and raid members by $806694s1%: Agility",
-        "labels": []
+        "labels": [
+          "504229 behaviour_metric_delta agility"
+        ]
       },
       {
         "claim": "increases the primary stats of party and raid members by $806694s1%: Stamina",
-        "labels": []
+        "labels": [
+          "504229 behaviour_metric_delta stamina"
+        ]
       },
       {
         "claim": "increases the primary stats of party and raid members by $806694s1%: Intellect",
-        "labels": []
+        "labels": [
+          "504229 behaviour_metric_delta intellect"
+        ]
       },
       {
         "claim": "increases the primary stats of party and raid members by $806694s1%: Spirit",
-        "labels": []
+        "labels": [
+          "504229 behaviour_metric_delta spirit"
+        ]
       }
     ]
   },
@@ -1572,17 +1592,20 @@
       {
         "claim": "Increases your chance to resist charm effects by $s1%",
         "labels": [
-          "504856 effect_value e0 #0",
-          "504856 aura_amount e0 #0"
+          "504856 behaviour_taken_hit charm_resist"
         ]
       },
       {
         "claim": "Increases your chance to resist fear effects by $s1%",
-        "labels": []
+        "labels": [
+          "504856 behaviour_taken_hit fear_resist"
+        ]
       },
       {
         "claim": "Increases your chance to resist sleep effects by $s1%",
-        "labels": []
+        "labels": [
+          "504856 behaviour_taken_hit sleep_resist"
+        ]
       }
     ]
   },
@@ -1590,7 +1613,7 @@
     "spell": 504856,
     "clause": "and causes you to dispel $853226s1 fear,",
     "labels": [
-      "504856 effect_value 853226e0 #1"
+      "504856 behaviour_metric_delta dispel_fear_count"
     ],
     "kind": "claim"
   },
@@ -1602,29 +1625,37 @@
       {
         "claim": "within $505217a1 yds",
         "labels": [
-          "504856 effect_radius 505217e0 #2"
+          "504856 behaviour_metric_delta dispel_radius"
         ]
       },
       {
         "claim": "every $505217t1 sec",
         "labels": [
-          "504856 aura_amplitude_ms #3"
+          "504856 behaviour_metric_delta dispel_period_lower",
+          "504856 behaviour_metric_delta dispel_period_upper",
+          "504856 behaviour_metric_delta dispel_period_second"
         ]
       },
       {
         "claim": "dispel charm effect from party members",
-        "labels": []
+        "labels": [
+          "504856 behaviour_metric_delta dispel_charm"
+        ]
       },
       {
         "claim": "dispel sleep effect from party members",
-        "labels": []
+        "labels": [
+          "504856 behaviour_metric_delta dispel_sleep"
+        ]
       }
     ]
   },
   {
     "spell": 504856,
     "clause": "Only 1 Boon may be active at a time.",
-    "labels": [],
+    "labels": [
+      "504856 behaviour_exclusivity"
+    ],
     "kind": "claim"
   },
   {
@@ -3860,10 +3891,20 @@
   {
     "spell": 704099,
     "clause": "While you have Boon of the Bear active, Wildclaw will now strike an additional time for $s1% of the damage dealt with both weapons.",
-    "labels": [
-      "704099 effect_value e0 #0"
-    ],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "While you have Boon of the Bear active, Wildclaw will now strike an additional time for $s1% of the damage dealt",
+        "labels": [
+          "704099 behaviour_metric_delta extra_strike_ratio",
+          "704099 behaviour_metric_delta requires_bear"
+        ]
+      },
+      {
+        "claim": "with both weapons",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 707735,
@@ -4383,7 +4424,9 @@
   {
     "spell": 706340,
     "clause": "Your Totemic Smash now applies an Empowered Boon based on your currently active Boon.",
-    "labels": [],
+    "labels": [
+      "706340 behaviour_metric_delta no_boon_control"
+    ],
     "kind": "claim"
   },
   {
@@ -4394,13 +4437,14 @@
       {
         "claim": "Increases the damage of Wildclaw and Rylak's Bite by $s1%",
         "labels": [
-          "706340 effect_value 523524e0 #0"
+          "706340 behaviour_hit_ratio bear_wildclaw",
+          "706340 behaviour_hit_ratio bear_rylaks_bite"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "706340 spell_duration 523524 #1"
+          "706340 behaviour_metric_delta bear_duration"
         ]
       }
     ]
@@ -4413,13 +4457,13 @@
       {
         "claim": "Reduces damage taken by $s1%",
         "labels": [
-          "706340 effect_value 523523e0 #2"
+          "706340 behaviour_hit_ratio turtle_damage_taken"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "706340 spell_duration 523523 #3"
+          "706340 behaviour_metric_delta turtle_duration"
         ]
       }
     ]
@@ -4432,26 +4476,30 @@
       {
         "claim": "Regenerates $s1% missing mana",
         "labels": [
-          "706340 effect_value 523526e0 #4"
+          "706340 behaviour_metric_delta hawk_missing_mana"
         ]
       },
       {
         "claim": "Regenerates $s1% missing health",
-        "labels": []
+        "labels": [
+          "706340 behaviour_metric_delta hawk_missing_health"
+        ]
       }
     ]
   },
   {
     "spell": 706340,
     "clause": "Removes 1 movement impairing effect.",
-    "labels": [],
+    "labels": [
+      "706340 behaviour_metric_delta wolf_remove_movement_impairing"
+    ],
     "kind": "claim"
   },
   {
     "spell": 706340,
     "clause": "Regenerates $s1 Focus for your pet.",
     "labels": [
-      "706340 effect_value 505220e0 #5"
+      "706340 behaviour_metric_delta lion_pet_focus"
     ],
     "kind": "claim"
   },
@@ -4835,8 +4883,7 @@
     "spell": 800137,
     "clause": "Increase your movement speed by $s1%",
     "labels": [
-      "800137 effect_value e0 #0",
-      "800137 aura_amount e0 #0"
+      "800137 behaviour_metric_delta movement_speed"
     ],
     "kind": "claim"
   },
@@ -4844,15 +4891,16 @@
     "spell": 800137,
     "clause": "and dodge chance by $s2%.",
     "labels": [
-      "800137 effect_value e1 #1",
-      "800137 aura_amount e1 #1"
+      "800137 behaviour_metric_delta dodge_chance"
     ],
     "kind": "claim"
   },
   {
     "spell": 800137,
     "clause": "Only 1 Boon may be active at a time.",
-    "labels": [],
+    "labels": [
+      "800137 behaviour_exclusivity"
+    ],
     "kind": "claim"
   },
   {
@@ -5088,14 +5136,14 @@
       {
         "claim": "Ascend into a primal convergence, increasing the effectiveness of your Boons by $s1%",
         "labels": [
-          "800181 effect_value e0 #0",
-          "800181 aura_amount e0 #0"
+          "800181 behaviour_hit_ratio boon_turtle_effectiveness",
+          "800181 behaviour_metric_delta boon_hawk_effectiveness"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "800181 aura_duration_ms #1"
+          "800181 behaviour_metric_delta duration"
         ]
       }
     ]
