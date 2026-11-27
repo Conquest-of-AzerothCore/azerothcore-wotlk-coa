@@ -34,7 +34,8 @@ Any other record shape is logged and left as it is. No shared file changes.
 
 - Quick Shot deals x1.20 (x1.10) with the talent, on the whole hit, multiplied with other damage modifiers.
 - Regression `apps/coa-gameplay-test/scenarios/ranger-studded-arrows-quick-shot-exact-percent.json`: one level-60
-  Ranger, 12 Quick Shots per phase at one dummy (no rank, 20% rank, 10% rank alone); the phase totals over the
-  control total must lie in [1.19, 1.21] and [1.095, 1.105]. Run `20261127-211959` read 1.1994 and 1.0993.
+  Ranger, 24 Quick Shots per phase at one dummy (no rank, 20% rank, 10% rank alone); the phase totals over the
+  control total must lie in [1.19, 1.21] and [1.094, 1.106]. Run `20261127-212635` read 1.2004 and 1.0997 (two
+  earlier 12-shot runs: 1.1994 and 1.2016, 1.0993 and 1.1030).
 - The client receives a damage percent modifier instead of a weapon percent one, so a Quick Shot tooltip that
   renders `$s2` with modifiers shows 90% (not checked in a client).

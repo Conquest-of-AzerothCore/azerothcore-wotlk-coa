@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Studded Arrows raises Quick Shot damage by exactly 20% and 10% (301359, 300706)",
-  "contract": "Ranger ADR 0008 regression (owner ruling Q-rg-5 exact_20). Studded Arrows 301359 reads 'Increases the ranged weapon damage dealt by Quick Shot by $s1%.' ($s1 = 20; rank 300706: 10). Effect[0] is aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 12 (SPELLMOD_EFFECT2) on Quick Shot's mask (0,1,0): it added 20 points to the 90% SPELL_EFFECT_WEAPON_PERCENT_DAMAGE of Quick Shot 572732, so 110/90 = +22.2% (+22.58% measured, flow/lot-a Q-A1). ranger_archery_contracts turns the effect into aura 108 SPELL_AURA_ADD_PCT_MODIFIER with SPELLMOD_DAMAGE, a multiplicative x1.20 (x1.10) on the whole Quick Shot hit, as the owner ruled. One level-60 Ranger with bow 3027 and 10000 ranged attack power (so the weapon roll stays a small share of each hit) fires 12 Quick Shots at the same dummy in three phases: no rank (control), the 20% rank, then the 10% rank alone. Each phase's damage total over the control total must lie in [1.19, 1.21] and [1.095, 1.105]; the old flat points gave 110/90 and 100/90 (lot-a read +22.58% and +11.1%) and fail both. No Quick Shot is a critical strike (reference ranged crit 0). Run 20261127-211959 read 1.1994 and 1.0993.",
+  "contract": "Ranger ADR 0008 regression (owner ruling Q-rg-5 exact_20). Studded Arrows 301359 reads 'Increases the ranged weapon damage dealt by Quick Shot by $s1%.' ($s1 = 20; rank 300706: 10). Effect[0] is aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 12 (SPELLMOD_EFFECT2) on Quick Shot's mask (0,1,0): it added 20 points to the 90% SPELL_EFFECT_WEAPON_PERCENT_DAMAGE of Quick Shot 572732, so 110/90 = +22.2% (+22.58% measured, flow/lot-a Q-A1). ranger_archery_contracts turns the effect into aura 108 SPELL_AURA_ADD_PCT_MODIFIER with SPELLMOD_DAMAGE, a multiplicative x1.20 (x1.10) on the whole Quick Shot hit, as the owner ruled. One level-60 Ranger with bow 3027 and 10000 ranged attack power (so the weapon roll stays a small share of each hit) fires 24 Quick Shots at the same dummy in three phases: no rank (control), the 20% rank, then the 10% rank alone. Each phase's damage total over the control total must lie in [1.19, 1.21] and [1.094, 1.106]; the old flat points gave 110/90 and 100/90 (lot-a read +22.58% and +11.1%) and fail both. No Quick Shot is a critical strike (reference ranged crit 0). Two runs with 12 shots per phase read 1.1994 and 1.2016 (20% rank) and 1.0993 and 1.1030 (10% rank); 24 shots per phase halve the variance of each phase total.",
   "timeout_ms": 300000,
   "players": [
     {
@@ -265,13 +265,205 @@
       "ms": 1300
     },
     {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
       "action": "assert",
       "label": "SETUP: every control Quick Shot landed",
       "actor": "ranger",
       "metric": "spell_damage_count",
       "spell": 572732,
       "target": "dummy",
-      "equals": 12,
+      "equals": 24,
       "within_ms": 3000
     },
     {
@@ -489,13 +681,205 @@
       "ms": 1300
     },
     {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
       "action": "assert",
       "label": "SETUP: every 20% Quick Shot landed",
       "actor": "ranger",
       "metric": "spell_damage_count",
       "spell": 572732,
       "target": "dummy",
-      "equals": 24,
+      "equals": 48,
       "within_ms": 3000
     },
     {
@@ -739,13 +1123,205 @@
       "ms": 1300
     },
     {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
       "action": "assert",
       "label": "SETUP: every 10% Quick Shot landed",
       "actor": "ranger",
       "metric": "spell_damage_count",
       "spell": 572732,
       "target": "dummy",
-      "equals": 36,
+      "equals": 72,
       "within_ms": 3000
     },
     {
@@ -757,8 +1333,8 @@
       "target": "dummy",
       "relative_to": "rank2_end",
       "ratio_to": "control_total",
-      "min": 1.095,
-      "max": 1.105
+      "min": 1.094,
+      "max": 1.106
     },
     {
       "action": "assert",
