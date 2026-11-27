@@ -517,9 +517,14 @@
     "spell": 520574,
     "clause": "and Focus regeneration by $s2%.",
     "labels": [
-      "520574 effect_value e1 #1"
+      "520574 effect_value e1 #1",
+      "520574 behaviour_metric_delta focus_regen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 49
   },
   {
     "spell": 520578,
@@ -733,9 +738,14 @@
     "spell": 520879,
     "clause": "and Focus regeneration by $s2%.",
     "labels": [
-      "520879 effect_value e1 #1"
+      "520879 effect_value e1 #1",
+      "520879 behaviour_metric_delta focus_regen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 71
   },
   {
     "spell": 520925,
@@ -820,9 +830,14 @@
     "spell": 523493,
     "clause": "@ext:Does not stack with other similar effects.:ext@",
     "labels": [
-      "523493 effect_value #3"
+      "523493 effect_value #3",
+      "523493 behaviour_metric_delta no_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 80
   },
   {
     "spell": 523513,
@@ -1646,9 +1661,14 @@
     "clause": "your melee auto attacks deal an additional $s1% of the damage dealt as Nature damage",
     "labels": [
       "680276 effect_value e0 #1",
-      "680276 aura_amount e0 #1"
+      "680276 aura_amount e0 #1",
+      "680276 behaviour_metric_delta nature_share"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 166
   },
   {
     "spell": 680276,
@@ -1663,9 +1683,14 @@
     "spell": 680276,
     "clause": "stacking $520571u times.",
     "labels": [
-      "680276 max_stacks 520571 #4"
+      "680276 max_stacks 520571 #4",
+      "680276 behaviour_metric_delta max_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 168
   },
   {
     "spell": 680276,
@@ -2048,7 +2073,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
+    "source_prove": "prove-01",
     "claim_index": 204
   },
   {
@@ -2298,9 +2323,14 @@
     "spell": 705087,
     "clause": "and causes its damage dealt to heal you equal to $s2% of the value.",
     "labels": [
-      "705087 effect_value e1 #1"
+      "705087 effect_value e1 #1",
+      "705087 behaviour_metric_delta heal_share"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 231
   },
   {
     "spell": 705092,
