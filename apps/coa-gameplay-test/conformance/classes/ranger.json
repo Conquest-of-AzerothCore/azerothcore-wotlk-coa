@@ -5791,6 +5791,288 @@
         "ally2": 35
       },
       "observe_source": "520585 Effect[2] 108 SPELL_EFFECT_DISPEL_MECHANIC, EffectMiscValue 11 (MECHANIC_SNARE), TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 10 = 30 yd ($a1, packet token). Daze 38767 (Spell.dbc Mechanic 11 Snare, one aura 33 effect) is set on two grouped allies in both phases; the caster casts 520585 at itself once: the ally 25 yd away must lose Daze, the ally 35 yd away keeps it (the before phase casts nothing: Daze present on both)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "spell": 524864,
+      "name": "Forest Dweller (Elude no longer reduces movement speed)",
+      "variant": "elude_speed",
+      "label_suffix": "elude_speed",
+      "quote": "Elude no longer reduces your movement speed",
+      "trigger_spell": 801345,
+      "gate_spell": 524864,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.8,
+      "expected": 1.0,
+      "tolerance": 0.001,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801345
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Elude 801345 is cast for real in both phases: the aura must be present at both reads, so a second cast that cancelled it (no penalty, speed 1) cannot read as a pass"
+          }
+        ]
+      },
+      "observe_source": "Elude 801345 is cast on the caster in both phases (the script casts Elude SLS2 524886 on the aura's application, Effect[2] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -21 + 1 = -20%, AscensionClassMechanics.cpp:1611-1614) and RefreshRangerEludePenalty sets its amount to 0 while Forest Dweller 524864 is known (AscensionClassMechanics.cpp:485, applied on the learn at :1589). The caster's run speed rate reads 0.8 after the first cast (before the learn, control) and 1.0 after the learn and a second Elude cast, within 0.001; the arm requires Elude present at both reads."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "spell": 524864,
+      "name": "Forest Dweller (heal_first_tick)",
+      "variant": "heal_first_tick",
+      "label_suffix": "heal_first_tick",
+      "quote": "now regenerates $524863s1% maximum health every $t1 sec.",
+      "trigger_spell": 801345,
+      "gate_spell": 524864,
+      "measure_actor": "caster",
+      "caster_health": [
+        3000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524863
+      },
+      "before_expected": 0,
+      "expected": 300,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "observe_source": "524864 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 3000 ms ($t1), triggers 524863 (Effect[0] SPELL_EFFECT_HEAL_PCT, BasePoints 2 + 1 = 3% of maximum health, $524863s1); the heal casts only while the Ranger has 524864 and Elude (AscensionClassMechanics19To25.cpp:151-154). Elude 801345 is cast on the caster in both phases (a real cast: the harness aura set does not run the Elude application hook), the caster is at 3000 of 10000 health with regeneration off; the heal events of 524863 on the caster are summed. The read 3500 ms after the timed cast (about 4000 ms after the learn) holds the first tick: 3% of 10000 = 300; control: the before phase without 524864 reads 0.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801345
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Elude 801345 is cast for real in both phases: present at both reads"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "spell": 524864,
+      "name": "Forest Dweller (heal_before_tick)",
+      "variant": "heal_before_tick",
+      "label_suffix": "heal_before_tick",
+      "quote": "now regenerates $524863s1% maximum health every $t1 sec.",
+      "trigger_spell": 801345,
+      "gate_spell": 524864,
+      "measure_actor": "caster",
+      "caster_health": [
+        3000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524863
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "observe_source": "524864 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 3000 ms ($t1), triggers 524863 (Effect[0] SPELL_EFFECT_HEAL_PCT, BasePoints 2 + 1 = 3% of maximum health, $524863s1); the heal casts only while the Ranger has 524864 and Elude (AscensionClassMechanics19To25.cpp:151-154). Elude 801345 is cast on the caster in both phases (a real cast: the harness aura set does not run the Elude application hook), the caster is at 3000 of 10000 health with regeneration off; the heal events of 524863 on the caster are summed. The read 1500 ms after the timed cast (about 2000 ms after the learn) holds no tick: 0; control: the before phase reads 0.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801345
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Elude 801345 is cast for real in both phases: present at both reads"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 806448,
+      "name": "Woodland Arrow (damage, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "rap",
+      "label_suffix": "rap",
+      "quote": "dealing ${$m1+0+$RAP*0.35} Physical damage",
+      "expected": 1.8794,
+      "observe_spell": 806448,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "expected_source": "Woodland Arrow 806448 Effect[0] SCHOOL_DAMAGE BasePoints 285 + 1 = 286 ($m1) with DieSides 55 (mean 286 + 28 = 314, the convention of the Precision Shot 572113 entry) plus $RAP*0.35. At the reference ranged attack power 240 (class file reference_stats) the term reads 84, at 1240 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) 434: ratio 1.8794 (band: the larger of 5% of the stated bonus and 2 points). The armor and the class aura 887009 cancel alike. Non-critical hits of 806448 at the dummy 15 yd away. Focus is set to 100 before each cast.",
+      "parts": 2
+    },
+    {
+      "spell": 802397,
+      "name": "Hookshot (damage, +1000 attack power)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "ap",
+      "label_suffix": "ap",
+      "quote": "dealing ${$m1+$AP*0.4785} Physical damage",
+      "expected": 1.8107,
+      "observe_spell": 802397,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Hookshot 802397 Effect[0] SCHOOL_DAMAGE BasePoints 449 + 1 = 450 ($m1, DieSides 1) plus $AP*0.4785. At the reference attack power 291 (class file reference_stats) the formula reads 589.24 (the packet's resolved token), at 1291 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) 1067.74: ratio 1.8107 with the mean taken as 450. The armor and the class aura 887009 cancel alike. Non-critical hits of 802397 at the dummy 10 yd away. Focus is set to 100 before each cast."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 801468,
+      "name": "Pinpoint Accuracy (a critical ability generates 4 Focus)",
+      "variant": "crit_focus",
+      "label_suffix": "crit_focus",
+      "quote": "Critical strikes with direct damaging abilities now generate $801471s1 Focus.",
+      "trigger_spell": 572732,
+      "gate_spell": 801468,
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "force_crit": "ranged",
+      "cast_power": 100,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 801471
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "801468 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Pinpoint Accuracy 801471 (Effect[0] SPELL_EFFECT_ENERGIZE, MiscValue 2 Focus, BasePoints 3 + 1 = 4, $801471s1); the proc is the spell_proc row of rev_20260921_40_ranger_dead_procs.sql (ProcFlags 69904, ability hits, the critical flag). Quick Shot 572732 (a direct damaging ranged ability) is cast at the dummy 10 yd away under a forced ranged crit in both phases: the energize events of 801471 on the caster read 0 before the learn (control) and 4 after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 560340,
+      "name": "Elusive Character (damage aura after leaving Elude)",
+      "variant": "exit_aura",
+      "label_suffix": "exit_aura",
+      "quote": "Increases your damage dealt by $705046s1% for $705046d after leaving Elude.",
+      "trigger_spell": 572732,
+      "gate_spell": 560340,
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 705046
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "560340 is the dummy aura the class script checks (AscensionClassMechanics.cpp:470): when Elude 801345 ends and the caster has 560340, it casts Elusive Character 705046 (Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 9 + 1 = 10%, DurationIndex 29 = 12000 ms; $705046s1, $705046d) on itself. Elude is set on the caster in both phases and a Quick Shot 572732 (which ends Elude: it lacks SPELL_ATTR1_ALLOW_WHILE_STEALTHED, tool3 notes T11) is cast at the dummy 10 yd away: 705046 is absent on the caster before the learn (control) and present after a real learn of 560340."
+    },
+    {
+      "spell": 560340,
+      "name": "Elusive Character (damage +10% after leaving Elude)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "exit_damage",
+      "label_suffix": "exit_damage",
+      "quote": "Increases your damage dealt by $705046s1% for $705046d after leaving Elude.",
+      "expected": 1.1,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            801345,
+            1
+          ],
+          [
+            560340,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "expected_source": "Elusive Character 705046 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), BasePoints 9 + 1 = 10% ($705046s1): the damage of a hit made after leaving Elude is x1.10. Each trial sets Elude on the caster (both arms) and casts Quick Shot 572732 at the dummy 10 yd away, which ends Elude as it starts; the treatment arm also holds the dummy aura 560340 the class script checks (AscensionClassMechanics.cpp:470, as the Advantage stack of other entries is set), so 705046 is applied before the hit. Non-critical hits; the armor and the class aura 887009 cancel alike. Ratio 1.10 (+10%, band 2 points)."
     }
   ],
   "player_observations": [],
