@@ -798,7 +798,11 @@ the caster itself so that the aura's apply hooks run. It then attempts the mount
 blocked` must read SPELL_FAILED_CASTER_AURASTATE (22) and `... unmounted` (the mount aura, after the cast time) 0.
 `spell` is removed and the mount attempted again: `... allowed` reads 0 and `... mounted` 1, the control that the
 mount works at this site. `spell` is then set again on the mounted caster: `... dismounted` must read 0. The five
-readings are judged exactly (`compare.behaviour_cast_gate_verdict`).
+readings are judged exactly (`compare.behaviour_cast_gate_verdict`). An entry's `blocked_result` (a positive
+SpellCastResult code, default 22) replaces 22 in the `blocked` reading and the contract, for a spell whose block
+reaches the caster through another check: Ranger Crippling Shot 804725 (aura 77 MECHANIC_IMMUNITY on the mount
+mechanic 21) is refused 146 SPELL_FAILED_DAMAGE_IMMUNE by `Spell::CheckCast` (Spell.cpp:6288-6294, a self-cast spell
+whose Mechanic the caster is immune to) (ADR [1353](../../../../docs/adr/1353-mount-block-stated-refusal-code.md)).
 
 ### Flee-block scenarios (`behaviour_cast_condition`, `kind: "flee_block"`, ADR 0298)
 

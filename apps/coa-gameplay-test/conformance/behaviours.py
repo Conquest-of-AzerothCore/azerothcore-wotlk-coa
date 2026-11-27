@@ -5663,6 +5663,7 @@ class MountBlockSpec:
     name: str
     quote: str
     mount_spell: int = GENERIC_GROUND_MOUNT_SPELL
+    blocked_result: int = SPELL_FAILED_CASTER_AURASTATE
 
 
 def mount_block_label(spec: MountBlockSpec, moment: str) -> str:
@@ -5702,7 +5703,7 @@ def mount_block_scenario(class_file: dict, spec: MountBlockSpec) -> tuple[dict, 
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour mount block',
         'contract': f'Outdoors, the caster holds {spec.spell} (set by itself, so its apply hooks run) and casts the '
-                    f'mount {spec.mount_spell}: refused with code {SPELL_FAILED_CASTER_AURASTATE} and not mounted. '
+                    f'mount {spec.mount_spell}: refused with code {spec.blocked_result} and not mounted. '
                     f'Without {spec.spell} the same cast goes through ({NO_CAST_FAILURE}) and mounts (the control). '
                     f'The mount holds over the same wait without {spec.spell}; then {spec.spell} is set again on '
                     f'the mounted caster, which must lose the mount, proving the '
@@ -5711,15 +5712,20 @@ def mount_block_scenario(class_file: dict, spec: MountBlockSpec) -> tuple[dict, 
         'steps': steps}
     model = {'kind': 'mount_block', 'quote': entry.quote}
     rule = prose_rule(entry.quote, spec.spell)
+    expected = {**MOUNT_BLOCK_EXPECTED, 'blocked': spec.blocked_result}
     expectations = [Expectation(label(moment), BEHAVIOUR_CAST_CONDITION, spec.spell, spec.mount_spell, None,
-                                str(MOUNT_BLOCK_EXPECTED[moment]), rule, dict(model))
+                                str(expected[moment]), rule, dict(model))
                     for moment in MOUNT_BLOCK_MOMENTS]
     return scenario, expectations
 
 
 def mount_block_spec(entry: dict) -> MountBlockSpec:
+    blocked = entry.get('blocked_result', SPELL_FAILED_CASTER_AURASTATE)
+    if isinstance(blocked, bool) or not isinstance(blocked, int) or blocked <= 0:
+        raise ValueError(f'{entry["spell"]} mount_block blocked_result is a positive SpellCastResult code, '
+                         f'not {blocked!r}')
     return MountBlockSpec(entry['spell'], entry['name'], entry['quote'],
-                          int(entry.get('mount_spell', GENERIC_GROUND_MOUNT_SPELL)))
+                          int(entry.get('mount_spell', GENERIC_GROUND_MOUNT_SPELL)), blocked)
 
 
 FLEE_BLOCK_ENGAGE_MS = 1000
