@@ -34274,7 +34274,7 @@
       "wait_ms": 22000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Per-tick formula $504684m1+$504684ppl1+$AP*0.05 at level 60, ref AP 126 (Spell.dbc 504684 BasePoints 75 + DieSides 1 = 76, RealPointsPerLevel 0.458333, BaseLevel 55, MaxLevel 61 -> int32(76 + 5*0.458333) = 78; primalist_primal_shred_bleed AscensionPrimalistTalents.cpp:255-270 adds 0.05 * owner AP = 6.3 -> 84.3; Bear family passive 17208 SkillLine 210 Effect[0] aura 79 adds +5% Physical damage -> int(84.3*1.05) = 88 per tick; periodic bleed ignores armor and player tuning auras 887019/887084 do not apply to pet). 504684 carries AttributesEx5 0x8200 (0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD) over DurationIndex 86 (21000 ms) / Amplitude 3000 ms -> 8 ticks (1 immediate at apply + 7 periodic; archived live CoA combat log 2026-08-16-18.59.34 confirms 8 ticks at 19:03:20.118..19:03:41.089, though tooltip token ($504684d*1000/$504684t1) multiplies by 7 without +1): 8 * 88 = 704 (band [696, 712] excludes 0, 7 ticks 616, omitting AP 656, omitting Bear 17208 672, and doubled 1408). Level-60 pet with settle_ms 3500 (61017 hit/expertise) and 33143 on dummy (non-crit). Companion arm confirms 8 ticks; paired with bleed_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "Per-tick formula $504684m1+$504684ppl1+$AP*0.05 at level 60, ref AP 126 (Spell.dbc 504684 BasePoints 75 + DieSides 1 = 76, RealPointsPerLevel 0.458333, BaseLevel 55, MaxLevel 61 -> int32(76 + 5*0.458333) = 78; primalist_primal_shred_bleed AscensionPrimalistTalents.cpp:247,255-270 adds 0.05 * owner AP = 6.3 -> 84.3; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 — G-7 cast spell governs; Bear family passive 17208 SkillLine 210 Effect[0] aura 79 adds +5% Physical -> int(84.3*1.05) = 88/tick; periodic bleed ignores armor and player tuning auras 887019/887084 do not apply to pet). D-9 / Q-pr-e2a-1: 504684 carries AttributesEx5 0x8200 (0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD) over DurationIndex 86 (21000 ms) / Amplitude 3000 ms -> 8 ticks (1 immediate + 7 periodic; archived live Ascension coa-history confirms 648/648 immediate ticks and 109/115 full-duration 8-tick casts, e.g. 2026-08-16-18.59.34 19:03:20.118..19:03:41.089, vs literal 7-tick tooltip formula $504684d*1000/$504684t1 = 616); kept passing at 8*88 = 704 ([696, 712]) and unlabelled in primalist_clauses.json pending owner ruling on Option A (adopt Witch Hunter D-143) vs Option B (literal 7-tick alert). Level-60 pet with settle_ms 3500 (61017) and 33143 on dummy (snapshotted at apply, AscensionPrimalistTalents.cpp:228-237); paired with bleed_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 502732,
@@ -34337,7 +34337,7 @@
       "wait_ms": 22000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner AP scaling arm for Primal Shred 504684 (AscensionPrimalistTalents.cpp:267-268 adds 0.05 * owner AP per tick; Bear passive 17208 adds +5% Physical; EXTRA_INITIAL_PERIOD delivers 8 ticks, live-confirmed). At owner AP 126 + 20000 = 20126: tick = int((78 + 0.05*20126) * 1.05) = int(1084.3 * 1.05) = 1138 -> 8 * 1138 = 9104 (band [9070, 9138] strictly excludes unscaled 704, 7 ticks 7966, -10% 8264, +10% 9944, and doubled). Level-60 pet with settle_ms 3500 (61017) and 33143 on dummy (non-crit); uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "Owner AP scaling arm for Primal Shred 504684 (AscensionPrimalistTalents.cpp:247,267-268 adds 0.05 * owner AP per tick; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 — G-7 cast spell governs; Bear passive 17208 adds +5% Physical). D-9 / Q-pr-e2a-1: 504684 AttributesEx5 0x200 EXTRA_INITIAL_PERIOD delivers 8 ticks (live coa-history 648/648 immediate + 109/115 full-duration 8-tick casts vs literal 7-tick tooltip formula 7966); kept passing at owner AP 126 + 20000 = 20126 -> tick int((78 + 0.05*20126) * 1.05) = 1138 -> 8*1138 = 9104 ([9070, 9138]) and unlabelled in primalist_clauses.json pending owner ruling (Option A adopt D-143 vs Option B literal 7-tick alert). Level-60 pet with settle_ms 3500 (61017) and 33143 snapshotted at apply on dummy; uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 502732,
@@ -34441,13 +34441,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 8978,
-      "after_at_least": 8798,
-      "after_at_most": 9158,
+      "expected": 9004,
+      "after_at_least": 8824,
+      "after_at_most": 9184,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$s2 = 120% Weapon Damage (Spell.dbc 706494 Effect[1] 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 119 + DieSides 1 = 120%, Effect[0] 121 NORMALIZED_WEAPON_DMG; Wildwalker War Maul 2533 84.53-119.41, norm 3.3). At player_attack_power +40000 (total AP 40126), normalized weapon roll is 9542..9577; 120% weapon + 138 = 11588..11630 -> x 0.85 class tuning 887019 -> x dummy 36 armor kept 0.9073..0.9124 = 8937..9020 (G-19 +-2% band [8798, 9158] strictly excludes 100% ~7500, 110% ~8250, 130% ~9720, and 240% ~17900). Precondition 33143 suppresses crits; uncast control reads 0. The flat-bonus term '+ ${$m1+0}' is tested separately by flat_bonus_base. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "$s2 = 120% Weapon Damage (Spell.dbc 706494 Effect[1] 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 119 + DieSides 1 = 120%, Effect[0] 121 NORMALIZED_WEAPON_DMG; Wildwalker War Maul 2533 84.53-119.41, norm 3.3). At player_attack_power +40000 (total AP 40126), normalized weapon roll is 9542.8..9577.7; 120% weapon + 138 = 11589.4..11631.2 -> x 0.85 class tuning 887019 -> x exact dummy 36 armor_kept 0.912409 (armor = 528, min_level_armor: true, mitigation.py:60,67-74) = 8988.1..9020.6, centre 9004 (G-19 +-2% band [8824, 9184] strictly excludes 100% ~7500, 110% ~8250, 130% ~9750, and 240% ~18000). Precondition 33143 suppresses crits (500 ms << 6000 ms duration); uncast control reads 0. The flat-bonus term '+ ${$m1+0}' is tested separately by flat_bonus_base. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 706494,
@@ -34466,10 +34466,17 @@
       "disable_regeneration": true,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
-          "dummy"
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "after_trigger_casts": [
@@ -34523,13 +34530,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 1144,
+      "expected": 1148,
       "after_at_least": 1072,
       "after_at_most": 1217,
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip flat bonus '${$m1+0}' = 138 (Spell.dbc 706494 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 137 + DieSides 1 = 138; RealPointsPerLevel 5.0, BaseLevel 58, MaxLevel 66 -> client rank_spell maps to 199 whose SkillLineAbility class_mask 512 omits class 31 so client_spell_level = 0 and tooltip displays 138; server SpellInfo.cpp:486-497 uses caster level 60 -> 148, and SpellEffects.cpp:4756-4759 applies Effect[0] before Effect[1] 120% because AscensionFlatAfterWeaponPercent is false on 706494 -> 1.20*(weapon+148) = 1.20*weapon + 177.6). Wildwalker War Maul 2533 (84.53-119.41, norm 3.3, ref AP 126 -> norm 114..149): tooltip 1.20*weapon + 138 after 0.85x 887019 and dummy armor 0.9073..0.9124 = 211.9..245.7/hit -> 5 hits mean 1144, 99.95% sum-of-5-uniforms bound [1072, 1217] (residual <0.05%/run; excludes weapon-only 569 and current server 1.20*(weapon+148) mean 1297, 99.95% [1225, 1369], reproducing the honest server/DBC alert deterministically without flip). Precondition 33143 prevents crits; uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "Tooltip flat bonus '${$m1+0}' = 138 (Spell.dbc 706494 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 137 + DieSides 1 = 138; RealPointsPerLevel 5.0, BaseLevel 58, MaxLevel 66 -> client rank_spell maps to 199 whose SkillLineAbility class_mask 512 omits class 31 so client_spell_level = 0 and tooltip displays 138; server SpellInfo.cpp:486-497 uses caster level 60 -> 148, and SpellEffects.cpp:4756-4759 applies Effect[0] before Effect[1] 120% because AscensionFlatAfterWeaponPercent is false on 706494 -> 1.20*(weapon+148) = 1.20*weapon + 177.6). Wildwalker War Maul 2533 (84.53-119.41, norm 3.3, ref AP 126 -> norm 114.23..149.11): tooltip 1.20*weapon + 138 after 0.85x 887019 and exact dummy 36 armor_kept 0.912409 (armor = 528, min_level_armor: true, mitigation.py:60,67-74) = 213.33..245.80/hit -> 5 hits mean 1148 (1147.8), bound [1072, 1217] (P(in band) = 0.999942; excludes weapon-only 569 and current server 1.20*(weapon+148) mean 1301 (1301.4), exact [1220.2, 1382.5], P(in band) = 0.000000, reproducing honest server/DBC defect #29 deterministically without flip). Precondition 16255 Thundering Strikes (DurationIndex 0 -> set_aura 60000 ms, Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT overridden to -100 via phase_aura_amounts) clamps PLAYER_CRIT_PERCENTAGE to 0% across all 5 casts over 36 s; uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 706494,
@@ -34598,12 +34605,12 @@
       "metric": "pet_distance",
       "fields": {},
       "before_expected": 3.5,
-      "expected": 0.5,
-      "tolerance": 1.0,
+      "expected": 0.75,
+      "tolerance": 0.75,
       "wait_ms": 250,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "AscensionPrimalistRylaksBite.cpp:19-31 (rev_20260926_65_primalist_rylaks_bite_charge.sql): casting 706494 triggers 707293 (Effect[1] 96 SPELL_EFFECT_CHARGE, DmgClass 2 SPELL_DAMAGE_CLASS_MELEE) on both caster and active pet. Level-60 passive pet with settle_ms 3500 (> 61017 3000 ms hit/expertise scaling tick -> 0% miss/dodge/parry on melee-class 707293) starts motionless at PET_FOLLOW_DIST (0, +3.5; pet_distance 3.48 yd, band [2.5, 4.5]). Casting 706494 at dummy (7.5 yd, inside RangeIndex 195 = 8 yd) rushes caster to melee (~1.13 yd from dummy, distance_2d arm) and rushes pet via 707293 directly onto dummy beside caster so at wait_ms 250 pet_distance drops to ~0.1..0.5 yd (band [-0.5, 1.5], strictly disjoint from both before [2.5, 4.5] and passive MoveFollow which never closes below PET_FOLLOW_DIST 3.5 yd). Companion arms verify both caster and pet spell_go_count(707293) == 1. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "AscensionPrimalistRylaksBite.cpp:19-31 (rev_20260926_65_primalist_rylaks_bite_charge.sql): casting 706494 triggers 707293 (Effect[1] 96 SPELL_EFFECT_CHARGE, DmgClass 2 SPELL_DAMAGE_CLASS_MELEE) on both caster and active pet. Level-60 passive pet with settle_ms 3500 (> 61017 3000 ms hit/expertise scaling tick -> 0% miss/dodge/parry on melee-class 707293) starts motionless at PET_FOLLOW_DIST (0, +3.5; pet_distance 3.48 yd, band [2.75, 4.25]). Casting 706494 at dummy (7.5 yd, inside RangeIndex 195 = 8 yd) rushes caster to melee (~1.13 yd from dummy, distance_2d arm) and rushes pet via 707293 directly onto dummy beside caster so at wait_ms 250 pet_distance drops to ~0.4..0.7 yd (band [0.0, 1.5], lower bound >= 0, strictly disjoint from both before [2.75, 4.25] and passive MoveFollow which never closes below PET_FOLLOW_DIST 3.5 yd). Companion arms verify both caster and pet spell_go_count(707293) == 1. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 707367,
@@ -34976,7 +34983,7 @@
       "tolerance": 0.02,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "$563262s1 = 25% (Spell.dbc 563262 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 24 + DieSides 1 = +25%, EffectSpellClassMask[0] 1 matching Wildclaw 520566 SpellFamilyFlags[0] 524289; auto-applied by 704098 Apply, AscensionPrimalistWeapons.cpp:93-94). At player_attack_power +20000 under Wildwalker 2H War Maul 2533 (norm 3.3, 33143 non-crit on dummy) in spec 59 (AscensionClassTuning.h:40,105 -> 887019 0.85x * 887084 +32% = 1.122x): control without 537218 has AP 20126 -> norm weapon 4828..4863 + 123 = 4951..4986 -> x 1.122 x dummy armor 0.9073..0.9124 = 5040..5104 (before_expected >= 5000). After real 537218 cast (setup_only_after), 704098 adds +10% AP (22138 -> 5425..5460, AP-only ratio 1.0956x) AND 563262 adds +25% Wildclaw damage -> 6900..6988 (combined ratio 1.0956 * 1.25 = 1.3695 +- 0.02 -> [1.3495, 1.3895], strictly excluding AP-only 1.0956 and doubled 563262 1.6434). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "$563262s1 = 25% (Spell.dbc 563262 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 24 + DieSides 1 = +25%, EffectSpellClassMask[0] 1 matching Wildclaw 520566 SpellFamilyFlags[0] 524289; auto-applied by 704098 Apply, AscensionPrimalistWeapons.cpp:93-94). At player_attack_power +20000 under Wildwalker 2H War Maul 2533 (norm 3.3, 33143 non-crit on dummy) in spec 59 (AscensionClassTuning.h:40,105 -> 887019 0.85x * 887084 +32% = 1.122x): control without 537218 has AP 20126 -> norm weapon 4828.5..4863.4 + 123 = 4951.5..4986.4 -> x 1.122 x exact dummy 36 armor_kept 0.912409 (armor = 528, min_level_armor: true, mitigation.py:60,67-74) = 5069.0..5104.7 (mid 5086.8; before_expected >= 5000). After real 537218 cast (setup_only_after), 704098 adds +10% AP (22138.6 -> 5425.9..5460.8, AP-only ratio 1.0955x) AND 563262 adds +25% Wildclaw damage -> 6943.3..6988.0 (combined ratio 1.0955 * 1.25 = 1.3694, checked against 1.3695 +- 0.02 -> [1.3495, 1.3895], strictly excluding AP-only 1.0955 and doubled 563262 1.6433). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     }
   ],
   "player_observations": [],

@@ -1012,10 +1012,7 @@
     "claims": [
       {
         "claim": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage",
-        "labels": [
-          "502732 behaviour_metric_delta bleed_base",
-          "502732 behaviour_metric_delta bleed_ap"
-        ]
+        "labels": []
       },
       {
         "claim": "over $504684d",
