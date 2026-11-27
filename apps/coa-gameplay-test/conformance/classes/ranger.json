@@ -1047,6 +1047,1069 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "Wild Strike 501732 (level 60 rank, Description 'Generates $?s500024[2][1] Advantage') generates 1 Advantage 804329 (infinite duration, DurationIndex 21, StackAmount 5). Ravager 92116 Effect[0] PROC_TRIGGER_SPELL 524659 (TRIGGER_SPELL 804329). Before phase: one Wild Strike without 92116 reads 1 stack. After 92116 is learned a second Wild Strike adds 1 + 1 = 2: 3 stacks."
+    },
+    {
+      "spell": 520574,
+      "name": "Banditry rank 1 (critical strike chance +2%)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 520574,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "observe_source": "520574 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 1 + 1 = 2 ($s1), TARGET_UNIT_CASTER. The caster live melee crit percentage (after the harness crit field refresh) around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 2 points."
+    },
+    {
+      "spell": 520879,
+      "name": "Banditry rank 2 (critical strike chance +4%)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 520879,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "observe_source": "520879 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 3 + 1 = 4 ($s1), TARGET_UNIT_CASTER. The caster live melee crit percentage (after the harness crit field refresh) around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 4 points."
+    },
+    {
+      "spell": 705032,
+      "name": "Devastating Shots rank 1 (critical strike chance +2%)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 705032,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "observe_source": "705032 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 1 + 1 = 2 ($s1), TARGET_UNIT_CASTER. The caster live melee crit percentage (after the harness crit field refresh) around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 2 points."
+    },
+    {
+      "spell": 705032,
+      "name": "Devastating Shots rank 1 (melee hit chance +1%)",
+      "kind": "metric_delta",
+      "variant": "melee_hit",
+      "label_suffix": "melee_hit",
+      "quote": "and your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705032,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705032 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + 1 = 1 ($s2), TARGET_UNIT_CASTER. The caster live melee hit chance read around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 1 point(s)."
+    },
+    {
+      "spell": 705032,
+      "name": "Devastating Shots rank 1 (spell hit chance +1%)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705032,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705032 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + 1 = 1 ($s2), TARGET_UNIT_CASTER. The caster live spell hit chance read around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 1 point(s)."
+    },
+    {
+      "spell": 707849,
+      "name": "Devastating Shots rank 2 (critical strike chance +4%)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 707849,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "observe_source": "707849 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 3 + 1 = 4 ($s1), TARGET_UNIT_CASTER. The caster live melee crit percentage (after the harness crit field refresh) around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 4 points."
+    },
+    {
+      "spell": 707849,
+      "name": "Devastating Shots rank 2 (melee hit chance +2%)",
+      "kind": "metric_delta",
+      "variant": "melee_hit",
+      "label_suffix": "melee_hit",
+      "quote": "and your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707849,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707849 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 1 + 1 = 2 ($s2), TARGET_UNIT_CASTER. The caster live melee hit chance read around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 2 point(s)."
+    },
+    {
+      "spell": 707849,
+      "name": "Devastating Shots rank 2 (spell hit chance +2%)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and your hit chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707849,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707849 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 1 + 1 = 2 ($s2), TARGET_UNIT_CASTER. The caster live spell hit chance read around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 2 point(s)."
+    },
+    {
+      "spell": 801438,
+      "name": "Dice Games (Wild Strike critical strike chance +10%)",
+      "kind": "metric_delta",
+      "variant": "wild_strike_crit",
+      "label_suffix": "wild_strike_crit",
+      "quote": "Increases the critical strike chance of Wild Strike and Assault by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 801438,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 501732,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801438 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 9 + 1 = +10 ($s1), EffectSpellClassMask[1] 33024 = 32768 | 256 matching Assault (SpellFamilyFlags[1] 32768) and Wild Strike. The crit chance of Wild Strike 501732 read before the passive is learned (control) and after a real learn: gain 10 points. Level 60 ranks: Wild Strike 501732, Assault 503103 (BaseLevel 56, next rank 503104 is level 64)."
+    },
+    {
+      "spell": 801438,
+      "name": "Dice Games (Assault critical strike chance +10%)",
+      "kind": "metric_delta",
+      "variant": "assault_crit",
+      "label_suffix": "assault_crit",
+      "quote": "Increases the critical strike chance of Wild Strike and Assault by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 801438,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 503103,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801438 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 9 + 1 = +10 ($s1), EffectSpellClassMask[1] 33024 = 32768 | 256 matching Assault (SpellFamilyFlags[1] 32768) and Wild Strike. The crit chance of Assault 503103 read before the passive is learned (control) and after a real learn: gain 10 points. Level 60 ranks: Wild Strike 501732, Assault 503103 (BaseLevel 56, next rank 503104 is level 64)."
+    },
+    {
+      "spell": 300700,
+      "name": "Deadeye (+5 yd, Crippling Shot accepted at 36 yd)",
+      "kind": "metric_delta",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "Increases the range of your ranged abilities and Auto Shot by $s1 yds.",
+      "trigger_spell": 804725,
+      "gate_spell": 300700,
+      "target": "dummy",
+      "dummy_distance": 36,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804725
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "300700 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 5 (SPELLMOD_RANGE), EffectBasePoints[0] 4 + 1 = +5 yd ($s1), EffectSpellClassMask[0..2] [1081480, 210305041, 18882688] matching Crippling Shot 804725 (SpellFamilyFlags[1] 524288, RangeIndex 4 = 30 yd). Reach with the combat reaches (3 yd, as measured for 573043): 33 yd without, 38 yd with. At 36 yd the cast is refused out of range (97) without 300700 (control) and accepted (0) after a real learn."
+    },
+    {
+      "spell": 300700,
+      "name": "Deadeye (+5 yd, Crippling Shot refused at 39 yd)",
+      "kind": "metric_delta",
+      "variant": "range_capped",
+      "label_suffix": "range_capped",
+      "quote": "Increases the range of your ranged abilities and Auto Shot by $s1 yds.",
+      "trigger_spell": 804725,
+      "gate_spell": 300700,
+      "target": "dummy",
+      "dummy_distance": 39,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804725
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "Upper bracket for 300700 (+5 yd on Crippling Shot 804725, 30 + 5 + 3 = 38 yd): at 39 yd the cast is refused out of range (97) both without and with 300700 learned."
+    },
+    {
+      "spell": 300700,
+      "name": "Deadeye (+5 yd, Auto Shot hits a dummy 41 yd away)",
+      "kind": "metric_delta",
+      "variant": "auto_shot_extended",
+      "label_suffix": "auto_shot_extended",
+      "quote": "Increases the range of your ranged abilities and Auto Shot by $s1 yds.",
+      "trigger_spell": 75,
+      "gate_spell": 300700,
+      "target": "dummy",
+      "dummy_distance": 41,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 75,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 6000,
+      "expire_ms": 3000,
+      "observe_source": "Auto Shot 75 (SpellFamilyFlags[0] 1, RangeIndex 114 = 35 yd, Hunter Range) is outside the class mask of 300700; src/server/coa/AscensionRangerDeadeye.cpp:24 handles Deadeye on Auto Shot through GLOBALHOOK_ON_IS_AFFECTED_BY_SPELL_MOD_CHECK. Cast failure of the auto-repeat cast does not read range (prove-02: 0 at 41 and 46 yd both without and with 300700), so the reading is the count of Auto Shot hits on the dummy over 6000 ms. Reach with the combat reaches (3 yd): 38 yd without, 43 yd with. At 41 yd no shot lands without 300700 (control, 0) and at least 1 does after a real learn.",
+      "after_at_least": 1
+    },
+    {
+      "spell": 300700,
+      "name": "Deadeye (+5 yd, Auto Shot does not hit a dummy 46 yd away)",
+      "kind": "metric_delta",
+      "variant": "auto_shot_capped",
+      "label_suffix": "auto_shot_capped",
+      "quote": "Increases the range of your ranged abilities and Auto Shot by $s1 yds.",
+      "trigger_spell": 75,
+      "gate_spell": 300700,
+      "target": "dummy",
+      "dummy_distance": 46,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 75,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 6000,
+      "expire_ms": 3000,
+      "observe_source": "Upper bracket for 300700 on Auto Shot 75 (35 + 5 + 3 = 43 yd): at 46 yd no Auto Shot lands on the dummy over 6000 ms, without and with 300700 learned (count 0 both)."
+    },
+    {
+      "spell": 561110,
+      "name": "Stalker (Cutthroat reduced range, refused at 26 yd)",
+      "kind": "metric_delta",
+      "variant": "range_reduced",
+      "label_suffix": "range_reduced",
+      "quote": "but reduces the range of Cutthroat by $s3 yds.",
+      "trigger_spell": 800359,
+      "gate_spell": 561110,
+      "target": "dummy",
+      "dummy_distance": 26,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800359
+      },
+      "before_expected": 0,
+      "expected": 97,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "561110 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[2] 5 (SPELLMOD_RANGE), EffectBasePoints[2] -11 + 1 = -10 yd ($s3), EffectSpellClassMask[2] word 2 16777216 matching Cutthroat 800359 (SpellFamilyFlags[2] 16777216, RangeIndex 54 = 5 to 30 yd). Reach with the combat reaches (3 yd): 33 yd without, 23 yd with. At 26 yd the cast goes through (0) without 561110 (control) and is refused out of range (97) after a real learn."
+    },
+    {
+      "spell": 561110,
+      "name": "Stalker (Cutthroat still accepted at 20 yd)",
+      "kind": "metric_delta",
+      "variant": "range_kept",
+      "label_suffix": "range_kept",
+      "quote": "but reduces the range of Cutthroat by $s3 yds.",
+      "trigger_spell": 800359,
+      "gate_spell": 561110,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800359
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "561110 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[2] 5 (SPELLMOD_RANGE), EffectBasePoints[2] -11 + 1 = -10 yd ($s3), EffectSpellClassMask[2] word 2 16777216 matching Cutthroat 800359 (SpellFamilyFlags[2] 16777216, RangeIndex 54 = 5 to 30 yd). Lower bracket: at 20 yd (inside 23 yd) the cast goes through (0) both without and with 561110 learned, so the range is reduced by 10 yd and no more."
+    },
+    {
+      "spell": 806957,
+      "name": "Knuckleduster (Bushwhack accepted at 18 yd)",
+      "kind": "metric_delta",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "In addition, the range of your Bushwhack is increased by $s2 yds.",
+      "trigger_spell": 557333,
+      "gate_spell": 806957,
+      "target": "dummy",
+      "dummy_distance": 18,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 557333
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806957 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 5 (SPELLMOD_RANGE), EffectBasePoints[1] 9 + 1 = +10 yd ($s2), EffectSpellClassMask[1] word 1 1073741824 matching Bushwhack 557333 (SpellFamilyFlags[1] 1073741824, RangeIndex 197 = 10 yd). Bushwhack has Stances 536870912 (form 30), so Elude 801345 is set in both phases as a precondition fixture. Reach with the combat reaches (3 yd): 13 yd without, 23 yd with. At 18 yd the cast is refused out of range (97) without 806957 (control) and accepted (0) after a real learn."
+    },
+    {
+      "spell": 806957,
+      "name": "Knuckleduster (Bushwhack refused at 26 yd)",
+      "kind": "metric_delta",
+      "variant": "range_capped",
+      "label_suffix": "range_capped",
+      "quote": "In addition, the range of your Bushwhack is increased by $s2 yds.",
+      "trigger_spell": 557333,
+      "gate_spell": 806957,
+      "target": "dummy",
+      "dummy_distance": 26,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 557333
+      },
+      "before_expected": 97,
+      "expected": 97,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Upper bracket for 806957 (10 + 10 + 3 = 23 yd): at 26 yd the cast is refused out of range (97) both without and with 806957 learned. Elude 801345 is set in both phases as a precondition fixture (Bushwhack Stances 536870912)."
+    },
+    {
+      "spell": 707380,
+      "name": "Mortal Shots (Crippling Shot cooldown -4 sec)",
+      "kind": "cost_gate",
+      "variant": "crippling_shot",
+      "label_suffix": "crippling_shot",
+      "quote": "Reduces the cooldown of Crippling Shot by $/1000;s1 sec.",
+      "gated_spell": 804725,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "margin_ms": 400,
+      "target": "dummy",
+      "observe_source": "$/1000;s1 = 4 (707380 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 11 SPELLMOD_COOLDOWN, EffectBasePoints[0] -4001 + 1 = -4000 ms, EffectSpellClassMask[1] 524288 matching Crippling Shot 804725, SpellFamilyFlags[1] 524288, RecoveryTime 10000): the cooldown goes from 10000 ms to 6000 ms; margin 400 ms is 10% of the 4000 ms cut."
+    },
+    {
+      "spell": 804939,
+      "name": "Excessive But Necessary (Knockout cooldown -4 sec)",
+      "kind": "cost_gate",
+      "variant": "knockout",
+      "label_suffix": "knockout",
+      "quote": "Reduces the cooldown of Elude and Knockout by $/1000;s1 sec.",
+      "gated_spell": 801435,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "margin_ms": 400,
+      "target": "dummy",
+      "observe_source": "804939 Effect[0] aura 107 SPELLMOD_COOLDOWN -4000 ms, EffectSpellClassMask[0] 32 matching Knockout 801435 (SpellFamilyFlags[0] 32, RecoveryTime 18000, melee range): the cooldown goes from 18000 ms to 14000 ms; margin 400 ms is 10% of the 4000 ms cut."
+    },
+    {
+      "spell": 807206,
+      "name": "Focused Fighter (Wild Strike Focus cost -10%, 50 to 45)",
+      "kind": "cost_gate",
+      "variant": "wild_strike",
+      "label_suffix": "wild_strike",
+      "quote": "Reduces the Focus cost of Flank, Blackjack, and Wild Strike by $s1%.",
+      "gated_spell": 501732,
+      "resource": "power",
+      "reduction": 5,
+      "target": "dummy",
+      "observe_source": "$s1 = 10 (807206 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 14 SPELLMOD_COST, EffectBasePoints[0] -11 + 1 = -10%, EffectSpellClassMask[0] word 1 131328 = 131072 | 256, word 2 65536 matching Flank (SpellFamilyFlags[1] 131072), Wild Strike (SpellFamilyFlags[1] 256) and Blackjack (SpellFamilyFlags[2] 65536)). Wild Strike 501732 (ManaCost 50, PowerType 2 Focus) costs 45 with 807206; 3 of 3 spells named in the clause are tested."
+    },
+    {
+      "spell": 807206,
+      "name": "Focused Fighter (Flank Focus cost -10%, 60 to 54)",
+      "kind": "cost_gate",
+      "variant": "flank",
+      "label_suffix": "flank",
+      "quote": "Reduces the Focus cost of Flank, Blackjack, and Wild Strike by $s1%.",
+      "gated_spell": 582530,
+      "resource": "power",
+      "reduction": 6,
+      "target": "dummy",
+      "cast_auras": [
+        {
+          "spell": 582530,
+          "auras": [
+            801345
+          ],
+          "reason": "Flank 582530 has Stances 536870912 (bit 29, shapeshift form 30); Elude 801345 Effect[2] is aura 36 SPELL_AURA_MOD_SHAPESHIFT with MiscValue 30"
+        }
+      ],
+      "observe_source": "$s1 = 10 (807206 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 14 SPELLMOD_COST, EffectBasePoints[0] -11 + 1 = -10%, EffectSpellClassMask[0] word 1 131328 = 131072 | 256, word 2 65536 matching Flank (SpellFamilyFlags[1] 131072), Wild Strike (SpellFamilyFlags[1] 256) and Blackjack (SpellFamilyFlags[2] 65536)). Flank 582530 (ManaCost 60, PowerType 2 Focus) costs 54 with 807206; 3 of 3 spells named in the clause are tested. Elude 801345 Effect[2] is aura 36 SPELL_AURA_MOD_SHAPESHIFT with MiscValue 30 and the spell has Stances 536870912 (bit 29, form 30): Elude is set on the caster before each cast as a precondition fixture."
+    },
+    {
+      "spell": 807206,
+      "name": "Focused Fighter (Blackjack Focus cost -10%, 60 to 54)",
+      "kind": "cost_gate",
+      "variant": "blackjack",
+      "label_suffix": "blackjack",
+      "quote": "Reduces the Focus cost of Flank, Blackjack, and Wild Strike by $s1%.",
+      "gated_spell": 520568,
+      "resource": "power",
+      "reduction": 6,
+      "target": "dummy",
+      "cast_auras": [
+        {
+          "spell": 520568,
+          "auras": [
+            801345
+          ],
+          "reason": "Blackjack 520568 has Stances 536870912 (bit 29, shapeshift form 30); Elude 801345 Effect[2] is aura 36 SPELL_AURA_MOD_SHAPESHIFT with MiscValue 30"
+        }
+      ],
+      "observe_source": "$s1 = 10 (807206 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 14 SPELLMOD_COST, EffectBasePoints[0] -11 + 1 = -10%, EffectSpellClassMask[0] word 1 131328 = 131072 | 256, word 2 65536 matching Flank (SpellFamilyFlags[1] 131072), Wild Strike (SpellFamilyFlags[1] 256) and Blackjack (SpellFamilyFlags[2] 65536)). Blackjack 520568 (ManaCost 60, PowerType 2 Focus) costs 54 with 807206; 3 of 3 spells named in the clause are tested. Elude 801345 Effect[2] is aura 36 SPELL_AURA_MOD_SHAPESHIFT with MiscValue 30 and the spell has Stances 536870912 (bit 29, form 30): Elude is set on the caster before each cast as a precondition fixture. Blackjack has TargetCreatureType 65 (Beast | Humanoid): the dummy is replaced by Kobold Vermin 6, a Humanoid (prove-02 read SPELL_FAILED_BAD_TARGETS 12 on the stock dummy).",
+      "target_entry": 6
+    },
+    {
+      "spell": 802039,
+      "name": "Skirmish (critical strike chance +15%)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s2%",
+      "trigger_spell": 802039,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 15,
+      "expected_gain": 15,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "phase_auras": [
+        [
+          804329,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "$s2 = 15 (802039 Effect[1] aura 350 SPELL_AURA_ASCENSION_MOD_CRIT_CHANCE, MiscValue 127, BasePoints 14 + 1 = 15). The caster live melee crit percentage is read before (no cast, the control) and after one real cast of Skirmish 802039: gain 15 points. Skirmish 802039 has DurationIndex 0 and its tooltip lasts $/1000;804329s2 sec for each stack of Advantage 804329: Advantage is set at 3 stacks on the caster before the cast as a precondition fixture (the claim measured is the crit and the Focus cost, not the duration)."
+    },
+    {
+      "spell": 802039,
+      "name": "Skirmish (Focus costs -25%, Hunting Shot 40 to 30)",
+      "kind": "cost_gate",
+      "variant": "hunting_shot",
+      "label_suffix": "hunting_shot",
+      "quote": "and reduces your Focus costs by $s3%.",
+      "gated_spell": 547205,
+      "resource": "power",
+      "reduction": 10,
+      "setup_casts": [
+        [
+          802039,
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_auras": [
+        {
+          "spell": 802039,
+          "auras": [
+            804329
+          ],
+          "stacks": 3,
+          "reason": "Skirmish 802039 has DurationIndex 0 and its tooltip lasts $/1000;804329s2 sec for each stack of Advantage 804329: Advantage is set at 3 stacks on the caster before the cast as a precondition fixture (the claim measured is the crit and the Focus cost, not the duration)"
+        }
+      ],
+      "observe_source": "$s3 = 25 (802039 Effect[2] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -26 + 1 = -25%). Hunting Shot 547205 (ManaCost 40, PowerType 2 Focus, RangeIndex 54) costs 30 after a Skirmish cast (25% of 40 = 10). Arms: 30 Focus without the Skirmish cast refused, 30 after one goes through, 29 refused. G-23 subset: 1 of the abilities with a Focus cost."
+    },
+    {
+      "spell": 561110,
+      "name": "Stalker (Cutthroat cooldown -15 sec)",
+      "kind": "cost_gate",
+      "variant": "cutthroat",
+      "label_suffix": "cutthroat",
+      "quote": "Reduces the cooldown of Cutthroat by $/1000;s2 sec,",
+      "gated_spell": 800359,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "margin_ms": 1500,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "observe_source": "$/1000;s2 = 15 (561110 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 11 SPELLMOD_COOLDOWN, EffectBasePoints[1] -15001 + 1 = -15000 ms, EffectSpellClassMask[2] word 2 16777216 matching Cutthroat 800359 (SpellFamilyFlags[2] 16777216, RecoveryTime 45000, RangeIndex 54 = 5 to 30 yd): the cooldown goes from 45000 ms to 30000 ms; margin 1500 ms is 10% of the 15000 ms cut. The dummy stands 10 yd away, outside the 5 yd minimum range."
+    },
+    {
+      "spell": 301146,
+      "name": "Close Quarters rank 1 (attack power +3% with the Agility term)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Increases your attack power and Agility by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 301146,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 291,
+      "expected": 303.747,
+      "expected_ratio": 1.0438,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301146 Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 2 + 1 = +3% ($s1); Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 1 (Agility), +3%. The caster melee attack power (Unit::GetTotalAttackPowerValue(BASE_ATTACK)) around a timed self cast (Greatness 60235) before the passive is learned (control, 291 = 60 * 2 + Strength 61 + Agility 130 - 20, StatSystem.cpp UpdateAttackPowerAndDamage) and after a real learn: the Agility term grows to 130 * 1.03 = 133.9, so the base is 120 + 61 + 133.9 - 20 and the +3% multiplier applies to it: 303.747, ratio 1.0438 to the control, band 0.005 (about 1.5 points)."
+    },
+    {
+      "spell": 301146,
+      "name": "Close Quarters rank 1 (Agility +3%)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Increases your attack power and Agility by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 301146,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 130,
+      "expected": 133.9,
+      "expected_ratio": 1.03,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301146 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, BasePoints 2 + 1 = 3, MiscValue 1 (Agility), +3%. The caster live Agility (stat 1) around a timed self cast (Greatness 60235) before the passive is learned (control, reference stat 130) and after a real learn: ratio 1.03, band 0.01."
+    },
+    {
+      "spell": 301248,
+      "name": "Close Quarters rank 2 (attack power +6% with the Agility term)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Increases your attack power and Agility by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 301248,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 291,
+      "expected": 316.728,
+      "expected_ratio": 1.08841,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301248 Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 5 + 1 = +6% ($s1); Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 1 (Agility), +6%. The caster melee attack power (Unit::GetTotalAttackPowerValue(BASE_ATTACK)) around a timed self cast (Greatness 60235) before the passive is learned (control, 291 = 60 * 2 + Strength 61 + Agility 130 - 20, StatSystem.cpp UpdateAttackPowerAndDamage) and after a real learn: the Agility term grows to 130 * 1.06 = 137.8, so the base is 120 + 61 + 137.8 - 20 and the +6% multiplier applies to it: 316.728, ratio 1.08841 to the control, band 0.005 (about 1.5 points)."
+    },
+    {
+      "spell": 301248,
+      "name": "Close Quarters rank 2 (Agility +6%)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Increases your attack power and Agility by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 301248,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 130,
+      "expected": 137.8,
+      "expected_ratio": 1.06,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301248 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, BasePoints 5 + 1 = 6, MiscValue 1 (Agility), +6%. The caster live Agility (stat 1) around a timed self cast (Greatness 60235) before the passive is learned (control, reference stat 130) and after a real learn: ratio 1.06, band 0.01."
+    },
+    {
+      "spell": 704317,
+      "name": "Boots of Elvenkind (Agility +5%)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Increases your Agility by $s2%",
+      "trigger_spell": 60235,
+      "gate_spell": 704317,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 130,
+      "expected": 136.5,
+      "expected_ratio": 1.05,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "704317 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, BasePoints 4 + 1 = 5 ($s2), MiscValue 1 (Agility), +5%. The caster live Agility (stat 1) around a timed self cast (Greatness 60235) before the passive is learned (control, reference stat 130) and after a real learn: ratio 1.05, band 0.01."
+    },
+    {
+      "spell": 801434,
+      "name": "Instinct (restores 40 Focus)",
+      "kind": "metric_delta",
+      "variant": "focus",
+      "label_suffix": "focus",
+      "quote": "Your instinct kicks in, instantly restoring $s1 Focus",
+      "trigger_spell": 801434,
+      "target": "caster",
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "before_expected": 0,
+      "expected": 40,
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 40 (801434 Effect[0] SPELL_EFFECT_ENERGIZE, MiscValue 2 Focus, BasePoints 39 + 1 = 40). The caster Focus (power 2, regeneration off) is set to 0 before each phase and read before (no cast, the control) and after one real cast of Instinct 801434: 0 then 40.",
+      "phase_power_in_uncast_before": true
+    },
+    {
+      "spell": 801434,
+      "name": "Instinct (attack power +40% of Agility)",
+      "kind": "stat_gain",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "and increasing your attack power by $s2% of your Agility for $d.",
+      "cast_spell": 801434,
+      "cast_target": "caster",
+      "metric": "attack_power",
+      "clear_auras": [
+        801434
+      ],
+      "wait_ms": 500,
+      "terms": [
+        {
+          "coefficient": 0.4,
+          "reads": [
+            {
+              "metric": "stat",
+              "stat": 1
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "reference"
+        },
+        {
+          "name": "agility",
+          "auras": [
+            [
+              58451,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "$s2 = 40 (801434 Effect[1] aura 268 SPELL_AURA_MOD_ATTACK_POWER_OF_STAT_PERCENT, MiscValue 1 Agility, BasePoints 39 + 1 = 40). The caster melee attack power (Unit::GetTotalAttackPowerValue(BASE_ATTACK)) gains 40% of its live Agility after a real cast of Instinct, at the reference Agility (130) and with Agility raised by 58451 (same arms as Libram of Fervor 805423)."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (Instinct restores 40 extra Focus)",
+      "kind": "metric_delta",
+      "variant": "focus",
+      "label_suffix": "focus",
+      "quote": "Casting Instinct now also restores $s1 extra Focus",
+      "trigger_spell": 801434,
+      "gate_spell": 707319,
+      "target": "caster",
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "before_expected": 40,
+      "expected": 80,
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "$s1 = 40 (707319 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 3 SPELLMOD_EFFECT1, BasePoints 39 + 1 = +40 on Instinct 801434 Effect[0], which restores 40 Focus). The caster Focus (regeneration off) is set to 0 before each phase: one Instinct cast without 707319 reads 40 (control), one after a real learn reads 80."
+    },
+    {
+      "spell": 707319,
+      "name": "Instinctual Combatant (Instinct grants 10% more Agility as attack power)",
+      "kind": "stat_gain",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "In addition, Instinct now grants you an additional $s2% of your Agility as melee attack power.",
+      "cast_spell": 801434,
+      "cast_target": "caster",
+      "metric": "attack_power",
+      "clear_auras": [
+        801434
+      ],
+      "wait_ms": 500,
+      "terms": [
+        {
+          "coefficient": 0.5,
+          "reads": [
+            {
+              "metric": "stat",
+              "stat": 1
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "gain": 52
+        },
+        {
+          "name": "learned",
+          "learn": [
+            707319
+          ]
+        },
+        {
+          "name": "learned_agility",
+          "learn": [
+            707319
+          ],
+          "auras": [
+            [
+              58451,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "$s2 = 10 (707319 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 SPELLMOD_EFFECT2, BasePoints 9 + 1 = +10 on Instinct 801434 Effect[1], 40% of Agility): 50% with it. The caster melee attack power gains 40% of Agility 130 = 52 after an Instinct cast without 707319 (control arm), and 50% of the live Agility after a real learn, at the reference Agility and with Agility raised by 58451."
+    },
+    {
+      "spell": 301249,
+      "name": "Superb Shot (Auto Shot restores Focus)",
+      "kind": "metric_delta",
+      "variant": "auto_shot_focus",
+      "label_suffix": "auto_shot_focus",
+      "quote": "Damage dealt by Auto Shot now restores $561183s1 Focus.",
+      "trigger_spell": 75,
+      "gate_spell": 301249,
+      "target": "dummy",
+      "dummy_distance": 17.5,
+      "disable_regeneration": true,
+      "cast_power": 0,
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "after_at_least": 4,
+      "wait_ms": 15000,
+      "expire_ms": 3000,
+      "observe_source": "$561183s1 = 4 (Energize + 3 Focus 561183 Effect[0] SPELL_EFFECT_ENERGIZE, MiscValue 2 Focus, BasePoints 3 + 1 = 4), triggered by 301249 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL. Auto Shot 75 is cast at the dummy at 17.5 yd in both phases and left to repeat for 15000 ms; the caster Focus (regeneration off, cast power 0) is set to 0 before each phase. Control (before, 301249 not learned): 0 Focus. After 301249 learned: at least 4 (one shot's restore); the tooltip states 4 per damage dealt."
+    },
+    {
+      "spell": 300706,
+      "name": "Studded Arrows (Quick Shot +10%)",
+      "kind": "hit_ratio",
+      "variant": "quick_shot",
+      "label_suffix": "quick_shot",
+      "quote": "Increases the ranged weapon damage dealt by Quick Shot by $s1%.",
+      "effect": 0,
+      "expected": 1.1,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          300706
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "300706 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 (SPELLMOD_EFFECT2), BasePoints 9 + 1 = +10 ($s1), EffectSpellClassMask[1] 1 matching Quick Shot (SpellFamilyFlags[1] 1; level 60 rank 572732) whose Effect[1] is Ranged Weapon Damage 90% ($s2). Non-critical hits of Quick Shot 572732 at the dummy 10 yd away (outside the 5 yd minimum range) without the passive (control) and with it learned: expected mean ratio 1.1 (stated bonus +10%, band 2 points). The weapon percent goes from 90% to 100% and multiplies the whole of the effect sum."
+    },
+    {
+      "spell": 301359,
+      "name": "Studded Arrows (Quick Shot +20%)",
+      "kind": "hit_ratio",
+      "variant": "quick_shot",
+      "label_suffix": "quick_shot",
+      "quote": "Increases the ranged weapon damage dealt by Quick Shot by $s1%.",
+      "effect": 0,
+      "expected": 1.2,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          301359
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "301359 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 12 (SPELLMOD_EFFECT2), BasePoints 19 + 1 = +20 ($s1), EffectSpellClassMask[1] 1 matching Quick Shot (SpellFamilyFlags[1] 1; level 60 rank 572732) whose Effect[1] is Ranged Weapon Damage 90% ($s2). Non-critical hits of Quick Shot 572732 at the dummy 10 yd away (outside the 5 yd minimum range) without the passive (control) and with it learned: expected mean ratio 1.2 (stated bonus +20%, band 2 points). The weapon percent goes from 90% to 110% and multiplies the whole of the effect sum."
+    },
+    {
+      "spell": 704312,
+      "name": "New-Age Archery (Skullpiercer +20%)",
+      "kind": "hit_ratio",
+      "variant": "skullpiercer",
+      "label_suffix": "skullpiercer",
+      "quote": "Increases the damage of Skullpiercer and Precision Shot by $s1%.",
+      "effect": 0,
+      "expected": 1.2,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          704312
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "704312 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 19 + 1 = +20% ($s1), EffectSpellClassMask[1] 142606336 = 134217728 | 8388608 matching Skullpiercer (SpellFamilyFlags[1] 134217728; level 60 rank 501721, BaseLevel 58) and Precision Shot (SpellFamilyFlags[1] 8388608; level 60 rank 572113). Non-critical hits of Skullpiercer 501721 at the dummy 10 yd away (outside the minimum range) without the passive (control) and with 704312 learned: expected mean ratio 1.2 (band 2 points). 2 of 2 spells named in the clause are tested."
+    },
+    {
+      "spell": 704312,
+      "name": "New-Age Archery (Precision Shot +20%)",
+      "kind": "hit_ratio",
+      "variant": "precision_shot",
+      "label_suffix": "precision_shot",
+      "quote": "Increases the damage of Skullpiercer and Precision Shot by $s1%.",
+      "effect": 0,
+      "expected": 1.2,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          704312
+        ]
+      },
+      "critical": false,
+      "trials": 50,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "expected_source": "704312 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 19 + 1 = +20% ($s1), EffectSpellClassMask[1] 142606336 = 134217728 | 8388608 matching Skullpiercer (SpellFamilyFlags[1] 134217728; level 60 rank 501721, BaseLevel 58) and Precision Shot (SpellFamilyFlags[1] 8388608; level 60 rank 572113). Non-critical hits of Precision Shot 572113 at the dummy 15 yd away (outside the minimum range) without the passive (control) and with 704312 learned: expected mean ratio 1.2 (band 2 points). 2 of 2 spells named in the clause are tested.",
+      "parts": 4
+    },
+    {
+      "spell": 707888,
+      "name": "Improved Serrated Shot (Serrated Shot +30%)",
+      "kind": "hit_ratio",
+      "variant": "serrated_shot",
+      "label_suffix": "serrated_shot",
+      "quote": "Increases the damage of Serrated Shot by $s1%.",
+      "effect": 0,
+      "expected": 1.3,
+      "observe_spell": 575836,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          707888
+        ]
+      },
+      "critical": false,
+      "trials": 30,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "cast_wait_ms": 5000,
+      "expected_source": "707888 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue 22 (SPELLMOD_DOT), BasePoints 29 + 1 = +30% ($s1), EffectSpellClassMask[2] 128 matching Serrated Shot (SpellFamilyFlags[2] 128; rank 575836, BaseLevel 54, the highest rank at or below level 60 outside the held rank 500073). The periodic ticks of 575836 at the dummy 10 yd away without the passive (control) and with 707888 learned: expected mean ratio 1.3 (band 2 points).",
+      "parts": 3
+    },
+    {
+      "spell": 705061,
+      "name": "Underhanded (Skullpiercer attack power scaling +15%)",
+      "kind": "hit_ratio",
+      "variant": "skullpiercer",
+      "label_suffix": "skullpiercer",
+      "quote": "Increases the attack power scaling of Skullpiercer and Serrated Shot by $s1%.",
+      "effect": 0,
+      "expected": 1.15,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          705061
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "expected_source": "705061 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue 42, EffectSpellClassMask[0] word 1 134217728 (Skullpiercer); Effect[1] aura 108, EffectMiscValue 45, EffectSpellClassMask[1] word 2 128 (Serrated Shot); BasePoints 14 + 1 = +15% ($s1). Non-critical hits of Skullpiercer 501721 at the dummy 10 yd away at +20000 ranged attack power (fixture, so the attack power term dominates the fixed part) without the passive (control) and with 705061 learned: expected mean ratio 1.15 (band 2 points)."
+    },
+    {
+      "spell": 705061,
+      "name": "Underhanded (Serrated Shot attack power scaling +15%)",
+      "kind": "hit_ratio",
+      "variant": "serrated_shot",
+      "label_suffix": "serrated_shot",
+      "quote": "Increases the attack power scaling of Skullpiercer and Serrated Shot by $s1%.",
+      "effect": 0,
+      "expected": 1.15,
+      "observe_spell": 575836,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          705061
+        ]
+      },
+      "critical": false,
+      "trials": 30,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "cast_wait_ms": 5000,
+      "expected_source": "705061 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue 42, EffectSpellClassMask[0] word 1 134217728 (Skullpiercer); Effect[1] aura 108, EffectMiscValue 45, EffectSpellClassMask[1] word 2 128 (Serrated Shot); BasePoints 14 + 1 = +15% ($s1). Non-critical hits of Serrated Shot 575836 at the dummy 10 yd away at +20000 ranged attack power (fixture, so the attack power term dominates the fixed part) without the passive (control) and with 705061 learned: expected mean ratio 1.15 (band 2 points).",
+      "parts": 3
+    },
+    {
+      "spell": 707884,
+      "name": "Underhanded (Skullpiercer attack power scaling +30%)",
+      "kind": "hit_ratio",
+      "variant": "skullpiercer",
+      "label_suffix": "skullpiercer",
+      "quote": "Increases the attack power scaling of Skullpiercer and Serrated Shot by $s1%.",
+      "effect": 0,
+      "expected": 1.3,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          707884
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "expected_source": "707884 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue 42, EffectSpellClassMask[0] word 1 134217728 (Skullpiercer); Effect[1] aura 108, EffectMiscValue 45, EffectSpellClassMask[1] word 2 128 (Serrated Shot); BasePoints 29 + 1 = +30% ($s1). Non-critical hits of Skullpiercer 501721 at the dummy 10 yd away at +20000 ranged attack power (fixture, so the attack power term dominates the fixed part) without the passive (control) and with 707884 learned: expected mean ratio 1.3 (band 2 points)."
+    },
+    {
+      "spell": 707884,
+      "name": "Underhanded (Serrated Shot attack power scaling +30%)",
+      "kind": "hit_ratio",
+      "variant": "serrated_shot",
+      "label_suffix": "serrated_shot",
+      "quote": "Increases the attack power scaling of Skullpiercer and Serrated Shot by $s1%.",
+      "effect": 0,
+      "expected": 1.3,
+      "observe_spell": 575836,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          707884
+        ]
+      },
+      "critical": false,
+      "trials": 30,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "cast_wait_ms": 5000,
+      "expected_source": "707884 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue 42, EffectSpellClassMask[0] word 1 134217728 (Skullpiercer); Effect[1] aura 108, EffectMiscValue 45, EffectSpellClassMask[1] word 2 128 (Serrated Shot); BasePoints 29 + 1 = +30% ($s1). Non-critical hits of Serrated Shot 575836 at the dummy 10 yd away at +20000 ranged attack power (fixture, so the attack power term dominates the fixed part) without the passive (control) and with 707884 learned: expected mean ratio 1.3 (band 2 points).",
+      "parts": 3
     }
   ],
   "player_observations": [],
