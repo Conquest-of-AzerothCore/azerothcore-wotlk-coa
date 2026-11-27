@@ -36,7 +36,9 @@ enum RangerArcherySpells : uint32
     SPELL_INCENDIARY_EXPLOSION = 570182,
     SPELL_HAWKEYE = 800358,
     SPELL_HAWKEYE_ARROW = 801192,
-    SPELL_HUNTING_QUIVER = 800262
+    SPELL_HUNTING_QUIVER = 800262,
+    SPELL_STUDDED_ARROWS_RANK_1 = 300706,
+    SPELL_STUDDED_ARROWS_RANK_2 = 301359
 };
 
 enum RangerArcheryChains : uint32
@@ -52,6 +54,7 @@ constexpr uint32 SPELL_QUICK_SHOT_RANK_1 = 500074;
 constexpr uint32 SPELL_QUICK_SHOT_RANK_2 = 572727;
 constexpr uint32 SPELL_QUICK_SHOT_RANK_7 = 572732;
 constexpr uint32 PRECISION_SHOT_FLAG = 8388608;
+constexpr uint32 QUICK_SHOT_FLAG = 1;
 constexpr uint32 BRUTAL_SHOT_FLAG = 128;
 constexpr int32 PIERCED_LINGERING_PCT = 35;
 constexpr int32 PIERCED_LINGERING_TICKS = 2;
@@ -383,6 +386,21 @@ void ApplyHuntingQuiverCreatureCriticalChance(SpellInfo* info)
         LOG_ERROR("coa", "Skipped unexpected Hunting Quiver record {}", info->Id);
 }
 
+void ApplyStuddedArrowsDamageModifier(SpellInfo* info)
+{
+    if (info->Id != SPELL_STUDDED_ARROWS_RANK_1 && info->Id != SPELL_STUDDED_ARROWS_RANK_2)
+        return;
+    SpellEffectInfo& modifier = info->Effects[EFFECT_0];
+    if (IsRangerSpell(info) && modifier.IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) &&
+        modifier.MiscValue == SPELLMOD_EFFECT2 && modifier.SpellClassMask == flag96(0, QUICK_SHOT_FLAG, 0))
+    {
+        modifier.ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
+        modifier.MiscValue = SPELLMOD_DAMAGE;
+    }
+    else
+        LOG_ERROR("coa", "Skipped unexpected Studded Arrows record {}", info->Id);
+}
+
 void ApplyQuickShotRange(SpellInfo* info)
 {
     if (!IsRangerSpell(info) || !IsQuickShot(info->Id))
@@ -409,6 +427,7 @@ public:
         ApplyBrutalShotAttributes(info);
         ApplySkirmishCriticalStrikeScope(info);
         ApplyHuntingQuiverCreatureCriticalChance(info);
+        ApplyStuddedArrowsDamageModifier(info);
         ApplyQuickShotRange(info);
     }
 };

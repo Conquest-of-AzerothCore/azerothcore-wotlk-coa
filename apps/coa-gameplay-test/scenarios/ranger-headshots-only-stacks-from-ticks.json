@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "name": "Ranger Headshots Only stacks only from Serrated Shot periodic damage (680931, 573202)",
+  "contract": "Ranger ADR 0010 regression (owner ruling Q-rg-11 ticks_only). Headshots Only 680931 reads 'Periodic damage dealt with Serrated Shot and Toxic Dart now increases the damage of your next Precision Shot within $573202d by $573202s1%, stacking $573202u times.' Its spell_proc row (rev_20260921_40_ranger_dead_procs.sql) is PROC_FLAG_DONE_PERIODIC alone. Serrated Shot 575836 has no direct hit: one periodic damage aura every 3 sec with SPELL_ATTR5_EXTRA_INITIAL_PERIOD, so it ticks on application, then at 3 and 6 sec (4 sec plus 4 sec for one Advantage stack). Expected: one 573202 stack per tick and none from the cast or from a direct-damage Quick Shot. Two level-60 Rangers with bow 3027: ranger (Headshots Only learned before any cast) reads 1, 2 and 3 stacks after the application tick and the ticks at 3 and 6 sec, 3 procs, 0 direct Serrated Shot hits, and still 3 stacks after a Quick Shot; control (no talent) reads 0 throughout. The lot-a2f reading of 3 stacks 500 ms after a cast came from its generated scenario, whose first Serrated Shot, cast before the talent was learned, kept ticking afterwards. Run 20261127-211959 passed on the current server without a change.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 1000
+    },
+    {
+      "id": "control",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 1000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "ranger",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "control_dummy",
+      "owner": "control",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": -10.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 575836
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 680931
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Headshots Only active",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 680931,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "Serrated Shot needs Advantage",
+      "actor": "ranger",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Serrated Shot (ranger)",
+      "actor": "ranger",
+      "spell": 575836,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the bleed is on the dummy (ranger)",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 575836,
+      "caster": "ranger",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Serrated Shot has no direct hit (ranger)",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 575836,
+      "target": "dummy",
+      "periodic": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the bleed ticked once on application (ranger)",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 575836,
+      "target": "dummy",
+      "periodic": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "One stack from the application tick (ranger)",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 573202,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: second tick at 3 sec (ranger)",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 575836,
+      "target": "dummy",
+      "periodic": true,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Two stacks after the second tick (ranger)",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 573202,
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: third tick at 6 sec (ranger)",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 575836,
+      "target": "dummy",
+      "periodic": true,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Three stacks after the third tick (ranger)",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 573202,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "One proc per tick, none for the cast (ranger)",
+      "actor": "ranger",
+      "metric": "spell_proc_count",
+      "spell": 680931,
+      "equals": 3
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Quick Shot, direct damage only (ranger)",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Quick Shot landed (ranger)",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "A Quick Shot adds no stack (ranger)",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 573202,
+      "equals": 3
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 575836
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Headshots Only absent",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 680931,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "Serrated Shot needs Advantage",
+      "actor": "control",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Serrated Shot (control)",
+      "actor": "control",
+      "spell": 575836,
+      "target": "control_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the bleed is on the dummy (control)",
+      "actor": "control_dummy",
+      "metric": "aura",
+      "spell": 575836,
+      "caster": "control",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Serrated Shot has no direct hit (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 575836,
+      "target": "control_dummy",
+      "periodic": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the bleed ticked once on application (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 575836,
+      "target": "control_dummy",
+      "periodic": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "One stack from the application tick (control)",
+      "actor": "control",
+      "metric": "aura_stacks",
+      "spell": 573202,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: second tick at 3 sec (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 575836,
+      "target": "control_dummy",
+      "periodic": true,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Two stacks after the second tick (control)",
+      "actor": "control",
+      "metric": "aura_stacks",
+      "spell": 573202,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: third tick at 6 sec (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 575836,
+      "target": "control_dummy",
+      "periodic": true,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Three stacks after the third tick (control)",
+      "actor": "control",
+      "metric": "aura_stacks",
+      "spell": 573202,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "One proc per tick, none for the cast (control)",
+      "actor": "control",
+      "metric": "spell_proc_count",
+      "spell": 680931,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Quick Shot, direct damage only (control)",
+      "actor": "control",
+      "spell": 572732,
+      "target": "control_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Quick Shot landed (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "control_dummy",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "A Quick Shot adds no stack (control)",
+      "actor": "control",
+      "metric": "aura_stacks",
+      "spell": 573202,
+      "equals": 0
+    }
+  ]
+}
