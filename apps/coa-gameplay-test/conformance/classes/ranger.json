@@ -4577,6 +4577,256 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "705047 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2), TARGET_UNIT_CASTER (the Witch Hunter My Trusty Arbalest 503682 spell_hit_chance entry reads the same aura). The caster live melee hit chance is read around an Instinct 801434 cast (self, instant) before the passive is learned (control, the reference character has no hit rating) and after: gain 5 points."
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (does not stack with Greater Footpad's Adaptation 523513)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with other similar effects.",
+      "trigger_spell": 523493,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "setup_casts": [
+        523513
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 309,
+      "expected": 309,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260928_22_ranger_adaptation_exclusive.sql: spell_group 2100002 (stack_rule 4 SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST) lists 523489 (first rank of the Footpad's chain, so 523493 is covered) and Greater Footpad's Adaptation 523513, which grants the same armor 285 and 12 to every primary attribute (armor 309 on the ally with the 24 from Agility). Both phases cast Greater Footpad's 523513 first (setup cast, the ally is grouped and reads armor 309 before the trigger); the after phase then casts Footpad's 523493 at the ally: the armor must stay 309 (gain 0), not 618."
+    },
+    {
+      "spell": 520574,
+      "name": "Banditry rank 1 (Focus regeneration +15%)",
+      "kind": "metric_delta",
+      "variant": "focus_regen",
+      "label_suffix": "focus_regen",
+      "quote": "and Focus regeneration by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 520574,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 72,
+      "expected": 82.8,
+      "tolerance": 1.2,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520574 Effect[1] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT, EffectMiscValue 2 (Focus), BasePoints 14 + 1 = +15% ($s2). Player::Regenerate (Player.cpp:2045-2050) gives a Ranger LiveClassResourcePolicy::RangerFocusPerSecond 12 per second (LiveClassResourcePolicy.h:12) and multiplies it by the aura (Player.cpp:2064). Focus is set to 0 before each phase's cast of Greatness 60235 (a self buff, no Focus cost); 6000 ms later the read is 72 without the passive (control) and 82.8 with it learned, within 1.2 for the regeneration tick straddling the read."
+    },
+    {
+      "spell": 520879,
+      "name": "Banditry rank 2 (Focus regeneration +30%)",
+      "kind": "metric_delta",
+      "variant": "focus_regen",
+      "label_suffix": "focus_regen",
+      "quote": "and Focus regeneration by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 520879,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 72,
+      "expected": 93.6,
+      "tolerance": 1.2,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520879 Effect[1] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT, EffectMiscValue 2 (Focus), BasePoints 29 + 1 = +30% ($s2). Player::Regenerate (Player.cpp:2045-2050) gives a Ranger LiveClassResourcePolicy::RangerFocusPerSecond 12 per second (LiveClassResourcePolicy.h:12) and multiplies it by the aura (Player.cpp:2064). Focus is set to 0 before each phase's cast of Greatness 60235 (a self buff, no Focus cost); 6000 ms later the read is 72 without the passive (control) and 93.6 with it learned, within 1.2 for the regeneration tick straddling the read."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (melee hit chance +5%)",
+      "kind": "metric_delta",
+      "variant": "melee_hit",
+      "label_suffix": "melee_hit",
+      "quote": "In addition, increases your chance to hit by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705047 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2), TARGET_UNIT_CASTER. The caster live melee hit chance read around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 5 points."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (spell hit chance +5%)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "In addition, increases your chance to hit by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705047 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2), TARGET_UNIT_CASTER. The caster live spell hit chance read around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 5 points."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 680276,
+      "name": "Dirty Blades (70% of the auto attack damage as Nature damage)",
+      "variant": "nature_share",
+      "label_suffix": "nature_share",
+      "quote": "your melee auto attacks deal an additional $s1% of the damage dealt as Nature damage",
+      "learn": [
+        680276
+      ],
+      "gate_spell": 680276,
+      "gate_cast": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520571,
+        "target": "dummy"
+      },
+      "same_arm_ratio": {
+        "metric": "melee_damage_total",
+        "fields": {},
+        "ratio": 0.7,
+        "tolerance": 0.01,
+        "least": 100,
+        "source": "Tooltip 680276: an additional 70% of the damage dealt; Spell.dbc 680276 Effect[0] BasePoints 69 + DieSides 1 = 70"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Dirty Blades 680276 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 69 + 1 = 70 ($s1), triggers 520571 (aura_ascension_ranger_dirty_blades, AscensionRangerTalents.cpp:421-427): on a main-hand or off-hand melee auto attack hit the handler casts 520571 with base points 70% of the hit's damage (event.GetDamageInfo()->GetDamage()) at the target. The caster dual wields and auto attacks the dummy for 2 swing intervals before Dirty Blades (control: no 520571 damage) and after one real cast of 680276 (the gate_cast, the 4 s aura covers the 2 swing intervals): the 520571 damage over the main-hand plus off-hand melee damage of the same window must read 0.70. 823764 (beeg spellpen) removes the partial Nature resists of the dummy; the hit ignores caster modifiers (SPELL_ATTR3_IGNORE_CASTER_MODIFIERS, AscensionRangerTalents.cpp:560). Attack power +10000 is a precondition fixture so that the per-hit truncation of the 70% (or 77%/80%) share stays under 0.2%.",
+      "player_attack_power": 10000
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 680276,
+      "name": "Dirty Blades (maximum of 2 stacks of the healing reduction)",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking $520571u times.",
+      "learn": [
+        680276
+      ],
+      "gate_spell": 680276,
+      "gate_cast": true,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520571,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "Dirty Blades 680276 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 69 + 1 = 70 ($s1), triggers 520571 (aura_ascension_ranger_dirty_blades, AscensionRangerTalents.cpp:421-427): on a main-hand or off-hand melee auto attack hit the handler casts 520571 with base points 70% of the hit's damage (event.GetDamageInfo()->GetDamage()) at the target. 520571 has StackAmount 2 ($520571u, Spell.dbc) and applies aura 118 SPELL_AURA_MOD_HEALING_PCT to the target. The caster dual wields and auto attacks the dummy for 2 swing intervals (four hits, each casting 520571) without Dirty Blades (control: 0 stacks) and after a real cast of 680276: the stacks read 2 on the dummy, not 4."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 705087,
+      "name": "Pilfering (heals for 50% of Dirty Blades damage)",
+      "variant": "heal_share",
+      "label_suffix": "heal_share",
+      "quote": "and causes its damage dealt to heal you equal to $s2% of the value.",
+      "gate_spell": 705087,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680276,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 520880,
+        "target": "caster"
+      },
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 520571,
+          "target": "dummy"
+        },
+        "ratio": 0.5,
+        "tolerance": 0.01,
+        "least": 100,
+        "source": "Tooltip 705087: heal you equal to 50% of the value; Spell.dbc 705087 Effect[1] BasePoints 49 + 1 = 50"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Pilfering 705087 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) +10 on Dirty Blades 680276 (70 -> 80 percent); Effect[1] aura 354 BasePoints 49 + 1 = 50 ($s2) triggers 520880 (spell_ascension_ranger_dirty_blades::Heal, AscensionRangerTalents.cpp:449-466: heal = 50% of the 520571 hit's damage on the caster). With Dirty Blades set on the caster (health held at 50%, regeneration off) the 520880 heals of the caster over the 520571 damage on the dummy in the 2 swing intervals after the learn must read 0.50; before the learn no 520880 heal exists.",
+      "caster_health": [
+        5000,
+        10000
+      ]
     }
   ],
   "player_observations": [],
