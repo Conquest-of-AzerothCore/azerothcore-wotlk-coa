@@ -25,8 +25,8 @@ Advantage whatever the entry set, and the server behaved as the tooltip says (fi
 
 ## Consequences
 
-- A `metric_delta` entry whose `phase_auras` or `after_auras` set the CasterAuraSpell of its trigger to a count other than
-  one now casts with that count; at one stack, and without such an aura, the steps are byte-identical.
+- A `metric_delta` entry whose `phase_auras` or `after_auras` set the CasterAuraSpell of its trigger to a count other
+  than one now casts with that count; at one stack, and without such an aura, the steps are byte-identical.
 - The generated scenarios of the finished classes (13, 14, 15, 19, 23, 25, 27) are byte-identical (generated before and
   after, every file compared; Bloodmage 20 too), so their snapshot digests are unchanged.
 - One existing entry changes: Ranger Skirmish 802039 `melee_crit` sets Advantage 804329 to 3 stacks in `phase_auras` and

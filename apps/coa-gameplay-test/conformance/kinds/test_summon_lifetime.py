@@ -272,7 +272,7 @@ class SummonLifetimeSetupTests(unittest.TestCase):
         return {**entry, 'spawn_window': [1, 300], 'end_window': [14000, 16000], 'setup_casts': [QUICK_SHOT],
                 'setup_auras': [[ADVANTAGE, 5]], 'dummy_distance': 10, **changes}
 
-    def judged(self, pre: float = 0.0, **changes) -> str:
+    def judged(self, pre: float = 0.0, gone_ms: float = 15001.0, **changes) -> str:
         _, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.entry(**changes))
         model = expectation.model
         values = {model['control']: 0.0, model['released']: 0.0, model['starts']['control']: 0.0,
@@ -283,7 +283,7 @@ class SummonLifetimeSetupTests(unittest.TestCase):
         for low, marks in ((1, spawn[1:]), (14000, model['polls']['end'])):
             for index, (at, count) in enumerate(marks):
                 offset = low + index * 25.0
-                values[at], values[count] = 100000.0 + offset, 1.0 if offset < 15001.0 else 0.0
+                values[at], values[count] = 100000.0 + offset, 1.0 if offset < gone_ms else 0.0
         return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
@@ -325,6 +325,11 @@ class SummonLifetimeSetupTests(unittest.TestCase):
     def test_a_creature_already_present_after_the_setup_is_unmeasured(self):
         self.assertEqual(self.judged(), 'ok')
         self.assertEqual(self.judged(pre=1.0), 'unmeasured')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_creature_gone_before_the_band_after_the_setup_alerts(self):
+        self.assertEqual(self.judged(gone_ms=15001.0), 'ok')
+        self.assertEqual(self.judged(gone_ms=13000.0), 'alert')
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_malformed_setup_fields_are_refused(self):

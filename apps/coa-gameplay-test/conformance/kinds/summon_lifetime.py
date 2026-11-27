@@ -120,12 +120,14 @@ def summon_lifetime_scenario(class_file: dict, spec: SummonLifetimeSpec) -> tupl
                 for spell in dict.fromkeys(spec.setup_casts) if spell != spec.trigger_spell]
              + [{'action': 'spell_mod_mutant', 'actor': CASTER, 'spell': spec.talent,
                  'op': FORCED_CHANCE_OP, 'percent': FORCED_CHANCE_PERCENT}]
-             + setup_steps() + cast('control') + [{'action': 'wait', 'label': 'control trigger', 'ms': spec.stop_ms}] + stop()
+             + setup_steps() + cast('control')
+             + [{'action': 'wait', 'label': 'control trigger', 'ms': spec.stop_ms}] + stop()
              + [{'action': 'wait', 'label': 'control settle', 'ms': GCD_WAIT_MS},
                 measurement(summon_lifetime_mark(spec, 'control', 'count'), CASTER, 'owned_creature_count', **count)]
              + baseline_expiry_steps()
              + [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent}]
-             + setup_steps() + pre_cast_steps() + cast('treatment') + [{'action': 'wait', 'label': 'to the spawn window', 'ms': spawn_low}]
+             + setup_steps() + pre_cast_steps() + cast('treatment')
+             + [{'action': 'wait', 'label': 'to the spawn window', 'ms': spawn_low}]
              + poll('spawn', spawn_low, spawn_high))
     polled = spawn_low + len(polls['spawn']) * SUMMON_LIFETIME_POLL_MS
     steps += ([{'action': 'wait', 'label': 'to the trigger stop', 'ms': max(1, spec.stop_ms - polled)}] + stop()
@@ -198,8 +200,8 @@ def setup_contract(spec: SummonLifetimeSpec) -> str:
         return ''
     casts = (f'{", ".join(str(spell) for spell in spec.setup_casts)} is cast at the dummy (cooldown reset, cost set, '
              f'one global cooldown waited), ' if spec.setup_casts else '')
-    auras = (f'{", ".join(f"{spell} is set on the caster with {stacks} stack(s)" for spell, stacks in spec.setup_auras)} '
-             f'with set_aura, ' if spec.setup_auras else '')
+    listed = ", ".join(f"{spell} is set on the caster with {stacks} stack(s)" for spell, stacks in spec.setup_auras)
+    auras = f'{listed} with set_aura, ' if spec.setup_auras else ''
     return (f' Setup before each trigger cast, in both arms: {casts}{auras}and the count is read 0 right after it in '
             f'the treatment (else the spawn edge is unmeasured). These are precondition fixtures that put the caster '
             f'in the state the clause names, not the subject of any check, and the auras are removed at the end.')
