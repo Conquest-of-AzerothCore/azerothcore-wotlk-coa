@@ -841,9 +841,17 @@
     "spell": 520834,
     "clause": "Increases the duration of Battle Screech and reduces the cooldown of Snapseed by $/1000;s1 sec.",
     "labels": [
-      "520834 effect_value e0 #0"
+      "520834 effect_value e0 #0",
+      "520834 cost_gate 804027 snapseed without",
+      "520834 cost_gate 804027 snapseed with",
+      "520834 cost_gate 804027 snapseed beyond",
+      "520834 behaviour_metric_delta screech_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 68
   },
   {
     "spell": 520878,
@@ -1264,9 +1272,19 @@
     "spell": 560339,
     "clause": "Your Woodland Adept and Elude now triggers a $s1% reduced cooldown for each stack of Advantage active when cast.",
     "labels": [
-      "560339 effect_value e0 #0"
+      "560339 effect_value e0 #0",
+      "560339 cost_gate 801345 elude_advantage without",
+      "560339 cost_gate 801345 elude_advantage with",
+      "560339 cost_gate 801345 elude_advantage beyond",
+      "560339 cost_gate 570015 adept_advantage without",
+      "560339 cost_gate 570015 adept_advantage with",
+      "560339 cost_gate 570015 adept_advantage beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 105
   },
   {
     "spell": 560340,
@@ -1607,9 +1625,16 @@
     "spell": 561395,
     "clause": "Summon a falcon and see through its eyes for $d, allowing you to see stealthed and invisible enemies and to track humanoids for the duration.",
     "labels": [
-      "561395 aura_duration_ms #0"
+      "561395 aura_duration_ms #0",
+      "561395 behaviour_cast_applies_aura duration",
+      "561395 behaviour_expiry duration",
+      "561395 behaviour_metric_delta falcon"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 134
   },
   {
     "spell": 561395,
@@ -2006,9 +2031,14 @@
     "clause": "and reduces your target's healing received by $520571s2% for $520571d,",
     "labels": [
       "680276 effect_value 520571e1 #2",
-      "680276 spell_duration 520571 #3"
+      "680276 spell_duration 520571 #3",
+      "680276 behaviour_metric_delta heal_reduction"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 167
   },
   {
     "spell": 680276,
@@ -2230,12 +2260,14 @@
     "clause": "and reduces the duration of movement slowing effects on you by $s1%.",
     "labels": [
       "704317 effect_value e0 #1",
-      "704317 behaviour_duration_ratio"
+      "704317 behaviour_duration_ratio",
+      "704317 behaviour_metric_delta window_held",
+      "704317 behaviour_metric_delta window_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
+    "source_prove": "prove-01",
     "claim_index": 186
   },
   {
@@ -2646,9 +2678,15 @@
     "spell": 705071,
     "clause": "Increases the critical strike chance of Falconstrike and Emerald Arrow by $s2%.",
     "labels": [
-      "705071 effect_value e1 #0"
+      "705071 effect_value e1 #0",
+      "705071 behaviour_metric_delta crit_falconstrike",
+      "705071 behaviour_metric_delta crit_emerald_arrow"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 221
   },
   {
     "spell": 705071,
@@ -2760,8 +2798,15 @@
   {
     "spell": 705085,
     "clause": "Each stack of Advantage spent now gives you a 20% chance to refund 1 stack of Advantage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705085 behaviour_metric_delta refund_rate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 229,
+    "note": "Rate measured with the flat_chance_rate shape of the Witch Doctor hex_spirit_rate entries: Advantage held at one stack, a Skullpiercer spends it (one 20% roll), the event is the cast of Advantage Increment 524659; 21,600 casts in 12 parts and 4 streams, rate 0.2009 / 0.2006 (between-part 99% interval inside [0.18, 0.22]); the control without the talent read 0 events in 96 casts. Sizing is the flip-proof rule (19,426 casts needed at 12 parts), residual flip probability 2e-4 per run."
   },
   {
     "spell": 705087,
@@ -2944,9 +2989,16 @@
     "spell": 707319,
     "clause": "and guarantees your next 3 Skullpiercers or Assaults within $520572d to critically strike.",
     "labels": [
-      "707319 spell_duration 520572 #1"
+      "707319 spell_duration 520572 #1",
+      "707319 behaviour_metric_delta sp_four",
+      "707319 behaviour_metric_delta assault_three"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 243,
+    "note": "Skullpiercer arm: Instinct then four Skullpiercers, exactly 3 critical (ranged natural critical chance 0). Assault arm: Instinct, three Assaults, all 3 critical, with Thundering Strikes 16255 at -100% suppressing natural melee crits (residual: three natural crits). No crit_rate entry (707319 carries a linked passive effect)."
   },
   {
     "spell": 707319,
@@ -3398,9 +3450,15 @@
     "spell": 800093,
     "clause": "Swing your spear at all enemies in front of you dealing $s1% Weapon Damage",
     "labels": [
-      "800093 effect_value e0 #0"
+      "800093 effect_value e0 #0",
+      "800093 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 284,
+    "note": "The percent term cancels in a RAP ratio (precedent: Quick Shot, Brutal Shot, Hunting Shot); the ratio measures the polearm weapon plus attack power term (x2.4524 stated, 2.4448 to 2.4753 measured)."
   },
   {
     "spell": 800093,
@@ -3419,14 +3477,28 @@
   {
     "spell": 800093,
     "clause": "You may reactivate the ability to pull all marked enemies to your location.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800093 behaviour_metric_delta pull_distance"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 286
   },
   {
     "spell": 800093,
     "clause": "Each enemy pulled reduces the cooldown of your Hookshot by 3 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800093 behaviour_metric_delta hookshot_cut_open",
+      "800093 behaviour_metric_delta hookshot_cut_early"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 287,
+    "note": "Hookshot cooldown cut proven with the Relentless 704652 shape: Skewer, Hookshot, the pull (the control phase has the pull unlearned and dropped), then a Hookshot attempt 300 ms after (accepted) and 300 ms before (refused) the 25000 - 3000 ms cooldown; one enemy pulled (the clause's per-enemy count is read at 1)."
   },
   {
     "spell": 800150,
@@ -4251,9 +4323,16 @@
     "clause": "Damage dealt by Flank and Rusty Shiv now increases the target's damage taken from your Advantage spenders by $560722s1% for $560722d.",
     "labels": [
       "803114 effect_value 560722e0 #0",
-      "803114 spell_duration 560722 #1"
+      "803114 spell_duration 560722 #1",
+      "803114 behaviour_hit_ratio spender_damage",
+      "803114 behaviour_metric_delta shiv_debuff"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-04",
+    "claim_index": 356,
+    "note": "Proven through Rusty Shiv only (Flank is held for the fix lane and Q-r2-1): the debuff 560722 lands after the shiv pays out, and a Skullpiercer reads +25% against it (+24.9%). The Flank half of the clause is not measured."
   },
   {
     "spell": 803115,
@@ -4689,8 +4768,18 @@
   {
     "spell": 806448,
     "clause": "Damage and cooldown reduction increased for each stack of Advantage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806448 behaviour_hit_ratio advantage_damage",
+      "806448 cost_gate 800086 horn_cut_advantage without",
+      "806448 cost_gate 800086 horn_cut_advantage with",
+      "806448 cost_gate 800086 horn_cut_advantage beyond"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 395,
+    "note": "Owner-neutral restatement (tool8 notes): the control cannot cast Woodland Arrow at 0 Advantage stacks, so advantage_damage compares 2 stacks against 1 (x1.2308 = 1.6/1.3, measured 1.2301 at 370 trials per arm); the cooldown half is horn_cut_advantage."
   },
   {
     "spell": 806957,
@@ -4748,37 +4837,66 @@
     "spell": 806978,
     "clause": "Sucker punch an enemy, dealing ${$m1*$<scalingbp>+$AP*0.35} Physical damage",
     "labels": [
-      "806978 effect_value 681235e0 #2"
+      "806978 effect_value 681235e0 #2",
+      "806978 behaviour_metric_delta punch_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 400
   },
   {
     "spell": 806978,
     "clause": "and generating 5 stacks of Advantage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806978 behaviour_metric_delta punch_advantage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 401
   },
   {
     "spell": 806978,
     "clause": "Scales with modifiers to Assault.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806978 behaviour_metric_delta punch_scales"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 402,
+    "note": "Data conformant only: the engine fact (Sucker Punch carries Assault's SpellFamilyFlags, so the Wild Strike and Assault crit passive 801438 reaches it: +10 crit chance read) is a spell_done_crit_chance readback and the clause names no critical words, so coverage cannot class it as behaviour."
   },
   {
     "spell": 806978,
     "clause": "For $681498d,",
     "labels": [
-      "806978 spell_duration 681498 #3"
+      "806978 spell_duration 681498 #3",
+      "806978 behaviour_cast_applies_aura crit_buff",
+      "806978 behaviour_expiry crit_buff"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 403
   },
   {
     "spell": 806978,
     "clause": "the critical strike chance of Assault is increased by $681498s1%.",
     "labels": [
-      "806978 effect_value 681498e0 #4"
+      "806978 effect_value 681498e0 #4",
+      "806978 behaviour_metric_delta assault_crit_gain"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 404
   },
   {
     "spell": 807023,
