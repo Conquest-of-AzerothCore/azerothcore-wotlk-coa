@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Assault dagger bonus with a dagger in either hand (503103)",
-  "contract": "Ranger ADR 0004 regression (owner Q-r1-3: a dagger in either hand counts). Assault 503103 (rank of 803108, learn 56) \"$s3% Weapon Damage (${$m3*1.75}% with a dagger equipped)\" in four arms, each with its own level-60 dummy 36 at 10% health (Assault's 20% gate): Daggers (Rondel 2534 both hands), Polearm (Heavy Spear 15811, control: no dagger), Mixed (Black Metal Shortsword 886 main hand, Rondel 2534 off hand) and Sword + Sword (886 both hands, control: no dagger, same main hand as Mixed); bow 3027 in each. Fixture: Advantage 804329 at 1 stack before each cast (its CasterAuraSpell). Samples are non-critical, non-blocked hits read per cast. Model (validated by the Daggers/Polearm control before the fix): hit = k x (S + W x f), k = melee probe / 1000 x armor read / 1000, S = Effect[0] mean 179 (BasePoints 169 + level term 2 + roll mean 8) + attack power x 1 (spell_bonus_data 803108), W = weapon_damage_min read + half the item's damage range. check_ranger_dagger_factor.py judges Daggers/Polearm f ratio and Mixed/Sword+Sword f ratio ((hit/k - S) ratio, W cancels) inside the G-19 band around 1.75 with the 99% interval excluding 1.0, and the Polearm f inside the band around 1.0. Before the fix Mixed measured 1.191 (pair 20261127-163802/-163841 on rev 1c5cf3880b1b).",
+  "contract": "Ranger ADR 0004 regression (owner Q-r1-3: a dagger in either hand counts). Assault 503103 (rank of 803108, learn 56) \"$s3% Weapon Damage (${$m3*1.75}% with a dagger equipped)\" in four arms, each with its own level-60 dummy 36 at 10% health (Assault's 20% gate): Daggers (Rondel 2534 both hands), Polearm (Heavy Spear 15811, control: no dagger), Mixed (Black Metal Shortsword 886 main hand, Rondel 2534 off hand) and Sword + Sword (886 both hands, control: no dagger, same main hand as Mixed); bow 3027 in each. Fixture: Advantage 804329 at 1 stack before each cast (its CasterAuraSpell). Samples are non-critical, non-blocked hits read per cast. Model: hit = k x (S + W x f), k = scripted melee probe (melee_spell_damage_done_scripted, which runs UnitScript::ModifySpellDamageTaken as Unit::CalculateSpellDamageTaken does) / 1000 x armor read / 1000, S = Effect[0] mean 179 (BasePoints 169 + level term 2 + roll mean 8) + attack power x 1 (spell_bonus_data 803108), W = main-hand (weapon_damage_min + weapon_damage_max) / 2 read. The scripted probe carries the PvE Power of the Black Metal Shortsword 886 (equip spell 101648, PvE Power +48, 5 basis points per point against creatures, so +2.4% per sword); the unscripted probe missed it and made Sword + Sword read 1.43 and Mixed read 1.19 before the fix. Both hands' minimum and maximum weapon damage are read in every arm. check_ranger_dagger_factor.py judges the Polearm f and the Sword + Sword f (controls, no dagger) inside the G-19 band around 1.0, and the Daggers/Polearm f ratio and the Mixed/Sword+Sword (hit/k - S) ratio inside the band around 1.75 with the 99% interval excluding 1.0. Before the fix Mixed measured 1.191 (pair 20261127-163802/-163841 on rev 1c5cf3880b1b).",
   "timeout_ms": 600000,
   "players": [
     {
@@ -246,6 +246,33 @@
     },
     {
       "action": "assert",
+      "label": "dag weapon_damage_max 0",
+      "actor": "dag",
+      "metric": "weapon_damage_max",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag weapon_damage_min 1",
+      "actor": "dag",
+      "metric": "weapon_damage_min",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag weapon_damage_max 1",
+      "actor": "dag",
+      "metric": "weapon_damage_max",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "dag first_rank_spell 503103",
       "actor": "dag",
       "metric": "first_rank_spell",
@@ -291,6 +318,16 @@
       "label": "dag probe melee_spell_damage_done 503103",
       "actor": "dag",
       "metric": "melee_spell_damage_done",
+      "spell": 503103,
+      "target": "dummy_dag",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "dag probe melee_spell_damage_done_scripted 503103",
+      "actor": "dag",
+      "metric": "melee_spell_damage_done_scripted",
       "spell": 503103,
       "target": "dummy_dag",
       "min": -1000000000000000,
@@ -456,6 +493,33 @@
     },
     {
       "action": "assert",
+      "label": "pol weapon_damage_max 0",
+      "actor": "pol",
+      "metric": "weapon_damage_max",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol weapon_damage_min 1",
+      "actor": "pol",
+      "metric": "weapon_damage_min",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol weapon_damage_max 1",
+      "actor": "pol",
+      "metric": "weapon_damage_max",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "pol first_rank_spell 503103",
       "actor": "pol",
       "metric": "first_rank_spell",
@@ -501,6 +565,16 @@
       "label": "pol probe melee_spell_damage_done 503103",
       "actor": "pol",
       "metric": "melee_spell_damage_done",
+      "spell": 503103,
+      "target": "dummy_pol",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "pol probe melee_spell_damage_done_scripted 503103",
+      "actor": "pol",
+      "metric": "melee_spell_damage_done_scripted",
       "spell": 503103,
       "target": "dummy_pol",
       "min": -1000000000000000,
@@ -677,6 +751,33 @@
     },
     {
       "action": "assert",
+      "label": "mix weapon_damage_max 0",
+      "actor": "mix",
+      "metric": "weapon_damage_max",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix weapon_damage_min 1",
+      "actor": "mix",
+      "metric": "weapon_damage_min",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix weapon_damage_max 1",
+      "actor": "mix",
+      "metric": "weapon_damage_max",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "mix first_rank_spell 503103",
       "actor": "mix",
       "metric": "first_rank_spell",
@@ -722,6 +823,16 @@
       "label": "mix probe melee_spell_damage_done 503103",
       "actor": "mix",
       "metric": "melee_spell_damage_done",
+      "spell": 503103,
+      "target": "dummy_mix",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "mix probe melee_spell_damage_done_scripted 503103",
+      "actor": "mix",
+      "metric": "melee_spell_damage_done_scripted",
       "spell": 503103,
       "target": "dummy_mix",
       "min": -1000000000000000,
@@ -899,6 +1010,33 @@
     },
     {
       "action": "assert",
+      "label": "ss weapon_damage_max 0",
+      "actor": "ss",
+      "metric": "weapon_damage_max",
+      "hand": 0,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss weapon_damage_min 1",
+      "actor": "ss",
+      "metric": "weapon_damage_min",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss weapon_damage_max 1",
+      "actor": "ss",
+      "metric": "weapon_damage_max",
+      "hand": 1,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
       "label": "ss first_rank_spell 503103",
       "actor": "ss",
       "metric": "first_rank_spell",
@@ -944,6 +1082,16 @@
       "label": "ss probe melee_spell_damage_done 503103",
       "actor": "ss",
       "metric": "melee_spell_damage_done",
+      "spell": 503103,
+      "target": "dummy_ss",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ss probe melee_spell_damage_done_scripted 503103",
+      "actor": "ss",
+      "metric": "melee_spell_damage_done_scripted",
       "spell": 503103,
       "target": "dummy_ss",
       "min": -1000000000000000,
