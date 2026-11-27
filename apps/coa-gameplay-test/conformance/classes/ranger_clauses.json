@@ -4265,12 +4265,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
-    "claim_index": 357,
-    "reason": "the data label aura_duration_ms was unmodelled (the disarm 803123 never landed on the unarmed dummy entry 36); the clause is judged by the readback and expiry pair on the armed dummy entry 38 (cast_applies_aura dummy_entry, ADR 1334)",
-    "dropped_labels": [
-      "803115 aura_duration_ms #0"
-    ]
+    "source_prove": "owner2/prove-01",
+    "claim_index": 357
   },
   {
     "spell": 803115,
