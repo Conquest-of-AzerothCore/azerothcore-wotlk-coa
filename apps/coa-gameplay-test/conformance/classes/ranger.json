@@ -231,38 +231,7 @@
       "tooltip_words": "Wild Strike"
     }
   ],
-  "procs": [
-    {
-      "aura": 560341,
-      "name": "Rapid Strikes (melee auto attacks)",
-      "tooltip": "Melee and ranged auto attacks now have a $h% chance to strike an additional time for $s1% of the damage dealt.\r\n\r\nCan only occur once per sec.",
-      "chance_token": "$h",
-      "band": true,
-      "baseline": true,
-      "trigger": {
-        "action": "attack"
-      },
-      "trial_hand": "both",
-      "residual_target": 0.001,
-      "min_detectable": 5,
-      "trigger_text": "Melee and ranged auto attacks",
-      "event_metric": "spell_damage_count",
-      "proc_spell": 560342,
-      "events_per_proc": 1,
-      "proc_spell_source": "560341 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, EffectTriggerSpell 560342 (Rapid Strike, school damage, DmgClass 2); Spell.dbc.",
-      "handler": "None found: the core acts on aura 354 only for 277785, 280375, 277082, 280220, 280225, 280365, 281050, 289261 and 707615 (SpellAuraEffects.cpp:1316-1319) and no CoA code names 560341 or 560342 (aura354.json marks it stock, candidate_defect true; triage 'Rapid Strikes'). The entry measures whether the passive ever fires: 25% of the main-hand and off-hand auto attacks of the reference dual-dagger set.",
-      "dbc": {
-        "560341": {
-          "ProcChance": 25,
-          "ProcFlags": 0,
-          "ProcCharges": 0
-        }
-      },
-      "spell_proc": {
-        "560341": {}
-      }
-    }
-  ],
+  "procs": [],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
@@ -6171,7 +6140,7 @@
         806443,
         800086
       ],
-      "setup_wait_ms": 2500,
+      "setup_wait_ms": 3500,
       "phase_auras": [
         [
           573338,
@@ -6186,7 +6155,7 @@
       },
       "before_expected": 0,
       "expected": 5,
-      "observe_source": "705078 StackAmount 5 (Spell.dbc, $705078u): six Falconstrikes 806443 (five setup casts, each followed by a Horn of War 800086 setup cast that restores the ready aura 573338 as the script does, AscensionRangerFalconstrike.cpp:79-83, 1600 ms apart, and the timed one) under a forced melee crit rating each add a stack with 705071 learned: the aura reads 5 stacks after the sixth, the cap; without 705071 (control) 0. A cap above 5 would read 6."
+      "observe_source": "705078 StackAmount 5 (Spell.dbc, $705078u): six Falconstrikes 806443 (five setup casts, each followed by a Horn of War 800086 setup cast that restores the ready aura 573338 as the script does, AscensionRangerFalconstrike.cpp:79-83, 3500 ms apart (the Falconstrike category 194 recovers in 6000 ms), and the timed one) under a forced melee crit rating each add a stack with 705071 learned: the aura reads 5 stacks after the sixth, the cap; without 705071 (control) 0. A cap above 5 would read 6."
     },
     {
       "spell": 705071,
@@ -6810,45 +6779,67 @@
       "kind": "metric_delta",
       "target": "caster",
       "spell": 705026,
-      "name": "Camper (a Bushcraft cast completes within 1.5 s instead of 3 s)",
+      "name": "Camper (a Bushcraft cast completes within 0.75 s instead of 1 s)",
       "variant": "cast_halved",
       "label_suffix": "cast_halved",
       "quote": "Reduces the cast time of your Bushcraft abilities by $s1%.",
-      "trigger_spell": 803869,
+      "trigger_spell": 804790,
       "gate_spell": 705026,
       "measure_actor": "caster",
       "metric": "spell_cast_count",
       "fields": {
-        "spell": 803869
+        "spell": 804790
       },
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 2000,
-      "expire_ms": 500,
-      "observe_source": "705026 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 10 SPELLMOD_CASTING_TIME, BasePoints -51 + 1 = -50% ($s1), EffectSpellClassMask word 2 134479872 = 134217728 | 262144 (the Bushcraft abilities listed by SpellFamilyFlags[2] 262144, among them Rider's Harness 803869, CastingTimeIndex 14 = 3000 ms). Rider's Harness 803869 (a trade skill create-item spell, reagent 2000155 x2 supplied by the cast's own reagent fixture) is cast at the caster in both phases and the SPELL_GO count of 803869 is read 2000 ms after the cast starts: 0 without Camper (the 3000 ms cast is still running), 1 after a real learn of 705026 (the cast completes at 1500 ms): a cut of 30% (2100 ms) would still read 0 and alerts; the cast_not_early entry reads at 1000 ms and excludes a cut of 70% or more.",
-      "void_on_cast_failure": true
+      "wait_ms": 750,
+      "expire_ms": 2000,
+      "observe_source": "705026 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 10 SPELLMOD_CASTING_TIME, BasePoints -51 + 1 = -50% ($s1), EffectSpellClassMask word 2 134479872 = 134217728 | 262144, the Bushcraft abilities (SpellFamilyFlags[2] 262144), among them Cure Light Leather 804790 (CastingTimeIndex 4 = 1000 ms, reagent 2318 x1 supplied by the cast's own reagent fixture, creates item 2000155; Rider's Harness 803869 creates a unique-limited item and its second cast completed in neither arm, prove-12). 804790 is cast at the caster in both phases and its SPELL_GO count is read since each phase's own cast (phase_since): at 750 ms after the cast starts 0 without Camper (the 1000 ms cast is running) and 1 after a real learn (the cast completes at 500 ms); at 300 ms 0 in both (cast_not_early: excludes a cut of 70% or more); at 1500 ms 1 in both (cast_completes: the cast can complete). The 750 ms read puts the end of the cast between 300 and 750 ms, so the cut lies between 25% and 70%, which holds 50% and excludes 20% and 80%. The control cast is cut short by the learn (cast refusal 27), which is not a void reason here.",
+      "phase_since": true
     },
     {
       "kind": "metric_delta",
       "target": "caster",
       "spell": 705026,
-      "name": "Camper (a Bushcraft cast is not complete at 1 s)",
+      "name": "Camper (a Bushcraft cast is not complete at 0.3 s)",
       "variant": "cast_not_early",
       "label_suffix": "cast_not_early",
       "quote": "Reduces the cast time of your Bushcraft abilities by $s1%.",
-      "trigger_spell": 803869,
+      "trigger_spell": 804790,
       "gate_spell": 705026,
       "measure_actor": "caster",
       "metric": "spell_cast_count",
       "fields": {
-        "spell": 803869
+        "spell": 804790
       },
       "before_expected": 0,
       "expected": 0,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "observe_source": "As cast_halved with the SPELL_GO count of Rider's Harness 803869 read 1000 ms after the cast starts: 0 without Camper and 0 with it (the halved cast needs 1500 ms), so a cut of 70% or more (a 900 ms cast) reads 1 and alerts.",
-      "void_on_cast_failure": true
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "observe_source": "705026 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 10 SPELLMOD_CASTING_TIME, BasePoints -51 + 1 = -50% ($s1), EffectSpellClassMask word 2 134479872 = 134217728 | 262144, the Bushcraft abilities (SpellFamilyFlags[2] 262144), among them Cure Light Leather 804790 (CastingTimeIndex 4 = 1000 ms, reagent 2318 x1 supplied by the cast's own reagent fixture, creates item 2000155; Rider's Harness 803869 creates a unique-limited item and its second cast completed in neither arm, prove-12). 804790 is cast at the caster in both phases and its SPELL_GO count is read since each phase's own cast (phase_since): at 750 ms after the cast starts 0 without Camper (the 1000 ms cast is running) and 1 after a real learn (the cast completes at 500 ms); at 300 ms 0 in both (cast_not_early: excludes a cut of 70% or more); at 1500 ms 1 in both (cast_completes: the cast can complete). The 750 ms read puts the end of the cast between 300 and 750 ms, so the cut lies between 25% and 70%, which holds 50% and excludes 20% and 80%. The control cast is cut short by the learn (cast refusal 27), which is not a void reason here.",
+      "phase_since": true
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "spell": 705026,
+      "name": "Camper (control: the Bushcraft cast completes by 1.5 s in both phases)",
+      "variant": "cast_completes",
+      "label_suffix": "cast_completes",
+      "quote": "Reduces the cast time of your Bushcraft abilities by $s1%.",
+      "trigger_spell": 804790,
+      "gate_spell": 705026,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 804790
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "observe_source": "705026 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 10 SPELLMOD_CASTING_TIME, BasePoints -51 + 1 = -50% ($s1), EffectSpellClassMask word 2 134479872 = 134217728 | 262144, the Bushcraft abilities (SpellFamilyFlags[2] 262144), among them Cure Light Leather 804790 (CastingTimeIndex 4 = 1000 ms, reagent 2318 x1 supplied by the cast's own reagent fixture, creates item 2000155; Rider's Harness 803869 creates a unique-limited item and its second cast completed in neither arm, prove-12). 804790 is cast at the caster in both phases and its SPELL_GO count is read since each phase's own cast (phase_since): at 750 ms after the cast starts 0 without Camper (the 1000 ms cast is running) and 1 after a real learn (the cast completes at 500 ms); at 300 ms 0 in both (cast_not_early: excludes a cut of 70% or more); at 1500 ms 1 in both (cast_completes: the cast can complete). The 750 ms read puts the end of the cast between 300 and 750 ms, so the cut lies between 25% and 70%, which holds 50% and excludes 20% and 80%. The control cast is cut short by the learn (cast refusal 27), which is not a void reason here.",
+      "phase_since": true
     }
   ],
   "player_observations": [],
