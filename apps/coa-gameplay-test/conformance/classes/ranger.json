@@ -11587,6 +11587,44 @@
       "wait_ms": 2500,
       "expire_ms": 500,
       "observe_source": "Incendiary Shot 524870 Effect[1] triggers Incendiary Arrows 524869 on the caster (3 charges, ProcCharges set by ApplyIncendiaryArrowsCharges, AscensionRangerArchery.cpp); each landed direct-damage Advantage spender then casts Incendiary Explosion 570182 (Fire, TARGET_UNIT_DEST_AREA_ENEMY, 8 yd) for 50% (524869 Effect[0] BasePoints 49 + 1, $524869s1) of the spender's damage. Skullpiercer 501721 is the spender (CasterAuraSpell Advantage, direct damage); the dummy stands 10 yd away and a second dummy 12 yd, inside the explosion radius. The before phase casts Skullpiercer alone (control: no explosion damage on the second dummy), the after phase first casts Incendiary Shot (setup, treatment only), a Quick Shot 572732 (setup: it refills the Advantage that Incendiary Shot spends, the spender's cast gate) and then Skullpiercer; the read is the explosion damage on the second dummy over the Skullpiercer damage on the first dummy, over the after phase. 823764 removes the partial resists."
+    },
+    {
+      "spell": 806978,
+      "name": "Dirty Fighter (Sucker Punch takes the guaranteed critical strike meant for Assault)",
+      "kind": "crit_rate",
+      "variant": "punch_guaranteed_crit",
+      "label_suffix": "punch_guaranteed_crit",
+      "quote": "Every 2nd critical strike with Skullpiercer or Assault within $684329d",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 681235,
+      "learn": [
+        806978
+      ],
+      "control": {
+        "auras": [
+          [
+            681787,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            681787,
+            1
+          ],
+          [
+            520572,
+            1
+          ]
+        ],
+        "refresh": true
+      },
+      "trials": 300,
+      "cast_power": 100,
+      "observe_source": "Sucker Punch 681235 carries SpellFamilyFlags[1] 32768 like Assault 503103/803108. Instinctual Combatant 520572 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 99 + 1 = +100, EffectSpellClassMask word 1 134250498 (holds 32768): the guaranteed critical strike meant for Assault. Sucker Punch needs Playing Dirty 681787 on the caster (CanSuckerPunch, AscensionRangerDirtyFighter.cpp:30-34), a precondition fixture set before every cast in both arms. The treatment arm also sets 520572 (removed and set again before each cast, refresh) and every Sucker Punch must critically strike; the control arm casts without it (the reference character has no natural melee critical chance on the dummy). A modifier aimed at Assault that reaches the punch is the behaviour the sentence promises."
     }
   ],
   "player_observations": [],
