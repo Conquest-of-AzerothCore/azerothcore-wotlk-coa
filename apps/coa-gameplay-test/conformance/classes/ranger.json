@@ -13083,6 +13083,89 @@
         "source": "Precision Shot 572113 (Effect[0] EffectImplicitTargetA 6, no radius, no chain target; Effects 1 and 2 are auras on the struck enemy) is cast at the stream's own dummy by id; Opportunist 807493 changes the crit chance of its owner's Precision Shot against enemies above 80% health only (AscensionConditionalCombatData.h row 807493), and the streams are never grouped"
       },
       "observe_source": "Opportunist 807493 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1 = +50 ($s1), EffectSpellClassMask word 1 8388608 (Precision Shot, SpellFamilyFlags[1]); the conditional combat rule of AscensionConditionalCombatData.h adds the crit chance against targets above 80% health. The dummy stays at full health (above 80%). Precision Shot is cast by id at the dummy 15 yd away (minimum range 8 yd), Advantage 804329 (its cast gate) set in both arms; the control arm lacks Opportunist, the treatment arm learns it for real and unlearns it at the arm end. The share of critical hits of the treatment arm must exceed the control arm's by 50 points inside the band of 2.5 points (the larger of 5% and 2 points). Earlier single-scenario pilots (lot-a2f prove-07): crit_rate +51.07 points (99% +43.10 to +58.65, 280 hits per arm), not final for lack of hits. Sizing: 75 parts x 160 trials per arm (12000), half-width of the difference about 1.2 points at 50%."
+    },
+    {
+      "spell": 800358,
+      "name": "Hawkeye (the arrow shares Hunting Shot's modifier flag: Beatdown's ignore armor reaches it)",
+      "kind": "hit_ratio",
+      "variant": "arrow_beatdown",
+      "label_suffix": "arrow_beatdown",
+      "quote": "Scales with Hunting Shot modifiers.",
+      "expected": 2.0051,
+      "observe_spell": 801192,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "control": {
+        "auras": [],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            801437,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 6,
+      "expected_source": "Mentor decision M-r17-2 (flow/fix/mentor-decision-11.md, 2026-11-28): the Hawkeye arrow 801192 carries SpellFamilyName 27 and SpellFamilyFlags[1] 0x10000, the flag Hunting Shot 547205 carries (word0 0x1000, word1 0x10000), so a family-27 modifier whose class mask names word1 0x10000 applies to the arrow and to Hunting Shot alike. Beatdown's buff 801437 (server DBC set 4e4ed9ba) is Effect[0] SPELL_AURA_ADD_PCT_MODIFIER (108) MiscValue 13 SPELLMOD_IGNORE_ARMOR, BasePoints -101 (-100% of the target's armor), EffectSpellClassMask (0, 0x8018101, 0x20000) which includes 0x10000; Unit::CalcArmorReducedDamage applies it through ApplySpellMod(SPELLMOD_IGNORE_ARMOR) (Unit.cpp:2446). Hunting with Precision 524867 (word0 0x1000, per ricochet) cannot scale the single-target arrow, so Beatdown is the damage-relevant modifier that reaches it. Beatdown 801437 is applied by harness set_aura before every trial of the treatment arm only (a precondition fixture, not the subject; its single charge is consumed by the arrow, which is why it is set again before each trial). The arrow 801192 is cast directly at the dummy 10 yd away, as the Hawkeye aura casts it (the period is proved by arrow_period). Lesser Armor 673 (Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, armor) is set on the dummy with its effect 0 amount changed to 5000 in both arms (a fixture size, not a claimed value), so the dummy armor reads 5528 (528 pinned reference armor plus 5000) in both. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 85 x 60 + 400 = 5500 (Unit.cpp ClassicPlusCombat::ArmorConstant, as the Sun Cleric Vindicator entry). Control arm: armor 5528 applies; treatment arm: armor ignored entirely. Mean hit ratio (5528 + 5500) / 5500 = 2.0051 (+100.51%). The class aura 887009 and the weapon and attack power terms cancel in the ratio. Band: the larger of 5% of the stated bonus and 2 points (5.03 points); a server where Beatdown does not reach the arrow reads 1.0 and alerts, one ignoring half the armor reads 1.334. Reference search 2026-11-28: coa-history spell 801437 (Beatdown): SPELL_AURA_APPLIED 402 events in 18 logs, REMOVED 401, REFRESH 8 (aura events only, no damage or armor figure, so no logged ratio); nothing found beyond the tooltip, the DBC and the mentor decision."
+    },
+    {
+      "spell": 800358,
+      "name": "Hawkeye (positive control: Beatdown's ignore armor reaches Hunting Shot through the same flag)",
+      "kind": "hit_ratio",
+      "variant": "hunting_shot_beatdown",
+      "label_suffix": "hunting_shot_beatdown",
+      "quote": "Scales with Hunting Shot modifiers.",
+      "expected": 2.0051,
+      "observe_spell": 547205,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "control": {
+        "auras": [],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            801437,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 6,
+      "expected_source": "Positive control of arrow_beatdown with the modifier's own spell: Hunting Shot 547205 carries SpellFamilyFlags (0x1000, 0x10000, 0) and Beatdown's buff 801437 names word1 0x10000 (EffectSpellClassMask (0, 0x8018101, 0x20000)), SPELLMOD_IGNORE_ARMOR -100% (Unit.cpp:2446). Same fixture as arrow_beatdown: Lesser Armor 673 at 5000 on the dummy in both arms (armor 5528, K = 5500), Beatdown 801437 set before every trial of the treatment arm only (harness set_aura, a precondition), non-critical hits of Hunting Shot at the dummy 10 yd away with Focus set to 100 before each cast (cost 40). Expected mean ratio (5528 + 5500) / 5500 = 2.0051. The flat part, the weapon roll and the class aura 887009 cancel in the ratio. Reference search 2026-11-28: nothing found beyond the tooltip, the DBC and the mentor decision M-r17-2."
     }
   ],
   "player_observations": [],
