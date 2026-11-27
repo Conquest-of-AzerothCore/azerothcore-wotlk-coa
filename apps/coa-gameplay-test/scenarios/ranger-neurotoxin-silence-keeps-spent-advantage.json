@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "name": "Ranger Neurotoxin Arrow's silence keeps the Advantage it spent (500071 -> 500616)",
+  "contract": "Ranger ADR 0016 regression (fix note N29, mentor decision M-r13-1). Neurotoxin Arrow 500071 reads 'silencing them for $500616d. Duration increased by $/1000;704337S1 sec per stack of Advantage.' 500616 DurationIndex 36 is 1000 ms; Advantage's companion 704337 (aura 107 SPELLMOD_DURATION, 1000 per stack) reaches 500616. 500071 needs Advantage (CasterAuraSpell 804329) and spends it at cast, before the silence (Speed 80) lands, so Aura::CalcMaxDuration found no stack left and the silence lasted 1000 ms at every stack count (run 20261127-214031: 990 ms at landing with 1 and 3 stacks). The Ranger code now captures 704337's amount when the triggered 500616 is cast inside the arrow's launch and adds it through OnCalcMaxDuration when the aura is created, so diminishing returns still apply. Arms on fresh dummies 20 yd away, Daggers set and bow 3027: 1 stack reads 1800-2000 ms at landing, 3 stacks 3800-4000 ms; in each arm the silence is absent at the cast step and present after the travel. Control: 1 Advantage stack with the duration companion 704337 removed (the spell_modifier probe reads the bare 1000 on 500616) reads 800-1000 ms, so the bonus comes from the captured 704337 amount and nothing else. Live (coa-history, player Subr): 1.92-2.47 s with 1 stack, 4.29 s with 3. Run 20261127-220726 read 1990, 3990 and 990 ms.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "one",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "three",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "control",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_one",
+      "owner": "one",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 20.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_three",
+      "owner": "three",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 20.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_control",
+      "owner": "control",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 20.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "one",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "one",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "one",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "one",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "one",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "one",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "one",
+      "spell": 500071
+    },
+    {
+      "action": "add_item",
+      "actor": "three",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "three",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "three",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "three",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "three",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "three",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "three",
+      "spell": 500071
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 500071
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "one",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: 1 Advantage",
+      "actor": "one",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 704337 carries 1 stacks",
+      "actor": "one",
+      "metric": "aura_stacks",
+      "spell": 704337,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster's modifier gives 500616 2000 ms before the cast",
+      "actor": "one",
+      "metric": "spell_modifier",
+      "spell": 500616,
+      "op": 1,
+      "base": 1000,
+      "equals": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no silence on d_one before the cast",
+      "actor": "d_one",
+      "metric": "aura",
+      "spell": 500616,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Neurotoxin Arrow with 1 Advantage",
+      "actor": "one",
+      "spell": 500071,
+      "target": "d_one"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Neurotoxin Arrow is accepted",
+      "actor": "one",
+      "metric": "cast_failure",
+      "spell": 500071,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "M-r13-1: the silence is not on the target at the cast step (it travels with the arrow)",
+      "actor": "d_one",
+      "metric": "aura",
+      "spell": 500616,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The silence lands after the arrow's travel",
+      "actor": "d_one",
+      "metric": "aura",
+      "spell": 500616,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "N29: the silence's remaining duration at landing is 2000 ms (1 stack(s) spent)",
+      "actor": "d_one",
+      "metric": "aura_duration_ms",
+      "spell": 500616,
+      "min": 1800,
+      "max": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "set_power",
+      "actor": "three",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: 3 Advantage",
+      "actor": "three",
+      "spell": 804329,
+      "stacks": 3
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 704337 carries 3 stacks",
+      "actor": "three",
+      "metric": "aura_stacks",
+      "spell": 704337,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster's modifier gives 500616 4000 ms before the cast",
+      "actor": "three",
+      "metric": "spell_modifier",
+      "spell": 500616,
+      "op": 1,
+      "base": 1000,
+      "equals": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no silence on d_three before the cast",
+      "actor": "d_three",
+      "metric": "aura",
+      "spell": 500616,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Neurotoxin Arrow with 3 Advantage",
+      "actor": "three",
+      "spell": 500071,
+      "target": "d_three"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Neurotoxin Arrow is accepted",
+      "actor": "three",
+      "metric": "cast_failure",
+      "spell": 500071,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "M-r13-1: the silence is not on the target at the cast step (it travels with the arrow)",
+      "actor": "d_three",
+      "metric": "aura",
+      "spell": 500616,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The silence lands after the arrow's travel",
+      "actor": "d_three",
+      "metric": "aura",
+      "spell": 500616,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "N29: the silence's remaining duration at landing is 4000 ms (3 stack(s) spent)",
+      "actor": "d_three",
+      "metric": "aura_duration_ms",
+      "spell": 500616,
+      "min": 3800,
+      "max": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: 1 Advantage",
+      "actor": "control",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL: remove the Advantage duration companion 704337",
+      "actor": "control",
+      "spell": 704337,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no 704337 before the cast",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 704337,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no duration modifier reaches 500616 (base 1000)",
+      "actor": "control",
+      "metric": "spell_modifier",
+      "spell": 500616,
+      "op": 1,
+      "base": 1000,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no silence on d_control before the cast",
+      "actor": "d_control",
+      "metric": "aura",
+      "spell": 500616,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Neurotoxin Arrow without the duration companion",
+      "actor": "control",
+      "spell": 500071,
+      "target": "d_control"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Neurotoxin Arrow is accepted",
+      "actor": "control",
+      "metric": "cast_failure",
+      "spell": 500071,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "M-r13-1: the silence is not on the target at the cast step (it travels with the arrow)",
+      "actor": "d_control",
+      "metric": "aura",
+      "spell": 500616,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The silence lands after the arrow's travel",
+      "actor": "d_control",
+      "metric": "aura",
+      "spell": 500616,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "N29: the silence's remaining duration at landing is 1000 ms (no bonus)",
+      "actor": "d_control",
+      "metric": "aura_duration_ms",
+      "spell": 500616,
+      "min": 800,
+      "max": 1000
+    }
+  ]
+}
