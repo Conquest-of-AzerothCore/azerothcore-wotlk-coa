@@ -1,7 +1,8 @@
 # 0006. Toxic Dart's ranged haste shortens its period and its duration
 
-- Status: accepted; the script is built but waits for its `spell_script_names` binding (owner question Q-sql-1, rows
-  13-20). Mentor decisions M-r11-1, M-r11-2, M-r11-3; fix notes N20, N26, N27.
+- Status: accepted; the `spell_script_names` binding was authorized by owner question Q-sql-1 (rows 13-20) and ships in
+  `rev_20261127_08_ranger_toxic_dart_ranged_haste.sql`. Mentor decisions M-r11-1, M-r11-2, M-r11-3; fix notes N20,
+  N26, N27.
 - Date: 2026-11-27
 
 ## Context
@@ -54,12 +55,11 @@ Effect[0] aura 3 and a positive duration; the spell part loads only for a Ranger
   casts Toxic Dart with period 2597 ms and duration 20779 ms, 9 ticks as without haste; with Razorquills `705072` and
   `500022` as well, period 1298 ms and 17 ticks. A recast under haste refreshes to 20779 ms, not 24000 ms. Cast speed
   alone moves neither.
-- Until the owner answers Q-sql-1 the pair is registered but bound to no spell, and the worldserver logs "Script named
-  'spell_ascension_ranger_toxic_dart' is not assigned in the database." at startup. The rows are eight explicit
-  `spell_script_names` entries, one per rank.
+- The binding is eight explicit `spell_script_names` entries, one per rank.
 - Regression `apps/coa-gameplay-test/scenarios/ranger-toxic-dart-ranged-haste.json`, direct assertions, no checker.
-  It fails until the binding rows are applied; its proving run waits for them.
 - `ModSpellDuration` is reapplied by the script because the override replaces the engine's computed duration; without
-  it, target-side poison and bleed duration reductions would be lost.
+  it, target-side poison and bleed duration reductions would be lost. This step goes beyond the mentor's design
+  (M-r11-2 names the maximum duration, the caster's `SPELLMOD_DURATION` and the factor) and is kept on purpose: a
+  target's duration reductions must still apply to Toxic Dart.
 - Not changed: Accelerated Toxins `707700` (the same aura 316 with MiscValueB 1, melee haste on Deepwood Poison) is
   granted by nothing; recorded as an observation (M-r11-4).
