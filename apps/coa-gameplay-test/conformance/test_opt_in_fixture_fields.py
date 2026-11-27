@@ -127,5 +127,31 @@ class CostGateCasterHealthTests(unittest.TestCase):
                 behaviour_scenario(CLASS_FILE, entry)
 
 
+SERRATED_SHOT = {
+    'spell': 575836, 'name': 'Serrated Shot (bleed lasts 4 s)', 'kind': 'cast_applies_aura', 'label_suffix': 'lasts',
+    'quote': 'repeating every $t1 sec for $d.', 'expected_ms': 4000, 'applied_aura': 575836, 'target': 'dummy',
+    'read_after_ms': 400}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CastAppliesAuraDummyDistanceTests(unittest.TestCase):
+    def dummy(self, entry: dict) -> dict:
+        scenario, _ = behaviour_scenario(CLASS_FILE, entry)
+        run.validate(scenario)
+        self.assertIn('dummy', [creature['id'] for creature in scenario['creatures']])
+        return scenario
+
+    def test_a_stated_distance_stands_the_dummy_outside_a_minimum_range_and_names_it(self):
+        scenario = self.dummy({**SERRATED_SHOT, 'dummy_distance': 15})
+        self.assertEqual([creature['distance'] for creature in scenario['creatures']], [15.0])
+        self.assertIn('The dummy stands 15 yd from the caster.', scenario['contract'])
+        self.assertEqual(self.dummy(SERRATED_SHOT)['steps'], scenario['steps'])
+
+    def test_a_distance_outside_the_limit_is_refused(self):
+        for distance in (0, -5, 1000):
+            with self.subTest(distance=distance), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, {**SERRATED_SHOT, 'dummy_distance': distance})
+
+
 if __name__ == '__main__':
     unittest.main()
