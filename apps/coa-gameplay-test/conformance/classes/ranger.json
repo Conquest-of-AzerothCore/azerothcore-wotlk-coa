@@ -1,0 +1,409 @@
+{
+  "class_id": 21,
+  "name": "Ranger",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 49340,
+    "slot": 15,
+    "subclass": 7,
+    "min_damage": 1.440000057220459,
+    "max_damage": 2.4000000953674316,
+    "speed_ms": 1600,
+    "inventory_type": 13,
+    "normalized_speed": 2.4
+  },
+  "skill_lines": [
+    43,
+    76,
+    77,
+    78
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000
+  },
+  "reference_stats": {},
+  "log_queries": {},
+  "alternate_weapons": [
+    {
+      "item": 72038,
+      "slot": 15,
+      "subclass": 0,
+      "min_damage": 2.3399999141693115,
+      "max_damage": 3.9000000953674316,
+      "speed_ms": 2600,
+      "inventory_type": 13,
+      "normalized_speed": 2.4,
+      "skill_line": 44
+    }
+  ],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 500073,
+      "name": "Serrated Shot",
+      "citation": "ascensionsidekick data.js coaKits Ranger Archery kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500074,
+      "name": "Quick Shot",
+      "citation": "ascensionsidekick data.js coaKits Ranger Archery kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500103,
+      "name": "Searing Quiver",
+      "citation": "ascensionsidekick data.js coaKits Ranger Archery kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 523489,
+      "name": "Footpad's Adaptation",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 523513,
+      "name": "Greater Footpad's Adaptation",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 534605,
+      "name": "Feral Pressure",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 557333,
+      "name": "Bushwhack",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 561315,
+      "name": "Rusty Shiv",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 561395,
+      "name": "Falcon Scout",
+      "citation": "ascensionsidekick data.js coaKits Ranger Farstrider kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 562301,
+      "name": "Befriend Beast",
+      "citation": "ascensionsidekick data.js coaKits Ranger Farstrider kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 572178,
+      "name": "Uncover Weakness",
+      "citation": "ascensionsidekick data.js coaKits Ranger Archery kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 680294,
+      "name": "Greater Woodsman's Adaptation",
+      "citation": "ascensionsidekick data.js coaKits Ranger Farstrider kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 681527,
+      "name": "Wild Blessing",
+      "citation": "ascensionsidekick data.js coaKits Ranger Farstrider kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800083,
+      "name": "Wild Strike",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance",
+      "citation": "ascensionsidekick data.js coaKits Ranger Farstrider kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800260,
+      "name": "Poison Quiver",
+      "citation": "ascensionsidekick data.js coaKits Ranger Archery kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800261,
+      "name": "Light Quiver",
+      "citation": "ascensionsidekick data.js coaKits Ranger Farstrider kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800262,
+      "name": "Hunting Quiver",
+      "citation": "ascensionsidekick data.js coaKits Ranger Archery kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800266,
+      "name": "Woodsman's Adaptation",
+      "citation": "ascensionsidekick data.js coaKits Ranger Farstrider kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 801069,
+      "name": "Skirmisher's Quiver",
+      "citation": "ascensionsidekick data.js coaKits Ranger Archery kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 801345,
+      "name": "Elude",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 801434,
+      "name": "Instinct",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 802036,
+      "name": "Skullpiercer",
+      "citation": "ascensionsidekick data.js coaKits Ranger Archery kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 804669,
+      "name": "Sticky Fingers",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 804940,
+      "name": "Flank",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 806359,
+      "name": "Horn of Endurance",
+      "citation": "ascensionsidekick data.js coaKits Ranger Farstrider kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 807237,
+      "name": "Toxic Dart",
+      "citation": "ascensionsidekick data.js coaKits Ranger Archery kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 807820,
+      "name": "Dust Toss",
+      "citation": "ascensionsidekick data.js coaKits Ranger Brigand kit, fetched 2026-09-18"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": [],
+  "excluded_extra_spells": [
+    {
+      "spell": 552011,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1); its tooltip is class-neutral and the Ranger kit listing does not hold it; Necromancer owner ruling Q-n1 covers Necromancer only"
+    },
+    {
+      "spell": 573523,
+      "name": "Bushcraft",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): learns crafting of Crude Leather and a Skinning bonus; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 800267,
+      "name": "Bushcraft",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): learns crafting of Crude Leather and a Skinning bonus; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 800270,
+      "name": "Rider's Harness",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 800274,
+      "name": "Knotted Cord",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802601,
+      "name": "Twineweave Line",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802809,
+      "name": "Skinner's Grip",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802810,
+      "name": "Rough Waterskin",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a Waterskin item for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802811,
+      "name": "Bushcraft Glider",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts Glider items for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802812,
+      "name": "Doublestitched Waterskin",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a Waterskin item for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802813,
+      "name": "Hardened Waterskin",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a Waterskin item for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802814,
+      "name": "Refined Waterskin",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a Waterskin item for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802815,
+      "name": "Expert Waterskin",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a Waterskin item for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802816,
+      "name": "Superior Waterskin",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a Waterskin item for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 802817,
+      "name": "Masterwork Waterskin",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a Waterskin item for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 803673,
+      "name": "2 Bushcraft Gliders",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts Glider items for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 803674,
+      "name": "3 Bushcraft Gliders",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts Glider items for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 803675,
+      "name": "4 Bushcraft Gliders",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts Glider items for an ally; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 803865,
+      "name": "Knotted Cord",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 803866,
+      "name": "Skinner's Grip",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 803867,
+      "name": "Twineweave Line",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 803868,
+      "name": "Ranger's Map",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 803869,
+      "name": "Rider's Harness",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 804682,
+      "name": "Campsite",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): crafts a utility item or applies its First Aid, Skinning, Fishing, mount-speed, map or camp effect; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 804759,
+      "name": "Forestwood Key",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): creates a temporary grove or heartwood key for lockpicking; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 804790,
+      "name": "Cure Light Leather",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): turns leather into Crude Leather; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 804791,
+      "name": "Cure Medium Leather",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): turns leather into Crude Leather; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 804792,
+      "name": "Cure Heavy Leather",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): turns leather into Crude Leather; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 804793,
+      "name": "Cure Thick Leather",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): turns leather into Crude Leather; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 804794,
+      "name": "Cure Rugged Leather",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): turns leather into Crude Leather; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 807926,
+      "name": "Weapon Craft: Oil Dip",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): recipe that applies a timed weapon coating; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 807958,
+      "name": "Wildwood Key",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): creates a temporary grove or heartwood key for lockpicking; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 807959,
+      "name": "Grovewood Key",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): creates a temporary grove or heartwood key for lockpicking; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 808027,
+      "name": "Weapon Craft: Burning Toxin",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): recipe that applies a timed weapon coating; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 808063,
+      "name": "Weapon Craft: Nerve Venom",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): recipe that applies a timed weapon coating; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 808075,
+      "name": "Heartwood Key",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): creates a temporary grove or heartwood key for lockpicking; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 808652,
+      "name": "Weapon Craft: Freezing Toxin",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): recipe that applies a timed weapon coating; absent from the Ranger kit listing"
+    },
+    {
+      "spell": 808878,
+      "name": "Weapon Craft: Jagged Edge",
+      "reason": "Bushcraft profession spell (skill line 505, trainer-taught): recipe that applies a timed weapon coating; absent from the Ranger kit listing"
+    }
+  ]
+}
