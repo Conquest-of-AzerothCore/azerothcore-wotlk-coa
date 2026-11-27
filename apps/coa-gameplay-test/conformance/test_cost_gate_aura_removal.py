@@ -4,7 +4,6 @@ from behaviours import behaviour_scenario
 from compare import Verdict, judge_behaviour
 from profile import CASTER, DBC_DIR, load_fixture_class_file
 import run
-from test_behaviours import FakeRun
 from test_cost_gate_relocate import libram_entry
 
 ELUDE = {'spell': 804939, 'name': 'Excessive But Necessary (Elude cooldown -4 sec)', 'kind': 'cost_gate',
@@ -39,6 +38,7 @@ class CostGateCooldownOnEventTests(unittest.TestCase):
         self.assertNotIn('COOLDOWN_ON_EVENT', scenario['contract'])
 
     def judged(self, refused_arm: str | None = None) -> list[str]:
+        from test_behaviours import FakeRun
         _, expectations = self.built()
         statuses = []
         for expectation in expectations:
