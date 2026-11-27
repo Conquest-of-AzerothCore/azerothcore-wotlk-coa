@@ -3174,33 +3174,52 @@
     },
     {
       "spell": 680412,
-      "name": "Fury of the Earthmother (3 procs extend Rock Barrier duration from 10s to 13s: held at 12.75s)",
+      "name": "Fury of the Earthmother (5 procs extend Rock Barrier duration from 10s to 15s: held at 14.8s)",
       "kind": "metric_delta",
       "variant": "barrier_extend_held",
       "label_suffix": "barrier_extend_held",
       "quote": "and extend its duration by $/1000;520134s2 sec.",
-      "trigger_spell": 60235,
+      "trigger_spell": 503630,
       "gate_spell": 680412,
-      "target": "caster",
-      "measure_actor": "caster",
-      "select_dummy": true,
-      "setup_casts": [
-        503630,
-        804002,
-        804002,
+      "learn": [
         804002
       ],
-      "setup_cast_targets": [
-        "caster",
-        "dummy",
-        "dummy",
-        "dummy"
+      "target": "dummy",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "after_trigger_casts": [
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        }
       ],
-      "setup_wait_ms": 1600,
-      "forced_roll": {
-        "talent": 680412,
-        "release_after_setup": 3
-      },
+      "forced_roll": 680412,
       "metric": "aura",
       "fields": {
         "spell": 503630,
@@ -3209,48 +3228,62 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 6250,
-      "expire_ms": 15000,
+      "wait_ms": 6750,
+      "expire_ms": 17000,
       "game_time": {
         "after": [
-          6150,
-          6450
+          14600,
+          14950
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$/1000;520134s2 = 1000 ms (1 sec; Spell.dbc 520134 Effect[1] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION MiscValue 503630 BasePoints 999 + DieSides 1 = +1000 ms, SpellEffects.cpp:909-930). Rock Barrier 503630 base duration is 10000 ms (DurationIndex 1). Each phase casts 503630 at t=0 then three Geodes 804002 at 1600 ms spacing (setup total 6400 ms; in treatment forced_roll triggers 520134 3 times = +3000 ms -> 13000 ms total, then release_after_setup 3 removes mutant), then casts 60235 and waits 6250 ms (total ~12650..12850 ms from 503630 cast): control (10000 ms) reads aura 503630 = 0 (expired), treatment (13000 ms) reads aura 503630 = 1 (held past 12700 ms = 10000 + 3*900 ms, excluding 10% short extension). Paired with barrier_extend_gone. Reference search 2026-11-27: see threat_geode."
+      "observe_source": "$/1000;520134s2 = 1000 ms (1 sec; Spell.dbc 520134 Effect[1] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION MiscValue 503630 BasePoints 999 + DieSides 1 = +1000 ms, SpellEffects.cpp:909-930). Rock Barrier 503630 base duration is 10000 ms (DurationIndex 1). Each phase casts trigger_spell 503630 directly at stamped t=0 (zero unstamped setup time) then five after_trigger_casts of Geode 804002 at 1600 ms spacing (8000 ms, all inside the 10000 ms base duration; nothing strikes caster so 503630 never procs on its own; in treatment forced_roll 680412 triggers 520134 5 times = +5000 ms -> 15000 ms total), then waits wait_ms 6750 (game_time after window [14600, 14950] ms from 503630 cast): control (10000 ms) reads aura 503630 = 0 (expired), treatment (15000 ms) reads aura 503630 = 1 (entire window strictly > 14500 ms = 10000 + 5*900 ms, excluding 10% short extension). Paired with barrier_extend_gone. Reference search 2026-11-27: see threat_geode."
     },
     {
       "spell": 680412,
-      "name": "Fury of the Earthmother (3 procs extend Rock Barrier duration from 10s to 13s: gone at 13.35s)",
+      "name": "Fury of the Earthmother (5 procs extend Rock Barrier duration from 10s to 15s: gone by 15.45s)",
       "kind": "metric_delta",
       "variant": "barrier_extend_gone",
       "label_suffix": "barrier_extend_gone",
       "quote": "and extend its duration by $/1000;520134s2 sec.",
-      "trigger_spell": 60235,
+      "trigger_spell": 503630,
       "gate_spell": 680412,
       "gate_timing": "start",
       "trigger_only_after": true,
-      "target": "caster",
-      "measure_actor": "caster",
-      "select_dummy": true,
-      "setup_casts": [
-        503630,
-        804002,
-        804002,
+      "learn": [
         804002
       ],
-      "setup_cast_targets": [
-        "caster",
-        "dummy",
-        "dummy",
-        "dummy"
+      "target": "dummy",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "after_trigger_casts": [
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600
+        },
+        {
+          "spell": 804002,
+          "target": "dummy",
+          "delay_ms": 1600
+        }
       ],
-      "setup_wait_ms": 1600,
-      "forced_roll": {
-        "talent": 680412,
-        "release_after_setup": 3
-      },
+      "forced_roll": 680412,
       "metric": "aura",
       "fields": {
         "spell": 503630,
@@ -3260,21 +3293,21 @@
       "expected": 1,
       "after_expiry_expected": 0,
       "tolerance": 0,
-      "wait_ms": 6250,
-      "expiry_wait_ms": 600,
+      "wait_ms": 6750,
+      "expiry_wait_ms": 450,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          6150,
-          6450
+          14600,
+          14950
         ],
         "expired": [
-          6750,
-          7050
+          15100,
+          15450
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Upper-bound companion to barrier_extend_held ($/1000;520134s2 = 1000 ms per proc, 3 procs = 13000 ms total). With 680412 known from start, uncast control reads 0; after 503630 + three forced 804002 casts (6400 ms setup), reads aura 503630 = 1 at +6250 ms (~12650..12850 ms) and 0 at +6850 ms (~13250..13450 ms, excluding 10% long extension at 13300+ ms). Reference search 2026-11-27: see threat_geode."
+      "observe_source": "Upper-bound companion to barrier_extend_held ($/1000;520134s2 = 1000 ms per proc, 5 procs = +5000 ms -> 15000 ms total; +-10% of extension = 14500..15500 ms). With 680412 known from start, uncast control reads 0; after trigger_spell 503630 at stamped t=0 (zero unstamped setup time) and five forced after_trigger_casts of 804002 at 1600 ms spacing (8000 ms), reads aura 503630 = 1 inside game_time after [14600, 14950] ms (strictly > 14500 ms, excluding 10% short extension) and 0 after +450 ms expiry_wait_ms inside game_time expired [15100, 15450] ms (strictly < 15500 ms = 10000 + 5*1100 ms, excluding 10% long extension). Reference search 2026-11-27: see threat_geode."
     },
     {
       "spell": 680419,
@@ -3414,6 +3447,7 @@
       "tolerance": 8.0,
       "wait_ms": 500,
       "expire_ms": 500,
+      "void_on_cast_failure": true,
       "observe_source": "$680949s1 = 100 (Spell.dbc 680949 Effect[0] 31 SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 99 + DieSides 1 = 100% unnormalized MH weapon damage; Mountain King weapon set dual 2028 Hammer 19.98..33.3, speed 2400 ms; rev_1789883421155102600.sql spell_proc 680964 ProcFlags 4 DONE_MELEE_AUTO_ATTACK, HitMask 3, Chance 30). With player_attack_power 7000 added to reference AP 126 (total AP 7126 -> 7126 / 14 * 2.4 = 1221.60 AP bonus), 100% MH weapon damage is 1241.58..1254.90 (mean 1248.24; non-crit via 64481 on caster), multiplied by Primalist class tuning 887019 -15% PvE damage done (AscensionClassTuning.h:40 -> 0.85x) and dummy level-60 base armor 528 (reduction 528 / (528 + 5500) = 8.7591% -> 0.912409x): 962.88..973.21 (expected 968.04 +- 8.0, excludes 50% = 484, 90% = 871, 110% = 1065, and 200% = 1936). Control swings 1 interval without Bash cast (0 damage / swings = 0); treatment learns and casts Bash 680964 (gate_cast true) and swings 1 interval under forced_roll 680964 (every landed swing procs 680949). Reference search 2026-11-27: coa-history 680964 32 casts in 10 logs, 680949 5931 SPELL_DAMAGE events in 14 logs (mean 523.0), 681377 1409 SPELL_AURA_APPLIED in 13 logs; bindmysoul snapshot shows older 50% Weapon Damage state (G-9 older reference); installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
@@ -4055,24 +4089,24 @@
       "expire_ms": 500,
       "game_time": {
         "after": [
-          9000,
-          9300
+          9050,
+          9200
         ],
         "expired": [
-          10000,
-          10400
+          10050,
+          10250
         ]
       },
       "apply_stamp": {
         "aura": 805644,
         "window": [
           9050,
-          9950
+          9700
         ],
-        "source": "805644 DurationIndex 1 = 10000 ms; held in 9050..9950 ms and gone 1000 ms later (< 10950 ms, excludes +10% 11000 ms)."
+        "source": "805644 DurationIndex 1 = 10000 ms; held in [9050, 9700] ms (> 9000 ms) and gone after game_time [10050, 10250] - [9050, 9200] <= 1200 ms later (worst-case age <= 9700 + 1200 = 10900 ms < 11000 ms, excludes +10% 11000 ms)."
       },
       "void_on_cast_failure": true,
-      "observe_source": "Upper-bound companion to duration_held ($805644d = 10000 ms). With 805643 known from start, unstruck control reads 0; after 1 dodged Strike 11976, reads aura 805644 = 1 inside [9050, 9950] ms and 0 after +1000 ms expiry_wait_ms (total age ~10450..10850 ms < 11000 ms, excluding +10% long). Reference search 2026-11-27: see duration_held."
+      "observe_source": "Upper-bound companion to duration_held ($805644d = 10000 ms). With 805643 known from start, unstruck control reads 0; after 1 dodged Strike 11976, reads aura 805644 = 1 inside apply_stamp window [9050, 9700] ms (game_time after [9050, 9200] ms) and 0 after +1000 ms expiry_wait_ms inside game_time expired [10050, 10250] ms (worst-case age <= 9700 + (10250 - 9050) = 10900 ms < 11000 ms, excluding +10% long). Reference search 2026-11-27: see duration_held."
     },
     {
       "spell": 805643,
