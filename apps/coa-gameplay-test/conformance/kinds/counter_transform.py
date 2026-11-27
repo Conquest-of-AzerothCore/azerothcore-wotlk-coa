@@ -8,7 +8,7 @@ from hits import creature_fixture, timed
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
 from tooltip import Records
 from values import (FORCE_CRIT_RATINGS, FORCED_CRIT_RATING, GCD_WAIT_MS, TARGET, Expectation, dataset, facts_of,
-                    required_aura_steps)
+                    required_aura_steps, required_target_health_steps)
 
 KIND = 'counter_transform'
 ORDER = 66
@@ -83,12 +83,23 @@ def fixture_text(records: Records, spec: CounterTransformSpec) -> str:
         facts = facts_of(records, spell)
         if facts.caster_aura_spell:
             auras.setdefault(spell, facts.caster_aura_spell)
-    if not auras:
-        return ''
-    named = ', '.join(f'{aura} before each {spell}' for spell, aura in auras.items())
-    return (f' Precondition fixtures: the CasterAuraSpell of a cast is set on the caster with set_aura before that '
-            f'cast ({named}), so the cast is not refused for its caster aura; that aura is not the subject of any '
-            f'check.')
+    text = ''
+    if auras:
+        named = ', '.join(f'{aura} before each {spell}' for spell, aura in auras.items())
+        text = (f' Precondition fixtures: the CasterAuraSpell of a cast is set on the caster with set_aura before '
+                f'that cast ({named}), so the cast is not refused for its caster aura; that aura is not the subject '
+                f'of any check.')
+    health = target_health_steps(records, spec)
+    if health:
+        text += (f' The dummy is brought to {health[0]["pct"]}% of its health before the first counted cast '
+                 f'({spec.counted_spell} TargetAuraState {facts_of(records, spec.counted_spell).target_aura_state}), '
+                 f'so the counted casts are not refused for the target\'s health; that health is not the subject '
+                 f'of any check.')
+    return text
+
+
+def target_health_steps(records: Records, spec: CounterTransformSpec) -> list[dict]:
+    return required_target_health_steps(facts_of(records, spec.counted_spell))
 
 
 def counter_transform_scenario(class_file: dict, spec: CounterTransformSpec) -> tuple[dict, list[Expectation]]:
@@ -99,7 +110,8 @@ def counter_transform_scenario(class_file: dict, spec: CounterTransformSpec) -> 
     distance = dummy_placement(records, spec.spell, spec.dummy_distance, None)
     read = {'spell': spec.replaced_spell}
     learned = dict.fromkeys((spec.counted_spell, spec.replaced_spell))
-    steps = base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
+    steps = (base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
+             + target_health_steps(records, spec))
     reads, crits = {'control': [], 'treatment': []}, []
     for arm, casts in (('control', count), ('treatment', transform_at)):
         if arm == 'treatment':
