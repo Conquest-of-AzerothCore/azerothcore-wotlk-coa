@@ -6204,16 +6204,16 @@
       "expire_ms": 500,
       "game_time": {
         "after": [
-          10100,
-          10900
+          10200,
+          10850
         ],
         "expired": [
-          11100,
-          11900
+          11150,
+          11800
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 520745 DurationIndex -> 9000 ms ($d = 9 sec) plus 2000 ms cast time -> aura present at wait_ms 10500 (~8500 ms post-cast, game_time [10100, 10900] excludes -10% = 8100 ms) and expired at 11500 ms (~9500 ms post-cast, game_time [11100, 11900] excludes +10% = 9900 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Spell.dbc 520745 DurationIndex -> 9000 ms ($d = 9 sec; +-10% = [8100, 9900]) plus 2000 ms cast time -> aura present at wait_ms 10500 (~8500 ms post-cast, game_time [10200, 10850] strictly > 10100 ms excluding -10% = 8100 ms) and expired at 11500 ms (~9500 ms post-cast, game_time [11150, 11800] strictly < 11900 ms excluding +10% = 9900 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 520745,
@@ -6250,9 +6250,9 @@
         ]
       },
       "critical": false,
-      "trials": 2,
+      "trials": 20,
       "void_on_cast_failure": true,
-      "expected_source": "Spell.dbc 532562 e2 SPELL_AURA_ADD_PCT_MODIFIER (SPELLMOD_DOT, mask [0,0,268435456] = Earthquake) bp=4+ds=1 = +5% per stack, synced from 680441 Earthshaping via SynchronizeEarthshapingHelpers (AscensionPrimalistEarthshaping.cpp:39-62, :81-83). With 92149 learned, 5 stacks of 680441 in treatment yield 1.25x Earthquake tick damage vs 0 stacks in control (G-19 +-2 pt band [1.23, 1.27] excludes 1.00 and 1.50). 2 trials stay inside 680441's 20 s duration; 520745 has ds=0 (zero roll variance). Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "expected_source": "Spell.dbc 532562 e2 SPELL_AURA_ADD_PCT_MODIFIER (SPELLMOD_DOT, mask [0,0,268435456] = Earthquake) bp=4+ds=1 = +5% per stack, synced from 680441 Earthshaping via SynchronizeEarthshapingHelpers (AscensionPrimalistEarthshaping.cpp:39-62, :81-83). With 92149 learned, 5 stacks of 680441 in treatment yield 1.25x Earthquake tick damage vs 0 stacks in control (G-19 +-2 pt band [1.23, 1.27] excludes 1.00 and 1.50). 20 trials per arm (hit_ratio re-applies set_aura 680441 5 before each trial); 520745 has ds=0 (zero roll variance). Reference search 2026-11-27: coa-history (186 indexed logs) has 16,964 SPELL_PERIODIC_DAMAGE events and 3,277 casts of 520745 Earthquake across 17 logs (plus 441 ticks of R1 520412 across 4 logs); ~/CoaServer/reference/snapshots/ (coabuildhub/spells_master_index.json, extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 560135,
@@ -6423,16 +6423,16 @@
       "expire_ms": 500,
       "game_time": {
         "after": [
-          11100,
-          11900
+          11200,
+          11850
         ],
         "expired": [
-          12300,
-          13100
+          12350,
+          13000
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 560146 DurationIndex 1 -> 10000 ms ($560146d = 10 sec). Stoneshard 681536 (2000 ms cast + ~100 ms flight) procs 560146 at ~2100 ms; aura is present at wait_ms 11500 (~9400 ms elapsed, game_time [11100, 11900] excludes -10% = 9000 ms) and expired at 12700 ms (~10600 ms elapsed, game_time [12300, 13100] excludes +10% = 11000 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Spell.dbc 560146 DurationIndex 1 -> 10000 ms ($560146d = 10 sec; +-10% = [9000, 11000]). Stoneshard 681536 (2000 ms cast + ~100 ms flight) procs 560146 at ~2100 ms; aura is present at wait_ms 11500 (~9400 ms elapsed, game_time [11200, 11850] strictly > 11100 ms excluding -10% = 9000 ms) and expired at 12700 ms (~10600 ms elapsed, game_time [12350, 13000] strictly < 13100 ms excluding +10% = 11000 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 560145,
@@ -6794,16 +6794,36 @@
       "before_expected": 0,
       "expected": 0,
       "tolerance": 0,
-      "wait_ms": 2800,
+      "wait_ms": 2900,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          2650,
-          2950
+          2820,
+          3020
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 302534 DurationIndex 27 -> 3000 ms ($302534d = 3 sec); AscensionPrimalistJourney.cpp:84-105 schedules 302590 Crag after 3000 ms from 302534 cast. At dummy_distance 3.0 yd, 681114 (speed 30 yd/s) impacts at ~100 ms; at wait_ms 2800 (~2700 ms post-impact, game_time [2650, 2950] excludes -10% = 2700 ms), 302590 has 0 hits; paired with explode_lands at wait_ms 3350 (~3250 ms post-impact -> 1 hit). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Spell.dbc 302534 DurationIndex 27 -> 3000 ms ($302534d = 3 sec; -10% = 2700 ms, +10% = 3300 ms); AscensionPrimalistJourney.cpp:84-105 schedules 302590 Crag after 3000 ms from 302534 cast. gate_timing=start, trigger_only_after=true eliminates any lingering 681114 DoT from the before phase. At dummy_distance 3.0 yd, 681114 (speed 30 yd/s) impacts at ~100 ms; ally_arm confirms 302534 JourneyGround procced (spell_cast_count 0 -> 1); at wait_ms 2900 (~2800 ms post-impact, game_time [2820, 3020] = [2720, 2920] ms post-impact strictly > 2700 ms excluding -10%), 302590 has 0 hits; paired with explode_lands at wait_ms 3280 (~3180 ms post-impact -> 1 hit). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 302534
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Positive witness: confirms 681114 hit dummy and procced 302534 JourneyGround in the after phase while 302590 Crag has not yet exploded."
+          }
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true
     },
     {
       "spell": 560510,
@@ -6827,16 +6847,24 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 3350,
+      "wait_ms": 3280,
       "expire_ms": 500,
       "game_time": {
         "after": [
           3200,
-          3500
+          3360
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Upper bracket for 302534's 3000 ms explosion delay (AscensionPrimalistJourney.cpp:84-105): at wait_ms 3350 (~3250 ms after ~100 ms impact, game_time [3200, 3500] excludes +10% = 3300 ms and sits well before tick-1 crag at ~6100 ms), 302590 lands exactly 1 hit. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Upper bracket for 302534's 3000 ms explosion delay (AscensionPrimalistJourney.cpp:84-105): phase_auras clears any lingering before-phase 681114 DoT at phase start; at wait_ms 3280 (~3180 ms after ~100 ms impact, game_time [3200, 3360] = [3100, 3260] ms post-impact strictly < 3300 ms excluding +10%, and well before tick-1 crag at ~6100 ms), 302590 lands exactly 1 hit. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          681114,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 560510,
@@ -7023,7 +7051,7 @@
       "wait_ms": 3800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 302534 e0 EffectRadiusIndex 8 = 5.0 yd ($302534a1 = 5); AscensionPrimalistJourney.cpp:62-66 sets 302590 radius to 5 yd around target's position (3.0, 0) using TARGET_UNIT_DEST_AREA_ENEMY (16, no leeway; Spell.cpp:9437-9442 adds dummy 36 combat reach 1.275 yd -> edge 6.275 yd from (3.0, 0)). Placed area1 at (8.7, 0) = 5.7 yd inside edge is hit (1); placed area2 at (9.9, 0) = 6.9 yd beyond edge is missed (0), bracketing 6.275 yd cleanly. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Spell.dbc 302534 e0 EffectRadiusIndex 8 = 5.0 yd ($302534a1 = 5); AscensionPrimalistJourney.cpp:62-66 sets 302590 radius to 5 yd around target's position (3.0, 0) using TARGET_UNIT_DEST_AREA_ENEMY (16, no leeway; Spell.cpp:9480-9484 adds dummy 36 combat reach 1.275 yd -> edge 6.275 yd from (3.0, 0)). Placed area1 at (8.7, 0) = 5.7 yd inside edge is hit (1); placed area2 at (9.9, 0) = 6.9 yd beyond edge is missed (0), bracketing 6.275 yd cleanly. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 560510,
@@ -7206,21 +7234,21 @@
       "before_expected": 0,
       "expected": 1,
       "after_expiry_expected": 0,
-      "wait_ms": 7200,
-      "expiry_wait_ms": 900,
+      "wait_ms": 7300,
+      "expiry_wait_ms": 600,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          6900,
-          7500
+          7150,
+          7450
         ],
         "expired": [
-          7800,
-          8400
+          7750,
+          8050
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 302590 DurationIndex 28 -> 5000 ms ($302590d = 5 sec). Setup 681114 at 3.0 yd impacts at ~100 ms, triggers 302534, then release_after_setup 0 unlearns 560510 at 500 ms so later ticks cannot refresh 302590. Crag explodes at ~3100 ms (2600 ms into trigger wait): at wait_ms 7200 (~4600 ms after explosion, game_time [6900, 7500] excludes -10% = 4500 ms), aura 302590 is present (1); after expiry_wait_ms 900 (~5500 ms after explosion, game_time [7800, 8400] excludes +10% = 5500 ms), expired (0). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Spell.dbc 302590 DurationIndex 28 -> 5000 ms ($302590d = 5 sec; -10% = 4500 ms, +10% = 5500 ms). Setup 681114 at 3.0 yd impacts at ~100 ms, triggers 302534, then release_after_setup 0 unlearns 560510 at 500 ms so later ticks cannot refresh 302590. Crag explodes at ~3100 ms (~2600 ms into trigger 60235 wait): at wait_ms 7300 (~4700 ms after explosion, game_time [7150, 7450] = [4550, 4850] ms post-explosion strictly > 4500 ms excluding -10%), aura 302590 is present (1); after expiry_wait_ms 600 (~5300 ms after explosion, game_time [7750, 8050] = [5150, 5450] ms post-explosion strictly < 5500 ms excluding +10%), aura 302590 is expired (0). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 680451,
@@ -8210,34 +8238,70 @@
     },
     {
       "spell": 706208,
-      "name": "Rupturer (Terrasurge admitted at 16.4 s post-cast after Lithic Lance vs refused without)",
+      "name": "Rupturer (Terrasurge admitted at 16.2 s post-cast after Lithic Lance vs refused without)",
       "kind": "metric_delta",
       "variant": "terrasurge_cd_admitted",
       "label_suffix": "terrasurge_cd_admitted",
       "quote": "Casting Lithic Lance now reduces the cooldown of Terrasurge by $/1000;681354s1 sec.",
-      "learn": [
-        681251
-      ],
       "gate_spell": 706208,
-      "trigger_spell": 574162,
+      "setup_casts": [
+        574162
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2800,
+      "trigger_spell": 681251,
       "target": "dummy",
       "cast_power": 1000,
       "disable_regeneration": true,
+      "phase_auras": [
+        [
+          2125873,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
       "after_trigger_casts": [
-        {
-          "spell": 681251,
-          "target": "dummy",
-          "delay_ms": 2800,
-          "in_before": true
-        },
         {
           "spell": 574162,
           "target": "dummy",
-          "delay_ms": 16100,
+          "delay_ms": 15900,
           "in_before": true,
           "reset_cooldown": false
         }
       ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681251
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Lithic Lance 681251 cast in both phases (cumulative 1 before, 2 after)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 574162,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms setup Terrasurge 574162 completed and hit in both phases so its 20000 ms category-159 CD started on finish."
+          }
+        ]
+      },
       "metric": "cast_failure",
       "fields": {
         "spell": 574162
@@ -8245,40 +8309,82 @@
       "before_expected": 67,
       "expected": 0,
       "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 21000,
-      "observe_source": "rev_1789904511457546500.sql:16 binds 681354 (triggered by Lithic Lance 681251 e2) to spell_ascension_rupturer_lance (AscensionPrimalistGuidance.cpp:138-161), reducing Terrasurge 574162 (2500 ms cast, 20000 ms cat-159 CD starting on finish) by -4000 ms ($/1000;681354s1 = 4 sec) when 706208 is known. Lithic Lance casts at 2800 ms; retry of 574162 at 18900 ms (16400 ms post-cast) is refused (67) without 706208 and admitted (0) with 706208; paired with terrasurge_cd_refused_early at 15400 ms (67 -> 67, excluding +-10% of 4000 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "wait_ms": 100,
+      "expire_ms": 5000,
+      "game_time": {
+        "after": [
+          15920,
+          16120
+        ]
+      },
+      "observe_source": "rev_1789904511457546500.sql:16 binds 681354 (triggered by Lithic Lance 681251 e2) to spell_ascension_rupturer_lance (AscensionPrimalistGuidance.cpp:138-161), reducing Terrasurge 574162 (2500 ms cast, 20000 ms cat-159 CD starting on finish) by -4000 ms ($/1000;681354s1 = 4 sec; -10% = 3600 ms -> 16400 ms CD, +10% = 4400 ms -> 15600 ms CD) when 706208 is known. Setup casts 574162 (setup_wait_ms 2800 -> ~300 ms post-finish), then trigger 681251 casts (verified by ally_arm); 2125873 Anger Management (pure periodic +20 Rage/s, SpellFamilyName 0) keeps Rage full for the retry. Retry of 574162 after delay_ms 15900 (~16200 ms post-finish, game_time from 681251 to read+100 ms in [15920, 16120] -> retry <= 16320 ms post-finish, strictly < 16400 ms excluding -10%) is refused (67) without 706208 and admitted (0) with 706208; paired with terrasurge_cd_refused_early at ~15800 ms post-finish (> 15600 ms, strictly excluding +10%). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 706208,
-      "name": "Rupturer (control: Terrasurge still refused at 15.4 s post-cast after Lithic Lance)",
+      "name": "Rupturer (control: Terrasurge still refused at 15.8 s post-cast after Lithic Lance)",
       "kind": "metric_delta",
       "variant": "terrasurge_cd_refused_early",
       "label_suffix": "terrasurge_cd_refused_early",
       "quote": "Casting Lithic Lance now reduces the cooldown of Terrasurge by $/1000;681354s1 sec.",
-      "learn": [
-        681251
-      ],
       "gate_spell": 706208,
-      "trigger_spell": 574162,
+      "setup_casts": [
+        574162
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 2800,
+      "trigger_spell": 681251,
       "target": "dummy",
       "cast_power": 1000,
       "disable_regeneration": true,
+      "phase_auras": [
+        [
+          2125873,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
       "after_trigger_casts": [
-        {
-          "spell": 681251,
-          "target": "dummy",
-          "delay_ms": 2800,
-          "in_before": true
-        },
         {
           "spell": 574162,
           "target": "dummy",
-          "delay_ms": 15100,
+          "delay_ms": 15500,
           "in_before": true,
           "reset_cooldown": false
         }
       ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 681251
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Positive witness: confirms Lithic Lance 681251 actually cast in both phases (prevents a silent failure from passing 67 -> 67)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 574162,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Positive witness: confirms setup Terrasurge 574162 completed and hit in both phases so its 20000 ms category-159 CD started on finish."
+          }
+        ]
+      },
       "metric": "cast_failure",
       "fields": {
         "spell": 574162
@@ -8286,9 +8392,15 @@
       "before_expected": 67,
       "expected": 67,
       "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 21000,
-      "observe_source": "Lower bracket for 706208 Terrasurge -4000 ms cooldown reduction: retry of 574162 at 17900 ms (15400 ms post-cast, 600 ms before the 16000 ms reduced cooldown expires) is still refused with SPELL_FAILED_NOT_READY (67) in both phases, ruling out a cooldown reset or >10% excess reduction. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "wait_ms": 100,
+      "expire_ms": 5000,
+      "game_time": {
+        "after": [
+          15520,
+          15720
+        ]
+      },
+      "observe_source": "Lower bracket for 706208 Terrasurge -4000 ms cooldown reduction (+10% excess reduction = 4400 ms -> 15600 ms reduced CD): setup casts 574162 (setup_wait_ms 2800 -> ~300 ms post-finish), then trigger 681251 casts (verified by ally_arm 1 -> 2, alongside 574162 setup damage 1 -> 2); 2125873 Anger Management keeps Rage full. Retry of 574162 after delay_ms 15500 (~15800 ms post-finish, game_time from 681251 to read+100 ms in [15520, 15720] -> retry >= 15720 ms post-finish, strictly > 15600 ms) is still refused with SPELL_FAILED_NOT_READY (67) in both phases, strictly excluding +10% excess reduction or a cooldown reset. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 707173,
@@ -8425,6 +8537,70 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 802335 DurationIndex 574 = 200 ms ($d = 0.2 sec), amp=200 ms, EXTRA_INITIAL_PERIOD, CasterAuraSpell=680441 (requires >=1 Earthshaping stack to cast). At 1 stack (200 ms base + 200 ms = 400 ms total), Eruption launches exactly 3 Magma Geodes (ticks at 0, 200, 400 ms; 0 ms base would give 2 and 400 ms base would give 4); paired with 5-stack (7 geodes, 1200 ms) and 10-stack (12 geodes, 2200 ms) duration brackets. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802335,
+      "name": "Eruption (1 Earthshaping stack aura-expiry bracket around 400 ms)",
+      "kind": "metric_delta",
+      "variant": "duration_1stack_aura",
+      "label_suffix": "duration_1stack_aura",
+      "quote": "for $d,",
+      "trigger_spell": 802335,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 680441
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms caster holds exactly 1 Earthshaping 680441 stack (from required_aura_steps) when Eruption runs."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 802335,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 330,
+      "expiry_wait_ms": 120,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          300,
+          385
+        ],
+        "expired": [
+          425,
+          520
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Companion aura-expiry bracket for 802335 base duration 200 ms ($d = 0.2 sec) + 1 required Earthshaping stack (+200 ms) = 400 ms total (10% of 200 ms is 20 ms, at the server tick quantization floor). Present at wait_ms 330 (game_time [300, 385]) and expired after expiry_wait_ms 120 (game_time [425, 520] < 520 ms, strictly excluding base >= 320 ms / +60%, tightening duration_1stack's discrete 3-tick upper bound of +100% while duration_1stack excludes base < 200 ms / -10%). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 802335,
@@ -8763,21 +8939,21 @@
       "before_expected": 0,
       "expected": 1,
       "after_expiry_expected": 0,
-      "wait_ms": 1120,
-      "expiry_wait_ms": 220,
+      "wait_ms": 1125,
+      "expiry_wait_ms": 125,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          1090,
-          1170
+          1105,
+          1180
         ],
         "expired": [
-          1280,
-          1400
+          1220,
+          1295
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 680450 e2 SPELLMOD_DURATION bp=199+ds=1 = +200 ms/stack ($/1000;680450S3 = 0.2 sec), synced from 680441 by SynchronizeEarthshapingHelpers (AscensionPrimalistEarthshaping.cpp:39-62, :84-86). required_aura_steps sets 1 stack of 680441, then two real setup casts of 681114 (with 92149) add +4 -> 5 stacks total (verified by ally_arm) -> duration = 200 + 5*200 = 1200 ms (present at 1120 ms [1090, 1170], expired at 1340 ms [1280, 1400], excluding +-10% of 1200 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Spell.dbc 680450 e2 SPELLMOD_DURATION bp=199+ds=1 = +200 ms/stack ($/1000;680450S3 = 0.2 sec), synced from 680441 by SynchronizeEarthshapingHelpers (AscensionPrimalistEarthshaping.cpp:39-62, :84-86). required_aura_steps sets 1 stack of 680441, then two real setup casts of 681114 (with 92149) add +4 -> 5 stacks total (verified by ally_arm) -> duration = 200 + 5*200 = 1200 ms (+-10% of +1000 ms bonus = [1100, 1300], tighter than +-10% of 1200 ms total [1080, 1320]): present at wait_ms 1125 (game_time [1105, 1180] > 1100), expired after expiry_wait_ms 125 (game_time [1220, 1295] < 1300), strictly excluding +-10% of both bonus and total duration. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 802335,
@@ -8839,21 +9015,21 @@
       "before_expected": 0,
       "expected": 1,
       "after_expiry_expected": 0,
-      "wait_ms": 2080,
-      "expiry_wait_ms": 300,
+      "wait_ms": 2100,
+      "expiry_wait_ms": 220,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          2000,
-          2160
+          2040,
+          2170
         ],
         "expired": [
-          2300,
-          2460
+          2260,
+          2390
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "10-stack Earthshaping duration bracket for 802335 Eruption (AscensionPrimalistEarthshaping.cpp:84-86): required_aura_steps sets 1 stack of 680441, then setup casts [681114 x4, 582532] add +9 -> 10 stacks (verified by ally_arm) -> duration = 200 + 10*200 = 2200 ms (present at 2080 ms [2000, 2160], expired at 2380 ms [2300, 2460], excluding +-10% of 2200 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "10-stack Earthshaping duration bracket for 802335 Eruption (AscensionPrimalistEarthshaping.cpp:84-86): required_aura_steps sets 1 stack of 680441, then setup casts [681114 x4, 582532] add +9 -> 10 stacks (verified by ally_arm) -> duration = 200 + 10*200 = 2200 ms (+-10% of +2000 ms bonus = [2000, 2400], tighter than +-10% of 2200 ms total [1980, 2420]): present at wait_ms 2100 (game_time [2040, 2170] > 2000), expired after expiry_wait_ms 220 (game_time [2260, 2390] < 2400), strictly excluding +-10% of both bonus and total duration. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 803829,
@@ -8946,7 +9122,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 803829 EffectRadiusIndex 9 = 20.0 yd ($a1 = 20); Spell.cpp:1305 adds +2.66 yd leeway and Spell.cpp:9437-9442 adds dummy 36 combat reach 1.275 yd -> 23.935 yd edge. Placed area1 at (22.8, 0) (~4.7% inside edge) is hit (1) and placed area2 at (25.0, 0) (~4.4% beyond edge) is missed (0), bracketing 23.935 yd within +-5%. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Spell.dbc 803829 EffectRadiusIndex 9 = 20.0 yd ($a1 = 20); Spell.cpp:1305 adds +2.66 yd leeway and Spell.cpp:9480-9484 adds dummy 36 combat reach 1.275 yd -> 23.935 yd edge. Placed area1 at (22.8, 0) (~4.7% inside edge) is hit (1) and placed area2 at (25.0, 0) (~4.4% beyond edge) is missed (0), bracketing 23.935 yd within +-5%. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 803829,
@@ -8970,7 +9146,7 @@
           1
         ]
       ],
-      "radius_reason": "Spell.dbc 803829 e0/e1 EffectRadiusIndex 9 (20 yd) TARGET_UNIT_CONE_ENEMY_24; rev_20261117_10_primalist_magma_fissure_knockback.sql binds spell_primalist_magma_fissure_knockback (AscensionPrimalistMagmaFissure.cpp:79-115), calling KnockbackFrom perpendicular to caster facing with MiscValue=15 horizontal / MiscValueB=5 vertical (~7.8 yd lateral hop). Dummies at 3.0, 9.67, 16.33 yd each move sideways -> distance from caster opens by +5.36, +2.75, +1.77 yd (>= 1.0 yd), while far dummy at 25.0 yd (> 23.935 yd edge) is unstruck and moves <= 0.5 yd. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "radius_reason": "Spell.dbc 803829 e0/e1 EffectRadiusIndex 9 (20 yd) TARGET_UNIT_CONE_ENEMY_24; rev_20261117_10_primalist_magma_fissure_knockback.sql binds spell_primalist_magma_fissure_knockback (AscensionPrimalistMagmaFissure.cpp:79-115), calling KnockbackFrom perpendicular to caster facing with MiscValue=15 horizontal / MiscValueB=5 vertical (~7.8 yd lateral hop). Dummies placed at 5.0, 10.0, 15.0 yd each move sideways -> distance from caster opens to 9.24, 12.67, 16.90 yd (+4.24, +2.67, +1.90 yd, >= 1.0 yd), while far dummy at 25.0 yd (> 23.935 yd edge) is unstruck and stays at 25.0 yd (<= 0.5 yd). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 803829,
@@ -9170,7 +9346,7 @@
       "expected_ratio": 1.0,
       "damage_spell": 803829,
       "shield_aura": 71586,
-      "tolerance": 0.27,
+      "tolerance": 0.26,
       "wait_ms": 1500,
       "target_auras": [
         [
@@ -9180,9 +9356,13 @@
         [
           339,
           1
+        ],
+        [
+          26977,
+          1
         ]
       ],
-      "observe_source": "AscensionPrimalistMagmaFissure.cpp:38-42 sets info->AscensionIgnoreAbsorb = true on 803829; Unit::CalcAbsorbResist skips SPELL_AURA_SCHOOL_ABSORB consumption. Shield fixture 71586 Hardened Skin (6400 all-school absorb, > 2145 max base hit) would reduce a non-piercing hit to ratio 0.0 and drain the shield; tolerance 0.27 absorbs DieSides 505 roll ratio [1716/2145=0.80, 2145/1716=1.25] while shield_after == shield_before == 6400 catches even 1 absorbed point. Target fixture 33143 prevents crits and 339 (UNIT_STATE_ROOT, checked in CanBeKnockedBack at AscensionPrimalistMagmaFissure.cpp:71) holds dummy inside the 24-deg cone between unshielded and shielded casts without affecting damage or absorb. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "AscensionPrimalistMagmaFissure.cpp:38-42 sets info->AscensionIgnoreAbsorb = true on 803829 (Fire school); Unit::CalcAbsorbResist skips SPELL_AURA_SCHOOL_ABSORB consumption. Target fixture 26977 Curse of the Elemental Lord (Spell.dbc: e0 APPLY_AURA SPELL_AURA_MOD_RESISTANCE bp=-101+ds=1 = -100 Fire resist, e1=e2=0, dur=60000 ms, SpellFamilyName=0) cancels the level-60 dummy's 60 linear Fire monster resistance (Unit.cpp:2578-2607 -> clamped 0, averageResist = 0.0, discreteResistProbability[0] = 1.0, eliminating partial resists completely). Unresisted 803829 base roll [2019.5, 2523.5] * 0.85 (Primalist tuning 887019, AscensionClassTuning.h:40) lies strictly in [1716.58, 2144.98] (integer [1716, 2144]), so shielded/unshielded lies strictly in [1716/2144=0.8004, 2144/1716=1.2494] inside [0.74, 1.26] (tolerance 0.26): 0.000000 per-run and 0.000000 per-pair false-alert probability. Shield fixture 71586 Hardened Skin (6400 all-school absorb > 2145 max hit) would drop a non-piercing hit to ratio 0.0 and drain the shield; shield_after == shield_before == 6400 catches even 1 absorbed point. Target fixtures 33143 (prevents crits) and 339 (UNIT_STATE_ROOT, AscensionPrimalistMagmaFissure.cpp:71) hold dummy inside the 24-deg cone between unshielded and shielded casts without affecting damage or absorb. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 803829,
@@ -9245,7 +9425,35 @@
       "wait_ms": 600,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Control arm for 803829's instant-cast buff 803299: without Magma Fissure, Stoneshard 681536 (2000 ms cast time) is still mid-cast at 600 ms and deals 0 hits; paired with instant_next_cast (1 hit in 600 ms) and instant_consumed_second (second cast does not land in 600 ms). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Self-contained control arm for 803829's instant-cast buff 803299: without Magma Fissure, Stoneshard 681536 (2000 ms cast time) is actively mid-cast at wait_ms 600 (game_time [500, 750], ally_arm casting 0 -> 1) with 0 hits, and then completes its cast after expiry_wait_ms 2000 (game_time [2400, 2800], spell_damage_count -> 1); paired with instant_next_cast (1 hit in 600 ms) and instant_consumed_second. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "casting",
+            "fields": {},
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Positive witness: confirms caster is actively mid-cast on 2000 ms Stoneshard 681536 at wait_ms 600."
+          }
+        ]
+      },
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 1,
+      "game_time": {
+        "after": [
+          500,
+          750
+        ],
+        "expired": [
+          2400,
+          2800
+        ]
+      }
     },
     {
       "spell": 803829,
