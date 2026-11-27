@@ -1,0 +1,655 @@
+{
+  "schema": 1,
+  "name": "Ranger Elven Enchantments raises Searing Quiver's Fire Arrows by 25% (705054, 500103, 681109)",
+  "contract": "Ranger ADR 0017 regression (fix note N30, mentor decision M-r13-2, owner rulings Q-r7-1 and Q-rg-10). Elven Enchantments 705054 reads 'Increases the damage dealt by your Searing and Poison Quivers by $s2%.' ($s2 = 25: Effect[1] aura 108 SPELLMOD_EFFECT1 on Searing Quiver 500103). SpellEffectInfo::CalcValue stores 500103's 15 x 1.25 = 18.75 as the integer 18, and HandleRangerQuiverHit passed that amount as the percent of the shot: +20% (diag-02 +19.93% and +20.04%). The Ranger code now computes the percent as a float with Unit::ApplyEffectModifiers on 500103's base 15 (18.75), and keeps the share truncation and the tuning ceil of Ranger ADR 0009 in the same order. Two level-60 Rangers with bow 3027, 10000 ranged attack power, spell penetration 823764 (no average Fire resist, asserted) and Searing Quiver set on themselves fire 10 Quick Shots 572732 each at their own dummy; the stored 500103 amount reads 15 and 18 (the engine value is unchanged). Control (no talent): Fire Arrows over Quick Shot lies in [0.147, 0.1505] (15%, as Ranger ADR 0009). Elven Enchantments learned: [0.1838, 0.1882] (18.75% = 1.25 x 15%; the integer 18 read 0.18 and fails). Run 20261127-220726 read 0.1497 and 0.1872 (1.2503 times the control).",
+  "timeout_ms": 300000,
+  "players": [
+    {
+      "id": "control",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 10000
+    },
+    {
+      "id": "enchanted",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_attack_power": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_control",
+      "owner": "control",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_enchanted",
+      "owner": "enchanted",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": -10.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 572732
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: spell penetration removes the dummy's Fire resistance",
+      "actor": "control",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Searing Quiver is the active quiver",
+      "actor": "control",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the class tuning is -20% at level 60 (control)",
+      "actor": "control",
+      "metric": "aura_amount",
+      "spell": 887009,
+      "effect": 0,
+      "equals": -20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Searing Quiver's stored amount is 15 (control)",
+      "actor": "control",
+      "metric": "aura_amount",
+      "spell": 500103,
+      "effect": 0,
+      "equals": 15
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no average Fire resist on the dummy (control)",
+      "actor": "control",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "d_control",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "control",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 572732,
+      "target": "d_control"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Quick Shot landed (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_control",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Fire Arrows per Quick Shot (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "d_control",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no critical Quick Shot (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_control",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no critical Fire Arrows (control)",
+      "actor": "control",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "d_control",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: nothing of the Fire Arrows was resisted (control)",
+      "actor": "control",
+      "metric": "spell_resist_total",
+      "spell": 681109,
+      "target": "d_control",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "control",
+      "metric": "spell_damage_total",
+      "spell": 572732,
+      "target": "d_control",
+      "save_as": "control_shots"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Elven Enchantments Fire Arrows deal 15% of the Quick Shots the Ranger dealt",
+      "actor": "control",
+      "metric": "spell_damage_total",
+      "spell": 681109,
+      "target": "d_control",
+      "ratio_to": "control_shots",
+      "min": 0.147,
+      "max": 0.1505
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanted",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "enchanted",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "learn",
+      "actor": "enchanted",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "label": "Elven Enchantments",
+      "actor": "enchanted",
+      "spell": 705054
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: spell penetration removes the dummy's Fire resistance",
+      "actor": "enchanted",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Searing Quiver is the active quiver",
+      "actor": "enchanted",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the class tuning is -20% at level 60 (enchanted)",
+      "actor": "enchanted",
+      "metric": "aura_amount",
+      "spell": 887009,
+      "effect": 0,
+      "equals": -20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Searing Quiver's stored amount is 18 (enchanted)",
+      "actor": "enchanted",
+      "metric": "aura_amount",
+      "spell": 500103,
+      "effect": 0,
+      "equals": 18
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no average Fire resist on the dummy (enchanted)",
+      "actor": "enchanted",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "d_enchanted",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "set_power",
+      "actor": "enchanted",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "enchanted",
+      "spell": 572732,
+      "target": "d_enchanted"
+    },
+    {
+      "action": "wait",
+      "ms": 1300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Quick Shot landed (enchanted)",
+      "actor": "enchanted",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_enchanted",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Fire Arrows per Quick Shot (enchanted)",
+      "actor": "enchanted",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "d_enchanted",
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no critical Quick Shot (enchanted)",
+      "actor": "enchanted",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "d_enchanted",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no critical Fire Arrows (enchanted)",
+      "actor": "enchanted",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "d_enchanted",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: nothing of the Fire Arrows was resisted (enchanted)",
+      "actor": "enchanted",
+      "metric": "spell_resist_total",
+      "spell": 681109,
+      "target": "d_enchanted",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "enchanted",
+      "metric": "spell_damage_total",
+      "spell": 572732,
+      "target": "d_enchanted",
+      "save_as": "enchanted_shots"
+    },
+    {
+      "action": "assert",
+      "label": "N30: with Elven Enchantments Fire Arrows deal 18.75% (15% x 1.25) of the Quick Shots the Ranger dealt",
+      "actor": "enchanted",
+      "metric": "spell_damage_total",
+      "spell": 681109,
+      "target": "d_enchanted",
+      "ratio_to": "enchanted_shots",
+      "min": 0.1838,
+      "max": 0.1882
+    }
+  ]
+}
