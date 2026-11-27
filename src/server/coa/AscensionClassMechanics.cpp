@@ -923,7 +923,7 @@ bool DidRangerAdvantageConsumerSucceed(Spell* spell, Player const* player)
 }
 
 int32 RangerSearingQuiverBasePoints(Player const* player, Unit const* target,
-    uint32 damage, int32 pct)
+    uint32 damage, float pct)
 {
     int32 const share = CalculatePct(damage, pct);
     SpellInfo const* fireArrows =
@@ -946,8 +946,11 @@ void HandleRangerQuiverHit(Player* player, Unit* target,
     if (AuraEffect const* searing = player->GetAuraEffect(
             SPELL_RANGER_SEARING_QUIVER, EFFECT_0); searing && damage)
     {
+        SpellInfo const* quiver = searing->GetSpellInfo();
+        float const pct = player->ApplyEffectModifiers(quiver, EFFECT_0,
+            float(quiver->Effects[EFFECT_0].CalcValue()));
         int32 fireDamage = RangerSearingQuiverBasePoints(player, target,
-            damage, searing->GetAmount());
+            damage, pct);
         player->CastCustomSpell(target, SPELL_RANGER_SEARING_QUIVER_DAMAGE,
             &fireDamage, nullptr, nullptr, true, nullptr, searing);
     }
