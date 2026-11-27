@@ -563,8 +563,18 @@
   {
     "spell": 520578,
     "clause": "Usable while stealthed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520578 cast_state control",
+      "520578 cast_state control_state",
+      "520578 cast_state allowed",
+      "520578 cast_state kept"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 51,
+    "note": "Read as 'the cast keeps stealth' (cast_state kept, ADR 1337; Adrenaline Rush carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED). The mentor rules on the reading."
   },
   {
     "spell": 520581,
@@ -683,16 +693,33 @@
   {
     "spell": 520753,
     "clause": "Usable while stealthed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520753 cast_state control",
+      "520753 cast_state control_state",
+      "520753 cast_state allowed",
+      "520753 cast_state kept"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 64,
+    "note": "Read as 'the cast keeps stealth' (cast_state kept, ADR 1337; Guise carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED). The mentor rules on the reading."
   },
   {
     "spell": 520783,
     "clause": "Killing an enemy that yields experience or honor now summons a War Falcon to aid you in combat for $807119d.",
     "labels": [
-      "520783 spell_duration 807119 #0"
+      "520783 spell_duration 807119 #0",
+      "520783 behaviour_metric_delta falcon_kill",
+      "520783 behaviour_metric_delta falcon_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-10",
+    "claim_index": 65,
+    "note": "Two entries: falcon_kill (a Quick Shot that kills the dummy summons one War Falcon; 0 in the control phase) and falcon_lasts (the summon spell 807119, cast on the caster, lives 12000 ms, read at 10.8-11.8 s present and 12.2-13.2 s gone). The lifetime is read on the direct cast of 807119, not on the proc-made summon, because the kill form cannot hold an expiry pair."
   },
   {
     "spell": 520783,
@@ -1394,8 +1421,18 @@
   {
     "spell": 561395,
     "clause": "Usable while in Elude.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "561395 cast_state control",
+      "561395 cast_state control_state",
+      "561395 cast_state allowed",
+      "561395 cast_state kept"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 135,
+    "note": "Read as 'the cast keeps Elude' (cast_state kept, ADR 1337; Falcon Scout carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED). The mentor rules on the reading."
   },
   {
     "spell": 562301,
@@ -1543,9 +1580,14 @@
     "spell": 573056,
     "clause": "Using a Horn now summons a Dragonhawk to assist you in combat for $573058d.",
     "labels": [
-      "573056 spell_duration 573058 #0"
+      "573056 spell_duration 573058 #0",
+      "573056 behaviour_metric_delta at_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 150
   },
   {
     "spell": 573057,
@@ -1613,9 +1655,15 @@
     "spell": 573060,
     "clause": "and calling 1 War Falcon to your aid for $520588d.",
     "labels": [
-      "573060 spell_duration 520588 #2"
+      "573060 spell_duration 520588 #2",
+      "573060 behaviour_metric_delta falcon_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-10",
+    "claim_index": 159,
+    "note": "The cast needs the talent and the ready aura 573338 on the caster (set as a fixture; a Horn or five Quick Shots would give it)."
   },
   {
     "spell": 573060,
@@ -1864,10 +1912,11 @@
       "681539 behaviour_metric_delta no_stack"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 181
+    "source_prove": "prove-01",
+    "claim_index": 181,
+    "promise_of": "Increases the Nature Resistance of all party and raid members by ${$m3} for $d."
   },
   {
     "spell": 704311,
@@ -2176,13 +2225,16 @@
     "clause": "Increases the tick rate of your periodic damage effects by $s1%.",
     "labels": [
       "705055 effect_value e0 #0",
-      "705055 behaviour_metric_delta tick_rate"
+      "705055 behaviour_metric_delta toxic_dart_control",
+      "705055 behaviour_metric_delta toxic_dart",
+      "705055 behaviour_metric_delta serrated_shot"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-10",
-    "claim_index": 213
+    "claim_index": 213,
+    "note": "Toxic Dart (hit_period, 3000 -> 2400 ms) and Serrated Shot (event_interval_median_ms, 3000 -> 2400 ms) carry the claim; Viper's Bite stays out (lot A question Q-A2)."
   },
   {
     "spell": 705061,
@@ -2298,9 +2350,16 @@
     "spell": 705072,
     "clause": "Increases the tick rate of Toxic Dart and Emerald Arrows by $s1%.",
     "labels": [
-      "705072 effect_value e0 #0"
+      "705072 effect_value e0 #0",
+      "705072 behaviour_metric_delta tick_period_control",
+      "705072 behaviour_metric_delta tick_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-10",
+    "claim_index": 224,
+    "note": "Toxic Dart half only: the Emerald Arrow half of the clause (804712, 806921-806925) is a held spell and is not measured. The pair reads Toxic Dart at 10 yd, 3000 ms without 705072 and 2400 ms with it (the data reading, -20% SPELLMOD_ACTIVATION_TIME)."
   },
   {
     "spell": 705074,
@@ -2396,13 +2455,15 @@
     "spell": 705094,
     "clause": "Does not stack with similar effects.",
     "labels": [
-      "705094 behaviour_metric_delta no_stack"
+      "705094 behaviour_metric_delta no_stack",
+      "705094 behaviour_group_stack_cap"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
-    "claim_index": 234
+    "source_prove": "prove-01",
+    "claim_index": 234,
+    "promise_of": "You now emanate an aura around you, increasing the Armor of party and raid members by ${$m1}."
   },
   {
     "spell": 705098,
@@ -2436,8 +2497,15 @@
   {
     "spell": 706282,
     "clause": "Critically striking with Falconstrike will now summon an additional War Falcon.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706282 behaviour_metric_delta additional_falcon"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-10",
+    "claim_index": 238,
+    "note": "force_crit melee, not ranged: Falconstrike has no SPELL_ATTR0_USES_RANGED_SLOT, a forced ranged crit rating gave no critical Falconstrike hit (prove-06 diag_crit 0), a forced melee one did (prove-07 diag_crit_melee 1 then 2)."
   },
   {
     "spell": 706284,
@@ -3166,10 +3234,18 @@
     "spell": 800358,
     "clause": "You now fire an arrow every $t1 sec at enemies within $a1 yds affected by your Hunting Shot,",
     "labels": [
-      "800358 aura_amplitude_ms #0",
-      "800358 effect_radius e0 #1"
+      "800358 effect_radius e0 #1",
+      "800358 behaviour_metric_delta arrow_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-10",
+    "claim_index": 306,
+    "reason": "the data label aura_amplitude_ms was unmodelled; the arrow period is read as a hit_period on the dummy (the Hawkeye arrows 801192)",
+    "dropped_labels": [
+      "800358 aura_amplitude_ms #0"
+    ]
   },
   {
     "spell": 800358,
@@ -3626,9 +3702,15 @@
     "spell": 803113,
     "clause": "Increases your off-hand weapon damage by $s1%.",
     "labels": [
-      "803113 effect_value e0 #0"
+      "803113 effect_value e0 #0",
+      "803113 behaviour_hit_ratio offhand_swing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 354,
+    "note": "Off-hand swing entry: swing_hand 1 with off_hand_item 2534 arms the default Daggers set although spell_weapon_sets maps 803113 to Polearm."
   },
   {
     "spell": 803113,
@@ -3651,9 +3733,18 @@
     "spell": 803115,
     "clause": "Snatch an enemy's melee weapons, disarming them for $d.",
     "labels": [
-      "803115 aura_duration_ms #0"
+      "803115 behaviour_cast_applies_aura armed",
+      "803115 behaviour_expiry armed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 357,
+    "reason": "the data label aura_duration_ms was unmodelled (the disarm 803123 never landed on the unarmed dummy entry 36); the clause is judged by the readback and expiry pair on the armed dummy entry 38 (cast_applies_aura dummy_entry, ADR 1334)",
+    "dropped_labels": [
+      "803115 aura_duration_ms #0"
+    ]
   },
   {
     "spell": 803115,
@@ -3680,9 +3771,15 @@
     "spell": 803855,
     "clause": "Increases your off-hand weapon damage by $s1%.",
     "labels": [
-      "803855 effect_value e0 #0"
+      "803855 effect_value e0 #0",
+      "803855 behaviour_hit_ratio offhand_swing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 361,
+    "note": "Off-hand swing entry: swing_hand 1 with off_hand_item 2534 arms the default Daggers set although spell_weapon_sets maps 803855 to Polearm."
   },
   {
     "spell": 803855,
