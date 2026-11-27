@@ -4226,6 +4226,132 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "705047 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2), TARGET_UNIT_CASTER. The caster live spell hit chance read around a timed self cast (Greatness 60235), before the passive is learned (control) and after a real learn: gain 5 points."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 680276,
+      "name": "Dirty Blades (70% of the auto attack damage as Nature damage)",
+      "variant": "nature_share",
+      "label_suffix": "nature_share",
+      "quote": "your melee auto attacks deal an additional $s1% of the damage dealt as Nature damage",
+      "learn": [
+        680276
+      ],
+      "gate_spell": 680276,
+      "gate_cast": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520571,
+        "target": "dummy"
+      },
+      "same_arm_ratio": {
+        "metric": "melee_damage_total",
+        "fields": {},
+        "ratio": 0.7,
+        "tolerance": 0.01,
+        "least": 100,
+        "source": "Tooltip 680276: an additional 70% of the damage dealt; Spell.dbc 680276 Effect[0] BasePoints 69 + DieSides 1 = 70"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Dirty Blades 680276 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 69 + 1 = 70 ($s1), triggers 520571 (aura_ascension_ranger_dirty_blades, AscensionRangerTalents.cpp:421-427): on a main-hand or off-hand melee auto attack hit the handler casts 520571 with base points 70% of the hit's damage (event.GetDamageInfo()->GetDamage()) at the target. The caster dual wields and auto attacks the dummy for 2 swing intervals before Dirty Blades (control: no 520571 damage) and after one real cast of 680276 (the gate_cast, the 4 s aura covers the 2 swing intervals): the 520571 damage over the main-hand plus off-hand melee damage of the same window must read 0.70. 823764 (beeg spellpen) removes the partial Nature resists of the dummy; the hit ignores caster modifiers (SPELL_ATTR3_IGNORE_CASTER_MODIFIERS, AscensionRangerTalents.cpp:560). Attack power +10000 is a precondition fixture so that the per-hit truncation of the 70% (or 77%/80%) share stays under 0.2%.",
+      "player_attack_power": 10000
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 680276,
+      "name": "Dirty Blades (maximum of 2 stacks of the healing reduction)",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking $520571u times.",
+      "learn": [
+        680276
+      ],
+      "gate_spell": 680276,
+      "gate_cast": true,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520571,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "Dirty Blades 680276 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 69 + 1 = 70 ($s1), triggers 520571 (aura_ascension_ranger_dirty_blades, AscensionRangerTalents.cpp:421-427): on a main-hand or off-hand melee auto attack hit the handler casts 520571 with base points 70% of the hit's damage (event.GetDamageInfo()->GetDamage()) at the target. 520571 has StackAmount 2 ($520571u, Spell.dbc) and applies aura 118 SPELL_AURA_MOD_HEALING_PCT to the target. The caster dual wields and auto attacks the dummy for 2 swing intervals (four hits, each casting 520571) without Dirty Blades (control: 0 stacks) and after a real cast of 680276: the stacks read 2 on the dummy, not 4."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 520571,
+      "target": "dummy",
+      "attack_swings": 2,
+      "void_on_cast_failure": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 705087,
+      "name": "Pilfering (heals for 50% of Dirty Blades damage)",
+      "variant": "heal_share",
+      "label_suffix": "heal_share",
+      "quote": "and causes its damage dealt to heal you equal to $s2% of the value.",
+      "gate_spell": 705087,
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680276,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 520880,
+        "target": "caster"
+      },
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 520571,
+          "target": "dummy"
+        },
+        "ratio": 0.5,
+        "tolerance": 0.01,
+        "least": 100,
+        "source": "Tooltip 705087: heal you equal to 50% of the value; Spell.dbc 705087 Effect[1] BasePoints 49 + 1 = 50"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Pilfering 705087 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) +10 on Dirty Blades 680276 (70 -> 80 percent); Effect[1] aura 354 BasePoints 49 + 1 = 50 ($s2) triggers 520880 (spell_ascension_ranger_dirty_blades::Heal, AscensionRangerTalents.cpp:449-466: heal = 50% of the 520571 hit's damage on the caster). With Dirty Blades set on the caster (health held at 50%, regeneration off) the 520880 heals of the caster over the 520571 damage on the dummy in the 2 swing intervals after the learn must read 0.50; before the learn no 520880 heal exists.",
+      "caster_health": [
+        5000,
+        10000
+      ]
     }
   ],
   "player_observations": [],
