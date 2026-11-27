@@ -334,7 +334,11 @@ def armed_with_sets(class_file: dict, requirement: Mapping[str, int], spell_id: 
     return with_weapon_set(class_file, name, requirement)
 
 
-def for_entry(class_file: dict, spell_id: int) -> dict:
+def for_entry(class_file: dict, spell_id: int, weapon_set: str | None = None) -> dict:
+    if weapon_set is not None:
+        if weapon_set not in class_file.get('weapon_sets', {}):
+            raise ValueError(f'{spell_id} weapon_set {weapon_set!r} is not a set of weapon_sets')
+        return with_weapon_set(class_file, weapon_set, {})
     if 'weapon_sets' not in class_file:
         return class_file
     return with_weapon_set(class_file, spec_weapon_set(class_file, spell_id), {})
