@@ -11739,6 +11739,38 @@
       "critical": false,
       "trials": 20,
       "expected_source": "92115 carries 500022 (Ranger ADR 0013): Effect[1] aura 108 SPELLMOD_DOT +30% ($500022s1 = 30) on Toxic Dart 807330 (class mask 0x8000). The ticks of Toxic Dart read at the dummy 10 yd away (RangeIndex 54) without Skirmisher (control) and with it learned: expected mean tick ratio 1.30 (stated +30%, band 2 points). Elude 801345 (form 30) and 823764 (no Nature resist) are set in both arms; each trial waits 6500 ms after the cast (2 ticks without, 3 with Skirmisher), non-critical ticks only; the dart is recast for every trial."
+    },
+    {
+      "spell": 92115,
+      "name": "Skirmisher (ranged abilities ignore 25% of a Poisoned target's armor)",
+      "kind": "metric_delta",
+      "variant": "armor_ignore",
+      "label_suffix": "armor_ignore",
+      "quote": "targets now ignores $s3% of enemy armor.",
+      "trigger_spell": 572732,
+      "gate_spell": 92115,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          586212,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 1100,
+      "metric": "armor_reduced_damage",
+      "fields": {
+        "spell": 572732,
+        "target": "dummy"
+      },
+      "before_expected": 913,
+      "expected": 933,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "observe_source": "Skirmisher 92115 Effect[2] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20002 MiscValueB 32, BasePoints 24 + 1 = 25 ($s3). Quick Shot 572732 (a ranged ability) is read with the engine's own Unit::CalcArmorReducedDamage (armor_reduced_damage, damage left of 1000 after armor) against the harness dummy, whose armor is 528 (Harvest Golem 36, creature_classlevelstats basearmor at level 11 class 1, as the Sun Cleric Vindicator 707773 armor_ignore entry reads) and the classic combat rules mitigate with ArmorConstant(60) = 5500 (Unit.cpp:2547-2554): kept = 5500 / (5500 + armor), 5500/6028 = 0.912409 -> 913 of 1000 (the before read). Ignoring 25% leaves floor(396) = 396 and 5500/5896 = 0.93283 -> 933 of 1000; 20% would read 929 and 30% 936, outside the tolerance of 1. The dummy carries Quel'dorei Poison 586212 (Dispel 4, Poison) in both phases (set_aura), so it is Poisoned before and after Skirmisher is learned."
     }
   ],
   "player_observations": [],
