@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Incendiary Shot power coefficient arms (524870)",
-  "contract": "Ranger ADR 0003 regression (Incendiary Shot 524870, first rank, level 60): the tooltip names ranged attack power x 0.27, carried by spell_bonus_data ap_bonus. Three arms, each with its own level-60 dummy 36: base (Daggers set), rap (fixture QA Test +1000 RaP 300114 by harness set_aura, Effect[0] aura 124) and ap (fixture Test Blessing of Might 619740 by harness set_aura, Effect[0] aura 99). Both fixtures carry amount 10000 (harness set_aura amount) for the stat contrast that M-r2-5 point 4 asks. Samples are non-critical, landed plus resisted (spell_damage_with_resist_total over spell_log_count) Fire direct hits read per cast. check_ranger_power_coefficients.py judges the stated-stat slope inside the G-19 band around coefficient x m (m = base probe / (1000 + coefficient x base stat), times the armor read for a Physical direct hit), its 99% half-width at most 0.8 of half the band, and the other-stat control slope interval holding 0. Before the fix both slopes were 0 (pair 20261127-162923/-163256 on rev 1c5cf3880b1b).",
+  "contract": "Ranger ADR 0003 regression (Incendiary Shot 524870, first rank, level 60): the tooltip names ranged attack power x 0.27, carried by spell_bonus_data ap_bonus. Three arms, each with its own level-60 dummy 36: base (Daggers set), rap (fixture QA Test +1000 RaP 300114 by harness set_aura, Effect[0] aura 124) and ap (fixture Test Blessing of Might 619740 by harness set_aura, Effect[0] aura 99). Both fixtures carry amount 10000 (harness set_aura amount) for the stat contrast that M-r2-5 point 4 asks. Samples are non-critical, landed plus resisted (spell_damage_with_resist_total over spell_log_count) Fire direct hits read per cast. Each arm also reads spell_absorb_total of its spell on its dummy and the checker asserts 0, so landed plus resisted is the damage before target mitigation (average resist read by spell_resist_chance, 12% at level 60; absorbs 0). check_ranger_power_coefficients.py judges the stated-stat slope inside the G-19 band around coefficient x m (m = base probe / (1000 + coefficient x base stat), times the armor read for a Physical direct hit), its 99% half-width at most 0.8 of half the band, and the other-stat control slope interval holding 0. Before the fix both slopes were 0 (pair 20261127-162923/-163256 on rev 1c5cf3880b1b).",
   "timeout_ms": 600000,
   "players": [
     {
@@ -3677,6 +3677,69 @@
       "spell": 524870,
       "target": "dummy_ap",
       "resisted": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 524870 absorb total",
+      "actor": "base",
+      "metric": "spell_absorb_total",
+      "spell": 524870,
+      "target": "dummy_base",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 524870 resist total",
+      "actor": "base",
+      "metric": "spell_resist_total",
+      "spell": 524870,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 524870 absorb total",
+      "actor": "rap",
+      "metric": "spell_absorb_total",
+      "spell": 524870,
+      "target": "dummy_rap",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 524870 resist total",
+      "actor": "rap",
+      "metric": "spell_resist_total",
+      "spell": 524870,
+      "target": "dummy_rap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 524870 absorb total",
+      "actor": "ap",
+      "metric": "spell_absorb_total",
+      "spell": 524870,
+      "target": "dummy_ap",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 524870 resist total",
+      "actor": "ap",
+      "metric": "spell_resist_total",
+      "spell": 524870,
+      "target": "dummy_ap",
+      "critical": false,
       "min": -1000000000000000,
       "max": 1000000000000000
     }

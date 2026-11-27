@@ -17,16 +17,17 @@ STAT_READS = {'ap': 'attack_power', 'rap': 'ranged_attack_power'}
 SAMPLE = re.compile(r'^(\w+) (\d+) (total|count) #(\d+)$')
 
 SPELLS = {
-    500071: {'coefficient': 0.360687, 'stat': 'rap', 'armor': False, 'minimum': 10},
-    500073: {'coefficient': 0.25, 'stat': 'rap', 'armor': False, 'minimum': 3},
-    524870: {'coefficient': 0.27, 'stat': 'rap', 'armor': False, 'minimum': 10},
-    586212: {'coefficient': 0.15, 'stat': 'rap', 'armor': False, 'minimum': 6},
-    800360: {'coefficient': 0.4785, 'stat': 'ap', 'armor': True, 'minimum': 4},
-    803851: {'coefficient': 0.080055, 'stat': 'ap', 'armor': False, 'minimum': 3},
-    804712: {'coefficient': 0.2, 'stat': 'rap', 'armor': False, 'minimum': 10},
-    806342: {'coefficient': 0.33, 'stat': 'rap', 'armor': False, 'minimum': 10},
-    806368: {'coefficient': 0.35, 'stat': 'rap', 'armor': True, 'minimum': 10},
+    500071: {'coefficient': 0.360687, 'stat': 'rap', 'armor': False, 'minimum': 10, 'resisted': True},
+    500073: {'coefficient': 0.25, 'stat': 'rap', 'armor': False, 'minimum': 3, 'resisted': False},
+    524870: {'coefficient': 0.27, 'stat': 'rap', 'armor': False, 'minimum': 10, 'resisted': True},
+    586212: {'coefficient': 0.15, 'stat': 'rap', 'armor': False, 'minimum': 6, 'resisted': True},
+    800360: {'coefficient': 0.4785, 'stat': 'ap', 'armor': True, 'minimum': 4, 'resisted': False},
+    803851: {'coefficient': 0.080055, 'stat': 'ap', 'armor': False, 'minimum': 3, 'resisted': False},
+    804712: {'coefficient': 0.2, 'stat': 'rap', 'armor': False, 'minimum': 10, 'resisted': True},
+    806342: {'coefficient': 0.33, 'stat': 'rap', 'armor': False, 'minimum': 10, 'resisted': True},
+    806368: {'coefficient': 0.35, 'stat': 'rap', 'armor': True, 'minimum': 10, 'resisted': False},
 }
+ARMS = ('base', 'rap', 'ap')
 
 
 def student_t_quantile(probability, dof):
@@ -104,7 +105,7 @@ def check(directory, spell):
     reads = load(directory)
     stated, other = config['stat'], 'ap' if config['stat'] == 'rap' else 'rap'
     sample_spell = next(int(m.group(2)) for m in map(SAMPLE.match, reads) if m)
-    arms = {arm: samples(reads, arm, sample_spell) for arm in ('base', 'rap', 'ap')}
+    arms = {arm: samples(reads, arm, sample_spell) for arm in ARMS}
     for arm, found in arms.items():
         if len(found) < config['minimum']:
             raise ValueError(f'{arm}: {len(found)} samples, fewer than {config["minimum"]}')
@@ -130,6 +131,13 @@ def check(directory, spell):
     counts = ', '.join(f'{arm} n={len(found)} mean={fmean(found):.2f}' for arm, found in arms.items())
     resist = ', '.join(f'{arm} {reads[f"{arm} resist chance"]:g}%' for arm in arms if f'{arm} resist chance' in reads)
     print(f'{spell}: {counts}; m={multiplier:.5f}' + (f'; average resist {resist}' if resist else ''))
+    if config['resisted']:
+        absorbed = {arm: reads[f'{arm} {sample_spell} absorb total'] for arm in ARMS}
+        resisted = {arm: reads[f'{arm} {sample_spell} resist total'] for arm in ARMS}
+        print('absorbed ' + ', '.join(f'{arm} {value:g}' for arm, value in absorbed.items()) + '; resisted '
+              + ', '.join(f'{arm} {value:g}' for arm, value in resisted.items()))
+        if any(absorbed.values()):
+            raise ValueError(f'{spell}: absorbed damage is outside the landed plus resisted read')
     print(f'{STAT_READS[stated]} slope {value:.5f} [{low:.5f}, {high:.5f}] against {expected:.5f} '
           f'(band {low_band:.5f}-{high_band:.5f})')
     print(f'control {STAT_READS[other]} slope {control:.5f} [{control_low:.5f}, {control_high:.5f}]')
