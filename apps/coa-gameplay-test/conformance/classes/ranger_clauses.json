@@ -362,8 +362,15 @@
   {
     "spell": 572113,
     "clause": "Usable while in Elude.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572113 behaviour_metric_delta usable_in_elude"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-03",
+    "claim_index": 28,
+    "reason": "Owner ruling Q-rg-4 positive_only, 2026-11-27: \"Usable while in Elude/stealthed\" counts as proven when the cast succeeds in Elude; Precision Shot is cast at the dummy with Elude 801345 on the caster and the refusal reason reads 0 (same cast without Elude: 0)."
   },
   {
     "spell": 500103,
@@ -1235,8 +1242,15 @@
   {
     "spell": 557325,
     "clause": "Usable while in Elude.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "557325 behaviour_metric_delta usable_in_elude"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 103,
+    "reason": "Owner ruling Q-rg-4 positive_only, 2026-11-27: \"Usable while in Elude/stealthed\" counts as proven when the cast succeeds in Elude; Outmaneuver is cast at the dummy in Elude, refusal reason 0."
   },
   {
     "spell": 557333,
@@ -1663,13 +1677,15 @@
       "570015 spell_duration 570017 #1",
       "570015 behaviour_metric_delta speed_aura",
       "570015 behaviour_cast_applies_aura duration",
-      "570015 behaviour_metric_delta elude"
+      "570015 behaviour_metric_delta elude",
+      "570015 behaviour_metric_delta net_speed"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
-    "claim_index": 140
+    "source_prove": "prove-01",
+    "claim_index": 140,
+    "reason": "Owner ruling Q-rg-16 intended, 2026-11-27: Elude's -20% applies with Woodland Adept's +25%, net run speed 1.00."
   },
   {
     "spell": 570737,
@@ -1865,8 +1881,15 @@
   {
     "spell": 573060,
     "clause": "Generates 2 Advantage",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573060 behaviour_metric_delta advantage_rank60"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 157,
+    "reason": "Owner ruling Q-rg-2 keep_one, 2026-11-27: the level 11 rank 806345 generates 2 Advantage, ranks 806437-806443 generate 1; the level 60 rank 806443 reads 1 Advantage (text of that rank: Generates 1 stack of Advantage)."
   },
   {
     "spell": 573060,
@@ -2017,8 +2040,15 @@
   {
     "spell": 680276,
     "clause": "Usable while in Elude.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680276 behaviour_metric_delta usable_in_elude"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 170,
+    "reason": "Owner ruling Q-rg-4 positive_only, 2026-11-27: \"Usable while in Elude/stealthed\" counts as proven when the cast succeeds in Elude; Dirty Blades is cast in Elude, refusal reason 0."
   },
   {
     "spell": 680294,
@@ -2737,9 +2767,15 @@
     "spell": 705087,
     "clause": "Adds $s1% to the damage dealt by Dirty Blades",
     "labels": [
-      "705087 effect_value e0 #0"
+      "705087 effect_value e0 #0",
+      "705087 behaviour_metric_delta damage_share"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 230,
+    "reason": "Owner ruling Q-rg-12 keep_points, 2026-11-27: Pilfering adds 10 points to the 70% Dirty Blades share (80%), not +10% of it (77%); the displayed text is a client text item."
   },
   {
     "spell": 705087,
@@ -2872,8 +2908,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07",
-    "claim_index": 240
+    "source_prove": "prove-03",
+    "claim_index": 240,
+    "reason": "Owner ruling Q-rg-9 whole_crit, 2026-11-27: Dastardly multiplies the whole critical hit by 1.15 on targets above 80% or below 20% health; measured +14.98% above 80%, +0.13% at 50%, +14.70% below 20%."
   },
   {
     "spell": 706748,
@@ -3885,8 +3922,15 @@
   {
     "spell": 801434,
     "clause": "Usable while stealthed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801434 behaviour_metric_delta usable_in_elude"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 328,
+    "reason": "Owner ruling Q-rg-4 positive_only, 2026-11-27: \"Usable while in Elude/stealthed\" counts as proven when the cast succeeds in Elude; Instinct is cast with Elude as the stealth state, refusal reason 0."
   },
   {
     "spell": 801435,
@@ -3912,13 +3956,22 @@
     "spell": 801435,
     "clause": "$?s705060[\r\n\r\nFor the duration, enemies take $705060s3% increased damage from Assault.][]",
     "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claim_index": 331,
+    "reason": "Owner ruling Q-rg-8 no_object, 2026-11-27: Bully 705060 has no effect in the client data (Effect[0..2] = 0, s3 = 0) and no server code cites it; the clause has no measurable object, nothing to prove."
   },
   {
     "spell": 801435,
     "clause": "Usable while in Elude.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801435 behaviour_metric_delta usable_in_elude"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 332,
+    "reason": "Owner ruling Q-rg-4 positive_only, 2026-11-27: \"Usable while in Elude/stealthed\" counts as proven when the cast succeeds in Elude; Knockout is cast at the dummy in Elude, refusal reason 0."
   },
   {
     "spell": 801438,
@@ -4633,8 +4686,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-14",
-    "claim_index": 394
+    "source_prove": "prove-03",
+    "claim_index": 394,
+    "reason": "Owner ruling Q-rg-18 intended, 2026-11-27: the Horn cooldown cut is 2 s plus 2 s per Advantage stack (4 s with the priming Horn stack, 6 s with two): horn_cut reads the 4000 ms cut and horn_cut_advantage 6000 ms."
   },
   {
     "spell": 806448,
@@ -4856,9 +4910,21 @@
     "spell": 807820,
     "clause": "and dazing them for $d.",
     "labels": [
+      "807820 behaviour_cast_applies_aura daze",
+      "807820 behaviour_expiry daze",
+      "807820 behaviour_metric_delta daze_melee",
+      "807820 behaviour_metric_delta daze_ranged",
+      "807820 behaviour_metric_delta landed_ranged"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01,prove-02",
+    "claim_index": 417,
+    "dropped_labels": [
       "807820 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "reason": "Owner ruling Q-r7-3 melee, 2026-11-27: Dazed 1604 applies in melee reach only (range-checked triggered cast, RangeIndex 2), lasts 3000 ms (mentor M-r7-4); the displayed 4 sec is a client text item. Label 807820 aura_duration_ms #0 dropped: it reads $d = 4000 ms, the duration of the hit-chance aura 807820, which no audit measured (unmeasured); the Dazed 1604 duration is measured by daze and its expiry pair (3000 ms, mentor M-r7-4)."
   },
   {
     "spell": 807820,
