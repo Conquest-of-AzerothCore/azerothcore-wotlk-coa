@@ -920,6 +920,168 @@
       ],
       "wait_ms": 3200,
       "observe_source": "The five Ranger Quivers (AscensionClassMechanics.cpp:177-181: Searing 500103, Poison 800260, Light 800261, Hunting 800262, Skirmisher's 801069) share RecoveryTime and CategoryRecoveryTime 3000 (Spell.dbc). Each Quiver of the chain is cast in turn, looping back to the first: the previous Quiver's aura must be gone and the new one present (same entry shape as Witch Hunter Tonic exclusivity 802278)."
+    },
+    {
+      "spell": 573246,
+      "name": "Deadshot (usable below 20% health)",
+      "kind": "cast_gate",
+      "variant": "health_gate",
+      "label_suffix": "health_gate",
+      "quote": "Only usable on enemies below 20% health.",
+      "dummy_distance": 10,
+      "observe_source": "573246 Spell.dbc TargetAuraState (read by values.py facts_of): refused with SPELL_FAILED_TARGET_AURASTATE (111) at the dummy's full health, allowed once the dummy is lowered under 20%. No bypass is declared for Deadshot. Dummy at 10 yd (RangeIndex 54, 5 to 30 yd, ranged slot)."
+    },
+    {
+      "spell": 503103,
+      "name": "Assault (usable below 20% health)",
+      "kind": "cast_gate",
+      "variant": "health_gate",
+      "label_suffix": "health_gate",
+      "quote": "Only usable on enemies below 20% health.",
+      "observe_source": "503103 Spell.dbc TargetAuraState (read by values.py facts_of): refused with SPELL_FAILED_TARGET_AURASTATE (111) at the dummy's full health, allowed once the dummy is lowered under 20%. No bypass is declared for Assault; melee placement."
+    },
+    {
+      "spell": 561320,
+      "name": "Heightened Senses (Adrenaline Rush speed +60%)",
+      "kind": "metric_delta",
+      "variant": "ar_speed",
+      "label_suffix": "ar_speed",
+      "quote": "Increases the movement speed granted by Adrenaline Rush by $s2%.",
+      "trigger_spell": 520578,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.4,
+      "expected": 1.6,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "observe_source": "561320 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 3, EffectBasePoints[1] 19 + 1 = +20 ($s2). Adrenaline Rush 520578 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, EffectBasePoints 39 + 1 = 40 (+40% speed for 10000 ms). Run speed rate (Unit::GetSpeedRate) after a real Adrenaline Rush cast: 1.4 before the passive is learned (control), 1.6 after, within 0.001 (excludes 1.5 and 1.7). The reference Ranger is not in Elude."
+    },
+    {
+      "spell": 800086,
+      "name": "Horn of War (a cast of the sibling is refused after it with Horn of Perseverance)",
+      "kind": "metric_delta",
+      "variant": "shared_refused_800088",
+      "label_suffix": "shared_refused_800088",
+      "quote": "All Ranger's Horn spells share a cooldown.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "setup_casts": [
+        800086
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "observe_source": "800086 and 800088 carry the same Category with CategoryRecoveryTime 60000 (Spell.dbc, read in the packet). The harness resets the cooldown of 800088, makes a real cast of 800086 at the caster (setup, after phase only), then casts 800088: the refusal reason read is 67 (SPELL_FAILED_NOT_READY, SharedDefines.h:1117) after 800086, and 0 (cast accepted) in the before phase, the control, where 800088 is cast alone. Pattern of the Solar Invocation 503651 shared_refused entry."
+    },
+    {
+      "spell": 800088,
+      "name": "Horn of Perseverance (a cast of the sibling is refused after it with Horn of War)",
+      "kind": "metric_delta",
+      "variant": "shared_refused_800086",
+      "label_suffix": "shared_refused_800086",
+      "quote": "All Ranger's Horn spells share a cooldown.",
+      "trigger_spell": 800086,
+      "target": "caster",
+      "setup_casts": [
+        800088
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800086
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "observe_source": "800088 and 800086 carry the same Category with CategoryRecoveryTime 60000 (Spell.dbc, read in the packet). The harness resets the cooldown of 800086, makes a real cast of 800088 at the caster (setup, after phase only), then casts 800086: the refusal reason read is 67 (SPELL_FAILED_NOT_READY, SharedDefines.h:1117) after 800088, and 0 (cast accepted) in the before phase, the control, where 800086 is cast alone. Pattern of the Solar Invocation 503651 shared_refused entry."
+    },
+    {
+      "spell": 806359,
+      "name": "Horn of Endurance (a cast of the sibling is refused after it with Horn of Perseverance)",
+      "kind": "metric_delta",
+      "variant": "shared_refused_800088",
+      "label_suffix": "shared_refused_800088",
+      "quote": "All Ranger's Horn spells share a cooldown.",
+      "trigger_spell": 800088,
+      "target": "caster",
+      "setup_casts": [
+        806359
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800088
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "observe_source": "806359 and 800088 carry the same Category with CategoryRecoveryTime 60000 (Spell.dbc, read in the packet). The harness resets the cooldown of 800088, makes a real cast of 806359 at the caster (setup, after phase only), then casts 800088: the refusal reason read is 67 (SPELL_FAILED_NOT_READY, SharedDefines.h:1117) after 806359, and 0 (cast accepted) in the before phase, the control, where 800088 is cast alone. Pattern of the Solar Invocation 503651 shared_refused entry."
+    },
+    {
+      "spell": 806360,
+      "name": "Horn of Alacrity (a cast of the sibling is refused after it with Horn of War)",
+      "kind": "metric_delta",
+      "variant": "shared_refused_800086",
+      "label_suffix": "shared_refused_800086",
+      "quote": "All Ranger's Horn spells share a cooldown.",
+      "trigger_spell": 800086,
+      "target": "caster",
+      "setup_casts": [
+        806360
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800086
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "observe_source": "806360 and 800086 carry the same Category with CategoryRecoveryTime 60000 (Spell.dbc, read in the packet). The harness resets the cooldown of 800086, makes a real cast of 806360 at the caster (setup, after phase only), then casts 800086: the refusal reason read is 67 (SPELL_FAILED_NOT_READY, SharedDefines.h:1117) after 806360, and 0 (cast accepted) in the before phase, the control, where 800086 is cast alone. Pattern of the Solar Invocation 503651 shared_refused entry."
+    },
+    {
+      "spell": 800261,
+      "name": "Light Quiver (a cast of the sibling is refused after it with the other Quiver 800260)",
+      "kind": "metric_delta",
+      "variant": "shared_refused_800260",
+      "label_suffix": "shared_refused_800260",
+      "quote": "Shares a cooldown with other Quivers.",
+      "trigger_spell": 800260,
+      "target": "caster",
+      "setup_casts": [
+        800261
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800260
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "observe_source": "800261 and 800260 carry the same Category with CategoryRecoveryTime 3000 (Spell.dbc, read in the packet). The harness resets the cooldown of 800260, makes a real cast of 800261 at the caster (setup, after phase only), then casts 800260: the refusal reason read is 67 (SPELL_FAILED_NOT_READY, SharedDefines.h:1117) after 800261, and 0 (cast accepted) in the before phase, the control, where 800260 is cast alone. Pattern of the Solar Invocation 503651 shared_refused entry."
     }
   ],
   "player_observations": [],
