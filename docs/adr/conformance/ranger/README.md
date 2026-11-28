@@ -36,3 +36,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0027](0027-beatdown-polearm-chance-needs-a-polearm.md) | Beatdown's polearm chance helper needs a polearm | accepted |
 | [0028](0028-area-cap-excludes-the-primary-target.md) | Incendiary Shot and Fire Arrows count their cap past the primary target | accepted |
 | [0029](0029-blackjack-saps-players-for-eight-seconds.md) | Blackjack saps players for 8 seconds | accepted |
+| [0030](0030-poison-quiver-ticks-the-displayed-points.md) | Poison Quiver ticks for its displayed points, without the per-level term | accepted |

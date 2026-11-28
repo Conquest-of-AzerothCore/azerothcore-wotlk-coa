@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "name": "Ranger Poison Quiver ticks for its displayed points at level 60 (500104)",
+  "contract": "Ranger ADR 0030 regression (owner ruling O-37, mentor decision 16, M-r24-1). Poison Quiver 800260: \"Ranged abilities fire a poisoned arrow, dealing $500104o1 Nature damage over $500104d\". 500104 Effect[0] aura 3 PERIODIC_DAMAGE, BasePoints 5, DieSides 1, EffectRealPointsPerLevel 0.636364, BaseLevel 14, Amplitude 3000, 15000 ms: the tooltip shows 5 ticks of 6 (no SkillLineAbility row, so no per-level term in the display). The Ranger contract clears the per-level term, so each tick is 6 x 0.8 (class tuning 887009 against creatures) = 4.8, truncated by SpellDamageBonusDone to 4: one Quick Shot 572732 with the quiver held deals 5 ticks totalling 20 to the level 60 dummy (before the fix: 5 x int((6 + int(46 x 0.636364)) x 0.8) = 5 x 28 = 140). Control: Toxishot 681293, another Ranger Nature poison (aura 3, BasePoints 4, DieSides 1, EffectRealPointsPerLevel 0.21, BaseLevel 25, Amplitude 2500, 15000 ms) keeps its per-level term: 6 ticks of int((5 + int(35 x 0.21)) x 0.8) = 9, 54 in all (24 without the per-level term). 823764 removes the partial Nature resists. Periodic ticks cannot crit here (no SPELL_AURA_ABILITY_PERIODIC_CRIT aura).",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 5000 },
+    { "action": "add_item", "actor": "caster", "item": 3027 },
+    { "action": "equip", "actor": "caster", "item": 3027, "slot": 17 },
+    { "action": "set_skill", "actor": "caster", "skill": 45, "value": 300, "maximum": 300 },
+    { "action": "learn", "label": "Quick Shot", "actor": "caster", "spell": 572732 },
+    { "action": "learn", "label": "Toxishot for a direct control cast", "actor": "caster", "spell": 681293 },
+    { "action": "set_aura", "label": "Remove the partial Nature resists", "actor": "caster", "spell": 823764, "stacks": 1 },
+    { "action": "assert", "label": "The class tuning aura is present", "actor": "caster", "metric": "aura", "spell": 887009, "equals": 1 },
+    { "action": "assert", "label": "No poison tick before the casts", "actor": "caster", "metric": "spell_damage_total", "spell": 500104, "target": "dummy", "equals": 0 },
+    { "action": "cast", "label": "Control: Toxishot on the dummy", "actor": "caster", "spell": 681293, "target": "dummy" },
+    { "action": "wait", "label": "Let the global cooldown end", "ms": 1600 },
+    { "action": "set_aura", "label": "Hold Poison Quiver", "actor": "caster", "spell": 800260, "stacks": 1 },
+    { "action": "set_power", "actor": "caster", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "caster", "spell": 572732 },
+    { "action": "cast", "label": "Quick Shot fires a poisoned arrow", "actor": "caster", "spell": 572732, "target": "dummy" },
+    { "action": "wait", "label": "Let both poisons run out", "ms": 16500 },
+    { "action": "assert", "label": "Toxishot was cast", "actor": "caster", "metric": "cast_failure", "spell": 681293, "equals": 0 },
+    { "action": "assert", "label": "Quick Shot was cast", "actor": "caster", "metric": "cast_failure", "spell": 572732, "equals": 0 },
+    { "action": "assert", "label": "Poison Quiver ticked five times", "actor": "caster", "metric": "spell_damage_count", "spell": 500104, "target": "dummy", "equals": 5 },
+    { "action": "assert", "label": "Poison Quiver ticks for its displayed 6 x 0.8 (O-37)", "actor": "caster", "metric": "spell_damage_total", "spell": 500104, "target": "dummy", "equals": 20 },
+    { "action": "assert", "label": "Control: Toxishot ticked six times", "actor": "caster", "metric": "spell_damage_count", "spell": 681293, "target": "dummy", "equals": 6 },
+    { "action": "assert", "label": "Control: Toxishot keeps its per-level term", "actor": "caster", "metric": "spell_damage_total", "spell": 681293, "target": "dummy", "equals": 54 },
+    { "action": "assert", "actor": "caster", "metric": "alive", "equals": 1 }
+  ]
+}
