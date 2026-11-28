@@ -14842,9 +14842,10 @@
           ]
         ]
       },
-      "trials": 160,
+      "trials": 166,
       "parts": 110,
-      "expected_source": "Flank 582530 is a melee Physical hit; a critical hit deals double damage (stock crit multiplier; the class file states no other). The natural critical chance of the reference Ranger against the dummy reads 4.32% (spell_taken_crit_chance, prove-04 flank_crit_chance), so the mean hit is 1 + 0.0432 = 1.0432 times a plain hit in the control arm and 1 + 0.0432 + 0.50 = 1.5432 times with Dirty Fighter 705044 (Effect[0] +50 critical strike chance on Flank, SPELLMOD_CRITICAL_CHANCE): ratio 1.5432 / 1.0432 = 1.4793 (+47.9%). The weapon roll, armor and the class aura 887009 cancel alike in the ratio. A chance of +45 gives 1.4472 (+44.7%) and +55 gives 1.5139 (+51.4%): the band of the bonus is max(5%, 2 points) = 2.4 points. The 2.0 crit multiplier is an assumption of this entry, not measured by it. Elude 801345 (the form fixture Flank needs, Stances 536870912) is set before every cast of both arms."
+      "expected_source": "Flank 582530 is a melee Physical hit; a critical hit deals double damage (stock crit multiplier; the class file states no other). The natural critical chance of the reference Ranger against the dummy reads 4.32% (spell_taken_crit_chance, prove-04 flank_crit_chance), so the mean hit is 1 + 0.0432 = 1.0432 times a plain hit in the control arm and 1 + 0.0432 + 0.50 = 1.5432 times with Dirty Fighter 705044 (Effect[0] +50 critical strike chance on Flank, SPELLMOD_CRITICAL_CHANCE): ratio 1.5432 / 1.0432 = 1.4793 (+47.9%). The weapon roll, armor and the class aura 887009 cancel alike in the ratio. A chance of +45 gives 1.4472 (+44.7%) and +55 gives 1.5139 (+51.4%): the band of the bonus is max(5%, 2 points) = 2.4 points. The 2.0 crit multiplier is an assumption of this entry, not measured by it. Elude 801345 (the form fixture Flank needs, Stances 536870912) is set before every cast of both arms.",
+      "min_trials": 166
     },
     {
       "spell": 800358,
@@ -15626,6 +15627,359 @@
         "source": "Wild Strike 501732 is a single-target melee strike cast at the stream own dummy by id; the 3 additional strikes of Tip of the Spear 807023 are triggered casts of 800083 on the same target, and the streams are never grouped"
       },
       "observe_source": "Tip of the Spear 807023 (ProcChance 15 = $h) has three Effect aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, each naming Tip of the Spear 807024 (Effect[0] triggers Wild Strike 800083): one proc casts 807024 three times, the 3 additional strikes. The class file gives the spell the Polearm set (spell_weapon_sets 807023). Wild Strike 501732 is cast at the dummy 3 yd away each cycle (the trial is its landed hit); the events are the casts of 807024, 3 per proc."
+    },
+    {
+      "spell": 807023,
+      "name": "Tip of the Spear (no additional strike over 60 Wild Strikes on the Daggers set)",
+      "kind": "metric_delta",
+      "variant": "no_strikes_daggers",
+      "label_suffix": "no_strikes_daggers",
+      "quote": "While you have a polearm equipped, your Wild Strike now has a $h% chance to strike 3 additional times.",
+      "weapon_set": "Daggers",
+      "trigger_spell": 501732,
+      "gate_spell": 807023,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        501732
+      ],
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800083,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 501732,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 60,
+            "tolerance": 0,
+            "source": "The 60 Wild Strikes 501732 of the treatment phase (the trigger and 59 after-trigger casts) all land at the dummy, so the zero extra strikes are not a refused or missed cast (none in the control phase)"
+          }
+        ]
+      },
+      "observe_source": "Tip of the Spear 807023 (ProcChance 15 = $h) has three Effect aura 42 PROC_TRIGGER_SPELL naming 807024 (EquippedItemClass 2, EquippedItemSubClassMask 64 polearm, Effect[0] TRIGGER_SPELL Wild Strike 800083, no aura effect, so Player::HasItemFitToSpellRequirements has no disarmed-aura exception for it). The clause states the polearm condition; this is its contrasting arm (mentor decision 23, M-r31-1): on the Daggers set (dual dagger 2534, no polearm) with 807023 learned, Wild Strike 501732 is cast at the dummy 3 yd away 60 times (4600 ms apart, so the Ranger Focus regeneration of 12 per second refills the 50 Focus cost; cooldown reset before each) and the landed hits of 800083 at the dummy read 0, with the ally_arm read that all 60 Wild Strikes landed. 823764 removes resists. An ungated 15% chance would give no extra strike in 60 landed Wild Strikes with probability 0.85^60 = 5.8e-5 (the residual of the arm). The procs of 807023 still try their 807024 casts and the server refuses them (prove-01 recorded 24 and 27 refused 807024 casts in its two runs, 3 per proc, reported as SPELL_FAILED_DONT_REPORT 27, the code a triggered cast reports, Spell::SendCastResult; the item test is Spell::CheckItems, HasItemFitToSpellRequirements): that refusal is the measured gate, so the entry does not void on cast failures and relies on the 60 landed Wild Strikes instead. The control phase casts nothing and reads 0. The polearm arm is extra_strikes_rate."
     },
     {
       "spell": 560810,
@@ -16945,11 +17299,123 @@
         ],
         "expired": [
           44000,
-          44900
+          44300
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Whipvine Arrow 806342 Effect[0] aura 26 SPELL_AURA_MOD_ROOT, DurationIndex 64 = 40000 ms ($d). Cast time 1700 ms plus 25 yd/s travel put the root at about 2.5 s, so it is held until about 42.5 s and the aura is read at 41.5 s of game time (1) and again at 44.0 s (0); nothing damages the dummy after the arrow."
+      "observe_source": "Whipvine Arrow 806342 Effect[0] aura 26 SPELL_AURA_MOD_ROOT, DurationIndex 64 = 40000 ms ($d). Cast time 1700 ms plus 25 yd/s travel: the regression ranger-whipvine-eight-seconds-versus-players measured the root landing 2734 ms after the cast at 15 yd, so at this entry's 10 yd it lands about 2.53 s after (200 ms less travel); for any landing from 2.3 to 2.75 s the read held at 41.5 to 41.9 s of game time is 38.75 to 39.6 s after it lands and the read gone at 44.0 to 44.3 s is 41.25 to 42.0 s after it lands, bracketing the 40 s end inside 38.0 to 42.0 s (M-r23-2). Held (1) then gone (0); nothing damages the dummy after the arrow."
+    },
+    {
+      "spell": 806342,
+      "kind": "metric_delta",
+      "quote": "and rooting them for $d (8 sec vs players).",
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 806342,
+        "caster": "caster"
+      },
+      "expire_ms": 500,
+      "trigger_spell": 806342,
+      "gate_spell": 806342,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "relocate_before_trigger": {
+        "dx": -15
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7000,
+      "enemy_player_race": 2,
+      "void_on_cast_failure": true,
+      "name": "Whipvine Arrow (still rooted 7.6 s after it lands: 8 s on a player)",
+      "variant": "root_player_lasts",
+      "label_suffix": "root_player_lasts",
+      "expiry_wait_ms": 3350,
+      "after_expiry_expected": 1,
+      "game_time": {
+        "after": [
+          7000,
+          7400
+        ],
+        "expired": [
+          10350,
+          10650
+        ]
+      },
+      "observe_source": "Whipvine Arrow 806342 Effect[0] aura 26 SPELL_AURA_MOD_ROOT (EffectMechanic 7, DIMINISHING_CONTROLLED_ROOT, a duration-limited group), DurationIndex 64 = 40000 ms ($d), CastingTimeIndex 90 = 1700 ms, Speed 25; the tooltip says 8 sec vs players. The target is an enemy player (race 2), the caster moved 15 yd away right before the cast (relocate_before_trigger dx -15; Whipvine's range is 5 to 30 yd, prove-01 read SPELL_FAILED_TOO_CLOSE without it); the root lands 2750 ms after the cast (regression ranger-whipvine-eight-seconds-versus-players, same geometry: 7741 ms left 3009 ms after the cast, both runs of verify 20261128-033538 and -033622). The 8 s limit is the diminishing-returns limit duration of 806342 (Ranger ADR 0035); one root per player per scenario (level 1, no diminishing factor), nothing damages the player after the arrow; the creature control is the proved root_creature entry (40 s). Present 7000 ms after the cast and still present 10350 to 10650 ms after it, that is 7.60 to 7.90 s after the root lands (the 5% band of 8000 ms is 7600 to 8400)."
+    },
+    {
+      "spell": 806342,
+      "kind": "metric_delta",
+      "quote": "and rooting them for $d (8 sec vs players).",
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 806342,
+        "caster": "caster"
+      },
+      "expire_ms": 500,
+      "trigger_spell": 806342,
+      "gate_spell": 806342,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "relocate_before_trigger": {
+        "dx": -15
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7000,
+      "enemy_player_race": 2,
+      "void_on_cast_failure": true,
+      "name": "Whipvine Arrow (gone 8.4 s after it lands: 8 s on a player)",
+      "variant": "root_player_ends",
+      "label_suffix": "root_player_ends",
+      "expiry_wait_ms": 4080,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7000,
+          7400
+        ],
+        "expired": [
+          11080,
+          11150
+        ]
+      },
+      "observe_source": "Whipvine Arrow 806342 Effect[0] aura 26 SPELL_AURA_MOD_ROOT (EffectMechanic 7, DIMINISHING_CONTROLLED_ROOT, a duration-limited group), DurationIndex 64 = 40000 ms ($d), CastingTimeIndex 90 = 1700 ms, Speed 25; the tooltip says 8 sec vs players. The target is an enemy player (race 2), the caster moved 15 yd away right before the cast (relocate_before_trigger dx -15; Whipvine's range is 5 to 30 yd, prove-01 read SPELL_FAILED_TOO_CLOSE without it); the root lands 2750 ms after the cast (regression ranger-whipvine-eight-seconds-versus-players, same geometry: 7741 ms left 3009 ms after the cast, both runs of verify 20261128-033538 and -033622). The 8 s limit is the diminishing-returns limit duration of 806342 (Ranger ADR 0035); one root per player per scenario (level 1, no diminishing factor), nothing damages the player after the arrow; the creature control is the proved root_creature entry (40 s). Present 7000 ms after the cast and gone 11080 to 11150 ms after it, that is 8.33 to 8.40 s after the root lands, so with root_player_lasts the end lies in (7.60, 8.40] s after landing, inside the band."
     },
     {
       "spell": 806342,

@@ -38,3 +38,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0029](0029-blackjack-saps-players-for-eight-seconds.md) | Blackjack saps players for 8 seconds | accepted |
 | [0031](0031-freedom-frees-ten-in-all.md) | Freedom frees ten in all: the caster and its nine nearest allies | accepted |
 | [0034](0034-corrosive-shot-doubled-against-poisoned-targets.md) | Corrosive Shot deals double damage to Poisoned targets | accepted |
+| [0035](0035-whipvine-arrow-roots-players-for-eight-seconds.md) | Whipvine Arrow roots players for 8 seconds | accepted |
