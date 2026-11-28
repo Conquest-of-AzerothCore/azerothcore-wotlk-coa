@@ -3763,6 +3763,11 @@ SpellCastResult Spell::prepare(SpellCastTargets const* targets, AuraEffect const
             {
                 exceptSpellId = m_spellInfo->Id;
             }
+            // CoA: gathering and opening keep a Venomancer's Sea Serpent Form; only combat casts end it.
+            else if (m_spellInfo->HasEffect(SPELL_EFFECT_OPEN_LOCK))
+            {
+                exceptSpellId = 803212;
+            }
 
             m_caster->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_CAST, exceptSpellId, m_spellInfo->Id == 75, m_spellInfo);
             m_caster->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_SPELL_ATTACK, exceptSpellId, m_spellInfo->Id == 75, m_spellInfo);
