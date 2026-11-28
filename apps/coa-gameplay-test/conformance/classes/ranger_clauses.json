@@ -4337,9 +4337,20 @@
     "spell": 800685,
     "clause": "Leap backwards up to $a1 yds.",
     "labels": [
-      "800685 effect_radius e0 #0"
+      "800685 effect_radius e0 #0",
+      "800685 behaviour_metric_delta backstep_leap",
+      "800685 behaviour_metric_delta backstep_backwards",
+      "800685 behaviour_metric_delta backstep_backwards_sine",
+      "800685 behaviour_metric_delta backstep_speeds",
+      "800685 behaviour_metric_delta backstep_speeds_vertical",
+      "800685 behaviour_metric_delta backstep_rooted"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c315/prove-01",
+    "claim_index": 315,
+    "note": "Mentor decision 22. Counted pair c315/prove-01 ok/ok, exit 0: knock-back packets (opcode 239) 0 before and 1 after one cast; direction cosine -1 and sine 0 (caster facing o 0, backwards); horizontal speed 18 and vertical -10 (MiscValue 180 x 0.1, BasePoints 99+1 x 0.1); rooted caster 0 and 0 (cast accepted, no packet). STATUS 4 for the displacement and the 'up to 10 yds' distance: a client-controlled player's KnockbackFrom only sends the packet (Unit.cpp:17112-17130); the position changes when the client's CMSG_MOVE_KNOCK_BACK_ACK arrives (MovementHandler.cpp:819-845) and the harness session has no client; needs the lab client (coa-client-check): cast Backstep on flat open ground, read position before and about 1.5 s after, expect a backward displacement of at most 10 yd. Observation, not a fix: packet speeds predict about 18.7 yd of flat travel, above 10 yd (derived, not measured)."
   },
   {
     "spell": 800685,
