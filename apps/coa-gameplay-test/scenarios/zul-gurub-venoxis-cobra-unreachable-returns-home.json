@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Razzashi Cobra that cannot reach its target goes back to its post",
+  "contract": [
+    "Round 12 (tester, 2026-11-27): a Razzashi Cobra (11373) of Venoxis's arena stood under players on the",
+    "stairs or wall at The Coil for the rest of the fight. Its chase path ends below the ledge, out of melee",
+    "range, and the core's 10 s unreachable timer never runs out there: with only that timer hooked no cobra",
+    "evaded within 30 s. The hero joins phase 1 on the arena's east rail (-12005, -1710, 42.6), which a cobra",
+    "cannot reach: before the fix the nearest cobra stood 10.3 yards below the hero for 40 s, in combat.",
+    "Hitting a cobra pulls the pack and Venoxis (formation 49194). A cobra that stands still out of melee",
+    "range of its target for 10 s, not rooted or stunned, now drops that target or, with no other target,",
+    "evades with NO_PATH and walks back to its post; the rail is 3.3 yards above the posts, more than the",
+    "3-yard proximity-aggro height, so it stays there. Venoxis is a boss and keeps fighting in place, so the",
+    "hero's own combat is not asserted."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 309,
+    "x": -12005.0,
+    "y": -1710.0,
+    "z": 42.6,
+    "o": 3.7,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the four arena cobras stand in view",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "equals": 4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: all four stand within 5 yards of their posts",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "min_home_distance": 5,
+      "equals": 0
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 14507
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Hit the nearest cobra from the rail",
+      "actor": "hero",
+      "entry": 11373,
+      "damage_pct": 1,
+      "radius": 60
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in the fight",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cobras leave their posts for the hero",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "min_home_distance": 5,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a cobra gives up the unreachable hero and evades",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "evade",
+      "source_entry": 11373,
+      "min": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: every cobra is back within 5 yards of its post",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "min_home_distance": 5,
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: all four cobras live",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "equals": 4
+    }
+  ]
+}
