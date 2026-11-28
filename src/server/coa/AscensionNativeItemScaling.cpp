@@ -216,7 +216,7 @@ bool IsBot(Player const* player)
 
 bool IsScalingItem(ItemTemplate const* proto)
 {
-    return proto && ItemLadder::ScalableItem(*proto) && ItemScaling::LiftableEntry(proto->ItemId) &&
+    return proto && ItemLadder::ScalableItem(*proto) && ItemScaling::NativeScalableEntry(proto->ItemId) &&
         LadderStore::Instance().Has(proto->ItemId);
 }
 
@@ -669,6 +669,11 @@ public:
 bool Active()
 {
     return enabled.load(std::memory_order_relaxed);
+}
+
+bool RebornArmorActive()
+{
+    return rebornArmor.load(std::memory_order_relaxed);
 }
 
 bool Handles(uint32 itemId)

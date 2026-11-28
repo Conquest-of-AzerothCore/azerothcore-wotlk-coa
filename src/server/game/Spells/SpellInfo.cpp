@@ -1262,10 +1262,15 @@ bool SpellInfo::ComputeIsStackableWithRanks() const
     if (SpellName[0] && std::string_view(SpellName[0]).starts_with(RunicTattoos))
         return false;
 
-    // Pyromancer Ascensions (Executus, Ragnaros) are stance-bar spells whose ranks replace each other.
+    // Pyromancer Descensions/Ascensions (Executus, Ragnaros) are stance-bar spells whose ranks replace each other.
     constexpr std::string_view Ascensions = "Ascension of ";
-    if (SpellName[0] && std::string_view(SpellName[0]).starts_with(Ascensions))
-        return false;
+    constexpr std::string_view Descensions = "Descension of ";
+    if (SpellName[0])
+    {
+        std::string_view const name(SpellName[0]);
+        if (name.starts_with(Ascensions) || name.starts_with(Descensions))
+            return false;
+    }
 
     if (IsPassive())
         return false;
@@ -1537,6 +1542,15 @@ namespace
     }
 }
 
+bool AscensionReach::IsReachModifier(SpellModifier const* mod)
+{
+    if (mod->op != SPELLMOD_RANGE || mod->type != SPELLMOD_FLAT)
+        return false;
+
+    return std::find(DamagingSpells.begin(), DamagingSpells.end(), mod->spellId) != DamagingSpells.end() ||
+        std::find(CastTimeSpells.begin(), CastTimeSpells.end(), mod->spellId) != CastTimeSpells.end();
+}
+
 bool SpellInfo::IsAffectedBySpellMods() const
 {
     return !(AttributesEx3 & SPELL_ATTR3_IGNORE_CASTER_MODIFIERS);
@@ -1577,11 +1591,24 @@ bool SpellInfo::IsAffectedBySpellMod(SpellModifier const* mod) const
     if (mod->targetSpellId && mod->targetSpellId != Id)
         return false;
 
-    // Flame Throwing has no SpellAffect.dbc row and a zero class mask, so the generic lookup below
-    // would match nothing for its range modifier; its tooltip names every damaging spell of its
-    // owner, not one spell family. Its other (undocumented) modifier effect is left alone.
-    if ((mod->spellId == 11100 || mod->spellId == 12353) && mod->op == SPELLMOD_RANGE)
-        return DealsDamage(this);
+    // Reach talents name every damaging spell of their owner, not one spell family; the cast-time ones leave instant
+    // spells alone. A channel such as Arcane Missiles deals its damage through the spell its periodic trigger casts.
+    if (AscensionReach::IsReachModifier(mod))
+    {
+        if (std::find(AscensionReach::CastTimeSpells.begin(), AscensionReach::CastTimeSpells.end(), mod->spellId) ==
+            AscensionReach::CastTimeSpells.end())
+            return DealsDamage(this);
+        if (!IsChanneled() && !(CastTimeEntry && CastTimeEntry->CastTime > 0))
+            return false;
+        if (DealsDamage(this))
+            return true;
+        for (SpellEffectInfo const& effect : GetEffects())
+            if (effect.ApplyAuraName == SPELL_AURA_PERIODIC_TRIGGER_SPELL)
+                if (SpellInfo const* triggered = sSpellMgr->GetSpellInfo(effect.TriggerSpell))
+                    if (DealsDamage(triggered))
+                        return true;
+        return false;
+    }
 
     if (SpellFamilyName == 31 && affectSpell->SpellFamilyName == 31)
     {
@@ -3188,7 +3215,7 @@ int32 SpellInfo::CalcPowerCost(Unit const* caster, SpellSchoolMask schoolMask, S
         {
             // health as power used
             case POWER_HEALTH:
-                powerCost += int32(CalculatePct(caster->GetCreateHealth(), ManaCostPercentage));
+                powerCost += int32(CalculatePct(UsesMaxHealthForCost ? caster->GetMaxHealth() : caster->GetCreateHealth(), ManaCostPercentage));
                 break;
             case POWER_MANA:
                 powerCost += int32(CalculatePct(UsesMaxManaForCost ? caster->GetMaxPower(POWER_MANA) : caster->GetCreateMana(), ManaCostPercentage));
@@ -3257,7 +3284,7 @@ int32 SpellInfo::CalcPowerCost(Unit const* caster, SpellSchoolMask schoolMask, S
     if (PowerType == POWER_MANA && caster->IsPlayer() && caster->getClass() == CLASS_CULTIST && SpellFamilyName == 31)
     {
         uint32 insanity = caster->GetAura(500706) ? caster->GetAura(500706)->GetStackAmount() : 0;
-        if (Id == 801153 && insanity >= 60)
+        if (Id == 801153 && insanity > 60)
             return 0;
         if (!IsChanneled() && (!CastTimeEntry || CastTimeEntry->CastTime == 0))
             if (AuraEffect const* talent = caster->GetAuraEffect(582307, EFFECT_0))

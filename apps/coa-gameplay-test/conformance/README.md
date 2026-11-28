@@ -80,9 +80,9 @@ Each topic lives in its own page under `docs/`, so an agent reads only the page 
 - [Scaffolding a class file](docs/scaffolding.md) — `conformance.py scaffold`, what it fills in and what it
   leaves for a human.
 - [Generate and compare](docs/generate-and-compare.md) — `generate`/`compare` CLI, a full class run, the impact
-  report, coverage comparison, behaviour sheets, the `prove` runner, the coverage audit, bucket file and aura-354
-  check (`audit`, `buckets`, `aura354`), batch samples, per-spell packets, the `cycle` runner of a merged pair
-  (ADR 0655), verdict statuses, open conformance checks.
+  report, coverage comparison, behaviour sheets, the `prove` runner, the coverage audit, bucket file, aura-354
+  check and extra-spells audit (`audit`, `buckets`, `aura354`, `audit-extra`), batch samples, per-spell packets, the
+  `cycle` runner of a merged pair (ADR 0655), verdict statuses, open conformance checks.
 - [Server-fix brief](docs/fix-brief.md) — the method rule for server fixes and the brief template round workflows
   copy into each fix item.
 - [Clause ledger and clause coverage](docs/clause-ledger.md) — `classes/<name>_clauses.json` format,
@@ -107,7 +107,7 @@ tool test (ADR 0580). Only the tests named `test_cross_class_guard_*` read every
 Necromancer fixtures (`necromancer.json`, `necromancer_clauses.json`) were frozen after the ADR citation rewrite
 (ADR 0583).
 
-The finished classes (Templar, Necromancer) keep the SHA-256 of every generated file in `snapshots/<class>.json`
+The finished classes (Witch Doctor, Felsworn, Witch Hunter, Templar, Necromancer, Cultist, Sun Cleric) keep the SHA-256 of every generated file in `snapshots/<class>.json`
 (ADR 0590). The `conformance` suite runs `snapshots.py check --class N` for each: it regenerates the class and names
 the files that differ. It needs the DBC set, so GitHub CI skips it and the local source stage is the guard; run it
 before every PR. When a difference is intended, `python -B snapshots.py write --class N` and commit the digest file
