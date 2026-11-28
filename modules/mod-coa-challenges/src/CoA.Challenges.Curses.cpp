@@ -14,6 +14,9 @@ namespace CoAChallenges
         constexpr uint32 CURSED_CHALLENGE = 617;
         constexpr uint32 CURSED_PRESTIGE_CHALLENGE = 618;
         constexpr uint32 REFLECTION_DAMAGE_SPELL = 901856;
+        constexpr uint32 DEHYDRATION_BURN = 901873;
+        constexpr uint32 MAGIC_NULLIFICATION_DISPEL = 901863;
+        constexpr int32 RAGE_TENTHS = 10;
         constexpr uint32 WHISPERS_PICK = 901869;
         constexpr uint32 WHISPERS_VISION = 901860;
         constexpr uint32 SICKNESS_PICK = 901812;
@@ -557,8 +560,21 @@ namespace CoAChallenges
 
     void CursesLoadSpellInfo(SpellInfo* spellInfo)
     {
-        if (spellInfo && IsCurseFamilySpell(spellInfo->Id))
-            spellInfo->AscensionInheritsResolvedAmount = true;
+        if (!spellInfo || !IsCurseFamilySpell(spellInfo->Id))
+            return;
+        spellInfo->AscensionInheritsResolvedAmount = true;
+        if (spellInfo->Id == MAGIC_NULLIFICATION_DISPEL)
+            spellInfo->AscensionDispelsFriendlyBuffs = true;
+        if (spellInfo->Id != DEHYDRATION_BURN)
+            return;
+        spellInfo->AscensionBurnsMaxManaPct = true;
+        for (SpellEffectInfo& effect : spellInfo->Effects)
+        {
+            if (effect.Effect != SPELL_EFFECT_POWER_BURN || effect.MiscValue != POWER_RAGE)
+                continue;
+            effect.BasePoints = (effect.BasePoints + effect.DieSides) * RAGE_TENTHS;
+            effect.DieSides = 0;
+        }
     }
 
     bool CursesPlayerAbsent(Player const* player)
