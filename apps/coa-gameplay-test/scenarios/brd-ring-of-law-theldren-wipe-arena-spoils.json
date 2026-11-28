@@ -1,0 +1,608 @@
+{
+  "schema": 1,
+  "name": "Blackrock Depths: the Theldren Ring of Law gives the Arena Spoils when the player in the arena is dead",
+  "contract": "The Theldren version of the Ring of Law (a Banner of Provocation in the arena) ends 5 seconds after the last member of Theldren's team dies: High Justice Grimstone spawns the Arena Spoils (181074) at the arena and gives every player in the instance the Theldren Kill Credit (16166) for The Challenge (9015). He spawned the chest through the nearest living player within 100 yards without checking that one exists, so a group that was dead or away at that moment crashed the worldserver in WorldObject::SummonGameObject. Without such a player the map now spawns the chest itself, unowned, with the same position and timer. Here the only player dies in the arena right after the last kill.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 230,
+      "x": 596.43,
+      "y": -188.5,
+      "z": -50.0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 9018,
+      "as": "gerstahn",
+      "distance": 10
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 9018,
+      "kill": true,
+      "radius": 30
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 9025,
+      "as": "roccor",
+      "distance": 10
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 9025,
+      "kill": true,
+      "radius": 30
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 9015,
+      "complete": false
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "p",
+      "entry": 181058,
+      "distance": 2,
+      "duration_s": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "monster_chat_count",
+      "save_as": "yells"
+    },
+    {
+      "action": "area_trigger",
+      "actor": "p",
+      "id": 1526
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Ring of Law starts (High Justice Grimstone appears)",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 10096,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Grimstone reaches his second stop and gives his third yell",
+      "actor": "p",
+      "metric": "monster_chat_count",
+      "relative_to": "yells",
+      "min": 3,
+      "within_ms": 120000
+    },
+    {
+      "action": "wait",
+      "label": "the first wave enters 10 s after that yell and the second 15 s later",
+      "ms": 27000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no other monster chat came in, so the wait started at Grimstone's third yell",
+      "actor": "p",
+      "metric": "monster_chat_count",
+      "relative_to": "yells",
+      "equals": 3
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 8925,
+      "as": "beast_8925",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8925,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 8926,
+      "as": "beast_8926",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8926,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 8927,
+      "as": "beast_8927",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8927,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 8928,
+      "as": "beast_8928",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8928,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 8932,
+      "as": "beast_8932",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8932,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 8933,
+      "as": "beast_8933",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 8933,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no arena beast of entry 8925 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 8925,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no arena beast of entry 8926 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 8926,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no arena beast of entry 8927 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 8927,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no arena beast of entry 8928 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 8928,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no arena beast of entry 8932 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 8932,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no arena beast of entry 8933 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 8933,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Banner of Provocation brings Theldren instead of an arena boss",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16059,
+      "min": 1,
+      "within_ms": 120000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Arena Spoils before Theldren's team falls",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: The Challenge is not credited before Theldren's team falls",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 9015,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 16059,
+      "as": "team_16059",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 16059,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 16053,
+      "as": "team_16053",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 16053,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 16055,
+      "as": "team_16055",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 16055,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 16050,
+      "as": "team_16050",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 16050,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 16051,
+      "as": "team_16051",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 16051,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 16049,
+      "as": "team_16049",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 16049,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 16052,
+      "as": "team_16052",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 16052,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 16054,
+      "as": "team_16054",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 16054,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 16058,
+      "as": "team_16058",
+      "distance": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 16058,
+      "kill": true,
+      "all": true,
+      "radius": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no member of Theldren's team of entry 16059 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16059,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no member of Theldren's team of entry 16053 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16053,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no member of Theldren's team of entry 16055 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16055,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no member of Theldren's team of entry 16050 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16050,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no member of Theldren's team of entry 16051 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16051,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no member of Theldren's team of entry 16049 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16049,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no member of Theldren's team of entry 16052 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16052,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no member of Theldren's team of entry 16054 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16054,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no member of Theldren's team of entry 16058 is left alive",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 16058,
+      "equals": 0
+    },
+    {
+      "action": "die",
+      "actor": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player in the arena is dead",
+      "actor": "p",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Arena Spoils right after the last kill",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Grimstone spawns the chest 5 s after the last member of Theldren's team dies",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: still no Arena Spoils 4 s after the last kill",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with no living player near Grimstone the Arena Spoils still appear about 5 s after the last kill and the worldserver keeps running",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the Arena Spoils are spawned: the player's client is sent them",
+      "actor": "p",
+      "metric": "nearby_gameobject_at_client",
+      "entry": 181074,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "the Theldren Kill Credit for The Challenge reaches p",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 9015,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "the Arena Spoils are still there 10 s later",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Arena Spoils are still spawned 10 s later",
+      "actor": "p",
+      "metric": "nearby_gameobject_at_client",
+      "entry": 181074,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "p is still in Blackrock Depths",
+      "actor": "p",
+      "metric": "map_id",
+      "equals": 230
+    }
+  ]
+}
