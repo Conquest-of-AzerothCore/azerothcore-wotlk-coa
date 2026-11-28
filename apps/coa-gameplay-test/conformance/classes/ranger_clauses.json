@@ -5232,10 +5232,20 @@
     "spell": 806359,
     "clause": "and raid members a $560809h% chance when they cast a spell or ability to heal themselves for ${$560808m1+$560808ppl1+$AP*0.1295}.",
     "labels": [
+      "806359 proc_rate",
+      "806359 behaviour_metric_delta heal_ap",
+      "806359 behaviour_metric_delta heal_ap_high"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/owner11/prove-01",
+    "claim_index": 385,
+    "reason": "The chance token $560809h (#1) is unmodelled in the value scenario and points to 806359 proc_rate: Quick Shot trials with 560809 held, spaced beyond the 2000 ms cooldown, 6418/20988 (0.3058) and 6250/20988 (0.2978), Wilson 0.9995 intervals inside the 28-32% band, residual_target 0.001 per pair, min_detectable 5. The 60808 amount token is a CalcValue read (2 + 0 per level); the attack power term 0.1295 comes from spell_bonus_data when the heal lands, so the value label read 2 against 39.6845 (incorrect test, mentor M-r24-1); the amount is measured on an applied heal of 560808 at two attack powers (heal_ap 39 at 291, heal_ap_high 169 at 1291), both runs.",
+    "dropped_labels": [
       "806359 effect_value #1",
       "806359 effect_value 560808e0 #2"
-    ],
-    "kind": "claim"
+    ]
   },
   {
     "spell": 806359,
