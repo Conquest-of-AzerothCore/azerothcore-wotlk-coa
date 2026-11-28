@@ -17,6 +17,7 @@
 #define COA_ZG_COMMON_H
 
 #include "Creature.h"
+#include "CreatureAI.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -27,6 +28,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <list>
 #include <vector>
 
 namespace coa_zg
@@ -135,6 +137,32 @@ namespace coa_zg
                 best = p;
         }
         return best;
+    }
+
+    // Jeklik's wipe respawn, which the round-12 tester called right for every boss.
+    constexpr Seconds ENCOUNTER_RESPAWN = 5s;
+
+    // The boss's pack, living or dead, at the pull.
+    inline GuidVector Companions(Creature* boss, uint32 entry, float range)
+    {
+        std::list<Creature*> found;
+        boss->GetCreatureListWithEntryInGrid(found, entry, range);
+        GuidVector guids;
+        for (Creature* creature : found)
+            guids.push_back(creature->GetGUID());
+        return guids;
+    }
+
+    // A wipe despawns the boss, its summons and its pack, and brings them back
+    // together after ENCOUNTER_RESPAWN. A boss that only lost its path stays.
+    inline void ResetEncounter(Creature* boss, CreatureAI::EvadeReason why, GuidVector const& companions)
+    {
+        if (why == CreatureAI::EVADE_REASON_NO_PATH)
+            return;
+        for (ObjectGuid const& guid : companions)
+            if (Creature* companion = ObjectAccessor::GetCreature(*boss, guid))
+                companion->DespawnOrUnsummon(0ms, ENCOUNTER_RESPAWN);
+        boss->DespawnOnEvade(ENCOUNTER_RESPAWN);
     }
 
     // A Loa Avatar, the loa a High Priest (and later Hakkar) feeds on.
