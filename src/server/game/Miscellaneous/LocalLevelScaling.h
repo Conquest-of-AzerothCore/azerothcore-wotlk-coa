@@ -40,13 +40,9 @@ inline std::atomic<CreatureViewDamageResolver> CreatureViewDamageOwner{nullptr};
 
 using PoolConversionObserver = void (*)(Unit const* attacker, Unit const* victim, std::uint32_t shown,
     std::uint32_t pool);
-inline std::atomic<PoolConversionObserver> PoolConversionOwner{nullptr};
-
-inline void NotePoolConversion(Unit const* attacker, Unit const* victim, std::uint32_t shown, std::uint32_t pool)
-{
-    if (PoolConversionObserver const owner = PoolConversionOwner.load(std::memory_order_relaxed))
-        owner(attacker, victim, shown, pool);
-}
+AC_GAME_API void SetPoolConversionObserver(PoolConversionObserver observer);
+AC_GAME_API void NotePoolConversion(Unit const* attacker, Unit const* victim, std::uint32_t shown,
+    std::uint32_t pool);
 AC_GAME_API uint32 PersonalDamageHealthFor(Unit const* source, Unit const* target);
 
 inline std::atomic<bool> QuestEnabled{false};

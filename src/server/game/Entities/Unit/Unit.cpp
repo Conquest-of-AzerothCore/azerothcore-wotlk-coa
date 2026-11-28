@@ -200,6 +200,20 @@ float LocalLevelScaling::PoolThreatFor(Unit const* source, Unit const* threatOwn
     return factor > 0.0 ? float(double(threat) * factor) : threat;
 }
 
+static std::atomic<LocalLevelScaling::PoolConversionObserver> PoolConversionOwner{nullptr};
+
+void LocalLevelScaling::SetPoolConversionObserver(PoolConversionObserver observer)
+{
+    PoolConversionOwner.store(observer, std::memory_order_relaxed);
+}
+
+void LocalLevelScaling::NotePoolConversion(Unit const* attacker, Unit const* victim, std::uint32_t shown,
+    std::uint32_t pool)
+{
+    if (PoolConversionObserver const owner = PoolConversionOwner.load(std::memory_order_relaxed))
+        owner(attacker, victim, shown, pool);
+}
+
 uint32 LocalLevelScaling::ShownHealthFor(Unit const* attacker, Unit const* victim)
 {
     uint32 const health = victim ? victim->GetHealth() : 0;
