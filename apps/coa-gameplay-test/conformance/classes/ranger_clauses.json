@@ -333,9 +333,15 @@
     "spell": 575836,
     "clause": "Duration increased by $/1000;804329s2 sec per stack of Advantage.",
     "labels": [
-      "575836 effect_value 804329e1 #3"
+      "575836 effect_value 804329e1 #3",
+      "575836 behaviour_metric_delta stack_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s6b/prove-01",
+    "claim_index": 23,
+    "note": "stack_duration reads 7494-7497 ms left at one Advantage stack and 23491-23494 ms at five (500 ms after the cast): 4000 ms per stack, base 4000 ms."
   },
   {
     "spell": 572732,
@@ -415,16 +421,18 @@
     "spell": 500103,
     "clause": "and up to $681109i nearby enemies.",
     "labels": [
-      "500103 effect_value #1",
       "500103 behaviour_metric_delta fire_arrows_four",
       "500103 behaviour_metric_delta fire_arrows_three"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "owner10/prove-01",
+    "source_prove": "s6b/prove-01",
     "claim_index": 30,
-    "note": "Fire Arrows strike the target and up to 3 nearby enemies. With spell_ascension_ranger_area_extra_targets bound to 681109 (rev_20261128_01, Ranger ADR 0028) the explicit target is removed from the area candidates before the cap: fire_arrows_four reads 4 of 7 enemies and the control fire_arrows_three 3 of 3, in both runs. Regression ranger-area-extra-targets-twelve-enemies: 20 Quick Shots, 4 of 12 every shot, twice. Before the fix (inv12) 4 x 9 and 3 x 3 of 12 shots with 7 enemies; the s5b reading 3 was one outcome of the draw."
+    "reason": "The $681109i count token has no no-combat readback (unmodelled: count token without a no-combat metric); the target plus up to 3 nearby enemies are counted as applied Fire Arrows hits (fire_arrows_four 4 of 7 enemies, control fire_arrows_three 3 of 3).",
+    "dropped_labels": [
+      "500103 effect_value #1"
+    ]
   },
   {
     "spell": 500103,
@@ -594,16 +602,20 @@
     "spell": 520568,
     "clause": "Knock an enemy over the head, sapping them for $520568d (8 sec vs players).",
     "labels": [
-      "520568 aura_duration_ms #0",
       "520568 behaviour_metric_delta player_lasts",
-      "520568 behaviour_metric_delta player_ends"
+      "520568 behaviour_metric_delta player_ends",
+      "520568 behaviour_cast_applies_aura sap_duration",
+      "520568 behaviour_expiry sap_duration"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "owner10/prove-01",
+    "source_prove": "s6b/prove-01",
     "claim_index": 44,
-    "note": "Blackjack saps a player for 8 s. With the 520568 branch in GetDiminishingReturnsLimitDuration (Ranger ADR 0029): player_lasts reads the sap present 7.6 s after the cast and player_ends reads it gone at 8.4 s, in both runs; sap_duration keeps 40000 ms on Kobold Vermin 6. Regression ranger-blackjack-eight-seconds-versus-players: 7791 ms left at 0.2 s on the player, 39794 ms on the creature, twice. Before the fix (inv12) 9791 ms left at 0.2 s, gone at 10.4 s."
+    "reason": "Unmeasured readback: the value scenario casts without Elude and fails SPELL_FAILED_ONLY_SHAPESHIFT (94) (Stances 536870912, form 30). $520568d = 40000 ms is measured on Kobold Vermin 6 by the sap_duration cast_applies_aura and expiry pair (Elude 801345 set as the precondition fixture); the 8 s against players by player_lasts and player_ends.",
+    "dropped_labels": [
+      "520568 aura_duration_ms #0"
+    ]
   },
   {
     "spell": 520568,
@@ -1421,7 +1433,6 @@
     "spell": 557333,
     "clause": "Appear behind your target from the shadows, stunning them for $d.",
     "labels": [
-      "557333 aura_duration_ms #0",
       "557333 behaviour_cast_applies_aura stun_duration",
       "557333 behaviour_expiry stun_duration",
       "557333 behaviour_metric_delta appear_behind"
@@ -1429,8 +1440,12 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-12",
-    "claim_index": 104
+    "source_prove": "s6b/prove-01",
+    "claim_index": 104,
+    "reason": "Unmeasured readback: the value scenario casts without Elude and fails SPELL_FAILED_ONLY_SHAPESHIFT (94) (Stances 536870912, form 30). $d = 4000 ms is measured by the stun_duration cast_applies_aura and expiry pair with Elude 801345 set as the precondition fixture.",
+    "dropped_labels": [
+      "557333 aura_duration_ms #0"
+    ]
   },
   {
     "spell": 560339,
@@ -1968,9 +1983,18 @@
     "labels": [
       "572178 effect_value e0 #0",
       "572178 aura_amount e0 #0",
+      "572178 behaviour_metric_delta stack_scaling"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s6b/prove-01",
+    "claim_index": 142,
+    "reason": "Incorrect test: the value scenario casts with the one Advantage stack the spell needs (CasterAuraSpell 804329, values.py required_aura_steps) and Advantage Hidden 801700 adds 5000 ms per stack, so it reads 10000 ms (9988) against the bare $d of 5000 ms. $d is measured by stack_scaling: 10000 ms at one stack and 30000 ms at five give a 5000 ms base and 5000 ms per stack.",
+    "dropped_labels": [
       "572178 aura_duration_ms #1"
     ],
-    "kind": "claim"
+    "note": "stack_scaling reads 29490-29494 ms left at five Advantage stacks (500 ms after the cast) against 29500; the automatic one-stack fixture reads 9500 within 500. Base 5000 ms ($d) plus 5000 ms per stack (Advantage Hidden 801700 Effect[2])."
   },
   {
     "spell": 572178,
@@ -2275,9 +2299,18 @@
     "spell": 680276,
     "clause": "For $d,",
     "labels": [
+      "680276 behaviour_metric_delta stack_scaling"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s6b/prove-01",
+    "claim_index": 165,
+    "reason": "Incorrect test: the value scenario casts with the one Advantage stack the spell needs (CasterAuraSpell 804329) and 804329 adds 4000 ms per stack, so it reads 8000 ms (7991) against the bare $d of 4000 ms. $d is measured by stack_scaling: 8000 ms at one stack and 24000 ms at five give a 4000 ms base and 4000 ms per stack.",
+    "dropped_labels": [
       "680276 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "note": "stack_scaling reads 23494 ms left at five Advantage stacks and 7500 within 500 at one: base 4000 ms ($d) plus 4000 ms per stack."
   },
   {
     "spell": 680276,
@@ -2845,8 +2878,16 @@
   {
     "spell": 705054,
     "clause": "In addition, dealing damage with Searing or Poison Quiver now grants a stack of Elven Enchantments.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705054 behaviour_metric_delta searing_stack",
+      "705054 behaviour_metric_delta poison_stack"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s6b/prove-02",
+    "claim_index": 209,
+    "note": "searing_stack (Fire Arrows hit) and poison_stack (first Poison Quiver tick, read 4500 ms after the shot) each give 1 stack of 560698, 0 before the learn, in both runs of prove-02; searing_stack was also ok in both runs of prove-01. prove-01's poison_stack read 5 = 4 ticks of the before-phase poison after the learn + 1: every poison tick grants a stack."
   },
   {
     "spell": 705054,
@@ -4729,9 +4770,16 @@
     "spell": 803104,
     "clause": "Unleash 4 quick strikes over $d to an enemy,",
     "labels": [
-      "803104 aura_duration_ms #0"
+      "803104 aura_duration_ms #0",
+      "803104 behaviour_metric_delta four_strikes",
+      "803104 behaviour_metric_delta strike_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s6b/prove-01",
+    "claim_index": 346,
+    "note": "four_strikes counts 4 casts of 803105 per Viper's Bite; strike_period polls the strikes 249 / 252.7 ms apart, the first near 250 ms and the last near 1000 ms (owner ruling Q-rg-6 viper_no keeps 250 ms)."
   },
   {
     "spell": 803104,
@@ -5006,15 +5054,20 @@
     "spell": 806924,
     "clause": "Creates an enchanted flare on the ground, causing nearby enemies to take ${$801935m1*$<scalingbp>+$RAP*0.2} Nature damage every $801935t1 sec,",
     "labels": [
-      "806924 effect_value 801935e0 #1",
-      "806924 aura_amplitude_ms #2",
-      "806924 behaviour_hit_ratio flare_tick_rap"
+      "806924 behaviour_hit_ratio flare_tick_rap",
+      "806924 behaviour_metric_delta flare_period"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08",
-    "claim_index": 368
+    "source_prove": "s6b/prove-01",
+    "claim_index": 368,
+    "reason": "Not measured / unmodelled readbacks of the flare's base points and amplitude: the base is inside the flare_tick_rap ratio (expected 1.743 from 221.185 + 0.2 x RAP, read 1.7422; the mentor's link of claim 117), and the 2 s amplitude is measured as the game-time median interval of the flare ticks (flare_period).",
+    "dropped_labels": [
+      "806924 effect_value 801935e0 #1",
+      "806924 aura_amplitude_ms #2"
+    ],
+    "note": "flare_period: median interval of the flare ticks 2001 / 2002 ms against 2000 ($801935t1); flare_tick_rap 1.7422 against 1.743 ties the base to the RAP term."
   },
   {
     "spell": 806924,
