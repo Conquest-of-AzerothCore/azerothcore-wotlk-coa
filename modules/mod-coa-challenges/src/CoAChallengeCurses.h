@@ -417,7 +417,7 @@ namespace CoACurses
 
     inline uint32_t ShownDamage(uint32_t noted, uint32_t finalPool, double poolPerShown, uint32_t shownHealth)
     {
-        if (!finalPool || poolPerShown <= 0.0)
+        if (!noted || poolPerShown <= 0.0)
             return 0;
         double const expectedPool = double(noted) * poolPerShown;
         bool const notedIsShown = noted != finalPool

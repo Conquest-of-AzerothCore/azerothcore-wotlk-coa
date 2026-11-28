@@ -614,7 +614,7 @@ namespace CoAChallenges
     void CursesOnDamageApplied(Unit* attacker, Unit* victim, uint32 damage)
     {
         CoACurses::HitNote const hit = t_hitNotes.Pop();
-        if (!hit.share || hit.attacker != attacker || hit.victim != victim || !damage)
+        if (!hit.share || hit.attacker != attacker || hit.victim != victim)
             return;
         Player* player = attacker->ToPlayer();
         if (Player const* target = victim->ToPlayer(); target && target->GetCommandStatus(CHEAT_GOD))

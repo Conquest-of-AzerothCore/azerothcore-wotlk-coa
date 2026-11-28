@@ -584,3 +584,9 @@ TEST(CoACurses, Reflection_ScaledCreatureFallsBackToThePoolHit)
     EXPECT_EQ(ShownDamage(2, 2, 0.5, 1000), 4u);
     EXPECT_EQ(ShownDamage(100, 0, 0.5, 1000), 0u);
 }
+
+TEST(CoACurses, Reflection_ScaledHitRoundedToNothingStillCounts)
+{
+    EXPECT_EQ(ShownDamage(80, 0, 2.0 / 241.0, 2432), 80u);
+    EXPECT_EQ(ShownDamage(0, 0, 2.0 / 241.0, 2432), 0u);
+}

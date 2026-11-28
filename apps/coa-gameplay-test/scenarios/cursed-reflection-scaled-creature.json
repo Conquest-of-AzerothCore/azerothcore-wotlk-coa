@@ -6,7 +6,8 @@
     "with Medium Reflection 901853 and open-world scaling on fights a level-1 fixture it is shown at its own band.",
     "The scaling converts each hit into the creature's smaller real pool before the damage hooks, so the real",
     "health falls by less than half the shown damage (control). Reflection still deals 50% of the damage the",
-    "player was shown back as 901856, not 50% of the converted pool damage."
+    "player was shown back as 901856, not 50% of the converted pool damage, including swings whose",
+    "conversion rounds down to no real damage (at this level gap a swing is worth under 1 real health)."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -38,7 +39,12 @@
     }
   ],
   "steps": [
-    { "action": "start_challenge", "actor": "hero", "challenge": 617, "level": 1 },
+    {
+      "action": "start_challenge",
+      "actor": "hero",
+      "challenge": 617,
+      "level": 1
+    },
     {
       "action": "assert",
       "actor": "hero",
@@ -47,11 +53,30 @@
       "within_ms": 3000,
       "label": "the Cursed! trial activates"
     },
-    { "action": "set_level", "actor": "hero", "value": 79 },
-    { "action": "wait", "ms": 500 },
-    { "action": "console", "command": "coa cursed presence Harnessa present" },
-    { "action": "set_health", "actor": "hero", "value": 1000000, "maximum": 1000000 },
-    { "action": "level_scaling_packet", "actor": "hero", "value": 1 },
+    {
+      "action": "set_level",
+      "actor": "hero",
+      "value": 79
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": "coa cursed presence Harnessa present"
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "level_scaling_packet",
+      "actor": "hero",
+      "value": 1
+    },
     {
       "action": "assert",
       "actor": "hero",
@@ -61,9 +86,24 @@
       "within_ms": 3000,
       "label": "CONTROL: the hero sees the level-1 fixture at its own band"
     },
-    { "action": "set_aura", "actor": "hero", "spell": 901853, "stacks": 1 },
-    { "action": "snapshot", "actor": "hero", "metric": "melee_damage_total", "save_as": "dealt_0" },
-    { "action": "snapshot", "actor": "target", "metric": "health", "save_as": "target_0" },
+    {
+      "action": "set_aura",
+      "actor": "hero",
+      "spell": 901853,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "melee_damage_total",
+      "save_as": "dealt_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "target",
+      "metric": "health",
+      "save_as": "target_0"
+    },
     {
       "action": "snapshot",
       "actor": "hero",
@@ -72,8 +112,17 @@
       "target": "hero",
       "save_as": "reflect_0"
     },
-    { "action": "attack_until_swings", "actor": "hero", "target": "target", "swings": 3, "timeout_ms": 15000 },
-    { "action": "stop_attack", "actor": "hero" },
+    {
+      "action": "attack_until_swings",
+      "actor": "hero",
+      "target": "target",
+      "swings": 3,
+      "timeout_ms": 15000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
     {
       "action": "snapshot",
       "actor": "hero",
