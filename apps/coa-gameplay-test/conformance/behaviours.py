@@ -5,6 +5,7 @@ import re
 
 from bonus import POINT_BAND, bonus_band
 import control_excluded
+import hit_ratio_amounts
 import hit_ratio_avoided
 import hit_ratio_versus
 import hit_ratio_void
@@ -6990,6 +6991,7 @@ class HitRatioSpec:
     void_on_cast_failure: bool = False
     warmup_power: int | None = None
     avoided_grant: hit_ratio_avoided.AvoidedGrant | None = None
+    treatment_amounts: tuple[tuple[int, int, int], ...] = ()
 
 
 ENGINE_AMOUNT_EPSILON = 1e-6
@@ -7232,6 +7234,10 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                           {'action': 'wait', 'ms': HIT_RATIO_HEALTH_SETTLE_MS}]
             if spec.avoided_grant is not None:
                 steps += hit_ratio_avoided.trial_steps(spec.spell, spec.avoided_grant, versus_prefix, name, trial)
+            if name == 'treatment':
+                steps += [measurement(hit_ratio_amounts.label(versus_prefix, spell, effect, trial), spec.caster,
+                                      'aura_amount', spell=spell, effect=effect)
+                          for spell, effect, _ in spec.treatment_amounts]
             steps += healed + hit_ratio_cast(records, spec.cast_spell or spec.observe_spell, spec.caster, spec.target,
                                              spec.cast_power, after_required=arm, preceding=steps)
             if spec.cast_wait_ms:
@@ -7306,6 +7312,9 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_versus.NAME} judges main-hand swings, without an '
                          f'expected_token, rate, stated parts or target_entry')
     hit_ratio_avoided.check(spec)
+    if spec.treatment_amounts and (spec.swing_hand is not None or spec.rate):
+        raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_amounts.NAME} reads the caster\'s aura amounts before '
+                         f'each treatment observed cast, with no swings or rate')
     if spec.force_crit is not None and spec.force_crit not in FORCE_CRIT_RATINGS:
         raise ValueError(f'{spec.spell} force_crit {spec.force_crit!r} is not one of {sorted(FORCE_CRIT_RATINGS)}')
     if spec.metric not in HIT_RATIO_METRICS:
@@ -7461,6 +7470,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
     if spec.void_on_cast_failure:
         model[hit_ratio_void.NAME] = True
         scenario['contract'] += hit_ratio_void.CONTRACT
+    if spec.treatment_amounts:
+        model[hit_ratio_amounts.NAME] = hit_ratio_amounts.model(spec.treatment_amounts,
+                                                                hit_ratio_label(spec.spell, spec.label_suffix),
+                                                                spec.trials)
+        scenario['contract'] += hit_ratio_amounts.contract(spec.treatment_amounts, spec.caster)
     if spec.avoided_grant is not None:
         model[hit_ratio_avoided.NAME] = hit_ratio_avoided.model(spec.avoided_grant,
                                                                 hit_ratio_label(spec.spell, spec.label_suffix),
@@ -7607,7 +7621,8 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         tuple((int(spell), int(stacks), int(owned))
                               for spell, stacks, owned in entry.get('owned_auras', ())),
                         hit_ratio_band_points(entry), hit_ratio_void.parse(entry.get(hit_ratio_void.NAME)),
-                        entry.get('warmup_power'), hit_ratio_avoided.parse(entry.get(hit_ratio_avoided.NAME)))
+                        entry.get('warmup_power'), hit_ratio_avoided.parse(entry.get(hit_ratio_avoided.NAME)),
+                        hit_ratio_amounts.parse(entry.get(hit_ratio_amounts.NAME)))
 
 
 def hit_ratio_band_points(entry: dict) -> float | None:
@@ -9428,11 +9443,23 @@ def charm_immunity_spec(entry: dict) -> CharmImmunitySpec:
                              entry.get('words', 'charm'))
 
 
-def sized_behaviour(entry: dict, trials: dict[str, int] | None) -> dict:
+def sized_behaviour(entry: dict, trials: dict[str, int | dict] | None) -> dict:
     if not trials or entry.get('kind') != 'hit_ratio':
         return entry
     label = hit_ratio_entry_label(entry)
-    return {**entry, 'trials': trials[label]} if label in trials else entry
+    if label not in trials:
+        return entry
+    size = trials[label]
+    return {**entry, **size} if isinstance(size, dict) else {**entry, 'trials': size}
+
+
+def pooled_pilot_size(class_file: dict, entry: dict, trials: int) -> int | dict:
+    _, (expectation, *_) = behaviour_scenario(class_file, {**entry, 'trials': 1, 'parts': 1})
+    limit = int(expectation.model['trial_limit'])
+    if trials <= limit:
+        return trials
+    parts = math.ceil(trials / limit)
+    return {'trials': math.ceil(trials / parts), 'parts': parts}
 
 
 DETECTION_WAIT_MS = 1500

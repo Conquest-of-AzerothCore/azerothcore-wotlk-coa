@@ -13704,6 +13704,8 @@ from test_opt_in_fixture_fields import CastAppliesAuraDummyDistanceTests  # noqa
 from test_required_aura_kept_stacks import (HitRatioKeepsArmStacksTests,  # noqa: E402,F401
                                             RequiredAuraKeepsEntryStacksTests, StacksSetSinceLastCastTests)
 from test_weapon_flat_order import PercentThenNormalizedFlatTests  # noqa: E402,F401
+from test_hit_ratio_pooled_pilot import (PooledPilotSizeTests, TreatmentAmountJudgeTests,  # noqa: E402,F401
+                                         TreatmentAmountReadTests)
 
 
 UNBROKEN = 707407

@@ -1243,6 +1243,13 @@ takes no casts, warmup or target health, and has no `observe_spell` (ADR 0142).
 cast: the verdict is `unmeasured`, never ok or alert, and the contract says so. Absent by default; it changes no
 step, so a run without a refusal is judged as without the option.
 
+`treatment_amounts: [[spell, effect, amount], ...]` (ADR 1357, provisional; `hit_ratio_amounts.py`) reads the caster's
+`aura_amount` of each before every treatment observed cast, after the arm's casts and lead wait. Every read of every
+part must equal its amount; otherwise the verdict is `unmeasured` ("the treatment cause was absent"), never ok or alert,
+and when they hold the explanation counts the reads. It proves that the cause was present at each trial, which a
+warmup or summon shorter than the arm cannot (mentor M-r17-1). Refused with swings or a rate. Guidance 532261: one
+Dragonhawk counted, effect 0 = 1, before every treatment Quick Shot.
+
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and
 `lead_ms` whole numbers of `swing_ms`. The strikers of `proc_avoided` swing at the caster in both arms with the caster's dodge at 100%

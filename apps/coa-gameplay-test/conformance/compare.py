@@ -41,6 +41,7 @@ from bonus import (RELATIVE_BAND, Bonus, band_excluded_text, band_status, bonus_
                    bonus_status, bonus_text, delta_of, delta_text,
                    per_event_sample, sized_trials)
 import control_excluded
+import hit_ratio_amounts
 import hit_ratio_avoided
 import hit_ratio_versus
 import hit_ratio_void
@@ -4867,6 +4868,10 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
         absent = hit_ratio_avoided.void(runs, model[hit_ratio_avoided.NAME])
         if absent:
             return replace(base, status='unmeasured', explanation=f'not judged: the run is void, {absent}')
+    if model.get(hit_ratio_amounts.NAME):
+        absent = hit_ratio_amounts.absent(runs, model[hit_ratio_amounts.NAME])
+        if absent:
+            return replace(base, status='unmeasured', explanation=f'not judged: {absent}')
     scale = 100.0 if model.get('rate') else 1.0
     between_parts = len(runs) >= MINIMUM_BETWEEN_PARTS and bool(model.get('rate'))
     series = {}
@@ -4986,6 +4991,8 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
         beyond += f' (per-cast interval: the between-part t interval needs {MINIMUM_BETWEEN_PARTS} parts)'
     if model.get('rate'):
         beyond += f'; the {model["rate"]} rate is in percent of the counted events'
+    if model.get(hit_ratio_amounts.NAME):
+        beyond += hit_ratio_amounts.held(model[hit_ratio_amounts.NAME], len(runs))
     ratio = f', ratio {treatment.mean / control.mean:.5g}' if control.mean else ''
     if stated and flat is None:
         ratio += (f', read as the stated bonus on the parts {stated["parts"]} '

@@ -9,7 +9,7 @@ import sys
 import time
 from typing import Sequence
 
-from behaviours import behaviour_entries, behaviour_scenario, sized_behaviour
+from behaviours import behaviour_entries, behaviour_scenario, hit_ratio_entry_label, pooled_pilot_size, sized_behaviour
 from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells, ranks_above_level
 from compare import (ALERTS_FILE, LEVERS_FILE, REPORT_FILE, STATUSES, SUPERSEDED_BY, VERDICTS_FILE, BuildMismatch,
                      ScenarioDrift, evaluate, literal_values, write_levers, write_outputs)
@@ -674,6 +674,16 @@ def mounted_roots(worktree: Path) -> list[Path]:
     return [Path(worktree), common_dir.resolve().parent]
 
 
+def pooled_pilot_sizes(class_file: dict, entries: list[dict], trials: dict[str, int]) -> dict[str, int | dict]:
+    sizes = {}
+    for entry in entries:
+        label = hit_ratio_entry_label(entry)
+        if label in trials:
+            sizes[label] = pooled_pilot_size(for_entry(class_file, entry['spell'], entry.get('weapon_set')), entry,
+                                             trials[label])
+    return sizes
+
+
 def prove_command(args) -> int:
     from prove import SUMMARY_FILE, ProveSpec, is_under, prove
     from pilot import hit_ratio_pilot, sizable_labels, trial_floors
@@ -693,7 +703,8 @@ def prove_command(args) -> int:
     sized = [entry for entry in entries if entry.get('kind') == 'hit_ratio']
 
     def make_pilot(out: Path, trials: dict[str, int]) -> Path:
-        return generate(args.class_id, out, behaviours=sorted({entry['spell'] for entry in sized}), trials=trials)
+        return generate(args.class_id, out, behaviours=sorted({entry['spell'] for entry in sized}),
+                        trials=pooled_pilot_sizes(load_class_file(args.class_id), sized, trials))
 
     out = Path(args.out).resolve()
     spec = ProveSpec(out, args.worktree, args.runs, args.build, args.timeout_ms, db_workers=args.db_workers)
