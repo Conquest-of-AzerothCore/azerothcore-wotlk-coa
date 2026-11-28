@@ -14491,25 +14491,91 @@
       "void_on_cast_failure": true
     },
     {
-      "spell": 707744,
-      "name": "Highwayman (a ranged critical strike from in front gives no haste)",
+      "spell": 707534,
+      "name": "Highlander (a readied Falconstrike reduces the enemy healing for 8 s)",
+      "kind": "cast_applies_aura",
+      "variant": "heal_reduction_duration",
+      "label_suffix": "heal_reduction_duration",
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "expected_ms": 8000,
+      "applied_aura": 712428,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_spell": 806443,
+      "cast_target": "dummy",
+      "caster_auras": [
+        573060,
+        573338,
+        707534,
+        712427
+      ],
+      "observe_source": "Highlander ready aura 712427 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 712428 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -41 + 1 = -40% = $712428s1, DurationIndex 31 = 8000 ms = $712428d, StackAmount 4); Falconstrike 806443 is cast only while 573060, its ready aura 573338 and Highlander 707534 are on the caster, set as precondition fixtures together with the ready aura 712427 (the cost entry ready_free precedent); the cast consumes 712427 and applies 712428 to the enemy."
+    },
+    {
+      "spell": 707534,
+      "name": "Highlander (a readied Falconstrike reduces the enemy healing received by 40%)",
       "kind": "metric_delta",
-      "variant": "no_haste_front",
-      "label_suffix": "no_haste_front",
-      "quote": "Direct critical strikes while behind your target increase your haste by $704545s1% for $704545d,",
-      "metric": "attack_time_ms",
+      "variant": "heal_reduction_amount",
+      "label_suffix": "heal_reduction_amount",
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "trigger_spell": 806443,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          573060,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573338,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707534,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712427,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
       "fields": {
-        "hand": 0
+        "spell": 712428,
+        "effect": 0,
+        "target": "dummy"
       },
-      "before_expected": 1600,
-      "expected": 1600,
-      "tolerance": 1.0,
-      "relocate_before_trigger": {
-        "dx": 20
-      },
-      "observe_source": "Highwayman 707744 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (Spell.dbc); the haste aura 704545 is Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 14 + 1 = 15% ($704545s1), DurationIndex 28 (5000 ms). A forced melee critical Wild Strike 501732 (force_crit melee) is cast at the dummy 3 yd away; the dummy faces +x and the caster stands behind it at x=0 (the Reave cond_behind precedent), or in front after relocate_before_trigger dx 3.2 (the cond_front precedent). 823764 removes resists. A forced ranged critical Quick Shot 572732 from 10 yd in front of the dummy (the caster moved 20 yd along +x, past it): the attack time stays 1600 ms.",
-      "trigger_spell": 572732,
-      "gate_spell": 707744,
+      "before_expected": 0,
+      "expected": -40,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Highlander ready aura 712427 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 712428 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -41 + 1 = -40% = $712428s1, DurationIndex 31 = 8000 ms = $712428d, StackAmount 4); Falconstrike 806443 is cast only while 573060, its ready aura 573338 and Highlander 707534 are on the caster, set as precondition fixtures together with the ready aura 712427 (the cost entry ready_free precedent); the cast consumes 712427 and applies 712428 to the enemy."
+    },
+    {
+      "spell": 705033,
+      "name": "Pierced (a Skullpiercer critical strike bleeds 15% of its damage on the first tick)",
+      "kind": "metric_delta",
+      "variant": "bleed_first_tick",
+      "label_suffix": "bleed_first_tick",
+      "quote": "Critical strikes with Skullpiercer and Precision Shot cause the enemy to bleed for an additional 15% damage of the damage dealt,",
+      "expected": 0.12,
+      "tolerance": 0.01,
+      "wait_ms": 700,
+      "observe_source": "Pierced 705033 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 14 + 1 = 15% ($s1) naming Pierced 782754 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000, EffectMechanic 15 bleed, DurationIndex 35 = 4000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD); AscensionRangerArchery.cpp ApplyPierced casts 782754 with the damage dealt, the first tick pays the talent amount (15%) and the later ticks LingeringShare = 35% / 2 each (PIERCED_LINGERING_PCT 35, PIERCED_LINGERING_TICKS 2): 15% on the first tick and 15% + 35% = 50% over the 4 s. The bleed is a bleed-mechanic periodic damage (no armor), and the class tuning aura 887009 (-20% damage to creatures, known_auras) lowers both the hit and the bleed, so the dealt damage is already the lowered one and the bleed carries 0.8 once more: 0.12 after the first tick, 0.40 in all. A forced ranged critical Skullpiercer 501721 is cast at the dummy 10 yd away (force_crit ranged) with 823764 against resists; the bleed damage of 782754 is read over the Skullpiercer damage of the same cast.",
+      "trigger_spell": 501721,
+      "gate_spell": 705033,
       "target": "dummy",
       "dummy_distance": 10,
       "cast_power": 100,
@@ -14520,11 +14586,143 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
         ]
       ],
-      "wait_ms": 500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 782754,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501721,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
       "expire_ms": 500,
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 705033,
+      "name": "Pierced (the bleed of a Skullpiercer critical strike totals 15% + 35% of its damage over 4 s)",
+      "kind": "metric_delta",
+      "variant": "bleed_total",
+      "label_suffix": "bleed_total",
+      "quote": "plus an additional 35% over $782754d.",
+      "expected": 0.4,
+      "tolerance": 0.02,
+      "wait_ms": 4800,
+      "observe_source": "Pierced 705033 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 14 + 1 = 15% ($s1) naming Pierced 782754 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000, EffectMechanic 15 bleed, DurationIndex 35 = 4000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD); AscensionRangerArchery.cpp ApplyPierced casts 782754 with the damage dealt, the first tick pays the talent amount (15%) and the later ticks LingeringShare = 35% / 2 each (PIERCED_LINGERING_PCT 35, PIERCED_LINGERING_TICKS 2): 15% on the first tick and 15% + 35% = 50% over the 4 s. The bleed is a bleed-mechanic periodic damage (no armor), and the class tuning aura 887009 (-20% damage to creatures, known_auras) lowers both the hit and the bleed, so the dealt damage is already the lowered one and the bleed carries 0.8 once more: 0.12 after the first tick, 0.40 in all. A forced ranged critical Skullpiercer 501721 is cast at the dummy 10 yd away (force_crit ranged) with 823764 against resists; the bleed damage of 782754 is read over the Skullpiercer damage of the same cast.",
+      "trigger_spell": 501721,
+      "gate_spell": 705033,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 782754,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501721,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (saps a Humanoid for 40 s)",
+      "kind": "cast_applies_aura",
+      "variant": "sap_duration",
+      "label_suffix": "sap_duration",
+      "quote": "Knock an enemy over the head, sapping them for $520568d (8 sec vs players).",
+      "expected_ms": 40000,
+      "applied_aura": 520568,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "dummy_entry": 6,
+      "cast_spell": 520568,
+      "cast_target": "dummy",
+      "caster_auras": [
+        801345
+      ],
+      "observe_source": "Blackjack 520568 (Stances 536870912 = form 30, so Elude 801345 is set as the precondition fixture of the cost entries) Effect[1] aura 12 SPELL_AURA_MOD_STUN, Mechanic 30 sap, DurationIndex 64 = 40000 ms = $520568d, cast at Kobold Vermin 6 (a Humanoid, the target entry of the Ghoulify and Blackjack cost entries). The player half of the clause (8 sec vs players) needs a player target the harness does not provide."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (damage dealt interrupts the sap)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage dealt will interrupt this effect.",
+      "trigger_spell": 572732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        520568
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520568,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Blackjack 520568 (Stances 536870912 = form 30, so Elude 801345 is set as the precondition fixture of the cost entries) Effect[1] aura 12 SPELL_AURA_MOD_STUN, Mechanic 30 sap, DurationIndex 64 = 40000 ms = $520568d, cast at Kobold Vermin 6 (a Humanoid, the target entry of the Ghoulify and Blackjack cost entries). Both phases cast a real Blackjack at the dummy (setup); the before phase is the control (the sap alone reads 1), the after phase then casts a real Quick Shot 572732 at the dummy and the damage taken removes the sap (0), the Hexing Effigy hexed_interrupt shape."
     }
   ],
   "player_observations": [],
