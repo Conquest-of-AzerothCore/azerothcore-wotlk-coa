@@ -12,7 +12,7 @@ UPDATE `creature` SET `position_x` = -10734.38, `position_y` = 974.86, `position
 UPDATE `creature` SET `position_x` = -10729.20, `position_y` = 977.20, `position_z` = 36.81, `orientation` = 4.024, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 1 WHERE `guid` = 9950101;
 UPDATE `creature` SET `position_x` = -10730.60, `position_y` = 975.50, `position_z` = 36.84, `orientation` = 0.882, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 1 WHERE `guid` = 9950114;
 UPDATE `creature` SET `position_x` = -10727.60, `position_y` = 974.20, `position_z` = 36.92, `orientation` = 2.390, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 0 WHERE `guid` = 9950113;
-UPDATE `creature` SET `position_x` = -10732.25, `position_y` = 968.23, `position_z` = 36.96, `orientation` = 3.914, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 0 WHERE `guid` = 9950112;
+UPDATE `creature` SET `position_x` = -10732.46, `position_y` = 967.93, `position_z` = 36.96, `orientation` = 3.991, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 0 WHERE `guid` = 9950112;
 UPDATE `creature` SET `position_x` = -10737.42, `position_y` = 968.82, `position_z` = 36.80, `orientation` = 3.919, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 1 WHERE `guid` = 9950102;
 UPDATE `creature` SET `position_x` = -10743.03, `position_y` = 974.34, `position_z` = 36.96, `orientation` = 3.919, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 1 WHERE `guid` = 9950104;
 
