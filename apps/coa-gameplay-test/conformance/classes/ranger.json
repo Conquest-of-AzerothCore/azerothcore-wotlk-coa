@@ -14509,6 +14509,7 @@
         707534,
         712427
       ],
+      "read_after_ms": 3000,
       "observe_source": "Highlander ready aura 712427 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 712428 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -41 + 1 = -40% = $712428s1, DurationIndex 31 = 8000 ms = $712428d, StackAmount 4); Falconstrike 806443 is cast only while 573060, its ready aura 573338 and Highlander 707534 are on the caster, set as precondition fixtures together with the ready aura 712427 (the cost entry ready_free precedent); the cast consumes 712427 and applies 712428 to the enemy."
     },
     {
@@ -14558,7 +14559,7 @@
       "before_expected": 0,
       "expected": -40,
       "tolerance": 0,
-      "wait_ms": 1500,
+      "wait_ms": 4000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Highlander ready aura 712427 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 712428 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -41 + 1 = -40% = $712428s1, DurationIndex 31 = 8000 ms = $712428d, StackAmount 4); Falconstrike 806443 is cast only while 573060, its ready aura 573338 and Highlander 707534 are on the caster, set as precondition fixtures together with the ready aura 712427 (the cost entry ready_free precedent); the cast consumes 712427 and applies 712428 to the enemy."
@@ -14570,10 +14571,10 @@
       "variant": "bleed_first_tick",
       "label_suffix": "bleed_first_tick",
       "quote": "Critical strikes with Skullpiercer and Precision Shot cause the enemy to bleed for an additional 15% damage of the damage dealt,",
-      "expected": 0.12,
+      "expected": 0.15,
       "tolerance": 0.01,
       "wait_ms": 700,
-      "observe_source": "Pierced 705033 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 14 + 1 = 15% ($s1) naming Pierced 782754 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000, EffectMechanic 15 bleed, DurationIndex 35 = 4000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD); AscensionRangerArchery.cpp ApplyPierced casts 782754 with the damage dealt, the first tick pays the talent amount (15%) and the later ticks LingeringShare = 35% / 2 each (PIERCED_LINGERING_PCT 35, PIERCED_LINGERING_TICKS 2): 15% on the first tick and 15% + 35% = 50% over the 4 s. The bleed is a bleed-mechanic periodic damage (no armor), and the class tuning aura 887009 (-20% damage to creatures, known_auras) lowers both the hit and the bleed, so the dealt damage is already the lowered one and the bleed carries 0.8 once more: 0.12 after the first tick, 0.40 in all. A forced ranged critical Skullpiercer 501721 is cast at the dummy 10 yd away (force_crit ranged) with 823764 against resists; the bleed damage of 782754 is read over the Skullpiercer damage of the same cast.",
+      "observe_source": "Pierced 705033 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 14 + 1 = 15% ($s1) naming Pierced 782754 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000, EffectMechanic 15 bleed, DurationIndex 35 = 4000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD); AscensionRangerArchery.cpp ApplyPierced casts 782754 with the damage dealt, the first tick pays the talent amount (15%) and the later ticks LingeringShare = 35% / 2 each (PIERCED_LINGERING_PCT 35, PIERCED_LINGERING_TICKS 2): 15% on the first tick and 15% + 35% = 50% over the 4 s. The bleed is a bleed-mechanic periodic damage (no armor), and the class tuning aura 887009 (-20% damage to creatures, known_auras) lowers the hit, the bleed carries the damage dealt, so the tooltip ratio is 0.15 after the first tick and 0.15 + 0.35 = 0.50 in all (a first reading assumed the tuning aura lowered the bleed once more and expected 0.12 and 0.40; prove-06 read 0.1491 and 0.4987, so the bleed is the stated share of the damage dealt). A forced ranged critical Skullpiercer 501721 is cast at the dummy 10 yd away (force_crit ranged) with 823764 against resists; the bleed damage of 782754 is read over the Skullpiercer damage of the same cast.",
       "trigger_spell": 501721,
       "gate_spell": 705033,
       "target": "dummy",
@@ -14618,10 +14619,10 @@
       "variant": "bleed_total",
       "label_suffix": "bleed_total",
       "quote": "plus an additional 35% over $782754d.",
-      "expected": 0.4,
+      "expected": 0.5,
       "tolerance": 0.02,
       "wait_ms": 4800,
-      "observe_source": "Pierced 705033 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 14 + 1 = 15% ($s1) naming Pierced 782754 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000, EffectMechanic 15 bleed, DurationIndex 35 = 4000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD); AscensionRangerArchery.cpp ApplyPierced casts 782754 with the damage dealt, the first tick pays the talent amount (15%) and the later ticks LingeringShare = 35% / 2 each (PIERCED_LINGERING_PCT 35, PIERCED_LINGERING_TICKS 2): 15% on the first tick and 15% + 35% = 50% over the 4 s. The bleed is a bleed-mechanic periodic damage (no armor), and the class tuning aura 887009 (-20% damage to creatures, known_auras) lowers both the hit and the bleed, so the dealt damage is already the lowered one and the bleed carries 0.8 once more: 0.12 after the first tick, 0.40 in all. A forced ranged critical Skullpiercer 501721 is cast at the dummy 10 yd away (force_crit ranged) with 823764 against resists; the bleed damage of 782754 is read over the Skullpiercer damage of the same cast.",
+      "observe_source": "Pierced 705033 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 14 + 1 = 15% ($s1) naming Pierced 782754 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000, EffectMechanic 15 bleed, DurationIndex 35 = 4000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD); AscensionRangerArchery.cpp ApplyPierced casts 782754 with the damage dealt, the first tick pays the talent amount (15%) and the later ticks LingeringShare = 35% / 2 each (PIERCED_LINGERING_PCT 35, PIERCED_LINGERING_TICKS 2): 15% on the first tick and 15% + 35% = 50% over the 4 s. The bleed is a bleed-mechanic periodic damage (no armor), and the class tuning aura 887009 (-20% damage to creatures, known_auras) lowers the hit, the bleed carries the damage dealt, so the tooltip ratio is 0.15 after the first tick and 0.15 + 0.35 = 0.50 in all (a first reading assumed the tuning aura lowered the bleed once more and expected 0.12 and 0.40; prove-06 read 0.1491 and 0.4987, so the bleed is the stated share of the damage dealt). A forced ranged critical Skullpiercer 501721 is cast at the dummy 10 yd away (force_crit ranged) with 823764 against resists; the bleed damage of 782754 is read over the Skullpiercer damage of the same cast.",
       "trigger_spell": 501721,
       "gate_spell": 705033,
       "target": "dummy",
@@ -14723,6 +14724,46 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Blackjack 520568 (Stances 536870912 = form 30, so Elude 801345 is set as the precondition fixture of the cost entries) Effect[1] aura 12 SPELL_AURA_MOD_STUN, Mechanic 30 sap, DurationIndex 64 = 40000 ms = $520568d, cast at Kobold Vermin 6 (a Humanoid, the target entry of the Ghoulify and Blackjack cost entries). Both phases cast a real Blackjack at the dummy (setup); the before phase is the control (the sap alone reads 1), the after phase then casts a real Quick Shot 572732 at the dummy and the damage taken removes the sap (0), the Hexing Effigy hexed_interrupt shape."
+    },
+    {
+      "spell": 806924,
+      "name": "Emerald Arrow (flare tick, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "variant": "flare_tick_rap",
+      "label_suffix": "flare_tick_rap",
+      "quote": "Creates an enchanted flare on the ground, causing nearby enemies to take ${$801935m1*$<scalingbp>+$RAP*0.2} Nature damage every $801935t1 sec,",
+      "effect": 0,
+      "expected": 1.743,
+      "observe_spell": 801935,
+      "cast_spell": 806924,
+      "cast_wait_ms": 7000,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "parts": 14,
+      "expected_source": "Emerald Arrow 806924 creates the Enchanted Flare 801935 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000) under the dummy; the tick reads ${$801935m1*$<scalingbp>+$RAP*0.2} = 269.185 at the reference ranged attack power 240 (packet token), of which $RAP*0.2 is 48 and the rest 221.185 (the tooltip own flat part). At RAP 1240 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) the tick reads 221.185 + 248 = 469.185: ratio 469.185 / 269.185 = 1.7430 (the Quel'dorei Poison tick_rap precedent). One Emerald Arrow per trial at the dummy 10 yd away with one Advantage stack (a 2 s flare, one tick), 7000 ms apart (4000 ms cast); the non-critical ticks of 801935 are counted. 823764 removes the Nature resists in both arms."
     }
   ],
   "player_observations": [],
