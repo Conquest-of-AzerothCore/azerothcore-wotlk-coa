@@ -2777,7 +2777,7 @@
         "target_health_pct": 15
       },
       "critical": false,
-      "trials": 50,
+      "trials": 111,
       "dummy_distance": 10,
       "void_on_cast_failure": true,
       "expected_source": "525048 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 74 + 1 = +75% ($s1). Non-critical hits of Deadshot 573246 (TargetAuraState 2, castable only on a target below 20% health) at the dummy held at 15% health, 10 yd away, without the passive (control) and with 525048 learned: expected mean ratio 1.75 (stated +75%, band 5% of the value)."
@@ -3003,7 +3003,7 @@
         ]
       },
       "critical": false,
-      "trials": 50,
+      "trials": 111,
       "dummy_distance": 10,
       "void_on_cast_failure": true,
       "expected_source": "801069 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 1 (Physical), BasePoints 9 + 1 = +10% ($s2 in the clause shows the value shared by effects 0 and 1). Non-critical hits of Quick Shot 572732 (Physical) at the dummy 10 yd away without the quiver (control) and after a real cast of Skirmisher's Quiver 801069 on the caster: expected mean ratio 1.10 (band 2 points).",
@@ -3033,7 +3033,7 @@
       "expected": 1.21,
       "critical": true,
       "force_crit": "ranged",
-      "trials": 50,
+      "trials": 166,
       "parts": 4,
       "expected_source": "801069 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = +10% ($s2), authored with MiscValue 8 (Nature); owner ruling Q-inv9-1 all_schools (Ranger ADR 0021): ApplySkirmishersQuiverCriticalDamageSchools (AscensionRangerArchery.cpp) sets MiscValue 127, so the bonus reaches Physical crits. A critical damage percent is the whole critical hit (owner ruling Q-rg-9 whole_crit), and the +10% Physical damage of Effect[0] applies too: a forced ranged critical Quick Shot 572732 reads 1.10 x 1.10 = 1.21 against the control without the quiver aura. Before the fix inv9 prove-01 read +10.11 / +10.09%."
     },
@@ -3075,7 +3075,7 @@
       "expected": 1.1,
       "critical": true,
       "force_crit": "ranged",
-      "trials": 50,
+      "trials": 166,
       "parts": 10,
       "expected_source": "801069 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = +10% ($s2), MiscValue 127 after ApplySkirmishersQuiverCriticalDamageSchools (owner ruling Q-inv9-1 all_schools, Ranger ADR 0021): Nature crits keep the bonus. Falconstrike 806443 is Nature (SchoolMask 8) and deals ranged weapon damage (Ranger ADR 0019), so a forced ranged critical hit reads 1.10 against the control (the +10% Physical damage of Effect[0] does not reach Nature). The ready aura 573338 is set in both arms."
     },
@@ -5489,7 +5489,7 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 166,
       "parts": 5,
       "expected_source": "Falconstrike 806443 (the rank a level 60 Ranger holds) Effect[0] 121 NORMALIZED_WEAPON_DMG with BasePoints 77 + 1 = 78 flat at level 60 (BaseLevel 60, RealPointsPerLevel 2.6, $m1) and Effect[2] 31 WEAPON_PERCENT_DAMAGE 120 + 1 = 121% (the contract ApplyFalconstrikeWeaponContract repairs the malformed 3196). The quote is the pulled-in tooltip text of 573060 that the generator can match; the claim is the sentence Call a cast of falcons to strike an enemy, dealing 121% Ranged Weapon Damage plus ${$m1+0} Nature damage (the text of the rank 806345 pulled into 573060). The percent multiplies the whole effect sum (the Quick Shot and Brutal Shot rap entries). The Daggers set's bow 3027 (20.8 to 39.7, mean 30.25, normalized speed 2.8) plus ranged attack power / 14 x 2.8 = 0.2 x RAP plus 78. Reference ranged attack power 240: 30.25 + 48 + 78 = 156.25; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1240): 30.25 + 248 + 78 = 356.25: ratio 2.28 (+128%). A reading without the flat part would give 278.25 / 78.25 = 3.556, one without the AP term 1.0. The 121%, the armor and the class aura 887009 cancel alike in the ratio. The ready aura 573338 is set in both arms before each cast and the talent 573060 is learned; non-critical hits at the dummy 10 yd away. The weapon part is the bow's because Ranger ADR 0019 gives every Falconstrike rank the bow and crossbow subclass mask (ranged attack type); before it the spell read the main-hand dagger (normalized 1.7, +80.8% modelled), measured +79.09% and +81.23% in the fix lane's inv9 prove-01 pair."
     },
@@ -5973,7 +5973,7 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 47,
       "expected_source": "Emerald Arrow 806924 Effect[0] SCHOOL_DAMAGE BasePoints 50, DieSides 10: the roll is 51 to 60, mean 55.5 (tooltip $m1 = 51); the tooltip adds $RAP*0.2 (power coefficient merged in the class branch, Ranger ADR 0003). Reference ranged attack power 240: 55.5 + 48 = 103.5. QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only: + 200 = 303.5: ratio 2.9324. 823764 (beeg spellpen) is set in both arms and removes the partial Nature resists of the dummy; the class aura 887009 cancels in the ratio. Non-critical hits of 806924 at the dummy 10 yd away."
     },
     {
@@ -10956,7 +10956,7 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 166,
       "parts": 1,
       "expected_source": "Skewer 800093 Effect[0] 31 WEAPON_PERCENT_DAMAGE 199 + 1 = 200% ($s1) and Effect[2] 121 NORMALIZED_WEAPON_DMG with BasePoints 0 + 1 = 1 flat: the stock Spell::EffectWeaponDmg path totals (weapon + attack power / 14 x normalized speed + flat) x 2.0 (the percent multiplies the whole sum). The Polearm set's main hand 15811 (77.24 to 108.2, mean 92.72, normalized speed 3.3; spell_weapon_sets 800093) plus melee attack power / 14 x 3.3: reference attack power 291: 92.72 + 68.59 + 1 = 162.31; with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1291): 92.72 + 304.31 + 1 = 398.03; ratio 2.4524 (+145%). The 200%, the armor and the class aura 887009 cancel alike. Non-critical hits at the dummy 3 yd in front of the caster."
     },
@@ -13837,7 +13837,7 @@
         ]
       },
       "critical": false,
-      "trials": 40,
+      "trials": 155,
       "expected_source": "Snapseed 503453 Effect[0] SCHOOL_DAMAGE BasePoints 254, DieSides 43 (roll 255 to 297, mean 276) plus RealPointsPerLevel 1.44167 from BaseLevel 54 (truncated 8 at level 60): flat part about 284; the tooltip adds $RAP*.3. Reference ranged attack power 240: 284 + 72 = 356; QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (RAP 1240): 284 + 372 = 656: ratio 1.8427 (band 2 points). The Knockback of the trigger 807167 would carry the dummy out of range after the first cast, so the dummy is rooted (Self Root Forever 42716 set on it by the caster before every cast: Spell::EffectKnockBack skips a rooted target) and stands 4 yd away; 823764 (beeg spellpen) removes the partial resists in both arms. Non-critical hits."
     },
     {
@@ -16755,6 +16755,143 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Quel'dorei Poison 586212 Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ($586212T1 = 2 s), DurationIndex 31 = 8000 ms. The poison is set on the dummy by the caster (harness set_aura, the amplitude and the tick being what is read) in both phases, a Quick Shot marks the start, and the median interval of the 586212 damage events on the dummy since it is 2000 ms +- 100 (5%)."
+    },
+    {
+      "spell": 807330,
+      "name": "Toxic Dart (the silence lasts 2.5 s)",
+      "kind": "cast_applies_aura",
+      "variant": "silence",
+      "label_suffix": "silence",
+      "quote": "and silencing them for $807821d.",
+      "expected_ms": 2500,
+      "applied_aura": 807821,
+      "target": "dummy",
+      "cast_spell": 807330,
+      "cast_target": "dummy",
+      "caster_auras": [
+        801345,
+        823764
+      ],
+      "dummy_distance": 10,
+      "read_after_ms": 400,
+      "observe_source": "807330 Effect[1] TRIGGER_SPELL is rebound to 807821 (AscensionClassMechanics.cpp:819); 807821 Barbed Toxin Effect[0] aura 27 SPELL_AURA_MOD_SILENCE, DurationIndex 66 = 2500 ms ($807821d), Speed 40, instant. Toxic Dart is instant with Speed 40 and RangeIndex 54 (5 to 30 yd), so the silence lands on the dummy 10 yd away a few hundred ms after the cast and the expiry arm times its pair from the poll that first sees 807821 (ADR 0880, 10% shift, D-200). Elude 801345 (form 30, Stances 536870912) is the caster form fixture as for Dust Toss; 823764 is the spell-penetration fixture."
+    },
+    {
+      "spell": 706399,
+      "name": "Battle Screech (does not stack with Flourishing Growth 807334: ranged damage read)",
+      "kind": "hit_ratio",
+      "variant": "no_stack_damage",
+      "label_suffix": "no_stack_damage",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "expected": 1.0,
+      "observe_spell": 806924,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 807334,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 1500
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 807334,
+            "target": "caster"
+          },
+          {
+            "spell": 706399,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 1500
+      },
+      "critical": false,
+      "trials": 28,
+      "parts": 4,
+      "expected_source": "Battle Screech 706399 and Flourishing Growth 807334 each grant +165 attack and ranged attack power to the caster (Effect[0] aura 344, BasePoints 164 + 1, TARGET_UNIT_CASTER_AREA_RAID; HandleAscensionModAttackPowerFlat adds ranged attack power too, SpellAuraEffects.cpp:5206-5210). Non-critical Emerald Arrow 806924 hits (51 to 60 plus 0.2 x ranged attack power, Ranger ADR 0003) at the dummy 10 yd away: the control arm casts Flourishing Growth alone (ranged attack power 405, mean 55.5 + 81 = 136.5), the treatment arm casts it and then Battle Screech. The clause says the second effect does not stack, so the mean ratio is 1.0 (bonus 0 within the 2 point band); a stacked reading would give ranged attack power 570 and a ratio of 1.2418 (+24%). The class aura 887009 and the dummy's armor cancel in the ratio; 823764 is set in both arms."
+    },
+    {
+      "spell": 704320,
+      "name": "Lethal Cunning (two Focus ticks 5 sec apart)",
+      "kind": "metric_delta",
+      "variant": "focus_two_ticks",
+      "label_suffix": "focus_two_ticks",
+      "quote": "and $704321s2 Focus every $704321t1 sec for $704321d.",
+      "trigger_spell": 801345,
+      "gate_spell": 704320,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 2.0,
+      "wait_ms": 10700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lethal Cunning 704320: the Elude cast handler (AscensionClassMechanics.cpp:1610-1616) casts 704321 on the caster when the caster has 704320; 704321 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 5000, triggers 524860 (Advantage buffer, Effect[0] triggers Advantage 804329), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, BasePoints 9 + 1 = 10 Focus (MiscValue 2), amplitude 5000. Focus is set to 0 before each phase's Elude cast with regeneration off; 10700 ms later the Focus is 0 without the passive (control) and 20 with it learned (ticks at 5000 and 10000 ms), against 10 for one tick and 30 for a 3000 ms period.",
+      "disable_regeneration": true
+    },
+    {
+      "spell": 523493,
+      "name": "Footpad's Adaptation (does not stack with Greater Footpad's Adaptation 523513: melee damage read)",
+      "kind": "hit_ratio",
+      "variant": "no_stack_damage",
+      "label_suffix": "no_stack_damage",
+      "quote": "Does not stack with other similar effects.",
+      "expected": 1.0,
+      "metric": "melee_damage_total",
+      "swing_hand": 0,
+      "refresh": true,
+      "critical": false,
+      "trials": 60,
+      "parts": 12,
+      "control": {
+        "auras": [
+          [
+            523513,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            523513,
+            1
+          ],
+          [
+            523493,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Footpad's Adaptation 523493 and Greater Footpad's Adaptation 523513 each give +285 armor (Effect[0] aura 22) and +12 to every primary attribute (Effect[1] aura 29) and share spell_group 2100002 (EXCLUSIVE_HIGHEST, rev_20260928_22_ranger_adaptation_exclusive.sql). At the reference stats attack power is level x 2 + Strength + Agility - 20 = 291, so +12 Strength and +12 Agility add 24 attack power and a plain main-hand dagger swing (28.46 to 45.46, 1600 ms) gains 24 / 14 x 1.6 = 2.74 of about 70, +3.9%. Plain main-hand white hits at the dummy with Greater Footpad's set (control) and with Footpad's set too (treatment): the clause says it does not stack, so the mean ratio is 1.0 (bonus 0 within the 2 point band); a stacked reading would be about +3.9%. The dummy's armor and the class aura 887009 cancel in the ratio."
     }
   ],
   "player_observations": [],
