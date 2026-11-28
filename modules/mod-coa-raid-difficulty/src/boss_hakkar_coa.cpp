@@ -343,6 +343,7 @@ namespace
                 loa.avatar.Despawn(me);
             ClearWill();
             me->RemoveAllDynObjects();
+            ResetEncounter(me, why);
             BossAI::EnterEvadeMode(why);
             CleanseCorruptedBlood();
             Talk(SAY_EVADE);

@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Gri'lek wipe summons him again where the brazier called him",
+  "contract": [
+    "Round 12 (user, 2026-11-27): Gri'lek (15082) is the Edge of Madness boss the Brazier of Madness summons",
+    "into the map, not a database spawn. On a wipe his Pursuit ends, he despawns and the map summons him",
+    "again at his summon point 5 s later instead of him walking home. The hero joins phase 1 at the Edge of",
+    "Madness, summons Gri'lek unowned (as the brazier does), pulls him and dies; the raid release lock",
+    "revives the hero at the instance start once the fight is over, and the hero runs back. A new Gri'lek",
+    "spawn after the wipe tells the summon from the old walk home. A second pull engages him."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 309,
+    "x": -11889.0,
+    "y": -1893.0,
+    "z": 63.6,
+    "o": 4.817,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "set_phase",
+      "label": "Join the instance's own phase",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "summon",
+      "label": "The brazier calls Gri'lek",
+      "actor": "hero",
+      "entry": 15082,
+      "as": "grilek",
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Gri'lek stands at the Edge of Madness",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15082,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 15082,
+      "radius": 10
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Gri'lek",
+      "actor": "hero",
+      "entry": 15082,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Gri'lek",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "die",
+      "label": "The raid wipes",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wipe revives the hero at the instance start",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "The hero runs back to the Edge of Madness",
+      "actor": "hero",
+      "map": 309,
+      "x": -11889.0,
+      "y": -1893.0,
+      "z": 63.6,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Gri'lek despawned and came back as a new spawn",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 15082,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one Gri'lek stands in view",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15082,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Gri'lek stands within 5 yards of his spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15082,
+      "min_home_distance": 5,
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Gri'lek again",
+      "actor": "hero",
+      "entry": 15082,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Gri'lek",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    }
+  ]
+}

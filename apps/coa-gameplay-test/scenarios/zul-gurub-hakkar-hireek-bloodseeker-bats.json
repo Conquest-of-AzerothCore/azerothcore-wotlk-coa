@@ -145,6 +145,20 @@
       "command": ".combatstop"
     },
     {
+      "action": "wait",
+      "label": "A wipe despawns Hakkar and respawns him 5 s later",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the evaded Hakkar stands on his altar again",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14834,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
       "action": "encounter_start",
       "label": "Record the instance's boss states",
       "actor": "hero",

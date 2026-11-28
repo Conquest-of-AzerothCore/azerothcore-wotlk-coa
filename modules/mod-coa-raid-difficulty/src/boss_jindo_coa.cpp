@@ -483,18 +483,21 @@ namespace
 
         void EnterEvadeMode(EvadeReason why) override
         {
-            if (CreatureAI::_EnterEvadeMode(why))
+            if (!CreatureAI::_EnterEvadeMode(why))
+                return;
+
+            DespawnShades();
+            Reset();
+            if (ResetEncounter(me, why))
+                return;
+
+            me->SetUInt32Value(UNIT_NPC_EMOTESTATE, EMOTE_STATE_DANCE);
+            Creature* jindo = me;
+            me->m_Events.AddEventAtOffset([jindo]()
             {
-                DespawnShades();
-                Reset();
-                me->SetUInt32Value(UNIT_NPC_EMOTESTATE, EMOTE_STATE_DANCE);
-                Creature* jindo = me;
-                me->m_Events.AddEventAtOffset([jindo]()
-                {
-                    jindo->SetUInt32Value(UNIT_NPC_EMOTESTATE, EMOTE_STATE_NONE);
-                    jindo->GetMotionMaster()->MoveTargetedHome();
-                }, 4s);
-            }
+                jindo->SetUInt32Value(UNIT_NPC_EMOTESTATE, EMOTE_STATE_NONE);
+                jindo->GetMotionMaster()->MoveTargetedHome();
+            }, 4s);
         }
 
         bool RaidStillFights()
