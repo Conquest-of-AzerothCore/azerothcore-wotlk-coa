@@ -81,7 +81,7 @@ def part(prefix: str, mean: float, trials: int) -> FakeRun:
     values, total = {}, 0.0
     for index, (total_label, count_label) in enumerate(reads(prefix, trials)):
         values[total_label], values[count_label] = total, float(index)
-        total += mean + 10.0 * ((index * 7) % 11 - 5)
+        total += mean + ((index * 7) % 11 - 5)
     return FakeRun(values)
 
 
