@@ -17288,6 +17288,158 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "Improved Waterskins 573057 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 24 + 1 = 25 ($s1), SpellClassMask[2] 2 (Spell.dbc 4e4ed9ba). The Waterskin drink 800269 (the use spell of the Crude Waterskin item 10521) has SpellFamilyFlags[2] 2 and Effect[2] SPELL_EFFECT_ENERGIZE_PCT on Focus (MiscValue 2), BasePoints 24 + 1 = 25 percent of the maximum Focus (Spell::EffectEnergizePct, SpellEffects.cpp:3032-3062: CalculatePct(maxPower, damage)); the modifier is applied to the effect value by Unit::ApplyEffectModifiers (Unit.cpp:12985-12990), 25 x 1.25 = 31.25, truncated to 31. The caster's Focus is set to 0 before each cast with regeneration off; the energize events of 800269 read 25 per cast without the talent (before phase) and 31 with it learned. spell_energize_total is a running total since the scenario started: the after reading is 25 (before phase) + 31 (after phase) = 56 (prove-01 read 25 and 56)."
+    },
+    {
+      "spell": 806359,
+      "name": "Horn of Endurance (the self heal 560808 lands for 2 plus 0.1295 attack power)",
+      "kind": "metric_delta",
+      "variant": "heal_ap",
+      "label_suffix": "heal_ap",
+      "quote": "to heal themselves for",
+      "trigger_spell": 560808,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560808,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 39.6845,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Endurance of the Ranger heal 560808 Effect[0] 10 SPELL_EFFECT_HEAL, TARGET_UNIT_CASTER, BasePoints 1, DieSides 1 (2), RPPL 0 (Spell.dbc). spell_bonus_data 560808 ap_bonus 0.1295 (rev_20261014_01_ranger_horn_of_endurance.sql:15-18) applies when the heal lands. The heal is cast directly at the caster (the proc 560809 that casts it in game is not the clause measured here): 2 + 0.1295 x 291 (reference attack power) = 39.6845; 0 before the cast (control)."
+    },
+    {
+      "spell": 806359,
+      "name": "Horn of Endurance (the self heal 560808 at +1000 attack power)",
+      "kind": "metric_delta",
+      "variant": "heal_ap_high",
+      "label_suffix": "heal_ap_high",
+      "quote": "to heal themselves for",
+      "trigger_spell": 560808,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "player_attack_power": 1000,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560808,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 169.1845,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same heal as heal_ap with +1000 flat attack power (players[0].attack_power): 2 + 0.1295 x (291 + 1000) = 169.1845. Paired with heal_ap, the 0.1295 per attack power point is the difference of the two arms."
+    },
+    {
+      "spell": 562301,
+      "quote": "Only one beast can be befriended at a time.",
+      "trigger_spell": 562301,
+      "target": "area1",
+      "select_dummy": true,
+      "target_entry": 69,
+      "dummy_distance": 10,
+      "area_dummies": [
+        12.0
+      ],
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 562301
+      },
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Befriend Beast (control: a beast is befriended with nothing held)",
+      "kind": "metric_delta",
+      "variant": "second_control",
+      "label_suffix": "second_control",
+      "before_expected": 0,
+      "expected": 1,
+      "measure_actor": "area1",
+      "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. Control: Befriend is cast at beast B alone; the possess aura on B reads 0 before and 1 after."
+    },
+    {
+      "spell": 562301,
+      "quote": "Only one beast can be befriended at a time.",
+      "trigger_spell": 562301,
+      "target": "area1",
+      "select_dummy": true,
+      "target_entry": 69,
+      "dummy_distance": 10,
+      "area_dummies": [
+        12.0
+      ],
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 562301
+      },
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_spell": 562301,
+      "gate_timing": "start",
+      "setup_casts": [
+        562301
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "trigger_reset_after_setup": true,
+      "name": "Befriend Beast (a second beast is not befriended while the first is held)",
+      "kind": "metric_delta",
+      "variant": "second_refused",
+      "label_suffix": "second_refused",
+      "before_expected": 0,
+      "expected": 0,
+      "measure_actor": "area1",
+      "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. Befriend is cast at A (setup, 1600 ms), the possess aura on A is read to be present, then Befriend is cast at B and the possess aura on B is read: 0 (at most one beast held). The caster possessing A cannot send a cast of its own (SpellHandler.cpp:510-514, 533-536 drop the packet), so the read is the outcome state, not a refusal code. Control: second_control reads 1 on B when nothing is held."
+    },
+    {
+      "spell": 562301,
+      "quote": "Only one beast can be befriended at a time.",
+      "trigger_spell": 562301,
+      "target": "area1",
+      "select_dummy": true,
+      "target_entry": 69,
+      "dummy_distance": 10,
+      "area_dummies": [
+        12.0
+      ],
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 562301
+      },
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_spell": 562301,
+      "gate_timing": "start",
+      "setup_casts": [
+        562301
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "trigger_reset_after_setup": true,
+      "name": "Befriend Beast (the first beast stays befriended after a second cast)",
+      "kind": "metric_delta",
+      "variant": "first_held",
+      "label_suffix": "first_held",
+      "before_expected": 0,
+      "expected": 1,
+      "measure_actor": "dummy",
+      "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. The same two casts as second_refused; the possess aura on A reads 1 after the second cast (A 1 / B 0 is the stock outcome)."
     }
   ],
   "player_observations": [],
