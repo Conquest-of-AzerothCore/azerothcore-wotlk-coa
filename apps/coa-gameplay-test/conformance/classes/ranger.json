@@ -8012,10 +8012,10 @@
       },
       "before_expected": 7500,
       "expected": 23500,
-      "tolerance": 500,
+      "tolerance": 100,
       "wait_ms": 500,
       "expire_ms": 25000,
-      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 PERIODIC_DAMAGE, DurationIndex 35 = 4000 ms ($d); 804329 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) BasePoints 3999 + 1 = +4000 ms per stack on class mask word 2 0x80 = 575836's SpellFamilyFlags[2] ($/1000;804329s2 = 4 sec). The spell needs Advantage (CasterAuraSpell 804329; a cast without it fails 22), so the bare 4 s of $d cannot occur: one stack gives 4000 + 4000 = 8000 ms (before phase, the automatic fixture: remaining 7500 within 500 at 500 ms after the cast), five stacks 4000 + 5 x 4000 = 24000 ms (after phase, after_auras: remaining 23500 within 500). The 5 stacks are a precondition fixture named here (the subject is the bleed duration, applied for real). ADR 1346 keeps the count for the cast. Fix lane N22 (flow/fix/impl6) read 7488 and 23491 ms; tool lane 6 read 7495 and 23494 ms. expire_ms 25000 ends the 24000 ms bleed before the next arm."
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 PERIODIC_DAMAGE, DurationIndex 35 = 4000 ms ($d); 804329 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) BasePoints 3999 + 1 = +4000 ms per stack on class mask word 2 0x80 = 575836's SpellFamilyFlags[2] ($/1000;804329s2 = 4 sec). The spell needs Advantage (CasterAuraSpell 804329; a cast without it fails 22), so the bare 4 s of $d cannot occur: one stack gives 4000 + 4000 = 8000 ms (before phase, the automatic fixture: remaining 7500 within 100 at 500 ms after the cast), five stacks 4000 + 5 x 4000 = 24000 ms (after phase, after_auras: remaining 23500 within 100). The 5 stacks are a precondition fixture named here (the subject is the bleed duration, applied for real). ADR 1346 keeps the count for the cast. Fix lane N22 (flow/fix/impl6) read 7488 and 23491 ms; tool lane 6 read 7495 and 23494 ms. expire_ms 25000 ends the 24000 ms bleed before the next arm."
     },
     {
       "spell": 570014,
@@ -18040,10 +18040,10 @@
       },
       "before_expected": 9500,
       "expected": 29500,
-      "tolerance": 500,
+      "tolerance": 100,
       "wait_ms": 500,
       "expire_ms": 31000,
-      "observe_source": "Uncover Weakness 572178 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT (armor, BasePoints -26 + 1 = -25%), DurationIndex 28 = 5000 ms ($d). It needs Advantage (CasterAuraSpell 804329), so the bare $d cannot occur; Advantage Hidden 801700 (a companion of 804329 kept at the same stack count by aura_ascension_ranger_advantage, AscensionRangerSecondary.cpp:16) Effect[2] aura 107 SPELLMOD_DURATION BasePoints 4999 + 1 = +5000 ms per stack on class mask word 0 33554432 = 572178's SpellFamilyFlags[0]. One stack (before phase, the automatic fixture) gives 5000 + 5000 = 10000 ms (remaining 9500 within 500 at 500 ms after the cast); five stacks (after phase, after_auras, a precondition fixture named here) give 5000 + 5 x 5000 = 30000 ms (remaining 29500 within 500). Two stack counts give the base: (5 x 10000 - 30000) / 4 = 5000 ms = $d, and 5000 ms per stack. The dummy stands 10 yd away. expire_ms 31000 ends the first 10 s aura before the second cast. status6 value scenario read 9988 ms at one stack (the alert against the bare 5000 ms)."
+      "observe_source": "Uncover Weakness 572178 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT (armor, BasePoints -26 + 1 = -25%), DurationIndex 28 = 5000 ms ($d). It needs Advantage (CasterAuraSpell 804329), so the bare $d cannot occur; Advantage Hidden 801700 (a companion of 804329 kept at the same stack count by aura_ascension_ranger_advantage, AscensionRangerSecondary.cpp:16) Effect[2] aura 107 SPELLMOD_DURATION BasePoints 4999 + 1 = +5000 ms per stack on class mask word 0 33554432 = 572178's SpellFamilyFlags[0]. One stack (before phase, the automatic fixture) gives 5000 + 5000 = 10000 ms (remaining 9500 within 100 at 500 ms after the cast); five stacks (after phase, after_auras, a precondition fixture named here) give 5000 + 5 x 5000 = 30000 ms (remaining 29500 within 100). Two stack counts give the base: (5 x 10000 - 30000) / 4 = 5000 ms = $d, and 5000 ms per stack. The dummy stands 10 yd away. expire_ms 31000 ends the first 10 s aura before the second cast. status6 value scenario read 9988 ms at one stack (the alert against the bare 5000 ms)."
     },
     {
       "spell": 680276,
@@ -18070,10 +18070,10 @@
       },
       "before_expected": 7500,
       "expected": 23500,
-      "tolerance": 500,
+      "tolerance": 100,
       "wait_ms": 500,
       "expire_ms": 25000,
-      "observe_source": "Dirty Blades 680276 (Effect[0] aura 354, Effect[1] aura 107 on the caster, TargetA 1), DurationIndex 35 = 4000 ms ($d). It needs Advantage (CasterAuraSpell 804329), so the bare $d cannot occur; 804329 Effect[1] aura 107 SPELLMOD_DURATION BasePoints 3999 + 1 = +4000 ms per stack on class mask word 0 16777216 = 680276's SpellFamilyFlags[0]. One stack (before phase, the automatic fixture) gives 4000 + 4000 = 8000 ms (remaining 7500 within 500 at 500 ms after the cast); five stacks (after phase, after_auras, a precondition fixture named here) give 4000 + 5 x 4000 = 24000 ms (remaining 23500 within 500). Two stack counts give the base: (5 x 8000 - 24000) / 4 = 4000 ms = $d. expire_ms 25000 ends the first 8 s buff before the second cast. status6 value scenario read 7991 ms at one stack (the alert against the bare 4000 ms)."
+      "observe_source": "Dirty Blades 680276 (Effect[0] aura 354, Effect[1] aura 107 on the caster, TargetA 1), DurationIndex 35 = 4000 ms ($d). It needs Advantage (CasterAuraSpell 804329), so the bare $d cannot occur; 804329 Effect[1] aura 107 SPELLMOD_DURATION BasePoints 3999 + 1 = +4000 ms per stack on class mask word 0 16777216 = 680276's SpellFamilyFlags[0]. One stack (before phase, the automatic fixture) gives 4000 + 4000 = 8000 ms (remaining 7500 within 100 at 500 ms after the cast); five stacks (after phase, after_auras, a precondition fixture named here) give 4000 + 5 x 4000 = 24000 ms (remaining 23500 within 100). Two stack counts give the base: (5 x 8000 - 24000) / 4 = 4000 ms = $d. expire_ms 25000 ends the first 8 s buff before the second cast. status6 value scenario read 7991 ms at one stack (the alert against the bare 4000 ms)."
     },
     {
       "spell": 803104,
