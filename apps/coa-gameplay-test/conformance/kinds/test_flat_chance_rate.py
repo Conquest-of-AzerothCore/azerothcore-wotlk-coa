@@ -332,5 +332,87 @@ class FlatChanceRateTests(unittest.TestCase):
         self.assertEqual(verdict.status, 'ok')
 
 
+HASTE = {'spell': 3045, 'stacks': 1, 'source': 'Rapid Fire ranged haste set per attempt', 'effect': 0, 'amount': 15}
+TIMED = {'hand': 2, 'expected_ms': 950.0, 'tolerance_ms': 10.0}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceAttemptHasteTests(unittest.TestCase):
+    def built(self, entry, **changes):
+        return behaviour_scenario(CLASS_FILE, {**entry, **changes})
+
+    def test_an_attempt_aura_amount_is_set_with_its_effect_before_every_trigger(self):
+        scenario, [expectation] = self.built(TICK, attempt_auras=[RESIST, HASTE])
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        hastes = [index for index, step in enumerate(steps) if step['action'] == 'set_aura' and step['spell'] == 3045]
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == HEX]
+        self.assertEqual(len(hastes), len(casts))
+        self.assertEqual({(steps[index]['effect'], steps[index]['amount']) for index in hastes}, {(0, 15)})
+        self.assertTrue(all(haste < cast for haste, cast in zip(hastes, casts)))
+        self.assertIn('3045 (1 stack) with effect 0 amount 15 set by harness set_aura', expectation.model['fixtures'])
+        resists = [step for step in steps if step['action'] == 'set_aura' and step['spell'] == RESIST['spell']]
+        self.assertTrue(resists and all('effect' not in step and 'amount' not in step for step in resists))
+
+    def test_an_entry_without_amounts_or_attack_time_is_unchanged(self):
+        scenario, [expectation] = self.built(TICK)
+        self.assertNotIn('attack_time', expectation.model)
+        self.assertFalse([step for step in scenario['steps'] if step.get('metric') == 'attack_time_ms'])
+        self.assertNotIn('amount', expectation.model['fixtures'])
+
+    def test_the_attack_time_is_read_on_every_stream_after_the_treatment_arm(self):
+        scenario, [expectation] = self.built(TICK_STREAMS, attempt_auras=[RESIST, HASTE], attack_time=TIMED)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        reads = [index for index, step in enumerate(steps) if step.get('metric') == 'attack_time_ms']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == HEX]
+        self.assertEqual(len(reads), TICK_STREAMS['streams'])
+        self.assertLess(casts[-1], reads[0])
+        self.assertEqual({steps[index]['hand'] for index in reads}, {2})
+        self.assertEqual(len(set(steps[index]['actor'] for index in reads)), TICK_STREAMS['streams'])
+        self.assertEqual([steps[index]['label'] for index in reads], expectation.model['attack_time']['labels'])
+        self.assertIn('attack time of hand 2 is read at the end of the treatment arm', scenario['contract'])
+
+    def test_an_attack_time_off_its_statement_or_missing_is_unmeasured(self):
+        timed = {**TICK, 'attempt_auras': [RESIST, HASTE], 'attack_time': TIMED}
+        _, [expectation] = self.built(timed)
+        labels = expectation.model['attack_time']['labels']
+
+        def judged(read):
+            runs = []
+            for index in range(timed['parts']):
+                fake = counted_run(expectation, {'unlearned': (10, 0), 'treatment': (900, 180 + (6 if index % 2
+                                                                                                else -6))})
+                if read is not None:
+                    fake.values.update({label: read for label in labels})
+                runs.append(fake)
+            return POOLED_JUDGE(base_verdict(expectation), runs, expectation.model)
+
+        held = judged(955.0)
+        self.assertEqual(held.status, 'ok')
+        self.assertIn('attack time of hand 2 held at 950 ms within 10 in every part', held.explanation)
+        for read in (1200.0, None):
+            with self.subTest(read=read):
+                self.assertEqual(judged(read).status, 'unmeasured')
+
+    def test_mutant_an_unhasted_period_reads_as_another_arm(self):
+        timed = {**TICK, 'attempt_auras': [RESIST, HASTE], 'attack_time': {**TIMED, 'expected_ms': 1050.0}}
+        _, [expectation] = self.built(timed)
+        fake = counted_run(expectation, {'unlearned': (10, 0), 'treatment': (900, 180)})
+        fake.values.update({label: 950.0 for label in expectation.model['attack_time']['labels']})
+        verdict = POOLED_JUDGE(base_verdict(expectation), [fake], expectation.model)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('reads 950 ms', verdict.explanation)
+
+    def test_refused_haste_inputs(self):
+        for changes in ({'attempt_auras': [{**HASTE, 'amount': None}]},
+                        {'attempt_auras': [{key: value for key, value in HASTE.items() if key != 'amount'}]},
+                        {'attempt_auras': [{**HASTE, 'effect': 3}]}, {'attempt_auras': [{**HASTE, 'extra': 1}]},
+                        {'attack_time': {**TIMED, 'hand': 3}}, {'attack_time': {'hand': 2, 'expected_ms': 950.0}},
+                        {'attack_time': {**TIMED, 'tolerance_ms': 0}}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.built(TICK, **changes)
+
+
 if __name__ == '__main__':
     unittest.main()
