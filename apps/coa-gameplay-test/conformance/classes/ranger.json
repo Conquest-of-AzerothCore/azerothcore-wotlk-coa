@@ -10158,6 +10158,35 @@
       "observe_source": "806973 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Marked for Death 806974 (DurationIndex 28 = 5000 ms, Effect[0] aura 275 SPELL_AURA_MOD_IGNORE_SHAPESHIFT on the Elude abilities) on a critical direct hit (spell_proc 806973 ProcFlags 69972, HitMask 2, rev_20260921_40_ranger_dead_procs.sql) of a target below 35% health: the conditions row (24, 0, 806973, 0, 0, 38, 1, 35, 2) of rev_20261127_12_ranger_marked_for_death_health_gate.sql (CONDITION_HP_PCT on the struck enemy, COMP_TYPE_LOW, strictly below 35; Ranger ADR 0018, fix note N31; the row was missing before, and a critical hit at 60% granted the aura). The record's own ProcChance 100 is used (the tooltip states no chance). The caster wears the Daggers set (the class default). One forced ranged critical Quick Shot 572732 at the dummy 10 yd away held at [34, 30]% health in the two phases (the dummy is set at the start of each phase): the aura 806974 reads 1 on the caster 2500 ms after it, against 0 without the passive (control, same cast)."
     },
     {
+      "spell": 806973,
+      "name": "Marked for Death (a critical Quick Shot at 30% health on the Polearm set grants nothing)",
+      "kind": "metric_delta",
+      "variant": "crit_below_polearm",
+      "label_suffix": "crit_below_polearm",
+      "quote": "While you have daggers equipped, direct critical strikes on enemies below 35% health now have a chance to allow the use of abilities as if you were in Elude for $806974d.",
+      "trigger_spell": 572732,
+      "gate_spell": 806973,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "force_crit": "ranged",
+      "phase_target_health_pct": [
+        34,
+        30
+      ],
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 806974
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The same fixture as crit_below (one forced ranged critical Quick Shot 572732 at the dummy 10 yd away held at [34, 30]% health, the aura 806974 read on the caster 2500 ms after it) with the Polearm set worn instead of the Daggers set (two-hand polearm 15811, off hand empty, bow 3027): the clause is conditional on daggers equipped (M-r31-1, contrasting-weapon arm), so the aura reads 0. The positive control is crit_below, the same cast on the Daggers set, 1 in the same prove. The gate is aura_ascension_ranger_marked_for_death (Ranger ADR 0037).",
+      "weapon_set": "Polearm"
+    },
+    {
       "spell": 560698,
       "name": "Elven Enchantments (five stacks: an Incendiary Shot completes by 1.5 s)",
       "kind": "metric_delta",
