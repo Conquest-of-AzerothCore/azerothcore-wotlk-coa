@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "name": "Tinker: Overcharge near a PvP-flagged ally overcharges the beacons without flagging the Tinker (#13999)",
+  "contract": [
+    "#13999: 'Overcharge turns on pvp mode' in Stormwind after deploying beacons. Overcharge 524835 has one",
+    "effect, SPELL_EFFECT_HEAL with TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ALLY (radius index 23); its tooltip",
+    "only overcharges the Tinker's active beacons. The script prevents the default heal and overcharges",
+    "Devices(player) once, never using the hit unit, but every PvP-flagged ally in the area (a Stormwind guard or",
+    "a flagged player) still becomes a hit target, and Spell::DoSpellHitOnUnit flags a player caster through",
+    "UpdatePvP(true) for such a hit. The expected result follows from the tooltip, independent of the current",
+    "code: the Tinker stays unflagged. A PvP-flagged, ungrouped ally stands 1 yd from the Tinker. Overcharge must",
+    "still reach the Restorative Beacon 50037, proved by its 560710 heal on the Tinker, and the Tinker's native",
+    "PvP flag (Unit::IsPvP) must stay clear."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "players": [
+    { "id": "tinker", "race": 1, "class": 28, "level": 80, "allow_regeneration": false },
+    { "id": "flagged", "race": 1, "class": 1, "level": 80, "allow_regeneration": false }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "teleport", "actor": "tinker", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "flagged", "map": 0, "x": -9618.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "pvp", "label": "Flag the ally standing next to the Tinker", "actor": "flagged", "enabled": true },
+    {
+      "action": "assert", "label": "SETUP: the nearby ally is PvP-flagged", "actor": "flagged",
+      "metric": "pvp_flagged", "equals": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: the Tinker starts unflagged", "actor": "tinker", "metric": "pvp_flagged",
+      "equals": 0
+    },
+    { "action": "learn", "actor": "tinker", "spell": 801801 },
+    { "action": "learn", "actor": "tinker", "spell": 524835 },
+    { "action": "set_aura", "actor": "tinker", "spell": 524834, "stacks": 1 },
+    { "action": "cast", "actor": "tinker", "spell": 801801 },
+    {
+      "action": "assert", "label": "SETUP: the Restorative Beacon is summoned", "actor": "tinker",
+      "metric": "owned_creature_count", "entry": 50037, "equals": 1, "within_ms": 3000
+    },
+    { "action": "wait", "ms": 1600 },
+    {
+      "action": "assert", "label": "SETUP: deploying the beacon left the Tinker unflagged", "actor": "tinker",
+      "metric": "pvp_flagged", "equals": 0
+    },
+    { "action": "set_health", "actor": "tinker", "value": 100 },
+    { "action": "cast", "actor": "tinker", "spell": 524835 },
+    {
+      "action": "assert", "label": "Overcharge still overcharges the beacon", "actor": "tinker",
+      "metric": "spell_heal_count", "spell": 560710, "caster_entry": 50037, "target": "tinker", "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Overcharge did not flag the Tinker for PvP", "actor": "tinker",
+      "metric": "pvp_flagged", "equals": 0
+    }
+  ]
+}
