@@ -415,9 +415,16 @@
     "spell": 500103,
     "clause": "and up to $681109i nearby enemies.",
     "labels": [
-      "500103 effect_value #1"
+      "500103 effect_value #1",
+      "500103 behaviour_metric_delta fire_arrows_four",
+      "500103 behaviour_metric_delta fire_arrows_three"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner10/prove-01",
+    "claim_index": 30,
+    "note": "Fire Arrows strike the target and up to 3 nearby enemies. With spell_ascension_ranger_area_extra_targets bound to 681109 (rev_20261128_01, Ranger ADR 0028) the explicit target is removed from the area candidates before the cap: fire_arrows_four reads 4 of 7 enemies and the control fire_arrows_three 3 of 3, in both runs. Regression ranger-area-extra-targets-twelve-enemies: 20 Quick Shots, 4 of 12 every shot, twice. Before the fix (inv12) 4 x 9 and 3 x 3 of 12 shots with 7 enemies; the s5b reading 3 was one outcome of the draw."
   },
   {
     "spell": 500103,
@@ -580,9 +587,16 @@
     "spell": 520568,
     "clause": "Knock an enemy over the head, sapping them for $520568d (8 sec vs players).",
     "labels": [
-      "520568 aura_duration_ms #0"
+      "520568 aura_duration_ms #0",
+      "520568 behaviour_metric_delta player_lasts",
+      "520568 behaviour_metric_delta player_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner10/prove-01",
+    "claim_index": 44,
+    "note": "Blackjack saps a player for 8 s. With the 520568 branch in GetDiminishingReturnsLimitDuration (Ranger ADR 0029): player_lasts reads the sap present 7.6 s after the cast and player_ends reads it gone at 8.4 s, in both runs; sap_duration keeps 40000 ms on Kobold Vermin 6. Regression ranger-blackjack-eight-seconds-versus-players: 7791 ms left at 0.2 s on the player, 39794 ms on the creature, twice. Before the fix (inv12) 9791 ms left at 0.2 s, gone at 10.4 s."
   },
   {
     "spell": 520568,
@@ -1254,9 +1268,15 @@
     "clause": "and up to $i enemies within $a1 yds,",
     "labels": [
       "524870 effect_value #1",
-      "524870 effect_radius e0 #2"
+      "524870 effect_radius e0 #2",
+      "524870 behaviour_metric_delta target_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner10/prove-01",
+    "claim_index": 92,
+    "note": "Incendiary Shot strikes an enemy and up to 5 more within 6 yd. With spell_ascension_ranger_area_extra_targets bound to 524870 (rev_20261128_01, Ranger ADR 0028): target_count reads 6 of 12 enemies in both runs. Regression ranger-area-extra-targets-twelve-enemies: 10 judged casts, 6 of 12 every cast, twice; control 3 of 3. Before the fix (inv12) 6 x 6 and 5 x 5 of 11 landed casts."
   },
   {
     "spell": 524870,
