@@ -1,5 +1,5 @@
 -- Sentinel Hill training yard: the eight Militia Recruits stop wandering. Two shoot at the archery targets
--- (the stock Silvermoon Ranger Shoot Bow casts, each aimed at an invisible Honor Hold target dummy under its
+-- (the stock Ferlynn Windsong Shoot cast, each aimed at an invisible Honor Hold target dummy in front of its
 -- target), two spar, two swing at the dummies, one sits on a bench and one sits by the spar. Each spawn keeps
 -- the entry's Militia Training spar rows, since a spawn script replaces the entry script.
 DELETE FROM `creature_equip_template` WHERE `CreatureID` = 255339 AND `ID` IN (1, 2);
@@ -29,8 +29,8 @@ INSERT INTO `creature_addon` (`guid`, `path_id`, `mount`, `bytes1`, `bytes2`, `e
 
 DELETE FROM `creature` WHERE `guid` IN (12142446, 12142447);
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`, `CreateObject`, `Comment`) VALUES
-(12142446, 16899, 0, 0, 0, 1, 1, 0, -10739.92, 991.33, 38.20, 5.425, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Sentinel Hill north archery target (Shoot Bow 29121)'),
-(12142447, 16898, 0, 0, 0, 1, 1, 0, -10740.72, 982.20, 38.30, 5.425, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Sentinel Hill south archery target (Shoot Bow 29122)');
+(12142446, 16899, 0, 0, 0, 1, 1, 0, -10739.92, 991.33, 37.30, 5.425, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Sentinel Hill north archery target (Shoot 42611)'),
+(12142447, 16898, 0, 0, 0, 1, 1, 0, -10740.72, 982.20, 37.40, 5.425, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Sentinel Hill south archery target (Shoot 42611)');
 
 DELETE FROM `smart_scripts` WHERE `entryorguid` IN (-9950111, -9950103, -9950101, -9950114, -9950113, -9950112, -9950102, -9950104) AND `source_type` = 0;
 INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`, `event_param6`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_param4`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES
@@ -44,7 +44,7 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (-9950111, 0, 7, 8, 7, 0, 100, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Evade - Restore Faction'),
 (-9950111, 0, 8, 9, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 82, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Link - Add Npc Flag Gossip'),
 (-9950111, 0, 9, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 142, 100, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Link - Set Health 100%'),
-(-9950111, 0, 10, 0, 1, 0, 100, 0, 3000, 3000, 6000, 9000, 0, 0, 11, 29121, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - Out of Combat - Cast ''Shoot Bow'''),
+(-9950111, 0, 10, 0, 1, 0, 100, 0, 3000, 3000, 6000, 9000, 0, 0, 11, 42611, 0, 0, 0, 0, 0, 10, 12142446, 16899, 0, 0, 0, 0, 0, 0, 'Militia Recruit - Out of Combat - Cast ''Shoot'''),
 (-9950103, 0, 0, 0, 25, 0, 100, 0, 0, 0, 0, 0, 0, 0, 42, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Reset - Set Invincibility Hp Level 1'),
 (-9950103, 0, 1, 2, 2, 0, 100, 0, 0, 1, 1000, 1000, 0, 0, 33, 255339, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - Between 0-1% Health - Quest Credit ''Militia Training'''),
 (-9950103, 0, 2, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Link - Evade'),
@@ -55,7 +55,7 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (-9950103, 0, 7, 8, 7, 0, 100, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Evade - Restore Faction'),
 (-9950103, 0, 8, 9, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 82, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Link - Add Npc Flag Gossip'),
 (-9950103, 0, 9, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 142, 100, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Link - Set Health 100%'),
-(-9950103, 0, 10, 0, 1, 0, 100, 0, 6000, 6000, 6000, 9000, 0, 0, 11, 29122, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - Out of Combat - Cast ''Shoot Bow'''),
+(-9950103, 0, 10, 0, 1, 0, 100, 0, 6000, 6000, 6000, 9000, 0, 0, 11, 42611, 0, 0, 0, 0, 0, 10, 12142447, 16898, 0, 0, 0, 0, 0, 0, 'Militia Recruit - Out of Combat - Cast ''Shoot'''),
 (-9950101, 0, 0, 0, 25, 0, 100, 0, 0, 0, 0, 0, 0, 0, 42, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Reset - Set Invincibility Hp Level 1'),
 (-9950101, 0, 1, 2, 2, 0, 100, 0, 0, 1, 1000, 1000, 0, 0, 33, 255339, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - Between 0-1% Health - Quest Credit ''Militia Training'''),
 (-9950101, 0, 2, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 'Militia Recruit - On Link - Evade'),
