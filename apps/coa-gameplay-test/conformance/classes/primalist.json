@@ -46670,6 +46670,4626 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Non-crit negative control for 681480 Volcanic Blast Rank 2 (rev_1789379311228000700.sql:122 HitMask=2 CRIT, matching Rank 1 680451 non_crit_control): with Blessed Resilience 33143 preventing crits on dummy and 823764 on caster, Stoneshard 681536 (Rank 9, Physical school) lands in both arms (spell_damage_count 1 before -> 2 after) while 681353 stays 0 (100% deterministic even with Spell.dbc ProcChance=90). Fix-wave gate: if ProcChance=90 is patched to 100 (pending owner ruling per G-37 criterion 3), physical_crit_ratio (0.40), nature_crit_ratio (0.40), and nearby_splash MUST be added to primalist.json and primalist_clauses.json before closing clause 314. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 681480/680451/681353 (Primalist positive controls: 520745 Earthquake 16,964 ticks / 3,277 casts across 17 logs); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 6155, mind_of_ascension_talent.csv) list 680451/681480 as Volcanic Blast ranks 1-2; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504226,
+      "name": "Sharpened Claws (caster +5% Armor penetration per direct crit stack)",
+      "kind": "metric_delta",
+      "variant": "caster_arp",
+      "label_suffix": "caster_arp",
+      "quote": "Your direct critical strikes now increase your and your pet's Armor penetration by $504225s1% for $504225d,",
+      "trigger_spell": 706342,
+      "gate_spell": 504226,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "player_attack_power": 20000,
+      "learn": [
+        23881
+      ],
+      "phase_auras": [
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          15000
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 23881,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        }
+      ],
+      "tamed_pet": {
+        "distance": 2.0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 504225
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms 1st stack from 706342 crit (active when 23881 hits) plus 2nd stack from 23881's own crit."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 23881,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms zero-variance Bloodthirst 23881 lands once in each phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 23881,
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 2017,
+      "expected_ratio": 2.016949,
+      "tolerance": 0.004,
+      "wait_ms": 400,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "$504225s1% = 5% ArP (Spell.dbc 504225 Effect[0] aura 280 SPELL_AURA_MOD_TARGET_ARMOR_PCT BasePoints 4 + DieSides 1 = 5%, StackAmount 3, DurationIndex 1 = 10000 ms; rev_1789904500306936600.sql spell_proc 504226 ProcFlags 69972 direct damage crits + aura_ascension_primalist_direct_damage in AscensionPrimalistGuidance.cpp:40-63). Against armored L60 dummy (+15000 armor via 673 -> A ~ 15528, ClassicPlusCombat::ArmorConstant(60)=5500, Unit.cpp:2525-2560), 5% ArP multiplies kept physical damage by exact 3/(3 - 0.05) = 1.016949 (independent of base armor in [2750, 16500]). Trigger 706342 crits (granting stack #1), then zero-variance Bloodthirst 23881 (DieSides 1, player_attack_power +20000, uniform crit, adding stack #2 after hitting) lands once per phase: cumulative after/before = 1 + 1.016949 = 2.016949 +- 0.004 (excludes no-op 2.0000 and doubled 2.0345). coa-history: 504226 0 events (passive), 504225 7118 events across 8 logs (198 applied, 257 dose, 6464 refresh, 199 removed); coabuildhub and advancement.tsv 7330 match. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "dummy_distance": 2.0
+    },
+    {
+      "spell": 504226,
+      "name": "Sharpened Claws (pet +5% Armor penetration per stack, 1 stack)",
+      "kind": "metric_delta",
+      "variant": "pet_arp_1stack",
+      "label_suffix": "pet_arp_1stack",
+      "quote": "and your pet's Armor penetration by $504225s1%",
+      "trigger_spell": 706342,
+      "gate_spell": 504226,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          15000
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ],
+          [
+            431149,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 572125
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 stack of Sharpened Claws pet buff 572125 after 1 owner direct crit."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 3009,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms L60 pet Claw Rank 8 (3009) lands once in each phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 3009,
+        "pet": true,
+        "target": "dummy"
+      },
+      "before_expected": 500,
+      "expected": 1008,
+      "expected_ratio": 2.016949,
+      "tolerance": 0.008,
+      "wait_ms": 400,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "$504225s1% = 5% pet ArP (Spell.dbc 504225 Effect[1] triggers 572125 on TARGET_UNIT_PET, 572125 Effect[1] aura 280 BasePoints 4 + DieSides 1 = 5%, StackAmount 3, DurationIndex 1 = 10000 ms; consumed for pets in Unit.cpp:2512-2521). Tames L60 Bear 1188 (knows Claw Rank 8 3009, level 56, exact L60 ArmorConstant(60)=5500, spell_bonus_data direct_ap_bonus 0.07) at 2 yd next to dummy_distance 2 yd with pet_auras 62627 (-100% crit, +100% hit, +10000 expertise) and 431149 (+150001 pet AP -> +10500 Claw bonus shrinking base 16-pt spread to +-0.08%, ~2900 armored damage). Against armored L60 dummy (+15000 armor via 673 -> A ~ 15528), 1 stack of 572125 multiplies pet Claw 3009 damage by exact 3/(3 - 0.05) = 1.016949: cumulative after/before = 2.016949 +- 0.008 (excludes no-op 2.0000 and 2-stack 2.0345). Paired with pet_arp_3stacks. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504226,
+      "name": "Sharpened Claws (pet +15% Armor penetration at 3 stacks)",
+      "kind": "metric_delta",
+      "variant": "pet_arp_3stacks",
+      "label_suffix": "pet_arp_3stacks",
+      "quote": "and your pet's Armor penetration by $504225s1%",
+      "trigger_spell": 23881,
+      "gate_spell": 504226,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          15000
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 23881,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 23881,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        }
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ],
+          [
+            431149,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 572125
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 3 stacks of Sharpened Claws pet buff 572125 after 3 Bloodthirst direct crits."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 3009,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms L60 pet Claw 3009 lands once in each phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 3009,
+        "pet": true,
+        "target": "dummy"
+      },
+      "before_expected": 500,
+      "expected": 1026,
+      "expected_ratio": 2.052632,
+      "tolerance": 0.008,
+      "wait_ms": 400,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "3-stack pet ArP (+15% via 572125 Effect[1] aura 280 x 3 stacks, Unit.cpp:2512-2521) after 3 direct crits of Bloodthirst 23881 (0 CD, no charges; after_trigger_casts ORDER 28 runs before tamed_pet pet_casts ORDER 46). Pet carries 62627 (-100% crit, +100% hit, +10000 expertise) and 431149 (+150001 pet AP -> +-0.08% spread on Claw 3009). Against armored L60 dummy (+15000 armor via 673 -> A ~ 15528), 15% ArP on L60 Bear Claw 3009 yields exact 3/(3 - 0.15) = 1.052632 -> cumulative after/before = 2.052632 +- 0.008 (excludes 0% 2.000, 1-stack 2.017, 2-stack 2.034, and doubled 2.111). Paired with pet_arp_1stack. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504226,
+      "name": "Sharpened Claws (duration $504225d = 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $504225d",
+      "trigger_spell": 706342,
+      "gate_spell": 504226,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 572125
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms pet buff 572125 is also active at the 9500 ms reading."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504225
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9200,
+          9800
+        ],
+        "expired": [
+          10200,
+          10800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$504225d = 10000 ms (Spell.dbc 504225 and 572125 both DurationIndex 1 = 10000 ms in SpellDuration.dbc). Control reads aura 504225 absent (0) before cast; after 1 Rylak's Bite 706342 crit, reads 504225 present (1) and pet 572125 present (1) at 9500 ms (game_time [9200, 9800], > 9000 = -10%), then 504225 expired (0) at 10500 ms (game_time [10200, 10800], < 11000 = +10%), excluding +-10% on both sides. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504226,
+      "name": "Sharpened Claws (stacks capped at $504225u = 3 on caster and pet)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking $504225u times.",
+      "trigger_spell": 23881,
+      "gate_spell": 504226,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "after_trigger_casts": [
+        {
+          "spell": 23881,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 23881,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 23881,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        }
+      ],
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 572125
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms pet buff 572125 also caps at 3 stacks after 4 direct crits."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 23881,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "Confirms 4 direct crits of Bloodthirst 23881 landed in each phase."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504225
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "$504225u = 3 (Spell.dbc 504225 and 572125 both StackAmount 3). 4 direct crits of Bloodthirst 23881 (200 Rage each, 0 CD, 1.6 s apart, well within 10 s duration) land in both phases (confirmed by spell_damage_count 4 -> 8): before learning 504226 caster 504225 and pet 572125 read 0; after learning 504226 both cap at exact 3 stacks (not 4). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504874,
+      "name": "Bloody Claws (1 stack reduces enemy periodic healing received by 10%)",
+      "kind": "metric_delta",
+      "variant": "hot_reduction_1stack",
+      "label_suffix": "hot_reduction_1stack",
+      "quote": "Damage dealt by your pet now reduces the enemies periodic healing received by $505226s1%",
+      "trigger_spell": 500940,
+      "gate_spell": 504874,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 6,
+      "enemy_player_class": 11,
+      "enemy_spell_power": 2000,
+      "enemy_casts": [
+        92769
+      ],
+      "enemy_cast_wait_ms": 2300,
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_stance": 0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 92769,
+        "target": "enemy"
+      },
+      "before_expected": 100,
+      "expected": 190,
+      "expected_ratio": 1.9,
+      "tolerance": 0.015,
+      "wait_ms": 400,
+      "expire_ms": 36000,
+      "void_on_cast_failure": true,
+      "observe_source": "$505226s1% = 10% periodic healing reduction per stack (Spell.dbc 504874 Effect[0] 190 APPLY_AURA_TO_SUMMONS aura 42 triggers 505226; 505226 Effect[0] aura 259 SPELL_AURA_MOD_HOT_PCT BasePoints -11 + DieSides 1 = -10%, StackAmount 3, DurationIndex 8 = 15000 ms; rev_1789936969787775800.sql + AscensionPrimalistBloodyClaws.cpp). With pet_stance 0 (passive, preventing extra melee/Claw hits), Primal Shred 500940 makes L60 pet apply 504669 bleed (1st tick at ~200 ms -> exact 1 stack of 505226); L60 Tauren Druid enemy (race 6, class 11) casts Cryotherapy 92769 (2000 ms duration, 1000 ms period, BasePoints 100 + DieSides 1 = 101, zero bloom/tail) completing both ticks by 2700 ms (before 2nd 504669 tick at ~3200 ms): cumulative after/before = 1 + 0.90 = 1.90 +- 0.015 (excludes no-op 2.00 and 2-stack 1.80). coa-history: 504874 0, 505226 0; coabuildhub shows -10%, advancement.tsv 12430 matches. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504874,
+      "name": "Bloody Claws (3 stacks reduce enemy periodic healing received by 30%)",
+      "kind": "metric_delta",
+      "variant": "hot_reduction_3stacks",
+      "label_suffix": "hot_reduction_3stacks",
+      "quote": "Damage dealt by your pet now reduces the enemies periodic healing received by $505226s1%",
+      "trigger_spell": 500940,
+      "gate_spell": 504874,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 6,
+      "enemy_player_class": 11,
+      "enemy_spell_power": 2000,
+      "enemy_casts": [
+        9840
+      ],
+      "enemy_cast_wait_ms": 15500,
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_stance": 0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 9840,
+        "target": "enemy"
+      },
+      "before_expected": 300,
+      "expected": 510,
+      "expected_ratio": 1.7,
+      "tolerance": 0.015,
+      "wait_ms": 9500,
+      "expire_ms": 23000,
+      "void_on_cast_failure": true,
+      "observe_source": "3-stack periodic healing reduction (-30%, 505226 aura 259 -10% x 3). Primal Shred 500940 pet bleed 504669 ticks 4 times over 9500 ms (capped at 3 stacks of 505226), then L60 Tauren Druid enemy (race 6, class 11) casts Rejuvenation R10 9840 (SpellLevel 52 <= 60, 3000 ms period, DieSides 1, enemy_spell_power 2000, 5 ticks in 15500 ms): cumulative after/before = 1 + 0.70 = 1.70 +- 0.015 (excludes no-op 2.00, 1-stack 1.90, 2-stack 1.80, and 4-stack 1.60). Paired with hot_reduction_1stack. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 504874,
+      "name": "Bloody Claws (duration $505226d = 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $505226d",
+      "trigger_spell": 60235,
+      "gate_spell": 504874,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 2.0,
+      "measure_actor": "dummy",
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 100,
+            "target": "dummy",
+            "in_before": false
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 505226
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14300,
+      "expiry_wait_ms": 1300,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13800,
+          14900
+        ],
+        "expired": [
+          15300,
+          16300
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$505226d = 15000 ms (Spell.dbc 505226 DurationIndex 8 = 15000 ms in SpellDuration.dbc). Single L60 pet Claw 3009 cast (pet_auras 62627 eliminating miss/dodge/parry) at +100 ms applies 505226 (expires at ~15100 ms). Reads 505226 absent (0) in uncast control, present (1) at ~14400 ms (game_time [13800, 14900], > 13600 = 100 + 13500 = -10%), and expired (0) at ~15700 ms (game_time [15300, 16300], < 16600 = 100 + 16500 = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 504874,
+      "name": "Bloody Claws (stacks capped at $505226u = 3)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking $505226u times.",
+      "trigger_spell": 60235,
+      "gate_spell": 504874,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 2.0,
+      "measure_actor": "dummy",
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 100,
+            "target": "dummy",
+            "in_before": true
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 1600,
+            "target": "dummy",
+            "in_before": true
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 1600,
+            "target": "dummy",
+            "in_before": true
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 1600,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 3009,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "Confirms 4 L60 pet Claw 3009 hits landed in each phase."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 505226
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "$505226u = 3 (Spell.dbc 505226 StackAmount 3). 4 L60 pet Claw 3009 casts land on dummy in each phase (confirmed by spell_damage_count 4 -> 8): before learning 504874 dummy has 0 stacks of 505226; after learning 504874 stacks cap at exact 3 (not 4). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 800141,
+      "name": "Rips and Tears (owner Primalist DoT generates 2 Rage per tick)",
+      "kind": "metric_delta",
+      "variant": "owner_dot_rage",
+      "label_suffix": "owner_dot_rage",
+      "quote": "Periodic damage dealt by your Primailst spells or your pet now generates 2 Rage for you",
+      "trigger_spell": 503264,
+      "gate_spell": 800141,
+      "target": "dummy",
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "tamed_pet": {
+        "pet_power": [
+          2,
+          0
+        ],
+        "unlearn_after_tame": [
+          537218
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503264,
+              "target": "dummy"
+            },
+            "before_expected": 5,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "Confirms Seismic Crash 503264 deals 5 periodic ticks (initial + 4 over 1000 ms) per phase."
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 521233,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Literal '2 Rage' = 20 internal Rage per periodic tick (Spell.dbc 521233 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 POWER_RAGE BasePoints 19 + DieSides 1 = 20; AscensionPrimalistRipsAndTears.cpp UNITHOOK_ON_PERIODIC_DAMAGE_RESULT triggers 521233 on owner and 521231 on pet for SpellFamilyName 37 or pet periodic damage). Seismic Crash 503264 (SpellFamilyName 37, 5 ticks per cast: initial + 4 at 250 ms over 1000 ms) with unlearn_after_tame [537218] and disable_regeneration: 0 before learning 800141, exact 100 internal Rage (5 x 20) after. coa-history: 800141 0 (passive), 521233 22891 events across 21 logs (exact 2), 521231 817 events across 3 logs (exact 5); coabuildhub matches ('2 Rage ... 5 Focus'). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800141,
+      "name": "Rips and Tears (owner Primalist DoT generates 5 Focus for pet per tick)",
+      "kind": "metric_delta",
+      "variant": "owner_dot_pet_focus",
+      "label_suffix": "owner_dot_pet_focus",
+      "quote": "and 5 Focus for your pet.",
+      "trigger_spell": 503264,
+      "gate_spell": 800141,
+      "target": "dummy",
+      "phase_power": [
+        1,
+        0,
+        0
+      ],
+      "disable_regeneration": true,
+      "tamed_pet": {
+        "pet_power": [
+          2,
+          0
+        ],
+        "unlearn_after_tame": [
+          537218
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503264,
+              "target": "dummy"
+            },
+            "before_expected": 5,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "Confirms Seismic Crash 503264 deals 5 periodic ticks per phase."
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 521231,
+        "target": "caster",
+        "target_pet": true,
+        "power": 2
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Literal '5 Focus' per periodic tick (Spell.dbc 521231 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 2 POWER_FOCUS BasePoints 4 + DieSides 1 = 5, TargetA 5 TARGET_UNIT_PET; AscensionPrimalistRipsAndTears.cpp). Seismic Crash 503264 (5 periodic ticks) generates 0 pet Focus before learning 800141 and exact 25 Focus (5 x 5) after. Paired with pet_dot_rage_and_focus. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800141,
+      "name": "Rips and Tears (pet periodic damage generates 2 Rage and 5 Focus per tick)",
+      "kind": "metric_delta",
+      "variant": "pet_dot_rage_and_focus",
+      "label_suffix": "pet_dot_rage_and_focus",
+      "quote": "Periodic damage dealt by your Primailst spells or your pet now generates 2 Rage for you",
+      "trigger_spell": 500940,
+      "gate_spell": 800141,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          0
+        ],
+        "unlearn_after_tame": [
+          537218
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_energize_total",
+            "fields": {
+              "spell": 521231,
+              "target": "caster",
+              "target_pet": true,
+              "power": 2
+            },
+            "before_expected": 0,
+            "expected": 40,
+            "tolerance": 0,
+            "source": "Confirms pet periodic damage also generates 5 Focus x 8 ticks = 40 pet Focus."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504669,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 8,
+            "expected": 16,
+            "tolerance": 0,
+            "source": "Confirms all 8 ticks of 21 s pet Primal Shred bleed 504669 complete inside each phase."
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 521233,
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 160,
+      "tolerance": 0,
+      "wait_ms": 21500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Pet periodic damage branch of AscensionPrimalistRipsAndTears.cpp: Primal Shred 500940 applies 21 s pet bleed 504669 (all 8 ticks finish inside wait_ms 21500 before gate learn, confirmed by spell_damage_count 8 -> 16): before learning 800141 owner Rage 521233 and pet Focus 521231 both read 0; after learning 800141 read exact 160 internal Rage (8 x 20) and 40 pet Focus (8 x 5). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Primal Shred crit grants caster Misha's Rage)",
+      "kind": "metric_delta",
+      "variant": "misha_caster_grant",
+      "label_suffix": "misha_caster_grant",
+      "quote": "Critical strikes with Primal Shred grant you and your pet Misha's Rage for $504227d,",
+      "trigger_spell": 500940,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "pet_auras": [
+          [
+            82888,
+            1
+          ]
+        ],
+        "distance": 2.0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504227
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 35000,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 800184 Effect[1] 190 APPLY_AURA_TO_SUMMONS aura 42 triggers 504227 (TargetA 1 CASTER, TargetB 27 MASTER, DurationIndex 29 = 12000 ms; rev_1789874800992888700.sql spell_proc 800184 + aura_ascension_primal_shred_critical on 504669). With L60 pet + pet_auras 82888 guaranteeing 100% crit on 504669: 504227 reads 0 on caster before learning 800184 and 1 after. coa-history: 800184 and linked spells 0 events; coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "dummy_distance": 2.0
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Primal Shred crit grants pet Misha's Rage)",
+      "kind": "metric_delta",
+      "variant": "misha_pet_grant",
+      "label_suffix": "misha_pet_grant",
+      "quote": "and your pet Misha's Rage for $504227d,",
+      "trigger_spell": 500940,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "pet_auras": [
+          [
+            82888,
+            1
+          ]
+        ],
+        "distance": 2.0
+      },
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 504227
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 35000,
+      "void_on_cast_failure": true,
+      "observe_source": "Pet half of Misha's Rage 504227 grant from Primal Shred 500940 -> 504669 crit (504227 TargetA 1 pet caster / TargetB 27 master). Before learning 800184 pet_aura_stacks(504227) = 0; after learning = 1. Paired with misha_pet_duration. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "dummy_distance": 2.0
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (caster Misha's Rage duration $504227d = 12000 ms)",
+      "kind": "metric_delta",
+      "variant": "misha_caster_duration",
+      "label_suffix": "misha_caster_duration",
+      "quote": "Critical strikes with Primal Shred grant you and your pet Misha's Rage for $504227d,",
+      "trigger_spell": 500940,
+      "gate_spell": 800184,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "pet_auras": [
+          [
+            82888,
+            1
+          ]
+        ],
+        "distance": 2.0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504227
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 32200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          31800,
+          32800
+        ],
+        "expired": [
+          33200,
+          34200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$504227d = 12000 ms (Spell.dbc 504227 DurationIndex 29 = 12000 ms). L60 pet + 82888 eliminates level crit suppression so every tick of 21000 ms Primal Shred 504669 crits, refreshing 504227 on its final tick at ~21000 ms so 504227 expires at ~33000 ms. Reads 504227 absent (0) before cast, present (1) at 32200 ms (~11200 ms after final refresh, > 10800 = -10% of 12000 ms, game_time [31800, 32800]), and expired (0) at 33800 ms (~12800 ms after final refresh, < 13200 = +10%, game_time [33200, 34200]). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "dummy_distance": 2.0
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (pet Misha's Rage duration $504227d = 12000 ms)",
+      "kind": "metric_delta",
+      "variant": "misha_pet_duration",
+      "label_suffix": "misha_pet_duration",
+      "quote": "and your pet Misha's Rage for $504227d,",
+      "trigger_spell": 500940,
+      "gate_spell": 800184,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60,
+        "pet_auras": [
+          [
+            82888,
+            1
+          ]
+        ],
+        "distance": 2.0
+      },
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 504227
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 32200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          31800,
+          32800
+        ],
+        "expired": [
+          33200,
+          34200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Pet duration proof for $504227d = 12000 ms (matching misha_caster_duration; L60 pet + 82888 guarantees 100% crit on every 504669 tick including final tick at ~21000 ms): pet_aura_stacks(504227) reads 0 before cast, 1 at 32200 ms (game_time [31800, 32800]), and 0 at 33800 ms (game_time [33200, 34200]). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "dummy_distance": 2.0
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Misha's Rage additional auto-attack damage base AP)",
+      "kind": "metric_delta",
+      "variant": "misha_damage_base",
+      "label_suffix": "misha_damage_base",
+      "quote": "causing auto attacks to deal an additional ${$560975m1+$AP*0.125} Physical damage.",
+      "trigger_spell": 500940,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            82888,
+            1
+          ]
+        ],
+        "pet_attack_ms": 1500,
+        "pet_attack_in_before": true,
+        "unlearn_after_tame": [
+          537218
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 560975,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Misha's Rage proc 560975 fires exactly once on the pet auto attack."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560975,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 106,
+      "after_at_least": 101,
+      "after_at_most": 111,
+      "wait_ms": 400,
+      "expire_ms": 23000,
+      "void_on_cast_failure": true,
+      "observe_source": "${$560975m1+$AP*0.125} Physical damage (Spell.dbc 560975 BaseLevel 60, Effect[0] BasePoints 84 + DieSides 7 -> roll 85..91; rev_1789874800992888700.sql spell_bonus_data 560975 ap_bonus 0.125, spell_proc 504227 ProcFlags 4 white swings Cooldown 1000 ms). At ref AP 126 (unlearn_after_tame [537218]): raw 100.75..106.75; under Primalist tuning 887019 (-15%) and Wildwalker spec 59 tuning 887084 (+32%, AscensionClassTuning.h:40,105 -> 0.85*1.32 = 1.122): 113.04..119.77; after exact L60 dummy 36 armor 528 -> 0.912409 (mitigation.py:60,67-74): [103.1, 109.9] -> window [101, 111] (midpoint 106, excludes 0 and doubled). Crit on 560975 suppressed via 16255 (-100) on caster. Paired with misha_damage_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Misha's Rage additional auto-attack damage at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "misha_damage_ap",
+      "label_suffix": "misha_damage_ap",
+      "quote": "causing auto attacks to deal an additional ${$560975m1+$AP*0.125} Physical damage.",
+      "trigger_spell": 500940,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            82888,
+            1
+          ]
+        ],
+        "pet_attack_ms": 1500,
+        "pet_attack_in_before": true,
+        "unlearn_after_tame": [
+          537218
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 560975,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Misha's Rage proc 560975 fires exactly once at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560975,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2658,
+      "after_at_least": 2642,
+      "after_at_most": 2675,
+      "wait_ms": 400,
+      "expire_ms": 23000,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm for Misha's Rage 560975 ($AP*0.125, rev_1789874800992888700.sql spell_bonus_data 560975 ap_bonus 0.125) at player_attack_power +20000 (total AP 20126, unlearn_after_tame [537218]): raw 85..91 + 2515.75 = 2600.75..2606.75; * 1.122 (887019 -15% x 887084 +32%) = 2918.04..2924.77; * exact L60 dummy 36 armor 528 -> 0.912409 (mitigation.py:60,67-74) = [2662.2, 2668.4] -> window [2642, 2675] (midpoint 2658, excludes unscaled [101, 111] and doubled). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Rylak's Bite crit grants caster Leokk's Fury +2% melee haste)",
+      "kind": "metric_delta",
+      "variant": "leokk_caster_haste",
+      "label_suffix": "leokk_caster_haste",
+      "quote": "Critical strikes with Rylak's Bite grant you and your pet Leokk's Fury, increasing melee haste by $560974s1%",
+      "trigger_spell": 706342,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {},
+      "metric": "attack_time_ms",
+      "fields": {},
+      "before_expected": 3300.0,
+      "expected": 3235.29,
+      "expected_ratio": 0.980392,
+      "tolerance": 0.003,
+      "wait_ms": 400,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "$560974s1% = 2% melee haste (rev_1789874800992888700.sql spell_linked_spell 800184 -> 560972 + spell_proc 560972 -> 560974; Spell.dbc 560974 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 1 + DieSides 1 = 2% on caster, StackAmount 3, DurationIndex 29 = 12000 ms). After 1 Rylak's Bite 706342 crit, caster attack_time_ms shifts by 1/1.02 = 0.980392 +- 0.003 (3300 -> 3235.29 ms; excludes no-op 1.000 and 2-stack 0.9615). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Rylak's Bite crit grants pet Leokk's Fury +2% melee haste)",
+      "kind": "metric_delta",
+      "variant": "leokk_pet_haste",
+      "label_suffix": "leokk_pet_haste",
+      "quote": "Critical strikes with Rylak's Bite grant you and your pet Leokk's Fury, increasing melee haste by $560974s1%",
+      "trigger_spell": 706342,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {},
+      "metric": "pet_attack_time_ms",
+      "fields": {},
+      "before_expected": 2000.0,
+      "expected": 1960.78,
+      "expected_ratio": 0.980392,
+      "tolerance": 0.003,
+      "wait_ms": 400,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "Pet melee haste half of Leokk's Fury 560974 (Spell.dbc 560974 Effect[1] aura 138 BasePoints 1 + DieSides 1 = 2% on TARGET_UNIT_PET). After 1 Rylak's Bite 706342 crit, pet_attack_time_ms shifts by 1/1.02 = 0.980392 +- 0.003 (2000 -> 1960.78 ms; excludes no-op 1.000 and 2-stack 0.9615). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Leokk's Fury duration $560974d = 12000 ms)",
+      "kind": "metric_delta",
+      "variant": "leokk_duration",
+      "label_suffix": "leokk_duration",
+      "quote": "for $560974d",
+      "trigger_spell": 706342,
+      "gate_spell": 800184,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 560974
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms pet also holds Leokk's Fury 560974 at 11400 ms."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560974
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 11400,
+      "expiry_wait_ms": 1200,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11000,
+          11800
+        ],
+        "expired": [
+          12200,
+          13000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$560974d = 12000 ms (Spell.dbc 560974 DurationIndex 29 = 12000 ms). Reads 560974 absent (0) before cast, present (1) on caster and pet at 11400 ms (game_time [11000, 11800], > 10800 = -10%), and expired (0) at 12600 ms (game_time [12200, 13000], < 13200 = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Leokk's Fury stacks capped at $560974u = 3)",
+      "kind": "metric_delta",
+      "variant": "leokk_max_stacks",
+      "label_suffix": "leokk_max_stacks",
+      "quote": "stacking $560974u times.",
+      "trigger_spell": 706342,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "after_trigger_casts": [
+        {
+          "spell": 706342,
+          "target": "dummy",
+          "delay_ms": 5000,
+          "in_before": true
+        },
+        {
+          "spell": 706342,
+          "target": "dummy",
+          "delay_ms": 5500,
+          "in_before": true
+        },
+        {
+          "spell": 706342,
+          "target": "dummy",
+          "delay_ms": 10000,
+          "in_before": true
+        }
+      ],
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 560974
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms pet Leokk's Fury 560974 also caps at 3 stacks after 4 Rylak's Bite crits."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 706342,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "Confirms all 4 charge-scheduled Rylak's Bite 706342 crits landed in each phase."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560974
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 22000,
+      "void_on_cast_failure": true,
+      "observe_source": "$560974u = 3 (Spell.dbc 560974 StackAmount 3). Rylak's Bite 706342 holds 2 charges with 10000 ms recharge (SpellChargesCategory cat 92), while 560974 lasts 12000 ms: casts at t=0, 5000, 10500, and 20500 ms (each gap <= 10000 ms < 12000 ms duration, respecting 10000 ms per-charge recharge; expire_ms 22000 refills both charges between phases) land 4 crits per phase (spell_damage_count 4 -> 8): before learning 800184 caster and pet 560974 read 0; after learning 800184 both cap at exact 3 stacks (not 4). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Wildclaw crit grants caster Huffer's Speed +8% movement speed)",
+      "kind": "metric_delta",
+      "variant": "huffer_caster_speed",
+      "label_suffix": "huffer_caster_speed",
+      "quote": "Critical strikes with Wildclaw grant you and your pet Huffer's Speed, increasing movement speed by $560973s1%",
+      "trigger_spell": 520566,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 cast succeeds (omits void_on_cast_failure for off-hand 504240 DONT_REPORT 27 under 2H War Maul)."
+          }
+        ]
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.08,
+      "expected_ratio": 1.08,
+      "tolerance": 0.005,
+      "wait_ms": 400,
+      "expire_ms": 13000,
+      "observe_source": "$560973s1% = 8% movement speed (rev_1789874800992888700.sql spell_linked_spell 800184 -> 560971 + spell_proc 560971 -> 560973; Spell.dbc 560973 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 7 + DieSides 1 = 8%, TargetA 1 CASTER / TargetB 5 PET, StackAmount 3, DurationIndex 29 = 12000 ms). After 1 Wildclaw 520566 crit (omits void_on_cast_failure for 2H off-hand 504240 DONT_REPORT 27, witnessed by cast_failure(520566) == 0), caster run_speed_rate shifts 1.0 -> 1.08 (ratio 1.08 +- 0.005, excludes 1.00 and 2-stack 1.16). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Wildclaw crit grants pet Huffer's Speed +8% movement speed)",
+      "kind": "metric_delta",
+      "variant": "huffer_pet_speed",
+      "label_suffix": "huffer_pet_speed",
+      "quote": "Critical strikes with Wildclaw grant you and your pet Huffer's Speed, increasing movement speed by $560973s1%",
+      "trigger_spell": 520566,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 cast succeeds."
+          }
+        ]
+      },
+      "metric": "pet_run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 1.242,
+      "tolerance": 0.005,
+      "wait_ms": 400,
+      "expire_ms": 13000,
+      "observe_source": "Pet movement speed half of Huffer's Speed 560973 (TargetB 5 PET, aura 31 +8%). Creature 1188 spawns with creature_template speed_run 1.14286 (before), and Pet::UpdateSpeed applies +8% to hunter pet base speed 1.15 -> 1.15 * 1.08 = 1.242 exact (tol 0.005, excludes no-op 1.15 and 2-stack 1.334). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Huffer's Speed duration $560973d = 12000 ms)",
+      "kind": "metric_delta",
+      "variant": "huffer_duration",
+      "label_suffix": "huffer_duration",
+      "quote": "for $560973d",
+      "trigger_spell": 520566,
+      "gate_spell": 800184,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 560973
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms pet also holds Huffer's Speed 560973 at 11400 ms."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 cast succeeds."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560973
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 11400,
+      "expiry_wait_ms": 1200,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          11000,
+          11800
+        ],
+        "expired": [
+          12200,
+          13000
+        ]
+      },
+      "observe_source": "$560973d = 12000 ms (Spell.dbc 560973 DurationIndex 29 = 12000 ms). Reads 560973 absent (0) before cast, present (1) on caster and pet at 11400 ms (game_time [11000, 11800], > 10800 = -10%), and expired (0) at 12600 ms (game_time [12200, 13000], < 13200 = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800184,
+      "name": "Legacy of Rexxar (Huffer's Speed stacks capped at $560973u = 3)",
+      "kind": "metric_delta",
+      "variant": "huffer_max_stacks",
+      "label_suffix": "huffer_max_stacks",
+      "quote": "stacking $560973u times.",
+      "trigger_spell": 520566,
+      "gate_spell": 800184,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "learn": [
+        503736
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 520566,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 503736,
+          "target": "caster",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 520566,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        },
+        {
+          "spell": 520566,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        }
+      ],
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 560973
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms pet Huffer's Speed 560973 also caps at 3 stacks after 4 Wildclaw crits."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 4,
+            "expected": 8,
+            "tolerance": 0,
+            "source": "Confirms 4 Wildclaw 520566 crits landed in each phase."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 casts succeed (503736 refills 200+ Rage between casts 2 and 3)."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560973
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 13000,
+      "observe_source": "$560973u = 3 (Spell.dbc 560973 StackAmount 3). 4 Wildclaw 520566 crits (300 Rage each; Therazane's Rage 503736 between casts 2 and 3 supplies +200 instant + periodic Rage) land in each phase within 6.4 s < 12 s duration (spell_damage_count 4 -> 8): before learning 800184 caster and pet 560973 read 0; after learning 800184 both cap at exact 3 stacks (not 4). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 801234,
+      "name": "Fury of the Wild (Boon of the Hawk copied to pet at 50% heal effectiveness)",
+      "kind": "metric_delta",
+      "variant": "hawk_pet_heal",
+      "label_suffix": "hawk_pet_heal",
+      "quote": "When you cast a Boon, you cast the same Boon on your pet at 50% effectiveness.",
+      "trigger_spell": 500943,
+      "gate_spell": 801234,
+      "target": "caster",
+      "tamed_pet": {
+        "pet_health": [
+          1000
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 500943
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Boon of the Hawk 500943 is copied onto the pet."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 997800,
+              "pet": true,
+              "target": "caster",
+              "target_pet": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 1 periodic Hawk heal tick 997800 lands on pet within 5600 ms."
+          }
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 997800,
+        "pet": true,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 1,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistBoons.cpp (aura_ascension_primalist_boon, aura_ascension_fury_of_the_wild, spell_ascension_pet_hawk_heal) + rev_1789879777708923900.sql: copies Boon of the Hawk 500943 onto pet and halves 997800 heal via SetHitHeal(GetHitHeal() / 2) (0.5% of L55 Bear max HP ~4000 -> exact 20 HP per 5 s tick, tol 1, excluding 0 and full 1% = 40 HP). coa-history: 801234 0 events (passive); coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 801234,
+      "name": "Fury of the Wild (Boon of the Bear copied to pet at 50% AP and haste effectiveness)",
+      "kind": "metric_delta",
+      "variant": "bear_pet_50pct",
+      "label_suffix": "bear_pet_50pct",
+      "quote": "When you cast a Boon, you cast the same Boon on your pet at 50% effectiveness.",
+      "trigger_spell": 500939,
+      "gate_spell": 801234,
+      "target": "caster",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_attack_time_ms",
+            "fields": {},
+            "before_expected": 2000.0,
+            "expected": 1904.76,
+            "tolerance": 2.0,
+            "source": "Boon of the Bear 500939 grants +10% melee haste to owner -> halved to +5% on pet (2000 / 1.05 = 1904.76 ms; excludes 0% 2000 and 100% 1818.18)."
+          }
+        ]
+      },
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 500939
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Boon of the Bear 500939 (Spell.dbc Effect[0] aura 166 +10% AP, Effect[2] aura 138 +10% melee haste) copied to pet at 50% effectiveness by Fury of the Wild 801234 (AscensionPrimalistBoons.cpp amount /= 2): pet_aura_stacks(500939) reads 0 -> 1 while companion ally_arm confirms pet_attack_time_ms drops from 2000.0 ms to 1904.76 ms (+5% haste, excluding 0% 2000 and full +10% 1818.18). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 801234,
+      "name": "Fury of the Wild (Boon of the Wolf copied to pet at 50% movement speed)",
+      "kind": "metric_delta",
+      "variant": "wolf_pet_50pct",
+      "label_suffix": "wolf_pet_50pct",
+      "quote": "When you cast a Boon, you cast the same Boon on your pet at 50% effectiveness.",
+      "trigger_spell": 800137,
+      "gate_spell": 801234,
+      "target": "caster",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_run_speed_rate",
+            "fields": {},
+            "before_expected": 1.15,
+            "expected": 1.288,
+            "tolerance": 0.005,
+            "source": "Boon of the Wolf 800137 grants +25% speed to owner -> halved via integer truncation 25/2 = +12% on pet base 1.15 (1.15 -> 1.15 * 1.12 = 1.288; excludes 1.15 and full 1.4375)."
+          }
+        ]
+      },
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 800137
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Boon of the Wolf 800137 (Spell.dbc Effect[0] aura 31 +25% movement speed) copied to pet at 50% effectiveness (AscensionPrimalistBoons.cpp int32(25) / 2 = 12): pet_aura_stacks(800137) reads 0 -> 1 while companion ally_arm confirms pet_run_speed_rate rises 1.15 -> 1.288 +- 0.005 (1.15 * 1.12 = 1.288, excluding no-op 1.15 and full +25% 1.4375). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 801234,
+      "name": "Fury of the Wild (Boon of the Turtle copied to pet)",
+      "kind": "metric_delta",
+      "variant": "turtle_pet",
+      "label_suffix": "turtle_pet",
+      "quote": "When you cast a Boon, you cast the same Boon on your pet at 50% effectiveness.",
+      "trigger_spell": 500935,
+      "gate_spell": 801234,
+      "target": "caster",
+      "tamed_pet": {},
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 500935
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Boon of the Turtle 500935 copied to pet via Fury of the Wild 801234: Spell.dbc 500935 Effect[0] is SPELL_AURA_DUMMY (explicitly skipped at AscensionPrimalistBoons.cpp:64-65), not armor; aura_ascension_primalist_boon::Amount halves Effect[1] thorns (SPELL_AURA_DAMAGE_SHIELD) and Effect[2] damage taken (-10% -> -5%) on the pet copy (shared with bear_pet_50pct and wolf_pet_50pct). pet_aura_stacks(500935) reads 0 -> 1. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 801234,
+      "name": "Fury of the Wild (Boon of the Lion pet dispel period lower bracket: 0 pulses before 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "lion_pet_before",
+      "label_suffix": "lion_pet_before",
+      "quote": "When you cast a Boon, you cast the same Boon on your pet at 50% effectiveness.",
+      "trigger_spell": 504856,
+      "gate_spell": 801234,
+      "target": "caster",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 504856
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Boon of the Lion 504856 is absent on pet before learning 801234 and applied after."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 505217
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Lion periodic dispel aura 505217 (doubled 6000 ms amplitude on pet) is absent before and present after."
+          }
+        ]
+      },
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 1188,
+        "spell": 853226
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5450,
+          5850
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Lower period bracket for Boon of the Lion 504856 pet copy under Fury of the Wild 801234: aura_ascension_lion_boon_periodic::Periodic (AscensionPrimalistBoons.cpp:188-203, bound to 505217 in rev_1789879777708923900.sql:13) doubles 505217's 3000 ms periodic trigger of 853226 to 6000 ms on the pet (50% dispel rate). Reads owned_creature_spell_cast_count(entry 1188, spell 853226) = 0 -> 0 at wait_ms 5500 (game_time [5450, 5850], > 5400 ms = -10% of 6000 ms and excluding unhalved 3000 ms rate which would already have fired once), while ally_arm witnesses prove pet_aura_stacks(504856) 0 -> 1 and pet_aura_stacks(505217) 0 -> 1. Paired with lion_pet. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 801234,
+      "name": "Fury of the Wild (Boon of the Lion pet dispel period: 1 pulse at 6000 ms, rejecting 0 and unhalved 3000 ms)",
+      "kind": "metric_delta",
+      "variant": "lion_pet",
+      "label_suffix": "lion_pet",
+      "quote": "When you cast a Boon, you cast the same Boon on your pet at 50% effectiveness.",
+      "trigger_spell": 504856,
+      "gate_spell": 801234,
+      "target": "caster",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 504856
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Boon of the Lion 504856 is absent on pet before learning 801234 and applied after."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 505217
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Lion periodic dispel aura 505217 (doubled 6000 ms amplitude on pet) is absent before and present after."
+          }
+        ]
+      },
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 1188,
+        "spell": 853226
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7000,
+          8200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Boon of the Lion 504856 + periodic dispel aura 505217 copied to pet via Fury of the Wild 801234: aura_ascension_lion_boon_periodic::Periodic (AscensionPrimalistBoons.cpp:188-203, bound to 505217 in rev_1789879777708923900.sql:13) doubles 505217's 3000 ms periodic trigger of 853226 to 6000 ms on the pet (50% dispel rate). Reads owned_creature_spell_cast_count(entry 1188, spell 853226) = 0 -> 1 at wait_ms 7500 (game_time [7000, 8200]), proving 1 pet dispel pulse at 6000 ms and strictly rejecting both 0 (broken trigger) and 2 (unhalved 3000 ms rate), while ally_arm witnesses prove pet_aura_stacks(504856) 0 -> 1 and pet_aura_stacks(505217) 0 -> 1. Paired with lion_pet_before. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802595,
+      "name": "Rylak's Blessing (pet critical strike chance +2% per stack)",
+      "kind": "metric_delta",
+      "variant": "pet_crit",
+      "label_suffix": "pet_crit",
+      "quote": "Damage dealt by Rylak's Bite now increases your pet's damage and critical strike chance by $802596s2%,",
+      "trigger_spell": 706342,
+      "gate_spell": 802595,
+      "target": "dummy",
+      "cast_power": 1000,
+      "tamed_pet": {
+        "level": 60
+      },
+      "metric": "owned_creature_crit_chance",
+      "fields": {
+        "entry": 1188,
+        "target": "dummy"
+      },
+      "before_expected": 1.0,
+      "expected": 3.0,
+      "expected_gain": 2.0,
+      "tolerance": 0.05,
+      "wait_ms": 400,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "$802596s2% = 2% pet crit chance (rev_1789949667048675300.sql + AscensionPrimalistRylaksBlessing.cpp; Spell.dbc 802596 Effect[1] 190 APPLY_AURA_TO_SUMMONS aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 1 + DieSides 1 = 2%, StackAmount 2, DurationIndex 1 = 10000 ms). L60 pet vs L60 dummy has positive base crit >= 1.0 (no 0-floor hiding the gain); after 1 Rylak's Bite 706342 hit, owned_creature_crit_chance(entry 1188, target dummy) gains +2.0 +- 0.05 percentage points (excludes no-op 0 and 2-stack +4.0). coa-history: 802595 0 (passive), 802596 92 events in 3 logs (35 applied, 16 dose, 6 refresh, 35 removed); coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802595,
+      "name": "Rylak's Blessing (pet damage +4% at 2 stacks)",
+      "kind": "metric_delta",
+      "variant": "pet_damage",
+      "label_suffix": "pet_damage",
+      "quote": "Damage dealt by Rylak's Bite now increases your pet's damage and critical strike chance by $802596s2%,",
+      "trigger_spell": 706342,
+      "gate_spell": 802595,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "after_trigger_casts": [
+        {
+          "spell": 706342,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": false
+        }
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ],
+          [
+            431149,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 802596
+            },
+            "before_expected": 0,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms 2 stacks of Rylak's Blessing 802596 on pet when Claw 3009 lands."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 3009,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms L60 pet Claw 3009 lands once in each phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 3009,
+        "pet": true,
+        "target": "dummy"
+      },
+      "before_expected": 500,
+      "expected": 1020,
+      "expected_ratio": 2.04,
+      "tolerance": 0.008,
+      "wait_ms": 400,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "$802596s2% = 2% pet damage done per stack (Spell.dbc 802596 Effect[0] 190 APPLY_AURA_TO_SUMMONS aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE BasePoints 1 + DieSides 1 = 2%, StackAmount 2 -> +4% at 2 stacks). Control casts Rylak's Bite 706342 once (1 charge, recharged during expire_ms 11000); after learning 802595 casts 706342 twice (both charges, ORDER 28) applying 2 stacks of 802596, then L60 pet Claw 3009 (ORDER 46, pet_auras 62627 -100% crit/+100% hit/+10000 expertise and 431149 +150001 pet AP shrinking base 16-pt spread to +-0.08%) lands once per phase: cumulative after/before = 1 + 1.04 = 2.04 +- 0.008 (excludes no-op 2.00, 1-stack 2.02, and doubled 2.08). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 802595,
+      "name": "Rylak's Blessing (stacks capped at $802596u = 2)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking $802596u times,",
+      "trigger_spell": 706342,
+      "gate_spell": 802595,
+      "target": "dummy",
+      "cast_power": 1000,
+      "after_trigger_casts": [
+        {
+          "spell": 706342,
+          "target": "dummy",
+          "delay_ms": 5000,
+          "in_before": true
+        },
+        {
+          "spell": 706342,
+          "target": "dummy",
+          "delay_ms": 5500,
+          "in_before": true
+        }
+      ],
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 706342,
+              "target": "dummy"
+            },
+            "before_expected": 3,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Confirms all 3 charge-scheduled Rylak's Bite 706342 hits landed in each phase."
+          }
+        ]
+      },
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 802596
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$802596u = 2 (Spell.dbc 802596 StackAmount 2). Rylak's Bite 706342 holds 2 charges with 10000 ms recharge: casts at t=0, 5000, and 10500 ms (each gap <= 5500 ms < 10000 ms buff duration, respecting 10000 ms charge recharge; expire_ms 21000 refills both charges between phases) land 3 hits per phase (spell_damage_count 3 -> 6): before learning 802595 pet_aura_stacks(802596) reads 0; after learning 802595 caps at exact 2 stacks (not 3). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 802595,
+      "name": "Rylak's Blessing (duration $802596d = 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $802596d.",
+      "trigger_spell": 706342,
+      "gate_spell": 802595,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "tamed_pet": {},
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 802596
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9200,
+          9800
+        ],
+        "expired": [
+          10200,
+          10800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$802596d = 10000 ms (Spell.dbc 802596 DurationIndex 1 = 10000 ms). Reads pet_aura_stacks(802596) absent (0) before cast, present (1) at 9500 ms (game_time [9200, 9800], > 9000 = -10%), and expired (0) at 10500 ms (game_time [10200, 10800], < 11000 = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803347,
+      "name": "Bestial Wrath (owner crit restores 10 pet Focus)",
+      "kind": "metric_delta",
+      "variant": "owner_crit_pet_focus",
+      "label_suffix": "owner_crit_pet_focus",
+      "quote": "When you critically strike, your pet restores $803348s1 Focus.",
+      "trigger_spell": 706342,
+      "gate_spell": 803347,
+      "target": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {
+        "pet_power": [
+          2,
+          0
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 706342,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms owner Rylak's Bite 706342 critical strike lands in each phase."
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 803348,
+        "target": "caster",
+        "target_pet": true,
+        "power": 2
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$803348s1 = 10 Focus (Spell.dbc 803347 Effect[0] aura 42 triggers 803348; 803348 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 2 POWER_FOCUS BasePoints 9 + DieSides 1 = 10, TargetA 5 PET; rev_1789887120667418500.sql spell_proc 803347). Owner Rylak's Bite 706342 crit restores 0 Focus before learning 803347 and exact 10 Focus after. coa-history: 803348 1176 events in 5 logs (exact 10), 803350 390 events in 5 logs, 572047 524 events in 5 logs; coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803347,
+      "name": "Bestial Wrath (pet crit restores 2% owner maximum mana)",
+      "kind": "metric_delta",
+      "variant": "pet_crit_owner_mana",
+      "label_suffix": "pet_crit_owner_mana",
+      "quote": "When your pet critically strikes, you restore $803350s1% maximum mana",
+      "trigger_spell": 60235,
+      "gate_spell": 803347,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 2.0,
+      "phase_power": [
+        0,
+        100,
+        100
+      ],
+      "disable_regeneration": true,
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            82888,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 100,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 3009,
+              "pet": true,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms L60 pet Claw 3009 critical strike lands in each phase."
+          }
+        ]
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 803350,
+        "pet": true,
+        "target": "caster",
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 49,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "$803350s1% = 2% maximum mana (rev_1789887120667418500.sql spell_pet_auras 803347 -> 803349 + spell_proc 803349 -> 803350; Spell.dbc 803350 Effect[0] 137 SPELL_EFFECT_ENERGIZE_PCT MiscValue 0 BasePoints 1 + DieSides 1 = 2%, TargetA 27 MASTER). Level-60 Primalist owner max_mana = 2489 (stat 3 Intellect 100): floor(2489 * 0.02) = floor(49.78) = exact 49 mana (tol 0, strictly excluding 0, +-10%, and doubled 98). Pet carries 82888 (+100% crit) while dummy carries 986813 (+100) and 984584 (-500 avoidance) suppressing miss/dodge/parry, with expire_ms 2000 clearing Claw 3009 1500 ms GCD. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 803347,
+      "name": "Bestial Wrath (pet crit increases target Physical damage taken by 4%)",
+      "kind": "metric_delta",
+      "variant": "physical_damage_taken",
+      "label_suffix": "physical_damage_taken",
+      "quote": "and increase the target's Physical damage taken by $572047s1%",
+      "trigger_spell": 500940,
+      "gate_spell": 803347,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "learn": [
+        23881
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 23881,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "in_before": true
+        }
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            82888,
+            1
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 572047
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Bestial Wrath debuff 572047 is active on dummy when Bloodthirst lands."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 23881,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms zero-variance Bloodthirst 23881 lands once in each phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 23881,
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 2040,
+      "expected_ratio": 2.04,
+      "tolerance": 0.005,
+      "wait_ms": 400,
+      "expire_ms": 22000,
+      "void_on_cast_failure": true,
+      "observe_source": "$572047s1% = 4% Physical damage taken (rev_1789887120667418500.sql spell_proc 803349 -> 572047; Spell.dbc 572047 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 Physical BasePoints 3 + DieSides 1 = 4%, DurationIndex 1 = 10000 ms). Primal Shred 500940 pet bleed 504669 crits immediately (L60 pet + 82888, dummy 986813/984584) applying 572047 on dummy, then non-crit zero-variance Bloodthirst 23881 (16255 -100, player_attack_power +20000) hits at +1600 ms: cumulative after/before = 1 + 1.04 = 2.04 +- 0.005 (excludes no-op 2.00 and doubled 2.08). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 803347,
+      "name": "Bestial Wrath (572047 duration $572047d = 10000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $572047d.",
+      "trigger_spell": 60235,
+      "gate_spell": 803347,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 2.0,
+      "measure_actor": "dummy",
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            82888,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 100,
+            "target": "dummy",
+            "in_before": false
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 572047
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9200,
+          9900
+        ],
+        "expired": [
+          10200,
+          10900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$572047d = 10000 ms (Spell.dbc 572047 DurationIndex 1 = 10000 ms). Single L60 pet Claw 3009 crit at +100 ms applies 572047 (expires at ~10100 ms): reads 0 before cast, 1 at ~9600 ms (game_time [9200, 9900], > 9100 = 100 + 9000 = -10%), and 0 at ~10600 ms (game_time [10200, 10900], < 11100 = 100 + 11000 = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806549,
+      "name": "Savage Frenzy (caster duration $d = 18000 ms)",
+      "kind": "metric_delta",
+      "variant": "caster_duration",
+      "label_suffix": "caster_duration",
+      "quote": "Enrage you and your pet for $d,",
+      "trigger_spell": 806549,
+      "gate_spell": 806549,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "tamed_pet": {},
+      "metric": "aura",
+      "fields": {
+        "spell": 806549
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 17000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          16500,
+          17600
+        ],
+        "expired": [
+          18400,
+          19600
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 18000 ms (Spell.dbc 806549 DurationIndex 85 = 18000 ms; AscensionPrimalistSecondary.cpp:295-302 adds TARGET_UNIT_CASTER as TargetB on all 3 effects). Reads caster aura 806549 absent (0) before cast, present (1) at 17000 ms (game_time [16500, 17600], > 16200 = -10%), and expired (0) at 19000 ms (game_time [18400, 19600], < 19800 = +10%). coa-history: 806549 60 casts, 61 applied, 60 removed across 8 logs; coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806549,
+      "name": "Savage Frenzy (pet duration $d = 18000 ms)",
+      "kind": "metric_delta",
+      "variant": "pet_duration",
+      "label_suffix": "pet_duration",
+      "quote": "and your pet for $d,",
+      "trigger_spell": 806549,
+      "gate_spell": 806549,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "tamed_pet": {},
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 806549
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 17000,
+      "expiry_wait_ms": 2000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          16500,
+          17600
+        ],
+        "expired": [
+          18400,
+          19600
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 18000 ms on pet (Spell.dbc 806549 TargetA 5 PET, DurationIndex 85 = 18000 ms). Reads pet_aura_stacks(806549) absent (0) before cast, present (1) at 17000 ms (game_time [16500, 17600], > 16200 = -10%), and expired (0) at 19000 ms (game_time [18400, 19600], < 19800 = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806549,
+      "name": "Savage Frenzy (caster damage dealt +20%)",
+      "kind": "metric_delta",
+      "variant": "caster_damage",
+      "label_suffix": "caster_damage",
+      "quote": "increasing damage dealt by $s1%,",
+      "trigger_spell": 23881,
+      "gate_spell": 806549,
+      "setup_casts": [
+        806549
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "tamed_pet": {
+        "distance": 2.0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 23881,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms zero-variance Bloodthirst 23881 lands once in each phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 23881,
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 2200,
+      "expected_ratio": 2.2,
+      "tolerance": 0.008,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1% = +20% caster damage dealt (Spell.dbc 806549 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE BasePoints 19 + DieSides 1 = 20%, MiscValue 127 all schools; AscensionPrimalistSecondary.cpp:295-302). Non-crit zero-variance Bloodthirst 23881 (16255 -100, player_attack_power +20000) before vs under 806549: cumulative after/before = 1 + 1.20 = 2.20 +- 0.008 (excludes no-op 2.00 and doubled 2.40). Paired with pet_damage. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "dummy_distance": 2.0
+    },
+    {
+      "spell": 806549,
+      "name": "Savage Frenzy (pet damage dealt +20%)",
+      "kind": "metric_delta",
+      "variant": "pet_damage",
+      "label_suffix": "pet_damage",
+      "quote": "increasing damage dealt by $s1%,",
+      "trigger_spell": 60235,
+      "gate_spell": 806549,
+      "setup_casts": [
+        806549
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 2.0,
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ],
+          [
+            431149,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 3009,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms L60 pet Claw 3009 lands once in each phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 3009,
+        "pet": true,
+        "target": "dummy"
+      },
+      "before_expected": 500,
+      "expected": 1100,
+      "expected_ratio": 2.2,
+      "tolerance": 0.008,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1% = +20% pet damage dealt (Spell.dbc 806549 Effect[0] aura 79 +20% on TARGET_UNIT_PET). Non-crit L60 pet Claw 3009 (pet_auras 62627 -100% crit/+100% hit/+10000 expertise and 431149 +150001 pet AP shrinking base 16-pt spread to +-0.08%) before vs under 806549: cumulative after/before = 1 + 1.20 = 2.20 +- 0.008 (excludes no-op 2.00 and doubled 2.40). Paired with caster_damage. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806549,
+      "name": "Savage Frenzy (caster movement speed +30%)",
+      "kind": "metric_delta",
+      "variant": "caster_speed",
+      "label_suffix": "caster_speed",
+      "quote": "and movement speed by $s3%",
+      "trigger_spell": 806549,
+      "gate_spell": 806549,
+      "cast_in_before": false,
+      "target": "caster",
+      "tamed_pet": {},
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "expected_ratio": 1.3,
+      "tolerance": 0.005,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3% = +30% caster movement speed (Spell.dbc 806549 Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 29 + DieSides 1 = 30%; AscensionPrimalistSecondary.cpp:295-302 adds CASTER). Caster run_speed_rate shifts 1.00 -> 1.30 (ratio 1.30 +- 0.005, excludes 1.00 and doubled 1.60). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806549,
+      "name": "Savage Frenzy (pet movement speed +30%)",
+      "kind": "metric_delta",
+      "variant": "pet_speed",
+      "label_suffix": "pet_speed",
+      "quote": "and movement speed by $s3%",
+      "trigger_spell": 806549,
+      "gate_spell": 806549,
+      "cast_in_before": false,
+      "target": "caster",
+      "tamed_pet": {},
+      "metric": "pet_run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 1.495,
+      "tolerance": 0.005,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3% = +30% pet movement speed (Spell.dbc 806549 Effect[2] aura 31 +30% on PET). Creature 1188 spawns with creature_template speed_run 1.14286 (before), and Pet::UpdateSpeed applies +30% to hunter pet base speed 1.15 -> 1.15 * 1.30 = 1.495 exact (tol 0.005, excludes no-op 1.15 and doubled 1.84). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806549,
+      "name": "Savage Frenzy (caster attack speed +30%)",
+      "kind": "metric_delta",
+      "variant": "caster_attack_speed",
+      "label_suffix": "caster_attack_speed",
+      "quote": "and attack speed and movement speed by $s3%.",
+      "trigger_spell": 806549,
+      "gate_spell": 806549,
+      "cast_in_before": false,
+      "target": "caster",
+      "tamed_pet": {},
+      "metric": "attack_time_ms",
+      "fields": {},
+      "before_expected": 3300.0,
+      "expected": 2538.46,
+      "expected_ratio": 0.769231,
+      "tolerance": 0.004,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3% = +30% caster attack speed (Spell.dbc 806549 Effect[1] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + DieSides 1 = 30%). Caster attack_time_ms shifts 3300 -> 3300/1.30 = 2538.46 ms (ratio 0.769231 +- 0.004, excludes 1.000 and doubled 0.625). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806549,
+      "name": "Savage Frenzy (pet attack speed +30%)",
+      "kind": "metric_delta",
+      "variant": "pet_attack_speed",
+      "label_suffix": "pet_attack_speed",
+      "quote": "and attack speed and movement speed by $s3%.",
+      "trigger_spell": 806549,
+      "gate_spell": 806549,
+      "cast_in_before": false,
+      "target": "caster",
+      "tamed_pet": {},
+      "metric": "pet_attack_time_ms",
+      "fields": {},
+      "before_expected": 2000.0,
+      "expected": 1538.46,
+      "expected_ratio": 0.769231,
+      "tolerance": 0.004,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3% = +30% pet attack speed (Spell.dbc 806549 Effect[1] aura 192 +30% on PET). Pet pet_attack_time_ms shifts 2000 -> 2000/1.30 = 1538.46 ms (ratio 0.769231 +- 0.004, excludes 1.000 and doubled 0.625). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706176,
+      "name": "Son of Ursoc (Savage Frenzy transforms caster into fierce beast)",
+      "kind": "metric_delta",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Your Savage Frenzy now transforms you into a fierce beast,",
+      "trigger_spell": 806549,
+      "gate_spell": 706176,
+      "target": "caster",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806048
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Ursoc transform aura 806048 applies only when Son of Ursoc 706176 is learned."
+          }
+        ]
+      },
+      "metric": "display_id",
+      "fields": {},
+      "before_expected": 49,
+      "expected": 328642,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 19000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistUrsoc.cpp:34-42 + rev_1789913109290160700.sql: casting Savage Frenzy 806549 with Son of Ursoc 706176 learned casts 806048 (Spell.dbc Effect[0] aura 56 SPELL_AURA_TRANSFORM MiscValue 421493 -> Unleashed Golden Saberon display_id 328642). Caster display_id reads Human male 49 before learning 706176 and exact 328642 after (companion ally_arm confirms aura 806048 0 -> 1). coa-history: 706176 0, 806048 0; coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706176,
+      "name": "Son of Ursoc (Savage Frenzy frees caster of movement impairing effects)",
+      "kind": "metric_delta",
+      "variant": "free_movement",
+      "label_suffix": "free_movement",
+      "quote": "freeing you of all movement impairing effects.",
+      "trigger_spell": 806549,
+      "gate_spell": 706176,
+      "target": "caster",
+      "phase_auras": [
+        [
+          122,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          116,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 116
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Frostbolt snare 116 stays present without 706176 and is cleared to 0 with 706176."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 122
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 19000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistUrsoc.cpp:39 calls owner->RemoveMovementImpairingAuras(true) on Savage Frenzy 806549 apply when Son of Ursoc 706176 is active. Both Frost Nova root 122 (aura 26) and Frostbolt snare 116 (aura 33) remain present (1) when casting 806549 without 706176, and both clear to 0 with 706176. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706176,
+      "name": "Son of Ursoc (Savage Frenzy effectiveness +50% on speed and attack speed)",
+      "kind": "effectiveness_delta",
+      "variant": "effectiveness_speed",
+      "label_suffix": "effectiveness_speed",
+      "quote": "In addition, increases the effectiveness of Savage Frenzy by $s2%,",
+      "trigger_spell": 806549,
+      "gate_spell": 706176,
+      "target": "caster",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_run_speed_rate",
+            "fields": {},
+            "before_expected": 1.495,
+            "expected": 1.6675,
+            "tolerance": 0.005,
+            "source": "Pet Savage Frenzy movement speed rises +30% -> +45% on pet base 1.15 (1.15*1.30=1.495 -> 1.15*1.45=1.6675)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {},
+            "before_expected": 2538.46,
+            "expected": 2275.86,
+            "tolerance": 5.0,
+            "source": "Caster Savage Frenzy attack speed rises +30% -> +45% (3300/1.30=2538.46 -> 3300/1.45=2275.86 ms)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_attack_time_ms",
+            "fields": {},
+            "before_expected": 1538.46,
+            "expected": 1379.31,
+            "tolerance": 5.0,
+            "source": "Pet Savage Frenzy attack speed rises +30% -> +45% (2000/1.30=1538.46 -> 2000/1.45=1379.31 ms)."
+          }
+        ]
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.25,
+      "expected": 1.394,
+      "expected_ratio": 1.115385,
+      "tolerance": 0.005,
+      "wait_ms": 400,
+      "expire_ms": 19000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2% = +50% effectiveness (Spell.dbc 706176 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS BasePoints 49 + DieSides 1 = +50% on Savage Frenzy 806549): scales speed and attack speed from +30% to +45% and damage from +20% to +30% on both caster and pet. Caster run_speed_rate rises 1.30 -> 1.45 (before_expected 1.25 below float32 1.3f; ratio 1.45/1.30 = 1.115385 +- 0.005, excludes no-op 1.000 and doubled +100% -> 1.2308), while companion ally_arm confirms pet speed (1.495 -> 1.6675) and caster/pet attack speed. Paired with effectiveness_damage. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706176,
+      "name": "Son of Ursoc (Savage Frenzy effectiveness +50% on damage: +20% -> +30%)",
+      "kind": "metric_delta",
+      "variant": "effectiveness_damage",
+      "label_suffix": "effectiveness_damage",
+      "quote": "In addition, increases the effectiveness of Savage Frenzy by $s2%,",
+      "trigger_spell": 23881,
+      "gate_spell": 706176,
+      "setup_casts": [
+        806549
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "tamed_pet": {
+        "distance": 2.0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 23881,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms zero-variance Bloodthirst 23881 lands once in each phase."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 23881,
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 2083,
+      "expected_ratio": 2.083333,
+      "tolerance": 0.008,
+      "wait_ms": 400,
+      "expire_ms": 19000,
+      "void_on_cast_failure": true,
+      "observe_source": "Damage effectiveness arm of Son of Ursoc 706176 ($s2% = +50% on Savage Frenzy 806549 Effect[0] +20% -> +30%). Both phases cast Savage Frenzy 806549 then non-crit Bloodthirst 23881 (player_attack_power +20000, 16255 -100): cumulative after/before = (1.20 + 1.30)/1.20 = 2.083333 +- 0.008 (excludes no-op 2.000 and doubled +100% -> 2.1667). Paired with effectiveness_speed. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "dummy_distance": 2.0
+    },
+    {
+      "spell": 706176,
+      "name": "Son of Ursoc (Savage Frenzy cooldown lower bracket: still on CD at 116 s)",
+      "kind": "metric_delta",
+      "variant": "cooldown_still_cd",
+      "label_suffix": "cooldown_still_cd",
+      "quote": "and reduces its cooldown by $/1000;s3 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 706176,
+      "setup_casts": [
+        806549
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 100,
+      "target": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 806549,
+          "target": "caster",
+          "delay_ms": 116000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "tamed_pet": {},
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 806549
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 19000,
+      "game_time": {
+        "after": [
+          115500,
+          117500
+        ]
+      },
+      "observe_source": "Lower cooldown bracket for $/1000;s3 = -60 sec (Spell.dbc 706176 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 11 SPELLMOD_COOLDOWN BasePoints -60001 + DieSides 1 = -60000 ms on Savage Frenzy 806549 RecoveryTime 180000 ms -> 120000 ms). Setup casts 806549, waits 100 ms, casts stamp trigger 60235 (so game_time measures from cast #1), then attempts 806549 recast at 116000 ms (game_time [115500, 117500], strictly above 120000 - 6000 = 114000 ms = -10% of the 60 s cut): refused on cooldown in both phases (spell_cast_count 1 before, 2 after; omits void_on_cast_failure for expected cooldown refusal). Paired with cooldown_ready. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 706176,
+      "name": "Son of Ursoc (Savage Frenzy cooldown upper bracket: ready at 122 s)",
+      "kind": "metric_delta",
+      "variant": "cooldown_ready",
+      "label_suffix": "cooldown_ready",
+      "quote": "and reduces its cooldown by $/1000;s3 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 706176,
+      "setup_casts": [
+        806549
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 100,
+      "target": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 806549,
+          "target": "caster",
+          "delay_ms": 122000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "tamed_pet": {},
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 806549
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 19000,
+      "game_time": {
+        "after": [
+          121500,
+          123500
+        ]
+      },
+      "observe_source": "Upper cooldown bracket for $/1000;s3 = -60 sec (180000 -> 120000 ms). Setup casts 806549, waits 100 ms, casts stamp trigger 60235, then attempts 806549 recast at 122000 ms (game_time [121500, 123500], strictly below 120000 + 6000 = 126000 ms = +10% of the 60 s cut and well below unreduced 180000 ms): refused in control (count 1) and succeeds with 706176 learned (count 3). Paired with cooldown_still_cd to bracket 120000 ms inside +-10% of the cut on both sides. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806552,
+      "name": "Bring Me Their Bones (mark duration $d = 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "mark_duration",
+      "label_suffix": "mark_duration",
+      "quote": "Mark an enemy for $d,",
+      "trigger_spell": 806552,
+      "gate_spell": 806552,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "tamed_pet": {},
+      "metric": "aura",
+      "fields": {
+        "spell": 806552,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13800,
+          14800
+        ],
+        "expired": [
+          15200,
+          16200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$d = 15000 ms (Spell.dbc 806552 DurationIndex 8 = 15000 ms; AscensionPrimalistBones.cpp + rev_1789876712658263400.sql). Reads mark 806552 on dummy absent (0) before cast, present (1) at 14200 ms (game_time [13800, 14800], > 13500 = -10%), and expired (0) at 15800 ms (game_time [15200, 16200], < 16500 = +10%). coa-history: 806552 5 casts, 806378 4 applied/removed, 806554 5 applied / 12 dose / 5 removed, 806553 5 events; coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806552,
+      "name": "Bring Me Their Bones (pet abilities add stacks on marked enemy)",
+      "kind": "metric_delta",
+      "variant": "pet_ability_stacks",
+      "label_suffix": "pet_ability_stacks",
+      "quote": "causing damage dealt by your pet's abilities to the target to add a stack of Bring Me Their Bones.",
+      "trigger_spell": 60235,
+      "gate_spell": 806552,
+      "setup_casts": [
+        806552
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "select_dummy": true,
+      "dummy_distance": 2.0,
+      "measure_actor": "dummy",
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": true
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 1600,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 3009,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 2,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms 2 L60 pet Claw 3009 hits land in each phase."
+          }
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806554,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistBones.cpp:69-113 aura_ascension_bones_listener (806378 on pet, rev_1789876712658263400.sql spell_proc ProcFlags 332048 pet spell/ability damage): 2 L60 pet Claw 3009 hits (pet_auras 62627 eliminating miss/dodge/parry) without mark 806552 add 0 stacks of 806554; with mark 806552 cast first, add exact 2 stacks of 806554 (spell_damage_count 2 -> 4). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806552,
+      "name": "Bring Me Their Bones (4 stacks do not trigger burst)",
+      "kind": "metric_delta",
+      "variant": "threshold_4_no_burst",
+      "label_suffix": "threshold_4_no_burst",
+      "quote": "At 5 stacks,",
+      "trigger_spell": 806552,
+      "gate_spell": 806552,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 1600,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 1600,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 1600,
+            "target": "dummy",
+            "in_before": false
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 806554,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms 4 stacks of 806554 remain unconsumed on dummy after 4 L60 pet Claws."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 3009,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms 4 L60 pet Claw 3009 hits landed on dummy."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806553,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lower threshold check for 'At 5 stacks,' (AscensionPrimalistBones.cpp:101 stacks->GetStackAmount() < 5 returns without consuming): after 806552 mark + 4 L60 pet Claw 3009 hits (pet_auras 62627), dummy holds 4 stacks of 806554 and burst 806553 count stays 0. Paired with threshold_5_consumes_burst. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806552,
+      "name": "Bring Me Their Bones (5th stack consumes buff and triggers burst)",
+      "kind": "metric_delta",
+      "variant": "threshold_5_consumes_burst",
+      "label_suffix": "threshold_5_consumes_burst",
+      "quote": "At 5 stacks,",
+      "trigger_spell": 806552,
+      "gate_spell": 806552,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura_stacks",
+            "fields": {
+              "spell": 806554,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms 5th L60 pet Claw consumes 806554 stacks down to 0."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 3009,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "Confirms 5 L60 pet Claw 3009 hits landed on dummy."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806553,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Upper threshold check for 'At 5 stacks,' (AscensionPrimalistBones.cpp:101-104): on the 5th L60 pet Claw 3009 hit (pet_auras 62627, 2200 ms spacing for Focus regen within 15 s mark), 806554 is consumed to 0 stacks and burst 806553 fires exactly once (0 -> 1). Paired with threshold_4_no_burst. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806552,
+      "name": "Bring Me Their Bones (5-stack burst damage formula base AP)",
+      "kind": "metric_delta",
+      "variant": "burst_damage_base",
+      "label_suffix": "burst_damage_base",
+      "quote": "your pet consumes this buff to deal ${$806553m1+$AP*0.5} damage to the target,",
+      "trigger_spell": 806552,
+      "gate_spell": 806552,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "unlearn_after_tame": [
+          537218
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806553,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms burst 806553 fires once at 5 stacks."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806553,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 418,
+      "tolerance": 4,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Displayed tooltip formula ${$806553m1+$AP*0.5} at L60 ref AP 126 (unlearn_after_tame [537218]): Spell.dbc 806553 has BasePoints 309 + DieSides 1 = 310, BaseLevel 24, MaxLevel 0, EffectRealPointsPerLevel 7.25, AttributesEx2 0x40000000 (lacks CHARACTER_LEVEL_ATTRIBUTE_EX2 0x1000000), and NO SkillLineAbility row, so borrowed $806553m1 displays 310 (not 310 + 36*7.25 = 571) -> tooltip displays 310 + 126*0.5 = 373 (packets/806552.md [=373]). Under Primalist tuning 887019 (-15%) and Wildwalker spec 59 tuning 887084 (+32%, 0.85*1.32 = 1.122), ignoring armor (SPELL_ATTR0_CU_IGNORE_ARMOR, AscensionPrimalistBones.cpp:149): expected displayed value floor(373 * 1.122) = 418 +- 4. Note: server SpellInfo::CalcValue adds int32((60-24)*7.25)=261 -> raw 634 -> tuned ~711, which contradicts the displayed tooltip (honest conformance alert if measured ~711). Paired with burst_damage_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806552,
+      "name": "Bring Me Their Bones (5-stack burst damage formula at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "burst_damage_ap",
+      "label_suffix": "burst_damage_ap",
+      "quote": "your pet consumes this buff to deal ${$806553m1+$AP*0.5} damage to the target,",
+      "trigger_spell": 806552,
+      "gate_spell": 806552,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "player_attack_power": 20000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "unlearn_after_tame": [
+          537218
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": false
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806553,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms burst 806553 fires once at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806553,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 11638,
+      "tolerance": 10,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm for Bring Me Their Bones 806553 ($AP*0.5, rev_1789876712658263400.sql spell_bonus_data 806553 ap_bonus 0.5) at player_attack_power +20000 (total AP 20126, unlearn_after_tame [537218]): displayed tooltip 310 + 10063 = 10373 -> tuned (* 1.122) = 11638 +- 10 (vs server ppl-inflated (571+10063)*1.122 = 11931, same +293 constant offset as burst_damage_base). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806552,
+      "name": "Bring Me Their Bones (5-stack burst ignores Armor)",
+      "kind": "metric_delta",
+      "variant": "ignore_armor",
+      "label_suffix": "ignore_armor",
+      "quote": "ignoring Armor.",
+      "trigger_spell": 806552,
+      "gate_spell": 806552,
+      "gate_timing": "start",
+      "trigger_only_after": false,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          673,
+          0,
+          15000
+        ],
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "unlearn_after_tame": [
+          537218
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 200,
+            "target": "dummy",
+            "in_before": true
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": true
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": true
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": true
+          },
+          {
+            "spell": 3009,
+            "delay_ms": 2200,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806553,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms burst 806553 fires once in bare-dummy control and once in +15000 armor treatment."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806553,
+        "target": "dummy"
+      },
+      "before_expected": 300,
+      "expected": 600,
+      "expected_ratio": 2.0,
+      "tolerance": 0.01,
+      "wait_ms": 400,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistBones.cpp:144-149 sets SPELL_ATTR0_CU_IGNORE_ARMOR on 806553. Compares non-crit burst 806553 (16255 -100, pet_auras 62627, 2200 ms spacing for Focus regen) on bare dummy (528 armor, before) vs heavily armored dummy (+15000 armor via after_auras 673, which mitigates normal Physical damage to 0.287x relative to bare dummy): ignoring Armor gives identical burst damage -> cumulative after/before = 2.00 +- 0.01 (vs 1.287 if armor applied). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 806559,
+      "name": "Rexxar's Might (pet bleed damage formula base AP)",
+      "kind": "metric_delta",
+      "variant": "bleed_damage_base",
+      "label_suffix": "bleed_damage_base",
+      "quote": "Your physical critical strikes now cause your pet's next attack to apply a bleed, dealing ${$806562m1+$806562ppl1+$AP*0.15} Physical damage",
+      "trigger_spell": 706342,
+      "gate_spell": 806559,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "unlearn_after_tame": [
+          537218
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 100,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806562,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 3 ticks of L60 pet bleed 806562 land over 6000 ms."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806562,
+        "pet": true,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 348,
+      "tolerance": 3,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "${$806562m1+$806562ppl1+$AP*0.15} Physical bleed per tick (Spell.dbc 806562 BaseLevel 58, MaxLevel 60, Effect[0] aura 3 BasePoints 91 + DieSides 1 = 92, RealPointsPerLevel 0.7 -> int32(2*0.7) = 1 -> 93 on L60 pet; AscensionPrimalistRexxarMight.cpp:95 adds 0.15 * owner AP = 18.9 at ref AP 126 with unlearn_after_tame [537218] -> int32(93 + 18.9) = 111 in SpellInfo::CalcValue; rev_1789913114095869600.sql applies native pet modifiers: Bear SkillLine 210 passive 17208 Tamed Pet Passive aura 79 +5% -> int32(111 * 1.05) = 116 per tick x 3 ticks = 348 +- 3, excluding 0 and doubled). Pet carries 62627 eliminating miss/dodge/parry. coa-history: 806559 0 (passive), 806561 165 applied/removed, 806562 181 periodic minion hits; coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806559,
+      "name": "Rexxar's Might (pet bleed damage formula at +20000 AP)",
+      "kind": "metric_delta",
+      "variant": "bleed_damage_ap",
+      "label_suffix": "bleed_damage_ap",
+      "quote": "Your physical critical strikes now cause your pet's next attack to apply a bleed, dealing ${$806562m1+$806562ppl1+$AP*0.15} Physical damage",
+      "trigger_spell": 706342,
+      "gate_spell": 806559,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "player_attack_power": 20000,
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "unlearn_after_tame": [
+          537218
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 100,
+            "target": "dummy",
+            "in_before": true
+          }
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 806562,
+              "pet": true,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0,
+            "source": "Confirms 3 ticks of L60 pet bleed 806562 land at +20000 AP."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806562,
+        "pet": true,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 9798,
+      "tolerance": 6,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP scaling arm for Rexxar's Might 806562 ($AP*0.15, AscensionPrimalistRexxarMight.cpp:95) at player_attack_power +20000 (total AP 20126, unlearn_after_tame [537218]): int32(93 + 20126*0.15) = int32(3111.9) = 3111 in SpellInfo::CalcValue; under Bear SkillLine 210 passive 17208 (+5% aura 79): int32(3111 * 1.05) = 3266 per tick x 3 ticks = 9798 +- 6 (excludes unscaled 348 and wrong AP coeff). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806559,
+      "name": "Rexxar's Might (bleed period lower bracket: 0 ticks before 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "period_before",
+      "label_suffix": "period_before",
+      "quote": "every $806562t1 sec",
+      "trigger_spell": 706342,
+      "gate_spell": 806559,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 100,
+            "target": "dummy",
+            "in_before": false
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806562,
+        "pet": true,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1860,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1900,
+          2060
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Lower period bracket for $806562t1 = 2000 ms (Spell.dbc 806562 EffectAmplitude[0] = 2000 ms). L60 pet Claw 3009 (pet_auras 62627) lands at +100 ms applying 806562; reading at +1960 ms (~1860 ms post-Claw, > 1800 ms = -10%, game_time [1900, 2060]) confirms 0 ticks (excludes -10% period 1800 ms) while companion ally_arm confirms aura(806562) on dummy is 0 -> 1 (non-vacuous). Paired with period_after. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806562
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Rexxar's Might bleed 806562 is absent before the trigger cast and present on dummy at the lower period read so 0 -> 0 ticks cannot pass vacuously."
+          }
+        ]
+      }
+    },
+    {
+      "spell": 806559,
+      "name": "Rexxar's Might (bleed period upper bracket: 1 tick after 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "period_after",
+      "label_suffix": "period_after",
+      "quote": "every $806562t1 sec",
+      "trigger_spell": 706342,
+      "gate_spell": 806559,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 100,
+            "target": "dummy",
+            "in_before": false
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806562,
+        "pet": true,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2120,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2120,
+          2280
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper period bracket for $806562t1 = 2000 ms. L60 pet Claw 3009 (pet_auras 62627) lands at +100 ms applying 806562; reading at +2220 ms (~2120 ms post-Claw, < 2200 ms = +10%, game_time [2120, 2280]) confirms 1 tick (excludes +10% period 2200 ms). Paired with period_before to bracket 2000 ms on both sides. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 806559,
+      "name": "Rexxar's Might (bleed duration $806562d = 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $806562d",
+      "trigger_spell": 706342,
+      "gate_spell": 806559,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 2.0,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "tamed_pet": {
+        "level": 60,
+        "distance": 2.0,
+        "pet_auras": [
+          [
+            62627,
+            1
+          ]
+        ],
+        "pet_power": [
+          2,
+          100
+        ],
+        "pet_casts": [
+          {
+            "spell": 3009,
+            "delay_ms": 100,
+            "target": "dummy",
+            "in_before": false
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806562
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5650,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5550,
+          6000
+        ],
+        "expired": [
+          6150,
+          6650
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$806562d = 6000 ms (Spell.dbc 806562 DurationIndex 32 = 6000 ms). L60 pet Claw 3009 at +100 ms applies 806562 (expires at ~6100 ms): reads 0 before cast, 1 at ~5750 ms (~5650 ms post-Claw, > 5400 = -10%, game_time [5550, 6000]), and 0 at ~6450 ms (~6350 ms post-Claw, < 6600 = +10%, game_time [6150, 6650]). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "phase_auras": [
+        [
+          986813,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          984584,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          986813,
+          0,
+          100
+        ]
+      ]
     }
   ],
   "player_observations": [],
