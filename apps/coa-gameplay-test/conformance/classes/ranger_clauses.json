@@ -820,9 +820,16 @@
     "labels": [
       "520628 effect_value #0",
       "520628 effect_radius e0 #1",
-      "520628 aura_duration_ms #2"
+      "520628 aura_duration_ms #2",
+      "520628 behaviour_metric_delta freedom_cap",
+      "520628 behaviour_metric_delta freedom_all"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner12/prove-01",
+    "claim_index": 60,
+    "note": "Freedom frees up to 10, the caster counted (owner N in all, Q-ext2-2 / ADR 0294). With aura_ascension_ranger_freedom_recipients bound to 520628 (rev_20261128_02, Ranger ADR 0031) the area aura keeps the caster and its 9 nearest grouped units: freedom_cap reads 10 holders of 12 candidates and the control freedom_all 6 of 6, in both runs. Regression ranger-freedom-ten-nearest-recipients: allies at 1-9 yd hold it, 10 and 11 yd do not, at 0.5 s and 3 s, twice; control 6 of 6. Before the fix (tool15 prove-01) 12 of 12 in both runs."
   },
   {
     "spell": 520628,
