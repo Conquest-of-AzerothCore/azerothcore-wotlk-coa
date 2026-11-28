@@ -1646,7 +1646,7 @@
   },
   {
     "spell": 504446,
-    "clause": "With every strike, the Earthmother’s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
+    "clause": "With every strike, the Earthmother\u2019s pendant restores what was lost, healing you equal to $s1% of your damage dealt.",
     "labels": [
       "504446 effect_value e0 #0"
     ],
@@ -5622,6 +5622,7 @@
       "801234 behaviour_metric_delta bear_pet_50pct",
       "801234 behaviour_metric_delta wolf_pet_50pct",
       "801234 behaviour_metric_delta turtle_pet",
+      "801234 behaviour_metric_delta lion_pet_before",
       "801234 behaviour_metric_delta lion_pet"
     ],
     "kind": "claim"

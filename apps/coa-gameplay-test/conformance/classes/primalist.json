@@ -34851,11 +34851,11 @@
         ],
         "expired": [
           33200,
-          34400
+          34200
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$504227d = 12000 ms (Spell.dbc 504227 DurationIndex 29 = 12000 ms). L60 pet + 82888 eliminates level crit suppression so every tick of 21000 ms Primal Shred 504669 crits, refreshing 504227 on its final tick at ~21000 ms so 504227 expires at ~33000 ms. Reads 504227 absent (0) before cast, present (1) at 32200 ms (~11200 ms after final refresh, > 10800 = -10% of 12000 ms, game_time [31800, 32800]), and expired (0) at 33800 ms (~12800 ms after final refresh, < 13200 = +10%, game_time [33200, 34400]). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "observe_source": "$504227d = 12000 ms (Spell.dbc 504227 DurationIndex 29 = 12000 ms). L60 pet + 82888 eliminates level crit suppression so every tick of 21000 ms Primal Shred 504669 crits, refreshing 504227 on its final tick at ~21000 ms so 504227 expires at ~33000 ms. Reads 504227 absent (0) before cast, present (1) at 32200 ms (~11200 ms after final refresh, > 10800 = -10% of 12000 ms, game_time [31800, 32800]), and expired (0) at 33800 ms (~12800 ms after final refresh, < 13200 = +10%, game_time [33200, 34200]). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
       "phase_auras": [
         [
           986813,
@@ -34920,11 +34920,11 @@
         ],
         "expired": [
           33200,
-          34400
+          34200
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Pet duration proof for $504227d = 12000 ms (matching misha_caster_duration; L60 pet + 82888 guarantees 100% crit on every 504669 tick including final tick at ~21000 ms): pet_aura_stacks(504227) reads 0 before cast, 1 at 32200 ms (game_time [31800, 32800]), and 0 at 33800 ms (game_time [33200, 34400]). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "observe_source": "Pet duration proof for $504227d = 12000 ms (matching misha_caster_duration; L60 pet + 82888 guarantees 100% crit on every 504669 tick including final tick at ~21000 ms): pet_aura_stacks(504227) reads 0 before cast, 1 at 32200 ms (game_time [31800, 32800]), and 0 at 33800 ms (game_time [33200, 34200]). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
       "phase_auras": [
         [
           986813,
@@ -35038,7 +35038,7 @@
       "wait_ms": 400,
       "expire_ms": 23000,
       "void_on_cast_failure": true,
-      "observe_source": "${$560975m1+$AP*0.125} Physical damage (Spell.dbc 560975 BaseLevel 60, Effect[0] BasePoints 84 + DieSides 7 -> roll 85..91; rev_1789874800992888700.sql spell_bonus_data 560975 ap_bonus 0.125, spell_proc 504227 ProcFlags 4 white swings Cooldown 1000 ms). At ref AP 126 (unlearn_after_tame [537218]): raw 100.75..106.75; under Primalist tuning 887019 (-15%) and Wildwalker spec 59 tuning 887084 (+32%, AscensionClassTuning.h:40,105 -> 0.85*1.32 = 1.122): 113.04..119.77; after L60 dummy 36 armor (528..562 -> 0.9073..0.9124): [102.5, 109.3] -> window [101, 111] (midpoint 106, excludes 0 and doubled). Crit on 560975 suppressed via 16255 (-100) on caster. Paired with misha_damage_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "${$560975m1+$AP*0.125} Physical damage (Spell.dbc 560975 BaseLevel 60, Effect[0] BasePoints 84 + DieSides 7 -> roll 85..91; rev_1789874800992888700.sql spell_bonus_data 560975 ap_bonus 0.125, spell_proc 504227 ProcFlags 4 white swings Cooldown 1000 ms). At ref AP 126 (unlearn_after_tame [537218]): raw 100.75..106.75; under Primalist tuning 887019 (-15%) and Wildwalker spec 59 tuning 887084 (+32%, AscensionClassTuning.h:40,105 -> 0.85*1.32 = 1.122): 113.04..119.77; after exact L60 dummy 36 armor 528 -> 0.912409 (mitigation.py:60,67-74): [103.1, 109.9] -> window [101, 111] (midpoint 106, excludes 0 and doubled). Crit on 560975 suppressed via 16255 (-100) on caster. Paired with misha_damage_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 800184,
@@ -35131,7 +35131,7 @@
       "wait_ms": 400,
       "expire_ms": 23000,
       "void_on_cast_failure": true,
-      "observe_source": "AP scaling arm for Misha's Rage 560975 ($AP*0.125, rev_1789874800992888700.sql spell_bonus_data 560975 ap_bonus 0.125) at player_attack_power +20000 (total AP 20126, unlearn_after_tame [537218]): raw 85..91 + 2515.75 = 2600.75..2606.75; * 1.122 (887019 -15% x 887084 +32%) = 2918.0..2924.8; * dummy 36 armor (0.9073..0.9124) = [2647.5, 2668.6] -> window [2642, 2675] (midpoint 2658, excludes unscaled [101, 111] and doubled). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "AP scaling arm for Misha's Rage 560975 ($AP*0.125, rev_1789874800992888700.sql spell_bonus_data 560975 ap_bonus 0.125) at player_attack_power +20000 (total AP 20126, unlearn_after_tame [537218]): raw 85..91 + 2515.75 = 2600.75..2606.75; * 1.122 (887019 -15% x 887084 +32%) = 2918.04..2924.77; * exact L60 dummy 36 armor 528 -> 0.912409 (mitigation.py:60,67-74) = [2662.2, 2668.4] -> window [2642, 2675] (midpoint 2658, excludes unscaled [101, 111] and doubled). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 800184,
@@ -35728,11 +35728,72 @@
       "wait_ms": 400,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Boon of the Turtle 500935 copied to pet via Fury of the Wild 801234 (AscensionPrimalistBoons.cpp AddPetAura halving armor, thorns, and damage taken amounts): pet_aura_stacks(500935) reads 0 -> 1. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Boon of the Turtle 500935 copied to pet via Fury of the Wild 801234: Spell.dbc 500935 Effect[0] is SPELL_AURA_DUMMY (explicitly skipped at AscensionPrimalistBoons.cpp:64-65), not armor; aura_ascension_primalist_boon::Amount halves Effect[1] thorns (SPELL_AURA_DAMAGE_SHIELD) and Effect[2] damage taken (-10% -> -5%) on the pet copy (shared with bear_pet_50pct and wolf_pet_50pct). pet_aura_stacks(500935) reads 0 -> 1. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 801234,
-      "name": "Fury of the Wild (Boon of the Lion copied to pet with halved periodic dispel rate)",
+      "name": "Fury of the Wild (Boon of the Lion pet dispel period lower bracket: 0 pulses before 6000 ms)",
+      "kind": "metric_delta",
+      "variant": "lion_pet_before",
+      "label_suffix": "lion_pet_before",
+      "quote": "When you cast a Boon, you cast the same Boon on your pet at 50% effectiveness.",
+      "trigger_spell": 504856,
+      "gate_spell": 801234,
+      "target": "caster",
+      "tamed_pet": {},
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 504856
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Boon of the Lion 504856 is absent on pet before learning 801234 and applied after."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 505217
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Lion periodic dispel aura 505217 (doubled 6000 ms amplitude on pet) is absent before and present after."
+          }
+        ]
+      },
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "entry": 1188,
+        "spell": 853226
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5450,
+          5850
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Lower period bracket for Boon of the Lion 504856 pet copy under Fury of the Wild 801234: aura_ascension_lion_boon_periodic::Periodic (AscensionPrimalistBoons.cpp:188-203, bound to 505217 in rev_1789879777708923900.sql:13) doubles 505217's 3000 ms periodic trigger of 853226 to 6000 ms on the pet (50% dispel rate). Reads owned_creature_spell_cast_count(entry 1188, spell 853226) = 0 -> 0 at wait_ms 5500 (game_time [5450, 5850], > 5400 ms = -10% of 6000 ms and excluding unhalved 3000 ms rate which would already have fired once), while ally_arm witnesses prove pet_aura_stacks(504856) 0 -> 1 and pet_aura_stacks(505217) 0 -> 1. Paired with lion_pet. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 801234,
+      "name": "Fury of the Wild (Boon of the Lion pet dispel period: 1 pulse at 6000 ms, rejecting 0 and unhalved 3000 ms)",
       "kind": "metric_delta",
       "variant": "lion_pet",
       "label_suffix": "lion_pet",
@@ -35750,26 +35811,46 @@
             ],
             "metric": "pet_aura_stacks",
             "fields": {
+              "spell": 504856
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Boon of the Lion 504856 is absent on pet before learning 801234 and applied after."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
               "spell": 505217
             },
             "before_expected": 0,
             "expected": 1,
             "tolerance": 0,
-            "source": "Confirms Lion periodic dispel aura 505217 (doubled 6000 ms amplitude on pet) is applied to pet."
+            "source": "Confirms Lion periodic dispel aura 505217 (doubled 6000 ms amplitude on pet) is absent before and present after."
           }
         ]
       },
-      "metric": "pet_aura_stacks",
+      "metric": "owned_creature_spell_cast_count",
       "fields": {
-        "spell": 504856
+        "entry": 1188,
+        "spell": 853226
       },
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 400,
+      "wait_ms": 7500,
       "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7000,
+          8200
+        ]
+      },
       "void_on_cast_failure": true,
-      "observe_source": "Boon of the Lion 504856 + periodic dispel aura 505217 copied to pet via Fury of the Wild 801234 (AscensionPrimalistBoons.cpp aura_ascension_lion_boon_periodic doubles amplitude 3000 -> 6000 ms for 50% dispel rate): both pet_aura_stacks(504856) and pet_aura_stacks(505217) read 0 -> 1. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Boon of the Lion 504856 + periodic dispel aura 505217 copied to pet via Fury of the Wild 801234: aura_ascension_lion_boon_periodic::Periodic (AscensionPrimalistBoons.cpp:188-203, bound to 505217 in rev_1789879777708923900.sql:13) doubles 505217's 3000 ms periodic trigger of 853226 to 6000 ms on the pet (50% dispel rate). Reads owned_creature_spell_cast_count(entry 1188, spell 853226) = 0 -> 1 at wait_ms 7500 (game_time [7000, 8200]), proving 1 pet dispel pulse at 6000 ms and strictly rejecting both 0 (broken trigger) and 2 (unhalved 3000 ms rate), while ally_arm witnesses prove pet_aura_stacks(504856) 0 -> 1 and pet_aura_stacks(505217) 0 -> 1. Paired with lion_pet_before. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 802595,
@@ -36388,7 +36469,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$d = 18000 ms (Spell.dbc 806549 DurationIndex 6 = 18000 ms; AscensionPrimalistSecondary.cpp:295-302 adds TARGET_UNIT_CASTER as TargetB on all 3 effects). Reads caster aura 806549 absent (0) before cast, present (1) at 17000 ms (game_time [16500, 17600], > 16200 = -10%), and expired (0) at 19000 ms (game_time [18400, 19600], < 19800 = +10%). coa-history: 806549 60 casts, 61 applied, 60 removed across 8 logs; coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "$d = 18000 ms (Spell.dbc 806549 DurationIndex 85 = 18000 ms; AscensionPrimalistSecondary.cpp:295-302 adds TARGET_UNIT_CASTER as TargetB on all 3 effects). Reads caster aura 806549 absent (0) before cast, present (1) at 17000 ms (game_time [16500, 17600], > 16200 = -10%), and expired (0) at 19000 ms (game_time [18400, 19600], < 19800 = +10%). coa-history: 806549 60 casts, 61 applied, 60 removed across 8 logs; coabuildhub matches verbatim. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 806549,
@@ -36425,7 +36506,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "$d = 18000 ms on pet (Spell.dbc 806549 TargetA 5 PET, DurationIndex 6 = 18000 ms). Reads pet_aura_stacks(806549) absent (0) before cast, present (1) at 17000 ms (game_time [16500, 17600], > 16200 = -10%), and expired (0) at 19000 ms (game_time [18400, 19600], < 19800 = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "$d = 18000 ms on pet (Spell.dbc 806549 TargetA 5 PET, DurationIndex 85 = 18000 ms). Reads pet_aura_stacks(806549) absent (0) before cast, present (1) at 17000 ms (game_time [16500, 17600], > 16200 = -10%), and expired (0) at 19000 ms (game_time [18400, 19600], < 19800 = +10%). Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 806549,
@@ -38052,7 +38133,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Lower period bracket for $806562t1 = 2000 ms (Spell.dbc 806562 EffectAmplitude[0] = 2000 ms). L60 pet Claw 3009 (pet_auras 62627) lands at +100 ms applying 806562; reading at +1960 ms (~1860 ms post-Claw, > 1800 ms = -10%, game_time [1900, 2060]) confirms 0 ticks (excludes -10% period 1800 ms). Paired with period_after. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "observe_source": "Lower period bracket for $806562t1 = 2000 ms (Spell.dbc 806562 EffectAmplitude[0] = 2000 ms). L60 pet Claw 3009 (pet_auras 62627) lands at +100 ms applying 806562; reading at +1960 ms (~1860 ms post-Claw, > 1800 ms = -10%, game_time [1900, 2060]) confirms 0 ticks (excludes -10% period 1800 ms) while companion ally_arm confirms aura(806562) on dummy is 0 -> 1 (non-vacuous). Paired with period_after. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (coabuildhub/spells_master_index.json, bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv) and ~/Projects/coa-log-history/coa-history (186 indexed logs); installed /srv/coa/server-data/dbc Spell.dbc and data/sql/updates/pending_db_world/ govern.",
       "phase_auras": [
         [
           986813,
@@ -38073,7 +38154,25 @@
           0,
           100
         ]
-      ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806562
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Rexxar's Might bleed 806562 is absent before the trigger cast and present on dummy at the lower period read so 0 -> 0 ticks cannot pass vacuously."
+          }
+        ]
+      }
     },
     {
       "spell": 806559,
