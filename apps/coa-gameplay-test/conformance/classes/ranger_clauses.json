@@ -1121,12 +1121,13 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "ly/prove-02",
+    "source_prove": "s6a/prove-02",
     "claim_index": 80,
     "reason": "The clause is the @ext text 'Does not stack with other similar effects.'; its effect_value #3 label has no readable value (unmodelled). The clause is measured as melee damage of the stacked pair against Greater Footpad's alone (523493 no_stack_damage: ratio 0.994 and 0.999 over 1896 swings per arm, a stacked +24 attack power would read about 1.039) next to the armor read (no_stack, gain 0).",
     "dropped_labels": [
       "523493 effect_value #3"
-    ]
+    ],
+    "note": "no_stack_damage ok in both runs of s6a/prove-02: +0.008% (99% -0.60 to +0.62) and -0.026% (-0.64 to +0.59), 1896 swings per arm (158 x 12 parts), band +-2 points; no_stack ok. Class file now 158 x 12 with min_trials, so a full status run reaches a verdict (status6 at 60 x 12: half-width 1.006 above 1.0)."
   },
   {
     "spell": 523513,
@@ -1293,7 +1294,6 @@
     "spell": 524870,
     "clause": "and up to $i enemies within $a1 yds,",
     "labels": [
-      "524870 effect_value #1",
       "524870 effect_radius e0 #2",
       "524870 behaviour_metric_delta target_count"
     ],
@@ -1302,7 +1302,11 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "owner10/prove-01",
     "claim_index": 92,
-    "note": "Incendiary Shot strikes an enemy and up to 5 more within 6 yd. With spell_ascension_ranger_area_extra_targets bound to 524870 (rev_20261128_01, Ranger ADR 0028): target_count reads 6 of 12 enemies in both runs. Regression ranger-area-extra-targets-twelve-enemies: 10 judged casts, 6 of 12 every cast, twice; control 3 of 3. Before the fix (inv12) 6 x 6 and 5 x 5 of 11 landed casts."
+    "note": "Incendiary Shot strikes an enemy and up to 5 more within 6 yd. With spell_ascension_ranger_area_extra_targets bound to 524870 (rev_20261128_01, Ranger ADR 0028): target_count reads 6 of 12 enemies in both runs. Regression ranger-area-extra-targets-twelve-enemies: 10 judged casts, 6 of 12 every cast, twice; control 3 of 3. Before the fix (inv12) 6 x 6 and 5 x 5 of 11 landed casts.",
+    "dropped_labels": [
+      "524870 effect_value #1"
+    ],
+    "reason": "The $i cap (5 extra targets) is not modelled as a value; 524870 target_count reads 6 of 12 enemies (1 + 5) in both runs, which rules out 5 and 7 (mentor M-r31, flow/fix/mentor-decision-23.md)."
   },
   {
     "spell": 524870,
@@ -1327,8 +1331,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
-    "claim_index": 94
+    "source_prove": "s6a/prove-02",
+    "claim_index": 94,
+    "note": "advantage_stack ok in both runs of s6a/prove-02: +66.77% (99% +65.72 to +67.81) and +66.88% (+65.83 to +67.92), 195 trials per arm (65 x 3), stated +66.67% band +-3.33; effect_value 801429e2 #4 ok in status6. Class file now 65 x 3 with min_trials (status6 at 20 x 3: half-width 1.71 above 1.67)."
   },
   {
     "spell": 524873,
@@ -2762,8 +2767,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 200
+    "source_prove": "s6a/prove-02",
+    "claim_index": 200,
+    "note": "flank_crit_share ok in both runs of s6a/prove-02: +50.22 points (99% +49.44 to +51.00) and +50.29 (+49.37 to +51.20), 50 parts x 645 trials, band +-2.5; flank_crit_mean, flank_crit_chance ok in both runs; effect_value e0 #0 ok in status6. Class file now 628 x 50 with min_trials (status6 at 50 x 25: half-width 4.33 above 1.25)."
   },
   {
     "spell": 705044,
@@ -5518,8 +5524,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "s5b/prove-08",
-    "claim_index": 400
+    "source_prove": "s6a/prove-02",
+    "claim_index": 400,
+    "note": "punch_ap ok in both runs of s6a/prove-02: +49.46% (99% +48.75 to +50.16) and +49.73% (+48.97 to +50.49), 830 trials per arm (166 x 5), stated +48.57% band +-2.43; punch_hit ok in both runs; effect_value 681235e0 #2 ok in status6. Class file now 166 x 5 with min_trials (status6 at 60 x 2: half-width 2.39 above 1.21)."
   },
   {
     "spell": 806978,
@@ -5676,8 +5683,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-15",
-    "claim_index": 412
+    "source_prove": "s6a/prove-02",
+    "claim_index": 412,
+    "note": "opportunist_crit_rate ok in both runs of s6a/prove-02: +49.85 points (99% +49.25 to +50.44) and +49.45 (+48.70 to +50.20), 75 parts x 416 trials, band +-2.5; effect_value e0 #0 ok in status6. Class file now 416 x 75 with min_trials (status6 at 160 x 75: half-width 1.35 above 1.25)."
   },
   {
     "spell": 807626,
