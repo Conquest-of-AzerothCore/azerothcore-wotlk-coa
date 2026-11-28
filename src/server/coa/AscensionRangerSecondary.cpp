@@ -8,7 +8,6 @@
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
-#include <cmath>
 #include <map>
 #include <mutex>
 
@@ -197,14 +196,6 @@ public:
             info->ExcludeTargetAuraSpell = 570167;
         if (info->Id == 801935 || info->Id == 586212)
             info->UseRangedAttackPowerForDamage = true;
-        if (info->Id == 500104)
-        {
-            SpellEffectInfo& poison = info->Effects[EFFECT_0];
-            if (poison.Effect == SPELL_EFFECT_APPLY_AURA && poison.ApplyAuraName == SPELL_AURA_PERIODIC_DAMAGE &&
-                poison.BasePoints == 5 && poison.DieSides == 1 &&
-                std::abs(poison.RealPointsPerLevel - 0.636364f) < 0.00001f)
-                poison.RealPointsPerLevel = 0.0f;
-        }
         if (info->Id == 705039 && info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_MOD_INCREASE_ENERGY_PERCENT &&
             info->Effects[EFFECT_0].MiscValue == POWER_FOCUS)
             info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_MOD_INCREASE_ENERGY;
