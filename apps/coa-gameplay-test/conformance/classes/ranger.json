@@ -17865,6 +17865,206 @@
       "trials_per_cycle": 4.2,
       "parts": 24,
       "observe_source": "Gutpiercer 573059 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Gutpiercer 803505, ProcChance 15 ($h); spell_proc row (rev_20260921_40_ranger_dead_procs.sql: ProcFlags 20, SpellTypeMask 1, SpellPhaseMask 2, HitMask 0): damage by a War Falcon rolls the 15%, and HandleProcTriggerSpellAuraProc casts 803505 from the pet onto the struck enemy. The War Falcon 50393 has no creature_template_spell rows, so its white swings are the only damage and pet_melee_hits (landed swings) is the trial; Pecking is not learned, so no spell damage adds trials. Each cycle Falcon Diving 807119 summons a War Falcon at the caster and Quick Shot 572732 at the dummy 10 yd away sends it in; the event is a 803505 cast by a falcon (owned_creature_spell_cast_count, per-cycle reads inside the 12000 ms life). Control: 573059 unlearned for 2 cycles per part: no 803505 cast may appear. 24 parts x 150 cycles x 4.2 planned hits = 15,120 against the 13,577 the flip-proof rule needs at 24 parts (band 15% +/- 2 points, residual flip probability at most 1e-4 per band edge); one part about 2,080 s of game time. Single stream for the reason of the Pecking entry. The forced-roll entry gut_aura keeps the aura's application and values; this entry measures only the chance. Reference search 2026-11-28: coa-history spell 803505 (Gutpiercer): 1,714 SPELL_AURA_APPLIED by minions in 7 logs (the effect happens in play), spell 573059: 0 events (a passive)."
+    },
+    {
+      "spell": 572178,
+      "name": "Uncover Weakness (armor reduction lasts 5 s plus 5 s per Advantage stack: 1 against 5 stacks)",
+      "kind": "metric_delta",
+      "variant": "stack_scaling",
+      "label_suffix": "stack_scaling",
+      "quote": "reduces their armor by $s1% for $d.",
+      "trigger_spell": 572178,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "after_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572178,
+        "caster": "caster"
+      },
+      "before_expected": 9500,
+      "expected": 29500,
+      "tolerance": 500,
+      "wait_ms": 500,
+      "expire_ms": 31000,
+      "observe_source": "Uncover Weakness 572178 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT (armor, BasePoints -26 + 1 = -25%), DurationIndex 28 = 5000 ms ($d). It needs Advantage (CasterAuraSpell 804329), so the bare $d cannot occur; Advantage Hidden 801700 (a companion of 804329 kept at the same stack count by aura_ascension_ranger_advantage, AscensionRangerSecondary.cpp:16) Effect[2] aura 107 SPELLMOD_DURATION BasePoints 4999 + 1 = +5000 ms per stack on class mask word 0 33554432 = 572178's SpellFamilyFlags[0]. One stack (before phase, the automatic fixture) gives 5000 + 5000 = 10000 ms (remaining 9500 within 500 at 500 ms after the cast); five stacks (after phase, after_auras, a precondition fixture named here) give 5000 + 5 x 5000 = 30000 ms (remaining 29500 within 500). Two stack counts give the base: (5 x 10000 - 30000) / 4 = 5000 ms = $d, and 5000 ms per stack. The dummy stands 10 yd away. expire_ms 31000 ends the first 10 s aura before the second cast. status6 value scenario read 9988 ms at one stack (the alert against the bare 5000 ms)."
+    },
+    {
+      "spell": 680276,
+      "name": "Dirty Blades (lasts 4 s plus 4 s per Advantage stack: 1 against 5 stacks)",
+      "kind": "metric_delta",
+      "variant": "stack_scaling",
+      "label_suffix": "stack_scaling",
+      "quote": "For $d,",
+      "trigger_spell": 680276,
+      "target": "caster",
+      "cast_power": 100,
+      "after_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 680276,
+        "caster": "caster"
+      },
+      "before_expected": 7500,
+      "expected": 23500,
+      "tolerance": 500,
+      "wait_ms": 500,
+      "expire_ms": 25000,
+      "observe_source": "Dirty Blades 680276 (Effect[0] aura 354, Effect[1] aura 107 on the caster, TargetA 1), DurationIndex 35 = 4000 ms ($d). It needs Advantage (CasterAuraSpell 804329), so the bare $d cannot occur; 804329 Effect[1] aura 107 SPELLMOD_DURATION BasePoints 3999 + 1 = +4000 ms per stack on class mask word 0 16777216 = 680276's SpellFamilyFlags[0]. One stack (before phase, the automatic fixture) gives 4000 + 4000 = 8000 ms (remaining 7500 within 500 at 500 ms after the cast); five stacks (after phase, after_auras, a precondition fixture named here) give 4000 + 5 x 4000 = 24000 ms (remaining 23500 within 500). Two stack counts give the base: (5 x 8000 - 24000) / 4 = 4000 ms = $d. expire_ms 25000 ends the first 8 s buff before the second cast. status6 value scenario read 7991 ms at one stack (the alert against the bare 4000 ms)."
+    },
+    {
+      "spell": 803104,
+      "name": "Viper's Bite (4 strikes: four casts of 803105 per cast)",
+      "kind": "metric_delta",
+      "variant": "four_strikes",
+      "label_suffix": "four_strikes",
+      "quote": "Unleash 4 quick strikes over $d to an enemy,",
+      "trigger_spell": 803104,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 803105
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Viper's Bite 803104 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 250 ms, EffectTriggerSpell 803105, DurationIndex 36 = 1000 ms ($d): 1000 / 250 = 4 strikes. The caster's cumulative casts of 803105 are read 1500 ms after one real cast at the dummy: 0 before (no cast, the control), 4 after. Casts count every strike whatever its hit outcome. The strike period is the strike_period entry (owner ruling Q-rg-6 viper_no keeps the 250 ms)."
+    },
+    {
+      "spell": 803104,
+      "name": "Viper's Bite (the 4 strikes land 250 ms apart over 1 s)",
+      "kind": "hit_period",
+      "variant": "strike_period",
+      "label_suffix": "strike_period",
+      "quote": "Unleash 4 quick strikes over $d to an enemy,",
+      "trigger_spell": 803104,
+      "hit_spell": 803105,
+      "expected_ms": 250,
+      "window": [
+        100,
+        1100
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 1,
+      "observe_source": "Owner ruling Q-rg-6 viper_no (2026-11-27): Viper's Bite strikes every 250 ms. Viper's Bite 803104 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 250 ms, 4 strikes of 803105 over DurationIndex 36 (1000 ms, $d), melee range. The strikes of 803105 on the dummy are polled with game-time stamps (the 705055 viper_period_control shape, owned here by 803104): the first near 250 ms, the last near 1000 ms, so the 4 strikes span $d."
+    },
+    {
+      "spell": 806924,
+      "name": "Emerald Arrow (the Enchanted Flare ticks every 2 s)",
+      "kind": "metric_delta",
+      "variant": "flare_period",
+      "label_suffix": "flare_period",
+      "quote": "Nature damage every $801935t1 sec,",
+      "trigger_spell": 806924,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 801935,
+        "target": "dummy",
+        "since_spell": 806924
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "tolerance": 100,
+      "wait_ms": 14500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "$801935t1 = 2 (Enchanted Flare 801935 Effect[0] 27 PERSISTENT_AREA_AURA with aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ms). The flare is cast by ranger_secondary_hits from the hit of Emerald Arrow 806924 at the target position for 2000 ms per Advantage stack (AscensionRangerSecondary.cpp). Emerald Arrow (4000 ms cast) is cast at the dummy 10 yd away with 5 stacks of Advantage (phase_auras, a precondition fixture named here: the subject is the tick period) so the flare lasts about 10000 ms; 823764 keeps the Nature ticks from being resisted. The median interval of the caster's spell_damage events of 801935 on the dummy since the cast is read at 14500 ms: 2000 ms within 100 in both phases (two real casts; the Razorquills 705072 flare_period control shape, owned here by 806924)."
+    },
+    {
+      "spell": 705054,
+      "name": "Elven Enchantments (Searing Quiver damage grants a stack)",
+      "kind": "metric_delta",
+      "variant": "searing_stack",
+      "label_suffix": "searing_stack",
+      "quote": "In addition, dealing damage with Searing or Poison Quiver now grants a stack of Elven Enchantments.",
+      "trigger_spell": 572732,
+      "gate_spell": 705054,
+      "setup_casts": [
+        500103
+      ],
+      "setup_target": "caster",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560698
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "Elven Enchantments 705054 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 560698 (StackAmount 10, DurationIndex 1 = 10000 ms); its spell_proc row (rev_20260921_40_ranger_dead_procs.sql: family 27, mask word 1 525312 = Fire Arrows 681109 524288 | Poison Quiver 500104 1024, ProcFlags 262400 ranged spell hit | periodic, SchoolMask 12, AttributesMask 2 triggered can proc). Searing Quiver 500103 is cast on the caster before every Quick Shot in both phases; one real Quick Shot (instant: CastingTimeIndex 18 is -1000000 ms, SpellInfo::CalcCastTime) at the dummy 10 yd away makes HandleRangerQuiverHit cast Fire Arrows 681109 once: 0 stacks of 560698 before the learn (the control), 1 after, read 2000 ms after the cast. The class ratings carry ranged_hit_rating 10000 since 39aad0f956 (2026-11-27 19:32); the lot-a2f flip (prove-07, 18:26) predates it."
+    },
+    {
+      "spell": 705054,
+      "name": "Elven Enchantments (Poison Quiver damage grants a stack)",
+      "kind": "metric_delta",
+      "variant": "poison_stack",
+      "label_suffix": "poison_stack",
+      "quote": "In addition, dealing damage with Searing or Poison Quiver now grants a stack of Elven Enchantments.",
+      "trigger_spell": 572732,
+      "gate_spell": 705054,
+      "setup_casts": [
+        800260
+      ],
+      "setup_target": "caster",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560698
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4500,
+      "expire_ms": 22500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "observe_source": "Elven Enchantments 705054 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 560698 (StackAmount 10, DurationIndex 1 = 10000 ms); its spell_proc row (rev_20260921_40_ranger_dead_procs.sql: family 27, mask word 1 525312 includes Poison Quiver 500104's 1024, ProcFlags 262400 includes PROC_FLAG_DONE_PERIODIC). Poison Quiver 800260 is cast on the caster before every Quick Shot in both phases; one real Quick Shot (instant) at the dummy 10 yd away applies Poison Quiver 500104 (Effect[0] aura 3 every 3000 ms, no SPELL_ATTR5_EXTRA_INITIAL_PERIOD, DurationIndex 8 = 15000 ms): its first Nature tick lands about 3000 ms after the shot and the second about 6000 ms. Stacks of 560698 read 4500 ms after the cast: 0 before the learn (the control), 1 after (one tick). The lot-a2f read at 500 ms came before the first tick. expire_ms 22500: the before-phase poison (applied at the first cast, 15000 ms) ticks after the learn at about 6000, 9000, 12000 and 15000 ms and each tick grants a stack (prove-01 read 5 = 4 + 1 with expire_ms 12000); 560698 lasts 10000 ms from its last refresh, so by 4500 + 22500 = 27000 ms the old poison and its stacks are gone and only the new poison's first tick counts."
     }
   ],
   "player_observations": [],
