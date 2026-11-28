@@ -41,7 +41,9 @@ from bonus import (RELATIVE_BAND, Bonus, band_excluded_text, band_status, bonus_
                    bonus_status, bonus_text, delta_of, delta_text,
                    per_event_sample, sized_trials)
 import control_excluded
+import hit_ratio_amounts
 import hit_ratio_avoided
+import hit_ratio_mean_ratio
 import hit_ratio_versus
 import hit_ratio_void
 from expiry import BEHAVIOUR_EXPIRY, EXPIRY_KIND, combined_status, expiry_readings, fixture_note
@@ -4867,6 +4869,10 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
         absent = hit_ratio_avoided.void(runs, model[hit_ratio_avoided.NAME])
         if absent:
             return replace(base, status='unmeasured', explanation=f'not judged: the run is void, {absent}')
+    if model.get(hit_ratio_amounts.NAME):
+        absent = hit_ratio_amounts.absent(runs, model[hit_ratio_amounts.NAME])
+        if absent:
+            return replace(base, status='unmeasured', explanation=f'not judged: {absent}')
     scale = 100.0 if model.get('rate') else 1.0
     between_parts = len(runs) >= MINIMUM_BETWEEN_PARTS and bool(model.get('rate'))
     series = {}
@@ -4986,6 +4992,8 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
         beyond += f' (per-cast interval: the between-part t interval needs {MINIMUM_BETWEEN_PARTS} parts)'
     if model.get('rate'):
         beyond += f'; the {model["rate"]} rate is in percent of the counted events'
+    if model.get(hit_ratio_amounts.NAME):
+        beyond += hit_ratio_amounts.held(model[hit_ratio_amounts.NAME], len(runs))
     ratio = f', ratio {treatment.mean / control.mean:.5g}' if control.mean else ''
     if stated and flat is None:
         ratio += (f', read as the stated bonus on the parts {stated["parts"]} '
@@ -6147,11 +6155,17 @@ def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource 
     hit_slots: dict[str, int] = {}
     label_runs: dict[str, list[Run]] = {}
     pooled: dict[str, list[ProcPart]] = {}
+    ratio_parts: dict[str, list[ProcPart]] = {}
+    models: dict[str, dict] = {}
     for entry in manifest['scenarios']:
         run = runs.get(entry['key'])
+        for data in entry['expectations']:
+            models.setdefault(data['label'], data.get('model') or {})
         if entry.get('file') and run is None:
             for data in entry['expectations']:
-                if pooled_parts(data['check'], data.get('model')):
+                if hit_ratio_mean_ratio.NAME in (data.get('model') or {}):
+                    ratio_parts.setdefault(data['label'], []).append((entry, None, Expectation(**data)))
+                elif pooled_parts(data['check'], data.get('model')):
                     pooled.setdefault(data['label'], []).append((entry, None, Expectation(**data)))
             continue
         tokens = read_tokens(manifest['class_file'], entry, run, tooltips) if run and entry['kind'] == 'value' else None
@@ -6169,6 +6183,11 @@ def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource 
                                        SELF_TRIGGER_CHECK, GATE_ABSENCE_CHECK, COOLDOWN_GATE_CHECK,
                                        PROC_ENERGIZE_CHECK) and run is not None:
                 trigger_parts.setdefault(expectation.label, []).append((entry, run, expectation))
+            elif hit_ratio_mean_ratio.NAME in (expectation.model or {}):
+                if expectation.label not in hit_slots:
+                    hit_slots[expectation.label] = len(verdicts)
+                    verdicts.append(None)
+                ratio_parts.setdefault(expectation.label, []).append((entry, run, expectation))
             elif pooled_parts(expectation.check, expectation.model):
                 if expectation.label not in hit_slots:
                     hit_slots[expectation.label] = len(verdicts)
@@ -6181,10 +6200,18 @@ def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource 
                 hit_parts.setdefault(expectation.label, []).append((entry, run, expectation))
             else:
                 verdicts.append(judge(manifest, entry, run, expectation, tokens, tooltips, hit_model))
-    for label in pooled:
+    for label in [*pooled, *ratio_parts]:
         if label not in hit_slots:
             hit_slots[label] = len(verdicts)
             verdicts.append(None)
+    for label, parts in ratio_parts.items():
+        _, _, expectation = parts[0]
+        base = Verdict(label, 'alert', None, None, None, None, '', ' + '.join(entry['key'] for entry, _, _ in parts),
+                       expectation.spell_id, expectation.rank_id, expectation.check)
+        partner = expectation.model[hit_ratio_mean_ratio.NAME]['of']
+        verdict = hit_ratio_mean_ratio.judge(base, [run for _, run, _ in parts if run is not None], expectation.model,
+                                             label_runs.get(partner, []), models.get(partner), missing_measurement)
+        verdicts[hit_slots[label]] = replace(verdict, detail={**(verdict.detail or {}), **observed(expectation)})
     for label, parts in pooled.items():
         first_entry, _, expectation = parts[0]
         base = Verdict(label, 'alert', None, None, None, None, '',

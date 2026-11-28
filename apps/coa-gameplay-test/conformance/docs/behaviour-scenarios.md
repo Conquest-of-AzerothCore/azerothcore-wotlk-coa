@@ -1243,6 +1243,23 @@ takes no casts, warmup or target health, and has no `observe_spell` (ADR 0142).
 cast: the verdict is `unmeasured`, never ok or alert, and the contract says so. Absent by default; it changes no
 step, so a run without a refusal is judged as without the option.
 
+`treatment_amounts: [[spell, effect, amount], ...]` (ADR 1357, provisional; `hit_ratio_amounts.py`) reads the caster's
+`aura_amount` of each before every treatment observed cast, after the arm's casts and lead wait. Every read of every
+part must equal its amount; otherwise the verdict is `unmeasured` ("the treatment cause was absent"), never ok or alert,
+and when they hold the explanation counts the reads. It proves that the cause was present at each trial, which a
+warmup or summon shorter than the arm cannot (mentor M-r17-1). Refused with swings or a rate. Guidance 532261: one
+Dragonhawk counted, effect 0 = 1, before every treatment Quick Shot.
+
+`mean_ratio: {"of": LABEL, "arm": "control"|"treatment", "expected": ratio, "band_points"?: n}` (ADR 1359,
+provisional; `hit_ratio_mean_ratio.py`) adds a second expectation, `<label> mean_ratio`, that compares this entry's
+per-hit mean on one arm with the same arm of another `hit_ratio` entry of the class file (another scenario, typically
+another `weapon_set`), each pooled over its parts: the ratio of the two means against `expected`, with the hit_ratio
+band (the larger of 5% of the ratio and 2 points, or `band_points`) and the Welch interval of two independent samples.
+The partner must exist, differ from the entry and count the same metric, critical filter and observed spell; a
+partner or own part that did not run, another metric or a missing read is `unmeasured`. Refused with swings, a rate,
+versus, `expected_token` or stated parts. Flank 582530 Daggers set against Polearm set (Ranger claim 376): the
+dagger doubling shows in the absolute means, which a within-entry ratio cancels.
+
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and
 `lead_ms` whole numbers of `swing_ms`. The strikers of `proc_avoided` swing at the caster in both arms with the caster's dodge at 100%
@@ -1695,6 +1712,15 @@ in place of the DBC's hand, for that order only: the off-hand weapon of the entr
 (`UNIT_MOD_DAMAGE_OFFHAND` `TOTAL_PCT`, `Unit.cpp:519`) on the roll and on the flat part. The expectation follows the
 tooltip; a server that strikes with the other hand reads about twice the hit and alerts. Without `hand` the DBC hand
 applies (`profile.attack_hand`). Betrayer 300476's strike back 804336, "$804336s2% off-hand Weapon Damage".
+ADR 1356 widens both orders: a flat part may carry points per level, the engine's `CalcValue` term
+int(points per level x (level - max(BaseLevel, SpellLevel))) with the level clamped by MaxLevel and BaseLevel
+(`SpellInfo.cpp:479-498`, `hits.calc_value_term`), named in the model's displayed terms; and a weapon percent effect
+followed by a normalized weapon damage effect with a non-zero flat is modelled in that order: the engine handles every
+weapon effect at the last one (`SpellEffects.cpp:4454-4468`) but then walks them in effect order ("Sequence is
+important", `SpellEffects.cpp:4743-4762`), so the percent applies to the roll first and the flat is added after it,
+int(roll x percent / 100) + flat. `hand` stays refused for that order. Hawkeye 800358's arrow 801192: 75% of the
+roll, then a flat 1 + int(0.75 x (60 - 13)) = 36 at level 60 (tool13 prove-01: 67.6 and 69.3 per hit against 62.0
+with the flat inside the percent, 68.5 with it after).
 
 ### Taken-outcome scenarios (`behaviour_taken_outcome`, `kind: "taken_outcome"`)
 

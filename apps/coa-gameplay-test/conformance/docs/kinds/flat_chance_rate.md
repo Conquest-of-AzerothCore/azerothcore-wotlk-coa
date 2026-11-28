@@ -32,6 +32,14 @@ rating once per part, after the learns; a part whose bonus is missing or off the
 than the tolerance makes the verdict `unmeasured` (the fixture is not the stated arm). The entry's `chance_pct` is
 then the stated base chance plus that bonus (ADR 1048, provisional).
 
+An `attempt_auras` item (`{"spell", "stacks", "source"}`) may add `effect` (0 to 2) and `amount` (a whole number),
+together: the harness `set_aura` then sets that effect's amount before every trigger cast, so an attempt can carry a
+chosen haste (a ranged haste aura's percent, for a stated Auto Shot period). `attack_time`
+(`{"hand": 0..2, "expected_ms": n, "tolerance_ms": n}`) reads the caster's `attack_time_ms` of that hand on every
+stream at the end of the treatment arm; a part whose read is missing or off the stated period by more than the
+tolerance makes the verdict `unmeasured` (the fixture is not the stated arm), and a held period is named in the
+explanation (ADR 1358, provisional).
+
 The judge pools the parts: a Wilson interval below 10 parts, the between-part t interval from 10 parts, inside the
 G-19 band of the chance (`compare.banded_rate`). Sizing is the flip-proof rule of `stack_chance_rate` (mentor M-14):
 `cycles x trials_per_cycle x parts` must reach `arm_trials_needed(chance, 1, parts)`, unless `pilot`; the judge
