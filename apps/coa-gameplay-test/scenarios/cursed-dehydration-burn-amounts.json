@@ -122,6 +122,12 @@
       "label": "CONTROL: the rogue starts at 100 energy"
     },
     {
+      "action": "snapshot",
+      "actor": "rogue",
+      "metric": "health",
+      "save_as": "rogue_health_0"
+    },
+    {
       "action": "set_aura",
       "actor": "hero",
       "spell": 901872,
@@ -193,6 +199,14 @@
       "relative_to": "mage_health_0",
       "equals": 0,
       "label": "the mana burn deals no damage"
+    },
+    {
+      "action": "assert",
+      "actor": "rogue",
+      "metric": "health",
+      "relative_to": "rogue_health_0",
+      "equals": 0,
+      "label": "the energy burn deals no damage"
     }
   ]
 }
