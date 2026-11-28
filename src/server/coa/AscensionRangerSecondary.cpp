@@ -1,4 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "CellImpl.h"
+#include "GridNotifiers.h"
+#include "GridNotifiersImpl.h"
 #include "Item.h"
 #include "Player.h"
 #include "SpellAuraEffects.h"
@@ -8,6 +11,7 @@
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
 #include <map>
 #include <mutex>
 
@@ -267,6 +271,42 @@ class spell_ascension_ranger_area_extra_targets : public SpellScript
     }
 };
 
+class aura_ascension_ranger_freedom_recipients : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_ranger_freedom_recipients);
+
+    bool IsAmongNearest(Unit* target)
+    {
+        Unit* owner = GetUnitOwner();
+        uint32 const cap = GetSpellInfo()->MaxAffectedTargets;
+        if (target == owner || !cap)
+            return true;
+
+        float const radius = GetSpellInfo()->Effects[EFFECT_0].CalcRadius(GetCaster());
+        std::list<Unit*> allies;
+        Acore::AnyGroupedUnitInObjectRangeCheck check(owner, owner, radius, true);
+        Acore::UnitListSearcher<Acore::AnyGroupedUnitInObjectRangeCheck> searcher(owner, allies, check);
+        Cell::VisitObjects(owner, searcher, radius);
+        allies.remove(owner);
+        if (allies.size() < cap)
+            return true;
+
+        allies.sort([owner](Unit const* left, Unit const* right)
+        {
+            float const leftDistance = owner->GetExactDistSq(left);
+            float const rightDistance = owner->GetExactDistSq(right);
+            return leftDistance != rightDistance ? leftDistance < rightDistance : left->GetGUID() < right->GetGUID();
+        });
+        allies.resize(cap - 1);
+        return std::find(allies.begin(), allies.end(), target) != allies.end();
+    }
+
+    void Register() override
+    {
+        DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_ranger_freedom_recipients::IsAmongNearest);
+    }
+};
+
 class spell_ascension_ranger_polearm_gate : public SpellScript
 {
     PrepareSpellScript(spell_ascension_ranger_polearm_gate);
@@ -292,6 +332,7 @@ void AddSC_AscensionRangerSecondary()
     new ranger_secondary_hits();
     new ranger_secondary_contracts();
     RegisterSpellScript(spell_ascension_ranger_area_extra_targets);
+    RegisterSpellScript(aura_ascension_ranger_freedom_recipients);
     RegisterSpellScript(spell_ascension_ranger_polearm_gate);
     RegisterSpellScript(spell_ascension_ranger_whipvine_targets);
 }
