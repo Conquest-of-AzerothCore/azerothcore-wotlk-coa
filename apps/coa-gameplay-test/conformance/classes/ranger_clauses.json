@@ -199,12 +199,14 @@
     "labels": [
       "301066 effect_value e0 #0",
       "301066 behaviour_metric_delta haste_base",
-      "301066 behaviour_metric_delta haste_agility"
+      "301066 behaviour_metric_delta haste_agility",
+      "301066 behaviour_metric_delta attack_time_130",
+      "301066 behaviour_metric_delta attack_time_430"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06",
+    "source_prove": "prove-04",
     "claim_index": 12
   },
   {
@@ -574,14 +576,26 @@
   {
     "spell": 520568,
     "clause": "Can only affect 1 target at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520568 behaviour_metric_delta single_target"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-17",
+    "claim_index": 45
   },
   {
     "spell": 520568,
     "clause": "Damage dealt will interrupt this effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520568 behaviour_metric_delta damage_breaks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-17",
+    "claim_index": 46
   },
   {
     "spell": 520568,
@@ -1094,8 +1108,12 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
-    "claim_index": 84
+    "source_prove": "prove-09",
+    "claim_index": 84,
+    "reason": "effect_value #1 is unmodelled for the ${$RAP*0.35} formula (no data readback exists); the coefficient is proven by behaviour: the rider reads 67 against 67.2 and the grouped ally's rider reads 49974333 against 49974332.8 (0.35 x 240 x 0.8 class aura).",
+    "dropped_labels": [
+      "524600 effect_value #1"
+    ]
   },
   {
     "spell": 524600,
@@ -1217,9 +1235,14 @@
     "spell": 524870,
     "clause": "Direct damage increased by $801429s3% for each stack of Advantage.",
     "labels": [
-      "524870 effect_value 801429e2 #4"
+      "524870 effect_value 801429e2 #4",
+      "524870 behaviour_hit_ratio advantage_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 94
   },
   {
     "spell": 524873,
@@ -1240,7 +1263,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "prove-09",
     "claim_index": 96
   },
   {
@@ -1316,9 +1339,16 @@
     "spell": 557333,
     "clause": "Appear behind your target from the shadows, stunning them for $d.",
     "labels": [
-      "557333 aura_duration_ms #0"
+      "557333 aura_duration_ms #0",
+      "557333 behaviour_cast_applies_aura stun_duration",
+      "557333 behaviour_expiry stun_duration",
+      "557333 behaviour_metric_delta appear_behind"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-12",
+    "claim_index": 104
   },
   {
     "spell": 560339,
@@ -1567,9 +1597,18 @@
     "clause": "Auto shots now have a $h% chance to extend the duration of your Serrated Shot by $/1000;561109s1 sec.",
     "labels": [
       "560810 effect_value #0",
-      "560810 effect_value 561109e0 #1"
+      "560810 effect_value 561109e0 #1",
+      "560810 behaviour_metric_delta quick_demise_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 122,
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate over Auto Shots.",
+    "dropped_labels": [
+      "560810 effect_value #0"
+    ]
   },
   {
     "spell": 560812,
@@ -1614,9 +1653,18 @@
     "spell": 561186,
     "clause": "Launch darts at up to $i nearby enemies,",
     "labels": [
-      "561186 effect_value #0"
+      "561186 effect_value #0",
+      "561186 behaviour_metric_delta targets_1_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 126,
+    "reason": "effect_value #0 is unmodelled for the $i token; the count is proven by the area_sum damage-event count of the cast.",
+    "dropped_labels": [
+      "561186 effect_value #0"
+    ]
   },
   {
     "spell": 561186,
@@ -1635,9 +1683,15 @@
     "spell": 561186,
     "clause": "Damage increased and strikes $801429s2 additional target for each stack of Advantage.",
     "labels": [
-      "561186 effect_value 801429e1 #2"
+      "561186 effect_value 801429e1 #2",
+      "561186 behaviour_hit_ratio advantage_damage",
+      "561186 behaviour_metric_delta targets_3_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 128
   },
   {
     "spell": 561106,
@@ -1828,9 +1882,18 @@
     "spell": 572372,
     "clause": "Gives a $h% chance to shoot an additional shot when doing damage with your auto shot,",
     "labels": [
-      "572372 effect_value #0"
+      "572372 effect_value #0",
+      "572372 behaviour_metric_delta extra_shot_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 144,
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate over Auto Shots.",
+    "dropped_labels": [
+      "572372 effect_value #0"
+    ]
   },
   {
     "spell": 572372,
@@ -2005,7 +2068,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "owner4/prove-03",
+    "source_prove": "prove-09",
     "claim_index": 158
   },
   {
@@ -2480,16 +2543,27 @@
   {
     "spell": 705033,
     "clause": "Critical strikes with Skullpiercer and Precision Shot cause the enemy to bleed for an additional 15% damage of the damage dealt,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705033 behaviour_metric_delta bleed_first_tick"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-08",
+    "claim_index": 196
   },
   {
     "spell": 705033,
     "clause": "plus an additional 35% over $782754d.",
     "labels": [
-      "705033 spell_duration 782754 #0"
+      "705033 spell_duration 782754 #0",
+      "705033 behaviour_metric_delta bleed_total"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-08",
+    "claim_index": 197
   },
   {
     "spell": 705034,
@@ -2523,14 +2597,14 @@
     "labels": [
       "705044 effect_value e0 #0",
       "705044 behaviour_metric_delta flank_crit_chance",
-      "705044 behaviour_hit_ratio flank_crit_mean"
+      "705044 behaviour_hit_ratio flank_crit_mean",
+      "705044 behaviour_hit_ratio flank_crit_share"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08",
-    "claim_index": 200,
-    "note": "Mean damage per Flank hit with and without Dirty Fighter 705044, 18,260 hits per arm in 110 parts: bonus +48.01% and +47.76% against the model +47.93% (a +50 point chance x the stock critical multiplier 2.0 over the natural 4.32% critical chance, ratio 1.5432 / 1.0432), 99% interval [+46.92, +49.11] and [+46.66, +48.86], inside +-2.4. The critical multiplier of 2.0 is an assumption of the entry (stated in its expected_source), not a measurement; the direct crit_rate design reached only +50.0 [44.3, 55.2] / +52.8 [47.1, 57.9] at its 650-cast cap (prove-04), insufficient for the +-2.5 band."
+    "source_prove": "prove-04",
+    "claim_index": 200
   },
   {
     "spell": 705044,
@@ -2900,13 +2974,18 @@
     "labels": [
       "705075 effect_value #0",
       "705075 spell_duration 520588 #1",
-      "705075 behaviour_metric_delta falcon_summoned"
+      "705075 behaviour_metric_delta falcon_summoned",
+      "705075 behaviour_metric_delta summon_rate"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-14",
-    "claim_index": 227
+    "source_prove": "prove-05",
+    "claim_index": 227,
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate over periodic Serrated Shot ticks.",
+    "dropped_labels": [
+      "705075 effect_value #0"
+    ]
   },
   {
     "spell": 705076,
@@ -3241,24 +3320,43 @@
     "clause": "and reduces the enemy's healing received by $712428s1% for $712428d.",
     "labels": [
       "707534 effect_value 712428e0 #3",
-      "707534 spell_duration 712428 #4"
+      "707534 spell_duration 712428 #4",
+      "707534 behaviour_cast_applies_aura heal_reduction_duration",
+      "707534 behaviour_expiry heal_reduction_duration",
+      "707534 behaviour_metric_delta heal_reduction_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-15",
+    "claim_index": 251
   },
   {
     "spell": 707744,
     "clause": "Direct critical strikes while behind your target increase your haste by $704545s1% for $704545d,",
     "labels": [
       "707744 effect_value 704545e0 #0",
-      "707744 spell_duration 704545 #1"
+      "707744 spell_duration 704545 #1",
+      "707744 behaviour_metric_delta haste_behind",
+      "707744 behaviour_metric_delta haste_behind_ranged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 252
   },
   {
     "spell": 707744,
     "clause": "or for your next 2 attacks.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707744 behaviour_metric_delta two_attacks"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 253
   },
   {
     "spell": 707848,
@@ -3643,7 +3741,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "prove-09",
     "claim_index": 284
   },
   {
@@ -4085,9 +4183,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "owner5/prove-02",
-    "claim_index": 317,
-    "note": "Owner ruling Q-inv9-1 all_schools (Ranger ADR 0021): critical (forced ranged crit Quick Shot) +21.07/+20.68% vs +21, nature_critical (forced ranged crit Falconstrike) +9.31/+10.26% vs +10, physical_damage +9.58/+9.94%; data labels ok in c0b."
+    "source_prove": "prove-09",
+    "claim_index": 317
   },
   {
     "spell": 801069,
@@ -4345,8 +4442,14 @@
   {
     "spell": 501721,
     "clause": "Damage increased for each stack of Advantage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "501721 behaviour_hit_ratio advantage_stack"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 338
   },
   {
     "spell": 802039,
@@ -4670,7 +4773,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04",
+    "source_prove": "prove-09",
     "claim_index": 364
   },
   {
@@ -4704,7 +4807,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "prove-08",
     "claim_index": 367
   },
   {
@@ -4712,9 +4815,14 @@
     "clause": "Creates an enchanted flare on the ground, causing nearby enemies to take ${$801935m1*$<scalingbp>+$RAP*0.2} Nature damage every $801935t1 sec,",
     "labels": [
       "806924 effect_value 801935e0 #1",
-      "806924 aura_amplitude_ms #2"
+      "806924 aura_amplitude_ms #2",
+      "806924 behaviour_hit_ratio flare_tick_rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-08",
+    "claim_index": 368
   },
   {
     "spell": 806924,
@@ -5182,9 +5290,14 @@
     "spell": 807023,
     "clause": "While you have a polearm equipped, your Wild Strike now has a $h% chance to strike 3 additional times.",
     "labels": [
-      "807023 effect_value #0"
+      "807023 effect_value #0",
+      "807023 behaviour_metric_delta extra_strikes_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-05",
+    "claim_index": 405
   },
   {
     "spell": 807206,
