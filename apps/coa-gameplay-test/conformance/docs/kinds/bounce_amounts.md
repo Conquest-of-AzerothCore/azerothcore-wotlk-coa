@@ -13,7 +13,7 @@ never; the per-hit means, largest first, divided by the primary's, must lie with
 
 Necromancer: Crypt Keeper 560596 "at ${-($800343f1-1)*100}% reduced value per enemy struck" (claim 116.0).
 
-`modifier: "damage_multiplier"` with `casts` (ADR 1369, provisional) reads a talent that changes the jump multiplier
+`modifier: "damage_multiplier"` with `casts` (ADR 1370, provisional) reads a talent that changes the jump multiplier
 of a spell that already bounces ("Your Hunting Shot now deals 25% increased damage for each subsequent target it
 ricochets to."): the entry's spell holds exactly one `SPELL_AURA_ADD_PCT_MODIFIER` effect of
 `SPELLMOD_DAMAGE_MULTIPLIER` (20) with s percent, which `SpellEffectInfo::CalcDamageMultiplier` applies to

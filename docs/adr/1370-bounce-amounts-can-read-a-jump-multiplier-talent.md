@@ -1,4 +1,4 @@
-# 1369. Bounce amounts can read a jump multiplier talent
+# 1370. Bounce amounts can read a jump multiplier talent
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-28
