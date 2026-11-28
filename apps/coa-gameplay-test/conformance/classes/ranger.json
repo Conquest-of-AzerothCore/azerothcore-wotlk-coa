@@ -15708,6 +15708,50 @@
       "observe_source": "Corrosive Shot 572372 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 572419 (ProcChance 5 = $h; class mask word 2 131072 = SpellFamilyFlags[2] of 572419). Auto Shot 75 is cast at the dummy 20 yd away each cycle (the trial is its landed shot); the events are the casts of 572419."
     },
     {
+      "spell": 572372,
+      "name": "Corrosive Shot (the extra shot deals double damage to a Poisoned target)",
+      "kind": "hit_ratio",
+      "variant": "poisoned_double",
+      "label_suffix": "poisoned_double",
+      "quote": "doubled against Poisoned targets.",
+      "effect": 0,
+      "expected": 2.0,
+      "observe_spell": 572419,
+      "cast_power": 0,
+      "dummy_distance": 10,
+      "learn": [
+        572372
+      ],
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 20,
+      "parts": 6,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            586212,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Corrosive Shot 572372 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20007 (ASCENSION_CLASSMASK_AURASTATE_DAMAGE) MiscValueB 32 (AURA_STATE_ASCENSION_POISONED), BasePoints 99 + 1 = +100% on class mask word 2 131072 = SpellFamilyFlags[2] of the extra shot 572419 (Effect[0] 31 weapon percent damage 100%, SchoolMask 8 Nature). 572372 is learned in both arms; the extra shot 572419 is cast directly at the dummy 10 yd away (the observed spell, learned by the scenario). Control: no poison. Treatment: Quel'dorei Poison 586212 (Dispel 4, a real Ranger poison, owner ruling Q-rg-7 real_poison) held on the dummy at 1 damage per tick, so the dummy is Poisoned. 823764 removes the Nature resists in both arms. Expected mean ratio 2.0 (doubled). Non-critical hits of 572419."
+    },
+    {
       "spell": 707744,
       "name": "Highwayman (a ranged critical strike from behind hastes the caster by 15%)",
       "kind": "metric_delta",
@@ -16519,6 +16563,51 @@
       "trials": 100,
       "parts": 2,
       "expected_source": "Skirmisher 92115 Effect[2] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20002 MiscValueB 32, BasePoints 24 + 1 = 25 ($s3). Quick Shot 572732 (a ranged ability) is cast at the dummy 10 yd away (SpellRange 54 is 5 to 30 yd) and its hits are read in two arms, each hit non-critical: control without Skirmisher, treatment with 92115 learned. Lesser Armor 673 (Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, armor) is set on the dummy with its effect 0 amount changed to 5000 in both arms (a fixture size, not a claimed value), so the dummy's armor reads 5528 (528 pinned reference armor plus 5000), as the Sun Cleric Vindicator 704938 ignores_armor entry. Classic combat armor mitigation at caster level 60: damage kept = K / (armor + K), K = 85 x 60 + 400 = 5500 (Unit.cpp ClassicPlusCombat::ArmorConstant). Contrast arm of the Poisoned condition: no poison on the dummy in either arm, so Skirmisher must not change the hit: expected mean ratio 1.0 (band 2 points)."
+    },
+    {
+      "spell": 92115,
+      "name": "Skirmisher (25% armor ignored when the dummy is Poisoned in the treatment arm only)",
+      "kind": "hit_ratio",
+      "variant": "armor_poison_arm",
+      "label_suffix": "armor_poison_arm",
+      "effect": 0,
+      "quote": "targets now ignores $s3% of enemy armor.",
+      "expected": 1.1433,
+      "band_points": 1.29,
+      "observe_spell": 572732,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "critical": false,
+      "control": {
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ],
+          [
+            586212,
+            0,
+            1
+          ]
+        ]
+      },
+      "trials": 100,
+      "parts": 5,
+      "expected_source": "Positive control of the arm-level poison fixture (target_aura_amounts 586212 at 1 damage per tick, used by 803104 poisoned_nature and 572372 poisoned_double): Skirmisher 92115 (Effect[2] aura 112 MiscValue 20002 MiscValueB 32, BasePoints 24 + 1 = 25%) is learned in both arms; Lesser Armor 673 amount 5000 on the dummy in both arms (armor 5528); Quel'dorei Poison 586212 (Dispel 4) on the dummy in the treatment arm only. Quick Shot 572732 non-critical hits 10 yd away. If the fixture makes the dummy Poisoned, the treatment ignores 25% of 5528 armor: ratio (5528 + 5500) / (4146 + 5500) = 1.1433, band 1.29 points (the armor_poisoned derivation); a fixture that fails reads 1.0.",
+      "learn": [
+        92115
+      ]
     },
     {
       "spell": 572113,
