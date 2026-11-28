@@ -175,12 +175,13 @@
     },
     {
       "action": "assert",
-      "label": "primalist: pet attack power rose by at least 30",
+      "label": "primalist: pet attack power rose by exactly 30",
       "actor": "primalist",
       "metric": "pet_attack_power",
       "relative_to": "primalist_ap",
       "min": 30,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "max": 30
     },
     {
       "action": "wait",
@@ -317,12 +318,13 @@
     },
     {
       "action": "assert",
-      "label": "witchhunter: pet attack power rose by at least 30",
+      "label": "witchhunter: pet attack power rose by exactly 30",
       "actor": "witchhunter",
       "metric": "pet_attack_power",
       "relative_to": "witchhunter_ap",
       "min": 30,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "max": 30
     },
     {
       "action": "wait",
@@ -457,12 +459,13 @@
     },
     {
       "action": "assert",
-      "label": "tinker: pet attack power rose by at least 30",
+      "label": "tinker: pet attack power rose by exactly 30",
       "actor": "tinker",
       "metric": "pet_attack_power",
       "relative_to": "tinker_ap",
       "min": 30,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "max": 30
     },
     {
       "action": "wait",

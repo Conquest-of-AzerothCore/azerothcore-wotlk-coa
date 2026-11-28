@@ -4,8 +4,8 @@
   "contract": [
     "Expected values come from the item tooltips (CoA Tavern, SUB/db.exil.es 2026-10-04, AscensionDB WDB 2026-09-04) and the client Spell.dbc, not from the implementation. Each check runs for the CoA pet classes Primalist (spirit beast), Witch Hunter (Houndmaster spec, Shadowhound) and Tinker (Mechano-Bear).",
     "RPG T1 1379340 reads 'Your pet's critical strikes grant you 30 attack power.' 313807 is ASCENSION_MOD_ATTACK_POWER_FLAT 30 on",
-    "TARGET_UNIT_MASTER. Fixture 82888 'Crit 100% test buff' makes the pet's hits critical; the owner must then gain 313807. Base",
-    "515367 grants 985809 the same way; both pets must carry the item aura, also after the pet is summoned again.",
+    "TARGET_UNIT_MASTER. Fixture 82888 'Crit 100% test buff' makes the pet's hits critical; the owner must then gain 313807, and must not gain it from noncritical hits (82888's weapon crit set to -100). Base",
+    "515367 grants 985809 the same way, checked before T1 goes on; both pets must carry the item aura, also after the pet is summoned again.",
     "Witch Hunters have no Polearms proficiency on CoA, so this polearm runs for Primalist and Tinker."
   ],
   "timeout_ms": 400000,
@@ -151,6 +151,40 @@
       "within_ms": 5000
     },
     {
+      "action": "set_aura",
+      "label": "primalist: fixture, the pet crits on every hit",
+      "actor": "primalist",
+      "spell": 82888,
+      "stacks": 1,
+      "pet": true
+    },
+    {
+      "action": "attack",
+      "label": "primalist: the pet attacks the dummy",
+      "actor": "primalist",
+      "target": "primalist_dummy",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "primalist: base Talon Ripper: the owner gains 985809 from the pet's critical strike",
+      "actor": "primalist",
+      "metric": "aura_stacks",
+      "spell": 985809,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "set_aura",
+      "label": "primalist: fixture, the pet's melee hits can no longer be critical",
+      "actor": "primalist",
+      "spell": 82888,
+      "stacks": 1,
+      "pet": true,
+      "effect": 1,
+      "amount": -100
+    },
+    {
       "action": "add_item",
       "actor": "primalist",
       "item": 1379340
@@ -181,19 +215,51 @@
       "within_ms": 5000
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "save_as": "primalist_hits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_crits",
+      "save_as": "primalist_crits"
+    },
+    {
+      "action": "assert",
+      "label": "primalist: the pet lands five more hits",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "relative_to": "primalist_hits",
+      "min": 5,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "primalist: none of them was critical",
+      "actor": "primalist",
+      "metric": "pet_melee_crits",
+      "relative_to": "primalist_crits",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "primalist: DISCRIMINATING: noncritical pet hits grant the owner no 313807",
+      "actor": "primalist",
+      "metric": "aura_stacks",
+      "spell": 313807,
+      "equals": 0
+    },
+    {
       "action": "set_aura",
-      "label": "primalist: fixture, the pet crits on every hit",
+      "label": "primalist: fixture, the pet crits on every hit again",
       "actor": "primalist",
       "spell": 82888,
       "stacks": 1,
-      "pet": true
-    },
-    {
-      "action": "attack",
-      "label": "primalist: the pet attacks the dummy",
-      "actor": "primalist",
-      "target": "primalist_dummy",
-      "pet": true
+      "pet": true,
+      "effect": 1,
+      "amount": 100
     },
     {
       "action": "assert",
@@ -293,6 +359,40 @@
       "within_ms": 5000
     },
     {
+      "action": "set_aura",
+      "label": "tinker: fixture, the pet crits on every hit",
+      "actor": "tinker",
+      "spell": 82888,
+      "stacks": 1,
+      "pet": true
+    },
+    {
+      "action": "attack",
+      "label": "tinker: the pet attacks the dummy",
+      "actor": "tinker",
+      "target": "tinker_dummy",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "tinker: base Talon Ripper: the owner gains 985809 from the pet's critical strike",
+      "actor": "tinker",
+      "metric": "aura_stacks",
+      "spell": 985809,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "set_aura",
+      "label": "tinker: fixture, the pet's melee hits can no longer be critical",
+      "actor": "tinker",
+      "spell": 82888,
+      "stacks": 1,
+      "pet": true,
+      "effect": 1,
+      "amount": -100
+    },
+    {
       "action": "add_item",
       "actor": "tinker",
       "item": 1379340
@@ -323,19 +423,51 @@
       "within_ms": 5000
     },
     {
+      "action": "snapshot",
+      "actor": "tinker",
+      "metric": "pet_melee_hits",
+      "save_as": "tinker_hits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "tinker",
+      "metric": "pet_melee_crits",
+      "save_as": "tinker_crits"
+    },
+    {
+      "action": "assert",
+      "label": "tinker: the pet lands five more hits",
+      "actor": "tinker",
+      "metric": "pet_melee_hits",
+      "relative_to": "tinker_hits",
+      "min": 5,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "tinker: none of them was critical",
+      "actor": "tinker",
+      "metric": "pet_melee_crits",
+      "relative_to": "tinker_crits",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "tinker: DISCRIMINATING: noncritical pet hits grant the owner no 313807",
+      "actor": "tinker",
+      "metric": "aura_stacks",
+      "spell": 313807,
+      "equals": 0
+    },
+    {
       "action": "set_aura",
-      "label": "tinker: fixture, the pet crits on every hit",
+      "label": "tinker: fixture, the pet crits on every hit again",
       "actor": "tinker",
       "spell": 82888,
       "stacks": 1,
-      "pet": true
-    },
-    {
-      "action": "attack",
-      "label": "tinker: the pet attacks the dummy",
-      "actor": "tinker",
-      "target": "tinker_dummy",
-      "pet": true
+      "pet": true,
+      "effect": 1,
+      "amount": 100
     },
     {
       "action": "assert",

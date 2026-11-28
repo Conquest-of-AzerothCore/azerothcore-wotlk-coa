@@ -4,9 +4,10 @@
   "contract": [
     "Expected values come from the item tooltips (CoA Tavern, SUB/db.exil.es 2026-10-04, AscensionDB WDB 2026-09-04) and the client Spell.dbc, not from the implementation. Each check runs for the CoA pet classes Primalist (spirit beast), Witch Hunter (Houndmaster spec, Shadowhound) and Tinker (Mechano-Bear).",
     "431328 (required level 70) reads 'Increases your hunter pet's attack power by 74, armor by 515 and Stamina by 55'. Equip aura",
-    "2127044 carries the three values as DUMMY effects 0..2. The pet's attack power must rise by at least 74 (owner scaling adds a",
-    "little on top) and its maximum health must rise, also after the pet is summoned again. Stock 31328 reads +70 attack power",
-    "and, as on live (AscensionDB WDB 2026-08-05, Rexxar dump 2026-11-21), wears equip aura 2128044."
+    "2127044 carries the three values as DUMMY effects 0..2. The pet's attack power must rise by 74, below twice that (owner scaling adds a",
+    "little on top), and its maximum health by at least 500 for the 55 Stamina, also after the pet is summoned again. Stock 31328 reads +70 attack power",
+    "and, as on live (AscensionDB WDB 2026-08-05, Rexxar dump 2026-11-21), wears equip aura 2128044.",
+    "Before the stock leggings go on, the Mythic pair is swapped for 39 Recruit's Pants (no pet bonus): the pet must lose 2127044 and its +74, so the stock +70 is measured from bare legs."
   ],
   "timeout_ms": 400000,
   "players": [
@@ -187,12 +188,13 @@
     },
     {
       "action": "assert",
-      "label": "primalist: pet attack power rose by at least 74",
+      "label": "primalist: pet attack power rose by 74, not twice that",
       "actor": "primalist",
       "metric": "pet_attack_power",
       "relative_to": "primalist_ap",
       "min": 74,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "max": 120
     },
     {
       "action": "snapshot",
@@ -203,11 +205,11 @@
     },
     {
       "action": "assert",
-      "label": "primalist: pet maximum health rose",
+      "label": "primalist: pet maximum health rose by at least 500 (Stamina 55)",
       "actor": "primalist",
       "metric": "pet_max_health",
       "relative_to": "primalist_hp",
-      "min": 1,
+      "min": 500,
       "within_ms": 3000
     },
     {
@@ -265,12 +267,63 @@
     },
     {
       "action": "assert",
-      "label": "primalist: the summoned pet keeps the attack power",
+      "label": "primalist: the summoned pet keeps the 74 attack power, not twice that",
       "actor": "primalist",
       "metric": "pet_attack_power",
       "relative_to": "primalist_ap",
       "min": 74,
+      "within_ms": 3000,
+      "max": 120
+    },
+    {
+      "action": "assert",
+      "label": "primalist: the summoned pet keeps the maximum health",
+      "actor": "primalist",
+      "metric": "pet_max_health",
+      "relative_to": "primalist_hp",
+      "min": 500,
       "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "primalist",
+      "item": 39
+    },
+    {
+      "action": "equip",
+      "label": "primalist: swap the Mythic leggings for 39 Recruit's Pants, which carry no pet bonus",
+      "actor": "primalist",
+      "item": 39,
+      "slot": 6
+    },
+    {
+      "action": "assert",
+      "label": "primalist: the pet loses 2127044",
+      "actor": "primalist",
+      "metric": "pet_aura_stacks",
+      "spell": 2127044,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "primalist: DISCRIMINATING: the Mythic +74 attack power is gone",
+      "actor": "primalist",
+      "metric": "pet_attack_power",
+      "relative_to": "primalist_ap",
+      "max": 40,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "primalist: let the owner's stat change settle",
+      "ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_attack_power",
+      "save_as": "primalist_ap_bare"
     },
     {
       "action": "add_item",
@@ -304,12 +357,13 @@
     },
     {
       "action": "assert",
-      "label": "primalist: stock 31328: pet attack power is at least 70 above the base",
+      "label": "primalist: stock 31328: pet attack power rose by 70 from the bare legs, not twice that",
       "actor": "primalist",
       "metric": "pet_attack_power",
-      "relative_to": "primalist_ap",
+      "relative_to": "primalist_ap_bare",
       "min": 70,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "max": 120
     },
     {
       "action": "learn",
@@ -360,12 +414,13 @@
     },
     {
       "action": "assert",
-      "label": "witchhunter: pet attack power rose by at least 74",
+      "label": "witchhunter: pet attack power rose by 74, not twice that",
       "actor": "witchhunter",
       "metric": "pet_attack_power",
       "relative_to": "witchhunter_ap",
       "min": 74,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "max": 120
     },
     {
       "action": "snapshot",
@@ -376,11 +431,11 @@
     },
     {
       "action": "assert",
-      "label": "witchhunter: pet maximum health rose",
+      "label": "witchhunter: pet maximum health rose by at least 500 (Stamina 55)",
       "actor": "witchhunter",
       "metric": "pet_max_health",
       "relative_to": "witchhunter_hp",
-      "min": 1,
+      "min": 500,
       "within_ms": 3000
     },
     {
@@ -436,12 +491,63 @@
     },
     {
       "action": "assert",
-      "label": "witchhunter: the summoned pet keeps the attack power",
+      "label": "witchhunter: the summoned pet keeps the 74 attack power, not twice that",
       "actor": "witchhunter",
       "metric": "pet_attack_power",
       "relative_to": "witchhunter_ap",
       "min": 74,
+      "within_ms": 3000,
+      "max": 120
+    },
+    {
+      "action": "assert",
+      "label": "witchhunter: the summoned pet keeps the maximum health",
+      "actor": "witchhunter",
+      "metric": "pet_max_health",
+      "relative_to": "witchhunter_hp",
+      "min": 500,
       "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "witchhunter",
+      "item": 39
+    },
+    {
+      "action": "equip",
+      "label": "witchhunter: swap the Mythic leggings for 39 Recruit's Pants, which carry no pet bonus",
+      "actor": "witchhunter",
+      "item": 39,
+      "slot": 6
+    },
+    {
+      "action": "assert",
+      "label": "witchhunter: the pet loses 2127044",
+      "actor": "witchhunter",
+      "metric": "pet_aura_stacks",
+      "spell": 2127044,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "witchhunter: DISCRIMINATING: the Mythic +74 attack power is gone",
+      "actor": "witchhunter",
+      "metric": "pet_attack_power",
+      "relative_to": "witchhunter_ap",
+      "max": 40,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "witchhunter: let the owner's stat change settle",
+      "ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "witchhunter",
+      "metric": "pet_attack_power",
+      "save_as": "witchhunter_ap_bare"
     },
     {
       "action": "add_item",
@@ -475,12 +581,13 @@
     },
     {
       "action": "assert",
-      "label": "witchhunter: stock 31328: pet attack power is at least 70 above the base",
+      "label": "witchhunter: stock 31328: pet attack power rose by 70 from the bare legs, not twice that",
       "actor": "witchhunter",
       "metric": "pet_attack_power",
-      "relative_to": "witchhunter_ap",
+      "relative_to": "witchhunter_ap_bare",
       "min": 70,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "max": 120
     },
     {
       "action": "learn",
@@ -531,12 +638,13 @@
     },
     {
       "action": "assert",
-      "label": "tinker: pet attack power rose by at least 74",
+      "label": "tinker: pet attack power rose by 74, not twice that",
       "actor": "tinker",
       "metric": "pet_attack_power",
       "relative_to": "tinker_ap",
       "min": 74,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "max": 120
     },
     {
       "action": "snapshot",
@@ -547,11 +655,11 @@
     },
     {
       "action": "assert",
-      "label": "tinker: pet maximum health rose",
+      "label": "tinker: pet maximum health rose by at least 500 (Stamina 55)",
       "actor": "tinker",
       "metric": "pet_max_health",
       "relative_to": "tinker_hp",
-      "min": 1,
+      "min": 500,
       "within_ms": 3000
     },
     {
@@ -607,12 +715,63 @@
     },
     {
       "action": "assert",
-      "label": "tinker: the summoned pet keeps the attack power",
+      "label": "tinker: the summoned pet keeps the 74 attack power, not twice that",
       "actor": "tinker",
       "metric": "pet_attack_power",
       "relative_to": "tinker_ap",
       "min": 74,
+      "within_ms": 3000,
+      "max": 120
+    },
+    {
+      "action": "assert",
+      "label": "tinker: the summoned pet keeps the maximum health",
+      "actor": "tinker",
+      "metric": "pet_max_health",
+      "relative_to": "tinker_hp",
+      "min": 500,
       "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "tinker",
+      "item": 39
+    },
+    {
+      "action": "equip",
+      "label": "tinker: swap the Mythic leggings for 39 Recruit's Pants, which carry no pet bonus",
+      "actor": "tinker",
+      "item": 39,
+      "slot": 6
+    },
+    {
+      "action": "assert",
+      "label": "tinker: the pet loses 2127044",
+      "actor": "tinker",
+      "metric": "pet_aura_stacks",
+      "spell": 2127044,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "tinker: DISCRIMINATING: the Mythic +74 attack power is gone",
+      "actor": "tinker",
+      "metric": "pet_attack_power",
+      "relative_to": "tinker_ap",
+      "max": 40,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "tinker: let the owner's stat change settle",
+      "ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "tinker",
+      "metric": "pet_attack_power",
+      "save_as": "tinker_ap_bare"
     },
     {
       "action": "add_item",
@@ -646,12 +805,13 @@
     },
     {
       "action": "assert",
-      "label": "tinker: stock 31328: pet attack power is at least 70 above the base",
+      "label": "tinker: stock 31328: pet attack power rose by 70 from the bare legs, not twice that",
       "actor": "tinker",
       "metric": "pet_attack_power",
-      "relative_to": "tinker_ap",
+      "relative_to": "tinker_ap_bare",
       "min": 70,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "max": 120
     }
   ]
 }
