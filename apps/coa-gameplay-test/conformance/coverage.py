@@ -446,7 +446,7 @@ METRIC_EVIDENCE = {
                      'nearby_creature_at_client', 'spell_go_count',
                      'pet_melee_crits', 'pet_melee_plain_count', 'pet_melee_hits',
                      'pet_melee_blocked', 'health', 'owned_creature_avoided_count', 'owned_creature_attack_count',
-                     'owned_creature_health', 'server_packets', 'server_packet_u32',
+                     'owned_creature_health', 'server_packets', 'server_packet_u32', 'server_packet_float',
                      'owned_creature_spell_cast_count', 'summon_pending'),
                     EVENT),
     **dict.fromkeys(('spell_modifier', 'spell_power_cost', 'spell_effect_value', 'spell_max_stacks',

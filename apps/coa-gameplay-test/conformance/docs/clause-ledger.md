@@ -277,7 +277,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   observed metric, which `compare`
   stamps into the verdict's `detail.metric` from the expectation model. `coverage.METRIC_EVIDENCE` is closed too:
   `event` (hits, heals, energizes, casts, procs, auras on a unit including `water_walk`, which reads
-  `HasAuraType(SPELL_AURA_WATER_WALK)`, owned creatures, timeline events, the event times of ADR 0119) is behaviour;
+  `HasAuraType(SPELL_AURA_WATER_WALK)`, owned creatures, timeline events, the event times of ADR 0119, the server
+  packet reads `server_packets`, `server_packet_u32` and `server_packet_float`, ADR 1369) is behaviour;
   `readback` (spell definitions, live aura values, cooldowns and the in-process damage, healing and crit probes such
   as `spell_damage_done`, `aoe_damage_taken`, `spell_damage_taken` or `melee_damage_taken`) is data. An internal
   damage read is behaviour only when its value comes from a damage event applied in the run (the amount a unit lost,
