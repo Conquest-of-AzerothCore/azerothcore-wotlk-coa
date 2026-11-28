@@ -14454,6 +14454,156 @@
       ]
     },
     {
+      "spell": 705047,
+      "kind": "flat_chance_rate",
+      "variant": "chance_daggers",
+      "label_suffix": "chance_daggers",
+      "name": "Beatdown (5% chance without a polearm, Daggers set)",
+      "quote": "Auto attacks now have a $h% chance to reveal a fault in the enemy's defenses",
+      "chance_pct": 5,
+      "weapon_set": "Daggers",
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 15,
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 801437
+      },
+      "cycles": 150,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Auto Shot 75 is a single-target ranged shot at the stream's own dummy; the proc spells are casts on the caster itself (Beatdown 801437, Rapid Strike 560342 on the shot's target) and no chain, radius or owned creature is involved."
+      },
+      "observe_source": "Beatdown 705047 ProcChance 5 (spell_proc row rev_20260921_40: ProcFlags 68 melee and ranged auto attacks). No polearm in any slot: the polearm chance helper 706586 (EquippedItemClass 2, SubClassMask 64, SPELLMOD_CHANCE_OF_SUCCESS +15) is refused by spell_ascension_ranger_polearm_gate (rev_20261127_13, Ranger ADR 0027), so every Auto Shot 75 hit at the dummy is one trial at 5% and the event is the cast of Beatdown 801437 on the caster. 150 cycles x 12 parts x 4 streams = 7200 trials: the between-part 99% interval is judged inside the G-19 band (larger of 5% of the chance and 2 points); the false alert is about 1% per run, and a server still rolling 20% reads about 0.20 and is rejected. Control: the talent unlearned for four cycles per stream and part, no 801437 cast may appear. The refused 706586 casts every 10 s are expected log lines."
+    },
+    {
+      "spell": 705047,
+      "kind": "flat_chance_rate",
+      "variant": "chance_bow",
+      "label_suffix": "chance_bow",
+      "name": "Beatdown (5% chance with no melee weapon, Bow set)",
+      "quote": "Auto attacks now have a $h% chance to reveal a fault in the enemy's defenses",
+      "chance_pct": 5,
+      "weapon_set": "Bow",
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 15,
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 801437
+      },
+      "cycles": 150,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Auto Shot 75 is a single-target ranged shot at the stream's own dummy; the proc spells are casts on the caster itself (Beatdown 801437, Rapid Strike 560342 on the shot's target) and no chain, radius or owned creature is involved."
+      },
+      "observe_source": "Beatdown 705047 ProcChance 5 (spell_proc row rev_20260921_40: ProcFlags 68 melee and ranged auto attacks). Only a bow in the ranged slot (Auto Shot needs it), no melee weapon, no polearm in any slot: the polearm chance helper 706586 (EquippedItemClass 2, SubClassMask 64, SPELLMOD_CHANCE_OF_SUCCESS +15) is refused by spell_ascension_ranger_polearm_gate (rev_20261127_13, Ranger ADR 0027), so every Auto Shot 75 hit at the dummy is one trial at 5% and the event is the cast of Beatdown 801437 on the caster. 150 cycles x 12 parts x 4 streams = 7200 trials: the between-part 99% interval is judged inside the G-19 band (larger of 5% of the chance and 2 points); the false alert is about 1% per run, and a server still rolling 20% reads about 0.20 and is rejected. Control: the talent unlearned for four cycles per stream and part, no 801437 cast may appear. The refused 706586 casts every 10 s are expected log lines."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (polearm chance aura 706586 after the first 10 s tick, Daggers set)",
+      "kind": "metric_delta",
+      "variant": "chance_aura_daggers",
+      "label_suffix": "chance_aura_daggers",
+      "quote": "Chance increased by 15% while wielding a polearm.",
+      "weapon_set": "Daggers",
+      "expected": 0,
+      "before_expected": 0,
+      "trigger_spell": 801434,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706586
+      },
+      "wait_ms": 12000,
+      "expire_ms": 500,
+      "observe_source": "705047 Effect[2] aura 23 PERIODIC_TRIGGER_SPELL every 10000 ms casts 706586 (EquippedItemClass 2, SubClassMask 64 polearm, Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS +15): the tooltip puts the +15 'while wielding a polearm', so the aura is stated present with a polearm (1) and absent without (0); the gate spell_ascension_ranger_polearm_gate (rev_20261127_13, Ranger ADR 0027) refuses the helper cast without a polearm. The caster's stacks of 706586 are read 12000 ms after an Instinct 801434 cast following the learn (the periodic tick is at 10000 ms); before the learn the control reads 0."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (polearm chance aura 706586 after the first 10 s tick, no weapon)",
+      "kind": "metric_delta",
+      "variant": "chance_aura_unarmed",
+      "label_suffix": "chance_aura_unarmed",
+      "quote": "Chance increased by 15% while wielding a polearm.",
+      "weapon_set": "Unarmed",
+      "expected": 0,
+      "before_expected": 0,
+      "trigger_spell": 801434,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706586
+      },
+      "wait_ms": 12000,
+      "expire_ms": 500,
+      "observe_source": "705047 Effect[2] aura 23 PERIODIC_TRIGGER_SPELL every 10000 ms casts 706586 (EquippedItemClass 2, SubClassMask 64 polearm, Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS +15): the tooltip puts the +15 'while wielding a polearm', so the aura is stated present with a polearm (1) and absent without (0); the gate spell_ascension_ranger_polearm_gate (rev_20261127_13, Ranger ADR 0027) refuses the helper cast without a polearm. The caster's stacks of 706586 are read 12000 ms after an Instinct 801434 cast following the learn (the periodic tick is at 10000 ms); before the learn the control reads 0."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (polearm chance aura 706586 after the first 10 s tick, Polearm set)",
+      "kind": "metric_delta",
+      "variant": "chance_aura_polearm",
+      "label_suffix": "chance_aura_polearm",
+      "quote": "Chance increased by 15% while wielding a polearm.",
+      "weapon_set": "Polearm",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 801434,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706586
+      },
+      "wait_ms": 12000,
+      "expire_ms": 500,
+      "observe_source": "705047 Effect[2] aura 23 PERIODIC_TRIGGER_SPELL every 10000 ms casts 706586 (EquippedItemClass 2, SubClassMask 64 polearm, Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS +15): the tooltip puts the +15 'while wielding a polearm', so the aura is stated present with a polearm (1) and absent without (0); the gate spell_ascension_ranger_polearm_gate (rev_20261127_13, Ranger ADR 0027) refuses the helper cast without a polearm. The caster's stacks of 706586 are read 12000 ms after an Instinct 801434 cast following the learn (the periodic tick is at 10000 ms); before the learn the control reads 0."
+    },
+    {
+      "spell": 705047,
+      "name": "Beatdown (the passive 705047 still present 12 s after the learn, Daggers set)",
+      "kind": "metric_delta",
+      "variant": "chance_beatdown_daggers",
+      "label_suffix": "chance_beatdown_daggers",
+      "quote": "Chance increased by 15% while wielding a polearm.",
+      "weapon_set": "Daggers",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 801434,
+      "gate_spell": 705047,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705047
+      },
+      "wait_ms": 12000,
+      "expire_ms": 500,
+      "observe_source": "705047 is SPELL_ATTR0_PASSIVE: a refused cast of the helper 706586 (the Ranger polearm gate, Ranger ADR 0027) zeroes only a non-passive triggering aura, so the passive keeps ticking and keeps its proc and its +5% hit. The caster's stacks of 705047 are read 12000 ms after an Instinct 801434 cast following the learn, after at least one refused tick (the periodic is at 10000 ms); before the learn the control reads 0."
+    },
+    {
       "spell": 705044,
       "name": "Dirty Fighter (Flank mean damage per hit with +50 critical strike chance)",
       "kind": "hit_ratio",
@@ -14755,6 +14905,26 @@
         "normalized_speed": 2.8,
         "skill_line": 45
       }
+    },
+    "Bow": {
+      "main_hand": null,
+      "off_hand": null,
+      "ranged": {
+        "item": 3027,
+        "slot": 17,
+        "subclass": 2,
+        "min_damage": 20.8,
+        "max_damage": 39.7,
+        "speed_ms": 2400,
+        "inventory_type": 15,
+        "normalized_speed": 2.8,
+        "skill_line": 45
+      }
+    },
+    "Unarmed": {
+      "main_hand": null,
+      "off_hand": null,
+      "ranged": null
     }
   },
   "default_weapon_set": "Daggers",

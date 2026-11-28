@@ -56,7 +56,7 @@ The Daggers and no-weapon arms log a refused 706586 cast every 10 s, as the True
   expected proc per swap, and a polearm is a two-hand main hand weapon, so mid-combat swaps are rare.
 - The engine branch stays as it is for every other class.
 - Regression entries in the class file (`705047`), all at level 60 with the aura read 12 s after the learn:
-  `chance_daggers` and `chance_bow` read 5% on the Daggers and a bow-only set (7200 Auto Shot trials each, 12 parts
+  `chance_daggers` and `chance_bow` read 5% on the Daggers and a bow-only set (7776 Auto Shot trials each, 12 parts
   by 4 streams, 99% interval inside the G-19 band of 2 points; a server at 20% is rejected at more than 50 standard
   errors, a server at 5% by chance alone is flagged with probability about 1%), `chance_polearm` keeps 20% on the
   Polearm set; `chance_aura_daggers`, `chance_aura_unarmed` read 706586 absent and `chance_aura_polearm` reads one
