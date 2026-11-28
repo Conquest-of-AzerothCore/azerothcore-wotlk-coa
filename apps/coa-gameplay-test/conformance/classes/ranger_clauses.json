@@ -1942,10 +1942,18 @@
     "spell": 570737,
     "clause": "Your War Falcons and Dragonhawks now have a $h% chance to deal additional Physical damage to $570749x nearby enemies.",
     "labels": [
-      "570737 effect_value #0",
-      "570737 effect_value #1"
+      "570737 effect_value #1",
+      "570737 behaviour_metric_delta peck_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 141,
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate over War Falcon melee hits.",
+    "dropped_labels": [
+      "570737 effect_value #0"
+    ],
+    "note": "peck_rate ok in both runs: 6009/23705 (0.2535, between-part 99% interval [0.2468, 0.2602]) and 6025/23727 (0.2539, [0.2453, 0.2626]) inside the band 25% +/- 2 points, 24 parts, control 0 events in 220/222 hits. Evidence not granted here: effect_value #1 (the $570749x target count) is unreadable in the c0b data run, so the row is not closed by this proof."
   },
   {
     "spell": 572178,
@@ -2087,10 +2095,18 @@
     "spell": 573059,
     "clause": "Damage dealt by War Falcons and Dragonhawks now has a $h% chance to reduce the enemy's resistances by ${-($803505m1+$803505ppl1)}",
     "labels": [
-      "573059 effect_value #0",
-      "573059 effect_value 803505e0 #1"
+      "573059 effect_value 803505e0 #1",
+      "573059 behaviour_metric_delta gut_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 152,
+    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate over War Falcon melee hits.",
+    "dropped_labels": [
+      "573059 effect_value #0"
+    ],
+    "note": "gut_rate ok in both runs: 2429/16136 (0.1505, [0.1436, 0.1575]) and 2355/16154 (0.1458, [0.1410, 0.1506]) inside the band 15% +/- 2 points, 24 parts, control 0 events in 214/219 hits. Evidence not granted here: effect_value 803505e0 #1 (-74 against 74.9998) is ambiguous_tooltip, triage group B, left alone by ruling."
   },
   {
     "spell": 573059,
@@ -4950,8 +4966,15 @@
   {
     "spell": 804669,
     "clause": "Pick an enemy target's pocket.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804669 behaviour_metric_delta pick_pocket"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 366,
+    "note": "Pick pocket of Wrathscale Sorceress 17336 (Humanoid, pickpocket loot Piece of Coral 5371 at 100%) under the Elude 801345 form fixture: loot_count of item 5371 reads 0 before and 1 after one real cast, in both runs; the tool15 loot_count metric (ADR 1363)."
   },
   {
     "spell": 806924,
