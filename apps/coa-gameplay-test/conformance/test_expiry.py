@@ -128,6 +128,14 @@ class MarginTest(unittest.TestCase):
         with self.assertRaises(NotModelled):
             margins_of(1000, [], TRAVEL_SHIFT_SHARE, TRAVEL_ANCHOR_ERROR_MS)
 
+    def test_an_act_anchored_pair_at_ten_percent_fits_a_two_second_end_only_when_asked(self):
+        with self.assertRaises(NotModelled):
+            act_margins_of(2000)
+        self.assertEqual(act_margins_of(2000, TRAVEL_SHIFT_SHARE), (174, 26))
+        self.assertEqual(act_margins_of(3000), (124, 26))
+        with self.assertRaises(NotModelled):
+            act_margins_of(1000, TRAVEL_SHIFT_SHARE)
+
     def test_pair_reads_before_and_after_the_stated_end(self):
         arm = expiry_arm('1 2', 'with', 5100)
         steps = pair_steps(arm, 'caster', 2)
@@ -394,6 +402,76 @@ class SchoolLockoutTest(unittest.TestCase):
     def test_a_spell_an_interrupt_cannot_stop_is_refused(self):
         with self.assertRaisesRegex(ValueError, 'not a channel an interrupt stops'):
             school_lockout_scenario(CLASS_FILE, {**lockout_entry(), 'channel_spell': FROSTBOLT})
+
+
+THROATPUNCH = 500617
+
+
+def throatpunch_entry() -> dict:
+    return {'spell': THROATPUNCH, 'name': 'Throatpunch (2 sec school lockout)', 'kind': SCHOOL_LOCKOUT,
+            'variant': 'lockout', 'label_suffix': 'lockout',
+            'quote': "interrupting the enemy's spellcast, preventing any spell from that school of magic from being "
+                     "cast for $d.", 'interrupt_spell': THROATPUNCH, 'cast_spell': THROATPUNCH,
+            'channel_spell': EVOCATION, 'ten_percent_shift': True}
+
+
+def throatpunch_judged(ends: dict[str, float] | None = None, **options) -> Verdict:
+    scenario, expectations = school_lockout_scenario(CLASS_FILE, throatpunch_entry())
+    expectation = expectations[0]
+    stated = {arm['name']: arm['expected_ms'] for arm in expectation.model['arms']}
+    base = Verdict(expectation.label, 'alert', None, None, None, None, '', 'expiry-run', expectation.spell_id,
+                   expectation.rank_id, expectation.check)
+    return judge_behaviour(base, simulated(scenario, expectation, stated | (ends or {}), **options), expectation)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class TwoSecondLockoutTest(unittest.TestCase):
+    def test_a_two_second_end_is_judged_at_ten_percent_where_five_percent_has_no_pair(self):
+        scenario, (expectation,) = school_lockout_scenario(CLASS_FILE, throatpunch_entry())
+        run.validate(scenario)
+        arm = expectation.model['arms'][0]
+        self.assertEqual((arm['expected_ms'], arm['before_margin_ms'], arm['after_margin_ms'], arm['shift_ms']),
+                         (2000.0, 174, 26, 200.0))
+        self.assertIn('judged at 10%: an end 200 ms off fails and one 5% off is not excluded', scenario['contract'])
+        self.assertEqual([step['ms'] for step in scenario['steps'][-4:] if step['action'] == 'wait'], [1826, 200])
+
+    def test_without_the_opt_in_a_two_second_end_stays_unmodelled(self):
+        entry = {key: value for key, value in throatpunch_entry().items() if key != 'ten_percent_shift'}
+        with self.assertRaises(NotModelled):
+            school_lockout_scenario(CLASS_FILE, entry)
+        for refused in ('yes', 1, None):
+            with self.assertRaises(ValueError):
+                school_lockout_scenario(CLASS_FILE, {**throatpunch_entry(), 'ten_percent_shift': refused})
+
+    def test_the_opt_in_changes_nothing_for_an_end_that_five_percent_brackets(self):
+        plain = school_lockout_scenario(CLASS_FILE, lockout_entry())
+        opted = school_lockout_scenario(CLASS_FILE, {**lockout_entry(), 'ten_percent_shift': True})
+        self.assertEqual(plain, opted)
+
+    def test_a_three_second_end_keeps_its_five_percent_pair_and_contract(self):
+        scenario, (expectation,) = school_lockout_scenario(CLASS_FILE, lockout_entry())
+        self.assertEqual(expectation.model['arms'][0]['shift_ms'], shift_of(3000))
+        self.assertNotIn('judged at', scenario['contract'])
+
+    def test_a_conformant_lockout_is_ok(self):
+        for gap in (0.0, CLOCK_STEP_MS):
+            with self.subTest(gap=gap):
+                self.assertEqual(throatpunch_judged(gap_ms=gap).status, 'ok')
+
+    def test_ends_ten_percent_off_alert(self):
+        for end in (1800.0, 2200.0, 0.0):
+            with self.subTest(end=end):
+                self.assertEqual(throatpunch_judged({'cast': end}).status, 'alert')
+
+    def test_a_server_five_percent_off_is_not_excluded(self):
+        for end in (1900.0, 2100.0):
+            with self.subTest(end=end):
+                self.assertEqual(throatpunch_judged({'cast': end}).status, 'ok')
+
+    def test_a_one_second_end_stays_unmodelled_with_the_opt_in(self):
+        entry = {**throatpunch_entry(), 'interrupt_spell': CUTTHROAT_STUN}
+        with self.assertRaises(NotModelled):
+            school_lockout_scenario(CLASS_FILE, entry)
 
 
 STUN_IMMUNITY = 57290

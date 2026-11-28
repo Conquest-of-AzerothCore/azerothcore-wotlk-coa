@@ -1494,7 +1494,12 @@ too short for both conditions at 25 ms per step is `unmodelled` (about 4.5 s wit
 except for a single-arm `cast_applies_aura` whose cast spell applies its own aura within its cast step (cast time 0,
 Speed 0, `expiry.lands_within_its_cast_step`; ADR 0143). That arm has no applied assert and is timed from the cast
 itself (`expiry.act_anchored_arm`): the before reading `floor(shift) - 26` ms before `E`, the after reading 26 ms after
-it (`expiry.act_margins_of`), which leaves a judgeable pair down to about 2.54 s. Beckon 804914's 3000 ms taunt is
+it (`expiry.act_margins_of`), which leaves a judgeable pair down to about 2.54 s. A `school_lockout` entry may set
+`ten_percent_shift: true`: when 5% leaves no pair, the arm is retried once at the 10% shift
+(`expiry.act_anchored_arm_widening`, D-200, ADR 1361): the before reading 174 ms before a 2000 ms end and the after
+reading 26 ms after it, and the contract says that an end 10% off fails and one 5% off is not excluded; an end that
+10% cannot bracket (1000 ms) stays `unmodelled`. Throatpunch 500617's 2000 ms lockout is read that way. Beckon
+804914's 3000 ms taunt is
 read on the dummy 2876 ms and 3026 ms after the cast. The same holds for an aura the instant cast spell triggers
 through `SPELL_EFFECT_TRIGGER_SPELL` (64) when the triggered spell has cast time 0 and Speed 0: the trigger runs at
 launch (`Spell::EffectTriggerSpell` handles only the launch modes), whatever the cast spell's own Speed (ADR 1332).
