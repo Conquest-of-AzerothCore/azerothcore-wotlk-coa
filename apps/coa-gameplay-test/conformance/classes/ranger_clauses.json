@@ -3967,9 +3967,15 @@
     "spell": 800150,
     "clause": "@ext:You can only spawn Dreamflowers while in combat.:ext@",
     "labels": [
-      "800150 effect_value #4"
+      "800150 effect_value #4",
+      "800150 behaviour_metric_delta combat_only_skirmish"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c291/prove-01",
+    "claim_index": 291,
+    "note": "Mentor decision 20: the cast that starts combat counts as in combat. Counted pair c291/prove-01 ok/ok: control (Skirmish 802039 on self after .combatstop, combat asserted 0) 0 summons in 192 casts both runs; treatment 4315/21600 (0.1998) and 4323/21600 (0.2001) vs 20%, inside the band [0.18, 0.22]. The tool15 entry combat_only_dart is retired."
   },
   {
     "spell": 800260,
