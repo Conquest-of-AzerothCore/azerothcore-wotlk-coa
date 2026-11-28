@@ -3,11 +3,12 @@
   "name": "Cursed!: Reflection on a level-scaled creature returns a share of the shown hit",
   "contract": [
     "Issue #10788. Requires DestinyWeaver.Enable=1 and DestinyWeaver.LevelScaling=1. A level-79 Cursed! warrior",
-    "with Medium Reflection 901853 and open-world scaling on fights a level-1 fixture it is shown at its own band.",
-    "The scaling converts each hit into the creature's smaller real pool before the damage hooks, so the real",
-    "health falls by less than half the shown damage (control). Reflection still deals 50% of the damage the",
-    "player was shown back as 901856, not 50% of the converted pool damage, including swings whose",
-    "conversion rounds down to no real damage (at this level gap a swing is worth under 1 real health)."
+    "with Medium Reflection 901853 and open-world scaling on fights a level-1 fixture with 40 real health that it is",
+    "shown at its own band. Each swing shows more damage than the creature's real health but far less than its shown",
+    "health, so a cap at the real health would halve the share. The scaling converts each hit into the creature's",
+    "smaller real pool before the damage hooks, so the real health falls by less than half the shown damage",
+    "(control). Reflection still deals 50% of the damage the player was shown back as 901856, including swings whose",
+    "conversion rounds down to no real damage."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -34,7 +35,7 @@
       "owner": "hero",
       "entry": 1501,
       "level": 1,
-      "health": 400,
+      "health": 40,
       "distance": 3
     }
   ],
@@ -105,6 +106,13 @@
       "save_as": "target_0"
     },
     {
+      "action": "assert",
+      "actor": "target",
+      "metric": "health",
+      "equals": 40,
+      "label": "CONTROL: the fixture starts at 40 real health"
+    },
+    {
       "action": "snapshot",
       "actor": "hero",
       "metric": "spell_damage_total",
@@ -135,8 +143,8 @@
       "actor": "hero",
       "metric": "melee_damage_total",
       "relative_to": "dealt_0",
-      "min": 1,
-      "label": "the melee swings land"
+      "min": 121,
+      "label": "CONTROL: at least one swing shows more damage than the 40 real health"
     },
     {
       "action": "assert",
