@@ -6432,7 +6432,8 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
             case SPELL_EFFECT_POWER_DRAIN:
                 {
                     // Can be area effect, Check only for players and not check if target - caster (spell can have multiply drain/burn effects)
-                    if (m_caster->IsPlayer())
+                    // A burn riding on direct damage must not block the damage against targets without that power
+                    if (m_caster->IsPlayer() && !m_spellInfo->HasEffect(SPELL_EFFECT_SCHOOL_DAMAGE))
                         if (Unit* target = m_targets.GetUnitTarget())
                             if (target != m_caster && !target->CanLosePowerToSpell(Powers(m_spellInfo->Effects[i].MiscValue)))
                                 return SPELL_FAILED_BAD_TARGETS;
