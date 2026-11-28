@@ -1882,8 +1882,16 @@
   {
     "spell": 562301,
     "clause": "Only one beast can be befriended at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "562301 behaviour_metric_delta second_control",
+      "562301 behaviour_metric_delta second_refused",
+      "562301 behaviour_metric_delta first_held"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m24/prove-03",
+    "claim_index": 137
   },
   {
     "spell": 570014,
