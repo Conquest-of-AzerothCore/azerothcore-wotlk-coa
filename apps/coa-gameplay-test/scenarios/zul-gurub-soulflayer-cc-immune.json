@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: no crowd control holds a Soulflayer",
+  "contract": [
+    "Round 12 (tester, 2026-11-27): the Soulflayers (11359) patrolling the temple could be crowd controlled.",
+    "They now use the crowd-control set of the ZG priests and Ohgan (CreatureImmunitiesId -273). Live combat",
+    "logs from 2026-08-02 and 2026-08-09 show a Soulflayer immune to stun (Macro-Gravity, Sunslam, Bushwhack),",
+    "snare (Freeze Bomb), polymorph (Amphibimorph) and disorient (Meteor Slam), with no crowd-control aura",
+    "landing. A Soulflayer stands 5 yards from the hero: stun, fear, polymorph and silence probes are immune,",
+    "Shadow Bolt is not. Before, a Soulflayer had no immunity set (CreatureImmunitiesId 0); -273 is an estimate",
+    "from the shared ZG set, as no source lists its immunities."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the hero settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "summon",
+      "label": "A Soulflayer stands 5 yards from the hero",
+      "actor": "hero",
+      "entry": 11359,
+      "as": "flayer",
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Soulflayer lives",
+      "actor": "flayer",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a stun cannot hold a Soulflayer (Hammer of Justice, stun)",
+      "actor": "flayer",
+      "metric": "spell_immune",
+      "spell": 10308,
+      "target": "hero",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a fear cannot hold a Soulflayer (Psychic Scream, fear)",
+      "actor": "flayer",
+      "metric": "spell_immune",
+      "spell": 10890,
+      "target": "hero",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a polymorph cannot hold a Soulflayer (Polymorph, polymorph)",
+      "actor": "flayer",
+      "metric": "spell_immune",
+      "spell": 12826,
+      "target": "hero",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a silence cannot hold a Soulflayer (Silence, silence)",
+      "actor": "flayer",
+      "metric": "spell_immune",
+      "spell": 15487,
+      "target": "hero",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: damage without crowd control still lands (Shadow Bolt)",
+      "actor": "flayer",
+      "metric": "spell_immune",
+      "spell": 11661,
+      "target": "hero",
+      "equals": 0
+    }
+  ]
+}
