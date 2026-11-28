@@ -861,6 +861,132 @@
         }
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 680964,
+      "name": "Bash",
+      "tooltip": "Your auto attacks have a $h% chance to deal $680949s1% Weapon Damage and stun enemies for $681377d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trial_hand": "both",
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "trigger_text": "Your auto attacks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 680949,
+      "events_per_proc": 1,
+      "proc_spell_source": "680964 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 680949 (Bashed); Spell.dbc.",
+      "handler": "Native spell_proc row data/sql/updates/pending_db_world/rev_1789883421155102600.sql:6 (SpellId 680964, ProcFlags 4 DONE_MELEE_AUTO_ATTACK, HitMask 3 NORMAL|CRIT, Chance 30 = $h; active self-buff Attributes 0, DurationIndex 11 = 100000000 ms, PowerType 1 Rage, cast via cast_self_buff before trials; Mountain King dual-wield 2028 Hammer MH+OH 2400 ms, trial_hand both). Band +-2 points [28%, 32%] excludes 0%, 33%, and 36%; with melee_hit_rating 10000 and expertise_rating 10000, ~20904 trials give pair false-alert <= 0.05%. Reference search 2026-11-27: coa-history 680964 32 casts in 10 logs, 680949 5931 SPELL_DAMAGE in 14 logs, 681377 1409 applies in 13 logs; installed /srv/coa/server-data/dbc/Spell.dbc governs.",
+      "dbc": {
+        "680964": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "680964": {
+          "ProcFlags": 4,
+          "Chance": 30,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 680964,
+      "name": "Bash (with Tilling the Earth R1)",
+      "tooltip": "Your auto attacks have a $h% chance to deal $680949s1% Weapon Damage and stun enemies for $681377d.",
+      "chance_token": "$h",
+      "chance_modifiers": [
+        [
+          680409,
+          "$s1"
+        ]
+      ],
+      "band": true,
+      "baseline": true,
+      "trial_hand": "both",
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "trigger_text": "Your auto attacks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 680949,
+      "events_per_proc": 1,
+      "proc_spell_source": "680964 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 680949 (Bashed); Spell.dbc.",
+      "handler": "Bash 680964 (spell_proc Chance 30, SpellFamilyName 37, SpellFamilyFlags[1] 0x40000000) modified by Tilling the Earth R1 680409 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 18 SPELLMOD_CHANCE_OF_SUCCESS BasePoints 2 + DieSides 1 = +3 ($s1 = 3%), EffectSpellClassMask[1] 0x40000000, applied in Aura::CalcProcChance (SpellAuras.cpp:2398): 30 + 3 = 33%, band +-2 points [31%, 35%] strictly excludes unmodified 30% and 2x 36%; with melee_hit_rating 10000 and expertise_rating 10000, ~22008 trials give pair false-alert <= 0.05%. Reference search 2026-11-27: coa-history 680409 0 events (passive), ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed /srv/coa/server-data/dbc/Spell.dbc governs.",
+      "dbc": {
+        "680964": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "680964": {
+          "ProcFlags": 4,
+          "Chance": 30,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 680964,
+      "name": "Bash (with Tilling the Earth R2)",
+      "tooltip": "Your auto attacks have a $h% chance to deal $680949s1% Weapon Damage and stun enemies for $681377d.",
+      "chance_token": "$h",
+      "chance_modifiers": [
+        [
+          681375,
+          "$s1"
+        ]
+      ],
+      "band": true,
+      "baseline": true,
+      "trial_hand": "both",
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "trigger_text": "Your auto attacks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 680949,
+      "events_per_proc": 1,
+      "proc_spell_source": "680964 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 680949 (Bashed); Spell.dbc.",
+      "handler": "Bash 680964 (spell_proc Chance 30, SpellFamilyName 37, SpellFamilyFlags[1] 0x40000000) modified by Tilling the Earth R2 681375 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 18 SPELLMOD_CHANCE_OF_SUCCESS BasePoints 5 + DieSides 1 = +6 ($s1 = 6%), EffectSpellClassMask[1] 0x40000000, applied in Aura::CalcProcChance (SpellAuras.cpp:2398): 30 + 6 = 36%, band +-2 points [34%, 38%] strictly excludes unmodified 30%, R1 33%, and 2x 42%; with melee_hit_rating 10000 and expertise_rating 10000, ~22934 trials give pair false-alert <= 0.05%. Reference search 2026-11-27: coa-history 681375 0 events (passive), ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed /srv/coa/server-data/dbc/Spell.dbc governs.",
+      "dbc": {
+        "680964": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "680964": {
+          "ProcFlags": 4,
+          "Chance": 30,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [
@@ -51290,6 +51416,715 @@
           100
         ]
       ]
+    },
+    {
+      "spell": 680964,
+      "name": "Bash (melee proc stun 681377 expires after 1000 ms)",
+      "kind": "last_application_expiry",
+      "variant": "stun_expiry",
+      "label_suffix": "stun_expiry",
+      "quote": "and stun enemies for $681377d.",
+      "gate_spell": 680964,
+      "aura": 681377,
+      "expected_ms": 1000,
+      "control_window_ms": 400,
+      "window_ms": 2500,
+      "poll_ms": 25,
+      "attack_swings": 1,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "forced_roll": 680964,
+      "observe_source": "$681377d = 1000 ms (Spell.dbc 680949 Effect[1] 64 SPELL_EFFECT_TRIGGER_SPELL -> 681377 Bashed, DurationIndex 36 = 1000 ms, Effect[1] aura 12 SPELL_AURA_MOD_STUN; spell_proc rev_1789883421155102600.sql:6). Control swings without Bash 680964 (0 stun applies); treatment learns and casts active self-buff 680964 (cast_self_buff true, cast_self_buff_power 1000) under forced_roll 680964 and swings 1 attack interval (poll_ms 25): stun 681377 applies and expires inside G-19 +-5% [950, 1050] ms (strictly excluding -10% 900 ms and +10% 1100 ms). Reference search 2026-11-27: see 680964 weapon_damage."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (melee-procced Aftershock 301086 expires after 15 sec)",
+      "kind": "last_application_expiry",
+      "variant": "aftershock_duration",
+      "label_suffix": "aftershock_duration",
+      "quote": "within $301086d",
+      "quote_spell": 301086,
+      "gate_spell": 680395,
+      "aura": 301086,
+      "caster": true,
+      "expected_ms": 15000,
+      "control_window_ms": 1000,
+      "window_ms": 18000,
+      "poll_ms": 200,
+      "attack_swings": 1,
+      "forced_roll": 680395,
+      "observe_source": "$301086d = 15000 ms (Spell.dbc 680395 Effect[0] aura 42 -> 301086 Aftershock DurationIndex 8 = 15000 ms; spell_proc rev_1789904510221934100.sql:7 ProcFlags 4 DONE_MELEE_AUTO_ATTACK Chance 20). Control swings without 680395 (0 applies); treatment learns 680395 under forced_roll 680395, swings 1 interval (stop_attack at 400 ms before 1200 ms OH swing), and brackets 301086 expiry on caster inside G-19 +-5% [14250, 15750] ms (strictly excluding -10% 13500 ms and +10% 16500 ms). Reference search 2026-11-27: coa-history 301086 10663 applies / 10670 removals across 37-41 logs; coabuildhub spells_master_index.json 680395 matches verbatim; installed Spell.dbc governs."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (Aftershock makes Geode Barrage instant cast: 2500 ms -> 0 ms)",
+      "kind": "metric_delta",
+      "variant": "aftershock_instant_geode",
+      "label_suffix": "aftershock_instant_geode",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 680395,
+      "gate_spell": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "post_swing_wait_ms": 200,
+      "forced_roll": 680395,
+      "learn": [
+        502776
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Aftershock 301086 absent before learning 680395 and active on caster after melee swing"
+          }
+        ]
+      },
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 502776
+      },
+      "before_expected": 2500,
+      "expected": 0,
+      "expected_gain": -2500,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_instant_geode",
+        "aftershock_instant_earthquake",
+        "aftershock_instant_consumed"
+      ],
+      "observe_source": "Aftershock 301086 (embedded via @s:301086:0@ in 680395) Effect[0] aura 108 SPELLMOD_CASTING_TIME MiscValue 10 BasePoints -101 + DieSides 1 = -100% on EffectSpellClassMask[0]=0x800 (Geode Barrage 502776, CastingTimeIndex 19 = 2500 ms; Spell.dbc). Melee swings under forced_roll 680395 read 2500 ms before learning 680395 (aura 301086 == 0) and 0 ms after learning 680395 (aura 301086 == 1, gain -2500, tol 1). Paired via use_time_contrast with aftershock_instant_earthquake and aftershock_instant_consumed. Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (Aftershock makes Earthquake instant cast: 2000 ms -> 0 ms)",
+      "kind": "metric_delta",
+      "variant": "aftershock_instant_earthquake",
+      "label_suffix": "aftershock_instant_earthquake",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 680395,
+      "gate_spell": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "post_swing_wait_ms": 200,
+      "forced_roll": 680395,
+      "learn": [
+        520745
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Aftershock 301086 absent before learning 680395 and active on caster after melee swing"
+          }
+        ]
+      },
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 2000,
+      "expected": 0,
+      "expected_gain": -2000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_instant_geode",
+        "aftershock_instant_earthquake",
+        "aftershock_instant_consumed"
+      ],
+      "observe_source": "Aftershock 301086 Effect[0] (-100% cast time) on EffectSpellClassMask[2]=0x10000000 matching Earthquake 520745 (CastingTimeIndex 5 = 2000 ms; Spell.dbc). Melee swings under forced_roll 680395 read 2000 ms before learning 680395 (aura 301086 == 0) and 0 ms after learning 680395 (aura 301086 == 1, gain -2000, tol 1). Paired via use_time_contrast with aftershock_instant_geode and aftershock_instant_consumed. Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (Aftershock consumed after next Earthquake: cast time returns to 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "aftershock_instant_consumed",
+      "label_suffix": "aftershock_instant_consumed",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 680395,
+      "gate_spell": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "post_swing_wait_ms": 500,
+      "forced_roll": 680395,
+      "learn": [
+        520745
+      ],
+      "cast_power": 1000,
+      "after_trigger_casts": [
+        {
+          "spell": 520745,
+          "target": "dummy",
+          "delay_ms": 200,
+          "in_before": false,
+          "reset_cooldown": true
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 520745
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Earthquake 520745 (2000 ms base cast) completes within 500 ms post_swing_wait_ms in treatment, proving Aftershock made it instant"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Aftershock 301086 (ProcCharges=1, AscensionPrimalistSeismicResources.cpp:68) is absent in control and consumed to 0 after Earthquake casts"
+          }
+        ]
+      },
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "use_time_contrast": [
+        "aftershock_instant_geode",
+        "aftershock_instant_earthquake",
+        "aftershock_instant_consumed"
+      ],
+      "observe_source": "Consumption zero-gain arm (ADR 1194) for Mountain Giant 680395 Aftershock 301086 (ProcCharges=1 at AscensionPrimalistSeismicResources.cpp:68 & spell_proc rev_1789904510221934100.sql:8). After melee swings under forced_roll 680395 grant 301086 in treatment, after_trigger_casts casts Earthquake 520745 at dummy (cast_power 1000 Rage): completing within post_swing_wait_ms 500 (< 2000 ms base cast, spell_cast_count 0 -> 1) proves Aftershock fired and made 520745 instant, consumes 301086 (aura == 0), and returns spell_cast_time_ms(520745) to 2000 ms (gain 0, tol 1). Paired via use_time_contrast. Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (Aftershock cuts Geode Barrage mana cost by 75%: 152 -> 38)",
+      "kind": "metric_delta",
+      "variant": "aftershock_cost_geode",
+      "label_suffix": "aftershock_cost_geode",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 680395,
+      "gate_spell": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "post_swing_wait_ms": 200,
+      "forced_roll": 680395,
+      "learn": [
+        502776
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Aftershock 301086 absent before learning 680395 and active on caster after melee swing"
+          }
+        ]
+      },
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502776
+      },
+      "before_expected": 152,
+      "expected": 38,
+      "expected_gain": -114,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_cost_geode",
+        "aftershock_cost_earthquake",
+        "aftershock_cost_consumed"
+      ],
+      "observe_source": "Aftershock 301086 Effect[2] aura 108 SPELLMOD_COST MiscValue 14 BasePoints -76 + DieSides 1 = -75% ($s3 = 75) on EffectSpellClassMask[6]=0x800 matching Geode Barrage 502776 (PowerType 0 Mana, ManaCostPercentage 12% of 1268 base mana = 152; SpellInfo::CalcPowerCost SpellInfo.cpp:3221,3260). Melee swings under forced_roll 680395 read spell_power_cost(502776) 152 before learning 680395 (aura 301086 == 0) and 38 after learning 680395 (aura 301086 == 1, gain -114, tol 1; excludes 0% 152, -10% off -102.6/-125.4, and free 0). Paired via use_time_contrast with aftershock_cost_earthquake and aftershock_cost_consumed. Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (Aftershock cuts Earthquake Rage cost by 75%: 250 -> 62)",
+      "kind": "metric_delta",
+      "variant": "aftershock_cost_earthquake",
+      "label_suffix": "aftershock_cost_earthquake",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 680395,
+      "gate_spell": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "post_swing_wait_ms": 200,
+      "forced_roll": 680395,
+      "learn": [
+        520745
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Aftershock 301086 absent before learning 680395 and active on caster after melee swing"
+          }
+        ]
+      },
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 250,
+      "expected": 62,
+      "expected_gain": -188,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "aftershock_cost_geode",
+        "aftershock_cost_earthquake",
+        "aftershock_cost_consumed"
+      ],
+      "observe_source": "Aftershock 301086 Effect[2] (-75% SPELLMOD_COST) on EffectSpellClassMask[8]=0x10000000 matching Earthquake 520745 (PowerType 1 Rage, ManaCost 250 -> floor(250 * 0.25) = 62 raw Rage; SpellInfo.cpp:3210,3260). Melee swings under forced_roll 680395 read spell_power_cost(520745) 250 before learning 680395 (aura 301086 == 0) and 62 after learning 680395 (aura 301086 == 1, gain -188, tol 1; excludes 0% 250, -10% off -169/-207, and free 0). Paired via use_time_contrast with aftershock_cost_geode and aftershock_cost_consumed. Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 680395,
+      "name": "Mountain Giant (Aftershock consumed after next Earthquake: Rage cost returns to 250)",
+      "kind": "metric_delta",
+      "variant": "aftershock_cost_consumed",
+      "label_suffix": "aftershock_cost_consumed",
+      "quote": "Auto attacks now have a $h% chance to grant you Aftershock.@s:301086:0@",
+      "trigger_spell": 680395,
+      "gate_spell": 680395,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "post_swing_wait_ms": 500,
+      "forced_roll": 680395,
+      "learn": [
+        520745
+      ],
+      "cast_power": 1000,
+      "after_trigger_casts": [
+        {
+          "spell": 520745,
+          "target": "dummy",
+          "delay_ms": 200,
+          "in_before": false,
+          "reset_cooldown": true
+        }
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_cast_count",
+            "fields": {
+              "spell": 520745
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Earthquake 520745 completes within 500 ms in treatment, proving Aftershock fired and consumed its charge"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 301086
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Aftershock 301086 (ProcCharges=1) is absent in control and consumed to 0 after Earthquake casts"
+          }
+        ]
+      },
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 520745
+      },
+      "before_expected": 250,
+      "expected": 250,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "use_time_contrast": [
+        "aftershock_cost_geode",
+        "aftershock_cost_earthquake",
+        "aftershock_cost_consumed"
+      ],
+      "observe_source": "Consumption zero-gain arm (ADR 1194) for Mountain Giant 680395 Aftershock 301086 cost reduction (ProcCharges=1, AscensionPrimalistSeismicResources.cpp:68). After melee swings under forced_roll 680395 grant 301086 in treatment, after_trigger_casts casts Earthquake 520745 (cast_power 1000 Rage): completing within post_swing_wait_ms 500 proves Aftershock fired (spell_cast_count 0 -> 1), consumes 301086 (aura == 0), and returns spell_power_cost(520745) to 250 (gain 0, tol 1). Paired via use_time_contrast. Reference search 2026-11-27: see aftershock_duration."
+    },
+    {
+      "spell": 800180,
+      "name": "Sacred Grove (14-player raid caps Grove Blessing 800186 at 12 allies)",
+      "kind": "metric_delta",
+      "variant": "raid_cap_12",
+      "label_suffix": "raid_cap_12",
+      "quote": "up to $i allies in the grove",
+      "trigger_spell": 800180,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2000,
+      "metric": "aura",
+      "fields": {
+        "spell": 800186
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 13,
+        "sum_all_players": true,
+        "reach_source": "AscensionPrimalistSacredGrove.cpp:32 sets 800180 Effect[1] TargetB to TARGET_DEST_DYNOBJ_ALLY (raid-wide ally reach across subgroups 2..4); :65-66 caps GetApplicationMap().size() < MaxAffectedTargets (12 in Spell.dbc)"
+      },
+      "observe_source": "$i = 12 (Spell.dbc 800180 MaxAffectedTargets = 12). AscensionPrimalistSacredGrove.cpp:32 rewrites Effect[1] TargetB to TARGET_DEST_DYNOBJ_ALLY for raid-wide reach across subgroups 2..4, and :65-66 caps DynObjAura::Check at GetApplicationMap().size() < GetSpellInfo()->MaxAffectedTargets (12), blessing each kept target with 800186 (:69-77). In a 14-player schema-2 raid (caster + ally..ally13, headroom +2 above cap 12), sum_all_players reads aura(800186) 0 before cast and exact 12 after cast (tol 0, strictly excluding 0, party-only 5, and uncapped 14). Reference search 2026-11-27: see 800180 radius_15yd."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (target cannot attack enemies while phased into Emerald Dream)",
+      "kind": "metric_delta",
+      "variant": "cannot_attack",
+      "label_suffix": "cannot_attack",
+      "quote": "unable to attack or cast spells.",
+      "trigger_spell": 805867,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          100602,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          100602,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            100602,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            100602,
+            0,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805867
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Dreamslip 805867 absent in control and active on ally in treatment"
+          }
+        ]
+      },
+      "metric": "can_attack",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 805867 Effect[0] aura 261 SPELL_AURA_PHASE MiscValue 2 shifts ally into phase 2 while dummy remains in phase 1 (100602 normalizes scenario spawn phase to phase 1), causing Unit::_IsValidAttackTarget (Unit.cpp:12136 CanSeeOrDetect) to return false (can_attack 1 -> 0, tol 0) while Dreamslip 805867 is active on ally (read at 2500 ms after 2000 ms cast + travel). Paired with pacify_no_attack (shared-phase pacify check). Reference search 2026-11-27: see 805867 duration."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (SPELL_AURA_MOD_PACIFY_SILENCE blocks ally melee swings even in shared phase)",
+      "kind": "metric_delta",
+      "variant": "pacify_no_attack",
+      "label_suffix": "pacify_no_attack",
+      "quote": "unable to attack or cast spells.",
+      "trigger_spell": 805867,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "select_dummy": true,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          100602,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          51852,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            100602,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            100602,
+            0,
+            "ally",
+            "ally"
+          ]
+        ],
+        "ally_swings": {
+          "ms": 2500,
+          "delay_ms": 2500,
+          "source": "AscensionPrimalistDreamslip.cpp:27 sets 805867 Effect[1] to SPELL_AURA_MOD_PACIFY_SILENCE, blocking melee swings even when dummy holds phase 1|2 aura 51852"
+        },
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805867
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Dreamslip 805867 absent during control swings and active on ally during treatment swings"
+          }
+        ]
+      },
+      "metric": "melee_attack_count",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shared-phase pacify companion to cannot_attack: dummy holds phase 1|2 aura 51852 (SPELL_AURA_PHASE MiscValue 3) while 100602 normalizes caster/ally to phase 1, so ally and dummy remain in a shared phase under Dreamslip 805867 (isolating AscensionPrimalistDreamslip.cpp:27 SPELL_AURA_MOD_PACIFY_SILENCE from phase separation). Over 2500 ms ally_swings, ally lands >= 1 melee attacks in control (witness >= 1, measured 3) and 0 new attacks in treatment while 805867 is active (expected_gain 0, tol 0). Reference search 2026-11-27: see 805867 duration."
+    },
+    {
+      "spell": 805867,
+      "name": "Dreamslip (SPELL_AURA_MOD_PACIFY_SILENCE refuses ally spell casts with SPELL_FAILED_SILENCED)",
+      "kind": "metric_delta",
+      "variant": "silence_casts",
+      "label_suffix": "silence_casts",
+      "quote": "unable to attack or cast spells.",
+      "trigger_spell": 805867,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_refusable_casts": {
+          "spells": [
+            803980
+          ],
+          "power": 2000,
+          "delay_ms": 2500,
+          "settle_ms": 200,
+          "target": "ally",
+          "source": "AscensionPrimalistDreamslip.cpp:27 sets 805867 Effect[1] to SPELL_AURA_MOD_PACIFY_SILENCE, refusing PreventionType=1 spell 803980 with SPELL_FAILED_SILENCED (104)"
+        },
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805867
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Dreamslip 805867 absent during control cast and active on ally during treatment cast"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "spell_go_count",
+            "fields": {
+              "spell": 803980
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Ally Wildheart 803980 lands once in control (1) and 0 new times under Dreamslip (stays 1)"
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803980
+      },
+      "before_expected": 0,
+      "expected": 104,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "AscensionPrimalistDreamslip.cpp:27 rewrites 805867 Effect[1] to SPELL_AURA_MOD_PACIFY_SILENCE. Grouped ally attempts self-cast Wildheart 803980 (PreventionType=1 SPELL_PREVENTION_TYPE_SILENCE, instant, 290 mana, power 2000) via ally_refusable_casts in both phases (delay_ms 2500 after 2000 ms Dreamslip cast + travel): control succeeds (cast_failure 0, spell_go_count 1) while treatment with 805867 active is refused with SPELL_FAILED_SILENCED (cast_failure 104, tol 0) and 0 new spell_go (spell_go_count remains 1). Reference search 2026-11-27: see 805867 duration."
+    },
+    {
+      "spell": 500692,
+      "name": "Boulder Dash (forces forward movement while active and clears on expiry)",
+      "kind": "metric_delta",
+      "variant": "roll_forward",
+      "label_suffix": "roll_forward",
+      "quote": "you roll forward at $s2% increased movement speed,",
+      "trigger_spell": 500692,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "forced_forward",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expiry_wait_ms": 10500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 500692 Effect[2] aura 241 SPELL_AURA_FORCE_MOVE_FORWARD (SpellAuraEffects.cpp:311 HandleForceMoveForward) sets UNIT_FLAG2_FORCE_MOVEMENT on caster, read by harness metric forced_forward (CoAGameplayTest.cpp:4009). Uncast control reads 0; after real cast of 500692 reads 1 (500 ms); after 10000 ms duration expires (expiry_wait_ms 10500) clears back to 0 (tol 0). Reference search 2026-11-27: see 500692 no_attack."
+    },
+    {
+      "spell": 803980,
+      "name": "Wildheart (5% cooldown cut every 1.5 sec via cooldown_cut_series)",
+      "kind": "cooldown_cut_series",
+      "variant": "wildheart_cut",
+      "label_suffix": "wildheart_cut",
+      "quote": "reducing the cooldown of all other non-damaging spells and abilities by $s1%, repeating every $T1 sec",
+      "learn": [
+        800180
+      ],
+      "gated_spell": 800180,
+      "casts": [
+        {
+          "spell": 800180,
+          "target": "caster",
+          "wait_ms": 500
+        }
+      ],
+      "treatment_casts": [
+        {
+          "spell": 803980,
+          "target": "caster",
+          "wait_ms": 200
+        }
+      ],
+      "series": {
+        "reads": 160,
+        "step_ms": 50
+      },
+      "expected_pct": 5,
+      "pct_source": [
+        803980,
+        0
+      ],
+      "expected_period_ms": 1500,
+      "period_source": [
+        803980,
+        0
+      ],
+      "clear_auras": [
+        803980
+      ],
+      "min_ticks": 4,
+      "cast_power": 2000,
+      "observe_source": "Wildheart 803980 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL BasePoints 4 + DieSides 1 = 5% ($s1), EffectAmplitude 1500 ms ($T1 = 1.5 sec; Spell.dbc) handled by aura_ascension_wildheart::Reduce (AscensionPrimalistWildheart.cpp:78-99), cutting remaining cooldown of non-damaging Sacred Grove 800180 (180000 ms CD) by floor(rem * 5 / 100) every 1500 ms. Control casts 800180 alone (treatment_casts witness 0 casts, cooldown falls by elapsed game time alone); treatment casts 800180 then Wildheart 803980 (witness >= 1 cast) and samples 160 cooldown/game_time pairs every 50 ms (>= 4 ticks), proving both 5.00% +- 0.5% cut share and 1500 +- 75 ms period (strictly excluding 0%, -10% 1350 ms, and +10% 1650 ms). Reference search 2026-11-27: see 803980 cd_open_after."
     }
   ],
   "player_observations": [],
