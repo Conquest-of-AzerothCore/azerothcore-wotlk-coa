@@ -111,10 +111,26 @@ class spell_ascension_ranger_flank : public SpellScript
         OnEffectLaunch += SpellEffectFn(spell_ascension_ranger_flank::ScaleWeaponDamage, EFFECT_1, SPELL_EFFECT_WEAPON_PERCENT_DAMAGE);
     }
 };
+
+class aura_ascension_ranger_marked_for_death : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_ranger_marked_for_death);
+
+    bool Check(ProcEventInfo& /*eventInfo*/)
+    {
+        return HasDaggerInEitherHand(GetTarget()->ToPlayer());
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_ranger_marked_for_death::Check);
+    }
+};
 }
 
 void AddAscensionRangerAssaultScripts()
 {
     RegisterSpellScript(spell_ascension_ranger_assault);
     RegisterSpellScript(spell_ascension_ranger_flank);
+    RegisterSpellScript(aura_ascension_ranger_marked_for_death);
 }
