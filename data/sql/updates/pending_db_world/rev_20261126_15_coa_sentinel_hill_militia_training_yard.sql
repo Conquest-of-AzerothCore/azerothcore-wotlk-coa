@@ -7,8 +7,8 @@ INSERT INTO `creature_equip_template` (`CreatureID`, `ID`, `ItemID1`, `ItemID2`,
 (255339, 1, 1899, 0, 0, 0),
 (255339, 2, 0, 0, 5262, 0);
 
-UPDATE `creature` SET `position_x` = -10733.58, `position_y` = 983.99, `position_z` = 36.72, `orientation` = 2.283, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 2 WHERE `guid` = 9950111;
-UPDATE `creature` SET `position_x` = -10734.38, `position_y` = 974.86, `position_z` = 36.84, `orientation` = 2.283, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 2 WHERE `guid` = 9950103;
+UPDATE `creature` SET `position_x` = -10731.95, `position_y` = 982.10, `position_z` = 36.74, `orientation` = 2.283, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 2 WHERE `guid` = 9950111;
+UPDATE `creature` SET `position_x` = -10732.75, `position_y` = 972.97, `position_z` = 36.83, `orientation` = 2.283, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 2 WHERE `guid` = 9950103;
 UPDATE `creature` SET `position_x` = -10729.20, `position_y` = 977.20, `position_z` = 36.81, `orientation` = 4.024, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 1 WHERE `guid` = 9950101;
 UPDATE `creature` SET `position_x` = -10730.60, `position_y` = 975.50, `position_z` = 36.84, `orientation` = 0.882, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 1 WHERE `guid` = 9950114;
 UPDATE `creature` SET `position_x` = -10727.60, `position_y` = 974.20, `position_z` = 36.92, `orientation` = 2.390, `MovementType` = 0, `wander_distance` = 0, `equipment_id` = 0 WHERE `guid` = 9950113;
