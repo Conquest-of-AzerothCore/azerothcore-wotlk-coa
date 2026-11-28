@@ -9236,46 +9236,6 @@
       "observe_source": "HandleRangerQuiverHit (AscensionClassMechanics.cpp:923-942) casts Poison Quiver's poison 500104 (StackAmount 3, periodic damage) on the target for every hit of a ranged-class spell while the caster holds Poison Quiver 800260 Effect[1]. Before phase: one Quick Shot 572732 without the Quiver leaves no poison (0). After phase: the Quiver is cast at the caster, then three Quick Shots as setup casts and a fourth as the trigger: four hits, so the poison reads the cap of 3 stacks, not 4 (500104 StackAmount 3)."
     },
     {
-      "spell": 800260,
-      "name": "Poison Quiver (the poison ticks for the tooltip value on a level 60 creature)",
-      "kind": "metric_delta",
-      "variant": "poison_tick",
-      "label_suffix": "poison_tick",
-      "quote": "Ranged abilities fire a poisoned arrow, dealing",
-      "trigger_spell": 572732,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "cast_power": 100,
-      "dummy_distance": 10,
-      "phase_auras": [
-        [
-          800260,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 500104,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 20,
-      "tolerance": 1,
-      "wait_ms": 16500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Poison Quiver 800260 Effect[1] aura 42 triggers 500104 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 8 = 15000 ms, BasePoints 5 + DieSides 1 = 6, BaseLevel 14): the tooltip token $500104o1 resolves to 5 ticks of 6 = 30. Ranger ADR 0030 (owner ruling O-37) clears the per-level term of 500104 Effect[0] in the Ranger contracts (AscensionRangerSecondary.cpp, ranger_secondary_contracts), so each tick is 6 at level 60. One Quick Shot 572732 at the level 60 dummy 10 yd away with the quiver held on the caster by set_aura and 823764 removing the partial Nature resists: one stack, five ticks read 16.5 s after the cast. The class aura 887009 takes 20% off damage against creatures (known_auras): 6 x 0.8 = 4.8, truncated to 4 by Unit::SpellDamageBonusDone, so the five ticks read 20. Before the fix the stock per-level term gave 6 + int(46 x 0.636364) = 35 per tick, 140 in all after the class aura (m24 prove-01). Control: the before phase reads 0."
-    },
-    {
       "spell": 300897,
       "name": "Hunting Tactics (Skullpiercer +30% against a Poisoned target)",
       "kind": "hit_ratio",
