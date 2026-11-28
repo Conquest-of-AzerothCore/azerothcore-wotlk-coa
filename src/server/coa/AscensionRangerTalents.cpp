@@ -50,7 +50,8 @@ enum RangerTalentSpells : uint32
     SPELL_BARBED_QUILLS_SPREAD = 560965,
     SPELL_BARBED_QUILLS_EXTEND = 561161,
     SPELL_RAPID_STRIKES = 560341,
-    SPELL_RAPID_STRIKE = 560342
+    SPELL_RAPID_STRIKE = 560342,
+    SPELL_SKYDIVER = 800684
 };
 
 enum RangerTalentRankChains : uint32
@@ -597,6 +598,14 @@ void ApplyHornOfPerseveranceRaidAura(SpellInfo* info)
     else
         LOG_ERROR("coa", "Skipped unexpected Horn of Perseverance record {}", info->Id);
 }
+
+void ApplySkydiverSingleUse(SpellInfo* info)
+{
+    if (info->SpellFamilyName == 27 && info->ProcCharges == 0)
+        info->ProcCharges = 1;
+    else
+        LOG_ERROR("coa", "Skipped unexpected Skydiver record {}", info->Id);
+}
 }
 
 void HandleAscensionRangerStonemason(Spell* spell, Player* player)
@@ -633,6 +642,8 @@ void ApplyAscensionRangerTalentContracts(SpellInfo* info)
         info->Effects[EFFECT_1].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
     if (info->Id == SPELL_HORN_OF_PERSEVERANCE)
         ApplyHornOfPerseveranceRaidAura(info);
+    if (info->Id == SPELL_SKYDIVER)
+        ApplySkydiverSingleUse(info);
 }
 
 void AddSC_AscensionRangerTalents()
