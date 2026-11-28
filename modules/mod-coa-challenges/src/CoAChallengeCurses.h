@@ -3,7 +3,6 @@
 
 #include <algorithm>
 #include <array>
-#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -413,22 +412,14 @@ namespace CoACurses
         void const* victim = nullptr;
         uint32_t share = 0;
         uint32_t noted = 0;
-        double poolPerShown = 0.0;
+        std::optional<uint32_t> pool;
     };
 
-    inline bool PoolHitAttainable(uint32_t shown, uint32_t pool, double poolPerShown)
+    inline uint32_t ShownDamage(uint32_t noted, uint32_t reportedPool, uint32_t finalPool, uint32_t shownHealth)
     {
-        double const expected = double(shown) * poolPerShown;
-        double const largestCarry = std::nextafter(1.0, 0.0);
-        return pool >= uint32_t(expected) && pool <= uint32_t(expected + largestCarry);
-    }
-
-    inline uint32_t ShownDamage(uint32_t noted, uint32_t finalPool, double poolPerShown, uint32_t shownHealth)
-    {
-        if (!noted || poolPerShown <= 0.0)
-            return 0;
-        uint64_t const shown = PoolHitAttainable(noted, finalPool, poolPerShown)
-            ? noted : uint64_t(std::llround(double(finalPool) / poolPerShown));
+        uint64_t shown = noted;
+        if (finalPool < reportedPool)
+            shown = uint64_t(noted) * finalPool / reportedPool;
         return uint32_t(std::min<uint64_t>(shown, shownHealth));
     }
 
@@ -439,6 +430,17 @@ namespace CoACurses
         void Push(HitNote note)
         {
             open.push_back(note);
+        }
+
+        bool NotePool(void const* attacker, void const* victim, uint32_t shown, uint32_t pool)
+        {
+            if (open.empty())
+                return false;
+            HitNote& top = open.back();
+            if (top.attacker != attacker || top.victim != victim || top.noted != shown || top.pool)
+                return false;
+            top.pool = pool;
+            return true;
         }
 
         HitNote Pop()

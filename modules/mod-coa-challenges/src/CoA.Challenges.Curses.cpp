@@ -410,20 +410,11 @@ namespace CoAChallenges
             return std::min(damage, health);
         }
 
-        double PoolPerShown(Player const* attacker, Unit const* victim)
-        {
-            Creature const* creature = victim->ToCreature();
-            uint32 const viewMaxHealth = creature ? LocalLevelScaling::ViewMaxHealthFor(attacker, creature) : 0;
-            if (!viewMaxHealth)
-                return 0.0;
-            return double(std::max<uint32>(creature->GetMaxHealth(), 1)) / double(viewMaxHealth);
-        }
-
         uint32 ReflectedHit(Player const* attacker, Unit const* victim, CoACurses::HitNote const& hit, uint32 damage)
         {
-            if (hit.poolPerShown <= 0.0)
+            if (!hit.pool)
                 return DamageAfterDuelFloor(attacker, victim, damage);
-            return CoACurses::ShownDamage(hit.noted, damage, hit.poolPerShown,
+            return CoACurses::ShownDamage(hit.noted, *hit.pool, damage,
                 LocalLevelScaling::ShownHealthFor(attacker, victim));
         }
 
@@ -605,7 +596,6 @@ namespace CoAChallenges
     void CursesOnDamageDealt(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType type)
     {
         uint32 share = 0;
-        double poolPerShown = 0.0;
         if (damage && attacker && victim && attacker != victim && attacker->IsPlayer()
             && (type == DIRECT_DAMAGE || type == SPELL_DIRECT_DAMAGE)
             && CursesStateCount.load(std::memory_order_relaxed) != 0)
@@ -614,10 +604,13 @@ namespace CoAChallenges
             for (auto const& [spell, pct] : REFLECTION_SHARES)
                 if (player->GetAura(spell, player->GetGUID()))
                     share = std::max(share, pct);
-            if (share)
-                poolPerShown = PoolPerShown(player, victim);
         }
-        t_hitNotes.Push({ attacker, victim, share, damage, poolPerShown });
+        t_hitNotes.Push({ attacker, victim, share, damage });
+    }
+
+    void CursesOnPoolConversion(Unit const* attacker, Unit const* victim, uint32 shown, uint32 pool)
+    {
+        t_hitNotes.NotePool(attacker, victim, shown, pool);
     }
 
     void CursesOnDamageApplied(Unit* attacker, Unit* victim, uint32 damage)

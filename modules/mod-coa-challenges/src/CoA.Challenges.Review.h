@@ -409,6 +409,7 @@ void CursesModifyDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellI
 void CursesModifyPeriodicTick(Unit* target, Unit* attacker, uint32& damage, SpellInfo const* spellInfo);
 void CursesOnDamageDealt(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType type);
 void CursesOnDamageApplied(Unit* attacker, Unit* victim, uint32 damage);
+void CursesOnPoolConversion(Unit const* attacker, Unit const* victim, uint32 shown, uint32 pool);
 void CursesOnSpellCast(Unit* caster, SpellInfo const* spellInfo);
 bool HandleCoACursedForceCommand(ChatHandler* handler, Acore::ChatCommands::PlayerIdentifier target, uint32 spell);
 bool HandleCoACursedPresenceCommand(ChatHandler* handler, Acore::ChatCommands::PlayerIdentifier target,
