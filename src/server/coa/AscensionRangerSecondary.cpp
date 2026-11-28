@@ -250,6 +250,23 @@ class spell_ascension_ranger_whipvine_targets : public SpellScript
     }
 };
 
+class spell_ascension_ranger_area_extra_targets : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_ranger_area_extra_targets);
+
+    void ExcludePrimary(std::list<WorldObject*>& targets)
+    {
+        if (Unit* primary = GetExplTargetUnit())
+            targets.remove(primary);
+    }
+
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(
+            spell_ascension_ranger_area_extra_targets::ExcludePrimary, EFFECT_0, TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
+
 class spell_ascension_ranger_polearm_gate : public SpellScript
 {
     PrepareSpellScript(spell_ascension_ranger_polearm_gate);
@@ -274,6 +291,7 @@ void AddSC_AscensionRangerSecondary()
     RegisterSpellScript(aura_ascension_ranger_advantage);
     new ranger_secondary_hits();
     new ranger_secondary_contracts();
+    RegisterSpellScript(spell_ascension_ranger_area_extra_targets);
     RegisterSpellScript(spell_ascension_ranger_polearm_gate);
     RegisterSpellScript(spell_ascension_ranger_whipvine_targets);
 }

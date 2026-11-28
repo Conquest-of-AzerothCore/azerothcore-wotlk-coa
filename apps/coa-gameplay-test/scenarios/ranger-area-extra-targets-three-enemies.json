@@ -1,0 +1,1684 @@
+{
+  "schema": 1,
+  "name": "Ranger Incendiary Shot and Fire Arrows strike all of three enemies (524870, 681109)",
+  "contract": "Ranger ADR 0028 control (mentor decision 15, M-r22-1): the area script removes only the explicit target from the area candidates, so with fewer enemies than the cap every enemy is still struck and none is added. Three enemies: the level-60 dummy 36 at 10 yd and two more at 10.5 and 11 yd. Same Ranger, gear and fixtures as ranger-area-extra-targets-twelve-enemies. Arm 1: one opening Incendiary Shot that is not judged (as there), then 10 Incendiary Shots, each strikes the dummy once and exactly 3 enemies. Arm 2: Searing Quiver 500103 held, 10 Quick Shots 572732, each lands and its Fire Arrows 681109 strike the dummy once and exactly 3 enemies.",
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "area1",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.5,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "area2",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 11.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "timeout_ms": 180000,
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "wait",
+      "label": "learn settle",
+      "ms": 500
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "opening Incendiary Shot (not judged)",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_1",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 1: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 1: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_1",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_2",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 2: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 2: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_2",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_3"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_3",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 3: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_3",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 3: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_3",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_4"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_4",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 4: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_4",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 4: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_4",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_5"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_5",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 5: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_5",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 5: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_5",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_6"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_6",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 6: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_6",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 6: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_6",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_7"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_7",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 7: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_7",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 7: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_7",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_8"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_8",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 8: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_8",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 8: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_8",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_9"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_9",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 9: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_9",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 9: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_9",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 524870
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_all_10"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "save_as": "three_incendiary_primary_10",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 524870,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 10: Incendiary Shot strikes the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "target": "dummy",
+      "relative_to": "three_incendiary_primary_10",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three incendiary cast 10: Incendiary Shot strikes 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524870,
+      "relative_to": "three_incendiary_all_10",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 524869,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 500103
+    },
+    {
+      "action": "wait",
+      "label": "learn settle",
+      "ms": 500
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_1",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_1",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 1: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 1: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 1: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_1",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_2",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_2",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 2: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 2: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 2: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_2",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_3",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_3"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_3",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 3: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_3",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 3: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_3",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 3: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_3",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_4",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_4"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_4",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 4: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_4",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 4: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_4",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 4: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_4",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_5",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_5"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_5",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 5: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_5",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 5: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_5",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 5: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_5",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_6",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_6"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_6",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 6: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_6",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 6: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_6",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 6: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_6",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_7",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_7"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_7",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 7: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_7",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 7: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_7",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 7: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_7",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_8",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_8"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_8",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 8: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_8",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 8: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_8",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 8: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_8",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_9",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_9"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_9",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 9: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_9",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 9: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_9",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 9: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_9",
+      "equals": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500103,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572732
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "save_as": "three_fire_shot_10",
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_all_10"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "save_as": "three_fire_primary_10",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 10: Quick Shot lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "relative_to": "three_fire_shot_10",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 10: Fire Arrows strike the primary",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "target": "dummy",
+      "relative_to": "three_fire_primary_10",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "three fire shot 10: Fire Arrows strike 3 enemies",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 681109,
+      "relative_to": "three_fire_all_10",
+      "equals": 3
+    }
+  ]
+}
