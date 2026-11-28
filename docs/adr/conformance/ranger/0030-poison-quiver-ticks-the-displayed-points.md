@@ -51,8 +51,8 @@ Option 1, in `ranger_secondary_contracts` (`AscensionRangerSecondary.cpp`), keye
 - Regression `ranger-poison-quiver-ticks-the-displayed-points` (level 60 dummy, 823764 removing the partial Nature
   resists): one Quick Shot with the quiver held deals 5 ticks totalling 20; the control Toxishot `681293`, another
   Ranger Nature poison with a per-level term (BasePoints 4, 0.21 per level, BaseLevel 25), still deals 6 ticks of
-  int((5 + 7) x 0.8) = 9, 54 in all. Passed in verify run 20261128-021651.
-- Class file entry `800260 poison_tick` (expected 20) proves claim 292.
+  int((5 + 7) x 0.8) = 9, 54 in all. Passed twice (verify runs 20261128-021651 and 20261128-022944 at e3f45b3698).
+- Class file entry `800260 poison_tick` (expected 20) proves claim 292: 20 in both runs of prove owner11/prove-01.
 - The earlier read of 12 per tick on an enemy player (s5b) is a different path and stays unexplained; this change
   does not depend on it.
 

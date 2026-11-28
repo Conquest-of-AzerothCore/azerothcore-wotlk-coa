@@ -265,6 +265,60 @@
       },
       "internal_cooldown_ms": 0,
       "band": true
+    },
+    {
+      "aura": 806359,
+      "name": "Horn of Endurance",
+      "tooltip": "|cff8fff7aGenerates 1 Advantage|r\r\nEmanate an aura for $d that grants party and raid members a $560809h% chance when they cast a spell or ability to heal themselves for ${$560808m1+$560808ppl1+$AP*0.1295}.\r\n\r\nWhile active, you generate 3 Focus every $t3 sec.\r\n\r\n@ext:All |cffffffffRanger's Horn|r spells share a cooldown.:ext@",
+      "chance_token": "$560809h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "trigger": {
+        "action": "cast",
+        "spell": 572732
+      },
+      "trigger_text": "when they cast a spell or ability",
+      "dummy_distance": 10,
+      "event_metric": "spell_cast_count",
+      "proc_spell": 560808,
+      "proc_spell_source": "EffectTriggerSpell[0] of 560809 Endurance of the Ranger (aura 42), the aura that Horn of Endurance 806359 grants through EffectTriggerSpell[1]; the script casts 560808 on the aura's owner (AscensionRangerPetalkeeper.cpp:247-253)",
+      "events_per_proc": 1,
+      "attempt_auras": [
+        {
+          "spell": 806359,
+          "stacks": 1,
+          "source": "Horn of Endurance 806359 is a cast, not a passive: its aura (Effect[2] aura 24, the Focus ticks, not a proc event of 560809) is set on the caster before every Quick Shot so the part reads the horn present"
+        },
+        {
+          "spell": 560809,
+          "stacks": 1,
+          "source": "Horn of Endurance 806359 Effect[1] SPELL_EFFECT_TRIGGER_SPELL grants Endurance of the Ranger 560809 to party and raid members; the proc aura is set on the caster before every Quick Shot"
+        }
+      ],
+      "handler": "aura_ascension_ranger_endurance (spell_script_names row of 560809, rev_20261014_01_ranger_horn_of_endurance.sql:11-13): the engine rolls the spell_proc row of 560809 (ProcFlags 87312 = the done-spell masks of the melee, ranged, none and magic damage classes, SpellTypeMask 7, SpellPhaseMask 2 hit, Chance 30, Cooldown 2000; rev_20261014_01_ranger_horn_of_endurance.sql:6-8) on a landed Quick Shot 572732 (DmgClass 3, the ranged done-spell mask), and Heal casts 560808 on the owner (AscensionRangerPetalkeeper.cpp:247-253). The casts are spaced beyond the 2000 ms internal cooldown, so every landed Quick Shot rolls once. The heal 560808 is a triggered self heal and lands inside the cooldown of the proc that cast it, so it does not roll again. Residual: residual_target 0.001 with min_detectable 5 points, beyond the 2-point band of 30% (G-19), as Shadow Rage 804192, so the false alert at the chance and the false pass of a 5-point deviation are each at most 0.1% per pair (normal approximation, ADR 0781). Reference search 2026-11-28: coa-history has no 560808 or 560809 rate that separates trials; nothing found beyond the tooltip, the DBC and the spell_proc row.",
+      "dbc": {
+        "806359": {
+          "ProcChance": 101,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "560809": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560809": {
+          "ProcFlags": 87312,
+          "Chance": 30,
+          "ProcsPerMinute": 0,
+          "Cooldown": 2000,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 2000
     }
   ],
   "triggers": [],
@@ -9180,6 +9234,46 @@
       "expire_ms": 1700,
       "void_on_cast_failure": true,
       "observe_source": "HandleRangerQuiverHit (AscensionClassMechanics.cpp:923-942) casts Poison Quiver's poison 500104 (StackAmount 3, periodic damage) on the target for every hit of a ranged-class spell while the caster holds Poison Quiver 800260 Effect[1]. Before phase: one Quick Shot 572732 without the Quiver leaves no poison (0). After phase: the Quiver is cast at the caster, then three Quick Shots as setup casts and a fourth as the trigger: four hits, so the poison reads the cap of 3 stacks, not 4 (500104 StackAmount 3)."
+    },
+    {
+      "spell": 800260,
+      "name": "Poison Quiver (the poison ticks for the tooltip value on a level 60 creature)",
+      "kind": "metric_delta",
+      "variant": "poison_tick",
+      "label_suffix": "poison_tick",
+      "quote": "Ranged abilities fire a poisoned arrow, dealing",
+      "trigger_spell": 572732,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          800260,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500104,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 1,
+      "wait_ms": 16500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Poison Quiver 800260 Effect[1] aura 42 triggers 500104 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 8 = 15000 ms, BasePoints 5 + DieSides 1 = 6, BaseLevel 14): the tooltip token $500104o1 resolves to 5 ticks of 6 = 30. Ranger ADR 0030 (owner ruling O-37) clears the per-level term of 500104 Effect[0] in the Ranger contracts (AscensionRangerSecondary.cpp, ranger_secondary_contracts), so each tick is 6 at level 60. One Quick Shot 572732 at the level 60 dummy 10 yd away with the quiver held on the caster by set_aura and 823764 removing the partial Nature resists: one stack, five ticks read 16.5 s after the cast. The class aura 887009 takes 20% off damage against creatures (known_auras): 6 x 0.8 = 4.8, truncated to 4 by Unit::SpellDamageBonusDone, so the five ticks read 20. Before the fix the stock per-level term gave 6 + int(46 x 0.636364) = 35 per tick, 140 in all after the class aura (m24 prove-01). Control: the before phase reads 0."
     },
     {
       "spell": 300897,
