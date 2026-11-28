@@ -1214,17 +1214,19 @@
       "524864 effect_value 524863e0 #0",
       "524864 behaviour_metric_delta elude_speed",
       "524864 behaviour_metric_delta heal_first_tick",
-      "524864 behaviour_metric_delta heal_before_tick"
+      "524864 behaviour_metric_delta heal_before_tick",
+      "524864 behaviour_metric_delta heal_by_3150",
+      "524864 behaviour_metric_delta heal_no_second_before_5850"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-14",
+    "source_prove": "ld/prove-01",
     "claim_index": 89,
     "dropped_labels": [
       "524864 aura_amplitude_ms #1"
     ],
-    "reason": "the data label aura_amplitude_ms was unmodelled; the 3000 ms period is read as the first heal tick 3000 ms after the learn (heal_first_tick: 300 healed 4000 ms after it) against no tick 2000 ms after it (heal_before_tick: 0)"
+    "reason": "The data label aura_amplitude_ms was unmodelled; the 3000 ms period ($t1) is bracketed by heal_by_3150 (the first heal, 300, has run 3150 ms after the learn: period at most 3150 ms) and heal_no_second_before_5850 (only one heal, 300, 5850 ms after it: the second tick has not run, period above 2925 ms), both against the uncast before phase (0), within 5% of 3000 ms, with heal_first_tick (300 about 4000 ms after the learn) and heal_before_tick (0 about 2000 ms after it) kept (guide 11.1: a stated value is linked to a measuring label that passes in the same run; M-r23-2)."
   },
   {
     "spell": 524867,
@@ -1563,14 +1565,15 @@
     "spell": 560802,
     "clause": "dealing ${$586212m1*$<scalingbp>+$RAP*.15} Nature damage every $586212T1 sec.",
     "labels": [
-      "560802 behaviour_hit_ratio tick_rap"
+      "560802 behaviour_hit_ratio tick_rap",
+      "560802 behaviour_metric_delta tick_interval"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "s5b/prove-08",
+    "source_prove": "ld/prove-01",
     "claim_index": 117,
-    "reason": "Not measured / unmodelled readbacks of the base points and the amplitude: the base is inside the tick_rap ratio (1.8104 and 1.8147 against 1.8147), the amplitude is measured as the game-time period of the ticks (tick_period).",
+    "reason": "Not measured / unmodelled readback of the base points: the base is inside the tick_rap ratio (1.8104 and 1.8147 against 1.8147). The amplitude ($586212T1 = 2000 ms) is measured by tick_interval, the median interval of the 586212 damage events on the dummy, 2000 ms +- 100 (5%) (M-r23-3).",
     "dropped_labels": [
       "560802 effect_value 586212e0 #1",
       "560802 aura_amplitude_ms #2"
@@ -1645,7 +1648,6 @@
     "spell": 560810,
     "clause": "Auto shots now have a $h% chance to extend the duration of your Serrated Shot by $/1000;561109s1 sec.",
     "labels": [
-      "560810 effect_value #0",
       "560810 effect_value 561109e0 #1",
       "560810 behaviour_metric_delta quick_demise_rate"
     ],
@@ -1702,7 +1704,6 @@
     "spell": 561186,
     "clause": "Launch darts at up to $i nearby enemies,",
     "labels": [
-      "561186 effect_value #0",
       "561186 behaviour_metric_delta targets_1_stack"
     ],
     "kind": "claim",
@@ -1939,7 +1940,6 @@
     "spell": 572372,
     "clause": "Gives a $h% chance to shoot an additional shot when doing damage with your auto shot,",
     "labels": [
-      "572372 effect_value #0",
       "572372 behaviour_metric_delta extra_shot_rate"
     ],
     "kind": "claim",
@@ -2505,14 +2505,16 @@
       "704320 effect_value 704321e1 #0",
       "704320 spell_duration 704321 #2",
       "704320 behaviour_metric_delta focus_tick",
-      "704320 behaviour_metric_delta focus_two_ticks"
+      "704320 behaviour_metric_delta focus_two_ticks",
+      "704320 behaviour_metric_delta focus_by_5250",
+      "704320 behaviour_metric_delta focus_no_second_before_9500"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "ly/prove-02",
+    "source_prove": "ld/prove-01",
     "claim_index": 188,
-    "reason": "The amplitude of the foreign periodic spell 704321 has no scenario (unmodelled); the 5000 ms period is measured by focus_tick (10 Focus by 5700 ms) and focus_two_ticks (20 Focus by 10700 ms with regeneration off, against 30 for a 3000 ms period).",
+    "reason": "The amplitude of the foreign periodic spell 704321 has no scenario (unmodelled); the 5000 ms period ($704321t1) is bracketed by focus_by_5250 (10 Focus 5250 ms after the Elude cast with regeneration off: first tick at most 5250 ms) and focus_no_second_before_9500 (still 10 Focus at 9500 ms: second tick above 4750 ms), within 5% of 5000 ms, with focus_tick and focus_two_ticks kept (guide 11.1; M-r23-2).",
     "dropped_labels": [
       "704320 aura_amplitude_ms #1"
     ]
@@ -3702,7 +3704,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07"
+    "source_prove": "prove-07",
+    "dropped_labels": [
+      "800086 effect_value #3"
+    ],
+    "reason": "The label reads the '@ext:' client extension note ('generic: client extension note, never a number'); the claim 'All Ranger's Horn spells share a cooldown.' states no value, so the label measures nothing the claim states (guide 11.1, a label drop is judged by the claim text; M-r23-7). The claim is proven by the shared_refused_800088 behaviour label."
   },
   {
     "spell": 800088,
@@ -3782,7 +3788,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02"
+    "source_prove": "prove-02",
+    "dropped_labels": [
+      "800088 effect_value #4"
+    ],
+    "reason": "The label reads the '@ext:' client extension note ('generic: client extension note, never a number'); the claim 'All Ranger's Horn spells share a cooldown.' states no value, so the label measures nothing the claim states (guide 11.1, a label drop is judged by the claim text; M-r23-7). The claim is proven by the shared_refused_800086 behaviour label."
   },
   {
     "spell": 800093,
@@ -4006,7 +4016,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02"
+    "source_prove": "prove-02",
+    "dropped_labels": [
+      "800261 effect_value #2"
+    ],
+    "reason": "The label reads the '@ext:' client extension note ('generic: client extension note, never a number'); the claim 'Shares a cooldown with other Quivers.' states no value, so the label measures nothing the claim states (guide 11.1, a label drop is judged by the claim text; M-r23-7). The claim is proven by the shared_refused_800260 behaviour label."
   },
   {
     "spell": 800262,
@@ -4314,7 +4328,11 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-03",
-    "claim_index": 321
+    "claim_index": 321,
+    "dropped_labels": [
+      "547205 effect_value #1"
+    ],
+    "reason": "The label is the unreadable '$s1' of 'plus $s1 to each enemy' (no readable value for a NORMALIZED_WEAPON_DMG flat term); the claim's '$s1' flat part and the 'Ranged Weapon Damage' formula are measured by the behaviour_hit_ratio rap pair (expected ratio 2.814 includes the +32 flat part; a reading without it would give 3.556), so the unreadable label measures nothing the hit does not. 'to each enemy' (chain) is the count claim of clause 320 and is not part of this clause's stated values (M-r23-5)."
   },
   {
     "spell": 547205,
@@ -4786,7 +4804,11 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-04",
-    "claim_index": null
+    "claim_index": null,
+    "dropped_labels": [
+      "803115 aura_duration_ms #0"
+    ],
+    "reason": "The label reads 803115's own $d (4000 ms), which applies no aura (the disarm 803123 never landed on the unarmed dummy entry 36); owner ruling Q-rg-3 follow_3s (2026-11-27) sets the disarm to 3000 ms like the data and the live log, and the armed dummy entry 38 measures it with the cast_applies_aura readback and the expiry pair (behaviour_expiry armed, 2876-3126 ms) (M-r23-5, M-r23-6)."
   },
   {
     "spell": 803115,
@@ -5179,7 +5201,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02"
+    "source_prove": "prove-02",
+    "dropped_labels": [
+      "806359 effect_value #4"
+    ],
+    "reason": "The label reads the '@ext:' client extension note ('generic: client extension note, never a number'); the claim 'All Ranger's Horn spells share a cooldown.' states no value, so the label measures nothing the claim states (guide 11.1, a label drop is judged by the claim text; M-r23-7). The claim is proven by the shared_refused_800088 behaviour label."
   },
   {
     "spell": 806360,
@@ -5238,7 +5264,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06"
+    "source_prove": "prove-06",
+    "dropped_labels": [
+      "806360 effect_value #4"
+    ],
+    "reason": "The label reads the '@ext:' client extension note ('generic: client extension note, never a number'); the claim 'All Ranger's Horn spells share a cooldown.' states no value, so the label measures nothing the claim states (guide 11.1, a label drop is judged by the claim text; M-r23-7). The claim is proven by the shared_refused_800086 behaviour label."
   },
   {
     "spell": 806448,
