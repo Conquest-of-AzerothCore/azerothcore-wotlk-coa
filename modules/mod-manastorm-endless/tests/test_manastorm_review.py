@@ -357,7 +357,7 @@ int main() {
     for (bool enabled : {false, true}) {
         ManastormModuleConfig::enabled = enabled;
         ManastormMgr::Instance().run = nullptr;
-        for (uint32 spell : {991539u, 293498u, 991881u, 293526u, 93430u, 293436u, 992090u})
+        for (uint32 spell : {991539u, 293498u, 991881u, 293526u, 93430u, 293436u, 992090u, 93429u, 293514u})
             assert(Cast(spell) == SPELL_FAILED_NOT_HERE);
         assert(Cast(93467) == SPELL_CAST_OK);
         assert(Cast(304286) == SPELL_CAST_OK);
@@ -367,8 +367,11 @@ int main() {
         assert(Cast(991539) == SPELL_CAST_OK);
         assert(Cast(991881) == SPELL_FAILED_NOT_READY);
         assert(Cast(992090) == SPELL_CAST_OK);
+        assert(Cast(93429) == SPELL_CAST_OK);
+        assert(Cast(293514) == SPELL_CAST_OK);
         run.state = ManastormRunState::Finished;
         assert(Cast(991539) == SPELL_FAILED_NOT_HERE);
+        assert(Cast(93429) == SPELL_FAILED_NOT_HERE);
     }
 }
 """
