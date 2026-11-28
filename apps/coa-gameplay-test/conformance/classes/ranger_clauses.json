@@ -2813,9 +2813,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "s6a/prove-02",
+    "source_prove": "fix/n380/prove-02",
     "claim_index": 200,
-    "note": "flank_crit_share ok in both runs of s6a/prove-02: +50.22 points (99% +49.44 to +51.00) and +50.29 (+49.37 to +51.20), 50 parts x 645 trials, band +-2.5; flank_crit_mean, flank_crit_chance ok in both runs; effect_value e0 #0 ok in status6. Class file now 628 x 50 with min_trials (status6 at 50 x 25: half-width 4.33 above 1.25)."
+    "note": "flank_crit_mean ok in both runs of n380/prove-02 at 166 x 110 with min_trials (M-r31-2): +47.89% (99% +46.78 to +49.00) and +48.45% (+47.36 to +49.55) against +47.93% (band +-2.4), 18260 trials per arm, half-width 1.11 / 1.10 under the 1.20 limit; flank_crit_chance 50 and flank_crit_share +50.30 / +49.92 points (band +-2.5) ok in both runs; effect_value e0 #0 ok in status6."
   },
   {
     "spell": 705044,
@@ -5308,9 +5308,20 @@
     "spell": 806342,
     "clause": "and rooting them for $d (8 sec vs players).",
     "labels": [
+      "806342 behaviour_metric_delta root_player_lasts",
+      "806342 behaviour_metric_delta root_player_ends",
+      "806342 behaviour_metric_delta root_creature"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n380/prove-02",
+    "claim_index": 380,
+    "reason": "aura_duration_ms #1 is unmodelled (the remaining duration of a cast-time spell is read after its cast); the 40 s $d is measured by root_creature, held 38.75 to 39.6 s and gone 41.25 to 42.0 s after the root lands (link, M-r23-2), and the 8 s player limit by root_player_lasts and root_player_ends (Ranger ADR 0035).",
+    "dropped_labels": [
       "806342 aura_duration_ms #1"
     ],
-    "kind": "claim"
+    "note": "root_player_lasts and root_player_ends ok in both runs of n380/prove-02 (server 377fcc877a97+, the Ranger ADR 0035 fix): enemy player race 2, caster 15 yd away, root held at 10371 ms and gone at 11100 / 11101 ms of game time after the cast; the root lands 2750 ms after the cast (regression ranger-whipvine-eight-seconds-versus-players, 7741 ms left 3009 ms after the cast), so held 7.62 s and gone 8.35 s after landing, inside the 8000 ms +-5% band. root_creature ok in both runs: held at 41509 ms, gone at 44018 ms (window now 44000..44300): with a landing of 2.3 to 2.75 s (2734 ms measured at 15 yd; this entry stands at 10 yd) the windows bracket 40 s inside 38.0 to 42.0 s after landing (M-r23-2). Before the fix (s5b prove-04) the player root was still present at 9521 ms."
   },
   {
     "spell": 806342,
@@ -5647,14 +5658,19 @@
     "spell": 807023,
     "clause": "While you have a polearm equipped, your Wild Strike now has a $h% chance to strike 3 additional times.",
     "labels": [
-      "807023 effect_value #0",
-      "807023 behaviour_metric_delta extra_strikes_rate"
+      "807023 behaviour_metric_delta extra_strikes_rate",
+      "807023 behaviour_metric_delta no_strikes_daggers"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-05",
-    "claim_index": 405
+    "source_prove": "fix/n380/prove-02",
+    "claim_index": 405,
+    "reason": "effect_value #0 is unmodelled for the $h token (chance_pct without a no-combat metric); the 15% chance is measured by the flat_chance_rate extra_strikes_rate over polearm Wild Strikes (link, as M-r23 claims 95 and 107), and the polearm condition by no_strikes_daggers on the Daggers set.",
+    "dropped_labels": [
+      "807023 effect_value #0"
+    ],
+    "note": "extra_strikes_rate ok in both runs of n380/prove-02: 2400/16000 = 0.1500 (between-part 99% [0.1437, 0.1563]) and 2342/16000 = 0.1464 ([0.1387, 0.1541]) inside 15% +-2 points, Polearm set, control 0 in 320. no_strikes_daggers (M-r31-1) ok in both runs, same pair: Daggers set, 807023 learned, 60 Wild Strikes 501732 cast and 60/60 landed (ally arm), 0 landed 800083 (control phase 0); the procs' 807024 casts were refused 33 and 18 times (reason 27, the code a triggered cast reports), so the polearm gate holds. Residual of the arm: 0.85^60 = 5.8e-5. The landed-strike companion is the ally_arm of the same entry (same scenario), not a second label."
   },
   {
     "spell": 807206,
