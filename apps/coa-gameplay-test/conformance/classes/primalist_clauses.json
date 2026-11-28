@@ -672,7 +672,7 @@
     "spell": 303014,
     "clause": "You now generate $s2% more Rage from damage dealt,",
     "labels": [
-      "303014 effect_value e1 #0"
+      "303014 behaviour_metric_delta rage_1h"
     ],
     "kind": "claim"
   },
@@ -680,9 +680,11 @@
     "spell": 303014,
     "clause": "increased by $303030s1% while a two-handed weapon is equipped.",
     "labels": [
-      "303014 effect_value 303030e0 #1"
+      "303014 behaviour_metric_delta rage_2h",
+      "303014 behaviour_metric_delta rage_1h"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "promise_of": "You now generate $s2% more Rage from damage dealt,"
   },
   {
     "spell": 500294,
@@ -917,7 +919,7 @@
       {
         "claim": "preventing any spell in that school from being cast for $d",
         "labels": [
-          "500764 aura_duration_ms #0"
+          "500764 behaviour_expiry lockout_3s"
         ]
       },
       {
@@ -2139,7 +2141,9 @@
     "claims": [
       {
         "claim": "one-handed weapons grant Bestial Might",
-        "labels": []
+        "labels": [
+          "537218 behaviour_metric_delta bestial_might_grant"
+        ]
       },
       {
         "claim": "two-handed weapons grant Primal Might.",
@@ -2167,12 +2171,17 @@
       {
         "claim": "While wielding a one-handed weapon, your Physical critical strikes enrage you for $806070d,",
         "labels": [
-          "537218 spell_duration 806070 #0"
+          "537218 behaviour_metric_delta bestial_might_player_enrage_duration",
+          "537218 behaviour_metric_delta bestial_might_noncrit_control",
+          "537218 behaviour_metric_delta bestial_might_nonphysical_crit_control",
+          "537218 behaviour_metric_delta bestial_might_2h_control"
         ]
       },
       {
         "claim": "and any active pet for $806070d,",
-        "labels": []
+        "labels": [
+          "537218 behaviour_metric_delta bestial_might_pet_enrage_duration"
+        ]
       }
     ]
   },
@@ -2194,12 +2203,15 @@
       {
         "claim": "increasing your haste by $806070s1%",
         "labels": [
-          "537218 effect_value 806070e0 #1"
+          "537218 behaviour_metric_delta bestial_might_player_haste"
         ]
       },
       {
         "claim": "for your next 2 attacks",
-        "labels": []
+        "labels": [
+          "537218 behaviour_metric_delta bestial_might_player_1_attack_kept",
+          "537218 behaviour_metric_delta bestial_might_player_2_attacks_consumed"
+        ]
       }
     ]
   },
@@ -2221,12 +2233,15 @@
       {
         "claim": "increasing their haste by $806071s1%",
         "labels": [
-          "537218 effect_value 806071e0 #2"
+          "537218 behaviour_metric_delta bestial_might_pet_haste"
         ]
       },
       {
         "claim": "for their next 2 attacks",
-        "labels": []
+        "labels": [
+          "537218 behaviour_metric_delta bestial_might_pet_1_attack_kept",
+          "537218 behaviour_metric_delta bestial_might_pet_2_attacks_consumed"
+        ]
       }
     ]
   },
@@ -3221,7 +3236,9 @@
   {
     "spell": 573365,
     "clause": "Call forth a stabled animal spirit to replace your current one.",
-    "labels": [],
+    "labels": [
+      "573365 behaviour_metric_delta spirit_stable_swap"
+    ],
     "kind": "claim"
   },
   {
@@ -3713,7 +3730,8 @@
     "clause": "Increases the effectiveness of Earthen Avatar by $s2%.",
     "labels": [
       "680424 behaviour_hit_ratio avatar_damage_done",
-      "680424 behaviour_hit_ratio avatar_damage_taken"
+      "680424 behaviour_hit_ratio avatar_damage_taken",
+      "680424 behaviour_metric_delta avatar_melee_haste"
     ],
     "kind": "claim"
   },
@@ -4281,7 +4299,11 @@
       },
       {
         "claim": "with both weapons",
-        "labels": []
+        "labels": [
+          "704099 behaviour_metric_delta dual_wield_both_weapons",
+          "704099 behaviour_metric_delta dual_wield_both_weapons_ratio",
+          "704099 behaviour_metric_delta dual_wield_2h_no_offhand_control"
+        ]
       }
     ]
   },
@@ -5403,7 +5425,10 @@
       },
       {
         "claim": "Strike with both weapons",
-        "labels": []
+        "labels": [
+          "520566 behaviour_metric_delta oh_hit",
+          "520566 behaviour_metric_delta oh_2h_no_offhand_control"
+        ]
       }
     ]
   },
@@ -6274,7 +6299,8 @@
         "labels": [
           "503264 behaviour_metric_delta damage_base",
           "503264 behaviour_metric_delta damage_sp",
-          "503264 behaviour_metric_delta damage_ap"
+          "503264 behaviour_metric_delta damage_ap",
+          "503264 behaviour_metric_delta damage_sp_magic_aura"
         ]
       },
       {
@@ -6338,7 +6364,8 @@
     "labels": [
       "582532 behaviour_metric_delta damage_base",
       "582532 behaviour_metric_delta damage_sp",
-      "582532 behaviour_metric_delta damage_ap"
+      "582532 behaviour_metric_delta damage_ap",
+      "582532 behaviour_metric_delta damage_sp_nature_aura"
     ],
     "kind": "claim"
   },
