@@ -14296,7 +14296,7 @@
       },
       "rate": "critical",
       "expected_points": 50,
-      "trials": 160,
+      "trials": 416,
       "parts": 75,
       "streams": 8,
       "cast_power": 100,
@@ -14306,7 +14306,8 @@
         "reach_yd": 0,
         "source": "Precision Shot 572113 (Effect[0] EffectImplicitTargetA 6, no radius, no chain target; Effects 1 and 2 are auras on the struck enemy) is cast at the stream's own dummy by id; Opportunist 807493 changes the crit chance of its owner's Precision Shot against enemies above 80% health only (AscensionConditionalCombatData.h row 807493), and the streams are never grouped"
       },
-      "observe_source": "Opportunist 807493 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1 = +50 ($s1), EffectSpellClassMask word 1 8388608 (Precision Shot, SpellFamilyFlags[1]); the conditional combat rule of AscensionConditionalCombatData.h adds the crit chance against targets above 80% health. The dummy stays at full health (above 80%). Precision Shot is cast by id at the dummy 15 yd away (minimum range 8 yd), Advantage 804329 (its cast gate) set in both arms; the control arm lacks Opportunist, the treatment arm learns it for real and unlearns it at the arm end. The share of critical hits of the treatment arm must exceed the control arm's by 50 points inside the band of 2.5 points (the larger of 5% and 2 points). Earlier single-scenario pilots (lot-a2f prove-07): crit_rate +51.07 points (99% +43.10 to +58.65, 280 hits per arm), not final for lack of hits. Sizing: 75 parts x 160 trials per arm (12000), half-width of the difference about 1.2 points at 50%."
+      "observe_source": "Opportunist 807493 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, BasePoints 49 + 1 = +50 ($s1), EffectSpellClassMask word 1 8388608 (Precision Shot, SpellFamilyFlags[1]); the conditional combat rule of AscensionConditionalCombatData.h adds the crit chance against targets above 80% health. The dummy stays at full health (above 80%). Precision Shot is cast by id at the dummy 15 yd away (minimum range 8 yd), Advantage 804329 (its cast gate) set in both arms; the control arm lacks Opportunist, the treatment arm learns it for real and unlearns it at the arm end. The share of critical hits of the treatment arm must exceed the control arm's by 50 points inside the band of 2.5 points (the larger of 5% and 2 points). Earlier single-scenario pilots (lot-a2f prove-07): crit_rate +51.07 points (99% +43.10 to +58.65, 280 hits per arm), not final for lack of hits. Sizing: 75 parts x 416 trials per arm (31200, the one-scenario limit, min_trials so the prove pilot keeps it): the status6 run at 160 trials read a 99% half-width of 1.35 points, above the 1.25 power limit; 416 gives about 0.8.",
+      "min_trials": 416
     },
     {
       "spell": 800358,
@@ -15025,9 +15026,10 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 65,
       "parts": 3,
-      "expected_source": "Advantage Hidden BASE 801429 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 19 + 1 = +20% per stack ($801429s3), EffectSpellClassMask word 2 4194304 = the SpellFamilyFlags[2] of Incendiary Shot 524870 (StackAmount 5, Spell.dbc). The cast requires one stack, so the control carries 1 stack (+20%) and the treatment 5 stacks (+100%): a non-critical hit reads (1 + 5 x 0.2) / (1 + 0.2) = 1.6667. The armor, the dummy resist (823764 set in both arms) and the class aura 887009 cancel alike."
+      "expected_source": "Advantage Hidden BASE 801429 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 19 + 1 = +20% per stack ($801429s3), EffectSpellClassMask word 2 4194304 = the SpellFamilyFlags[2] of Incendiary Shot 524870 (StackAmount 5, Spell.dbc). The cast requires one stack, so the control carries 1 stack (+20%) and the treatment 5 stacks (+100%): a non-critical hit reads (1 + 5 x 0.2) / (1 + 0.2) = 1.6667. The armor, the dummy resist (823764 set in both arms) and the class aura 887009 cancel alike.",
+      "min_trials": 65
     },
     {
       "spell": 524870,
@@ -15345,8 +15347,8 @@
       },
       "rate": "critical",
       "expected_points": 50,
-      "trials": 50,
-      "parts": 25,
+      "trials": 628,
+      "parts": 50,
       "streams": 8,
       "cast_power": 100,
       "dummy_distance": 3,
@@ -15355,7 +15357,8 @@
         "reach_yd": 0,
         "source": "Flank 582530 is a single-target melee strike cast at the stream own dummy by id; Dirty Fighter 705044 only adds critical strike chance to its owner Flank, and the streams are never grouped"
       },
-      "observe_source": "Dirty Fighter 705044 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 49 + 1 = +50 ($s1) on Flank; the share of critical hits of the treatment arm (705044 learned for real, unlearned at the arm end) must exceed the control arm by 50 points inside the band of 2.5 points. Flank is cast by id with Elude 801345 (its form 30 stance) set in both arms."
+      "observe_source": "Dirty Fighter 705044 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 49 + 1 = +50 ($s1) on Flank; the share of critical hits of the treatment arm (705044 learned for real, unlearned at the arm end) must exceed the control arm by 50 points inside the band of 2.5 points. Flank is cast by id with Elude 801345 (its form 30 stance) set in both arms.",
+      "min_trials": 628
     },
     {
       "spell": 707744,
@@ -17113,9 +17116,10 @@
           ]
         ]
       },
-      "trials": 60,
-      "parts": 2,
-      "expected_source": "Sucker Punch 681235 Effect[0] SCHOOL_DAMAGE roll 591..648 (mean 619.5, $m1*$<scalingbp>, the effect_value 681235e0 label reads 714.8 against 713.6 with the AP term) plus the spell_bonus_data row ap_bonus 0.35 x attack power, int32 truncated (Unit.cpp:9885): at the reference attack power 291 the term reads 101, at 1291 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) 451. Non-critical hits of 681235 (Dirty Fighter 806978 learned and the counter aura 681787 set in both arms, as the punch_hit entry): (619.5 + 451) / (619.5 + 101) = 1.4857 (+48.57%); a reading without the AP term gives 1.0 and one with 0.35 of the ranged attack power (240 to 1240) the same 350. The armor and the class aura 887009 cancel in the ratio."
+      "trials": 166,
+      "parts": 5,
+      "expected_source": "Sucker Punch 681235 Effect[0] SCHOOL_DAMAGE roll 591..648 (mean 619.5, $m1*$<scalingbp>, the effect_value 681235e0 label reads 714.8 against 713.6 with the AP term) plus the spell_bonus_data row ap_bonus 0.35 x attack power, int32 truncated (Unit.cpp:9885): at the reference attack power 291 the term reads 101, at 1291 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) 451. Non-critical hits of 681235 (Dirty Fighter 806978 learned and the counter aura 681787 set in both arms, as the punch_hit entry): (619.5 + 451) / (619.5 + 101) = 1.4857 (+48.57%); a reading without the AP term gives 1.0 and one with 0.35 of the ranged attack power (240 to 1240) the same 350. The armor and the class aura 887009 cancel in the ratio.",
+      "min_trials": 166
     },
     {
       "spell": 547205,
@@ -17429,7 +17433,7 @@
       "swing_hand": 0,
       "refresh": true,
       "critical": false,
-      "trials": 60,
+      "trials": 158,
       "parts": 12,
       "control": {
         "auras": [
@@ -17451,7 +17455,8 @@
           ]
         ]
       },
-      "expected_source": "Footpad's Adaptation 523493 and Greater Footpad's Adaptation 523513 each give +285 armor (Effect[0] aura 22) and +12 to every primary attribute (Effect[1] aura 29) and share spell_group 2100002 (EXCLUSIVE_HIGHEST, rev_20260928_22_ranger_adaptation_exclusive.sql). At the reference stats attack power is level x 2 + Strength + Agility - 20 = 291, so +12 Strength and +12 Agility add 24 attack power and a plain main-hand dagger swing (28.46 to 45.46, 1600 ms) gains 24 / 14 x 1.6 = 2.74 of about 70, +3.9%. Plain main-hand white hits at the dummy with Greater Footpad's set (control) and with Footpad's set too (treatment): the clause says it does not stack, so the mean ratio is 1.0 (bonus 0 within the 2 point band); a stacked reading would be about +3.9%. The dummy's armor and the class aura 887009 cancel in the ratio."
+      "expected_source": "Footpad's Adaptation 523493 and Greater Footpad's Adaptation 523513 each give +285 armor (Effect[0] aura 22) and +12 to every primary attribute (Effect[1] aura 29) and share spell_group 2100002 (EXCLUSIVE_HIGHEST, rev_20260928_22_ranger_adaptation_exclusive.sql). At the reference stats attack power is level x 2 + Strength + Agility - 20 = 291, so +12 Strength and +12 Agility add 24 attack power and a plain main-hand dagger swing (28.46 to 45.46, 1600 ms) gains 24 / 14 x 1.6 = 2.74 of about 70, +3.9%. Plain main-hand white hits at the dummy with Greater Footpad's set (control) and with Footpad's set too (treatment): the clause says it does not stack, so the mean ratio is 1.0 (bonus 0 within the 2 point band); a stacked reading would be about +3.9%. The dummy's armor and the class aura 887009 cancel in the ratio.",
+      "min_trials": 158
     },
     {
       "spell": 520568,
