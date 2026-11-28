@@ -13,6 +13,8 @@ enum InnRest : uint32
     SPELL_WELL_RESTED = 997616
 };
 
+constexpr uint8 RestingMaxLevel = 60;
+
 class player_ascension_inn_rest : public PlayerScript
 {
 public:
@@ -20,7 +22,8 @@ public:
 
     void OnPlayerUpdate(Player* player, uint32) override
     {
-        bool resting = player->HasPlayerFlag(PLAYER_FLAGS_RESTING) && player->IsAlive();
+        bool resting = player->HasPlayerFlag(PLAYER_FLAGS_RESTING) && player->IsAlive() &&
+            player->GetLevel() < RestingMaxLevel;
         if (resting == player->HasAura(SPELL_RESTING))
             return;
 
