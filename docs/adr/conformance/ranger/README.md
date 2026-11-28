@@ -33,3 +33,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0024](0024-skydiver-lasts-for-woodland-stalker-rangers.md) | Skydiver lasts through Backstep's leap for Rangers who know Woodland Stalker | accepted |
 | [0025](0025-skydiver-is-consumed-by-the-next-skullpiercer.md) | Skydiver is consumed by the next Skullpiercer or Precision Shot | accepted |
 | [0026](0026-skullpiercer-at-full-advantage-and-skydiver-resets-backstep.md) | A Skullpiercer at full Advantage and 10 Skydiver stacks resets Backstep's cooldown | accepted |
+| [0027](0027-beatdown-polearm-chance-needs-a-polearm.md) | Beatdown's polearm chance helper needs a polearm | accepted |
