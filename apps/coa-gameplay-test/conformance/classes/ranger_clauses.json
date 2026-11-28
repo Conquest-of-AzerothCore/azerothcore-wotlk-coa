@@ -1419,9 +1419,18 @@
     "spell": 557325,
     "clause": "Teleport to an enemy, summon a decoy beneath them, and mark them for $d.",
     "labels": [
-      "557325 aura_duration_ms #0"
+      "557325 aura_duration_ms #0",
+      "557325 behaviour_metric_delta teleport",
+      "557325 behaviour_metric_delta decoy",
+      "557325 behaviour_metric_delta decoy_beneath",
+      "557325 behaviour_metric_delta mark_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s7a/prove-01",
+    "claim_index": 99,
+    "note": "ok/ok in both runs of s7a/prove-01 (counted pair, one build): teleport (dummy distance 10 -> 2.79688 yd, expected 2 +-1), decoy (owned 50171 0 -> 1), decoy_beneath (nearest living 50171 from the caster: -1 -> 2.79688 yd, expected 2.8 +-1, which rules out a decoy on the caster (0) and at the starting point (about 12.8); the caster-to-decoy distance equals the caster-to-dummy distance of the teleport entry, so the decoy stands on the target; the 0.8 yd above the 2 yd radius is the target's UNIT_FIELD_BOUNDINGRADIUS added for TARGET_DEST_TARGET_BACK, Spell.cpp:1798-1801), mark_lasts (557325 on the dummy present at about 7450 ms, gone at about 8450 ms). Closes M-r32 (mentor decision tool16, row 99)."
   },
   {
     "spell": 557325,
