@@ -19,6 +19,8 @@ these spells to Polearm, and no entry could choose another set.
   that entry with this set instead of its spell's (`for_entry(class_file, spell, weapon_set)`); a spell the scenario
   casts keeps the set when it fits, as before.
 - The contract ends with "The entry starts from the <set> weapon set (its weapon_set field), not its spell's set."
+  The entry's expiry scenario (`behaviour_expiry`), built from the same armed class file, ends with the same sentence
+  (mentor M-r14-1 Minor).
 - An unknown name, or a class file without `weapon_sets`, is refused when the scenario is generated.
 
 ## Consequences

@@ -284,6 +284,7 @@ class WeaponSetRelearnWriterTest(unittest.TestCase):
 
 class EntryWeaponSetTest(unittest.TestCase):
     DARK_PENANCE_AGILITY = 5
+    BLACK_KNIGHT_AURA = 10
 
     def setUp(self):
         self.witch_hunter = load_class_file(WITCH_HUNTER_CLASS_ID)
@@ -295,6 +296,14 @@ class EntryWeaponSetTest(unittest.TestCase):
             writer = ManifestWriter(self.witch_hunter, Path(folder))
             add_behaviour(writer, entry)
             return json.loads((Path(folder) / writer.entries[0]['file']).read_text(encoding='utf-8'))
+
+    def generated_all(self, entry):
+        from conformance import ManifestWriter, add_behaviour
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'scenarios').mkdir()
+            writer = ManifestWriter(self.witch_hunter, Path(folder))
+            add_behaviour(writer, entry)
+            return [json.loads((Path(folder) / item['file']).read_text(encoding='utf-8')) for item in writer.entries]
 
     def test_an_entry_weapon_set_replaces_the_spell_set(self):
         black_knight_spell = spec_spell(self.witch_hunter, BLACK_KNIGHT)
@@ -319,6 +328,18 @@ class EntryWeaponSetTest(unittest.TestCase):
         self.assertNotIn('weapon_set field', plain['contract'])
         self.assertTrue(chosen['contract'].endswith(f'The entry starts from the {INQUISITION} weapon set (its '
                                                     f'weapon_set field), not its spell\'s set.'))
+
+    def test_the_expiry_scenario_of_a_weapon_set_entry_says_so_too(self):
+        entry = self.witch_hunter['behaviours'][self.BLACK_KNIGHT_AURA]
+        self.assertEqual(entry['kind'], 'cast_applies_aura')
+        plain = self.generated_all(entry)
+        chosen = self.generated_all({**entry, 'weapon_set': INQUISITION})
+        self.assertEqual(len(chosen), 2)
+        self.assertNotIn('weapon_set field', plain[1]['contract'])
+        for scenario in chosen:
+            self.assertTrue(scenario['contract'].endswith(f'The entry starts from the {INQUISITION} weapon set (its '
+                                                          f'weapon_set field), not its spell\'s set.'))
+        self.assertEqual(equips(chosen[1]['steps']), [(SCIMITAR, 15), (SCIMITAR, 16)])
 
 
 class WeaponSetCheckTest(unittest.TestCase):

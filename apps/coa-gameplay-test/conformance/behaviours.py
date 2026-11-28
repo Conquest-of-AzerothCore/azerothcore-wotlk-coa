@@ -5719,11 +5719,14 @@ def mount_block_scenario(class_file: dict, spec: MountBlockSpec) -> tuple[dict, 
     return scenario, expectations
 
 
+SPELL_CAST_OK = 255
+
+
 def mount_block_spec(entry: dict) -> MountBlockSpec:
     blocked = entry.get('blocked_result', SPELL_FAILED_CASTER_AURASTATE)
-    if isinstance(blocked, bool) or not isinstance(blocked, int) or blocked <= 0:
-        raise ValueError(f'{entry["spell"]} mount_block blocked_result is a positive SpellCastResult code, '
-                         f'not {blocked!r}')
+    if isinstance(blocked, bool) or not isinstance(blocked, int) or blocked <= 0 or blocked == SPELL_CAST_OK:
+        raise ValueError(f'{entry["spell"]} mount_block blocked_result is a positive SpellCastResult code other than '
+                         f'SPELL_CAST_OK {SPELL_CAST_OK}, not {blocked!r}')
     return MountBlockSpec(entry['spell'], entry['name'], entry['quote'],
                           int(entry.get('mount_spell', GENERIC_GROUND_MOUNT_SPELL)), blocked)
 
@@ -7684,6 +7687,9 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
             spec.swing_hand is not None:
         raise ValueError(f'{spec.spell} crit_rate counts every landed hit of its own casts, with no forced crit, '
                          f'crit filter, other cast or swing')
+    if spec.target_auras:
+        raise ValueError(f'{spec.spell} crit_rate sets no target_auras; the observed spell\'s own TargetAuraState '
+                         f'fixture comes from the DBC')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'crit_rate', spec.quote, spec.expected)
     for name in HIT_RATIO_ARMS:
@@ -7700,6 +7706,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
     reads = {}
     arm_learned = tuple(dict.fromkeys((*spec.control.learn, *spec.treatment.learn)))
     knows = {}
+    held_state = []
     for name in HIT_RATIO_ARMS:
         arm = getattr(spec, name)
         marks = reads[name] = crit_rate_reads(spec, name)
@@ -7710,6 +7717,13 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                     measurement(marks[mark]['crits'], spec.caster, 'spell_damage_count', **fields, critical=True)]
 
         steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in arm.learn]
+        state_steps = required_target_health_steps(facts_of(records, observed[name]), spec.target)
+        if state_steps and state_steps != held_state:
+            if held_state:
+                raise ValueError(f'{spec.spell} crit_rate arms observe spells with different TargetAuraState '
+                                 f'fixtures; set_health_pct cannot raise the dummy\'s health between arms')
+            steps += state_steps
+            held_state = state_steps
         for spell in arm_learned:
             label = knows.setdefault(name, {})[str(spell)] = crit_rate_knows_label(spec, name, spell)
             steps.append(measurement(label, CASTER, 'knows_spell', spell=spell))
@@ -7748,6 +7762,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                     f'arm; {judged}'
                     + crit_rate_arm_contract(observed, waits, spec.observe_spell, refreshed)
                     + crit_rate_learn_contract(spec, distance)
+                    + crit_rate_target_state_contract(records, spec, observed)
                     + ''.join(arm_lead_contract(records, replace(spec, **{other: HitArm() for other in HIT_RATIO_ARMS
                                                                          if other != name}), (observed[name],))
                               for name in HIT_RATIO_ARMS),
@@ -7779,6 +7794,17 @@ def crit_rate_learn_contract(spec: HitRatioSpec, distance: float | None) -> str:
     if distance is not None:
         parts.append(f'the dummy stands {distance:g} yd from the caster')
     return '; ' + '; '.join(parts) if parts else ''
+
+
+def crit_rate_target_state_contract(records: Records, spec: HitRatioSpec, observed: dict[str, int]) -> str:
+    stated = next(((name, spell) for name, spell in observed.items() if facts_of(records, spell).target_aura_state),
+                  None)
+    if stated is None:
+        return ''
+    name, spell = stated
+    return (f'; the {spec.target} is brought to the fixture of {spell}\'s own TargetAuraState '
+            f'{facts_of(records, spell).target_aura_state} once, at the start of the {name} arm, and is not set again '
+            f'(set_health_pct cannot raise health)')
 
 
 def crit_rate_arm_contract(observed: dict[str, int], waits: dict[str, int], common: int,

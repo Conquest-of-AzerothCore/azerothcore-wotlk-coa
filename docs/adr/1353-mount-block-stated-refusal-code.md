@@ -18,7 +18,8 @@ also carries aura 77 MiscValue 21 yet reads 22, so the code cannot be derived fr
 
 - A `mount_block` entry may carry `blocked_result`, a positive SpellCastResult code (default 22). It replaces 22 in
   the `blocked` expectation and in the contract; the steps and the other readings are unchanged.
-- A value that is not a positive integer is refused when the scenario is generated.
+- A value that is not a positive integer, or is 255 (`SPELL_CAST_OK`, a server-internal value never sent as a
+  refusal, SharedDefines.h:1239), is refused when the scenario is generated (mentor M-r14-3, optional point).
 
 ## Consequences
 

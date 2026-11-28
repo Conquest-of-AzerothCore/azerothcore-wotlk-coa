@@ -9948,7 +9948,7 @@ class MountBlockScenarioTests(unittest.TestCase):
                          (self.scenario, self.expectations))
 
     def test_a_refusal_code_that_is_not_a_positive_integer_is_refused(self):
-        for blocked in (0, -1, True, '146', 146.0):
+        for blocked in (0, -1, True, '146', 146.0, 255):
             with self.subTest(blocked=blocked):
                 with self.assertRaisesRegex(ValueError, 'blocked_result is a positive SpellCastResult code'):
                     behaviour_scenario(CLASS_FILE, {**r1a_entry(self.BRAND, 'mount_block'), 'blocked_result': blocked})
@@ -13698,6 +13698,7 @@ from test_fixed_count_swing import FixedCountSwingTests  # noqa: E402,F401
 from test_cost_gate_relocate import CostGateRelocateBeforeAttemptTests  # noqa: E402,F401
 from test_cost_gate_aura_removal import CostGateCooldownOnEventTests  # noqa: E402,F401
 from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
+from test_crit_rate_target_state import CritRateTargetStateTests  # noqa: E402,F401
 from test_p5_link_labels import P5LinkLabelTests  # noqa: E402,F401
 from test_opt_in_fixture_fields import CastAppliesAuraDummyDistanceTests  # noqa: E402,F401
 from test_required_aura_kept_stacks import (HitRatioKeepsArmStacksTests,  # noqa: E402,F401

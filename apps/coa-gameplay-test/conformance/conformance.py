@@ -209,12 +209,17 @@ def add_passive(writer: ManifestWriter, spell: ClassSpell):
                expectations, scenario)
 
 
+def worn_weapon_set(scenario: dict | None, entry: dict) -> dict | None:
+    if scenario is None or 'weapon_set' not in entry:
+        return scenario
+    return {**scenario, 'contract': f'{scenario["contract"]} The entry starts from the {entry["weapon_set"]} weapon '
+                                    f'set (its weapon_set field), not its spell\'s set.'}
+
+
 def add_behaviour(writer: ManifestWriter, entry: dict):
     class_file = for_entry(writer.class_file, entry['spell'], entry.get('weapon_set'))
     scenario, expectations = behaviour_scenario(class_file, entry)
-    if 'weapon_set' in entry:
-        scenario = {**scenario, 'contract': f'{scenario["contract"]} The entry starts from the {entry["weapon_set"]} '
-                                            f'weapon set (its weapon_set field), not its spell\'s set.'}
+    scenario = worn_weapon_set(scenario, entry)
     key = scenario_key(class_file['name'], 'behaviour', entry['spell'], entry.get('kind', ''),
                         entry.get('variant', ''))
     parts = int(entry.get('parts', 1))
@@ -230,8 +235,8 @@ def add_behaviour(writer: ManifestWriter, entry: dict):
     expiry = behaviour_expiry(class_file, entry)
     if expiry:
         writer.add(scenario_key(class_file['name'], EXPIRY_KIND, entry['spell'], entry.get('kind', ''),
-                                entry.get('variant', '')), EXPIRY_KIND, None, entry['spell'], expiry[1], expiry[0],
-                   name=entry['name'])
+                                entry.get('variant', '')), EXPIRY_KIND, None, entry['spell'], expiry[1],
+                   worn_weapon_set(expiry[0], entry), name=entry['name'])
 
 
 def target_gate_entries(class_file: dict, spell_ids: list[int] | None) -> list[dict]:
