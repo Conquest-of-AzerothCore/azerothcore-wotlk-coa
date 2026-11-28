@@ -413,14 +413,14 @@ namespace CoACurses
         void const* victim = nullptr;
         uint32_t share = 0;
         uint32_t noted = 0;
+        double poolPerShown = 0.0;
     };
 
     inline bool PoolHitAttainable(uint32_t shown, uint32_t pool, double poolPerShown)
     {
         double const expected = double(shown) * poolPerShown;
-        double const whole = std::floor(expected);
-        double const reached = double(pool);
-        return reached == whole || (expected != whole && reached == whole + 1.0);
+        double const largestCarry = std::nextafter(1.0, 0.0);
+        return pool >= uint32_t(expected) && pool <= uint32_t(expected + largestCarry);
     }
 
     inline uint32_t ShownDamage(uint32_t noted, uint32_t finalPool, double poolPerShown, uint32_t shownHealth)

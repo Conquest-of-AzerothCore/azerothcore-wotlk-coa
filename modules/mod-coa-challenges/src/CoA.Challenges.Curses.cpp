@@ -410,14 +410,20 @@ namespace CoAChallenges
             return std::min(damage, health);
         }
 
-        uint32 ReflectedHit(Player const* attacker, Unit const* victim, uint32 noted, uint32 damage)
+        double PoolPerShown(Player const* attacker, Unit const* victim)
         {
             Creature const* creature = victim->ToCreature();
             uint32 const viewMaxHealth = creature ? LocalLevelScaling::ViewMaxHealthFor(attacker, creature) : 0;
             if (!viewMaxHealth)
+                return 0.0;
+            return double(std::max<uint32>(creature->GetMaxHealth(), 1)) / double(viewMaxHealth);
+        }
+
+        uint32 ReflectedHit(Player const* attacker, Unit const* victim, CoACurses::HitNote const& hit, uint32 damage)
+        {
+            if (hit.poolPerShown <= 0.0)
                 return DamageAfterDuelFloor(attacker, victim, damage);
-            double const poolPerShown = double(std::max<uint32>(creature->GetMaxHealth(), 1)) / double(viewMaxHealth);
-            return CoACurses::ShownDamage(noted, damage, poolPerShown,
+            return CoACurses::ShownDamage(hit.noted, damage, hit.poolPerShown,
                 LocalLevelScaling::ShownHealthFor(attacker, victim));
         }
 
@@ -599,6 +605,7 @@ namespace CoAChallenges
     void CursesOnDamageDealt(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType type)
     {
         uint32 share = 0;
+        double poolPerShown = 0.0;
         if (damage && attacker && victim && attacker != victim && attacker->IsPlayer()
             && (type == DIRECT_DAMAGE || type == SPELL_DIRECT_DAMAGE)
             && CursesStateCount.load(std::memory_order_relaxed) != 0)
@@ -607,8 +614,10 @@ namespace CoAChallenges
             for (auto const& [spell, pct] : REFLECTION_SHARES)
                 if (player->GetAura(spell, player->GetGUID()))
                     share = std::max(share, pct);
+            if (share)
+                poolPerShown = PoolPerShown(player, victim);
         }
-        t_hitNotes.Push({ attacker, victim, share, damage });
+        t_hitNotes.Push({ attacker, victim, share, damage, poolPerShown });
     }
 
     void CursesOnDamageApplied(Unit* attacker, Unit* victim, uint32 damage)
@@ -619,7 +628,7 @@ namespace CoAChallenges
         Player* player = attacker->ToPlayer();
         if (Player const* target = victim->ToPlayer(); target && target->GetCommandStatus(CHEAT_GOD))
             return;
-        uint32 const dealt = ReflectedHit(player, victim, hit.noted, damage);
+        uint32 const dealt = ReflectedHit(player, victim, hit, damage);
         int32 const amount = int32(uint64(dealt) * hit.share / 100);
         if (amount <= 0)
             return;

@@ -1,6 +1,12 @@
 #include "CoAChallengeCurses.h"
 
+#include <array>
+#include <cstdint>
 #include <gtest/gtest.h>
+#include <numeric>
+#include <random>
+#include <utility>
+#include <vector>
 
 using namespace CoACurses;
 
@@ -581,7 +587,7 @@ TEST(CoACurses, Reflection_ScaledCreatureUsesTheShownHit)
 
 TEST(CoACurses, Reflection_ScaledCreatureFallsBackToThePoolHit)
 {
-    EXPECT_EQ(ShownDamage(2, 2, 0.5, 1000), 4u);
+    EXPECT_EQ(ShownDamage(2, 2, 0.1, 1000), 20u);
     EXPECT_EQ(ShownDamage(100, 0, 0.5, 1000), 0u);
 }
 
@@ -600,4 +606,59 @@ TEST(CoACurses, Reflection_ScaledHitCancelledAfterAWholePointReflectsNothing)
 {
     EXPECT_EQ(ShownDamage(100, 0, 0.01, 10000), 0u);
     EXPECT_EQ(ShownDamage(100, 1, 0.01, 10000), 100u);
+}
+
+namespace
+{
+    struct DestinyWeaverConverter
+    {
+        double poolPerShown;
+        double remainder = 0.0;
+
+        uint32_t operator()(uint32_t damage)
+        {
+            double const total = double(damage) * poolPerShown + remainder;
+            uint32_t const whole = uint32_t(total);
+            remainder = total - whole;
+            return whole;
+        }
+    };
+}
+
+TEST(CoACurses, Reflection_ScaledHitCarriedPastAWholePointIsTheShownHit)
+{
+    DestinyWeaverConverter convert{ 400.0 / 4000.0 };
+    for (int hit = 0; hit < 10; ++hit)
+        convert(1);
+    uint32_t const pool = convert(10);
+    EXPECT_EQ(pool, 2u);
+    EXPECT_EQ(ShownDamage(10, pool, convert.poolPerShown, 4000), 10u);
+}
+
+TEST(CoACurses, Reflection_EveryConvertedScaledHitIsTheShownHit)
+{
+    std::mt19937 random(10788);
+    std::array<std::pair<uint32_t, uint32_t>, 6> const pools = { {
+        { 400, 4000 }, { 40, 2432 }, { 1, 3 }, { 2, 241 }, { 9999, 10000 }, { 123457, 9876543 } } };
+    for (auto const& [real, view] : pools)
+    {
+        uint32_t const wholePeriod = view / std::gcd(real, view);
+        std::uniform_int_distribution<uint32_t> damage(1, 3 * view / 2 + 1);
+        std::uniform_int_distribution<uint32_t> runLength(1, 40);
+        std::uniform_int_distribution<uint32_t> periods(1, 3);
+        for (int creature = 0; creature < 2000; ++creature)
+        {
+            DestinyWeaverConverter convert{ double(real) / double(view) };
+            std::vector<uint32_t> hits(runLength(random), 1);
+            hits.push_back(wholePeriod * periods(random));
+            hits.push_back(damage(random));
+            hits.push_back(wholePeriod * periods(random));
+            for (uint32_t const shown : hits)
+            {
+                uint32_t const pool = convert(shown);
+                ASSERT_EQ(ShownDamage(shown, pool, convert.poolPerShown, UINT32_MAX), shown)
+                    << real << "/" << view << " creature " << creature << " shown " << shown << " pool " << pool;
+            }
+        }
+    }
 }
