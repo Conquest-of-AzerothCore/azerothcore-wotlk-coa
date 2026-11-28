@@ -4025,15 +4025,26 @@
       "800685 behaviour_metric_delta skydiver_stacks",
       "800685 behaviour_metric_delta skydiver_stacks_early",
       "800685 behaviour_metric_delta skydiver_untalented",
-      "800685 behaviour_hit_ratio skydiver_damage"
+      "800685 behaviour_hit_ratio skydiver_damage",
+      "800685 behaviour_metric_delta skydiver_consumed",
+      "800685 behaviour_metric_delta skydiver_consumed_hit",
+      "800685 behaviour_metric_delta backstep_reset",
+      "800685 behaviour_metric_delta backstep_reset_hit",
+      "800685 behaviour_metric_delta backstep_reset_advantage",
+      "800685 behaviour_metric_delta backstep_reset_early",
+      "800685 behaviour_metric_delta backstep_reset_early_hit",
+      "800685 behaviour_metric_delta backstep_reset_early_advantage",
+      "800685 behaviour_metric_delta backstep_reset_adv4",
+      "800685 behaviour_metric_delta backstep_reset_adv4_hit",
+      "800685 behaviour_metric_delta backstep_reset_adv4_advantage"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "owner7/prove-01",
+    "source_prove": "owner8/prove-04",
     "claim_index": 316,
-    "note": "Ranger ADR 0024 (fix 1a956a243c): with Woodland Stalker 705034 a real Backstep builds Skydiver 800684 to 10 stacks at 1500 ms (10/10) and 5 at 400 ms (5/5, band 2-9); without 705034 0 stacks while Backstep 800685 is present (0/0); a real Backstep then Skullpiercer 501721 deals +99.05% / +99.83% against the same Skullpiercer without Backstep (stated +100%, band 5 points; no set_aura on Skydiver). No landing in the harness; airtime not modelled.",
-    "reason": "Partial: the stacking and damage halves are behaviour. The instant-cast part is vacuous on this data (Skullpiercer CastingTimeIndex 18 = -1000000 ms, CalcCastTime returns 0; spell_cast_time_ms 0 before and after Backstep, owner7 diag). \"Your next Skullpiercer\" consumption (N35) and the Backstep cooldown reset (N36) are reproduced as alerts and wait for the mentor (no change)."
+    "note": "Ranger ADRs 0024, 0025 (48cf9fe05f), 0026 (65438ea9f4); prove-04, 2 runs, both identical except damage. Stacks: a real Backstep with Woodland Stalker 705034 builds Skydiver 800684 to 10 at 1500 ms (10/10), 5 at 400 ms (5/5, band 2-9), 0 without 705034 (0/0). Damage: real Backstep then Skullpiercer 501721 +100.2% (99% CI +98.6 to +101.9) / +99.21% (+97.65 to +100.8), stated +100 +-5, one Backstep per trial (cooldown reset each trial). Consumption: 10 stacks at 1200 ms without Skullpiercer, 1 / 1 stack 175 ms after a Skullpiercer (band 0-1), the hit counted at that same moment (1/1; hit at 129-172 game ms, owner8 diag 20261128-001722). Reset: Backstep cooldown 18791 before, 0 / 0 after a Skullpiercer at 5 Advantage with 10 stacks; controls still running at about 5 stacks (19410 / 19410) and at 4 Advantage (18610 / 18610), each arm with its hit (1) and spent Advantage (0) read at the same moment. Advantage by set_aura (precondition fixture, G-21 point 6); Skydiver only from a real Backstep. No landing in the harness; airtime not modelled.",
+    "reason": "Status 2 under G-16: the stacks, damage, consumption and reset parts are behaviour proven; the instant part is conformant by mentor ruling M-r19-3: the stated end state already holds in the base data, and the modifier is inert (spell_cast_time_ms 501721 = 0 after a real Backstep, owner7 diag; CastingTimeIndex 18 = -1000000 ms; SpellInfo::CalcCastTime returns 0 for a negative total; Skydiver's -100% cast time is skipped by ApplySpellMod for an already instant spell). No text change."
   },
   {
     "spell": 801069,
