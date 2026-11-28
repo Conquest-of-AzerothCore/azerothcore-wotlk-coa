@@ -590,3 +590,14 @@ TEST(CoACurses, Reflection_ScaledHitRoundedToNothingStillCounts)
     EXPECT_EQ(ShownDamage(80, 0, 2.0 / 241.0, 2432), 80u);
     EXPECT_EQ(ShownDamage(0, 0, 2.0 / 241.0, 2432), 0u);
 }
+
+TEST(CoACurses, Reflection_ScaledHitEqualToItsPoolHitIsTheShownHit)
+{
+    EXPECT_EQ(ShownDamage(1, 1, 0.01, 10000), 1u);
+}
+
+TEST(CoACurses, Reflection_ScaledHitCancelledAfterAWholePointReflectsNothing)
+{
+    EXPECT_EQ(ShownDamage(100, 0, 0.01, 10000), 0u);
+    EXPECT_EQ(ShownDamage(100, 1, 0.01, 10000), 100u);
+}

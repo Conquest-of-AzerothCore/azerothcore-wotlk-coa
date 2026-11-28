@@ -415,14 +415,20 @@ namespace CoACurses
         uint32_t noted = 0;
     };
 
+    inline bool PoolHitAttainable(uint32_t shown, uint32_t pool, double poolPerShown)
+    {
+        double const expected = double(shown) * poolPerShown;
+        double const whole = std::floor(expected);
+        double const reached = double(pool);
+        return reached == whole || (expected != whole && reached == whole + 1.0);
+    }
+
     inline uint32_t ShownDamage(uint32_t noted, uint32_t finalPool, double poolPerShown, uint32_t shownHealth)
     {
         if (!noted || poolPerShown <= 0.0)
             return 0;
-        double const expectedPool = double(noted) * poolPerShown;
-        bool const notedIsShown = noted != finalPool
-            && expectedPool >= double(finalPool) - 1.0 && expectedPool <= double(finalPool) + 1.0;
-        uint64_t const shown = notedIsShown ? noted : uint64_t(std::llround(double(finalPool) / poolPerShown));
+        uint64_t const shown = PoolHitAttainable(noted, finalPool, poolPerShown)
+            ? noted : uint64_t(std::llround(double(finalPool) / poolPerShown));
         return uint32_t(std::min<uint64_t>(shown, shownHealth));
     }
 
