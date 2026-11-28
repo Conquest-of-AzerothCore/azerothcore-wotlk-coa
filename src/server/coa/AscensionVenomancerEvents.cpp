@@ -92,7 +92,8 @@ class aura_ascension_venomancer_event : public AuraScript
             case 705982: return damage && critical && Any(info,{803570,803199,803193});
             case 705993: return (damage || healing) && Chance(player,id);
             case 706001: return damage && Any(info,{803193,803199});
-            case 706016: return healing && critical;
+            case 706016: return event.GetHealInfo() && event.GetHealInfo()->GetHeal() && critical &&
+                !(event.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK);
             case 706018: return healing && !periodic && Chance(player,id);
             case 706030: return damage && periodic && Chance(player,id);
             case 706035: return (damage || healing) && critical && Chance(player,id,5000);
