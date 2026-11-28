@@ -14490,6 +14490,274 @@
       "trials": 160,
       "parts": 110,
       "expected_source": "Flank 582530 is a melee Physical hit; a critical hit deals double damage (stock crit multiplier; the class file states no other). The natural critical chance of the reference Ranger against the dummy reads 4.32% (spell_taken_crit_chance, prove-04 flank_crit_chance), so the mean hit is 1 + 0.0432 = 1.0432 times a plain hit in the control arm and 1 + 0.0432 + 0.50 = 1.5432 times with Dirty Fighter 705044 (Effect[0] +50 critical strike chance on Flank, SPELLMOD_CRITICAL_CHANCE): ratio 1.5432 / 1.0432 = 1.4793 (+47.9%). The weapon roll, armor and the class aura 887009 cancel alike in the ratio. A chance of +45 gives 1.4472 (+44.7%) and +55 gives 1.5139 (+51.4%): the band of the bonus is max(5%, 2 points) = 2.4 points. The 2.0 crit multiplier is an assumption of this entry, not measured by it. Elude 801345 (the form fixture Flank needs, Stances 536870912) is set before every cast of both arms."
+    },
+    {
+      "spell": 800358,
+      "name": "Hawkeye (the arrow hits for 75% Ranged Weapon Damage)",
+      "kind": "script_hit",
+      "variant": "arrow_hit",
+      "label_suffix": "arrow_hit",
+      "quote": "dealing ${$801192m1+$801192ppl1}% Ranged Weapon Damage.",
+      "hit_spell": 801192,
+      "weapon_only": true,
+      "normalized_percent": true,
+      "casts": [
+        [
+          801192,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "trials": 40,
+      "minimum_hits": 15,
+      "settle_ms": 1000,
+      "dummy_distance": 10,
+      "observe_source": "Hawkeye arrow 801192 (server DBC set): Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE (31), EffectBasePoints 74 + 1 = 75% ($801192m1); Effect[1] SPELL_EFFECT_NORMALIZED_WEAPON_DMG (121) with EffectRealPointsPerLevel 0.75 and no school damage effect: the shape of ADR 0990 normalized_percent (the weapon roll plus ranged attack power / 14 x the ranged normalized speed 2.8, times 75%). The arrow is cast directly at the dummy 10 yd away by id (the Hawkeye aura casts it every 3 s at an enemy marked by Hunting Shot, the period is proved by arrow_period); the control arm casts nothing and must count 0 hits."
+    },
+    {
+      "spell": 560341,
+      "kind": "flat_chance_rate",
+      "variant": "period_below_gate",
+      "label_suffix": "period_below_gate",
+      "name": "Rapid Strikes (once per sec: Auto Shot every 0.95 s, the gate predicts 20%)",
+      "quote": "Melee and ranged auto attacks now have a $h% chance to strike an additional time",
+      "chance_pct": 20,
+      "weapon_set": "Daggers",
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 15,
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 560342
+      },
+      "cycles": 210,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 2.7,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Auto Shot 75 is a single-target ranged shot at the stream's own dummy; the proc spells are casts on the caster itself (Beatdown 801437, Rapid Strike 560342 on the shot's target) and no chain, radius or owned creature is involved."
+      },
+      "observe_source": "Rapid Strikes 560341 ProcChance 25 (spell_proc row rev_20261127_06: ProcFlags 68, SpellPhaseMask 2, Chance 0, Cooldown 1000; aura_ascension_ranger_rapid_strikes, AscensionRangerTalents.cpp:437-480). Auto Shot 75 hits are the trials (2400 ms apart, over the 1000 ms cooldown, so every shot is eligible); the event is the cast of Rapid Strike 560342. Control: talent unlearned for four cycles per stream and part, no 560342 cast may appear. Below the gate a proc blocks the next shot 949 ms later, so the rate is 25 / (1 + 0.25) = 20% (pr1 report, claim 108 design 2); the twin period_above_gate (1048 ms, 25%) completes the bracket.",
+      "attempt_auras": [
+        {
+          "spell": 94757,
+          "stacks": 1,
+          "source": "Hasty 94757 Effect[1] aura 140 SPELL_AURA_MOD_RANGED_HASTE (infinite duration) with its amount set to 153 by harness set_aura before every Auto Shot cast: the bow 3027 (2400 ms) then shoots every 2400 / 2.53 = 949 ms, below the 1000 ms Rapid Strikes cooldown (a precondition fixture, the subject is the proc gate)",
+          "effect": 1,
+          "amount": 153
+        }
+      ],
+      "attack_time": {
+        "hand": 2,
+        "expected_ms": 949,
+        "tolerance_ms": 15
+      }
+    },
+    {
+      "spell": 560341,
+      "kind": "flat_chance_rate",
+      "variant": "period_above_gate",
+      "label_suffix": "period_above_gate",
+      "name": "Rapid Strikes (once per sec: Auto Shot every 1.05 s, the gate does not bite, 25%)",
+      "quote": "Melee and ranged auto attacks now have a $h% chance to strike an additional time",
+      "chance_pct": 25,
+      "weapon_set": "Daggers",
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 15,
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 560342
+      },
+      "cycles": 560,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Auto Shot 75 is a single-target ranged shot at the stream's own dummy; the proc spells are casts on the caster itself (Beatdown 801437, Rapid Strike 560342 on the shot's target) and no chain, radius or owned creature is involved."
+      },
+      "observe_source": "Rapid Strikes 560341 ProcChance 25 (spell_proc row rev_20261127_06: ProcFlags 68, SpellPhaseMask 2, Chance 0, Cooldown 1000; aura_ascension_ranger_rapid_strikes, AscensionRangerTalents.cpp:437-480). Auto Shot 75 hits are the trials (2400 ms apart, over the 1000 ms cooldown, so every shot is eligible); the event is the cast of Rapid Strike 560342. Control: talent unlearned for four cycles per stream and part, no 560342 cast may appear. Above the gate (shots 1048 ms apart, over the 1000 ms cooldown) a proc does not block the next shot, so the rate is the stated 25%: twin of period_below_gate (949 ms, 20%) that brackets the once-per-second rule (claim 108, ADR 1358).",
+      "attempt_auras": [
+        {
+          "spell": 94757,
+          "stacks": 1,
+          "source": "Hasty 94757 Effect[1] aura 140 SPELL_AURA_MOD_RANGED_HASTE (infinite duration) with its amount set to 129 by harness set_aura before every Auto Shot cast: the bow 3027 (2400 ms) then shoots every 2400 / 2.29 = 1048 ms, above the 1000 ms Rapid Strikes cooldown (a precondition fixture, the subject is the proc gate)",
+          "effect": 1,
+          "amount": 129
+        }
+      ],
+      "attack_time": {
+        "hand": 2,
+        "expected_ms": 1048,
+        "tolerance_ms": 15
+      }
+    },
+    {
+      "spell": 582530,
+      "name": "Flank (damage, +1000 attack power, Daggers set)",
+      "kind": "hit_ratio",
+      "effect": 1,
+      "variant": "rap_daggers",
+      "label_suffix": "rap_daggers",
+      "quote": "Flank an enemy from behind, taking them by surprise and dealing $s2% Weapon Damage",
+      "expected": 1.5194,
+      "observe_spell": 582530,
+      "learn": [
+        582530
+      ],
+      "weapon_set": "Daggers",
+      "cast_power": 100,
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 60,
+      "parts": 8,
+      "control": {
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            801345,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Flank 582530 Effect[0] 121 NORMALIZED_WEAPON_DMG flat (BasePoints 134, die 54: mean 161.5) and Effect[1] 31 WEAPON_PERCENT_DAMAGE 150% (300% with a dagger, the Flank script); the percent multiplies the whole sum (Skewer rap entry). Dagger 2534 mean 36.96 plus attack power 291 / 14 x 1.7 = 35.34 plus 161.5 = 233.8; with +1000 attack power (aura 10031, treatment only) + 121.43: ratio 1.5194. The factor (2 or 1) cancels in the ratio: this entry cannot see the dagger doubling. Tool13 focused run of mean_ratio (ADR 1359, diagnostic: Flank is held for owner question Q-r2-1): the control arm (no +1000 attack power) per-hit mean over the rap_polearm control arm; pr1 model (mean weapon + 291 / 14 x normalized speed + 161.5) x factor: dagger 233.8 x 2 = 467.6 against polearm 322.8 x 1, ratio 1.4486 with the doubling (0.7243 without).",
+      "mean_ratio": {
+        "of": "582530 behaviour_hit_ratio rap_polearm",
+        "arm": "control",
+        "expected": 1.4486
+      }
+    },
+    {
+      "spell": 582530,
+      "name": "Flank (damage, +1000 attack power, Polearm set)",
+      "kind": "hit_ratio",
+      "effect": 1,
+      "variant": "rap_polearm",
+      "label_suffix": "rap_polearm",
+      "quote": "Flank an enemy from behind, taking them by surprise and dealing $s2% Weapon Damage",
+      "expected": 1.7301,
+      "observe_spell": 582530,
+      "learn": [
+        582530
+      ],
+      "weapon_set": "Polearm",
+      "cast_power": 100,
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 60,
+      "parts": 8,
+      "control": {
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            801345,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Same structure on the Polearm set: polearm 15811 mean 92.72 plus 291 / 14 x 3.3 = 68.59 plus 161.5 = 322.8; with +1000 attack power + 235.71: ratio 1.7301. The factor cancels in the ratio."
+    },
+    {
+      "spell": 532261,
+      "name": "Guidance (+1% Physical damage with one Dragonhawk)",
+      "kind": "hit_ratio",
+      "variant": "one_dragonhawk_damage",
+      "label_suffix": "one_dragonhawk_damage",
+      "quote": "Increases your Physical and Nature damage dealt by $632512s1% for each War Falcon or Dragonhawk you have active.",
+      "effect": 0,
+      "expected": 1.01,
+      "observe_spell": 572732,
+      "learn": [
+        573056
+      ],
+      "cast_wait_ms": 11000,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "casts": [
+          {
+            "spell": 800086,
+            "target": "caster"
+          }
+        ]
+      },
+      "treatment": {
+        "casts": [
+          {
+            "spell": 800086,
+            "target": "caster"
+          }
+        ],
+        "learn": [
+          532261
+        ]
+      },
+      "critical": false,
+      "trials": 18,
+      "parts": 12,
+      "expected_source": "Guidance 532261 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 9 (Physical and Nature), whose amount aura_ascension_ranger_guidance sets to the number of the owner's live War Falcons and Dragonhawks (AscensionRangerTalents.cpp, amount read by the one_dragonhawk entry): one Dragonhawk, +1% ($632512s1). Dragonhawk Tamer 573056 makes Horn of War 800086 summon one Dragonhawk 52393 (15000 ms). Every trial of both arms casts a real Horn of War at the caster (the cooldown is reset first) and then one non-critical Quick Shot 572732 at the dummy 10 yd away; 11000 ms are waited after each Quick Shot (tool13 focused run: the previous Dragonhawk is gone about 0.95 s before the next Quick Shot) and exactly one is active at every Quick Shot. The control arm has no Guidance, the treatment arm learns it for real and unlearns it at the arm end. The mean non-critical Quick Shot hit must be 1% larger (band 2 points, half-width at most 1 point), pooled over 12 parts of 18 trials (216 trials per arm; the pilot sizes the parts it needs). The first design (warmup Horn, 9 Quick Shots per arm, prove-07/08/09) read +0.04%, -0.06% and +0.20% over 990 to 6600 trials per arm while a spell_damage_done probe read x1.01 after the Horn: not accepted as a measurement. treatment_amounts (ADR 1357) reads Guidance 532261 effect 0 = 1 before every treatment Quick Shot; the verdict is unmeasured if any read differs.",
+      "treatment_amounts": [
+        [
+          532261,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 804939,
+      "name": "Excessive But Necessary (Elude cooldown -4 sec)",
+      "kind": "cost_gate",
+      "variant": "elude",
+      "label_suffix": "elude",
+      "quote": "Reduces the cooldown of Elude and Knockout by $/1000;s1 sec.",
+      "gated_spell": 801345,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "margin_ms": 400,
+      "target": "caster",
+      "observe_source": "$/1000;s1 = 4 (804939 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 11 SPELLMOD_COOLDOWN, EffectBasePoints[0] -4001 + 1 = -4000 ms, EffectSpellClassMask[0] 32, EffectSpellClassMask[1] 8). Elude 801345 (SpellFamilyFlags[1] 8, RecoveryTime 10000, CategoryRecoveryTime 10000) goes from 10000 ms to 6000 ms; Knockout 801435 (SpellFamilyFlags[0] 32, RecoveryTime 18000) has its own entry: 2 of 2 spells named in the clause are tested."
     }
   ],
   "player_observations": [],
