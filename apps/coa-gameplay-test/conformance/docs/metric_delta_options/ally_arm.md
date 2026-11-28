@@ -19,11 +19,10 @@
   voids the trial.
 - `reach_source`: text, required on the option when the main reading's `measure_actor` or `fields.target`, or the
   trigger's cast `target`, is `ally5` to `ally16` (or when `sum_all_players: true` with `allies >= 5`), and refused
-  otherwise. It cites the code or data line that
-  makes the spell reach raid subgroups 2..4 (for example a script filter by `IsInRaidWith`, or a DBC implicit target checked
-  by `TARGET_CHECK_ALLY`), never a run's reading. The contract states it. On each use, the reviewer opens the cited
-  lines and checks that the spell's whole target selection (DBC implicit targets and every script filter) reaches the
-  raid, not only the party (mentor D-56).
+  otherwise. It cites the code or data line that makes the spell reach raid subgroups 2..4 (for example a script filter
+  by `IsInRaidWith`, or a DBC implicit target checked by `TARGET_CHECK_ALLY`), never a run's reading. The contract
+  states it. On each use, the reviewer opens the cited lines and checks that the spell's whole target selection (DBC
+  implicit targets and every script filter) reaches the raid, not only the party (mentor D-56).
 - `sum_all_players` (ADR 1331, provisional): `true`, needing at least one ally and `measure_actor: "caster"`. Reads the
   main judged metric on `caster` and every grouped ally (`ally..allyN`) at each moment and judges their total sum
   (enforcing `reach_source` when `allies >= 5`). Useful for raid-wide target-cap proofs (for example `12` of `14`
@@ -31,9 +30,10 @@
 - `ally_swings` (ADR 1331, provisional): `{"ms": 100..30000, "delay_ms"?: >=0, "source": text}` (needing `allies >= 1`
   and `dummy` in the scenario). Has `ally` execute `attack` -> `wait(ms)` -> `stop_attack` against `dummy` in both
   phases (after the trigger in treatment), proving pacify / unable-to-attack clauses when `ally` and `dummy` remain in
-  the same phase (`CoAGameplayTest.cpp` `action == "attack"` requires `IsValidAttackTarget`). For phase-shifting auras
-  like Dreamslip `805867` (`SPELL_AURA_PHASE` 2), prove unable-to-attack via `can_attack` (`1 -> 0`) on `ally`
-  targeting `dummy`.
+  the same phase (`CoAGameplayTest.cpp` `action == "attack"` requires `IsValidAttackTarget`). Control-phase
+  `melee_attack_count` `start`/`end` witnesses void the trial as `unmeasured` if fewer than `1` swing lands in control.
+  For phase-shifting auras like Dreamslip `805867` (`SPELL_AURA_PHASE` 2), prove unable-to-attack via `can_attack`
+  (`1 -> 0`) on `ally` targeting `dummy`.
 - `ally_refusable_casts` (ADR 1331, provisional): `{"spells": [...], "power": >=0, "delay_ms": >=0, "settle_ms"?: >=0,
   "target"?: "ally"|"caster"|"dummy", "power_type"?: 0..6, "source": text}` (needing `allies >= 1`). `ally` learns each
   spell and attempts to cast it in both phases (without asserting success on the treatment cast); control-phase

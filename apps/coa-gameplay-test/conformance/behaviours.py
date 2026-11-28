@@ -1787,7 +1787,7 @@ def with_game_time(steps: list[dict], spec: MetricDeltaSpec, after_label: str, e
         raise ValueError(f'{spec.spell} game_time needs exactly one after reading')
     if spec.attack_swings:
         trigger = [index for index, step in enumerate(steps[:reads[0]])
-                   if step.get('actor') == CASTER and step['action'] == 'attack']
+                   if step.get('actor') == CASTER and step['action'] == 'attack' and not step.get('pet')]
         if not trigger:
             raise ValueError(f'{spec.spell} game_time finds no attack trigger before its after reading')
     else:
@@ -6170,6 +6170,8 @@ AGGRO_REDIRECT_ROOT = 42716
 AGGRO_REDIRECT_DUMMY_GEOMETRY = ('combat_reach', 'position_z')
 AGGRO_REDIRECT_CASTER_GEOMETRY = ('combat_reach', 'position_z', 'run_speed_rate')
 AGGRO_REDIRECT_PLACEMENT_YD = 0.25
+AGGRO_REDIRECT_MIN_TAUNT_DURATION_MS = 2000
+AGGRO_REDIRECT_STEP_BUDGET_MS = 5
 
 
 def aggro_redirect_label(spell: int, index: int, moment: str, suffix: str = '') -> str:
@@ -6206,9 +6208,9 @@ def aggro_redirect_scenario(class_file: dict, spec: AggroRedirectSpec) -> tuple[
     if spec.duration_ms is not None:
         if spec.taunt_aura is None:
             raise ValueError(f'{spec.spell} aggro_redirect duration_ms requires taunt_aura')
-        if type(spec.duration_ms) is not int or spec.duration_ms < 1000:
-            raise ValueError(f'{spec.spell} aggro_redirect duration_ms must be an int >= 1000, '
-                             f'not {spec.duration_ms!r}')
+        if type(spec.duration_ms) is not int or spec.duration_ms < AGGRO_REDIRECT_MIN_TAUNT_DURATION_MS:
+            raise ValueError(f'{spec.spell} aggro_redirect duration_ms must be an int >= '
+                             f'{AGGRO_REDIRECT_MIN_TAUNT_DURATION_MS}, not {spec.duration_ms!r}')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'aggro_redirect', spec.quote, 1)
     facts = facts_of(records, spec.spell)
@@ -6220,10 +6222,16 @@ def aggro_redirect_scenario(class_file: dict, spec: AggroRedirectSpec) -> tuple[
         else:
             didx = int(records.field('Spell', spec.taunt_aura, 'DurationIndex') or 0)
             duration_ms = int(records.field('SpellDuration', didx, 'Duration') or 0) if didx else 0
-        if duration_ms < 1000:
+        if duration_ms < AGGRO_REDIRECT_MIN_TAUNT_DURATION_MS:
             raise ValueError(f'{spec.spell} aggro_redirect taunt_aura {spec.taunt_aura} resolved '
-                             f'duration {duration_ms} ms; must be >= 1000 ms')
-        margin_ms = min(max(80, int(duration_ms * 0.06)), (duration_ms - 1) // 10)
+                             f'duration {duration_ms} ms; must be >= {AGGRO_REDIRECT_MIN_TAUNT_DURATION_MS} ms')
+        margin_ms = max(80, int(duration_ms * 0.04))
+        probe_steps = 4 + (4 if spec.max_redirected is not None else 3) * len(spec.targets)
+        overhead_ms = probe_steps * AGGRO_REDIRECT_STEP_BUDGET_MS
+        if margin_ms + overhead_ms >= duration_ms // 10:
+            raise ValueError(f'{spec.spell} aggro_redirect duration_ms ({duration_ms}) leaves too little headroom '
+                             f'inside ±10% for margin ({margin_ms} ms) and {probe_steps} probe steps '
+                             f'(budget {overhead_ms} ms)')
         if duration_ms - margin_ms <= CAST_GATE_WAIT_MS:
             raise ValueError(f'{spec.spell} aggro_redirect duration_ms ({duration_ms}) minus margin ({margin_ms}) '
                              f'must exceed post-cast wait ({CAST_GATE_WAIT_MS} ms)')
@@ -6265,6 +6273,9 @@ def aggro_redirect_scenario(class_file: dict, spec: AggroRedirectSpec) -> tuple[
     cast_time_steps = ([measurement(aggro_redirect_time_label(spec.spell, 'cast', spec.label_suffix),
                                     CASTER, 'game_time_ms')]
                        if spec.taunt_aura is not None else [])
+    cast_after_time_steps = ([measurement(aggro_redirect_time_label(spec.spell, 'cast_after', spec.label_suffix),
+                                          CASTER, 'game_time_ms')]
+                             if spec.taunt_aura is not None else [])
     steps = (base_steps(class_file)
             + group_steps
             + [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell}]
@@ -6274,7 +6285,9 @@ def aggro_redirect_scenario(class_file: dict, spec: AggroRedirectSpec) -> tuple[
             + required_aura_steps(facts)
             + distance_reads
             + cast_time_steps
-            + [cast_step, {'action': 'wait', 'ms': facts.cast_time_ms + CAST_GATE_WAIT_MS}])
+            + [cast_step]
+            + cast_after_time_steps
+            + [{'action': 'wait', 'ms': facts.cast_time_ms + CAST_GATE_WAIT_MS}])
     for index in range(len(spec.targets)):
         steps.append(measurement(aggro_redirect_label(spec.spell, index, 'after', spec.label_suffix),
                                  dummy_id(index), 'victim', target=CASTER))
@@ -6291,11 +6304,11 @@ def aggro_redirect_scenario(class_file: dict, spec: AggroRedirectSpec) -> tuple[
             steps.append(measurement(aggro_redirect_label(spec.spell, index, 'before_expiry_aura', spec.label_suffix),
                                      dummy_id(index), 'aura', spell=spec.taunt_aura))
         steps.append({'action': 'wait', 'label': 'after taunt expiry', 'ms': 2 * margin_ms})
-        steps.append(measurement(aggro_redirect_time_label(spec.spell, 'after_expiry', spec.label_suffix),
-                                 CASTER, 'game_time_ms'))
         for index in range(len(spec.targets)):
             steps.append(measurement(aggro_redirect_label(spec.spell, index, 'after_expiry_aura', spec.label_suffix),
                                      dummy_id(index), 'aura', spell=spec.taunt_aura))
+        steps.append(measurement(aggro_redirect_time_label(spec.spell, 'after_expiry', spec.label_suffix),
+                                 CASTER, 'game_time_ms'))
     cast_target_text = (f'at grouped {ALLY}' if spec.target == ALLY else
                         'at self' if spec.self_cast else f'at {dummy_id(0)}')
     scenario = {
@@ -6360,6 +6373,7 @@ def aggro_redirect_scenario(class_file: dict, spec: AggroRedirectSpec) -> tuple[
             cap_model['taunt_duration'] = {
                 'aura': spec.taunt_aura, 'duration_ms': duration_ms, 'cast_time_ms': facts.cast_time_ms,
                 'cast_time_label': aggro_redirect_time_label(spec.spell, 'cast', spec.label_suffix),
+                'cast_after_time_label': aggro_redirect_time_label(spec.spell, 'cast_after', spec.label_suffix),
                 'before_time_label': aggro_redirect_time_label(spec.spell, 'before_expiry', spec.label_suffix),
                 'after_time_label': aggro_redirect_time_label(spec.spell, 'after_expiry', spec.label_suffix),
                 'before_aura_labels': [aggro_redirect_label(spec.spell, index, 'before_expiry_aura', spec.label_suffix)
@@ -6379,6 +6393,7 @@ def aggro_redirect_scenario(class_file: dict, spec: AggroRedirectSpec) -> tuple[
             taunt = ({'taunt_duration': {
                 'aura': spec.taunt_aura, 'duration_ms': duration_ms, 'cast_time_ms': facts.cast_time_ms,
                 'cast_time_label': aggro_redirect_time_label(spec.spell, 'cast', spec.label_suffix),
+                'cast_after_time_label': aggro_redirect_time_label(spec.spell, 'cast_after', spec.label_suffix),
                 'before_time_label': aggro_redirect_time_label(spec.spell, 'before_expiry', spec.label_suffix),
                 'after_time_label': aggro_redirect_time_label(spec.spell, 'after_expiry', spec.label_suffix),
                 'before_aura_label': aggro_redirect_label(spec.spell, index, 'before_expiry_aura', spec.label_suffix),

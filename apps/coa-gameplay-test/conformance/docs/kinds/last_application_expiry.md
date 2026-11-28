@@ -138,5 +138,5 @@ caster; `yshaarj_duration`: Presence of Y'Shaarj `803035` `805180` `12000 -> 150
   control and treatment arms and verifies `aura(gate_spell) == 1` before the treatment swings (missing buff returns
   `unmeasured`).
 
-Primalist: Bash `680964` (`stun_expiry`: melee proc stun `681377`, `1000 ms`, `attack_swings: 1`, `cast_self_buff: true`,
-`forced_roll: 680964`).
+Primalist: Bash `680964` (`stun_expiry`: melee proc stun `681377`, `1000 ms`, `attack_swings: 1`,
+`cast_self_buff: true`, `forced_roll: 680964`).

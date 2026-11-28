@@ -1074,18 +1074,24 @@ class EvidenceTablesTest(unittest.TestCase):
         self.assertEqual(METRIC_EVIDENCE['forced_forward'], STATE)
         words = STATE_PROMISES['forced_forward']
         for text in ('For 4 sec, you roll forward at 100% increased movement speed',
-                     'forces you forward across the ground', 'target moves forward'):
+                     'forces you forward across the ground', 'forced to move forward',
+                     'forcing the target forward', 'target moves forward'):
             with self.subTest(text=text):
                 self.assertRegex(text, rf'(?i)\b(?:{words})\b')
-        for text in ('Increases movement speed by 50%.', 'Leaps to a target location.', 'Deals 200 Physical damage.'):
+        for text in ('Increases movement speed by 50%.', 'Leaps to a target location.', 'Deals 200 Physical damage.',
+                     'Unleashes a force of nature that charges forward.',
+                     'Forces the target to attack you while you leap forward.'):
             with self.subTest(text=text):
                 self.assertNotRegex(text, rf'(?i)\b(?:{words})\b')
         ok = Verdict('500692 behaviour_metric_delta roll', 'ok', 1.0, 1.0, 1.0, 1.0, '', 's', 500692, 500692,
                      BEHAVIOUR_METRIC_DELTA, build=BUILD, detail={'metric': 'forced_forward', 'contrast': 'learned'})
-        self.assertEqual(evidence_of([claim('you roll forward at 100% increased movement speed', ok.label,
-                                            spell=500692)], [ok])[0], [BEHAVIOUR])
-        self.assertEqual(evidence_of([claim('Increases movement speed by 100%.', ok.label, spell=500692)], [ok])[0],
-                         [DATA])
+        for text in ('you roll forward at 100% increased movement speed', 'forces you forward'):
+            with self.subTest(positive=text):
+                self.assertEqual(evidence_of([claim(text, ok.label, spell=500692)], [ok])[0], [BEHAVIOUR])
+        for text in ('Increases movement speed by 100%.', 'Unleashes a force of nature that charges forward.',
+                     'Forces the target to attack you while you leap forward.'):
+            with self.subTest(negative=text):
+                self.assertEqual(evidence_of([claim(text, ok.label, spell=500692)], [ok])[0], [DATA])
 
     def test_every_state_metric_names_its_promise(self):
         states = {metric for metric, kind in METRIC_EVIDENCE.items() if kind == STATE}

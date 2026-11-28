@@ -73,17 +73,47 @@ class WeaponSetOptionTests(unittest.TestCase):
         self.assertNotIn('Per-entry weapon_set override', scenario['contract'])
 
     def test_add_behaviour_overrides_spell_weapon_sets_without_bleeding_skills(self):
+        import json
         out = Path(tempfile.mkdtemp(prefix='conformance-weapon-set-'))
         try:
             (out / 'scenarios').mkdir()
             writer = ManifestWriter(PRIMALIST_FIXTURE, out)
             add_behaviour(writer, ENTRY)
             self.assertEqual(len(writer.entries), 1)
-            scenario_file = out / writer.entries[0]['file']
-            import json
-            scenario = json.loads(scenario_file.read_text(encoding='utf-8'))
+            scenario = json.loads((out / writer.entries[0]['file']).read_text(encoding='utf-8'))
             equips = [(step['item'], step['slot']) for step in scenario['steps'] if step['action'] == 'equip']
             self.assertEqual(equips, [(2028, 15), (2028, 16)])
+        finally:
+            shutil.rmtree(out)
+
+    def test_add_behaviour_handles_effectiveness_delta_and_explicit_none_weapon_set(self):
+        import json
+        out = Path(tempfile.mkdtemp(prefix='conformance-weapon-set-eff-'))
+        try:
+            (out / 'scenarios').mkdir()
+            eff_entry = {
+                'spell': WILDCLAW, 'name': 'Wildclaw (effectiveness weapon_set)', 'kind': 'effectiveness_delta',
+                'variant': 'eff_ws', 'label_suffix': 'eff_ws', 'quote': 'Strike with both weapons',
+                'trigger_spell': WILDCLAW, 'gate_spell': 680395, 'target': 'dummy', 'measure_actor': 'caster',
+                'cast_power': 1000, 'metric': 'attack_time_ms', 'fields': {'hand': 0},
+                'before_expected': 2400, 'expected': 2000, 'wait_ms': 200, 'weapon_set': 'Mountain King',
+            }
+            writer = ManifestWriter(PRIMALIST_FIXTURE, out)
+            add_behaviour(writer, eff_entry)
+            scenario = json.loads((out / writer.entries[0]['file']).read_text(encoding='utf-8'))
+            equips = [(step['item'], step['slot']) for step in scenario['steps'] if step['action'] == 'equip']
+            skills = [step['skill'] for step in scenario['steps'] if step['action'] == 'set_skill']
+            self.assertEqual(equips, [(2028, 15), (2028, 16)])
+            self.assertIn(54, skills)
+            self.assertEqual(writer.entries[0]['expectations'][0]['model']['weapon_set'], 'Mountain King')
+            fixture_dw = {**PRIMALIST_FIXTURE, 'spell_weapon_sets': {str(WILDCLAW): 'Mountain King'}}
+            none_writer = ManifestWriter(fixture_dw, out)
+            add_behaviour(none_writer, {**ENTRY, 'variant': 'none_ws', 'weapon_set': None})
+            none_scenario = json.loads((out / none_writer.entries[0]['file']).read_text(encoding='utf-8'))
+            none_equips = [(step['item'], step['slot']) for step in none_scenario['steps']
+                           if step['action'] == 'equip']
+            self.assertEqual(none_equips, [(2028, 15), (2028, 16)])
+            self.assertNotIn('weapon_set', none_writer.entries[0]['expectations'][0]['model'])
         finally:
             shutil.rmtree(out)
 

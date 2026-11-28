@@ -997,16 +997,38 @@ class RaidCapAndAllyActionTests(unittest.TestCase):
     def test_ally_swings_runs_attack_in_both_phases_and_validates(self):
         entry = steed_entry(
             target='dummy', measure_actor='ally', metric='melee_attack_count', fields={},
-            before_expected=1, expected=0, tolerance=0, wait_ms=200,
+            before_expected=1, expected=1, expected_gain=0, tolerance=0, wait_ms=200,
             ally_arm={'allies': 1, 'ally_swings': {'ms': 2500, 'delay_ms': 100, 'source': 'pacify swing check'}},
         )
         scenario, [expectation] = behaviour_scenario(templar(), entry)
         run.validate(scenario)
-        attacks = [step for step in scenario['steps'] if step['action'] == 'attack' and step['actor'] == 'ally']
-        stops = [step for step in scenario['steps'] if step['action'] == 'stop_attack' and step['actor'] == 'ally']
+        steps = scenario['steps']
+        attacks = [i for i, step in enumerate(steps) if step['action'] == 'attack' and step['actor'] == 'ally']
+        stops = [i for i, step in enumerate(steps) if step['action'] == 'stop_attack' and step['actor'] == 'ally']
         self.assertEqual((len(attacks), len(stops)), (2, 2))
-        self.assertEqual(attacks[0]['target'], 'dummy')
+        self.assertEqual(steps[attacks[0]]['target'], 'dummy')
+        start_label, end_label = expectation.model['ally_arm']['swing_witness']
+        start_idx = next(i for i, step in enumerate(steps) if step.get('label') == start_label)
+        end_idx = next(i for i, step in enumerate(steps) if step.get('label') == end_label)
+        self.assertTrue(start_idx < attacks[0] < stops[0] < end_idx < attacks[1])
         self.assertIn('attacks the dummy for 2500 ms', scenario['contract'])
+        self.assertIn('control melee_attack_count must grow by at least 1', scenario['contract'])
+        ok_values = {expectation.model['before_label']: 3.0, expectation.model['after_label']: 3.0,
+                     start_label: 0.0, end_label: 3.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(ok_values), expectation).status, 'ok')
+        mutant_swung = {**ok_values, expectation.model['after_label']: 6.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(mutant_swung), expectation).status,
+                         'alert')
+        for bad in (
+            {expectation.model['before_label']: 0.0, expectation.model['after_label']: 0.0,
+             start_label: 0.0, end_label: 0.0},
+            {**ok_values, start_label: 3.0, end_label: 3.0},
+            {key: value for key, value in ok_values.items() if key != start_label},
+            {key: value for key, value in ok_values.items() if key != end_label},
+        ):
+            with self.subTest(bad=bad):
+                self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(bad), expectation).status,
+                                 'unmeasured')
 
     def test_ally_refusable_casts_learns_witnesses_and_voids_on_control_failure(self):
         entry = steed_entry(

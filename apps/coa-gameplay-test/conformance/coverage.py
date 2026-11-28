@@ -545,7 +545,7 @@ STATE_PROMISES = {
     'melee_crit_taken_chance': rf'{CRIT_WORDS}|critically strike',
     'display_of_creature': r'transform\w*',
     'carried_aura_count': r'empower\w*|steal(?:s|ing)?|stolen',
-    'forced_forward': r'roll forward|force\w*.*forward|moves? forward',
+    'forced_forward': r'roll forward|forc(?:e[ds]?|ing)\s+(?:you|the target|them|to move)\s+forward|moves? forward',
 }
 EVENT_PROMISES = {'spell_go_count': r'unleash\w*|cast\w*'}
 CONTRAST_CHECKS = frozenset({PASSIVE_DELTA, BEHAVIOUR_METRIC_DELTA, BEHAVIOUR_PARTY_STAT_RATIO})

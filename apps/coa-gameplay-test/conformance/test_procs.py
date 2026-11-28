@@ -2312,6 +2312,8 @@ class ActiveSelfBuffAttackProcTests(unittest.TestCase):
             {'aura': 680395, 'proc_spell': 301086, 'cast_self_buff': True},
             {'cast_self_buff': False, 'attempt_auras': [{'spell': 800180, 'stacks': 1,
                                                          'source': 'precondition stance'}]},
+            {'baseline': 20, 'extra_event_terms': [{'metric': 'spell_cast_count', 'actor': 'caster',
+                                                    'spell': BASH_PROC}]},
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 proc_scenario(PRIMALIST_FIXTURE, {**self.entry(), **bad})

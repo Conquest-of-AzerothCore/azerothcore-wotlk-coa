@@ -572,7 +572,13 @@ def ally_strike_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
     return steps
 
 
+def swing_witness_label(spec, edge: str) -> str:
+    from behaviours import metric_delta_label
+    return f'{metric_delta_label(spec, "before")} ally_swings {edge}'
+
+
 def ally_swing_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
+    from profile import measurement
     from values import TARGET
     swings = ally.ally_swings
     if swings is None:
@@ -580,9 +586,13 @@ def ally_swing_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
     steps = []
     if swings.delay_ms and (after or not uncast_before(spec)):
         steps.append({'action': 'wait', 'label': 'before ally swings', 'ms': swings.delay_ms})
+    if not after:
+        steps.append(measurement(swing_witness_label(spec, 'start'), ALLY_IDS[0], 'melee_attack_count'))
     steps += [{'action': 'attack', 'actor': ALLY_IDS[0], 'target': TARGET},
               {'action': 'wait', 'label': 'ally swings at the dummy', 'ms': swings.ms},
               {'action': 'stop_attack', 'actor': ALLY_IDS[0]}]
+    if not after:
+        steps.append(measurement(swing_witness_label(spec, 'end'), ALLY_IDS[0], 'melee_attack_count'))
     return steps
 
 
@@ -836,7 +846,8 @@ def fixtures(class_file: dict, spec, ally: AllyArm, scenario: dict):
     if ally.ally_swings is not None:
         contract += (f' {ALLY_IDS[0]} attacks the dummy for {ally.ally_swings.ms} ms'
                      + (f' (after {ally.ally_swings.delay_ms} ms)' if ally.ally_swings.delay_ms else '')
-                     + f' and stops in both phases ({ally.ally_swings.source}).')
+                     + f' and stops in both phases; control melee_attack_count must grow by at least 1 '
+                     + f'or the trial is void ({ally.ally_swings.source}).')
     if ally.ally_refusable_casts is not None:
         casts = ally.ally_refusable_casts
         contract += (f' {ALLY_IDS[0]} learns {list(casts.spells)} and attempts each at {casts.target} with power '
@@ -866,12 +877,14 @@ def model(spec, ally: AllyArm) -> dict:
          'before_go': refusable_go_label(spec, 'before', spell),
          'after_go': refusable_go_label(spec, 'after', spell)}
         for spell in ally.ally_refusable_casts.spells]} if ally.ally_refusable_casts is not None else {}
+    swing_witness = ({'swing_witness': [swing_witness_label(spec, 'start'), swing_witness_label(spec, 'end')]}
+                     if ally.ally_swings is not None else {})
     arms = [arm_model(spec, index, arm) for index, arm in enumerate(ally.arms)]
     return {NAME: {'allies': list(ally.ally_ids),
                    **({'ally_class': ally.ally_class} if ally.ally_class is not None else {}),
                    **({'ally_power': [list(pair) for pair in ally.ally_power]} if ally.ally_power else {}),
                    'arms': arms,
-                   **(ratios if ally.ratios else {}), **strikes, **sum_parts, **refusable}}
+                   **(ratios if ally.ratios else {}), **strikes, **sum_parts, **refusable, **swing_witness}}
 
 
 def run_values(values: dict, ally: dict) -> dict:
@@ -961,12 +974,30 @@ def refusable_cast_check(run, ally: dict) -> tuple[str | None, list[str]]:
     return None, notes
 
 
+def swing_witness_check(run, ally: dict) -> str | None:
+    witness = ally.get('swing_witness')
+    if not witness:
+        return None
+    start_label, end_label = witness
+    start, end = run.values.get(start_label), run.values.get(end_label)
+    if start is None or end is None:
+        missing = start_label if start is None else end_label
+        return f'ally_swings control witness: {missing} was not read'
+    if end - start < 1:
+        return f'ally_swings control witness: melee_attack_count grew by {end - start:g} (need >= 1)'
+    return None
+
+
 def verdict(verdict, run, ally: dict):
     unlanded = unlanded_strikes(run, ally)
     if unlanded:
         return replace(verdict, status='unmeasured',
                        explanation='; '.join([verdict.explanation, *unlanded,
                                               'an ally strike did not land: the trial is void, not judged']))
+    swing_void = swing_witness_check(run, ally)
+    if swing_void is not None:
+        return replace(verdict, status='unmeasured',
+                       explanation=f'{verdict.explanation}; {swing_void}: the trial is void, not judged')
     refusable_void, refusable_notes = refusable_cast_check(run, ally)
     if refusable_void is not None:
         return replace(verdict, status='unmeasured',

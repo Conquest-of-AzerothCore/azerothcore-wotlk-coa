@@ -94,9 +94,11 @@ def cooldown_series_spec(entry: dict) -> CooldownSeriesSpec:
     if spec.gated_spell not in {cast.spell for cast in spec.casts}:
         raise ValueError(f'{spell} {KIND} casts its gated spell {spec.gated_spell} in every arm to start the cooldown')
     if spec.treatment_casts:
+        base_spells = {cast.spell for cast in spec.casts}
         treat_spells = {cast.spell for cast in spec.treatment_casts}
-        if spec.gated_spell in treat_spells:
-            raise ValueError(f'{spell} {KIND} treatment_casts cannot include gated_spell {spec.gated_spell}')
+        overlap = sorted(base_spells & treat_spells)
+        if overlap:
+            raise ValueError(f'{spell} {KIND} treatment_casts cannot overlap casts ({overlap})')
         if spec.talent not in treat_spells:
             raise ValueError(f'{spell} {KIND} treatment_casts must cast {spec.talent} in the treatment arm')
     if not 0 < spec.expected_pct < 100 or spec.expected_period_ms <= 0:

@@ -174,6 +174,11 @@ class TreatmentCastsTests(unittest.TestCase):
             {'treatment_casts': 'cast'},
             {'treatment_casts': [{'spell': WILDHEART_GATED, 'target': 'caster', 'wait_ms': 0}]},
             {'treatment_casts': [{'spell': 520566, 'target': 'caster', 'wait_ms': 0}]},
+            {'learn': [WILDHEART_GATED, 520566],
+             'casts': [{'spell': WILDHEART_GATED, 'target': 'caster', 'wait_ms': 500},
+                       {'spell': 520566, 'target': 'dummy', 'wait_ms': 200}],
+             'treatment_casts': [{'spell': WILDHEART, 'target': 'caster', 'wait_ms': 200},
+                                 {'spell': 520566, 'target': 'dummy', 'wait_ms': 200}]},
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 behaviour_scenario(PRIMALIST_CLASS, {**WILDHEART_ENTRY, **bad})

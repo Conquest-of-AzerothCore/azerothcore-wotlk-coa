@@ -460,6 +460,8 @@ def self_buff_steps(class_file: dict, entry: dict) -> list[dict]:
 
 
 def attack_baseline_steps(class_file: dict, entry: dict, plan: ProcPlan) -> list[dict]:
+    if entry.get('extra_event_terms'):
+        raise ValueError(f'Proc {entry["aura"]} attack baseline cannot combine with extra_event_terms')
     labels = baseline_labels(entry['aura'])
     return (attempt_auras(entry)
             + [{'action': 'attack', 'actor': CASTER, 'target': TARGET},

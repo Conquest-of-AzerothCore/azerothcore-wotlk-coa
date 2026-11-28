@@ -14319,7 +14319,7 @@ class AggroRedirectExtendedTests(unittest.TestCase):
         }
 
     def seeded_cap_values(self, model: dict, before=(1, 1, 1, 1), after=(1, 1, 1, 0), after_ally=(0, 0, 0, 1),
-                          before_elapsed=2820.0, after_elapsed=3180.0,
+                          before_elapsed=2880.0, after_elapsed=3180.0, cast_after_offset=0.0,
                           before_aura=(1, 1, 1, 0), after_aura=(0, 0, 0, 0)) -> dict:
         values = {}
         for label, val in zip(model['before_labels'], before):
@@ -14330,7 +14330,8 @@ class AggroRedirectExtendedTests(unittest.TestCase):
             values[label] = float(val)
         taunt = model['taunt_duration']
         values[taunt['cast_time_label']] = 10000.0
-        values[taunt['before_time_label']] = 10000.0 + before_elapsed
+        values[taunt['cast_after_time_label']] = 10000.0 + cast_after_offset
+        values[taunt['before_time_label']] = 10000.0 + cast_after_offset + before_elapsed
         values[taunt['after_time_label']] = 10000.0 + after_elapsed
         for label, val in zip(taunt['before_aura_labels'], before_aura):
             values[label] = float(val)
@@ -14343,15 +14344,28 @@ class AggroRedirectExtendedTests(unittest.TestCase):
         run.validate(scenario)
         steps = scenario['steps']
         self.assertTrue(any(step['action'] == 'group' and step['target'] == 'ally' for step in steps))
-        cast = next(step for step in steps if step['action'] == 'cast' and step['spell'] == NATURES_CALL)
-        self.assertEqual(cast['target'], 'ally')
+        cast_idx = next(i for i, step in enumerate(steps)
+                        if step['action'] == 'cast' and step['spell'] == NATURES_CALL)
+        self.assertEqual(steps[cast_idx]['target'], 'ally')
         self.assertEqual(expectation.label, f'{NATURES_CALL} aggro_redirect cap_and_dur cap')
-        self.assertEqual(expectation.model['taunt_duration']['duration_ms'], 3000)
+        taunt = expectation.model['taunt_duration']
+        self.assertEqual(taunt['duration_ms'], 3000)
+        idx = lambda label: next(i for i, step in enumerate(steps) if step.get('label') == label)
+        cast_t_idx = idx(taunt['cast_time_label'])
+        cast_after_t_idx = idx(taunt['cast_after_time_label'])
+        before_t_idx = idx(taunt['before_time_label'])
+        after_t_idx = idx(taunt['after_time_label'])
+        before_aura_idxs = [idx(label) for label in taunt['before_aura_labels']]
+        after_aura_idxs = [idx(label) for label in taunt['after_aura_labels']]
+        self.assertTrue(cast_t_idx < cast_idx < cast_after_t_idx < before_t_idx
+                        < before_aura_idxs[0] < before_aura_idxs[-1]
+                        < after_aura_idxs[0] < after_aura_idxs[-1] < after_t_idx)
 
     def test_cap_and_taunt_duration_judges_ok_mutants_and_unmeasured(self):
-        _, [expectation] = behaviour_scenario(PRIMALIST_BEH_FIXTURE, self.natures_call_entry())
+        _, [expectation] = behaviour_scenario(PRIMALIST_BEH_FIXTURE, self.natures_call_entry(rooted=True))
         model = expectation.model
-        ok = self.seeded_cap_values(model)
+        ok = {**self.seeded_cap_values(model),
+              **{item['distance_label']: item['distance'] for item in model['placements']}}
         self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(ok), expectation).status, 'ok')
         for case, kwargs in (
             ('all_four_redirected_mutant', {'after': (1, 1, 1, 1), 'after_ally': (0, 0, 0, 0),
@@ -14363,7 +14377,7 @@ class AggroRedirectExtendedTests(unittest.TestCase):
             ('long_taunt_plus_10_pct', {'after_aura': (1, 0, 0, 0)}),
         ):
             with self.subTest(case=case):
-                bad = self.seeded_cap_values(model, **kwargs)
+                bad = {**ok, **self.seeded_cap_values(model, **kwargs)}
                 self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(bad), expectation).status, 'alert')
         for case, kwargs in (
             ('not_all_engaged_before', {'before': (1, 1, 0, 1)}),
@@ -14371,9 +14385,33 @@ class AggroRedirectExtendedTests(unittest.TestCase):
             ('after_probe_too_late', {'after_elapsed': 3350.0}),
         ):
             with self.subTest(case=case):
-                unm = self.seeded_cap_values(model, **kwargs)
+                unm = {**ok, **self.seeded_cap_values(model, **kwargs)}
                 self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(unm), expectation).status,
                                  'unmeasured')
+        taunt = model['taunt_duration']
+        cast_lag_unm = {**ok, taunt['cast_after_time_label']: 10200.0, taunt['before_time_label']: 12880.0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(cast_lag_unm), expectation).status,
+                         'unmeasured')
+        alert_base = replace(base_verdict(expectation), status='alert')
+        for missing_label in (
+            model['before_labels'][0], model['after_labels'][0], model['after_ally_labels'][0],
+            model['placements'][0]['distance_label'], taunt['cast_time_label'], taunt['cast_after_time_label'],
+            taunt['before_time_label'], taunt['after_time_label'], taunt['before_aura_labels'][0],
+            taunt['after_aura_labels'][0],
+        ):
+            with self.subTest(missing_label=missing_label):
+                dropped = {key: value for key, value in ok.items() if key != missing_label}
+                self.assertEqual(judge_behaviour(alert_base, FakeRun(dropped), expectation).status, 'unmeasured')
+        single_entry = {
+            'spell': 805919, 'name': 'Gaze of Theradras', 'kind': 'aggro_redirect', 'rooted': True,
+            'quote': 'Taunts the target to attack you.', 'self_cast': False, 'taunt_aura': 805919,
+            'targets': [{'distance': 3.0, 'expected_redirect': True}],
+        }
+        _, [single_exp] = behaviour_scenario(PRIMALIST_BEH_FIXTURE, single_entry)
+        single_alert_base = replace(base_verdict(single_exp), status='alert')
+        self.assertEqual(judge_behaviour(single_alert_base, FakeRun({}), single_exp).status, 'unmeasured')
+        self.assertEqual(judge_behaviour(single_alert_base, FakeRun({single_exp.label: 1.0}), single_exp).status,
+                         'unmeasured')
 
     def test_aggro_redirect_extended_refusals(self):
         for bad in (
@@ -14385,6 +14423,9 @@ class AggroRedirectExtendedTests(unittest.TestCase):
             {'taunt_aura': 0},
             {'taunt_aura': None, 'duration_ms': 3000},
             {'duration_ms': 500},
+            {'duration_ms': 1000},
+            {'duration_ms': 1500},
+            {'duration_ms': 2000, 'targets': [{'distance': 5}] * 8},
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 behaviour_scenario(PRIMALIST_BEH_FIXTURE, self.natures_call_entry(**bad))
@@ -14408,6 +14449,20 @@ class AttackSwingsPostTimingTests(unittest.TestCase):
         self.assertTrue(stops[1] < after_idx < expiry_idx)
         self.assertIn('game_time', expectation.model)
         self.assertTrue(any(step.get('label') == 'after swings' and step.get('ms') == 300 for step in steps))
+
+    def test_with_game_time_ignores_pet_attack_steps(self):
+        from behaviours import metric_delta_spec, with_game_time
+        base = next(entry for entry in CLASS_FILE['behaviours'] if entry.get('spell') == 804912
+                    and entry.get('attack_swings'))
+        spec = metric_delta_spec({**base, 'label_suffix': 'pet_attack_guard'})
+        steps = [
+            {'action': 'attack', 'actor': CASTER, 'target': 'dummy'},
+            {'action': 'attack', 'actor': CASTER, 'target': 'dummy', 'pet': True},
+            {'action': 'assert', 'label': 'after read', 'actor': CASTER, 'metric': 'aura', 'spell': 804912},
+        ]
+        stamped = with_game_time(steps, spec, 'after read', None)
+        cast_idx = next(i for i, step in enumerate(stamped) if step.get('label') == f'{spec.spell} game_time cast')
+        self.assertEqual(stamped[cast_idx + 1], {'action': 'attack', 'actor': CASTER, 'target': 'dummy'})
 
     def test_attack_swings_post_timing_refuses_peaceful_gate_or_negative_wait(self):
         from profile import load_class_file
