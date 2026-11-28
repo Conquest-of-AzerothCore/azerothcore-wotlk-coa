@@ -5662,6 +5662,85 @@ class JudgeIcdGateTests(unittest.TestCase):
         self.assertIn('no scenario', verdict.explanation)
 
 
+FALCON_DIVING = 520783
+FALCON_DIVING_SUMMON = 807119
+
+
+class IcdGateKillTests(unittest.TestCase):
+    def spec(self, **changes):
+        spec = IcdGateSpec(FALCON_DIVING, 'Falcon Diving', 'Can only occur once every 4 sec.', 0,
+                           FALCON_DIVING_SUMMON, 4000, target=None, reopen_margin_ms=100, trigger_actor='kill',
+                           closed_gap_ms=3900)
+        return replace(spec, **changes)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_three_killing_blows_on_three_dummies_with_a_game_time_read_after_each(self):
+        scenario, [expectation] = icd_gate_scenario(CLASS_FILE, self.spec())
+        validated = run.validate(scenario)
+        kills = [step for step in validated['steps'] if step.get('action') == 'attack_nearby']
+        self.assertEqual(len(kills), 3)
+        self.assertTrue(all(step['kill'] and step['entry'] == 36 and step['actor'] == 'caster' for step in kills))
+        self.assertEqual([creature['id'] for creature in scenario['creatures']], ['dummy', 'dummy2', 'dummy3'])
+        self.assertEqual(len({creature['distance'] for creature in scenario['creatures']}), 3)
+        model = expectation.model
+        self.assertEqual((model['short_gap_ms'], model['reopen_gap_ms'], model['band']), (3900, 200, 0.05))
+        steps = validated['steps']
+        for kill, label in zip(kills, model['time_labels']):
+            following = steps[steps.index(kill) + 1]
+            self.assertEqual((following['label'], following['metric']), (label, 'game_time_ms'))
+        self.assertFalse(any(step.get('action') == 'cast' for step in steps))
+        self.assertEqual(expectation.rank_id, FALCON_DIVING)
+        self.assertIn('killing blows', scenario['contract'])
+
+    def test_a_kill_trigger_needs_a_closed_gap_and_takes_no_cast_fields(self):
+        for changes in ({'closed_gap_ms': None}, {'trigger_spell': 75}, {'target': 'dummy'},
+                        {'forced_roll': FALCON_DIVING}, {'dummy_distance': 10.0}, {'closed_gap_ms': 4000}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                icd_gate_scenario(CLASS_FILE, self.spec(**changes))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_the_spec_parser_reads_a_kill_entry_without_a_trigger_spell(self):
+        entry = {'spell': FALCON_DIVING, 'name': 'Falcon Diving', 'kind': 'internal_cooldown_gate',
+                 'quote': 'Can only occur once every 4 sec.', 'trigger_actor': 'kill',
+                 'observe_spell': FALCON_DIVING_SUMMON, 'internal_cooldown_ms': 4000, 'closed_gap_ms': 3900,
+                 'reopen_margin_ms': 100}
+        self.assertEqual(icd_gate_spec(entry), self.spec())
+        behaviour_scenario(CLASS_FILE, entry)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_cast_trigger_keeps_its_half_gap_and_reads_no_game_time(self):
+        spec = IcdGateSpec(DISCIPLINED_BLOWS, 'Disciplined Blows', 'Only occurs once every 0.5 sec.', BENEDICTION,
+                           DISCIPLINED_BLOWS_TICK, 500, target='self', caster_health_pct=50)
+        scenario, [expectation] = icd_gate_scenario(CLASS_FILE, spec)
+        self.assertNotIn('time_labels', expectation.model)
+        self.assertEqual(expectation.model['short_gap_ms'], 250)
+        self.assertFalse(any(step.get('metric') == 'game_time_ms' for step in scenario['steps']))
+        _, [narrowed] = icd_gate_scenario(CLASS_FILE, replace(spec, closed_gap_ms=450))
+        self.assertEqual((narrowed.model['short_gap_ms'], narrowed.model['reopen_gap_ms']), (450, 550))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_the_timed_judge_brackets_the_gate_inside_the_band(self):
+        _, [expectation] = icd_gate_scenario(CLASS_FILE, self.spec())
+        model = expectation.model
+        counts = [model['after1_label'], model['after2_label'], model['after3_label']]
+
+        def judged(fires, times):
+            values = dict(zip(counts, fires)) | dict(zip(model['time_labels'], times))
+            return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status
+
+        self.assertEqual(judged((1, 1, 2), (1000, 4925, 5150)), 'ok')
+        self.assertEqual(judged((1, 1, 2), (1000, 4700, 5150)), 'unmeasured')
+        self.assertEqual(judged((1, 1, 2), (1000, 4925, 5300)), 'unmeasured')
+        self.assertEqual(judged((1, 2, 3), (1000, 4700, 5150)), 'alert')
+        self.assertEqual(judged((1, 2, 3), (1000, 4925, 5150)), 'unmeasured')
+        self.assertEqual(judged((1, 1, 1), (1000, 4925, 5300)), 'alert')
+        self.assertEqual(judged((1, 1, 1), (1000, 4925, 5150)), 'unmeasured')
+        self.assertEqual(judged((0, 0, 1), (1000, 4925, 5150)), 'alert')
+        missing = dict(zip(counts, (1, 1, 2))) | dict(zip(model['time_labels'][:2], (1000, 4925)))
+        verdict = judge_behaviour(base_verdict(expectation), FakeRun(missing), expectation)
+        self.assertIn(model['time_labels'][2], verdict.explanation)
+
+
 class JudgeGroupStackCapTests(unittest.TestCase):
     def expectation(self, own_pct=5.0, partner_pct=4.0, personal_pct=0.0):
         model = {'kind': 'group_stack_cap', 'baseline_label': 'baseline', 'own_label': 'own',
