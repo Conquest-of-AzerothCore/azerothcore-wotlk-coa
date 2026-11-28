@@ -143,8 +143,8 @@
       "actor": "hero",
       "metric": "melee_damage_total",
       "relative_to": "dealt_0",
-      "min": 121,
-      "label": "CONTROL: at least one swing shows more damage than the 40 real health"
+      "min": 126,
+      "label": "CONTROL: the swings show at least 126, so a 40-health cap (at most 60 back) stays under 48%"
     },
     {
       "action": "assert",
