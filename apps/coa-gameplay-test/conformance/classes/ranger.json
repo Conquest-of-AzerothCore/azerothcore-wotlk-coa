@@ -4024,6 +4024,100 @@
       "observe_source": "Searing Quiver 500103 (RecoveryTime 3000 ms, CategoryRecoveryTime 3000 ms in Spell.dbc, no Category). Before: the Quiver alone is cast and goes through (cast_failure 0). After: another Quiver 800260 is cast first, 1600 ms later (past the global cooldown) 500103 is cast again and must be refused with SPELL_FAILED_NOT_READY (67) while the 3000 ms shared cooldown runs (wait 3500 ms after the first phase so its own cooldown has ended)."
     },
     {
+      "spell": 500103,
+      "name": "Searing Quiver (Fire Arrows hit the target and 3 nearby enemies among seven)",
+      "kind": "metric_delta",
+      "variant": "fire_arrows_four",
+      "label_suffix": "fire_arrows_four",
+      "quote": "and up to $681109i nearby enemies.",
+      "trigger_spell": 572732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          500103,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681109,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "after_at_least": 4,
+      "after_at_most": 4,
+      "area_dummies": [
+        10.5,
+        11,
+        11.5,
+        12,
+        12.5,
+        13
+      ],
+      "area_sum": true,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Searing Quiver 500103 Effect[0] aura 354 triggers Fire Arrows 681109 (MaxAffectedTargets 3 = $681109i, radius index 8 = 5 yd) on every Quick Shot 572732 (the Elven Enchantments 705054 searing entry reads these hits, Ranger ADR 0017). The tooltip: the additional Fire damage hits your target and up to 3 nearby enemies, 4 enemies in all. The quiver is held on the caster by harness set_aura (a precondition fixture, as the 705054 entries). One Quick Shot is cast at the dummy 10 yd away with 6 more dummies 10.5 to 13 yd from the caster (inside the 5 yd radius of the primary): the Fire Arrows hits of 681109 summed over every enemy are 4 (0 in the before phase, which casts no Quick Shot). The explicit target is removed from the area candidates before the cap (spell_ascension_ranger_area_extra_targets, Ranger ADR 0028), so the cap counts the 3 extra enemies only."
+    },
+    {
+      "spell": 500103,
+      "name": "Searing Quiver (Fire Arrows hit all three of three enemies: up to 3 nearby)",
+      "kind": "metric_delta",
+      "variant": "fire_arrows_three",
+      "label_suffix": "fire_arrows_three",
+      "quote": "and up to $681109i nearby enemies.",
+      "trigger_spell": 572732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          500103,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681109,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "after_at_least": 3,
+      "after_at_most": 3,
+      "area_dummies": [
+        10.5,
+        11
+      ],
+      "area_sum": true,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Searing Quiver 500103 Effect[0] aura 354 triggers Fire Arrows 681109 (MaxAffectedTargets 3 = $681109i, radius index 8 = 5 yd) on every Quick Shot 572732 (the Elven Enchantments 705054 searing entry reads these hits, Ranger ADR 0017). The tooltip: the additional Fire damage hits your target and up to 3 nearby enemies, 4 enemies in all. The quiver is held on the caster by harness set_aura (a precondition fixture, as the 705054 entries). One Quick Shot is cast at the dummy 10 yd away with 2 more dummies 10.5 to 12 yd from the caster (inside the 5 yd radius of the primary): the Fire Arrows hits of 681109 summed over every enemy are 3 (0 in the before phase, which casts no Quick Shot). The explicit target is removed from the area candidates before the cap (spell_ascension_ranger_area_extra_targets, Ranger ADR 0028), so the cap counts the 3 extra enemies only."
+    },
+    {
       "spell": 800260,
       "name": "Poison Quiver (shares a cooldown: refused right after another Quiver)",
       "kind": "metric_delta",
@@ -14692,6 +14786,53 @@
       "expected_source": "Advantage Hidden BASE 801429 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 19 + 1 = +20% per stack ($801429s3), EffectSpellClassMask word 2 4194304 = the SpellFamilyFlags[2] of Incendiary Shot 524870 (StackAmount 5, Spell.dbc). The cast requires one stack, so the control carries 1 stack (+20%) and the treatment 5 stacks (+100%): a non-critical hit reads (1 + 5 x 0.2) / (1 + 0.2) = 1.6667. The armor, the dummy resist (823764 set in both arms) and the class aura 887009 cancel alike."
     },
     {
+      "spell": 524870,
+      "name": "Incendiary Shot (strikes an enemy and up to 5 more of 12 within 6 yd)",
+      "kind": "metric_delta",
+      "variant": "target_count",
+      "label_suffix": "target_count",
+      "quote": "and up to $i enemies within $a1 yds,",
+      "trigger_spell": 524870,
+      "cast_in_before": false,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "area_dummies": [
+        7,
+        7.5,
+        8,
+        8.5,
+        9,
+        9.5,
+        10.5,
+        11,
+        11.5,
+        12,
+        12.5
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524870,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Incendiary Shot 524870 Effect[0] TargetA 6 TARGET_UNIT_TARGET_ENEMY, TargetB 16 TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 193 = 6 yd ($a1), $i = 5. The tooltip says the arrow strikes an enemy and up to 5 enemies within 6 yd: 6 in all. Twelve enemies stand within 3 yd of the primary dummy (10 yd away; 11 area dummies at 7 to 12.5 yd); the damage events of 524870 over all of them (area_sum) read 0 uncast. With the explicit target removed from the area candidates before the cap (spell_ascension_ranger_area_extra_targets, Ranger ADR 0028) the cap counts the 5 extra enemies only."
+    },
+    {
       "spell": 561186,
       "name": "Quills (damage grows with Advantage: 5 stacks against 1)",
       "kind": "hit_ratio",
@@ -15580,6 +15721,74 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Blackjack 520568 tooltip: Can only affect 1 target at a time. Both phases cast a real Blackjack at the Humanoid dummy (Kobold Vermin 6, setup, Elude 801345 on the caster); the before phase is the control (the sap alone reads 1), the after phase then casts Blackjack at the enemy player (race 2): the sap must leave the dummy (0), the Abyssal Covenant single_target shape for a hostile target."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (still sapped 7.6 s after the cast: 8 s on a player)",
+      "kind": "metric_delta",
+      "variant": "player_lasts",
+      "label_suffix": "player_lasts",
+      "quote": "Knock an enemy over the head, sapping them for $520568d (8 sec vs players).",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 520568,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "metric": "aura",
+      "fields": {
+        "spell": 520568,
+        "caster": "caster"
+      },
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "enemy_player_race": 2,
+      "expiry_wait_ms": 5600,
+      "after_expiry_expected": 1,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Blackjack 520568 (instant, CastingTimeIndex 1) Effect[1] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 64 = 40000 ms ($d), TargetCreatureType 65 (Beast | Humanoid); the tooltip says 8 sec vs players. An enemy player (race 2, a Humanoid) is the target with Elude 801345 (form 30) on the caster, the Ghoulify player_lasts/player_ends precedent: the aura is present 2000 ms after the cast and still present 7600 ms after it. The 8 s limit is the diminishing-returns limit duration of 520568 (Ranger ADR 0029); the creature control is the proved sap_duration entry (40 s)."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (gone 8.4 s after the cast: 8 s on a player)",
+      "kind": "metric_delta",
+      "variant": "player_ends",
+      "label_suffix": "player_ends",
+      "quote": "Knock an enemy over the head, sapping them for $520568d (8 sec vs players).",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 520568,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "metric": "aura",
+      "fields": {
+        "spell": 520568,
+        "caster": "caster"
+      },
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "enemy_player_race": 2,
+      "expiry_wait_ms": 6400,
+      "after_expiry_expected": 0,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Blackjack 520568 (instant) on an enemy player (race 2) with Elude 801345 on the caster, the Ghoulify player_ends precedent: gone 8400 ms after the cast, so the end lies in (7600, 8400], 8 sec. The 8 s limit is the diminishing-returns limit duration of 520568 (Ranger ADR 0029); the creature control is the proved sap_duration entry (40 s)."
     },
     {
       "spell": 705050,

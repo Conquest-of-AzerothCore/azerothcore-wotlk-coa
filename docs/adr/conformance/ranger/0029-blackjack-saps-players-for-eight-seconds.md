@@ -39,8 +39,8 @@ It meets owner ruling Q-rg-10 ("engine change allowed if no global risk"); no sh
   creature is sapped for 8 s.
 - Regression `ranger-blackjack-eight-seconds-versus-players` (level 60, Elude 801345 set before each cast): on an enemy
   player the sap has 7791 ms left 0.2 s after the cast, is present at 7.6 s and gone at 8.4 s; the control on Kobold
-  Vermin 6 has 39788 ms left at 0.2 s and is present with 31579 ms left at 8.4 s. Passed twice (verify runs
-  20261128-013418 and 20261128-013504).
+  Vermin 6 has 39794 ms left at 0.2 s and is present with 31579 to 31582 ms left at 8.4 s. Passed twice (verify runs
+  20261128-014018 and 20261128-014055 at e2d12609ba).
 - Class file entries `520568 player_lasts` and `player_ends` prove claim 44, with the proved `sap_duration` creature
   entry (40 s) as control.
 

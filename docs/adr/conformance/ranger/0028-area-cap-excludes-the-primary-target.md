@@ -50,7 +50,7 @@ other binding existed). In Spell.dbc family 27 only these two spells carry the T
   its Fire Arrows strike the target once and 4 enemies. Before the fix every cast reads the full count with
   probability 7/12 and 9/12, so the whole arm passes by chance with (7/12)^10 = 0.005 and (3/4)^20 = 0.003. Control
   `ranger-area-extra-targets-three-enemies`: 10 casts of each arm, 3 of 3 enemies every cast. Both passed twice
-  (verify runs 20261128-013418 and 20261128-013504).
+  (verify runs 20261128-014018 and 20261128-014055 at e2d12609ba).
 - Class file entries `524870 target_count` (6 of 12) and `500103 fire_arrows_four` (4 of 7) with the control
   `fire_arrows_three` (3 of 3) prove claims 92 and 30.
 - Observation, not changed: the first Incendiary Shot of a scenario sends SMSG_SPELL_GO but logs no damage on any
