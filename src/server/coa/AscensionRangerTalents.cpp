@@ -51,7 +51,8 @@ enum RangerTalentSpells : uint32
     SPELL_BARBED_QUILLS_EXTEND = 561161,
     SPELL_RAPID_STRIKES = 560341,
     SPELL_RAPID_STRIKE = 560342,
-    SPELL_SKYDIVER = 800684
+    SPELL_SKYDIVER = 800684,
+    SPELL_BACKSTEP = 800685
 };
 
 enum RangerTalentRankChains : uint32
@@ -627,6 +628,15 @@ void HandleAscensionRangerPhoenixPlumes(Spell* spell, Player* player)
         return;
     if (Unit* target = spell->m_targets.GetUnitTarget())
         player->CastSpell(target, SPELL_PHOENIX_PLUMES_WAR_FALCON, true);
+}
+
+void HandleAscensionRangerBackstepReset(Spell* spell, Player* player)
+{
+    SpellInfo const* skydiver = sSpellMgr->GetSpellInfo(SPELL_SKYDIVER);
+    if (sSpellMgr->GetFirstSpellInChain(spell->GetSpellInfo()->Id) != CHAIN_SKULLPIERCER || !skydiver ||
+        !HasFullAdvantage(player) || spell->GetScriptValue(SPELL_SKYDIVER) != skydiver->StackAmount)
+        return;
+    player->RemoveSpellCooldown(SPELL_BACKSTEP, true);
 }
 
 void ApplyAscensionRangerTalentContracts(SpellInfo* info)

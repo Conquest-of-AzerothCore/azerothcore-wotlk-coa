@@ -1485,6 +1485,7 @@ void HandleAscensionClassMechanicsCast(Spell* spell)
 
         HandleAscensionRangerStonemason(spell, player);
         HandleAscensionRangerPhoenixPlumes(spell, player);
+        HandleAscensionRangerBackstepReset(spell, player);
 
         uint8 spent = 0;
         if (Aura const* advantage = player->GetAura(SPELL_RANGER_ADVANTAGE))

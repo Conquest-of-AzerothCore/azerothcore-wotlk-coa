@@ -19,6 +19,7 @@ constexpr uint32 AdvantageSilenceDuration = 704337;
 constexpr uint32 Skydiver = 800684;
 constexpr uint32 Backstep = 800685;
 constexpr uint32 WoodlandStalker = 705034;
+constexpr uint32 SkullpiercerChain = 802036;
 
 std::mutex neurotoxinSilenceLock;
 std::map<std::pair<ObjectGuid, ObjectGuid>, int32> neurotoxinSilenceBonus;
@@ -133,6 +134,10 @@ public:
             !spell->IsTriggered() && sSpellMgr->GetFirstSpellInChain(info->Id) == 804712)
             if (Aura const* advantage = caster->GetAura(804329, caster->GetGUID()))
                 spell->SetScriptValue(801935, 2000 * advantage->GetStackAmount());
+        if (caster->IsPlayer() && caster->getClass() == CLASS_RANGER && info->SpellFamilyName == 27 &&
+            !spell->IsTriggered() && sSpellMgr->GetFirstSpellInChain(info->Id) == SkullpiercerChain)
+            if (Aura const* skydiver = caster->GetAura(Skydiver, caster->GetGUID()))
+                spell->SetScriptValue(Skydiver, skydiver->GetStackAmount());
     }
 
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32, uint32, bool) override
