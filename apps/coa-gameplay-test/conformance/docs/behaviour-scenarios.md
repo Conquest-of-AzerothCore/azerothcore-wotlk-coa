@@ -1695,6 +1695,15 @@ in place of the DBC's hand, for that order only: the off-hand weapon of the entr
 (`UNIT_MOD_DAMAGE_OFFHAND` `TOTAL_PCT`, `Unit.cpp:519`) on the roll and on the flat part. The expectation follows the
 tooltip; a server that strikes with the other hand reads about twice the hit and alerts. Without `hand` the DBC hand
 applies (`profile.attack_hand`). Betrayer 300476's strike back 804336, "$804336s2% off-hand Weapon Damage".
+ADR 1356 widens both orders: a flat part may carry points per level, the engine's `CalcValue` term
+int(points per level x (level - max(BaseLevel, SpellLevel))) with the level clamped by MaxLevel and BaseLevel
+(`SpellInfo.cpp:479-498`, `hits.calc_value_term`), named in the model's displayed terms; and a weapon percent effect
+followed by a normalized weapon damage effect with a non-zero flat is modelled in that order: the engine handles every
+weapon effect at the last one (`SpellEffects.cpp:4454-4468`) but then walks them in effect order ("Sequence is
+important", `SpellEffects.cpp:4743-4762`), so the percent applies to the roll first and the flat is added after it,
+int(roll x percent / 100) + flat. `hand` stays refused for that order. Hawkeye 800358's arrow 801192: 75% of the
+roll, then a flat 1 + int(0.75 x (60 - 13)) = 36 at level 60 (tool13 prove-01: 67.6 and 69.3 per hit against 62.0
+with the flat inside the percent, 68.5 with it after).
 
 ### Taken-outcome scenarios (`behaviour_taken_outcome`, `kind: "taken_outcome"`)
 

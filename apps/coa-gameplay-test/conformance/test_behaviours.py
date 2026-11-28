@@ -13703,6 +13703,7 @@ from test_p5_link_labels import P5LinkLabelTests  # noqa: E402,F401
 from test_opt_in_fixture_fields import CastAppliesAuraDummyDistanceTests  # noqa: E402,F401
 from test_required_aura_kept_stacks import (HitRatioKeepsArmStacksTests,  # noqa: E402,F401
                                             RequiredAuraKeepsEntryStacksTests, StacksSetSinceLastCastTests)
+from test_weapon_flat_order import PercentThenNormalizedFlatTests  # noqa: E402,F401
 
 
 UNBROKEN = 707407
