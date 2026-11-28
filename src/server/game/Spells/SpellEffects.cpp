@@ -15,6 +15,7 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "AscensionBattlegroundCombat.h"
 #include "Battleground.h"
 #include "BattlegroundIC.h"
 #include "BattlegroundMgr.h"
@@ -22,6 +23,7 @@
 #include "CellImpl.h"
 #include "Containers.h"
 #include "Corpse.h"
+#include "DBCStores.h"
 #include <array>
 #include "Chat.h"
 #include "Common.h"
@@ -39,6 +41,7 @@
 #include "LocalLevelScaling.h"
 #include "Log.h"
 #include "MapMgr.h"
+#include <cmath>
 #include <limits>
 #include <set>
 #include "MiscPackets.h"
@@ -243,7 +246,7 @@ pEffect SpellEffects[TOTAL_SPELL_EFFECTS] =
     &Spell::EffectRemoveAura,                               //164 SPELL_EFFECT_REMOVE_AURA
     &Spell::EffectAscensionModifyCooldown,                  //165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN
     &Spell::EffectAscensionRestoreBaseManaPct,              //166 SPELL_EFFECT_ASCENSION_RESTORE_BASE_MANA_PCT
-    &Spell::EffectNULL,                                     //167 unknown Ascension effect
+    &Spell::EffectAscensionPlayMovie,                       //167 SPELL_EFFECT_ASCENSION_PLAY_MOVIE
     &Spell::EffectAscensionPlaySpellVisualKit,              //168 SPELL_EFFECT_ASCENSION_PLAY_SPELL_VISUAL_KIT
     &Spell::EffectAscensionSpreadAura,                      //169 SPELL_EFFECT_ASCENSION_SPREAD_AURA
     &Spell::EffectAscensionSpellFanout,                     //170 SPELL_EFFECT_ASCENSION_SPREAD_AURA_2
@@ -258,7 +261,7 @@ pEffect SpellEffects[TOTAL_SPELL_EFFECTS] =
     &Spell::EffectNULL,                                     //179 unknown Ascension effect
     &Spell::EffectNULL,                                     //180 unknown Ascension effect
     &Spell::EffectAscensionRestoreBaseHealthPct,            //181 SPELL_EFFECT_ASCENSION_RESTORE_BASE_HEALTH_PCT
-    &Spell::EffectNULL,                                     //182 unknown Ascension effect
+    &Spell::EffectAscensionFaceNearestPlayer,               //182 Ascension face nearest qualifying player
     &Spell::EffectAscensionTriggerSpellDelayed,             //183 SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED
     &Spell::EffectNULL,                                     //184 SPELL_EFFECT_ASCENSION_TRIGGER_RANDOM_SPELL
     &Spell::EffectNULL,                                     //185 unknown Ascension effect
@@ -274,7 +277,7 @@ pEffect SpellEffects[TOTAL_SPELL_EFFECTS] =
     &Spell::EffectAscensionResetCooldown,                   //195 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN
     &Spell::EffectNULL,                                     //196 unknown Ascension effect
     &Spell::EffectAscensionModifyFamilyCooldown,            //197 SPELL_EFFECT_ASCENSION_MODIFY_FAMILY_COOLDOWN
-    &Spell::EffectNULL,                                     //198 unknown Ascension effect
+    &Spell::EffectAscensionModifyFamilyDotDuration,         //198 SPELL_EFFECT_ASCENSION_MODIFY_FAMILY_DOT_DURATION
 };
 
 void Spell::EffectNULL(SpellEffIndex /*effIndex*/)
@@ -290,6 +293,7 @@ void Spell::EffectUnused(SpellEffIndex /*effIndex*/)
 namespace
 {
 constexpr uint32 ASCENSION_EARTHSHAPING_AURA = 680441;
+constexpr uint32 ASCENSION_MARK_OF_ORDER_AURA = 806269;
 constexpr uint32 ASCENSION_STATIC_AURA = 803102;
 constexpr uint32 ASCENSION_THUNDER_WARD_AURA = 800098;
 constexpr uint32 ASCENSION_CHARGED_CONDUIT_AURA = 803790;
@@ -422,10 +426,12 @@ void ModifyAscensionAuraStacks(Unit* caster, Unit* target, uint32 auraSpellId, i
     if (Aura* aura = target->GetAura(auraSpellId))
     {
         // Earthshaping's authored contract explicitly forbids refreshing its
-        // lifetime when another stack is gained. Other auras keep native
-        // ModStackAmount behavior.
+        // lifetime when another stack is gained, and Mark of Order's periodic
+        // self-stacking (806270 -> 806269) must preserve its remaining duration
+        // so the 20 s buff expires instead of refreshing indefinitely. Other
+        // auras keep native ModStackAmount behavior.
         bool preserveDuration = delta > 0 &&
-            auraSpellId == ASCENSION_EARTHSHAPING_AURA;
+            (auraSpellId == ASCENSION_EARTHSHAPING_AURA || auraSpellId == ASCENSION_MARK_OF_ORDER_AURA);
         int32 remaining = aura->GetDuration();
         aura->ModStackAmount(delta);
         if (preserveDuration)
@@ -453,6 +459,22 @@ void Spell::EffectAscensionModifyCooldown(SpellEffIndex effIndex)
     ModifyAscensionCooldown(player, effect.MiscValue, damage, effect.MiscValueB != 0);
 }
 
+void Spell::EffectAscensionPlayMovie(SpellEffIndex effIndex)
+{
+    if (effectHandleMode != SPELL_EFFECT_HANDLE_HIT_TARGET || !unitTarget)
+        return;
+
+    Player* player = unitTarget->ToPlayer();
+    if (!player || !player->IsInWorld())
+        return;
+
+    int32 const movieId = m_spellInfo->Effects[effIndex].MiscValue;
+    if (movieId <= 0 || !sMovieStore.LookupEntry(uint32(movieId)))
+        return;
+
+    player->SendMovieStart(uint32(movieId));
+}
+
 void Spell::EffectAscensionPlaySpellVisualKit(SpellEffIndex effIndex)
 {
     if (effectHandleMode != SPELL_EFFECT_HANDLE_HIT_TARGET || !unitTarget)
@@ -476,7 +498,7 @@ void Spell::EffectAscensionRestoreBaseManaPct(SpellEffIndex /*effIndex*/)
         return;
     }
 
-    if (unitTarget->IsPlayer() && !unitTarget->HasActivePowerType(POWER_MANA) &&
+    if (unitTarget->IsPlayer() && !unitTarget->CanReceivePowerFromSpell(POWER_MANA) &&
         !m_spellInfo->HasAttribute(SPELL_ATTR7_ONLY_IN_SPELLBOOK_UNTIL_LEARNED))
         return;
 
@@ -501,7 +523,10 @@ void Spell::EffectAscensionHealthPctDamage(SpellEffIndex effIndex)
         (mode == 1 && (id == 93358 || (id >= 115171 && id <= 115190)));
     if (!supported)
         return;
-    int64 const amount = int64(unitTarget->GetMaxHealth()) * int64(damage) / 100;
+    int64 amount = int64(LocalLevelScaling::PersonalDamageHealthFor(m_caster, unitTarget)) * int64(damage) / 100;
+    float const factor = AscensionBattlegroundCombat::UnscaledFactor(m_caster, unitTarget, m_spellInfo, false);
+    if (factor < 1.0f)
+        amount = int64(std::llround(double(amount) * double(factor)));
     m_damage = int32(std::min<int64>(int64(m_damage) + amount, std::numeric_limits<int32>::max()));
 }
 
@@ -797,6 +822,34 @@ void Spell::EffectAscensionSpellFanout(SpellEffIndex effIndex)
         caster->CastSpell(target, payload, TRIGGERED_FULL_MASK, nullptr, nullptr, caster->GetGUID());
 }
 
+void Spell::EffectAscensionModifyFamilyDotDuration(SpellEffIndex effIndex)
+{
+    if (effectHandleMode != SPELL_EFFECT_HANDLE_HIT_TARGET || !unitTarget || damage < 0)
+        return;
+
+    SpellEffectInfo const& effect = m_spellInfo->Effects[effIndex];
+    if (!effect.SpellClassMask)
+        return;
+
+    ObjectGuid const owner = GetOriginalCasterGUID().IsEmpty() ? m_caster->GetGUID() : GetOriginalCasterGUID();
+    for (auto const& [id, application] : unitTarget->GetAppliedAuras())
+    {
+        Aura* aura = application->GetBase();
+        SpellInfo const* info = aura->GetSpellInfo();
+        if (aura->GetCasterGUID() != owner || aura->GetDuration() <= 0 ||
+            info->SpellFamilyName != m_spellInfo->SpellFamilyName || !(info->SpellFamilyFlags & effect.SpellClassMask))
+            continue;
+        if (!info->HasAura(SPELL_AURA_PERIODIC_DAMAGE) && !info->HasAura(SPELL_AURA_PERIODIC_DAMAGE_PERCENT) &&
+            !info->HasAura(SPELL_AURA_PERIODIC_LEECH))
+            continue;
+        if (damage <= 1)
+            aura->RefreshDuration();
+        else
+            aura->SetDuration(int32(std::min<int64>(std::numeric_limits<int32>::max(),
+                int64(aura->GetDuration()) + damage)));
+    }
+}
+
 void Spell::EffectAscensionRefreshAura(SpellEffIndex effIndex)
 {
     if (effectHandleMode != SPELL_EFFECT_HANDLE_HIT_TARGET)
@@ -807,7 +860,9 @@ void Spell::EffectAscensionRefreshAura(SpellEffIndex effIndex)
     if (!target || !effect.MiscValue)
         return;
 
-    Aura* aura = target->GetAura(effect.MiscValue);
+    Aura* aura = target->GetAuraOfRankedSpell(effect.MiscValue, m_caster->GetGUID());
+    if (!aura)
+        aura = target->GetAuraOfRankedSpell(effect.MiscValue);
     if (!aura)
         return;
 
@@ -968,7 +1023,12 @@ void Spell::EffectAscensionPctDamage(SpellEffIndex effIndex)
     if (m_spellInfo->Effects[effIndex].MiscValue == 1)
         amount = CalculatePct(m_caster->CalculateDamage(BASE_ATTACK, false, true), damage);
     else
-        amount = unitTarget->CountPctFromMaxHealth(damage);
+    {
+        amount = CalculatePct(LocalLevelScaling::PersonalDamageHealthFor(m_caster, unitTarget), damage);
+        float const factor = AscensionBattlegroundCombat::UnscaledFactor(m_caster, unitTarget, m_spellInfo, false);
+        if (factor < 1.0f)
+            amount = uint32(std::llround(double(amount) * double(factor)));
+    }
 
     if (m_originalCaster)
         amount = unitTarget->SpellDamageBonusTaken(m_originalCaster, m_spellInfo, amount, SPELL_DIRECT_DAMAGE);
@@ -988,6 +1048,29 @@ void Spell::EffectAscensionRestoreBaseHealthPct(SpellEffIndex effIndex)
     m_damageBeforeTakenMods -= heal;
     heal = unitTarget->SpellHealingBonusTaken(m_originalCaster, m_spellInfo, heal, HEAL);
     m_damage -= heal;
+}
+
+void Spell::EffectAscensionFaceNearestPlayer(SpellEffIndex effIndex)
+{
+    if (effectHandleMode != SPELL_EFFECT_HANDLE_HIT || !m_caster->IsInWorld() || damage <= 0)
+        return;
+
+    int32 const requiredAura = m_spellInfo->Effects[effIndex].MiscValue;
+    if (requiredAura < 0)
+        return;
+
+    float const range = float(damage);
+    Player* target = nullptr;
+    Acore::NearestPlayerInObjectRangeCheck nearest(m_caster, range);
+    auto check = [&](Player* player)
+    {
+        return player != m_caster && (!requiredAura || player->HasAura(uint32(requiredAura))) && nearest(player);
+    };
+    Acore::PlayerLastSearcher<decltype(check)> searcher(m_caster, target, check);
+    Cell::VisitObjects(m_caster, searcher, range);
+
+    if (target)
+        m_caster->SetFacingToObject(target);
 }
 
 void Spell::EffectAscensionTriggerSpellDelayed(SpellEffIndex effIndex)
@@ -1279,7 +1362,7 @@ void Spell::EffectSchoolDMG(SpellEffIndex effIndex)
                             {
                                 if (AuraEffect* aurEff = owner->GetAuraEffect(SPELL_AURA_ADD_FLAT_MODIFIER, SPELLFAMILY_WARLOCK, 214, 0))
                                 {
-                                    int32 bp0 = aurEff->GetId() == 54037 ? 4 : 8;
+                                    int32 bp0 = sSpellMgr->GetSpellTwinSource(aurEff->GetId()) == 54037 ? 4 : 8;
                                     m_caster->CastCustomSpell(m_caster, 54425, &bp0, nullptr, nullptr, true);
                                 }
                             }
@@ -2305,7 +2388,7 @@ void Spell::EffectPowerDrain(SpellEffIndex effIndex)
 
     Powers PowerType = Powers(m_spellInfo->Effects[effIndex].MiscValue);
 
-    if (!unitTarget || !unitTarget->IsAlive() || !unitTarget->HasActivePowerType(PowerType) || damage < 0)
+    if (!unitTarget || !unitTarget->IsAlive() || !unitTarget->CanLosePowerToSpell(PowerType) || damage < 0)
         return;
 
     // add spell damage bonus
@@ -2384,7 +2467,7 @@ void Spell::EffectPowerBurn(SpellEffIndex effIndex)
 
     Powers PowerType = Powers(m_spellInfo->Effects[effIndex].MiscValue);
 
-    if (!unitTarget || !unitTarget->IsAlive() || !unitTarget->HasActivePowerType(PowerType) || damage < 0)
+    if (!unitTarget || !unitTarget->IsAlive() || !unitTarget->CanLosePowerToSpell(PowerType) || damage < 0)
         return;
 
     // burn x% of target's mana, up to maximum of 2x% of caster's mana (Mana Burn)
@@ -2497,8 +2580,9 @@ void Spell::EffectHeal(SpellEffIndex effIndex)
 
             addhealth += tickheal * tickcount;
 
-            // Glyph of Swiftmend
-            if (!caster->HasAura(54824))
+            // Glyph of Swiftmend (118033: the classless glyph; Ascension's 54824 is another glyph)
+            // 415014 Everliving (Mystic Enchant): the HoTs stay too
+            if (!caster->HasAura(54824) && !caster->HasAura(118033) && !caster->HasAura(415014))
                 unitTarget->RemoveAura(targetAura->GetId(), targetAura->GetCasterGUID());
 
             //addhealth += tickheal * tickcount;
@@ -2804,7 +2888,7 @@ void Spell::EffectPersistentAA(SpellEffIndex effIndex)
     if (!m_spellAura)
     {
         Unit* caster = m_caster->GetEntry() == WORLD_TRIGGER ? m_originalCaster : m_caster;
-        float radius = m_spellInfo->Effects[effIndex].CalcRadius(caster);
+        float radius = m_spellInfo->Effects[effIndex].CalcRadius(caster) * m_spellValue->RadiusMod;
 
         // Caster not in world, might be spell triggered from aura removal
         if (!caster->IsInWorld() || !caster->FindMap() || !ObjectAccessor::GetUnit(*caster, caster->GetGUID())) // pussywizard: temporary crash fix (FindMap and GetUnit are mine)
@@ -4468,7 +4552,7 @@ void Spell::EffectWeaponDmg(SpellEffIndex effIndex)
             }
         case SPELLFAMILY_PALADIN:
             {
-                switch (m_spellInfo->Id)
+                switch (sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 53385 ? 53385 : m_spellInfo->Id)
                 {
                     case 20467: // Seal of Command Unleashed
                         spell_bonus += int32(0.08f * m_caster->GetTotalAttackPowerValue(BASE_ATTACK));
@@ -5943,7 +6027,8 @@ void Spell::EffectCharge(SpellEffIndex /*effIndex*/)
             // charge changes fall time
             player->SetFallInformation(GameTime::GetGameTime().count(), m_caster->GetPositionZ());
 
-            if (!m_spellInfo->HasAttribute(SPELL_ATTR0_CANCELS_AUTO_ATTACK_COMBAT) && !m_spellInfo->IsPositive() && m_caster->GetTarget() == unitTarget->GetGUID())
+            if (!m_spellInfo->HasAttribute(SPELL_ATTR0_CANCELS_AUTO_ATTACK_COMBAT) && !m_spellInfo->IsPositive() &&
+                m_caster->GetTarget() == unitTarget->GetGUID() && m_caster->IsValidAttackTarget(unitTarget))
             {
                 targetGUID = unitTarget->GetGUID();
             }

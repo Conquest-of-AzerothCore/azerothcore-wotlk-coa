@@ -42,25 +42,37 @@
  *                                     that grows with them
  *   Fierce Blow         every 9s      tank
  *
- * The Will of Soggoth
+ * The Will of Soggoth (shielded, bound by his heralds' beams, until all three die;
+ * a wipe brings every herald back)
+ *   Corla               Mind Flay every 6s, Shadow Nova every 20s
+ *   Azil                Horror Bolt every 3s, Waking Tear every 20s
+ *   Drahga              Scorching Ray every 3s, Meteor every 20s
+ *   all three           Fierce Blow every 8s, Blink to a player every 25s
  *   Void Beam           every 2s      a random player
  *   Waking Tear         every 22.1s   3s cast: a tear at a player for 20s
  *   Waking Nightmare    every 33.1s   six Psychophages rise around a player
- *   Visions of Ny'alotha every 45s    4s cast: everyone, then after 6s a void
- *                                     explosion under each of them
+ *   Visions of Ny'alotha every 45s    4s cast marks everyone; 5s later each
+ *                                     marked player is hit and explodes (5 yards)
  *   Fierce Blow         every 7.8s    tank
+ * His health is per player in his map (10 to 40), and only the Normal difficulties
+ * are open; his shrine, rewards and portal out are boss_soggoth_instance_coa.cpp.
  *
  * Atal'zul, the Soulreaver, with Zul'rogg (map 890; two kills in the log of
  * 25.08.2026, same spell damage on both, see the level table for health)
  *   Spectral Bolt       every 1.5s    his tank, stacking shadow damage taken
  *   Spectral Volley     every 12s     3s cast, everyone
- *   Land of the Dead    every 61.4s   six seconds: a Damned Wight a second at
- *                                     the raid, a choking cloud every other
+ *   Land of the Dead    every 61.4s   six seconds: a choking cloud every other
+ *                                     second at a player, a Damned Wight a
+ *                                     second rising from the last cloud
  *   Spectral Veil       at 80/60/40/20%  a channel of up to 100s: shadow damage
- *                                     to everyone each second, growing, and a
- *                                     Restless Spirit that bombs where it lands.
- *                                     One Soul Vessel wakes; its death breaks
- *                                     the veil and gives the raid Soul Release.
+ *                                     to everyone each second, growing. The four
+ *                                     Soul Vessels open: each spawns Restless
+ *                                     Spirits that blow up unless killed or
+ *                                     interrupted. Breaking one vessel ends the
+ *                                     veil, shields the rest and gives the raid
+ *                                     Soul Release.
+ *   Both start ghostly and untouchable until the four Soul Vessels are
+ *   clicked; Zul'rogg then jumps down from the pyramid.
  *   Zul'rogg            Fierce Blow every 7.6s, Titanic Crush every 10.8s,
  *                       Consume Life every 8s; cannot die while Atal'zul lives
  *
@@ -87,6 +99,8 @@
 #include "ScriptedGossip.h"
 #include "LootMgr.h"
 #include "Map.h"
+#include "MoveSpline.h"
+#include "MapCollisionData.h"
 #include "MapMgr.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -160,6 +174,25 @@ namespace
         me->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, float(lv->health));
         me->UpdateMaxHealth();
         me->SetFullHealth();
+    }
+
+    // Health per player in the boss' map, counted from 10 to 40, keeping his health percentage.
+    constexpr uint32 FLEX_MIN_PLAYERS = 10;
+    constexpr uint32 FLEX_MAX_PLAYERS = 40;
+
+    void ApplyFlexHealth(Creature* me, uint32 offset = 0)
+    {
+        Level const* lv = LevelOf(me);
+        if (!lv || !lv->health)
+            return;
+        uint32 const players = std::clamp<uint32>(me->GetMap()->GetPlayersCountExceptGMs(), FLEX_MIN_PLAYERS,
+            FLEX_MAX_PLAYERS);
+        float const pct = me->GetHealthPct();
+        uint32 const health = lv->health * (players + offset);
+        me->SetCreateHealth(health);
+        me->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, float(health));
+        me->UpdateMaxHealth();
+        me->SetHealth(std::max<uint32>(uint32(me->GetMaxHealth() * pct / 100.0f), 1));
     }
 
     class coa_world_boss_level_loader : public WorldScript
@@ -263,11 +296,9 @@ namespace
     constexpr uint32 GO_SETIS_EXIT = 64601;
     constexpr uint32 SETIS_MAP = 880;
     constexpr uint32 SETIS_SHRINE_TEXT = 64600;
-    constexpr uint32 SETIS_MIN_FLEX = 10;
-    constexpr uint32 SETIS_MAX_FLEX = 40;
     constexpr uint32 ITEM_RUNE_OF_ASCENSION = 375250;
     constexpr uint32 ITEM_BAZAAR_TOKEN = 975001;
-    constexpr uint32 ITEM_TREASURES_OF_AZEROTH = 978059;
+    constexpr uint32 ITEM_TREASURES_OF_AZEROTH = 1615011;
     constexpr uint32 SETIS_RUNES = 250;
     constexpr uint32 SETIS_TOKENS_MIN = 100;
     constexpr uint32 SETIS_TOKENS_MAX = 150;
@@ -275,7 +306,7 @@ namespace
     constexpr uint8 SETIS_HEROIC_GROUP = 2;
     constexpr uint16 SMSG_COA_CHECKPOINTS_ENABLED = 0x767;
     constexpr uint16 CMSG_COA_RESPAWN_AT_CHECKPOINT = 0x774;
-    Position const SetisEntrance = { -8093.0f, 1663.6f, 12.9f, 0.0f };
+    Position const SetisEntrance = { -7922.047f, 1675.575f, 0.046f, 4.773f };
     Position const SetisShrine = { -7864.724f, 1326.674f, -7.357f, 5.4786f };
     constexpr float SETIS_SHRINE_ARRIVAL = 20.0f;
     Position const SetisExitPortal = { -7970.9f, 1507.22f, 2.61f, 0.0f };
@@ -312,30 +343,15 @@ namespace
             _frenzy = _armageddon = false;
             _marks.clear();
             me->SetLootMode(me->GetMap()->IsHeroic() ? LOOT_MODE_HARD_MODE_1 : LOOT_MODE_DEFAULT);
-            ApplyFlexHealth();
+            ApplyFlexHealth(me);
             // Reflected Firebolts in the log: fire (and arcane) comes back.
             DoCastSelf(SPELL_FIRE_REFLECT, true);
         }
 
         void JustEngagedWith(Unit* who) override
         {
-            ApplyFlexHealth();
+            ApplyFlexHealth(me);
             custom_world_boss_coa::JustEngagedWith(who);
-        }
-
-        void ApplyFlexHealth()
-        {
-            Level const* lv = LevelOf(me);
-            if (!lv || !lv->health)
-                return;
-            uint32 const players = std::clamp<uint32>(me->GetMap()->GetPlayersCountExceptGMs(), SETIS_MIN_FLEX,
-                SETIS_MAX_FLEX);
-            float const pct = me->GetHealthPct();
-            uint32 const health = lv->health * players;
-            me->SetCreateHealth(health);
-            me->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, float(health));
-            me->UpdateMaxHealth();
-            me->SetHealth(std::max<uint32>(uint32(me->GetMaxHealth() * pct / 100.0f), 1));
         }
 
         void Schedule() override
@@ -522,7 +538,7 @@ namespace
     };
 
     // Ascension's death dialog offers "Last Checkpoint" in a raid whose checkpoints are on (SMSG 0x767, u8);
-    // the button sends CMSG 0x774 (u8 1). In Setis' map it carries the body back to the entrance.
+    // the button sends CMSG 0x774 (u8 1). In every world boss map it carries the body back to the entrance.
     std::mutex g_checkpointLock;
     std::unordered_set<uint32> g_checkpointRequests;
     std::atomic<uint32> g_checkpointCount{0};
@@ -547,16 +563,36 @@ namespace
         }
     };
 
+    // Every world boss map Ascension built has its own graveyard (WorldSafeLocs 6080-6090): Last Checkpoint carries
+    // a dead player's body there.
+    std::map<uint32, Position> const WorldBossCheckpoints = {
+        { 880, { -8093.0f, 1663.6f, 12.9f, 0.0f } },
+        { 881, { 2948.83f, -4882.32f, 241.06f, 0.0f } },
+        { 882, { -12569.7f, -2373.38f, 53.65f, 0.0f } },
+        { 883, { 4410.54f, 269.28f, 78.02f, 0.0f } },
+        { 884, { -4751.12f, 2466.51f, -82.41f, 0.0f } },
+        { 885, { 3270.86f, -3730.45f, 125.11f, 0.0f } },
+        { 886, { -2855.81f, 1784.38f, 29.95f, 0.0f } },
+        { 887, { 699.75f, -4090.8f, 100.71f, 0.0f } },
+        { 888, { -10401.3f, -377.87f, 48.53f, 0.0f } },
+        { 889, { 4741.1f, -4934.99f, 695.78f, 0.0f } },
+        { 890, { 3353.02f, -4844.59f, 167.44f, 0.0f } },
+    };
+
     class setis_checkpoint_players : public PlayerScript
     {
     public:
         setis_checkpoint_players()
-            : PlayerScript("setis_checkpoint_players", {PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED}) { }
+            : PlayerScript("setis_checkpoint_players", {PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED,
+                PLAYERHOOK_ON_LOGIN}) { }
+
+        // A relog inside a boss map gets the Last Checkpoint button back too.
+        void OnPlayerLogin(Player* player) override { OnPlayerMapChanged(player); }
 
         void OnPlayerMapChanged(Player* player) override
         {
             WorldPacket packet(SMSG_COA_CHECKPOINTS_ENABLED, 1);
-            packet << uint8(player->GetMapId() == SETIS_MAP ? 1 : 0);
+            packet << uint8(WorldBossCheckpoints.count(player->GetMapId()) ? 1 : 0);
             player->SendDirectMessage(&packet);
         }
 
@@ -570,10 +606,12 @@ namespace
                     return;
                 --g_checkpointCount;
             }
-            if (player->GetMapId() != SETIS_MAP || player->IsAlive() || player->HasPlayerFlag(PLAYER_FLAGS_GHOST))
+            auto const checkpoint = WorldBossCheckpoints.find(player->GetMapId());
+            if (checkpoint == WorldBossCheckpoints.end() || player->IsAlive()
+                || player->HasPlayerFlag(PLAYER_FLAGS_GHOST))
                 return;
-            player->NearTeleportTo(SetisEntrance.GetPositionX(), SetisEntrance.GetPositionY(),
-                SetisEntrance.GetPositionZ(), SetisEntrance.GetOrientation());
+            Position const& at = checkpoint->second;
+            player->NearTeleportTo(at.GetPositionX(), at.GetPositionY(), at.GetPositionZ(), at.GetOrientation());
         }
     };
 
@@ -589,6 +627,8 @@ namespace
         SPELL_WATER_SPIKE       = 2119765,
         SPELL_HAIL              = 2119769,
         SPELL_HAIL_SHARD        = 2119773,
+        SPELL_HAIL_MISSILE_LEFT = 2119771,
+        SPELL_HAIL_MISSILE_RIGHT= 2119772,
         SPELL_STEAL_WARMTH      = 2119777,
         SPELL_CHILLED           = 2119778,
         SPELL_SHOCK_FROST       = 2119779,
@@ -603,23 +643,158 @@ namespace
     enum SnowgraveEvents
     {
         EW_STOMP = 1, EW_HAIL, EW_GRASP, EW_WARMTH, EW_SHOCK, EW_FIERCE,
-        TW_ICICLE_WARN, TW_ICICLE, TW_HAIL, TW_RING, TW_RING_HIT, TW_WARMTH,
+        TW_ICICLE_WARN, TW_ICICLE, TW_HAIL, TW_HAIL_IMPACT, TW_RING, TW_RING_HIT, TW_WARMTH,
     };
 
     constexpr uint8 CHILL_FROZEN      = 10;
-    constexpr float HUDDLE_RANGE      = 2.0f;   // Body Heat's radius
-    constexpr uint8 HAIL_VOLLEYS      = 4;
-    constexpr uint8 GRASP_RINGS       = 8;
+    constexpr uint32 GO_FALLEN_ICICLE = 978098;
+    constexpr float HUDDLE_RANGE      = 5.0f;   // close enough to share Body Heat
+    constexpr uint8 HAIL_VOLLEYS      = 20;  // one shard every 150 ms through the 3s channel
+    constexpr float HAIL_RADIUS       = 5.0f;
+    constexpr float RING_THROW_XY     = 8.0f;   // about six yards, onto the next ring
+    constexpr float RING_THROW_Z      = 4.0f;
+    constexpr uint8 GRASP_RINGS       = 6;
+    constexpr uint32 GO_STALACTITE    = 978099;
+    constexpr float STALACTITE_GRID   = 12.0f;
+    constexpr float STALACTITE_REACH  = 115.0f;
+    constexpr float CEILING_SEARCH    = 90.0f;
+    constexpr float STALACTITE_SINK   = 4.0f;
+    constexpr Milliseconds ICICLE_IMPACT = 4000ms;
+    constexpr uint32 NPC_FALLING_ICICLE = 978100;
+    constexpr float CAVE_FLOOR_STEP   = 10.0f;
+    constexpr float STALACTITE_PICK   = 10.0f;
+    constexpr float SNOWGRAVE_LEASH   = 120.0f;
 
     struct boss_snowgrave_coa : public custom_world_boss_coa
     {
         explicit boss_snowgrave_coa(Creature* creature) : custom_world_boss_coa(creature) { }
 
+        void ApplyFlex()
+        {
+            Level const* lv = LevelOf(me);
+            if (!lv || !lv->health)
+                return;
+            uint32 const players = std::clamp<uint32>(me->GetMap()->GetPlayersCountExceptGMs(), 10, 40);
+            float const pct = me->GetHealthPct();
+            uint32 const health = lv->health * players;
+            me->SetCreateHealth(health);
+            me->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, float(health));
+            me->UpdateMaxHealth();
+            me->SetHealth(std::max<uint32>(uint32(me->GetMaxHealth() * pct / 100.0f), 1));
+            me->ResetPlayerDamageReq();
+        }
+
+        void JustEngagedWith(Unit* who) override
+        {
+            ApplyFlex();
+            custom_world_boss_coa::JustEngagedWith(who);
+        }
+
         void Reset() override
         {
             custom_world_boss_coa::Reset();
+            me->SetLootMode(me->GetMap()->IsHeroic() ? LOOT_MODE_HARD_MODE_1 : LOOT_MODE_DEFAULT);
+            _hailImpacts.clear();
+            ApplyFlex();
             DoCastSelf(SPELL_FROZEN_CLUB, true);
             _stomps = 0;
+            ClearIcicles();
+            _hung = false;
+        }
+
+        void UpdateAI(uint32 diff) override
+        {
+            if (!_hung && me->IsInWorld())
+            {
+                _hung = true;
+                HangStalactites();
+            }
+            if (me->IsInCombat() && me->GetExactDist2d(&me->GetHomePosition()) > SNOWGRAVE_LEASH)
+            {
+                EnterEvadeMode();
+                return;
+            }
+            custom_world_boss_coa::UpdateAI(diff);
+        }
+
+        void HangStalactites()
+        {
+            Position const& home = me->GetHomePosition();
+            Map* map = me->GetMap();
+            StaticVMapCollisionData const& tree = map->GetMapCollisionData().GetStaticTree();
+            for (float dx = -STALACTITE_REACH; dx <= STALACTITE_REACH; dx += STALACTITE_GRID)
+                for (float dy = -STALACTITE_REACH; dy <= STALACTITE_REACH; dy += STALACTITE_GRID)
+                {
+                    if (dx * dx + dy * dy > STALACTITE_REACH * STALACTITE_REACH)
+                        continue;
+                    float const x = home.GetPositionX() + dx + frand(-2.0f, 2.0f);
+                    float const y = home.GetPositionY() + dy + frand(-2.0f, 2.0f);
+                    float const ground = map->GetHeight(me->GetPhaseMask(), x, y, home.GetPositionZ() + 10.0f);
+                    if (ground <= INVALID_HEIGHT || std::fabs(ground - home.GetPositionZ()) > CAVE_FLOOR_STEP ||
+                        !map->isInLineOfSight(home.GetPositionX(), home.GetPositionY(), home.GetPositionZ() + 5.0f,
+                            x, y, ground + 5.0f, me->GetPhaseMask(), LINEOFSIGHT_ALL_CHECKS,
+                            VMAP::ModelIgnoreFlags::Nothing))
+                        continue;
+                    float rx, ry, rz;
+                    if (!tree.GetObjectHitPos(x, y, ground + 2.0f, x, y, ground + CEILING_SEARCH, rx, ry, rz, -0.5f) ||
+                        rz >= ground + CEILING_SEARCH - 1.0f)
+                        continue;
+                    float const turn = frand(0.0f, 2 * float(M_PI));
+                    if (GameObject* hanging = me->SummonGameObject(GO_STALACTITE, x, y, rz - STALACTITE_SINK, turn,
+                            0, 0, 0, 0, 0))
+                    {
+                        hanging->SetTransportPathRotation(1.0f, 0.0f, 0.0f, 0.0f);
+                        _stalactites.push_back({ Position(x, y, ground), rz - STALACTITE_SINK, hanging->GetGUID() });
+                    }
+                }
+        }
+
+        void JustDied(Unit* killer) override
+        {
+            ClearIcicles();
+            custom_world_boss_coa::JustDied(killer);
+        }
+
+        void ClearIcicles()
+        {
+            me->RemoveDynObject(SPELL_WATER_SPIKE);
+            me->RemoveDynObject(SPELL_ICE_SPIKE_WARNING);
+            me->RemoveDynObject(SPELL_CAVE_IN_WARNING);
+            me->GetMap()->DoForAllPlayers([](Player* p) { p->RemoveAurasDueToSpell(SPELL_CHILLED); });
+            for (ObjectGuid const& guid : _fallen)
+                if (GameObject* icicle = me->GetMap()->GetGameObject(guid))
+                    icicle->DespawnOrUnsummon();
+            _fallen.clear();
+            for (Stalactite const& stalactite : _stalactites)
+                if (GameObject* hanging = me->GetMap()->GetGameObject(stalactite.hanging))
+                    hanging->DespawnOrUnsummon();
+            _stalactites.clear();
+            DespawnFalling();
+        }
+
+        static Milliseconds FallTime(float height)
+        {
+            return Milliseconds(uint32(std::sqrt(2.0f * std::max(height, 0.0f) / Movement::gravity) * 1000));
+        }
+
+        void Drop(Position const& ground, float ceiling)
+        {
+            if (!me->IsInCombat())
+                return;
+            if (Creature* falling = me->SummonCreature(NPC_FALLING_ICICLE, ground.GetPositionX(), ground.GetPositionY(),
+                    ceiling, frand(0.0f, 2 * float(M_PI)), TEMPSUMMON_TIMED_DESPAWN, 6000))
+            {
+                falling->GetMotionMaster()->MoveFall();
+                _falling.push_back(falling->GetGUID());
+            }
+        }
+
+        void DespawnFalling()
+        {
+            for (ObjectGuid const& guid : _falling)
+                if (Creature* falling = ObjectAccessor::GetCreature(*me, guid))
+                    falling->DespawnOrUnsummon();
+            _falling.clear();
         }
 
         void Schedule() override
@@ -675,7 +850,7 @@ namespace
                 }
                 case SPELL_HAIL:
                     _hailVolleys = HAIL_VOLLEYS;
-                    _clock.ScheduleEvent(TW_HAIL, 500ms);
+                    _clock.ScheduleEvent(TW_HAIL, 150ms);
                     break;
                 case SPELL_WINTERS_GRASP:
                     _ring = _ringHit = 0;
@@ -721,35 +896,71 @@ namespace
                     _icicles.clear();
                     for (Player* p : pool)
                     {
-                        _icicles.push_back(p->GetPosition());
-                        CastAt(p->GetPosition(), SPELL_CAVE_IN_WARNING);
+                        auto nearest = _stalactites.end();
+                        for (auto it = _stalactites.begin(); it != _stalactites.end(); ++it)
+                            if (it->hanging && p->GetExactDist2d(&it->ground) < STALACTITE_PICK &&
+                                (nearest == _stalactites.end() ||
+                                 p->GetExactDist2d(&it->ground) < p->GetExactDist2d(&nearest->ground)))
+                                nearest = it;
+                        if (nearest == _stalactites.end())
+                            continue;
+                        Milliseconds const dropAt = std::max(ICICLE_IMPACT - FallTime(nearest->ceiling -
+                            nearest->ground.GetPositionZ()), 0ms);
+                        if (GameObject* hanging = me->GetMap()->GetGameObject(nearest->hanging))
+                            hanging->DespawnOrUnsummon(dropAt);
+                        nearest->hanging.Clear();
+                        _icicles.push_back(nearest->ground);
+                        CastAt(nearest->ground, SPELL_CAVE_IN_WARNING);
+                        Position const ground = nearest->ground;
+                        float const ceiling = nearest->ceiling;
+                        me->m_Events.AddEventAtOffset([this, ground, ceiling]() { Drop(ground, ceiling); }, dropAt);
                     }
-                    _clock.ScheduleEvent(TW_ICICLE, 4s);
+                    _clock.ScheduleEvent(TW_ICICLE, ICICLE_IMPACT);
                     break;
                 }
                 case TW_ICICLE:
+                    DespawnFalling();
+                    me->RemoveDynObject(SPELL_WATER_SPIKE);
                     for (Position const& pos : _icicles)
+                    {
                         CastAt(pos, SPELL_WATER_SPIKE);
+                        if (GameObject* icicle = me->SummonGameObject(GO_FALLEN_ICICLE, pos.GetPositionX(),
+                                pos.GetPositionY(), pos.GetPositionZ(), frand(0.0f, 2 * float(M_PI)), 0, 0, 0, 0, 0))
+                            _fallen.push_back(icicle->GetGUID());
+                    }
                     break;
                 case TW_HAIL:
+                    // Each volley is thrown at where the target stands now: the shards follow them, and land where
+                    // they were, so one who keeps moving leaves a trail of them behind.
                     if (Unit* t = ObjectAccessor::GetUnit(*me, _hailTarget))
                     {
-                        float const toward = me->GetAngle(t);
-                        for (Player* p : PlayersWithin(me, 40.0f))
-                        {
-                            float const off = Position::NormalizeOrientation(me->GetAngle(p) - toward);
-                            if (off < float(M_PI) / 8 || off > 2 * float(M_PI) - float(M_PI) / 8)
-                                me->CastSpell(p, SPELL_HAIL_SHARD, true);
-                        }
+                        Position pos = t->GetPosition();
+                        pos.m_positionZ = me->GetMap()->GetHeight(me->GetPhaseMask(), pos.GetPositionX(),
+                            pos.GetPositionY(), pos.GetPositionZ() + 2.0f);
+                        CastAt(pos, _hailVolleys % 2 ? SPELL_HAIL_MISSILE_LEFT : SPELL_HAIL_MISSILE_RIGHT);
+                        _hailImpacts.push_back(pos);
+                        uint32 const flight = uint32(me->GetExactDist(&pos) / 60.0f * 1000);
+                        _clock.ScheduleEvent(TW_HAIL_IMPACT, Milliseconds(flight));
                     }
                     if (--_hailVolleys)
-                        _clock.ScheduleEvent(TW_HAIL, 750ms);
+                        _clock.ScheduleEvent(TW_HAIL, 150ms);
+                    break;
+                case TW_HAIL_IMPACT:
+                    if (!_hailImpacts.empty())
+                    {
+                        Position const pos = _hailImpacts.front();
+                        _hailImpacts.erase(_hailImpacts.begin());
+                        for (Player* p : PlayersWithin(me, 100.0f))
+                            if (p->GetExactDist2d(&pos) < HAIL_RADIUS)
+                                me->CastSpell(p, SPELL_HAIL_SHARD, true);
+                    }
                     break;
                 case TW_RING:
                 {
-                    // A ring every 1.5s, six yards further out, a spike every seven yards on it.
+                    // A ring every 1.5s, six yards further out, a spike every twelve yards on it (at most twelve, so a
+                    // full raid's clients are not flooded with spike effects).
                     float const radius = 6.0f * (_ring + 1);
-                    uint32 const spikes = std::max<uint32>(6, uint32(2 * float(M_PI) * radius / 7.0f));
+                    uint32 const spikes = std::clamp<uint32>(uint32(2 * float(M_PI) * radius / 12.0f), 6, 12);
                     std::vector<Position>& ring = _ringSpikes[_ring % 2];
                     ring.clear();
                     for (uint32 i = 0; i < spikes; ++i)
@@ -768,9 +979,25 @@ namespace
                     break;
                 }
                 case TW_RING_HIT:
+                {
+                    float const radius = 6.0f * (_ringHit + 1);
+                    std::vector<Player*> onRing = PlayersWithin(me, radius + 3.0f);
+                    std::erase_if(onRing, [&](Player* p) { return me->GetExactDist2d(p) < radius - 3.0f; });
+                    // The spikes nobody stands by; those under a player are cast at that player below.
                     for (Position const& pos : _ringSpikes[_ringHit++ % 2])
-                        CastAt(pos, SPELL_ICE_SPIKE);
+                        if (std::none_of(onRing.begin(), onRing.end(),
+                                [&](Player* p) { return p->GetExactDist2d(&pos) < 6.0f; }))
+                            CastAt(pos, SPELL_ICE_SPIKE);
+                    // Everyone on the ring is hit and thrown outward onto the next ring, six yards out. No spell
+                    // effect per player: a full raid on one ring would flood the clients with spikes.
+                    int32 const spike = Info(me, SPELL_ICE_SPIKE);
+                    for (Player* p : onRing)
+                    {
+                        Hit(me, p, SPELL_ICE_SPIKE, spike);
+                        p->KnockbackFrom(me->GetPositionX(), me->GetPositionY(), RING_THROW_XY, RING_THROW_Z);
+                    }
                     break;
+                }
                 case TW_WARMTH:
                     // Isolated players gain a stack each second, huddled ones lose one.
                     for (Player* p : PlayersWithin(me, 100.0f))
@@ -793,6 +1020,9 @@ namespace
                     }
                     if (--_warmthSeconds)
                         _clock.ScheduleEvent(TW_WARMTH, 1s);
+                    else
+                        for (Player* p : PlayersWithin(me, 100.0f))
+                            p->RemoveAurasDueToSpell(SPELL_CHILLED);
                     break;
             }
         }
@@ -805,7 +1035,18 @@ namespace
         uint8 _ringHit = 0;
         uint8 _warmthSeconds = 0;
         ObjectGuid _hailTarget;
+        std::vector<Position> _hailImpacts;
         std::vector<Position> _icicles;
+        struct Stalactite
+        {
+            Position ground;
+            float ceiling;
+            ObjectGuid hanging;
+        };
+        std::vector<Stalactite> _stalactites;
+        std::vector<ObjectGuid> _falling;
+        bool _hung = false;
+        std::vector<ObjectGuid> _fallen;
         std::vector<Position> _ringSpikes[2];
     };
 
@@ -818,11 +1059,45 @@ namespace
         SPELL_VISIONS_HIT       = 2119313,
         SPELL_VOID_REND         = 2119314,
         SPELL_WAKING_TEAR       = 2119315,
-        SPELL_TEAR_ZONE         = 2119317,
         SPELL_TEAR_HIT          = 2119319,
         SPELL_WAKING_NIGHTMARE  = 2119320,
+        SPELL_HOVER_FALL        = 2119354,
+        SPELL_TWILIGHT_SHIELD   = 2119350,
+        SPELL_TWILIGHT_BEAM     = 2119351,
+        SPELL_GHOSTLY           = 22650,
+        SPELL_TEAR_MISSILE      = 2119316,
+        NPC_SOGGOTH             = 64605,
         NPC_PSYCHOPHAGE         = 454004,
+        NPC_CORLA               = 64606,
+        NPC_AZIL                = 64607,
+        NPC_DRAHGA              = 64608,
     };
+
+    constexpr std::array<uint32, 3> SoggothHeralds = { NPC_CORLA, NPC_AZIL, NPC_DRAHGA };
+    constexpr float HERALD_RANGE = 200.0f;
+    constexpr float VOID_REND_RADIUS = 5.0f;
+    constexpr uint32 SOGGOTH_HEALTH_OFFSET = 14;
+
+    void RespawnHeralds(Creature* me)
+    {
+        std::array<uint32, 4> const encounter = { NPC_SOGGOTH, NPC_CORLA, NPC_AZIL, NPC_DRAHGA };
+        for (uint32 entry : encounter)
+        {
+            std::list<Creature*> members;
+            me->GetCreatureListWithEntryInGrid(members, entry, HERALD_RANGE);
+            for (Creature* member : members)
+                if (member != me && member->IsAlive() && member->IsInCombat())
+                    return;
+        }
+        for (uint32 entry : SoggothHeralds)
+        {
+            std::list<Creature*> heralds;
+            me->GetCreatureListWithEntryInGrid(heralds, entry, HERALD_RANGE);
+            for (Creature* herald : heralds)
+                if (!herald->IsAlive())
+                    herald->Respawn(true);
+        }
+    }
 
     enum SoggothEvents
     {
@@ -842,6 +1117,69 @@ namespace
             custom_world_boss_coa::Reset();
             _summons.DespawnAll();
             _tears.clear();
+            ApplyFlexHealth(me, SOGGOTH_HEALTH_OFFSET);
+            Shield(HeraldsAlive());
+        }
+
+        void EnterEvadeMode(EvadeReason why) override
+        {
+            custom_world_boss_coa::EnterEvadeMode(why);
+            RespawnHeralds(me);
+        }
+
+        bool HeraldsAlive()
+        {
+            for (uint32 entry : SoggothHeralds)
+                if (me->FindNearestCreature(entry, HERALD_RANGE, true))
+                    return true;
+            return false;
+        }
+
+        void Shield(bool shield)
+        {
+            _shielded = shield;
+            me->SetReactState(shield ? REACT_PASSIVE : REACT_AGGRESSIVE);
+            if (shield)
+            {
+                me->SetUnitFlag(UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_NOT_SELECTABLE);
+                if (!me->HasAura(SPELL_TWILIGHT_SHIELD))
+                    DoCastSelf(SPELL_TWILIGHT_SHIELD, true);
+                if (!me->HasAura(SPELL_GHOSTLY))
+                    DoCastSelf(SPELL_GHOSTLY, true);
+                return;
+            }
+            me->RemoveUnitFlag(UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_NOT_SELECTABLE);
+            me->RemoveAurasDueToSpell(SPELL_TWILIGHT_SHIELD);
+            me->RemoveAurasDueToSpell(SPELL_TWILIGHT_BEAM);
+            me->RemoveAurasDueToSpell(SPELL_GHOSTLY);
+            DoCastSelf(SPELL_HOVER_FALL, true);
+            DoZoneInCombat(me, 200.0f);
+        }
+
+        void UpdateAI(uint32 diff) override
+        {
+            if (!me->IsInCombat())
+            {
+                _heraldCheck -= Milliseconds(diff);
+                if (_heraldCheck <= 0ms)
+                {
+                    _heraldCheck = 1s;
+                    bool const alive = HeraldsAlive();
+                    if (alive && (!_shielded || !me->HasAura(SPELL_TWILIGHT_SHIELD)))
+                        Shield(true);
+                    else if (!alive && _shielded)
+                        Shield(false);
+                }
+                if (_shielded)
+                    return;
+            }
+            custom_world_boss_coa::UpdateAI(diff);
+        }
+
+        void JustEngagedWith(Unit* who) override
+        {
+            ApplyFlexHealth(me, SOGGOTH_HEALTH_OFFSET);
+            custom_world_boss_coa::JustEngagedWith(who);
         }
 
         void JustDied(Unit* /*killer*/) override { _summons.DespawnAll(); }
@@ -898,17 +1236,14 @@ namespace
         {
             if (spell->Id == SPELL_WAKING_TEAR)
             {
-                CastAt(_tearSpot, SPELL_TEAR_ZONE);
+                CastAt(_tearSpot, SPELL_TEAR_MISSILE);
                 _tears.push_back({ _tearSpot, TEAR_SECONDS });
             }
             else if (spell->Id == SPELL_VISIONS)
             {
                 for (Player* p : PlayersWithin(me, 200.0f))
-                {
-                    me->CastSpell(p, SPELL_VISIONS_HIT, true);
                     me->CastSpell(p, SPELL_VISIONS_MARK, true);
-                }
-                _clock.ScheduleEvent(TG_REND, 6s);
+                _clock.ScheduleEvent(TG_REND, 5s);
             }
         }
 
@@ -920,7 +1255,8 @@ namespace
                     for (auto it = _tears.begin(); it != _tears.end();)
                     {
                         for (Player* p : Players(me, [&](Player* x) { return x->IsWithinDist3d(&it->first, TEAR_RADIUS); }))
-                            me->CastSpell(p, SPELL_TEAR_HIT, true);
+                            SpellDamage(me, p, SPELL_TEAR_HIT, uint32(Info(me, SPELL_TEAR_HIT)),
+                                SPELL_SCHOOL_MASK_SHADOW);
                         it = --it->second ? std::next(it) : _tears.erase(it);
                     }
                     _clock.ScheduleEvent(TG_TEAR_SECOND, 1s);
@@ -937,18 +1273,219 @@ namespace
                     break;
                 }
                 case TG_REND:
-                    for (Player* p : PlayersWithin(me, 200.0f))
-                        if (p->HasAura(SPELL_VISIONS_MARK))
-                            me->CastSpell(p, SPELL_VOID_REND, true);
+                {
+                    std::vector<Player*> const players = PlayersWithin(me, 200.0f);
+                    for (Player* marked : players)
+                    {
+                        if (!marked->HasAura(SPELL_VISIONS_MARK))
+                            continue;
+                        me->CastSpell(marked, SPELL_VOID_REND, true);
+                        SpellDamage(me, marked, SPELL_VISIONS_HIT, uint32(Info(me, SPELL_VISIONS_HIT)),
+                            SPELL_SCHOOL_MASK_SHADOW);
+                        for (Player* p : players)
+                            if (p->IsWithinDist3d(marked, VOID_REND_RADIUS))
+                                SpellDamage(me, p, SPELL_VOID_REND,
+                                    uint32(Info(me, SPELL_VOID_REND, 1)), SPELL_SCHOOL_MASK_SHADOW);
+                    }
                     break;
+                }
             }
         }
 
     private:
+        bool _shielded = false;
+        Milliseconds _heraldCheck = 1s;
         SummonList _summons;
         Position _tearSpot;
         Position _nightmare;
         uint8 _phages = 0;
+        std::vector<std::pair<Position, uint32>> _tears;
+    };
+
+    enum HeraldSpells
+    {
+        SPELL_BLINK             = 2119353,
+        SPELL_MIND_FLAY         = 2119361,
+        SPELL_MIND_FLAY_HIT     = 2119363,
+        SPELL_MIND_FLAY_INFO    = 2119360,
+        SPELL_SHADOW_NOVA       = 254454,
+        SPELL_HORROR_BOLT       = 2119371,
+        SPELL_HORROR_BOLT_HIT   = 2119372,
+        SPELL_HORROR_BOLT_INFO  = 2119370,
+        SPELL_HERALD_TEAR       = 2119373,
+        SPELL_HERALD_TEAR_FALL  = 2119374,
+        SPELL_HERALD_TEAR_HIT   = 2119377,
+        SPELL_SCORCHING_RAY     = 2119381,
+        SPELL_SCORCHING_INFO    = 2119380,
+        SPELL_HERALD_METEOR     = 2119384,
+        SPELL_METEOR_HIT        = 2119387,
+        SPELL_METEOR_INFO       = 2119383,
+    };
+
+    enum HeraldEvents
+    {
+        EH_FIERCE = 1, EH_BLINK, EH_MAIN, EH_SECOND, TH_FLAY, TH_TEAR, TH_METEOR,
+    };
+
+    constexpr float METEOR_RADIUS = 8.0f;
+
+    struct npc_soggoth_herald_coa : public custom_world_boss_coa
+    {
+        explicit npc_soggoth_herald_coa(Creature* creature) : custom_world_boss_coa(creature) { }
+
+        void Reset() override
+        {
+            custom_world_boss_coa::Reset();
+            ApplyFlexHealth(me);
+            _tears.clear();
+        }
+
+        void JustEngagedWith(Unit* who) override
+        {
+            me->InterruptNonMeleeSpells(false);
+            ApplyFlexHealth(me);
+            custom_world_boss_coa::JustEngagedWith(who);
+        }
+
+        void EnterEvadeMode(EvadeReason why) override
+        {
+            custom_world_boss_coa::EnterEvadeMode(why);
+            RespawnHeralds(me);
+        }
+
+        void UpdateAI(uint32 diff) override
+        {
+            if (!me->IsInCombat())
+            {
+                _beamCheck -= Milliseconds(diff);
+                if (_beamCheck <= 0ms)
+                {
+                    _beamCheck = 2s;
+                    if (!me->HasUnitState(UNIT_STATE_CASTING))
+                        if (Creature* boss = me->FindNearestCreature(NPC_SOGGOTH, HERALD_RANGE, true))
+                            if (boss->HasAura(SPELL_TWILIGHT_SHIELD))
+                                me->CastSpell(boss, SPELL_TWILIGHT_BEAM, true);
+                }
+            }
+            custom_world_boss_coa::UpdateAI(diff);
+        }
+
+        void Schedule() override
+        {
+            events.ScheduleEvent(EH_FIERCE, 8s);
+            events.ScheduleEvent(EH_BLINK, 20s);
+            events.ScheduleEvent(EH_MAIN, 3s);
+            events.ScheduleEvent(EH_SECOND, 12s);
+            _clock.ScheduleEvent(TH_TEAR, 1s);
+        }
+
+        void Execute(uint32 eventId) override
+        {
+            Unit* t = RandomPlayer(false);
+            switch (eventId)
+            {
+                case EH_FIERCE:
+                    DoCastVictim(SPELL_FIERCE_BLOW);
+                    events.Repeat(8s);
+                    break;
+                case EH_BLINK:
+                    if (t)
+                    {
+                        DoCastSelf(SPELL_BLINK, true);
+                        Position pos = t->GetNearPosition(5.0f, frand(0.0f, 2 * float(M_PI)));
+                        me->NearTeleportTo(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(),
+                            me->GetAngle(t));
+                    }
+                    events.Repeat(25s);
+                    break;
+                case EH_MAIN:
+                    if (t)
+                    {
+                        _target = t->GetGUID();
+                        if (me->GetEntry() == NPC_CORLA)
+                        {
+                            DoCast(t, SPELL_MIND_FLAY);
+                            _flays = 3;
+                            _clock.ScheduleEvent(TH_FLAY, 1s);
+                        }
+                        else if (me->GetEntry() == NPC_AZIL)
+                            DoCast(t, SPELL_HORROR_BOLT);
+                        else
+                            Hit(me, t, SPELL_SCORCHING_RAY, Info(me, SPELL_SCORCHING_INFO));
+                    }
+                    events.Repeat(me->GetEntry() == NPC_CORLA ? 6s : 3s);
+                    break;
+                case EH_SECOND:
+                    if (me->GetEntry() == NPC_CORLA)
+                        DoCastSelf(SPELL_SHADOW_NOVA);
+                    else if (t && me->GetEntry() == NPC_AZIL)
+                    {
+                        _spot = t->GetPosition();
+                        DoCast(t, SPELL_HERALD_TEAR);
+                    }
+                    else if (t)
+                    {
+                        _meteor = t->GetPosition();
+                        CastAt(_meteor, SPELL_HERALD_METEOR);
+                        _clock.ScheduleEvent(TH_METEOR, 3s);
+                    }
+                    events.Repeat(20s);
+                    break;
+            }
+        }
+
+        void OnSpellCast(SpellInfo const* spell) override
+        {
+            if (spell->Id == SPELL_HORROR_BOLT)
+                Hit(me, ObjectAccessor::GetUnit(*me, _target), SPELL_HORROR_BOLT_HIT, Info(me, SPELL_HORROR_BOLT_INFO));
+            else if (spell->Id == SPELL_HERALD_TEAR)
+            {
+                CastAt(_spot, SPELL_HERALD_TEAR_FALL);
+                _tears.push_back({ _spot, TEAR_SECONDS });
+            }
+        }
+
+        void Tick(uint32 tick) override
+        {
+            switch (tick)
+            {
+                case TH_FLAY:
+                    if (me->HasUnitState(UNIT_STATE_CASTING))
+                        Hit(me, ObjectAccessor::GetUnit(*me, _target), SPELL_MIND_FLAY_HIT,
+                            Info(me, SPELL_MIND_FLAY_INFO));
+                    if (--_flays)
+                        _clock.ScheduleEvent(TH_FLAY, 1s);
+                    break;
+                case TH_TEAR:
+                    for (auto it = _tears.begin(); it != _tears.end();)
+                    {
+                        Position const& spot = it->first;
+                        for (Player* p : Players(me, [&](Player* x) { return x->IsWithinDist3d(&spot, TEAR_RADIUS); }))
+                            SpellDamage(me, p, SPELL_HERALD_TEAR_HIT,
+                                uint32(Info(me, SPELL_HERALD_TEAR_HIT)), SPELL_SCHOOL_MASK_SHADOW);
+                        it = --it->second ? std::next(it) : _tears.erase(it);
+                    }
+                    _clock.ScheduleEvent(TH_TEAR, 1s);
+                    break;
+                case TH_METEOR:
+                {
+                    std::vector<Player*> hit = Players(me, [&](Player* x)
+                    {
+                        return x->IsWithinDist3d(&_meteor, METEOR_RADIUS);
+                    });
+                    for (Player* p : hit)
+                        Hit(me, p, SPELL_METEOR_HIT, Info(me, SPELL_METEOR_INFO) / int32(hit.size()));
+                    break;
+                }
+            }
+        }
+
+    private:
+        Milliseconds _beamCheck = 0ms;
+        ObjectGuid _target;
+        Position _spot;
+        Position _meteor;
+        uint8 _flays = 0;
         std::vector<std::pair<Position, uint32>> _tears;
     };
 
@@ -1010,24 +1547,67 @@ namespace
         SPELL_CONSUME_LIFE_AP   = 2119837,
         SPELL_SOUL_RELEASE      = 2119839,
         SPELL_SOUL_RELEASE_HIT  = 2119840,
-        SPELL_SOUL_VESSEL       = 2119844,
-        SPELL_SOUL_BIND         = 2119845,
-        SPELL_SOUL_LINK         = 2119847,
         SPELL_SPECTRAL_VOLLEY   = 2119848,
         SPELL_VEIL_PULSE        = 2119853,
         SPELL_VEIL_POWER        = 2119857,
+        SPELL_GHOST             = 22650,
+        SPELL_SOUL_BIND         = 2119845,
+        SPELL_SOUL_FLAY_BEAM    = 2146711,
+        SPELL_SOUL_LINK         = 2119847,
+        SPELL_VESSEL_CHANNEL    = 33827,
+        SPELL_VESSEL_SOULS      = 84848,
+        GO_VESSEL_ALTAR         = 978093,
+        SPELL_VESSEL_SHADOWMOURNE = 72523,
+        SPELL_VESSEL_HORROR     = 69105,
 
         NPC_ATALZUL             = 67532,
         NPC_ZULROGG             = 67533,
         NPC_DAMNED_WIGHT        = 67534,
+        NPC_INVISIBLE_TRIGGER   = 12999,
         NPC_RESTLESS_SPIRIT     = 67535,
         NPC_SOUL_VESSEL         = 67536,
+        NPC_VESSEL_BARRIER      = 67537,
+        NPC_VESSEL_ANCHOR       = 67538,
     };
 
     enum AtalzulEvents { EA_BOLT = 1, EA_VOLLEY, EA_LAND };
 
-    // Casts the Spectral Bomb where it appears and is gone 2s later; killing it
-    // first stops the bomb.
+    enum VesselState { VESSEL_IDLE, VESSEL_LINKED, VESSEL_SHIELDED, VESSEL_OPEN, VESSEL_BROKEN };
+
+    constexpr uint32 ACTION_VESSEL_BROKEN = 1;
+    constexpr uint32 ACTION_VESSEL_LINKED = 2;
+    constexpr uint32 ACTION_AWAKEN = 3;
+    constexpr uint8 SPIRIT_COUNT = 6;
+    constexpr float SPIRIT_HEIGHT = 12.0f;
+    constexpr float SPIRIT_SPREAD = 12.0f;
+    constexpr uint32 ZUROGG_JUMP = 1;
+    Position const ZuroggLanding = { 3368.63f, -4908.01f, 159.4f, 0.0f };
+    constexpr float BARRIER_RISE = -0.4f;
+    constexpr float ANCHOR_RISE = -0.4f;
+
+    void Beam(Unit* from, Unit* to)
+    {
+        if (!from->HasUnitState(UNIT_STATE_CASTING))
+            from->CastSpell(to, SPELL_SOUL_BIND, true);
+    }
+
+    void Dormant(Creature* creature, bool on)
+    {
+        if (on)
+        {
+            creature->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE | UNIT_FLAG_NON_ATTACKABLE);
+            creature->SetReactState(REACT_PASSIVE);
+            if (!creature->HasAura(SPELL_GHOST))
+                creature->AddAura(SPELL_GHOST, creature);
+        }
+        else
+        {
+            creature->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE | UNIT_FLAG_NON_ATTACKABLE);
+            creature->SetReactState(REACT_AGGRESSIVE);
+            creature->RemoveAurasDueToSpell(SPELL_GHOST);
+        }
+    }
+
     struct npc_restless_spirit_coa : public ScriptedAI
     {
         explicit npc_restless_spirit_coa(Creature* creature) : ScriptedAI(creature) { }
@@ -1038,25 +1618,64 @@ namespace
             me->SetReactState(REACT_PASSIVE);
         }
 
-        void IsSummonedBy(WorldObject* /*summoner*/) override { DoCastSelf(SPELL_SPECTRAL_BOMB); }
+        void IsSummonedBy(WorldObject* /*summoner*/) override
+        {
+            me->SetDisableGravity(true);
+            me->SetCanFly(true);
+            me->SetHover(true);
+        }
+
+        bool Sent() const { return _sent; }
+
+        void Send(Position const& goal)
+        {
+            _sent = true;
+            _goal = goal;
+            me->SetWalk(false);
+            me->GetMotionMaster()->MovePoint(1, _goal, FORCED_MOVEMENT_NONE, 0.f, false);
+        }
 
         void OnSpellCast(SpellInfo const* spell) override
         {
             if (spell->Id != SPELL_SPECTRAL_BOMB)
                 return;
-            Unit* caster = me;
-            if (TempSummon* s = me->ToTempSummon())
-                if (Unit* atal = s->GetSummonerUnit())
-                    caster = atal;
-            caster->CastSpell(me->GetPositionX(), me->GetPositionY(), me->GetPositionZ(), SPELL_SPECTRAL_BOMB_HIT, true);
+            Unit* caster = me->FindNearestCreature(NPC_ATALZUL, 400.0f);
+            (caster ? caster : me)->CastSpell(me->GetPositionX(), me->GetPositionY(), me->GetPositionZ(),
+                SPELL_SPECTRAL_BOMB_HIT, true);
             me->DespawnOrUnsummon(100ms);
         }
 
-        void UpdateAI(uint32 /*diff*/) override { }
+        void UpdateAI(uint32 diff) override
+        {
+            if (!_sent || me->HasUnitState(UNIT_STATE_CASTING))
+                return;
+            if (me->GetExactDist(&_goal) > 3.0f)
+            {
+                if (me->movespline->Finalized())
+                    me->GetMotionMaster()->MovePoint(1, _goal, FORCED_MOVEMENT_NONE, 0.f, false);
+                return;
+            }
+            if (!_arrived)
+            {
+                _arrived = true;
+                me->StopMoving();
+                me->GetMotionMaster()->Clear();
+                _scheduler.Schedule(0s, [this](TaskContext bomb)
+                {
+                    DoCastSelf(SPELL_SPECTRAL_BOMB);
+                    bomb.Repeat(4s);
+                });
+            }
+            _scheduler.Update(diff);
+        }
+
+    private:
+        Position _goal;
+        bool _sent = false;
+        bool _arrived = false;
+        TaskScheduler _scheduler;
     };
 
-    // The phylacteries: asleep until Spectral Veil binds one; its death breaks
-    // the veil and releases the soul onto the raid.
     struct npc_soul_vessel_coa : public ScriptedAI
     {
         explicit npc_soul_vessel_coa(Creature* creature) : ScriptedAI(creature) { }
@@ -1066,60 +1685,222 @@ namespace
             ApplyLevelHealth(me);
             me->SetReactState(REACT_PASSIVE);
             me->SetControlled(true, UNIT_STATE_ROOT);
-            DoCastSelf(SPELL_SOUL_VESSEL, true);
-            Sleep(true);
+            SetState(VESSEL_IDLE);
         }
 
-        void Sleep(bool asleep)
+        VesselState State() const { return _state; }
+
+        void SetState(VesselState state)
         {
-            if (asleep)
-                me->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE | UNIT_FLAG_NON_ATTACKABLE);
+            _state = state;
+            me->InterruptNonMeleeSpells(false);
+            me->SetVisible(state != VESSEL_BROKEN);
+            if (state == VESSEL_OPEN)
+                me->RemoveUnitFlag(UNIT_FLAG_NON_ATTACKABLE);
             else
-                me->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE | UNIT_FLAG_NON_ATTACKABLE);
+                me->SetUnitFlag(UNIT_FLAG_NON_ATTACKABLE);
+            if (state == VESSEL_OPEN)
+                me->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
+            else
+                me->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
+            _assaulted = false;
+            Keep(_barrier, state == VESSEL_SHIELDED, NPC_VESSEL_BARRIER, BARRIER_RISE);
+            Keep(_anchor, state == VESSEL_LINKED || state == VESSEL_OPEN, NPC_VESSEL_ANCHOR, ANCHOR_RISE);
+            Glow(state == VESSEL_IDLE || state == VESSEL_LINKED);
         }
 
-        void JustDied(Unit* /*killer*/) override
+        void Glow(bool wanted)
         {
+            Creature* glow = ObjectAccessor::GetCreature(*me, _glow);
+            if (glow && wanted)
+                return;
+            if (glow)
+                glow->DespawnOrUnsummon();
+            _glow.Clear();
+            if (!wanted)
+                return;
+            GameObject* altar = me->FindNearestGameObject(GO_VESSEL_ALTAR, 8.0f);
+            Position const at = altar ? altar->GetPosition() : me->GetPosition();
+            if (TempSummon* made = me->SummonCreature(NPC_VESSEL_ANCHOR, at, TEMPSUMMON_MANUAL_DESPAWN))
+            {
+                made->SetReactState(REACT_PASSIVE);
+                for (uint32 visual : { SPELL_VESSEL_SHADOWMOURNE, SPELL_VESSEL_SOULS, SPELL_VESSEL_HORROR })
+                    made->AddAura(visual, made);
+                _glow = made->GetGUID();
+            }
+        }
+
+        void Keep(ObjectGuid& guid, bool wanted, uint32 entry, float rise)
+        {
+            Creature* held = ObjectAccessor::GetCreature(*me, guid);
+            if (held && wanted)
+                return;
+            if (held)
+                held->DespawnOrUnsummon();
+            guid.Clear();
+            if (!wanted)
+                return;
+            if (TempSummon* made = me->SummonCreature(entry, me->GetPositionX(), me->GetPositionY(),
+                me->GetPositionZ() + rise, 0, TEMPSUMMON_MANUAL_DESPAWN))
+            {
+                made->SetReactState(REACT_PASSIVE);
+                guid = made->GetGUID();
+            }
+        }
+
+        void Link()
+        {
+            Creature* atal = me->FindNearestCreature(NPC_ATALZUL, 400.0f);
+            if (!atal)
+                return;
+            Creature* anchor = ObjectAccessor::GetCreature(*me, _anchor);
+            Beam(anchor ? static_cast<Unit*>(anchor) : static_cast<Unit*>(me), atal);
+        }
+
+        void Click(Player* player)
+        {
+            if (_state != VESSEL_IDLE && _state != VESSEL_LINKED)
+                return;
+            if (Channeler())
+                return;
+            player->CastSpell(me, SPELL_VESSEL_CHANNEL, TRIGGERED_IGNORE_GCD);
+        }
+
+        Player* Channeler() const
+        {
+            for (Player* p : Players(me, [&](Player* x) { return me->IsWithinDistInMap(x, 40.0f); }))
+                if (Spell* channel = p->GetCurrentSpell(CURRENT_CHANNELED_SPELL))
+                    if (channel->GetSpellInfo()->Id == SPELL_VESSEL_CHANNEL &&
+                        channel->m_targets.GetUnitTargetGUID() == me->GetGUID())
+                        return p;
+            return nullptr;
+        }
+
+        void DamageTaken(Unit* /*attacker*/, uint32& damage, DamageEffectType /*type*/,
+            SpellSchoolMask /*school*/) override
+        {
+            if (_state != VESSEL_OPEN)
+                return;
+            _assaulted = true;
+            if (damage < me->GetHealth())
+                return;
+            damage = 0;
+            SetState(VESSEL_BROKEN);
             for (Player* p : Players(me, [&](Player* x) { return me->IsWithinDistInMap(x, 100.0f); }))
             {
                 me->CastSpell(p, SPELL_SOUL_RELEASE_HIT, true);
                 AddStack(me, p, SPELL_SOUL_RELEASE);
             }
-            if (Creature* atal = me->FindNearestCreature(NPC_ATALZUL, 200.0f))
-                atal->AI()->DoAction(1);
+            if (Creature* atal = me->FindNearestCreature(NPC_ATALZUL, 400.0f))
+                atal->AI()->DoAction(ACTION_VESSEL_BROKEN);
         }
 
-        void UpdateAI(uint32 /*diff*/) override { }
+        void UpdateAI(uint32 diff) override
+        {
+            if (_state == VESSEL_IDLE || _state == VESSEL_LINKED)
+            {
+                if (!ObjectAccessor::GetCreature(*me, _glow))
+                    Glow(true);
+                bool const held = Channeler() != nullptr;
+                if (held && _state == VESSEL_IDLE)
+                {
+                    SetState(VESSEL_LINKED);
+                    if (Creature* atal = me->FindNearestCreature(NPC_ATALZUL, 400.0f))
+                        atal->AI()->DoAction(ACTION_VESSEL_LINKED);
+                }
+                else if (!held && _state == VESSEL_LINKED)
+                    SetState(VESSEL_IDLE);
+                if (_state == VESSEL_LINKED)
+                    Link();
+                return;
+            }
+            if (_state != VESSEL_OPEN)
+                return;
+            Link();
+        }
+
+        bool Assaulted() const { return _state == VESSEL_OPEN && _assaulted; }
+        Position Where() const { return me->GetPosition(); }
+
+    private:
+        ObjectGuid _barrier;
+        bool _assaulted = false;
+        ObjectGuid _anchor;
+        ObjectGuid _glow;
+        VesselState _state = VESSEL_IDLE;
+    };
+
+    class go_soul_vessel_altar : public GameObjectScript
+    {
+    public:
+        go_soul_vessel_altar() : GameObjectScript("go_atalzul_vessel_coa") { }
+
+        bool OnGossipHello(Player* player, GameObject* go) override
+        {
+            if (Creature* vessel = go->FindNearestCreature(NPC_SOUL_VESSEL, 5.0f))
+                if (auto* ai = dynamic_cast<npc_soul_vessel_coa*>(vessel->AI()))
+                    ai->Click(player);
+            return true;
+        }
     };
 
     struct boss_atalzul_coa : public custom_world_boss_coa
     {
         explicit boss_atalzul_coa(Creature* creature) : custom_world_boss_coa(creature), _summons(creature) { }
 
+        void ApplyFlex()
+        {
+            Level const* lv = LevelOf(me);
+            if (!lv || !lv->health)
+                return;
+            uint32 const players = std::clamp<uint32>(me->GetMap()->GetPlayersCountExceptGMs(), 10, 40);
+            float const pct = me->GetHealthPct();
+            uint32 const health = lv->health * players;
+            me->SetCreateHealth(health);
+            me->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, float(health));
+            me->UpdateMaxHealth();
+            me->SetHealth(std::max<uint32>(uint32(me->GetMaxHealth() * pct / 100.0f), 1));
+            me->ResetPlayerDamageReq();
+        }
+
+        template <typename F>
+        void ForVessels(F&& f)
+        {
+            std::list<Creature*> vessels;
+            me->GetCreatureListWithEntryInGrid(vessels, NPC_SOUL_VESSEL, 150.0f);
+            for (Creature* v : vessels)
+                if (auto* ai = dynamic_cast<npc_soul_vessel_coa*>(v->AI()))
+                    f(ai);
+        }
+
         void Reset() override
         {
             custom_world_boss_coa::Reset();
+            me->SetLootMode(me->GetMap()->IsHeroic() ? LOOT_MODE_HARD_MODE_1 : LOOT_MODE_DEFAULT);
+            ApplyFlex();
             _summons.DespawnAll();
             _nextVeil = 80;
+            _phase = false;
+            _dormant = true;
+            _raise = 0;
             me->RemoveAurasDueToSpell(SPELL_VEIL_POWER);
-            std::list<Creature*> vessels;
-            me->GetCreatureListWithEntryInGrid(vessels, NPC_SOUL_VESSEL, 100.0f);
-            for (Creature* v : vessels)
+            me->ApplySpellImmune(0, IMMUNITY_EFFECT, SPELL_EFFECT_INTERRUPT_CAST, true);
+            me->ApplySpellImmune(0, IMMUNITY_MECHANIC, MECHANIC_INTERRUPT, true);
+            ForVessels([](npc_soul_vessel_coa* ai) { ai->SetState(VESSEL_IDLE); });
+            if (Creature* rogg = me->FindNearestCreature(NPC_ZULROGG, 400.0f, false))
             {
-                if (!v->IsAlive())
-                    v->Respawn(true);
-                else if (auto* ai = dynamic_cast<npc_soul_vessel_coa*>(v->AI()))
-                {
-                    v->SetFullHealth();
-                    ai->Sleep(true);
-                }
+                if (!rogg->IsAlive())
+                    rogg->Respawn(true);
+                rogg->RemoveAurasDueToSpell(SPELL_SOUL_LINK);
             }
+            Dormant(me, true);
         }
 
         void JustEngagedWith(Unit* who) override
         {
+            ApplyFlex();
             custom_world_boss_coa::JustEngagedWith(who);
-            if (Creature* rogg = me->FindNearestCreature(NPC_ZULROGG, 100.0f))
+            if (Creature* rogg = me->FindNearestCreature(NPC_ZULROGG, 400.0f))
                 if (!rogg->IsInCombat())
                     rogg->AI()->AttackStart(who);
         }
@@ -1127,16 +1908,43 @@ namespace
         void JustSummoned(Creature* summon) override
         {
             _summons.Summon(summon);
-            if (summon->GetEntry() == NPC_DAMNED_WIGHT)
-                if (Unit* t = SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true))
-                    summon->AI()->AttackStart(t);
+            if (summon->GetEntry() != NPC_DAMNED_WIGHT)
+                return;
+            summon->SetReactState(REACT_PASSIVE);
+            summon->SetUInt32Value(UNIT_NPC_EMOTESTATE, EMOTE_STATE_SUBMERGED);
+            summon->m_Events.AddEventAtOffset([summon]()
+            {
+                summon->HandleEmoteCommand(EMOTE_ONESHOT_EMERGE);
+            }, 1500ms);
+            summon->m_Events.AddEventAtOffset([summon]()
+            {
+                summon->SetUInt32Value(UNIT_NPC_EMOTESTATE, 0);
+            }, 2900ms);
+            ObjectGuid bossGuid = me->GetGUID();
+            summon->m_Events.AddEventAtOffset([summon, bossGuid]()
+            {
+                if (Creature* boss = ObjectAccessor::GetCreature(*summon, bossGuid))
+                    summon->CastSpell(boss, SPELL_SOUL_FLAY_BEAM, true);
+            }, 3s);
+            summon->m_Events.AddEventAtOffset([summon]()
+            {
+                summon->InterruptNonMeleeSpells(false);
+                summon->SetReactState(REACT_AGGRESSIVE);
+                if (Player* target = summon->SelectNearestPlayer(150.0f))
+                    summon->AI()->AttackStart(target);
+            }, 4s);
         }
 
         void JustDied(Unit* /*killer*/) override
         {
             _summons.DespawnAll();
-            if (Creature* rogg = me->FindNearestCreature(NPC_ZULROGG, 200.0f))
-                rogg->DespawnOrUnsummon(10s);
+            ForVessels([](npc_soul_vessel_coa* ai) { ai->SetState(VESSEL_BROKEN); });
+            if (Creature* rogg = me->FindNearestCreature(NPC_ZULROGG, 400.0f))
+            {
+                rogg->RemoveAurasDueToSpell(SPELL_SOUL_LINK);
+                rogg->KillSelf();
+                rogg->DespawnOrUnsummon(3s);
+            }
         }
 
         void Schedule() override
@@ -1158,16 +1966,12 @@ namespace
 
         void OnSpellCast(SpellInfo const* spell) override
         {
-            if (spell->Id == SPELL_SPECTRAL_BOLT)
-            {
-                if (Unit* v = me->GetVictim())
-                    me->CastSpell(v, SPELL_SPECTRAL_BOLT_HIT, true);
-            }
-            else if (spell->Id == SPELL_SPECTRAL_VEIL)
-                BindVessel();
+            if (spell->Id != SPELL_SPECTRAL_BOLT)
+                return;
+            if (Unit* v = me->GetVictim())
+                me->CastSpell(v, SPELL_SPECTRAL_BOLT_HIT, true);
         }
 
-        // Land of the Dead and Spectral Veil tick through their trigger spells.
         void SpellHit(Unit* /*caster*/, SpellInfo const* spell) override
         {
             if (spell->Id == SPELL_RAISE_DEAD)
@@ -1175,62 +1979,154 @@ namespace
                 Unit* t = RandomPlayer(false);
                 if (!t)
                     return;
-                // A wight every second; a choking cloud every other.
-                me->SummonCreature(NPC_DAMNED_WIGHT, t->GetPositionX() + frand(-4.0f, 4.0f), t->GetPositionY() + frand(-4.0f, 4.0f),
-                    t->GetPositionZ(), 0, TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
                 if (_raise++ % 2 == 0)
-                    CastAt(t->GetPosition(), SPELL_CHOKING_CLOUD);
+                {
+                    _cloud = t->GetPosition();
+                    if (Creature* cloud = me->SummonCreature(NPC_INVISIBLE_TRIGGER, _cloud,
+                            TEMPSUMMON_TIMED_DESPAWN, 60000))
+                    {
+                        cloud->SetFaction(me->GetFaction());
+                        cloud->CastSpell(_cloud.GetPositionX(), _cloud.GetPositionY(), _cloud.GetPositionZ(),
+                            SPELL_CHOKING_CLOUD, true);
+                    }
+                }
+                Position pos = _cloud;
+                me->MovePosition(pos, frand(1.0f, 4.0f), frand(0.0f, 2.0f * float(M_PI)));
+                me->SummonCreature(NPC_DAMNED_WIGHT, pos, TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
             }
             else if (spell->Id == SPELL_VEIL_TRIGGER)
             {
                 DoCastAOE(SPELL_VEIL_PULSE, true);
                 AddStack(me, me, SPELL_VEIL_POWER);
-                if (Unit* t = RandomPlayer(false))
-                    me->SummonCreature(NPC_RESTLESS_SPIRIT, t->GetPositionX() + frand(-2.0f, 2.0f), t->GetPositionY() + frand(-2.0f, 2.0f),
-                        t->GetPositionZ(), 0, TEMPSUMMON_TIMED_DESPAWN, 5000);
             }
         }
 
         void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
         {
             custom_world_boss_coa::DamageTaken(attacker, damage, type, school);
-            if (_nextVeil && !me->HasAura(SPELL_SPECTRAL_VEIL) && me->HealthBelowPctDamaged(_nextVeil, damage))
+            if (_nextVeil && !_phase && me->HealthBelowPctDamaged(_nextVeil, damage))
             {
                 _nextVeil = _nextVeil > 20 ? _nextVeil - 20 : 0;
+                _phase = true;
                 me->InterruptNonMeleeSpells(false);
                 DoCastSelf(SPELL_SPECTRAL_VEIL);
+                ForVessels([](npc_soul_vessel_coa* ai)
+                {
+                    if (ai->State() == VESSEL_SHIELDED)
+                        ai->SetState(VESSEL_OPEN);
+                });
+                for (uint8 i = 0; i < SPIRIT_COUNT; ++i)
+                    HoverSpirit(i);
+                _scheduler.CancelAll();
+                _scheduler.Schedule(3s, [this](TaskContext pull)
+                {
+                    PullSpirit();
+                    pull.Repeat(2s);
+                });
             }
         }
 
-        void BindVessel()
-        {
-            std::list<Creature*> vessels;
-            me->GetCreatureListWithEntryInGrid(vessels, NPC_SOUL_VESSEL, 100.0f);
-            vessels.remove_if([](Creature* v) { return !v->IsAlive() || !v->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE); });
-            if (vessels.empty())
-                return;
-            Creature* v = Acore::Containers::SelectRandomContainerElement(vessels);
-            if (auto* ai = dynamic_cast<npc_soul_vessel_coa*>(v->AI()))
-                ai->Sleep(false);
-            v->CastSpell(me, SPELL_SOUL_BIND, true);
-            v->CastSpell(me, SPELL_SOUL_LINK, true);
-        }
-
-        // A vessel died: the veil breaks.
         void DoAction(int32 action) override
         {
-            if (action != 1 || !me->HasAura(SPELL_SPECTRAL_VEIL))
-                return;
+            if (action == ACTION_VESSEL_LINKED)
+            {
+                bool all = true;
+                ForVessels([&](npc_soul_vessel_coa* ai) { all = all && ai->State() == VESSEL_LINKED && ai->Channeler(); });
+                if (all && _dormant)
+                    Awaken();
+            }
+            else if (action == ACTION_AWAKEN && _dormant)
+                Awaken();
+            else if (action == ACTION_VESSEL_BROKEN && _phase)
+            {
+                _phase = false;
+                _summons.DespawnEntry(NPC_RESTLESS_SPIRIT);
+                me->InterruptNonMeleeSpells(false);
+                me->RemoveAurasDueToSpell(SPELL_SPECTRAL_VEIL);
+                me->RemoveAurasDueToSpell(SPELL_VEIL_POWER);
+                ForVessels([](npc_soul_vessel_coa* ai)
+                {
+                    if (ai->State() == VESSEL_OPEN)
+                        ai->SetState(VESSEL_SHIELDED);
+                });
+            }
+        }
+
+        void Awaken()
+        {
+            _dormant = false;
             me->InterruptNonMeleeSpells(false);
-            me->RemoveAurasDueToSpell(SPELL_SPECTRAL_VEIL);
-            me->RemoveAurasDueToSpell(SPELL_SOUL_LINK);
-            me->RemoveAurasDueToSpell(SPELL_VEIL_POWER);
+            Dormant(me, false);
+            ForVessels([](npc_soul_vessel_coa* ai) { ai->SetState(VESSEL_SHIELDED); });
+            Creature* rogg = me->FindNearestCreature(NPC_ZULROGG, 400.0f);
+            if (rogg)
+            {
+                rogg->AI()->DoAction(ACTION_AWAKEN);
+                me->CastSpell(rogg, SPELL_SOUL_LINK, true);
+            }
+            Player* first = nullptr;
+            for (Player* p : Players(me, [](Player*) { return true; }))
+                if (!first || (p->HasTankSpec() && !first->HasTankSpec()) ||
+                    (p->HasTankSpec() == first->HasTankSpec() && me->GetDistance(p) < me->GetDistance(first)))
+                    first = p;
+            if (first)
+            {
+                AttackStart(first);
+                if (rogg)
+                    rogg->AI()->AttackStart(first);
+            }
+        }
+
+        void UpdateAI(uint32 diff) override
+        {
+            if (!_dormant)
+            {
+                if (_phase)
+                    _scheduler.Update(diff);
+                custom_world_boss_coa::UpdateAI(diff);
+                return;
+            }
+            Dormant(me, true);
         }
 
     private:
+        void PullSpirit()
+        {
+            npc_restless_spirit_coa* spirit = nullptr;
+            for (ObjectGuid const& guid : _summons)
+                if (Creature* c = ObjectAccessor::GetCreature(*me, guid))
+                    if (auto* ai = dynamic_cast<npc_restless_spirit_coa*>(c->AI()); ai && !ai->Sent())
+                        spirit = ai;
+            if (!spirit)
+                return;
+            std::vector<Position> goals;
+            for (Player* p : Players(me, [&](Player* x) { return me->GetExactDist2d(x) > SPIRIT_SPREAD; }))
+                goals.push_back(p->GetPosition());
+            ForVessels([&](npc_soul_vessel_coa* ai)
+            {
+                if (ai->Assaulted())
+                    goals.push_back(ai->Where());
+            });
+            spirit->Send(goals.empty() ? me->GetPosition() : Acore::Containers::SelectRandomContainerElement(goals));
+            HoverSpirit(_hovered++);
+        }
+
+        void HoverSpirit(uint32 slot)
+        {
+            float const angle = float(M_PI) * 2.0f * float(slot % SPIRIT_COUNT) / SPIRIT_COUNT;
+            me->SummonCreature(NPC_RESTLESS_SPIRIT, me->GetPositionX() + 8.0f * std::cos(angle),
+                me->GetPositionY() + 8.0f * std::sin(angle), me->GetPositionZ() + SPIRIT_HEIGHT, angle,
+                TEMPSUMMON_TIMED_DESPAWN, 120000);
+        }
+
         SummonList _summons;
+        TaskScheduler _scheduler;
+        uint32 _hovered = 0;
         uint8 _nextVeil = 80;
         uint32 _raise = 0;
+        Position _cloud;
+        bool _phase = false;
+        bool _dormant = true;
     };
 
     enum ZulroggEvents { EZ_CRUSH = 1, EZ_FIERCE };
@@ -1244,12 +2140,65 @@ namespace
             custom_world_boss_coa::Reset();
             DoCastSelf(SPELL_HAND_OF_SOULREAVER, true);
             DoCastSelf(SPELL_ENDLESS_HUNGER, true);
+            Position const& home = me->GetHomePosition();
+            if (me->GetExactDist(&home) > 2.0f)
+                me->NearTeleportTo(home.GetPositionX(), home.GetPositionY(), home.GetPositionZ(),
+                    home.GetOrientation());
+            _dormant = true;
+            _jumping = false;
+            Dormant(me, true);
+        }
+
+        void UpdateAI(uint32 diff) override
+        {
+            if (_dormant)
+                Dormant(me, true);
+            else if (_jumping)
+                _scheduler.Update(diff);
+            else
+                custom_world_boss_coa::UpdateAI(diff);
+        }
+
+        void AttackStart(Unit* who) override
+        {
+            if (_jumping)
+                _target = who->GetGUID();
+            else
+                custom_world_boss_coa::AttackStart(who);
+        }
+
+        void MovementInform(uint32 type, uint32 id) override
+        {
+            if (_jumping && type == EFFECT_MOTION_TYPE && id == ZUROGG_JUMP)
+                Land();
+        }
+
+        void Land()
+        {
+            _jumping = false;
+            me->SetReactState(REACT_AGGRESSIVE);
+            if (Unit* t = ObjectAccessor::GetUnit(*me, _target))
+                AttackStart(t);
+        }
+
+        void DoAction(int32 action) override
+        {
+            if (action != ACTION_AWAKEN)
+                return;
+            _dormant = false;
+            Dormant(me, false);
+            me->SetReactState(REACT_PASSIVE);
+            me->InterruptNonMeleeSpells(false);
+            _jumping = true;
+            _scheduler.CancelAll();
+            _scheduler.Schedule(4s, [this](TaskContext) { Land(); });
+            me->GetMotionMaster()->MoveJump(ZuroggLanding, 25.0f, 15.0f, ZUROGG_JUMP);
         }
 
         void JustEngagedWith(Unit* who) override
         {
             custom_world_boss_coa::JustEngagedWith(who);
-            if (Creature* atal = me->FindNearestCreature(NPC_ATALZUL, 100.0f))
+            if (Creature* atal = me->FindNearestCreature(NPC_ATALZUL, 400.0f))
                 if (!atal->IsInCombat())
                     atal->AI()->AttackStart(who);
         }
@@ -1298,10 +2247,16 @@ namespace
         {
             custom_world_boss_coa::DamageTaken(attacker, damage, type, school);
             if (damage >= me->GetHealth())
-                if (Creature* atal = me->FindNearestCreature(NPC_ATALZUL, 200.0f))
+                if (Creature* atal = me->FindNearestCreature(NPC_ATALZUL, 400.0f))
                     if (atal->IsAlive())
                         damage = me->GetHealth() > 1 ? me->GetHealth() - 1 : 0;
         }
+
+    private:
+        bool _dormant = true;
+        bool _jumping = false;
+        TaskScheduler _scheduler;
+        ObjectGuid _target;
     };
 
     // ------------------------------------------------------------ Trut-K'hahn
@@ -1506,6 +2461,8 @@ namespace
 
 void AddCoaCustomWorldBossScripts()
 {
+    void AddCoaSoggothInstanceScripts();
+    AddCoaSoggothInstanceScripts();
     new coa_world_boss_level_loader();
     new custom_script<boss_setis_coa>("boss_setis_coa");
     new go_setis_altar_coa();
@@ -1514,11 +2471,17 @@ void AddCoaCustomWorldBossScripts()
     new setis_checkpoint_packets();
     new setis_checkpoint_players();
     new custom_script<boss_snowgrave_coa>("boss_snowgrave_coa");
+    void AddCoaSnowgraveInstanceScripts();
+    AddCoaSnowgraveInstanceScripts();
     new custom_script<boss_soggoth_coa>("boss_soggoth_coa");
     new custom_script<npc_psychophage_coa>("npc_psychophage_coa");
+    new custom_script<npc_soggoth_herald_coa>("npc_soggoth_herald_coa");
     new custom_script<boss_atalzul_coa>("boss_atalzul_coa");
+    void AddCoaAtalzulInstanceScripts();
+    AddCoaAtalzulInstanceScripts();
     new custom_script<boss_zulrogg_coa>("boss_zulrogg_coa");
     new custom_script<npc_soul_vessel_coa>("npc_soul_vessel_coa");
+    new go_soul_vessel_altar();
     new custom_script<npc_restless_spirit_coa>("npc_restless_spirit_coa");
     new custom_script<npc_custom_add_coa>("npc_custom_add_coa");
     new custom_script<boss_trut_khahn_coa>("boss_trut_khahn_coa");

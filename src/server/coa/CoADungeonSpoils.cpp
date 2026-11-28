@@ -22,6 +22,7 @@
 #include "UnitScript.h"
 #include "WorldScript.h"
 #include <algorithm>
+#include <array>
 #include <iterator>
 #include <limits>
 #include <unordered_set>
@@ -33,14 +34,16 @@ namespace
     constexpr uint32 DungeonSpoils = 2021814;
     constexpr uint32 DungeonSpoilsHeroic = 1202039;
     constexpr uint32 DungeonSpoilsMythic = 1027965;
+    constexpr std::array<uint32, 10> BattlegroundSpoils = { 1175636, 1175637, 1175638, 1175639, 1175640,
+        1675636, 1675637, 1675638, 1675639, 1675640 };
     constexpr uint32 SpoilsLevelWindow = 3;
 
     std::unordered_set<uint32> MarkBosses;
 
-    bool IsHeroicOrMythicVanillaDungeon(Map const* map)
+    bool IsHeroicVanillaDungeon(Map const* map)
     {
         return map && map->IsNonRaidDungeon() && DungeonHealth::IsVanillaDungeon(map->GetId()) &&
-            (map->GetSpawnMode() == 1 || map->GetSpawnMode() == 2);
+            map->GetSpawnMode() == 1;
     }
 
     bool PlayerCanWear(Player const* player, ItemTemplate const* item)
@@ -177,9 +180,17 @@ namespace
 
     void OpenDungeonSpoils(Player* player, Item* item)
     {
-        player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
-        if (!player->IsAlive() || player->IsInCombat())
+        if (!player->IsAlive())
+        {
+            player->SendEquipError(EQUIP_ERR_YOU_ARE_DEAD, item, nullptr);
             return;
+        }
+        if (player->IsInCombat())
+        {
+            player->SendEquipError(EQUIP_ERR_NOT_IN_COMBAT, item, nullptr);
+            return;
+        }
+        player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
 
         Loot loot;
         loot.containerGUID = item->GetGUID();
@@ -245,7 +256,7 @@ public:
         if (!container || !IsSpoilsBag(container->GetEntry()))
             return true;
 
-        bool const levelScaled = container->GetEntry() == DungeonSpoils;
+        bool const levelScaled = container->GetEntry() == DungeonSpoils || IsBattlegroundSpoils(container->GetEntry());
         std::vector<LootStoreItem*> spoils = SpoilsFor(player, entries, loot, levelScaled, true);
         if (spoils.empty())
             spoils = SpoilsFor(player, entries, loot, levelScaled, false);
@@ -257,7 +268,13 @@ public:
 private:
     static bool IsSpoilsBag(uint32 entry)
     {
-        return entry == DungeonSpoils || entry == DungeonSpoilsHeroic || entry == DungeonSpoilsMythic;
+        return entry == DungeonSpoils || entry == DungeonSpoilsHeroic || entry == DungeonSpoilsMythic ||
+            IsBattlegroundSpoils(entry);
+    }
+
+    static bool IsBattlegroundSpoils(uint32 entry)
+    {
+        return std::ranges::find(BattlegroundSpoils, entry) != BattlegroundSpoils.end();
     }
 };
 
@@ -290,7 +307,6 @@ private:
             case 0:
                 return DungeonSpoils;
             case 1:
-            case 2:
                 return MarkOfTriumph;
             default:
                 return 0;
@@ -313,7 +329,7 @@ public:
                 MarkBosses.insert(result->Fetch()[0].Get<uint32>());
             } while (result->NextRow());
         }
-        LOG_INFO("server.loading", ">> Loaded {} CoA dungeon bosses that give a Mark of Triumph on Heroic and Mythic", MarkBosses.size());
+        LOG_INFO("server.loading", ">> Loaded {} CoA dungeon bosses that give a Mark of Triumph on Heroic", MarkBosses.size());
     }
 };
 
@@ -325,7 +341,7 @@ public:
     void OnUnitDeath(Unit* unit, Unit*) override
     {
         Creature const* boss = unit ? unit->ToCreature() : nullptr;
-        if (!boss || !MarkBosses.count(boss->GetEntry()) || !IsHeroicOrMythicVanillaDungeon(boss->GetMap()))
+        if (!boss || !MarkBosses.count(boss->GetEntry()) || !IsHeroicVanillaDungeon(boss->GetMap()))
             return;
         boss->GetMap()->DoForAllPlayers([](Player* player)
         {

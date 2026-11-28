@@ -14,8 +14,17 @@ namespace ManastormModuleConfig
     void Load(bool reload);
     bool Enabled();
     uint8 AffixMinimumLevel();
+    double ExperienceRate();
+    bool PrestigeExperienceEnabled();
+    uint32 PrestigeExperienceBonusPercent();
+    bool ExperienceBonusControlEnabled();
     bool WeeklyCacheLockoutEnabled();
     uint32 WeeklyCacheLockoutLimit();
+    bool CoALootModeEnabled();
+    bool CoAFirstClearEnabled();
+    bool CoARepeatEnabled();
+    bool CoAFirstClearResetsWithWindow();
+    uint32 CoATokenWindowSeconds();
     ManastormClientMode ClientMode();
     bool IsReconstructedClientMode();
     bool IsNativeClientMode();

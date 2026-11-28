@@ -17,6 +17,18 @@ CoA.RotationAssist.Enable = 1
 # Shirts, bags/quivers, Arclight Spanner and excluded ambiguous families cannot be upgraded.
 CoA.Crafting.MaxUpgradeSteps = 2
 
+# Summoned guardians and class minions (Necromancer minions, Shaman Feral Spirit wolves and similar) follow the
+# player through far travel, as a hunter or warlock pet does: hearthstones and portals, dungeon and raid entries and
+# exits, and teleports of more than 100 yards on the same map. On the same map and instance the guardians are moved
+# to the player; on another map or instance each one is made again as the same creature with its remaining time and
+# health, without casting the spell again, so no mana, reagent, cooldown or Life Force is charged twice. Taxi
+# flights, battlegrounds and arenas are not affected. Guardians the class placed (totem-like or stationary
+# summons) and ones that have run out stay where they are or are gone.
+# 1 - enabled (default).
+# 0 - guardians are lost on a map change and left behind on a far teleport, as in the stock core.
+# Applies on startup and config reload.
+CoA.Guardians.FollowTravel = 1
+
 # Apply the Ascension protocol settings to remote connections as well as loopback
 # (extension opcodes, ping interval, spell-modifier layout, class-10 mapping).
 # Enable only on realms dedicated to the matching Ascension client build.
@@ -43,14 +55,27 @@ CoA.LevelBoostNpc.RuneOfDescensionReward = 2000000
 # Log each consumed extension packet during protocol discovery.
 CoA.LogConsumedPackets = 1
 
-# Realm Bound Bazaar Tokens from the Elite Warchest (2977351). The 1500 Bazaar Tokens (975001) it holds are
-# counted as a per-account reserve: purchases use the reserve first, and tokens can only be traded, mailed to
-# another account, auctioned or put in a guild bank while the account keeps at least the reserve. Mail between
-# the account's own characters is free. Farmed tokens above the reserve stay tradeable.
+# Realm Bound Bazaar Tokens from the Elite Warchest (2977351) and the Daily Login Reward. The 1500 Bazaar Tokens
+# (975001) the warchest holds and the reward's tokens are counted as a per-account reserve: purchases use the
+# reserve first, and tokens can only be traded, mailed to another account, auctioned or put in a guild bank while
+# the account keeps at least the reserve. Mail between the account's own characters is free. Refunded tokens come
+# back into the reserve. Farmed tokens above the reserve stay tradeable.
 CoA.BazaarTokens.WarchestRealmBound = 1
 
 CoA.BazaarTokens.HourlyCap.Amount = 0
 CoA.BazaarTokens.HourlyCap.WindowSeconds = 3600
+
+# PTR character copy: on the live realm players copy their own characters to the PTR with .ptr list and
+# .ptr copy <name>. The live realm saves the character and queues its dump in the shared auth database
+# (coa_ptr_copy_request); the PTR loads queued copies every few seconds, and the live realm then tells the player.
+# Both realms must share the auth database, because the copy keeps the account id.
+# TargetRealmID: on the live realm, the PTR's realmlist id; 0 disables the command.
+# Receive: 1 on the PTR, to load copies queued for its realm id.
+# A character has at most one live copy on the PTR; after deleting it, the next copy waits CooldownSeconds from
+# the previous one.
+CoA.PtrCopy.TargetRealmID = 0
+CoA.PtrCopy.Receive = 0
+CoA.PtrCopy.CooldownSeconds = 3600
 
 # Ascension character screen: enable/disable (activate/deactivate) and the
 # per-account character list sort order.
@@ -364,6 +389,79 @@ HighRisk.ResourceChance = 50
 HighRisk.GoldChance = 50
 
 ###################################################################################################
+# BATTLEGROUND BRACKETS
+#
+#    CoA.Battleground.WideBrackets.Enable
+#        Description: Merge the stock ten-level battleground brackets below level 60 into the wider
+#                     brackets of CoA.Battleground.WideBrackets.Ranges. Arenas and the brackets from
+#                     level 60 up keep their stock ranges. Read at startup only.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, stock brackets)
+
+CoA.Battleground.WideBrackets.Enable = 1
+
+#    CoA.Battleground.WideBrackets.Ranges
+#        Description: Comma-separated, ascending level ranges between 1 and 59. Each range must hold
+#                     whole stock brackets (10-19, 20-29, ...) and keep the same lead bracket on every
+#                     battleground. An invalid value logs an error and keeps the stock brackets. Read at
+#                     startup only.
+#        Default:     "10-29,30-49,50-59"
+
+CoA.Battleground.WideBrackets.Ranges = "10-29,30-49,50-59"
+
+#    CoA.Battleground.WideBrackets.MaxLiftLevels
+#        Description: Most levels the health lift and output scaling bridge for a player or pet below the
+#                     bracket top. Combat rolls still use the bracket top. Read at startup only.
+#        Default:     0 - (No cap)
+#                     N - (Lift to at most own level + N)
+
+CoA.Battleground.WideBrackets.MaxLiftLevels = 0
+
+#    CoA.Battleground.WideBrackets.GearCatchUp.Enable
+#        Description: Compensate missing gear Health and Armor for lifted players below the bracket
+#                     top up to a green-gear reference budget scaled by the level gap. Read at startup
+#                     only.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+CoA.Battleground.WideBrackets.GearCatchUp.Enable = 1
+
+#    CoA.Battleground.WideBrackets.GearCatchUp.Scale
+#        Description: Multiplier applied to the reference gear Health and Armor budgets used for
+#                     wide-bracket defensive equipment catch-up. Read at startup only.
+#        Default:     1.0
+
+CoA.Battleground.WideBrackets.GearCatchUp.Scale = 1.0
+
+###################################################################################################
+# BATTLEGROUND CLASS TUNING
+#
+#    CoA.Battleground.Templar.DamageScale
+#        Description: Multiplier applied to Templar player and summon damage against players and
+#                     their pets inside battlegrounds (non-arena); excludes potions, and derived
+#                     damage copies (Retribution 525028, Deliverance 801456) inherit the scaled
+#                     source hit without scaling twice. Applies on startup and .reload config.
+#        Default:     0.80
+
+CoA.Battleground.Templar.DamageScale = 0.80
+
+#    CoA.Battleground.Templar.HealingScale
+#        Description: Multiplier applied to Templar healing (direct heals, HoTs, percent-health
+#                     heals, health leeches and copied heals; excludes potions) on friendly players
+#                     and their pets inside battlegrounds. Applies on startup and .reload config.
+#        Default:     0.50
+
+CoA.Battleground.Templar.HealingScale = 0.50
+
+#    CoA.Battleground.Templar.AbsorbScale
+#        Description: Multiplier applied to Templar absorb shields (such as Tome of Light and
+#                     Staffguard; excludes potions) on friendly players and their pets inside
+#                     battlegrounds. Applies on startup and .reload config.
+#        Default:     0.50
+
+CoA.Battleground.Templar.AbsorbScale = 0.50
+
+###################################################################################################
 # RATED SOLO ARENA
 #
 #    RatedSoloArena.RoleBalanceWaitSeconds
@@ -434,12 +532,26 @@ RatedSoloArena.Title.Rival = 2000
 RatedSoloArena.Title.Duelist = 2300
 RatedSoloArena.Title.Gladiator = 2600
 
+#    Ascension.PvPVendors.ReleaseStage
+#        Description: The newest PvP Season 1 vendor phase the realm has released, 0-2. Each phase's
+#                     vendors stand in Champion's Hall and the Hall of Legends only once it is released,
+#                     and earlier phases stay. Changes apply on .reload config.
+#                     0 - No Season 1 PvP vendors
+#                     1 - Phase 1: Lieutenant Thorne 48051/48052, Quartermaster Hadwin, Captain Korgash
+#                         49050/49051 and Warbringer Krogash (Corporal's, Grunt's, Challenger's,
+#                         Sergeant's and Captain's)
+#                     2 - Phase 2 as well: Lieutenant Thorne 48053, Captain Korgash 49053 and both
+#                         Vik "Angry" Smalls (CoA PvP Gear, Legionnaire's, Centurion's and the Legacy lists)
+#        Default:     1
+
+Ascension.PvPVendors.ReleaseStage = 1
+
 #    HighRisk.FelCommutation.Enable
 #        Description: Fel Commutation. A High-Risk character switches it on and picks the equipment slots to
 #                     insure in the window at the Fel Commutation Portal (object 8000053). While on, items in
 #                     insured slots that a High-Risk death would drop are kept if the character carries
-#                     enough gold for all of their fees, and the fees go into the death chest. If the gold
-#                     is short, the character keeps it and the items drop. The normal gold loss
+#                     enough gold for the fee, and the fee goes into the death chest. If the gold is short,
+#                     the character keeps it and the items drop. The normal gold loss
 #                     (HighRisk.GoldChance) still applies on top, from the gold left after the fees; the
 #                     death message shows the two parts separately.
 #        Default:     0 - (Disabled)
@@ -447,18 +559,30 @@ RatedSoloArena.Title.Gladiator = 2600
 
 HighRisk.FelCommutation.Enable = 0
 
+#    HighRisk.FelCommutation.InsureAllSlotsByDefault
+#        Description: Fel Commutation is always on and every character starts with all equipment slots
+#                     insured (all but shirt and tabard). Players remove or re-add slots in the Fel
+#                     Commutation window; using the portal only opens the window. Each character gets all
+#                     slots once. When Fel Commutation or this setting is turned off, those characters are
+#                     reset to no slots.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+HighRisk.FelCommutation.InsureAllSlotsByDefault = 1
+
 #    HighRisk.FelCommutation.FeeMultiplier
-#        Description: Multiplier applied to each item's fee. The base fee of an item is its item level times
-#                     the client's rate band for that level (for example 179 x 2750 copper).
+#        Description: Multiplier applied to the fee. The fee is one amount per death, as the client shows it:
+#                     the whole average equipped item level times the client's rate band for that level, plus
+#                     10 gold at the maximum player level (for example 74 x 1500 copper + 10 gold = 21g 10s).
 #        Default:     1.0
 
 HighRisk.FelCommutation.FeeMultiplier = 1.0
 
 #    HighRisk.FelCommutation.MaxSlots
 #        Description: Equipment slots a character may insure at once. 0 means no limit.
-#        Default:     3
+#        Default:     0
 
-HighRisk.FelCommutation.MaxSlots = 3
+HighRisk.FelCommutation.MaxSlots = 0
 
 #    HighRisk.FelCommutation.AltarRange
 #        Description: Distance in yards within which the portal must stand for the switch to be accepted.
@@ -478,6 +602,7 @@ HighRisk.FelCommutation.ToggleAnywhere = 0
 #                     Fel Commutation for all equipped gear. Using the portal only opens or closes the
 #                     window. The original client still sends the switch itself when the portal is used
 #                     (its Extensions.dll raises GAMEOBJECT_USED and its Lua sends the switch packet).
+#                     Not shown while HighRisk.FelCommutation.InsureAllSlotsByDefault = 1.
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
@@ -509,12 +634,26 @@ PvePower.Enable = 1
 #                     creature corpses for High-Risk players from level 15, drawn from the reviewed
 #                     catalogue in coa_bloodforged_catalogue. The item pool and rate band follow the
 #                     player's level; creatures grey to the player give no roll. Drops obey the
-#                     standard corpse item limit and are scaled by Rate.Drop.Item.Uncommon, .Rare and
-#                     .Epic. Requires PvpPower.Enable.
+#                     standard corpse item limit and are scaled by Bloodforged.DropRate.Rare and
+#                     .Epic (not by Rate.Drop.Item.*). Requires PvpPower.Enable.
 #        Default:     0 - (Disabled)
 #                     1 - (Enabled)
 
 Bloodforged.Enable = 0
+
+#    HighRisk.ReleaseStage
+#        Description: The release stage 0-8 of High-Risk content, set apart from the rest of the realm
+#                     (Ascension.CallboardCache.ReleaseStage and .raidphase do not change it). It decides
+#                     which raids' Bloodforged gear (normal and Heroic copies) can drop and which Heroic
+#                     items Crow's Cache gives, and picks the stage value of
+#                     Bloodforged.EpicMaxItemLevelByStage and Bloodforged.BlueMaxItemLevelByStage.
+#                     Stages: 0 normal dungeons, 1 Heroic Dungeons, 2 Mythic Dungeons, 3 Zul'Gurub,
+#                     4 Molten Core, 5 Onyxia's Lair, 6 Blackwing Lair, 7 Ahn'Qiraj, 8 Naxxramas.
+#                     Applied on .reload config. .hr stage set <1-8> overrides this value in the
+#                     characters database until .hr stage clear; .hr stage shows the stage.
+#        Default:     3
+
+HighRisk.ReleaseStage = 3
 
 #    Bloodforged.Rates15
 #    Bloodforged.Rates25
@@ -523,14 +662,266 @@ Bloodforged.Enable = 0
 #    Bloodforged.Rates55
 #        Description: Base percent per eligible corpse for the level band starting at that level, as
 #                     three values: uncommon, rare, epic. One roll per quality, spread evenly across
-#                     that quality's pool, before the Rate.Drop.Item.* multipliers.
-#        Default:     "4.50 0.50 0.00", "4.00 1.00 0.00", "3.80 1.40 0.15", "3.60 1.80 0.25", "3.40 2.20 0.40"
+#                     that quality's pool, before the Bloodforged.DropRate.* multipliers. Uncommon is 0:
+#                     Bloodforged drops are rare or epic only. A non-zero uncommon rate must be
+#                     above the rare one. Elite mobs use Bloodforged.EliteEpicPercent for epics instead.
+#        Default:     "0.00 0.50 0.00", "0.00 1.00 0.00", "0.00 1.40 0.15", "0.00 1.80 0.25", "0.00 2.20 1.00"
 
-Bloodforged.Rates15 = "4.50 0.50 0.00"
-Bloodforged.Rates25 = "4.00 1.00 0.00"
-Bloodforged.Rates35 = "3.80 1.40 0.15"
-Bloodforged.Rates45 = "3.60 1.80 0.25"
-Bloodforged.Rates55 = "3.40 2.20 0.40"
+Bloodforged.Rates15 = "0.00 0.50 0.00"
+Bloodforged.Rates25 = "0.00 1.00 0.00"
+Bloodforged.Rates35 = "0.00 1.40 0.15"
+Bloodforged.Rates45 = "0.00 1.80 0.25"
+Bloodforged.Rates55 = "0.00 2.20 1.00"
+
+#    Bloodforged.EliteEpicPercent
+#        Description: Percent chance for a High-Risk elite (Bloodforged.HighRiskEliteEntries) to drop one epic
+#                     Bloodforged item that is not raid gear, within the stage cap, before the
+#                     Bloodforged.DropRate.Epic multiplier. Comes on top of its rare (blue) roll.
+#        Default:     15
+
+Bloodforged.EliteEpicPercent = 15
+
+#    Bloodforged.EliteHeroicUpgradePercent
+#        Description: Percent chance that the epic from Bloodforged.EliteEpicPercent is a Heroic
+#                     Bloodforged item instead, never raid gear, within the stage cap. Decimals allowed.
+#        Default:     2.5
+
+Bloodforged.EliteHeroicUpgradePercent = 2.5
+
+#    Bloodforged.BlueMaxItemLevelByStage
+#        Description: Highest item level of a rare (blue) Bloodforged item that drops, one value per
+#                     High-Risk release stage 0-8 (HighRisk.ReleaseStage). The lowest allowed
+#                     value is 57, the lowest item level of the level 60 blue items: a lower value is
+#                     raised to 57 and logged. Raid gear of released raids is not limited by it.
+#        Default:     "60 60 60 60 60 60 60 60 60"
+
+Bloodforged.BlueMaxItemLevelByStage = "60 60 60 60 60 60 60 60 60"
+
+#    Bloodforged.EpicMaxItemLevelByStage
+#        Description: Highest item level of an epic Bloodforged item that drops, one value per
+#                     High-Risk release stage 0-8 (HighRisk.ReleaseStage). Raid gear of
+#                     released raids is not limited by it.
+#        Default:     "61 61 64 65 70 70 70 70 70"
+
+Bloodforged.EpicMaxItemLevelByStage = "61 61 64 65 70 70 70 70 70"
+
+#    Bloodforged.Level60EndgameZonesOnly
+#        Description: Bloodforged items that require level 60 drop only in Western Plaguelands,
+#                     Eastern Plaguelands, Burning Steppes, Blasted Lands, Azshara, Winterspring,
+#                     Un'Goro Crater and Silithus.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+Bloodforged.Level60EndgameZonesOnly = 1
+
+#    Bloodforged.RareRaidItemPercent
+#    Bloodforged.RareEliteRaidItemPercent
+#        Description: Rare (rank 4) and rare elite (rank 2) mobs always drop one epic Bloodforged
+#                     item (rare quality when no epic fits the player's level) and one Heroic
+#                     Bloodforged item instead of the normal roll. The two values
+#                     are the percent chance that the Bloodforged item, and the Heroic
+#                     Bloodforged item, is epic raid gear of a released raid. Blue raid gear
+#                     comes only from Bloodforged.ExtraBluePercent.
+#        Default:     "15 5", "25 10"
+
+Bloodforged.RareRaidItemPercent = "15 5"
+Bloodforged.RareEliteRaidItemPercent = "25 10"
+
+#    Bloodforged.ExtraBluePercent
+#    Bloodforged.ExtraBlueRaidItemPercent
+#        Description: Rare mobs, rare elite mobs and the High-Risk elites in
+#                     Bloodforged.HighRiskEliteEntries have a Bloodforged.ExtraBluePercent chance to
+#                     drop one more rare (blue) Bloodforged item on top of their other drops. That
+#                     blue item is blue raid gear of a released raid with a
+#                     Bloodforged.ExtraBlueRaidItemPercent chance, when such a raid has blue items;
+#                     otherwise it comes from the normal blue pool. Not scaled by any drop rate
+#                     multiplier. 0 turns it off.
+#        Default:     50, 50
+
+Bloodforged.ExtraBluePercent = 50
+Bloodforged.ExtraBlueRaidItemPercent = 50
+
+#    Bloodforged.EndgameRareRespawnMinutes
+#    Bloodforged.EndgameRareEliteRespawnMinutes
+#        Description: Respawn time of rare (rank 4) and rare elite (rank 2) mobs in the level 60
+#                     zones listed under Bloodforged.Level60EndgameZonesOnly, as shortest and
+#                     longest minutes. A new random time is chosen at every death. "0 0" keeps
+#                     the spawn's own respawn time.
+#        Default:     "90 150", "150 210"
+
+Bloodforged.EndgameRareRespawnMinutes = "90 150"
+Bloodforged.EndgameRareEliteRespawnMinutes = "150 210"
+
+#    Bloodforged.EndgameRareRespawnMinLevel
+#        Description: Lowest creature level that gets the random respawn time above.
+#        Default:     45
+
+Bloodforged.EndgameRareRespawnMinLevel = 45
+
+#    Bloodforged.EndgameEliteHighRiskRespawnMinutes
+#        Description: Respawn time of an elite (rank 1) mob in the level 60 zones listed under
+#                     Bloodforged.Level60EndgameZonesOnly when a High-Risk player (or their pet) killed it
+#                     or owns its loot, as shortest and longest minutes, chosen at random at every such
+#                     death. Kills by other players keep the spawn's own respawn time, and so do elites
+#                     whose own respawn time is at least the shortest value. "0 0" turns it off.
+#                     The High-Risk elites in Bloodforged.HighRiskEliteEntries use
+#                     Bloodforged.HighRiskEliteRespawnMinutes instead.
+#        Default:     "10 15"
+
+Bloodforged.EndgameEliteHighRiskRespawnMinutes = "10 15"
+
+#    Bloodforged.HighRiskEliteRespawnMinutes
+#        Description: Respawn time of the High-Risk elites in Bloodforged.HighRiskEliteEntries in the open
+#                     world, as shortest and longest minutes, chosen at random at every death, whoever
+#                     killed them. "0 0" keeps the spawn's own respawn time.
+#        Default:     "45 60"
+
+Bloodforged.HighRiskEliteRespawnMinutes = "45 60"
+
+#    Bloodforged.HighRiskEliteEntries
+#        Description: Creature entries, separated by spaces, of the High-Risk elite mobs. Only these get
+#                     the elite rules: Bloodforged.EliteEpicPercent, Bloodforged.EliteHeroicUpgradePercent,
+#                     the elite Ephemeral Key chance and elite Marks of War. Every other elite drops like a
+#                     normal mob. The default lists Ascension's High-Risk elites (Scarlet Master Smith and
+#                     Skinner, Cult of the Damned, Azshara, Silithus and elemental elites, 918530-919450).
+#        Default:     "918530 918547 918550 918555 918562 918563 918578 918588 918589 918590 918591 918647 918648 918690 919448 919450"
+
+Bloodforged.HighRiskEliteEntries = "918530 918547 918550 918555 918562 918563 918578 918588 918589 918590 918591 918647 918648 918690 919448 919450"
+
+#    Bloodforged.EndgameRareMinRequiredLevel
+#        Description: In the level 60 zones listed under Bloodforged.Level60EndgameZonesOnly, rare and
+#                     rare elite mobs drop only Bloodforged items (normal, Heroic and raid gear) that
+#                     require at least this level, whatever the looter's level. 0 uses the looter's
+#                     level pool as everywhere else.
+#        Default:     60
+
+Bloodforged.EndgameRareMinRequiredLevel = 60
+
+#    Bloodforged.RareHiddenCachePercent
+#    Bloodforged.EpicHiddenCachePercent
+#        Description: High-Risk Hidden Caches (loot 9670 / 9671 / 9672, opened with an Ephemeral Key) add
+#                     Bloodforged items within the stage cap. A Hidden Cache always gives one rare (blue)
+#                     item that requires level Bloodforged.HiddenCacheBlueMinRequiredLevel to 60; the other
+#                     caches give items that require level 60. A Rare Hidden Cache always gives one epic
+#                     and has the two percent chances for a Heroic Bloodforged item and for raid gear of a
+#                     released raid. An Epic Hidden Cache always gives one raid item of a released raid (an
+#                     epic before any raid is released) and one epic; the two percent chances are for the
+#                     raid item to be its Heroic copy and for the epic to be a Heroic Bloodforged item.
+#        Default:     "15 5", "5 15"
+
+Bloodforged.RareHiddenCachePercent = "15 5"
+Bloodforged.EpicHiddenCachePercent = "5 15"
+
+#    Bloodforged.HiddenCacheBlueMinRequiredLevel
+#        Description: Lowest required level of the rare (blue) Bloodforged item a Hidden Cache (loot 9670)
+#                     gives; the item requires this level up to 60 and stays within
+#                     Bloodforged.BlueMaxItemLevelByStage. Values above 60 count as 60.
+#        Default:     55
+
+Bloodforged.HiddenCacheBlueMinRequiredLevel = 55
+
+#    Bloodforged.EphemeralKeyPercent
+#        Description: Percent chance for an Ephemeral Key (967680, opens a Hidden Cache) from a creature
+#                     killed by a High-Risk player in the open world, when the creature is not grey to
+#                     them, as four values: normal (and every other elite), High-Risk elite
+#                     (Bloodforged.HighRiskEliteEntries), rare, rare elite.
+#                     Decimals allowed. Not scaled by any drop rate multiplier.
+#        Default:     "8 50 100 100"
+
+Bloodforged.EphemeralKeyPercent = "8 50 100 100"
+
+#    Bloodforged.HighRiskEliteExtraKeyPercent
+#        Description: Percent chance that the Ephemeral Key a High-Risk elite (Bloodforged.HighRiskEliteEntries)
+#                     drops is two keys instead of one. It is only rolled when the High-Risk elite value of
+#                     Bloodforged.EphemeralKeyPercent gave a key, so such a kill gives 0, 1 or 2 keys.
+#                     Decimals allowed. Not scaled by any drop rate multiplier.
+#        Default:     10
+
+Bloodforged.HighRiskEliteExtraKeyPercent = 10
+
+#    Bloodforged.DropRate.Rare
+#    Bloodforged.DropRate.Epic
+#        Description: Turns Bloodforged rare (blue) and epic drops from mobs up or down. The chance
+#                     from Bloodforged.Rates* (normal mobs and ordinary elites) and the High-Risk elite
+#                     epic chance (Bloodforged.EliteEpicPercent) are multiplied by these values, and a
+#                     chance never goes above 100%. Example: Rates55 = "0.00 2.20 1.00" with Rare = 10 and
+#                     Epic = 4 gives a level 55-60 player 22% blue and 4% epic per kill.
+#                     Bloodforged items ignore Rate.Drop.Item.*. Items that always drop (rare mobs, Hidden
+#                     Caches, Crow's Cache) are not changed. 0 = no such drops. Decimals allowed.
+#        Default:     1
+
+Bloodforged.DropRate.Rare = 1
+Bloodforged.DropRate.Epic = 1
+
+#    Bloodforged.MarksOfWar.NormalMob
+#    Bloodforged.MarksOfWar.HighRiskElite
+#    Bloodforged.MarksOfWar.RareMob
+#    Bloodforged.MarksOfWar.RareEliteMob
+#    Bloodforged.MarksOfWar.HiddenCache
+#    Bloodforged.MarksOfWar.RareHiddenCache
+#    Bloodforged.MarksOfWar.EpicHiddenCache
+#        Description: Silver (1201002) and Golden (1201003) Marks of War that a High-Risk player gets from
+#                     each source. Each value has four numbers:
+#
+#                         "<Silver always> <% chance for 1 more Silver> <Gold always> <% chance for 1 more Gold>"
+#
+#                     The "always" marks are given every time; then one roll decides the extra Silver
+#                     and one roll the extra Gold. Examples:
+#                         "0 1 0 0"    = 1% chance for 1 Silver, never Gold
+#                         "1 10 0 10"  = always 1 Silver (10% chance for 2), 10% chance for 1 Gold
+#                         "2 50 1 20"  = always 2 Silver (50% for 3), always 1 Gold (20% for 2)
+#
+#                     NormalMob is used by normal mobs and ordinary elites, HighRiskElite only by the
+#                     entries in Bloodforged.HighRiskEliteEntries. The three HiddenCache keys are the
+#                     green, rare and epic Hidden Caches. Crow's Cache marks are set with
+#                     CrowsCache.SilverMarksOfWar and CrowsCache.GoldenMarksOfWar.
+#                     Marks are not scaled by Rate.Drop.Item.*; use the DropRate keys below.
+#        Default:     "0 5 0 0.5", "0 8 0 0.5", "1 10 0 10", "2 10 0 50", "1 10 0 0", "1 60 0 20", "2 50 1 20"
+
+Bloodforged.MarksOfWar.NormalMob = "0 5 0 0.5"
+Bloodforged.MarksOfWar.HighRiskElite = "0 8 0 0.5"
+Bloodforged.MarksOfWar.RareMob = "1 10 0 10"
+Bloodforged.MarksOfWar.RareEliteMob = "2 10 0 50"
+Bloodforged.MarksOfWar.HiddenCache = "1 10 0 0"
+Bloodforged.MarksOfWar.RareHiddenCache = "1 60 0 20"
+Bloodforged.MarksOfWar.EpicHiddenCache = "2 50 1 20"
+
+#    Bloodforged.DropRate.SilverMarkOfWar
+#    Bloodforged.DropRate.GoldenMarkOfWar
+#        Description: Turns all Marks of War chances above up or down at once. Only the "% chance"
+#                     numbers are multiplied, never the "always" marks, and a chance never goes above 100%.
+#                     Example: SilverMarkOfWar = 3 makes "0 1 0 0" a 3% Silver chance and "1 10 0 10"
+#                     always 1 Silver with a 30% chance for 2. 0 = only the "always" marks drop.
+#        Default:     1
+
+Bloodforged.DropRate.SilverMarkOfWar = 1
+Bloodforged.DropRate.GoldenMarkOfWar = 1
+
+#    Bloodforged.BazaarTokens.HighRiskElite
+#    Bloodforged.BazaarTokens.RareMob
+#    Bloodforged.BazaarTokens.RareEliteMob
+#        Description: Bazaar Tokens (975001) that every High-Risk player in the group gets for killing a
+#                     High-Risk elite (Bloodforged.HighRiskEliteEntries), a rare or a rare elite in the open
+#                     world, when the mob is not grey to them and they are close enough to share the loot.
+#                     Counts against the hourly Bazaar Token limit (CoA.BazaarTokens.HourlyCap.Amount);
+#                     tokens over the limit are not given. 0 = no tokens.
+#        Default:     300, 300, 300
+
+Bloodforged.BazaarTokens.HighRiskElite = 300
+Bloodforged.BazaarTokens.RareMob = 300
+Bloodforged.BazaarTokens.RareEliteMob = 300
+
+#    Bloodforged.BazaarTokens.HiddenCache
+#    Bloodforged.BazaarTokens.RareHiddenCache
+#    Bloodforged.BazaarTokens.EpicHiddenCache
+#        Description: Bazaar Tokens (975001) for the player who opens a green, rare or epic Hidden Cache.
+#                     Counts against the hourly Bazaar Token limit; tokens over the limit are not given.
+#                     0 = no tokens.
+#        Default:     40, 100, 150
+
+Bloodforged.BazaarTokens.HiddenCache = 40
+Bloodforged.BazaarTokens.RareHiddenCache = 100
+Bloodforged.BazaarTokens.EpicHiddenCache = 150
 
 #
 #    Ascension.PrestigiousCache.ReleaseStage
@@ -572,6 +963,15 @@ Ascension.PrestigiousCache.SecondTokenChancePercent = 5
 Ascension.PrestigiousCache.ClassicStages = 8
 
 #
+#    Ascension.PrestigiousCache.PreviousStageOnly
+#        Description: Hold Classic Prestigious Caches and their tier tokens one release stage
+#                     below Ascension.CallboardCache.ReleaseStage, so a raid's cache is paid
+#                     only once the stage after it is released.
+#        Default:     0
+
+Ascension.PrestigiousCache.PreviousStageOnly = 0
+
+#
 #    Ascension.PrestigiousCache.TbcStages
 #        Description: How many of the Burning Crusade Prestigious Caches are released, 0-9,
 #                     in the order 1297310 held for Karazhan, Gruul's Lair, Magtheridon's
@@ -589,8 +989,8 @@ Ascension.PrestigiousCache.TbcStages = 0
 #                     0 - normal dungeons only
 #                     1 - Heroic Dungeons
 #                     2 - Mythic Dungeons
-#                     3 - Molten Core
-#                     4 - Zul'Gurub
+#                     3 - Zul'Gurub and the world boss Setis (map 880)
+#                     4 - Molten Core and the world boss Korrim Snowgrave (map 889)
 #                     5 - Onyxia's Lair
 #                     6 - Blackwing Lair
 #                     7 - Ruins of Ahn'Qiraj and Temple of Ahn'Qiraj
@@ -601,7 +1001,11 @@ Ascension.PrestigiousCache.TbcStages = 0
 #                     client lists Heroic and Mythic difficulties only once they are released.
 #                     Callboard Caches follow the same stages: only released caches are
 #                     earned, and a generic Callboard Cache resolves to a released tier.
+#                     High-Risk content (Bloodforged raid gear, Crow's Cache) does not follow this
+#                     value; it uses HighRisk.ReleaseStage.
 #                     Applied on .reload config; the client's difficulty list on next login.
+#                     .raidphase set <0-8> overrides this value in the characters database
+#                     until .raidphase clear; .raidphase shows the stage.
 #        Default:     3
 
 Ascension.CallboardCache.ReleaseStage = 3
@@ -667,10 +1071,24 @@ CoA.CallboardContracts.Enable = 1
 CoA.CallboardContracts.DailyCompletions = 1
 
 #
+#    CoA.CallboardContracts.GoldEnable
+#    CoA.CallboardContracts.TokenEnable
+#        Description: Allow Complete Now to be paid with gold or with Bazaar Tokens. A disabled
+#                     currency shows a price of 0 and is refused; with both disabled the Call
+#                     Board hides Complete Now.
+#        Default:     1, 1
+
+CoA.CallboardContracts.GoldEnable = 1
+CoA.CallboardContracts.TokenEnable = 1
+
+#
 #    CoA.CallboardContracts.MoneyCostMultiplier
 #    CoA.CallboardContracts.MinMoneyCost
-#        Description: Gold price of one Complete Now completion: the quest's money reward
-#                     times the multiplier, at least MinMoneyCost copper.
+#        Description: Gold price of the first Complete Now completion of a contract type in a
+#                     reset week: the quest's money reward times the multiplier, at least
+#                     MinMoneyCost copper. Each paid completion of that type, with gold or tokens,
+#                     multiplies the next price by the multiplier again (a multiplier of 1 or less
+#                     keeps the price flat). The count resets at the weekly reset.
 #        Default:     2.0, 100000
 
 CoA.CallboardContracts.MoneyCostMultiplier = 2.0
@@ -679,8 +1097,10 @@ CoA.CallboardContracts.MinMoneyCost = 100000
 #
 #    CoA.CallboardContracts.TokenCostMultiplier
 #    CoA.CallboardContracts.MinTokenCost
-#        Description: Bazaar Token price of one Complete Now completion: the quest's Bazaar
-#                     Token reward times the multiplier, at least MinTokenCost tokens.
+#        Description: Bazaar Token price of the first Complete Now completion of a contract type
+#                     in a reset week: the quest's Bazaar Token reward times the multiplier, at
+#                     least MinTokenCost tokens. Each paid completion of that type, with gold or
+#                     tokens, multiplies the next price by the multiplier again.
 #        Default:     2.0, 50
 
 CoA.CallboardContracts.TokenCostMultiplier = 2.0
@@ -742,9 +1162,48 @@ CoA.DungeonNormal.TargetHitCapPct = 40
 
 CoA.TestZoneBonus.AnnounceIntervalMinutes = 15
 
+#
+#    CrowsCache.Enable
+#        Description: The Crow's Cache High-Risk PvP event. A cache starts only from Mythic Dungeons
+#                     (HighRisk.ReleaseStage 2) and only while at least three Heroic
+#                     Bloodforged rewards are released, so it also needs Bloodforged.Enable = 1. Until
+#                     then the automatic schedule skips its turns (unclaimed caches are still removed at
+#                     each turn) and .crows start is refused.
+#        Default:     0 - (Disabled)
+#                     1 - (Enabled)
+
 CrowsCache.Enable = 0
 CrowsCache.IntervalSeconds = 10800
 CrowsCache.WarningSeconds = 1800
+
+#    CrowsCache.SilverMarksOfWar
+#    CrowsCache.GoldenMarksOfWar
+#        Description: How many Silver (1201002) and Golden (1201003) Marks of War an opened Crow's Cache
+#                     gives, as "<lowest> <highest>". The amount is picked at random between the two
+#                     numbers each time. Use the same number twice for a fixed amount, "0 0" for none.
+#                     Highest allowed: 200. Not changed by any drop rate setting.
+#        Default:     "5 10", "10 10"
+
+CrowsCache.SilverMarksOfWar = "5 10"
+CrowsCache.GoldenMarksOfWar = "10 10"
+
+#    CrowsCache.BazaarTokens
+#        Description: Bazaar Tokens (975001) for the player who opens a claimed Crow's Cache in town.
+#                     Counts against the hourly Bazaar Token limit; tokens over the limit are not given.
+#                     0 = no tokens.
+#        Default:     400
+
+CrowsCache.BazaarTokens = 400
+
+#
+#    CrowsCache.WallRange
+#        Description: Yards around a Crow's Cache (chest, carrier or dropped cache) in which a
+#                     Mercenary for Hire! player and a player without it cannot attack, heal or
+#                     buff each other, also when grouped. Applies when either of the two is in range.
+#                     0 = no wall. Maximum 500.
+#        Default:     100
+
+CrowsCache.WallRange = 100
 CrowsCache.X = -7831
 CrowsCache.Y = -3465
 CrowsCache.Z = 56.87
@@ -775,3 +1234,13 @@ XPHotspots.ActiveCount = 3
 XPHotspots.BuffSpell = 993945
 # Brand: a short label (32 characters at most, no "|") the client shows with the hotspots; empty = none.
 XPHotspots.Brand = ""
+
+CoA.ChatLog.Enable = 0
+CoA.ChatLog.KeepDays = 30
+# Most rows held in memory while the character database writes earlier ones. Rows beyond it are not logged,
+# and the worldserver log reports how many once a minute; chat itself is never held back.
+CoA.ChatLog.MaxPendingRows = 20000
+# Channel names, and starts of channel messages in any channel, the chat log skips (separated by spaces).
+# The defaults are the data channels and messages of addons such as LootCollector, Questie and pfQuest.
+CoA.ChatLog.IgnoreChannels = "BBLC25C KLCE25C questiecomm FSK FSK-EVT xtensionxtooltip2 ConquestFinder JohnnysAddons CoARUru ALCSync K_LFGForwarder2IIll"
+CoA.ChatLog.IgnoreChannelMessagesStartingWith = "LC1: LCPOI1: LCR1 LCRD1 LCS3; PFQ6: DCOAS3; DCOAL31; DCOAR2"

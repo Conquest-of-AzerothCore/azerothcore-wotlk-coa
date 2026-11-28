@@ -4,6 +4,7 @@
 #include <cassert>
 #include <cctype>
 #include <cmath>
+#include <filesystem>
 #include <initializer_list>
 #include <map>
 #include <string>
@@ -28,7 +29,6 @@ constexpr uint16 WORLDHOOK_ON_STARTUP = 2;
 constexpr uint32 ITEM_SUBCLASS_JEWELCRAFTING_RECIPE = 10;
 constexpr uint32 EXPANSION_THE_BURNING_CRUSADE = 1;
 constexpr uint32 CREATURE_ELITE_WORLDBOSS = 3;
-DungeonLoot::Variants dungeonLootVariants;
 
 #define LOG_INFO(...) ((void)0)
 #define LOG_ERROR(...) ((void)0)
@@ -165,6 +165,36 @@ struct Config
     }
 } config;
 auto* sConfigMgr = &config;
+struct World
+{
+    std::string dataPath;
+    std::string const& GetDataPath() const { return dataPath; }
+} world;
+auto* sWorld = &world;
+struct ItemDisplayInfoRow
+{
+    std::array<uint32, 25> ints{};
+    std::array<std::string, 25> strings{};
+};
+std::vector<ItemDisplayInfoRow> itemDisplayInfos;
+class ClientDBC
+{
+public:
+    class Record
+    {
+    public:
+        explicit Record(ItemDisplayInfoRow const& row) : _row(row) { }
+        uint32 GetUInt32(uint32 field) const { return _row.ints.at(field); }
+        std::string_view GetString(uint32 field) const { return _row.strings.at(field); }
+
+    private:
+        ItemDisplayInfoRow const& _row;
+    };
+
+    bool Load(std::string const&, uint32) { return !itemDisplayInfos.empty(); }
+    uint32 GetRecordCount() const { return uint32(itemDisplayInfos.size()); }
+    Record GetRecord(uint32 row) const { return Record(itemDisplayInfos.at(row)); }
+};
 struct WorldScript
 {
     WorldScript(char const*, std::vector<uint16>) { }
@@ -251,16 +281,12 @@ struct Loot
 {
     std::vector<LootItem> items, quest_items;
     uint32 unlootedCount = 0, maxItemCount = MAX_NR_LOOT_ITEMS;
-    uint8 dungeonDifficulty = 0;
     bool sharedQuestLoot = false, fixedMoneyLoot = false;
     uint64 lootOwnerGUID = 0, sourceWorldObjectGUID = 1, roundRobinPlayer = 0;
     std::vector<uint64> rights;
     std::map<uint64, uint32> PlayerQuestItems;
     void AddItem(LootStoreItem const&);
     bool FillLoot(uint32, LootStore const&, Player*, bool, bool, uint16, WorldObject*);
-    void GuaranteeOneGearDrop(LootTemplate const&)
-    {
-    }
     void FillQuestLoot(Player* player) { PlayerQuestItems.emplace(player->GetGUID(), 1); }
     void FillNotNormalLootFor(Player* player)
     {
