@@ -5571,13 +5571,15 @@
     "labels": [
       "806973 spell_duration 806974 #0",
       "806973 behaviour_metric_delta crit_below",
-      "806973 behaviour_metric_delta crit_above"
+      "806973 behaviour_metric_delta crit_above",
+      "806973 behaviour_metric_delta crit_below_polearm"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "owner3/prove-01",
-    "claim_index": 398
+    "source_prove": "fix/n398/prove-01",
+    "claim_index": 398,
+    "note": "ok/ok in both runs of fix/n398/prove-01 (counted pair, one build, server commit e4b64e469fe1, Spell.dbc 4e4ed9ba): crit_below (Daggers set, forced critical Quick Shot 572732 at the dummy held at 30%) 806974 read 1, expected 1; crit_above (60%) 0, expected 0; crit_below_polearm (Polearm set 15811, off hand empty, bow 3027) 0, expected 0, where it read 1 before the fix (s7a/prove-01). Fix: aura_ascension_ranger_marked_for_death, Ranger ADR 0037, mentor decision M-r33. Regression scenario ranger-marked-for-death-needs-a-dagger (Polearm absent, Mixed sword+dagger present, Daggers present) passed in verify runs 20261128-042731 and 20261128-042906; ADR 0018 scenario passed in 20261128-042942. The label 806973 spell_duration 806974 #0 is carried over from owner3/prove-01 and not re-measured here (data label)."
   },
   {
     "spell": 806978,
