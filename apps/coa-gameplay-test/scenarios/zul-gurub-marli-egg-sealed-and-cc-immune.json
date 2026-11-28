@@ -100,6 +100,14 @@
       "max": 1.51
     },
     {
+      "action": "assert",
+      "label": "CONTROL: the hero can select Mar'li before the pull",
+      "actor": "tank",
+      "metric": "nearby_creature_selectable",
+      "entry": 14510,
+      "equals": 1
+    },
+    {
       "action": "attack",
       "label": "Engage High Priestess Mar'li",
       "actor": "tank",

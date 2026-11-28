@@ -5255,6 +5255,12 @@ private:
             Require(creature != nullptr, "Creature attack metric needs a living nearby creature");
             return player->IsValidAttackTarget(creature) ? 1 : 0;
         }
+        if (metric == "nearby_creature_selectable")
+        {
+            Creature* creature = player->FindNearestCreature(step.get<uint32>("entry"), 60.0f, true);
+            Require(creature != nullptr, "Creature selectable metric needs a living nearby creature");
+            return creature->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE) ? 0 : 1;
+        }
         if (metric == "nearby_creature_at_client")
         {
             Creature* creature = player->FindNearestCreature(step.get<uint32>("entry"), 60.0f, true);
