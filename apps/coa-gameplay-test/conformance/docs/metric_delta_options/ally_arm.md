@@ -1,14 +1,16 @@
-# Ally arm (`metric_delta` `ally_arm`, ADR 1186, ADR 1199, ADR 1214, ADR 1215, ADR 1244, ADR 1281)
+# Ally arm (`metric_delta` `ally_arm`, ADR 1186, ADR 1199, ADR 1214, ADR 1215, ADR 1244, ADR 1281, ADR 1362)
 
 `ally_arm` is an object of these keys, at least one:
 
-- `allies`: 1 to 9 (default 1). Grouped ally players `ally`, `ally2` .. `ally9` (the class's player fixture,
+- `allies`: 1 to 11 (default 1). Grouped ally players `ally`, `ally2` .. `ally11` (the class's player fixture,
   regeneration off with `disable_regeneration`), grouped right after the base steps. `measure_actor`, `target` and
   `fields.target` may name them. The harness `group` step converts a full party to a raid
   (`CoAGameplayTest.cpp` `action == "group"`), and a raid member joins the first subgroup with fewer than five
   (`Group::AddMember`): from `ally5` on, the allies stand in raid subgroup 2, outside the caster's party (code
-  reading only), where a party-scoped spell (`TARGET_CHECK_PARTY`, `IsInPartyWith`, `GetPartyMembers`) reads 0.
-  Up to seven allies and the caster keep scenario schema 1 (cap 8 players, `run.py` `MAX_PLAYERS`); eight or nine
+  reading only), where a party-scoped spell (`TARGET_CHECK_PARTY`, `IsInPartyWith`, `GetPartyMembers`) reads 0;
+  `ally10` and `ally11` stand in raid subgroup 3, also outside the caster's party (ADR 1362), so an area aura capped
+  at ten targets (`MaxAffectedTargets` 10) can be offered twelve recipients.
+  Up to seven allies and the caster keep scenario schema 1 (cap 8 players, `run.py` `MAX_PLAYERS`); eight to eleven
   allies switch the scenario to schema 2 (cap 25, `CoAGameplayTest.cpp` `MaximumPlayers`) and the contract says so
   (ADR 1281), so an entry of seven allies or fewer generates as before. With schema 1, a scenario that adds another
   player to seven allies, such as an enemy player, is refused at validation.
@@ -18,11 +20,11 @@
   needs with a precondition arm on the state metric `active_power` (`fields.power`), read on the ally, so a wrong class
   voids the trial.
 - `reach_source`: text, required on the option when the main reading's `measure_actor` or `fields.target`, or the
-  trigger's cast `target`, is `ally5` to `ally9`, and refused otherwise. It cites the code or data line that
-  makes the spell reach raid subgroup 2 (for example a script filter by `IsInRaidWith`, or a DBC implicit target checked
-  by `TARGET_CHECK_ALLY`), never a run's reading. The contract states it. On each use, the reviewer opens the cited
-  lines and checks that the spell's whole target selection (DBC implicit targets and every script filter) reaches the
-  raid, not only the party (mentor D-56).
+  trigger's cast `target`, is `ally5` to `ally11`, and refused otherwise. It cites the code or data line that
+  makes the spell reach raid subgroup 2, or 3 for `ally10` and `ally11` (for example a script filter by
+  `IsInRaidWith`, or a DBC implicit target checked by `TARGET_CHECK_ALLY`), never a run's reading. The contract
+  states it. On each use, the reviewer opens the cited lines and checks that the spell's whole target selection
+  (DBC implicit targets and every script filter) reaches the raid, not only the party (mentor D-56).
 - `ally_health`: `[value, maximum]`, set on every ally in both phases, ahead of the trigger; or a non-empty object
   mapping distinct ally ids (`ally`, `ally2`, ...) to `[value, maximum]` (`1 <= value <= maximum`, integers, `allies
   >= 1`, ADR 1306). The per-ally object form also runs ahead of `attack_swings` phases (`attack_phase_steps`).
@@ -88,7 +90,7 @@
   arm's `fields`, right after the main before and after readings, and judges the sums:
   `|sum - expected| <= tolerance`. Every value is a finite number stated with its `source`; no default tolerance. The
   metric needs a `METRIC_EVIDENCE` row that is not a readback. An arm whose `actors` or `fields.target` name `ally5`
-  to `ally9` states its own `reach_source`, as the option's main reading does, with the same review duty; on
+  to `ally11` states its own `reach_source`, as the option's main reading does, with the same review duty; on
   any other arm it is refused. A ratio reads two arms, so a ratio over such an arm rests on that arm's
   `reach_source`.
 - A ratio-only arm `{actors, metric, count_metric, fields?, source, reach_source?}` omits `before_expected`,

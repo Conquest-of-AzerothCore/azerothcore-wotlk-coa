@@ -26,6 +26,8 @@ COPY_ARM = {'actors': ['ally'], 'metric': 'health', 'before_expected': 5000, 'ex
 PRIMARY_ARM = {'actors': ['ally2'], 'metric': 'health', 'before_expected': 5000, 'expected': 6000, 'tolerance': 1000,
                'source': 'a seeded primary heal'}
 REACH = 'a seeded Allies() filter by IsInRaidWith'
+TEN_CAP_ARM = {'metric': 'aura', 'fields': {'spell': SPELL}, 'before_expected': 0, 'expected': 10, 'tolerance': 0,
+               'source': 'a seeded raid aura capped at ten recipients', 'reach_source': REACH}
 RATIO = {'numerator': 0, 'denominator': 1, 'expected': 0.75, 'tolerance': 0.01, 'source': 'a seeded 75% copy'}
 ENERGIZE_ARM = {'actors': ['caster'], 'metric': 'spell_energize_total', 'count_metric': 'spell_energize_count',
                 'fields': {'spell': SPELL}, 'source': 'a seeded 5% mana return per strike'}
@@ -230,7 +232,7 @@ class AllyArmScenarioTests(unittest.TestCase):
 
     def test_a_malformed_option_or_an_arm_without_its_stated_expectation_is_refused(self):
         readback = next(metric for metric, kind in metric_evidence().items() if kind == READBACK)
-        options = [True, {}, {'allies': 0}, {'allies': 10}, {'control_wait': False}, {'ally_health': [0, 10]},
+        options = [True, {}, {'allies': 0}, {'allies': 12}, {'control_wait': False}, {'ally_health': [0, 10]},
                    {'ally_health': [11, 10]}, {'ally_casts': ['x']}, {'surplus': 1}]
         options += [{'arms': [{key: value for key, value in HEALTH_ARM.items() if key != missing}]}
                     for missing in ('actors', 'metric', 'before_expected', 'expected', 'tolerance', 'source')]
@@ -315,6 +317,30 @@ class AllyArmScenarioTests(unittest.TestCase):
         scenario, _ = self.scenario(steed_entry(ally_arm={'allies': 9}))
         with self.assertRaisesRegex(Exception, 'Expected 1..8 players'):
             run.validate({**scenario, 'schema': 1})
+
+    def test_eleven_allies_are_grouped_players_on_scenario_schema_two(self):
+        allies = ['ally', 'ally2', 'ally3', 'ally4', 'ally5', 'ally6', 'ally7', 'ally8', 'ally9', 'ally10', 'ally11']
+        aura = {**TEN_CAP_ARM, 'actors': ['caster', *allies]}
+        scenario, [expectation] = self.scenario(steed_entry(ally_arm={'allies': 11, 'arms': [aura]}))
+        run.validate(scenario)
+        self.assertEqual(scenario['schema'], 2)
+        self.assertEqual([player['id'] for player in scenario['players']], ['caster', *allies])
+        self.assertEqual([step['target'] for step in scenario['steps'] if step['action'] == 'group'], allies)
+        self.assertEqual(expectation.model['ally_arm']['allies'], allies)
+        self.assertIn('With 12 players the scenario takes schema 2', scenario['contract'])
+        self.assertIn(f'Arm 0 reaches raid subgroups 2 and 3 ({REACH}).', scenario['contract'])
+        reads = [step['actor'] for step in scenario['steps']
+                 if step.get('label') in expectation.model['ally_arm']['arms'][0]['after']]
+        self.assertEqual(reads, ['caster', *allies])
+
+    def test_allies_ten_and_eleven_stand_in_raid_subgroup_three(self):
+        for actors, text in ((['ally10'], 'raid subgroup 3, outside'), (['ally11'], 'raid subgroup 3, outside'),
+                             (['ally9', 'ally10'], 'raid subgroups 2 and 3, outside')):
+            arm = {**HEALTH_ARM, 'actors': actors}
+            with self.subTest(actors=actors), self.assertRaisesRegex(ValueError, text):
+                self.scenario(steed_entry(ally_arm={'allies': 11, 'arms': [arm]}))
+        scenario, _ = self.scenario(steed_entry(measure_actor='ally11', ally_arm={'allies': 11, 'reach_source': REACH}))
+        self.assertIn(f'The main reading reaches raid subgroup 3 ({REACH}).', scenario['contract'])
 
     def test_allies_eight_and_nine_stand_in_raid_subgroup_two(self):
         for unit in ('ally8', 'ally9'):
@@ -550,6 +576,15 @@ class AllyArmVerdictTests(unittest.TestCase):
     def test_arms_held_keep_the_main_status(self):
         self.assertEqual(self.judged(ally_entry(), self.held()).status, 'ok')
         self.assertEqual(self.judged(ally_entry(), self.held(), main=(1.0, 1.0)).status, 'alert')
+
+    def test_mutant_twelve_recipients_of_an_aura_capped_at_ten_alert(self):
+        allies = ['ally', 'ally2', 'ally3', 'ally4', 'ally5', 'ally6', 'ally7', 'ally8', 'ally9', 'ally10', 'ally11']
+        entry = steed_entry(ally_arm={'allies': 11, 'arms': [{**TEN_CAP_ARM, 'actors': ['caster', *allies]}]})
+        self.assertEqual(self.judged(entry, {(0, 'before'): 0, (0, 'after'): 10}).status, 'ok')
+        verdict = self.judged(entry, {(0, 'before'): 0, (0, 'after'): 12})
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('ally arm 0 aura: 0 before (expected 0) and 12 after (expected 10), within 0: off',
+                      verdict.explanation)
 
     def test_mutant_an_ally_read_off_its_expectation_alerts(self):
         mutant = {**self.held(), (1, 'after'): 1}
