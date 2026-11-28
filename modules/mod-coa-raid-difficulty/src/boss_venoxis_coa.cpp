@@ -133,6 +133,8 @@ namespace
     constexpr float CORPSE_RANGE     = 80.0f;
     constexpr float VENOXIS_RANGE    = 200.0f;
     constexpr uint8 CORPSE_EXPLOSION_MIN_SPAWN_MODE = 2;
+    // His four arena cobras stand at most 15.1 yards from his spawn; no other pack is this close.
+    constexpr float COBRA_POST_RANGE = 30.0f;
 
     struct boss_venoxis_coa : public BossAI
     {
@@ -156,6 +158,7 @@ namespace
         {
             BossAI::JustEngagedWith(who);
             _avatar.Restore(me);
+            _companions = Companions(me, NPC_RAZZASHI_COBRA, COBRA_POST_RANGE);
 
             events.SetPhase(PHASE_TROLL);
             events.ScheduleEvent(EVENT_THRASH, 8s);
@@ -173,6 +176,12 @@ namespace
             _avatar.Release(me);
             me->RemoveAllAuras();
             me->RemoveAllDynObjects();
+        }
+
+        void EnterEvadeMode(EvadeReason why) override
+        {
+            ResetEncounter(me, why, _companions);
+            BossAI::EnterEvadeMode(why);
         }
 
         void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
@@ -397,6 +406,7 @@ namespace
         LoaAvatar _avatar{ NPC_AVATAR_OF_HETHISS, SPELL_DRAIN_POWER };
         ObjectGuid _target;
         GuidSet _burst;
+        SpawnIds _companions;
     };
 
     // Parasitic Poison: when it ends, run out or removed, three Parasitic

@@ -230,7 +230,7 @@ namespace
 
         void EnterEvadeMode(EvadeReason why) override
         {
-            coa_zg::ResetEncounter(me, why, {});
+            coa_zg::ResetEncounter(me, why);
             _avatar.Release(me);
             BossAI::EnterEvadeMode(why);
         }
