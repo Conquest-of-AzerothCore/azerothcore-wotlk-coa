@@ -141,9 +141,9 @@ def bounce_amounts_scenario(class_file: dict, spec: BounceAmountsSpec) -> tuple[
         scenario['contract'] = (
             f'{spec.casts} casts of {spec.cast_spell} at the primary dummy without {spec.spell} (control), then '
             f'{spec.casts} with it learned (treatment); dummies at {list(spec.distances)} yd from the caster and one '
-            f'{BOUNCE_FAR_MARGIN_YD:g} yd beyond. The non-critical {spec.hit_spell} damage total and hit count of every '
-            f'dummy are read after each arm; the treatment hits are the difference. Both arms strike every dummy in '
-            f'reach and never the far one. {spec.spell} is a SPELLMOD_DAMAGE_MULTIPLIER of '
+            f'{BOUNCE_FAR_MARGIN_YD:g} yd beyond. The non-critical {spec.hit_spell} damage total and hit count of '
+            f'every dummy are read after each arm; the treatment hits are the difference. Both arms strike every '
+            f'dummy in reach and never the far one. {spec.spell} is a SPELLMOD_DAMAGE_MULTIPLIER of '
             f'{damage_multiplier_points(records, spec):+d}% on the jump multiplier '
             f'{base_multiplier(records, spec):g}, so the per-hit means of the bounces, smallest change first, over '
             f'the primary\'s are {[round(r, 4) for r in model["control_ratios"]]} in the control and '

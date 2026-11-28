@@ -203,7 +203,8 @@ def item_cooldown_gate_talent(class_file: dict, spec: ItemCooldownGateSpec, rule
                'ms': spec.base_cooldown_ms - spec.cooldown_ms - spec.read_ms}]
     steps += [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent}]
     steps += attempt('first', False, 2)
-    steps += [{'action': 'wait', 'label': 'until just before the shortened cooldown ends', 'ms': early_ms - spec.read_ms}]
+    steps += [{'action': 'wait', 'label': 'until just before the shortened cooldown ends',
+               'ms': early_ms - spec.read_ms}]
     steps += attempt('early', True, 2)
     steps += [{'action': 'wait', 'label': 'until just after the shortened cooldown ends',
                'ms': 2 * spec.margin_ms - spec.read_ms}]
@@ -211,9 +212,10 @@ def item_cooldown_gate_talent(class_file: dict, spec: ItemCooldownGateSpec, rule
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour item cooldown gate talent',
-        'contract': f'The caster uses item {spec.item} (its spell {spec.item_spell}) through the real item-use handler. '
-                    f'Control, before {spec.talent} is learned: accepted, then refused {shortened_ms} ms later (the '
-                    f'{spec.base_cooldown_ms} ms base cooldown still runs). {spec.base_cooldown_ms + spec.margin_ms} ms '
+        'contract': f'The caster uses item {spec.item} (its spell {spec.item_spell}) through the real item-use '
+                    f'handler. Control, before {spec.talent} is learned: accepted, then refused {shortened_ms} ms '
+                    f'later (the {spec.base_cooldown_ms} ms base cooldown still runs). '
+                    f'{spec.base_cooldown_ms + spec.margin_ms} ms '
                     f'after the first use {spec.talent} is learned (a real learn); then accepted, refused {early_ms} '
                     f'ms later and accepted again {shortened_ms} ms after that use, proving the "{spec.quote}" clause.',
         'players': [player_fixture(class_file)],
