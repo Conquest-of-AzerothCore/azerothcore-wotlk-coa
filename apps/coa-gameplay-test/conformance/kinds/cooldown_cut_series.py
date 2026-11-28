@@ -53,6 +53,7 @@ class CooldownSeriesSpec:
     min_ticks: int
     jitter_ms: int
     label_suffix: str
+    treatment_casts: tuple[SeriesCast, ...] = ()
 
 
 def series_cast(raw) -> SeriesCast:
@@ -76,6 +77,10 @@ def effect_source(raw) -> tuple[int, int] | None:
 def cooldown_series_spec(entry: dict) -> CooldownSeriesSpec:
     spell = int(entry['spell'])
     series = entry['series']
+    raw_treatment = entry.get('treatment_casts')
+    if raw_treatment is not None and (not isinstance(raw_treatment, list) or not raw_treatment):
+        raise ValueError(f'{spell} {KIND} treatment_casts must be a non-empty list of casts, not {raw_treatment!r}')
+    treatment_casts = tuple(series_cast(raw) for raw in (raw_treatment or ()))
     spec = CooldownSeriesSpec(
         spell, entry['name'], entry['quote'], int(entry.get('talent', spell)), int(entry['gated_spell']),
         tuple(int(value) for value in entry.get('learn', ())), tuple(series_cast(raw) for raw in entry['casts']),
@@ -83,11 +88,19 @@ def cooldown_series_spec(entry: dict) -> CooldownSeriesSpec:
         float(entry['expected_period_ms']), effect_source(entry.get('pct_source')),
         effect_source(entry.get('period_source')), int(entry['cast_power']), entry.get('dummy_distance'),
         tuple(int(value) for value in entry.get('clear_auras', ())), int(entry.get('min_ticks', MINIMUM_TICKS)),
-        int(entry.get('jitter_ms', DEFAULT_JITTER_MS)), entry.get('label_suffix', 'cooldown_cut'))
+        int(entry.get('jitter_ms', DEFAULT_JITTER_MS)), entry.get('label_suffix', 'cooldown_cut'), treatment_casts)
     if spec.talent in spec.learn:
         raise ValueError(f'{spell} {KIND} learns {spec.talent} only between the control and the treatment')
     if spec.gated_spell not in {cast.spell for cast in spec.casts}:
         raise ValueError(f'{spell} {KIND} casts its gated spell {spec.gated_spell} in every arm to start the cooldown')
+    if spec.treatment_casts:
+        base_spells = {cast.spell for cast in spec.casts}
+        treat_spells = {cast.spell for cast in spec.treatment_casts}
+        overlap = sorted(base_spells & treat_spells)
+        if overlap:
+            raise ValueError(f'{spell} {KIND} treatment_casts cannot overlap casts ({overlap})')
+        if spec.talent not in treat_spells:
+            raise ValueError(f'{spell} {KIND} treatment_casts must cast {spec.talent} in the treatment arm')
     if not 0 < spec.expected_pct < 100 or spec.expected_period_ms <= 0:
         raise ValueError(f'{spell} {KIND} states a cut between 0 and 100% and a positive period')
     if spec.step_ms < MINIMUM_STEP_MS or not 0 < spec.reads <= MAXIMUM_READS or spec.min_ticks < 2:
@@ -110,6 +123,10 @@ def read_label(spec: CooldownSeriesSpec, role: str, index: int, read: str) -> st
     return f'{series_label(spec)} {role} read {index} {read}'
 
 
+def witness_label(spec: CooldownSeriesSpec, role: str, spell: int) -> str:
+    return f'{series_label(spec)} {role} witness {spell}'
+
+
 def checked_sources(records: Records, spec: CooldownSeriesSpec) -> None:
     if spec.pct_source is not None:
         stated = records.points(*spec.pct_source, upper=False)
@@ -127,12 +144,14 @@ def cooldown_series_scenario(class_file: dict, spec: CooldownSeriesSpec) -> tupl
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, KIND, spec.quote, spec.expected_pct)
     checked_sources(records, spec)
-    for cast in spec.casts:
+    for cast in (*spec.casts, *spec.treatment_casts):
         class_file = armed_for(class_file, records, cast.spell)
+    witness_spells = tuple(dict.fromkeys(cast.spell for cast in spec.treatment_casts))
 
     def arm(role: str) -> tuple[list[dict], list[tuple[str, str]]]:
         steps = []
-        for cast in spec.casts:
+        arm_casts = (*spec.casts, *spec.treatment_casts) if role == TREATMENT else spec.casts
+        for cast in arm_casts:
             steps += hit_ratio_cast(records, cast.spell, CASTER, cast.target, spec.cast_power)[:-1]
             steps.append({'action': 'wait', 'label': f'{role} after {cast.spell}', 'ms': cast.wait_ms})
         reads = []
@@ -142,23 +161,32 @@ def cooldown_series_scenario(class_file: dict, spec: CooldownSeriesSpec) -> tupl
                       measurement(labels[1], CASTER, 'game_time_ms'),
                       {'action': 'wait', 'ms': spec.step_ms}]
             reads.append(labels)
+        for spell in witness_spells:
+            steps.append(measurement(witness_label(spec, role, spell), CASTER, 'spell_cast_count', spell=spell))
         steps += [{'action': 'cancel_aura', 'actor': CASTER, 'spell': aura} for aura in spec.clear_auras]
         return steps, reads
 
     learned = dict.fromkeys((*spec.learn, *(cast.spell for cast in spec.casts)))
+    treat_learn = [spell for spell in dict.fromkeys((spec.talent, *witness_spells)) if spell not in learned]
     control, control_reads = arm(CONTROL)
     treatment, treatment_reads = arm(TREATMENT)
     steps = (base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
-             + control + [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent}] + treatment)
+             + control + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in treat_learn] + treatment)
     casts = ', '.join(f'{cast.spell} at the {cast.target} then {cast.wait_ms} ms' for cast in spec.casts)
+    treat_note = (f' Treatment additionally casts '
+                  + ', '.join(f'{cast.spell} at the {cast.target} then {cast.wait_ms} ms'
+                              for cast in spec.treatment_casts)
+                  + ', verified by spell_cast_count witnesses (0 in control, landed in treatment).'
+                  if spec.treatment_casts else '')
     cleared = f', then cancels {list(spec.clear_auras)}' if spec.clear_auras else ''
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cooldown cut series',
         'contract': (f'Each arm casts {casts}, then reads the remaining cooldown of {spec.gated_spell} and the game '
                      f'time {spec.reads} times, every {spec.step_ms} ms{cleared}; the caster\'s power is set to '
-                     f'{spec.cast_power} before every cast. Control without {spec.talent}: the cooldown falls by the '
-                     f'elapsed game time alone. Treatment with it learned: each tick cuts the cooldown by an amount '
+                     f'{spec.cast_power} before every cast.{treat_note} Control without {spec.talent}: the cooldown '
+                     f'falls by the elapsed game time alone. Treatment with it '
+                     f'{"cast" if spec.treatment_casts else "learned"}: each tick cuts the cooldown by an amount '
                      f'c = before - after - elapsed between two reads, c / before bracketing the cut share (floor '
                      f'rounding), which must lie inside the G-19 band of {spec.expected_pct:g}%; the tick times, '
                      f'bracketed by the reads around them, give the period, which must lie inside the G-19 band of '
@@ -169,6 +197,12 @@ def cooldown_series_scenario(class_file: dict, spec: CooldownSeriesSpec) -> tupl
         'steps': steps}
     shared = {'kind': KIND, 'metric': METRIC, 'quote': entry.quote, 'jitter_ms': spec.jitter_ms,
               'min_ticks': spec.min_ticks, 'arms': {CONTROL: control_reads, TREATMENT: treatment_reads}}
+    if spec.treatment_casts:
+        shared['treatment_witnesses'] = [
+            {'spell': spell, 'control': witness_label(spec, CONTROL, spell),
+             'treatment': witness_label(spec, TREATMENT, spell),
+             'expected': sum(1 for cast in spec.treatment_casts if cast.spell == spell)}
+            for spell in witness_spells]
     expectations = [
         Expectation(series_label(spec), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.gated_spell, None,
                     f'{spec.expected_pct:g}%', prose_rule(entry.quote, spec.spell),
@@ -243,6 +277,19 @@ def judged(base: Verdict, status: str, measured: float | None, low: float, high:
 def cooldown_series_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
     expected, band, jitter = float(model['expected']), float(model['band']), float(model['jitter_ms'])
     base = replace(base, expected=expected, low=expected - band, high=expected + band)
+    for witness in model.get('treatment_witnesses', ()):
+        ctrl = run.values.get(witness['control'])
+        treat = run.values.get(witness['treatment'])
+        if ctrl is None or treat is None:
+            missing = witness['control'] if ctrl is None else witness['treatment']
+            return replace(base, status='unmeasured', explanation=missing_measurement(run, missing))
+        if ctrl != 0:
+            return replace(base, status='alert',
+                           explanation=f'control: treatment-only spell {witness["spell"]} was cast {ctrl:g} time(s)')
+        if treat < witness['expected']:
+            return replace(base, status='unmeasured',
+                           explanation=f'treatment: treatment-only spell {witness["spell"]} cast witness read '
+                                       f'{treat:g}, expected {witness["expected"]}')
     series = {}
     for role in (CONTROL, TREATMENT):
         values = arm_series(run, model['arms'][role])

@@ -105,3 +105,80 @@ class CooldownCutSeriesTests(unittest.TestCase):
                        {'expected_pct': 25}, {'casts': [{'spell': GLAIVE, 'target': 'ally', 'wait_ms': 0}]}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 behaviour_scenario(CLASS_FILE, {**ENTRY, **change})
+
+
+WILDHEART = 803980
+WILDHEART_GATED = 800180
+PRIMALIST_CLASS = {'class_id': 31, 'name': 'Primalist', 'race': 1, 'level': 60, 'skill_lines': [],
+                   'reference_stats': {}}
+WILDHEART_ENTRY = {
+    'spell': WILDHEART, 'kind': 'cooldown_cut_series', 'name': 'Wildheart (cooldown cut series)',
+    'label_suffix': 'wildheart_cut',
+    'quote': 'reducing the cooldown of all other non-damaging spells and abilities by $s1%, repeating every $T1 sec',
+    'learn': [WILDHEART_GATED], 'gated_spell': WILDHEART_GATED,
+    'casts': [{'spell': WILDHEART_GATED, 'target': 'caster', 'wait_ms': 500}],
+    'treatment_casts': [{'spell': WILDHEART, 'target': 'caster', 'wait_ms': 200}],
+    'series': {'reads': 160, 'step_ms': 50}, 'expected_pct': 5, 'pct_source': [WILDHEART, 0],
+    'expected_period_ms': 1500, 'period_source': [WILDHEART, 0], 'clear_auras': [WILDHEART],
+    'min_ticks': 4, 'cast_power': 2000,
+}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class TreatmentCastsTests(unittest.TestCase):
+    def judged(self, share=5.0, period=1500.0, control_share=0.0, ctrl_witness=0.0, treat_witness=1.0,
+               drop_witness=None):
+        _, expectations = behaviour_scenario(PRIMALIST_CLASS, WILDHEART_ENTRY)
+        verdicts = []
+        for expectation in expectations:
+            arms = expectation.model['arms']
+            values = {**series_values(arms['control'], control_share, period, first_tick=1500.0, start=60000.0),
+                      **series_values(arms['treatment'], share, period, first_tick=1500.0, start=60000.0)}
+            witness = expectation.model['treatment_witnesses']
+            for entry in witness:
+                values[entry['control']] = ctrl_witness
+                values[entry['treatment']] = treat_witness
+            if drop_witness is not None:
+                values.pop(witness[0][drop_witness])
+            verdicts.append(judge_behaviour(base_verdict(expectation), FakeRun(values), expectation))
+        return verdicts
+
+    def test_treatment_casts_run_only_in_treatment_with_witness_reads(self):
+        scenario, expectations = behaviour_scenario(PRIMALIST_CLASS, WILDHEART_ENTRY)
+        run.validate(scenario)
+        actions = [(step['action'], step.get('spell')) for step in scenario['steps']]
+        learn = actions.index(('learn', WILDHEART))
+        wildhearts = [index for index, action in enumerate(actions) if action == ('cast', WILDHEART)]
+        gated = [index for index, action in enumerate(actions) if action == ('cast', WILDHEART_GATED)]
+        self.assertEqual(len(wildhearts), 1)
+        self.assertEqual(len(gated), 2)
+        self.assertTrue(gated[0] < learn < gated[1] < wildhearts[0])
+        self.assertIn('treatment_witnesses', expectations[0].model)
+        self.assertIn('Treatment additionally casts 803980', scenario['contract'])
+        _, plain_exps = behaviour_scenario(CLASS_FILE, ENTRY)
+        self.assertNotIn('treatment_witnesses', plain_exps[0].model)
+
+    def test_treatment_casts_passes_alerts_on_control_cast_and_unmeasured_on_missing_treatment_cast(self):
+        amount, period = self.judged()
+        self.assertEqual((amount.status, period.status), ('ok', 'ok'), (amount.explanation, period.explanation))
+        ctrl_amt, ctrl_per = self.judged(ctrl_witness=1.0)
+        self.assertEqual((ctrl_amt.status, ctrl_per.status), ('alert', 'alert'))
+        miss_amt, miss_per = self.judged(treat_witness=0.0)
+        self.assertEqual((miss_amt.status, miss_per.status), ('unmeasured', 'unmeasured'))
+        drop_amt, _ = self.judged(drop_witness='treatment')
+        self.assertEqual(drop_amt.status, 'unmeasured')
+
+    def test_treatment_casts_refusals(self):
+        for bad in (
+            {'treatment_casts': []},
+            {'treatment_casts': 'cast'},
+            {'treatment_casts': [{'spell': WILDHEART_GATED, 'target': 'caster', 'wait_ms': 0}]},
+            {'treatment_casts': [{'spell': 520566, 'target': 'caster', 'wait_ms': 0}]},
+            {'learn': [WILDHEART_GATED, 520566],
+             'casts': [{'spell': WILDHEART_GATED, 'target': 'caster', 'wait_ms': 500},
+                       {'spell': 520566, 'target': 'dummy', 'wait_ms': 200}],
+             'treatment_casts': [{'spell': WILDHEART, 'target': 'caster', 'wait_ms': 200},
+                                 {'spell': 520566, 'target': 'dummy', 'wait_ms': 200}]},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                behaviour_scenario(PRIMALIST_CLASS, {**WILDHEART_ENTRY, **bad})
