@@ -25,6 +25,7 @@ namespace
 enum RangerTalentSpells : uint32
 {
     SPELL_LIGHT_ARROWS = 681292,
+    SPELL_CORROSIVE_SHOT_TALENT = 572372,
     SPELL_HIGHWAYMAN_TRIGGER = 705063,
     SPELL_KNOCKOUT_INCAPACITATE = 706762,
     SPELL_STONEMASONS_SECRET = 524654,
@@ -270,6 +271,35 @@ class spell_ascension_ranger_light_arrows : public SpellScript
     {
         BeforeCast += SpellCastFn(spell_ascension_ranger_light_arrows::Snapshot);
         OnHit += SpellHitFn(spell_ascension_ranger_light_arrows::Damage);
+    }
+};
+
+class spell_ascension_ranger_corrosive_shot : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_ranger_corrosive_shot);
+
+    bool Validate(SpellInfo const*) override { return ValidateSpellInfo({SPELL_CORROSIVE_SHOT_TALENT}); }
+    bool Load() override { return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_RANGER; }
+
+    void Damage()
+    {
+        Unit* target = GetHitUnit();
+        if (!target || GetHitDamage() <= 0 || !target->HasAuraState(AURA_STATE_ASCENSION_POISONED))
+            return;
+
+        AuraEffect const* talent = GetCaster()->GetAuraEffect(SPELL_CORROSIVE_SHOT_TALENT, EFFECT_0);
+        if (!talent || talent->GetAuraType() != SPELL_AURA_OVERRIDE_CLASS_SCRIPTS ||
+            talent->GetMiscValueB() != AURA_STATE_ASCENSION_POISONED || !talent->IsAffectedOnSpell(GetSpellInfo()))
+            return;
+
+        int32 const bonus = std::max(0, talent->GetAmount());
+        SetHitDamage(int32(std::min<int64>(int64(GetHitDamage()) * (int64(100) + bonus) / 100,
+            std::numeric_limits<int32>::max())));
+    }
+
+    void Register() override
+    {
+        OnHit += SpellHitFn(spell_ascension_ranger_corrosive_shot::Damage);
     }
 };
 
@@ -659,6 +689,7 @@ void ApplyAscensionRangerTalentContracts(SpellInfo* info)
 void AddSC_AscensionRangerTalents()
 {
     RegisterSpellScript(spell_ascension_ranger_light_arrows);
+    RegisterSpellScript(spell_ascension_ranger_corrosive_shot);
     RegisterSpellScript(spell_ascension_ranger_knockout);
     RegisterSpellScript(aura_ascension_ranger_wingman);
     RegisterSpellScript(aura_ascension_ranger_highwayman);
