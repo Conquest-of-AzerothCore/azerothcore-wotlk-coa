@@ -13687,7 +13687,74 @@
       },
       "critical": false,
       "trials": 40,
-      "expected_source": "Skydiver 800684 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER (damage), BasePoints 9 + 1 = +10% per stack ($800684s2), StackAmount 10, mask word 1 142606336 which holds Skullpiercer 501721 (SpellFamilyFlags[1] 134217728): ten stacks add +100%, so the mean non-critical Skullpiercer hit is twice the hit without them. Treatment: a real Backstep 800685 at the caster before every Skullpiercer, then the cast's own 1600 ms wait (ten Skydiver ticks at 0 to 900 ms; Ranger ADR 0024 gives Skydiver Backstep's 10 s for a caster with Woodland Stalker 705034, learned in both arms); control: the same Skullpiercer without Backstep. No set_aura on Skydiver. Advantage, Skullpiercer's cast gate, is set by the cast step. No landing in the harness; airtime not modelled. The instant-cast half is not measured here: Skullpiercer's CastingTimeIndex 18 holds -1000000 ms and SpellInfo::CalcCastTime returns 0 for a negative cast time, so Skullpiercer is already instant without Skydiver. Non-critical hits at the dummy 10 yd away; the armor and the class aura 887009 cancel alike."
+      "expected_source": "Skydiver 800684 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER (damage), BasePoints 9 + 1 = +10% per stack ($800684s2), StackAmount 10, mask word 1 142606336 which holds Skullpiercer 501721 (SpellFamilyFlags[1] 134217728): ten stacks add +100%, so the mean non-critical Skullpiercer hit is twice the hit without them. Treatment: a real Backstep 800685 at the caster before every Skullpiercer (each trial resets Backstep's cooldown and casts it again, so no Backstep serves two trials), then the cast's own 1600 ms wait (ten Skydiver ticks at 0 to 900 ms; Ranger ADR 0024 gives Skydiver Backstep's 10 s for a caster with Woodland Stalker 705034, learned in both arms); control: the same Skullpiercer without Backstep. No set_aura on Skydiver. With Skydiver's single charge (Ranger ADR 0025) each Skullpiercer consumes it after the damage bonus is computed at launch; the stacks are rebuilt by the periodic of the newest Backstep before the next trial. Advantage, Skullpiercer's cast gate, is set by the cast step (1 stack). No landing in the harness; airtime not modelled. The instant-cast half is not measured here: Skullpiercer's CastingTimeIndex 18 holds -1000000 ms and SpellInfo::CalcCastTime returns 0 for a negative cast time, so Skullpiercer is already instant without Skydiver. Non-critical hits at the dummy 10 yd away; the armor and the class aura 887009 cancel alike."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Your next Skullpiercer used before you hit the ground is instant and deals $800684s2% increased damage for every $800685T2 second you were in the air, stacking $800684u times.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "name": "Backstep (the next Skullpiercer consumes Skydiver)",
+      "variant": "skydiver_consumed",
+      "label_suffix": "skydiver_consumed",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800684
+      },
+      "before_expected": 10,
+      "expected": 0,
+      "after_at_least": 0,
+      "after_at_most": 1,
+      "wait_ms": 175,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Skydiver 800684 aura text \"Your next Skullpiercer or Precision Shot is instant and deals $S2% increased damage per stack\": a single use. Skydiver has ProcCharges 0 in Spell.dbc; the Ranger contract (Ranger ADR 0025, ApplyAscensionRangerTalentContracts) gives it 1 charge, so the Skullpiercer that applies its damage modifier drops the charge (Player::RemoveSpellMods, Spell.cpp before OnSpellCast) and the aura with all its stacks goes. Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 1200 ms: its Effect[1] periodic (100 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD) has built Skydiver 800684 to its StackAmount 10 by 900 ms (Ranger ADR 0024, Woodland Stalker 705034 learned). Before phase: no Skullpiercer. After phase: Backstep again, 1200 ms, then a real Skullpiercer 501721 at the dummy 10 yd away (Advantage 804329, its CasterAuraSpell, set to 1 stack by the cast step: a precondition fixture, below the 5 stacks of the Backstep reset). Read 175 ms after the cast, after the hit: owner8 diag (run 20261128-001722, these steps, reads every 25 ms with the game time) gave Skydiver 0 at the cast, 1 from 86 to 258 game ms, 2 at 301, and the Skullpiercer hit between 129 and 172 game ms, so the read lies 3 to 46 ms after the hit; the companion entry skydiver_consumed_hit reads the hit at this same moment. 0 or 1 stack is a consumed Skydiver (Backstep's periodic rebuilds it one stack at a time); 10 is an unconsumed one (10 at every read from 0 to 500 ms before the change, owner7 diag). Before phase: 10 stacks at 1200 ms, the same Backstep without Skullpiercer (control). No landing in the harness; airtime not modelled."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Your next Skullpiercer used before you hit the ground is instant and deals $800684s2% increased damage for every $800685T2 second you were in the air, stacking $800684u times.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "name": "Backstep (the consuming Skullpiercer has hit by the Skydiver read)",
+      "variant": "skydiver_consumed_hit",
+      "label_suffix": "skydiver_consumed_hit",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501721,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 175,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion read of skydiver_consumed, same steps and timing: Skullpiercer 501721's damage events at the dummy. Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 1200 ms: its Effect[1] periodic (100 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD) has built Skydiver 800684 to its StackAmount 10 by 900 ms (Ranger ADR 0024, Woodland Stalker 705034 learned). Before phase: no Skullpiercer. After phase: Backstep again, 1200 ms, then a real Skullpiercer 501721 at the dummy 10 yd away (Advantage 804329, its CasterAuraSpell, set to 1 stack by the cast step: a precondition fixture, below the 5 stacks of the Backstep reset). Skullpiercer is a delayed spell (Speed 60) whose hit landed between 129 and 172 game ms after the cast in the owner8 diag (run 20261128-001722, the same steps); ranged_hit_rating 10000 rules out a miss. 0 before (no Skullpiercer), exactly 1 at the read 175 ms after the cast, so the Skydiver read of skydiver_consumed follows the hit."
     },
     {
       "spell": 503453,
