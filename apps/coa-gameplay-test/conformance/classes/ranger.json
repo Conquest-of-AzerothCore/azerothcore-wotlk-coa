@@ -19105,6 +19105,29 @@
     },
     {
       "spell": 557325,
+      "name": "Outmaneuver (the decoy stands beneath the target, 2.8 yd from the caster)",
+      "kind": "metric_delta",
+      "variant": "decoy_beneath",
+      "label_suffix": "decoy_beneath",
+      "quote": "Teleport to an enemy, summon a decoy beneath them, and mark them for $d.",
+      "trigger_spell": 557325,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "metric": "nearest_creature_distance",
+      "fields": {
+        "entry": 50171
+      },
+      "before_expected": -1,
+      "expected": 2.8,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_ascension_outmaneuver::Begin summons the decoy NPC 50171 at target->GetPosition() (SummonCreature, AscensionRangerOutmaneuver.cpp:166), the target's position, then NearTeleportTo the caster to the TARGET_DEST_TARGET_BACK destination: Effect[0] radius 2 yd (EffectRadiusIndex 7) plus the target's UNIT_FIELD_BOUNDINGRADIUS (Spell.cpp:1798-1801), about 2.8 yd behind the dummy. nearest_creature_distance reads the caster's 2D distance to the nearest living creature 50171: -1 before the cast (none, cast_in_before false), about 2.8 yd after it, tolerance 1 yd. That range excludes a decoy on the caster (0) and a decoy left at the starting point (about 12.8 yd); the teleport entry reads the same caster-to-dummy distance (2.797 yd in tool16/prove-07), so the decoy stands on the dummy: beneath the target.",
+      "tolerance": 1.0
+    },
+    {
+      "spell": 557325,
       "name": "Outmaneuver (the mark lasts 8 s)",
       "kind": "metric_delta",
       "variant": "mark_lasts",
