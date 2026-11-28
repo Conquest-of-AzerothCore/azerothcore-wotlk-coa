@@ -2559,8 +2559,21 @@
   {
     "spell": 705047,
     "clause": "Chance increased by 15% while wielding a polearm.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705047 behaviour_metric_delta chance_polearm",
+      "705047 behaviour_metric_delta chance_daggers",
+      "705047 behaviour_metric_delta chance_bow",
+      "705047 behaviour_metric_delta chance_aura_daggers",
+      "705047 behaviour_metric_delta chance_aura_unarmed",
+      "705047 behaviour_metric_delta chance_aura_polearm",
+      "705047 behaviour_metric_delta chance_beatdown_daggers"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "owner9/prove-01",
+    "claim_index": 203,
+    "note": "Beatdown's +15 chance needs a polearm. With the Ranger polearm gate bound to the helper 706586 (rev_20261127_13, Ranger ADR 0027): chance_daggers 0.0473 [0.0399, 0.0547] and 0.0536 [0.0458, 0.0615] against 5, chance_bow 0.0511 [0.0448, 0.0573] and 0.0512 [0.0421, 0.0602] against 5 (7776 Auto Shot trials each, 12 parts x 4 streams, between-part 99% interval inside the 3-7% band), chance_polearm 0.1981 and 0.1990 against 20 (23424 trials); aura 706586 reads 0 on the Daggers and unarmed sets and 1 on the Polearm set 12 s after the learn; the passive 705047 reads 1 on the Daggers set. Before the fix (pr1 prove-01, prove-09): chance_daggers 0.2020 [0.1904, 0.2136], aura 706586 1 stack on the Daggers set. Residual: 706586 lingers up to 11 s after the polearm leaves (M-r20-2, accepted)."
   },
   {
     "spell": 705047,
