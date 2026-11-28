@@ -46,6 +46,16 @@ G-19 band of the chance (`compare.banded_rate`). Sizing is the flip-proof rule o
 refuses fewer measured trials. The verdict states the fixtures. Its evidence metric is `flat_chance_rate`, an event
 count.
 
+`out_of_combat_control: true` (ADR 1364) turns the control into a combat contrast, for a chance the tooltip limits
+to combat ("only ... while in combat"): `talents` are learned before the control arm instead of between the arms,
+and every control trigger cast is preceded by a player `.combatstop` (`Player::CombatStop` and
+`RemoveMeFromThreatLists`; every caster gets `security` 2, as the scenarios that use the command do) and an assert
+that the caster's `combat` reads 0, so the scenario fails when the caster is still in combat. The control still
+alerts on any event, the treatment arm (in the combat its own casts keep) is judged at `chance_pct`, the control arm
+is named `out_of_combat` and a held control stamps the `condition` contrast instead of `learned`. Code reading, to
+check against a run: a cast at a hostile unit enters combat in `Spell::HandleLaunchPhase` before the
+`OnSpellCast` hook, so a hook that tests `IsInCombat` sees combat for such a cast even right after the stop.
+
 ## Streams
 
 `streams` (default 1) runs that many independent copies of the design in one scenario, so a part gathers that many

@@ -414,5 +414,70 @@ class FlatChanceAttemptHasteTests(unittest.TestCase):
                 self.built(TICK, **changes)
 
 
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceOutOfCombatControlTests(unittest.TestCase):
+    def built(self, entry, **changes):
+        return behaviour_scenario(CLASS_FILE, {**entry, **changes})
+
+    def pooled(self, entry, counts: dict):
+        _, [expectation] = self.built(entry)
+        runs = [counted_run(expectation, counts) for _ in range(entry['parts'])]
+        return POOLED_JUDGE(base_verdict(expectation), runs, expectation.model)
+
+    def test_the_talent_comes_first_and_every_control_cast_follows_a_combat_stop(self):
+        scenario, [expectation] = self.built(TICK, out_of_combat_control=True)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast']
+        learn = next(index for index, step in enumerate(steps) if step['action'] == 'learn' and step['spell'] == 503707)
+        self.assertLess(learn, casts[0])
+        stops = [index for index, step in enumerate(steps) if step['action'] == 'command']
+        self.assertEqual(len(stops), 10)
+        self.assertEqual({steps[index]['command'] for index in stops}, {'.combatstop'})
+        self.assertTrue(all(stop < cast for stop, cast in zip(stops, casts[:10])))
+        self.assertTrue(all(stops[index] > casts[index - 1] for index in range(1, 10)))
+        self.assertLess(stops[-1], casts[10])
+        guards = [steps[index + 1] for index in stops]
+        self.assertEqual({(step['action'], step['metric'], step['equals']) for step in guards},
+                         {('assert', 'combat', 0)})
+        self.assertEqual({player['security'] for player in scenario['players']}, {2})
+        self.assertEqual(expectation.model['control'], 'out_of_combat')
+        self.assertEqual(expectation.model['arms'][0]['name'], 'out_of_combat')
+        self.assertIn('out_of_combat_control', scenario['contract'])
+
+    def test_without_the_option_the_scenario_has_no_combat_stop_or_security(self):
+        scenario, [expectation] = self.built(TICK)
+        self.assertFalse(any(step['action'] == 'command' for step in scenario['steps']))
+        self.assertFalse(any('security' in player for player in scenario['players']))
+        self.assertNotIn('control', expectation.model)
+        self.assertNotIn('out_of_combat_control', scenario['contract'])
+
+    def test_every_stream_caster_leaves_combat_and_holds_the_command_security(self):
+        scenario, _ = self.built(TICK_STREAMS, out_of_combat_control=True)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        stops = [step['actor'] for step in scenario['steps'] if step['action'] == 'command']
+        casters = [player['id'] for player in scenario['players']]
+        self.assertEqual(sorted(stops), sorted(casters * 2))
+        self.assertTrue(all(player['security'] == 2 for player in scenario['players']))
+
+    def test_a_held_out_of_combat_control_is_a_condition_contrast(self):
+        verdict = self.pooled({**TICK, 'out_of_combat_control': True},
+                              {'out_of_combat': (10, 0), 'treatment': (900, 180)})
+        self.assertEqual(verdict.status, 'ok')
+        self.assertEqual(verdict.detail['contrast'], 'condition')
+
+    def test_mutant_a_proc_out_of_combat_alerts(self):
+        verdict = self.pooled({**TICK, 'out_of_combat_control': True},
+                              {'out_of_combat': (10, 2), 'treatment': (900, 180)})
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('out_of_combat: 42 events', verdict.explanation)
+        self.assertNotIn('contrast', verdict.detail)
+
+    def test_a_non_boolean_option_is_refused(self):
+        for value in ('yes', 1, None):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'out_of_combat_control is a boolean'):
+                self.built(TICK, out_of_combat_control=value)
+
+
 if __name__ == '__main__':
     unittest.main()
