@@ -5685,8 +5685,9 @@ class IcdGateKillTests(unittest.TestCase):
         model = expectation.model
         self.assertEqual((model['short_gap_ms'], model['reopen_gap_ms'], model['band']), (3900, 200, 0.05))
         steps = validated['steps']
-        for kill, label in zip(kills, model['time_labels']):
-            following = steps[steps.index(kill) + 1]
+        kill_positions = [index for index, step in enumerate(steps) if step.get('action') == 'attack_nearby']
+        for position, label in zip(kill_positions, model['time_labels']):
+            following = steps[position + 1]
             self.assertEqual((following['label'], following['metric']), (label, 'game_time_ms'))
         self.assertFalse(any(step.get('action') == 'cast' for step in steps))
         self.assertEqual(expectation.rank_id, FALCON_DIVING)
