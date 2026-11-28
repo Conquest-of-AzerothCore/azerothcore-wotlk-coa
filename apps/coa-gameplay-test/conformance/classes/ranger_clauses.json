@@ -26,12 +26,14 @@
     "clause": "Your ranged abilities against Poisoned targets now ignores $s3% of enemy armor.",
     "labels": [
       "92115 effect_value e2 #1",
-      "92115 behaviour_metric_delta armor_ignore"
+      "92115 behaviour_metric_delta armor_ignore",
+      "92115 behaviour_hit_ratio armor_poisoned",
+      "92115 behaviour_hit_ratio armor_unpoisoned"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-05",
+    "source_prove": "s5b/prove-08",
     "claim_index": 1
   },
   {
@@ -356,7 +358,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "s5b/prove-08",
     "claim_index": 25
   },
   {
@@ -375,8 +377,15 @@
   {
     "spell": 572113,
     "clause": "Damage increased for each stack of Advantage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572113 behaviour_hit_ratio stacks_five",
+      "572113 behaviour_hit_ratio stacks_three"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 27
   },
   {
     "spell": 572113,
@@ -974,17 +983,27 @@
     "spell": 520925,
     "clause": "your next Ranger Horn will cause the flower to burst, granting a buff to allies within 20 yards that causes damage dealt to heal them for $521451s1% of the damage dealt",
     "labels": [
-      "520925 effect_value 521451e0 #1"
+      "520925 effect_value 521451e0 #1",
+      "520925 behaviour_metric_delta red_dream_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 75
   },
   {
     "spell": 520925,
     "clause": "and preventing their movement speed from being reduced below $521451s2% of normal speed,",
     "labels": [
-      "520925 effect_value 521451e1 #2"
+      "520925 effect_value 521451e1 #2",
+      "520925 behaviour_metric_delta red_dream_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 76
   },
   {
     "spell": 520925,
@@ -1248,10 +1267,18 @@
     "spell": 524873,
     "clause": "Direct Physical damage dealt now has an $h% chance to allow you to use Deadshot regardless of the targets health for $524872d.",
     "labels": [
-      "524873 effect_value #0",
-      "524873 spell_duration 524872 #1"
+      "524873 spell_duration 524872 #1",
+      "524873 behaviour_metric_delta proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 95,
+    "reason": "The $h chance token has no readable value (unmodelled); the 8% rate is measured as a flat chance rate over about 10,000 Quick Shot hits (524873 proc_rate).",
+    "dropped_labels": [
+      "524873 effect_value #0"
+    ]
   },
   {
     "spell": 525048,
@@ -1380,7 +1407,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "s5b/prove-08",
     "claim_index": 106
   },
   {
@@ -1517,15 +1544,18 @@
     "spell": 560802,
     "clause": "dealing ${$586212m1*$<scalingbp>+$RAP*.15} Nature damage every $586212T1 sec.",
     "labels": [
-      "560802 effect_value 586212e0 #1",
-      "560802 aura_amplitude_ms #2",
       "560802 behaviour_hit_ratio tick_rap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-14",
-    "claim_index": 117
+    "source_prove": "s5b/prove-08",
+    "claim_index": 117,
+    "reason": "Not measured / unmodelled readbacks of the base points and the amplitude: the base is inside the tick_rap ratio (1.8104 and 1.8147 against 1.8147), the amplitude is measured as the game-time period of the ticks (tick_period).",
+    "dropped_labels": [
+      "560802 effect_value 586212e0 #1",
+      "560802 aura_amplitude_ms #2"
+    ]
   },
   {
     "spell": 560805,
@@ -1790,9 +1820,17 @@
     "spell": 562301,
     "clause": "Befriend a beast, taking control of it for $d (8 sec vs players).",
     "labels": [
-      "562301 aura_duration_ms #0"
+      "562301 behaviour_metric_delta befriend_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 136,
+    "reason": "The duration readback is unmodelled; the 40 s are measured as the held and expired reads of the possess aura (befriend_held). The (8 sec vs players) parenthetical cannot apply: Befriend Beast has TargetCreatureType 1 (Beast), a player is never a valid target.",
+    "dropped_labels": [
+      "562301 aura_duration_ms #0"
+    ]
   },
   {
     "spell": 562301,
@@ -1812,7 +1850,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "s5b/prove-08",
     "claim_index": 138
   },
   {
@@ -2684,9 +2722,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "owner5/prove-01",
-    "claim_index": 205,
-    "note": "Owner ruling Q-rg-19 all_abilities (Ranger ADR 0020): poisoned (Quick Shot vs a real Poison Quiver) +5.20/+5.01%, poisoned_skullpiercer +4.89/+4.99%, unpoisoned_skullpiercer ~0, bleeding +4.52/+4.46%; data label ok in c0b."
+    "source_prove": "s5b/prove-08",
+    "claim_index": 205
   },
   {
     "spell": 705053,
@@ -3409,9 +3446,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "owner5/prove-01",
-    "claim_index": 257,
-    "note": "Owner ruling Q-rg-19 all_abilities (Ranger ADR 0020): poisoned (Quick Shot vs a real Poison Quiver) +10.23/+9.82%, poisoned_skullpiercer +10.05/+10.00%, unpoisoned_skullpiercer ~0, bleeding +9.65/+9.45%; data label ok in c0b."
+    "source_prove": "s5b/prove-08",
+    "claim_index": 257
   },
   {
     "spell": 707884,
@@ -3788,9 +3824,18 @@
     "spell": 800150,
     "clause": "Casting Toxic Dart and abilities that spend stacks of Advantage now have a $h% chance to spawn a green Dreamflower at a random location nearby within 15 yds of you.",
     "labels": [
-      "800150 effect_value #0"
+      "800150 behaviour_metric_delta spawn_rate_dart",
+      "800150 behaviour_metric_delta spawn_rate_skullpiercer"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 288,
+    "reason": "The $h chance token has no readable value (unmodelled); the 20% rate is measured as a flat chance rate for Toxic Dart casts and Skullpiercer casts (800150 spawn_rate_dart, spawn_rate_skullpiercer).",
+    "dropped_labels": [
+      "800150 effect_value #0"
+    ]
   },
   {
     "spell": 800150,
@@ -4218,9 +4263,17 @@
     "spell": 547205,
     "clause": "Fire a shot that ricochets between $x1 enemies,",
     "labels": [
-      "547205 effect_value #0"
+      "547205 behaviour_metric_delta ricochet_three"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 320,
+    "reason": "The $x1 chain count is unreadable as an effect value; the three enemies struck are counted as applied hits (547205 ricochet_three).",
+    "dropped_labels": [
+      "547205 effect_value #0"
+    ]
   },
   {
     "spell": 547205,
@@ -4250,8 +4303,15 @@
   {
     "spell": 801345,
     "clause": "Allows you to sneak around in stealth.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801345 behaviour_metric_delta stealth_hidden",
+      "801345 behaviour_metric_delta stealth_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 323
   },
   {
     "spell": 801345,
@@ -4617,8 +4677,15 @@
   {
     "spell": 503103,
     "clause": "Damage increased for each stack of Advantage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "503103 behaviour_hit_ratio stacks_five",
+      "503103 behaviour_hit_ratio stacks_three"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 352
   },
   {
     "spell": 503103,
@@ -4911,9 +4978,19 @@
     "spell": 804939,
     "clause": "Reduces the cooldown of Elude and Knockout by $/1000;s1 sec.",
     "labels": [
-      "804939 effect_value e0 #0"
+      "804939 effect_value e0 #0",
+      "804939 cost_gate 801435 knockout without",
+      "804939 cost_gate 801435 knockout with",
+      "804939 cost_gate 801435 knockout beyond",
+      "804939 cost_gate 801345 elude without",
+      "804939 cost_gate 801345 elude with",
+      "804939 cost_gate 801345 elude beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 374
   },
   {
     "spell": 582530,
@@ -4977,7 +5054,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04b",
+    "source_prove": "s5b/prove-08",
     "claim_index": 379
   },
   {
@@ -4991,16 +5068,29 @@
   {
     "spell": 806342,
     "clause": "Damage caused may interrupt the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806342 behaviour_metric_delta damage_below_budget",
+      "806342 behaviour_metric_delta damage_over_budget"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 381
   },
   {
     "spell": 806342,
     "clause": "Hits $/1000;704337S1 additional nearby target per stack of Advantage.",
     "labels": [
-      "806342 effect_value 704337e0 #2"
+      "806342 effect_value 704337e0 #2",
+      "806342 behaviour_metric_delta extra_targets_two",
+      "806342 behaviour_metric_delta extra_targets_five"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s5b/prove-08",
+    "claim_index": 382
   },
   {
     "spell": 806359,
@@ -5226,12 +5316,13 @@
     "clause": "Sucker punch an enemy, dealing ${$m1*$<scalingbp>+$AP*0.35} Physical damage",
     "labels": [
       "806978 effect_value 681235e0 #2",
-      "806978 behaviour_metric_delta punch_hit"
+      "806978 behaviour_metric_delta punch_hit",
+      "806978 behaviour_hit_ratio punch_ap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08",
+    "source_prove": "s5b/prove-08",
     "claim_index": 400
   },
   {
