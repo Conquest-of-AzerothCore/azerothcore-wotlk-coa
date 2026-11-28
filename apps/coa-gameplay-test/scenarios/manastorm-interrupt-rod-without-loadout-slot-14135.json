@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Manastorm: the Interrupt Rod works inside a run without a loadout slot (#14135)",
+  "contract": [
+    "Player report (#14135): the Interrupt Rod cannot be chosen as an Active Manastorm Spell, so it can never be used.",
+    "The client lists only gadgets whose SpellCustomAttr row carries flag 0x80 in the loadout flyout",
+    "(C_Manastorm.GetAvailableLoadoutSpells), and none of the eight Interrupt Rod ranks (93429, 293508-293514) has it.",
+    "The item is a 'Manastorm Utility', not a potion slot. The cast guard still required the Rod to sit in the run",
+    "loadout, so a player who knew it got SPELL_FAILED_NOT_READY every time.",
+    "Now the Interrupt Rod family is cast without a slot, like the client presents it, and the loadout request refuses",
+    "it as SET_MANASTORM_LOADOUT_BAD_SPELL, as the client does (error 3, not a loadout spell). It still needs a run.",
+    "The case learns rank 1, sends the native loadout request and checks the refusal, enters segment 1, leaves the",
+    "preparation bubble, summons a hostile zombie and casts the Rod on it: the cast is accepted and starts its 15 s",
+    "cooldown (Spell.dbc RecoveryTime 15000). CONTROL: Long Haul Liquid rank 8 (293453), learned but not slotted, is",
+    "still refused inside the same run, so slotted gadgets keep their loadout rule."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "n", "race": 5, "class": 23, "level": 60, "security": 2}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "n", "spell": 93429},
+    {"action": "learn", "actor": "n", "spell": 293453},
+    {"action": "client_packet", "label": "Try to slot the Interrupt Rod in loadout slot 0", "actor": "n", "opcode": 1673, "early": false, "fields": [{"u32": 0}, {"u32": 93429}]},
+    {"action": "assert", "label": "The loadout request refuses the Interrupt Rod as no loadout spell", "actor": "n", "metric": "server_packet_contains", "opcode": 1674, "text": "SET_MANASTORM_LOADOUT_BAD_SPELL", "within_ms": 5000, "equals": 1},
+    {"action": "command", "actor": "n", "command": ".manastorm segment test 1"},
+    {"action": "assert", "label": "The player entered a private Manastorm instance", "actor": "n", "metric": "private_instance", "within_ms": 10000, "equals": 1},
+    {"action": "teleport_to_spawn", "label": "Leave the preparation bubble so the run is active", "actor": "n", "guid": 48706},
+    {"action": "assert", "label": "SETUP: the preparation bubble is gone", "actor": "n", "metric": "aura", "spell": 93307, "within_ms": 3000, "equals": 0},
+    {"action": "summon", "label": "A hostile zombie to interrupt", "actor": "n", "as": "zombie", "entry": 7286, "distance": 3},
+    {"action": "assert", "label": "SETUP: the zombie is present", "actor": "n", "metric": "nearby_creature_count", "entry": 7286, "min": 1, "within_ms": 3000},
+    {"action": "cast", "label": "Cast the unslotted Interrupt Rod on the zombie", "actor": "n", "spell": 93429, "target": "zombie"},
+    {"action": "assert", "label": "DISCRIMINATING: the Interrupt Rod is accepted without a loadout slot", "actor": "n", "metric": "cast_failure", "spell": 93429, "within_ms": 2000, "equals": 0},
+    {"action": "assert", "label": "DISCRIMINATING: the cast went through and started the 15 s cooldown", "actor": "n", "metric": "cooldown_ms", "spell": 93429, "min": 10000, "within_ms": 3000},
+    {"action": "cast", "label": "CONTROL: cast the unslotted Long Haul Liquid in the same run", "actor": "n", "spell": 293453},
+    {"action": "assert", "label": "CONTROL: a slotted-type gadget still needs its loadout slot", "actor": "n", "metric": "cast_failure", "spell": 293453, "within_ms": 3000, "min": 1},
+    {"action": "assert", "label": "CONTROL: no Long Haul Liquid aura without the slot", "actor": "n", "metric": "aura", "spell": 293453, "equals": 0},
+    {"action": "command", "actor": "n", "command": ".manastorm stop"}
+  ]
+}

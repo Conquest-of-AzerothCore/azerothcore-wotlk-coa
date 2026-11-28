@@ -261,7 +261,7 @@ namespace
                 return SPELL_FAILED_NOT_READY;
             if (spell == 93309 && (!run.encounter->resurrectionCharges || player->IsInCombat()))
                 return player->IsInCombat() ? SPELL_FAILED_AFFECTING_COMBAT : SPELL_FAILED_NO_CHARGES_REMAIN;
-            if (gadget && !gadget->passive && (!player->HasSpell(spell)
+            if (gadget && IsLoadoutGadget(*gadget) && (!player->HasSpell(spell)
                 || std::find(run.slots.begin(), run.slots.end(), spell) == run.slots.end()))
                 return SPELL_FAILED_NOT_READY;
             return SPELL_CAST_OK;
@@ -1186,7 +1186,7 @@ namespace
                 error = "SET_MANASTORM_LOADOUT_OUT_OF_RANGE";
             else if (run.encounter->phase != Phase::Idle)
                 error = "SET_MANASTORM_LOADOUT_ACTIVE_MANASTORM";
-            else if (spell && (!gadget || gadget->passive))
+            else if (spell && (!gadget || !IsLoadoutGadget(*gadget)))
                 error = "SET_MANASTORM_LOADOUT_BAD_SPELL";
             else if (spell && !player->HasSpell(spell))
                 error = "SET_MANASTORM_LOADOUT_NOT_KNOWN";
