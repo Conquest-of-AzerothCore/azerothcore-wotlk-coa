@@ -1356,10 +1356,20 @@
     "spell": 560341,
     "clause": "Melee and ranged auto attacks now have a $h% chance to strike an additional time for $s1% of the damage dealt.",
     "labels": [
-      "560341 effect_value #0",
-      "560341 effect_value e0 #1"
+      "560341 effect_value e0 #1",
+      "560341 proc_rate",
+      "560341 behaviour_metric_delta chance_ranged"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 107,
+    "note": "Chance measured on both halves of the clause with the proc system's own rolls: melee, a procs attack entry on the Polearm set (3800 ms swings, all above the 1000 ms cooldown so every swing is eligible; band sizing), 18,760 main-hand hits in 134 parts, 0.2460 to 0.2544 in the six counted runs, between-part 99% interval inside [0.23, 0.27]; ranged, a flat_chance_rate entry on Auto Shot hits (2400 ms apart, over the cooldown), 29,088 shots in 12 parts x 4 streams, 0.2446 to 0.2487 in the counted runs, interval inside the band; the controls without the talent read 0 events in 240 casts. The cooldown clause 108 is separate (open).",
+    "reason": "The $h token is the DBC ProcChance, which the effect_value check leaves unmodelled; the rate itself is measured by the melee proc_rate and the Auto Shot chance_ranged behaviour entries (25%, inside the G-19 band over 18760 and 29088 trials).",
+    "dropped_labels": [
+      "560341 effect_value #0"
+    ]
   },
   {
     "spell": 560341,
@@ -2504,13 +2514,15 @@
     "clause": "Increases the chance for Flank to critically strike by $s1%",
     "labels": [
       "705044 effect_value e0 #0",
-      "705044 behaviour_metric_delta flank_crit_chance"
+      "705044 behaviour_metric_delta flank_crit_chance",
+      "705044 behaviour_hit_ratio flank_crit_mean"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-04b",
-    "claim_index": 200
+    "source_prove": "prove-08",
+    "claim_index": 200,
+    "note": "Mean damage per Flank hit with and without Dirty Fighter 705044, 18,260 hits per arm in 110 parts: bonus +48.01% and +47.76% against the model +47.93% (a +50 point chance x the stock critical multiplier 2.0 over the natural 4.32% critical chance, ratio 1.5432 / 1.0432), 99% interval [+46.92, +49.11] and [+46.66, +48.86], inside +-2.4. The critical multiplier of 2.0 is an assumption of the entry (stated in its expected_source), not a measurement; the direct crit_rate design reached only +50.0 [44.3, 55.2] / +52.8 [47.1, 57.9] at its 650-cast cap (prove-04), insufficient for the +-2.5 band."
   },
   {
     "spell": 705044,
@@ -2531,9 +2543,18 @@
     "spell": 705047,
     "clause": "Auto attacks now have a $h% chance to reveal a fault in the enemy's defenses, causing your next instance of Physical ability damage to ignore Armor.",
     "labels": [
-      "705047 effect_value #0"
+      "705047 behaviour_metric_delta chance_base"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-06",
+    "claim_index": 202,
+    "note": "Base chance 5% read with Auto Shot hits as trials (7,000 shots in 12 parts x 4 streams): 0.0553 / 0.0545 / 0.0594 / 0.0520, between-part intervals inside [0.03, 0.07]. Fixture: the polearm chance aura Beatdown 706586 (+15) is removed before every shot cycle (600 ms) because the server keeps it on a Daggers set (diagnostic prove-01 chance_daggers: 0.2020 against 5, defect lead in report.md), so about 3% of the shots still roll at 20% and the expected rate is 5.45%; the band 3-7% is not reached by a server with a base chance of 7% or more.",
+    "reason": "The $h token is the DBC ProcChance, which the effect_value check leaves unmodelled; the base rate is measured by chance_base (Auto Shot hits, the polearm chance aura 706586 removed before every cast).",
+    "dropped_labels": [
+      "705047 effect_value #0"
+    ]
   },
   {
     "spell": 705047,
