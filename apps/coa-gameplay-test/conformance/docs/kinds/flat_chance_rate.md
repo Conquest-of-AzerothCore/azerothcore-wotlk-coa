@@ -20,7 +20,11 @@ cycles, then `wait_ms`), `start` and `end` (the reads of one cycle, for a counte
 `entry` for the control, when the treatment's creature exists only with the talent (Viper Ward 707329).
 
 Reads: `trial` is `spell_damage_count` (with `periodic` and `target`), `spell_heal_count` (with `target`),
-`spell_cast_count` or `owned_creature_spell_cast_count` (with `entry`); `event` is `spell_cast_count`,
+`spell_cast_count`, `owned_creature_spell_cast_count` (with `entry`), or a creature's melee count read by `entry`
+alone, no `spell` (ADR 1365): `pet_melee_hits` (its landed swings: crits, glancing and plain hits) or
+`pet_melee_swings` (every swing), both recorded from the attacker state updates the caster sees
+(`CoAGameplayTest.cpp` `meleeOutcomesByAttacker`), for a chance per hit of a summoned creature (Pecking 570737,
+War Falcon 50393); `event` is `spell_cast_count`,
 `owned_creature_summon_count` (with `entry`) or `owned_creature_spell_cast_count` (with `entry`). Every cast must be
 spaced by its cast time and global cooldown (`stack_chance_rate.minimum_wait_ms`), a costed cast names its power,
 and the talents are never learned up front.

@@ -23,9 +23,12 @@ UNLEARNED = 'unlearned'
 TREATMENT = 'treatment'
 TRIGGER, SETUP, START, END, WAIT = 'trigger', 'setup', 'start', 'end', 'wait'
 TOKENS = (TRIGGER, SETUP, START, END, WAIT)
-TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', 'owned_creature_spell_cast_count')
+CREATURE_MELEE_METRICS = ('pet_melee_hits', 'pet_melee_swings')
+TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', 'owned_creature_spell_cast_count',
+                 *CREATURE_MELEE_METRICS)
 EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count')
-OWNED_METRICS = ('owned_creature_spell_cast_count',)
+OWNED_METRICS = ('owned_creature_spell_cast_count', *CREATURE_MELEE_METRICS)
+ENTRY_ONLY_METRICS = ('owned_creature_summon_count', *CREATURE_MELEE_METRICS)
 TARGETS = (TARGET, CASTER)
 EDGES = ('start trials', 'start events', 'end trials', 'end events')
 RATING_FIXTURES = ('spell_hit_rating', 'spell_crit_rating', 'melee_crit_rating', 'ranged_crit_rating',
@@ -190,9 +193,10 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
     read = Read(metric, int(entry['spell']) if entry.get('spell') is not None else None,
                 int(entry['entry']) if entry.get('entry') is not None else None, target,
                 bool(entry['periodic']) if entry.get('periodic') is not None else None)
-    if metric == 'owned_creature_summon_count' and (read.entry is None or read.spell is not None):
-        raise ValueError(f'{spell} {KIND} {role} counts summons of one creature entry and names no spell')
-    if metric != 'owned_creature_summon_count' and read.spell is None:
+    if metric in ENTRY_ONLY_METRICS and (read.entry is None or read.spell is not None):
+        raise ValueError(f'{spell} {KIND} {role} metric {metric} counts the events of one creature entry and names no '
+                         f'spell')
+    if metric not in ENTRY_ONLY_METRICS and read.spell is None:
         raise ValueError(f'{spell} {KIND} {role} metric {metric} needs its spell')
     if metric in OWNED_METRICS and read.entry is None:
         raise ValueError(f'{spell} {KIND} {role} metric {metric} needs the owned creature entry')

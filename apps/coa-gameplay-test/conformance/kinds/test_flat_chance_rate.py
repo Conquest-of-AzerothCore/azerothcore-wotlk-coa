@@ -479,5 +479,40 @@ class FlatChanceOutOfCombatControlTests(unittest.TestCase):
                 self.built(TICK, out_of_combat_control=value)
 
 
+MELEE_TRIAL = {'metric': 'pet_melee_hits', 'entry': WARD_ENTRY}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceCreatureMeleeTrialTests(unittest.TestCase):
+    def built(self, entry, **changes):
+        return behaviour_scenario(CLASS_FILE, {**entry, **changes})
+
+    def pooled(self, counts: dict):
+        _, [expectation] = self.built(CREATURE, trial=MELEE_TRIAL)
+        runs = [counted_run(expectation, counts) for _ in range(CREATURE['parts'])]
+        return POOLED_JUDGE(base_verdict(expectation), runs, expectation.model)
+
+    def test_a_creature_melee_count_is_read_by_entry_without_a_spell(self):
+        for metric in ('pet_melee_hits', 'pet_melee_swings'):
+            with self.subTest(metric=metric):
+                scenario, [expectation] = self.built(CREATURE, trial={'metric': metric, 'entry': WARD_ENTRY})
+                run.validate(scenario, run.SIMULATED_CLOCK)
+                reads = [step for step in scenario['steps'] if step.get('metric') == metric]
+                self.assertEqual(len(reads), 2 * 53)
+                self.assertTrue(all(step['entry'] == WARD_ENTRY and 'spell' not in step for step in reads))
+                self.assertEqual(expectation.model['trial'], metric)
+
+    def test_a_creature_melee_count_with_a_spell_or_without_its_entry_is_refused(self):
+        for trial in ({**MELEE_TRIAL, 'spell': ATTACK}, {'metric': 'pet_melee_hits'},
+                      {'metric': 'pet_melee_crits', 'entry': WARD_ENTRY}):
+            with self.subTest(trial=trial), self.assertRaises(ValueError):
+                self.built(CREATURE, trial=trial)
+
+    def test_the_stated_rate_per_creature_hit_passes(self):
+        self.assertEqual(self.pooled({'unlearned': (27, 0), 'treatment': (1404, 281)}).status, 'ok')
+
+    def test_mutant_a_proc_rolled_twice_per_creature_hit_alerts(self):
+        self.assertEqual(self.pooled({'unlearned': (27, 0), 'treatment': (1404, 505)}).status, 'alert')
+
 if __name__ == '__main__':
     unittest.main()
