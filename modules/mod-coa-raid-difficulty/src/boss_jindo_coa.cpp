@@ -602,8 +602,19 @@ namespace
     {
         npc_shade_of_jindo_coa(Creature* creature) : ScriptedAI(creature) { }
 
+        // The shade stays where it appears: moving would break its Seeking
+        // Shadow Bolts bar (movement is in its interrupt flags), and only a
+        // completed bar plays the bolts' missile (tester, round 12).
+        void AttackStart(Unit* who) override
+        {
+            AttackStartNoMove(who);
+        }
+
         void IsSummonedBy(WorldObject* /*summoner*/) override
         {
+            me->SetControlled(true, UNIT_STATE_ROOT);
+            me->ApplySpellImmune(0, IMMUNITY_EFFECT, SPELL_EFFECT_KNOCK_BACK, true);
+            me->ApplySpellImmune(0, IMMUNITY_EFFECT, SPELL_EFFECT_KNOCK_BACK_DEST, true);
             DoZoneInCombat();
             DoCastSelf(SPELL_SHADE_OF_JINDO_PASSIVE, true);
             DoCastSelf(SPELL_SHADE_OF_JINDO_VISUAL, true);
