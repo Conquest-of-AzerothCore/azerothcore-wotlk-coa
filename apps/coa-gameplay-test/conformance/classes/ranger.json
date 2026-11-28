@@ -6618,6 +6618,98 @@
       }
     },
     {
+      "kind": "metric_delta",
+      "target": "caster",
+      "wait_ms": 2650,
+      "expire_ms": 500,
+      "spell": 524864,
+      "name": "Forest Dweller (heal_by_3150)",
+      "variant": "heal_by_3150",
+      "label_suffix": "heal_by_3150",
+      "quote": "now regenerates $524863s1% maximum health every $t1 sec.",
+      "trigger_spell": 801345,
+      "gate_spell": 524864,
+      "measure_actor": "caster",
+      "caster_health": [
+        3000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524863
+      },
+      "before_expected": 0,
+      "expected": 300,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "observe_source": "524864 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 3000 ms ($t1), triggers 524863 (Effect[0] SPELL_EFFECT_HEAL_PCT, BasePoints 2 + 1 = 3% of maximum health, $524863s1); the heal casts only while the Ranger has 524864 and Elude (AscensionClassMechanics19To25.cpp:151-154). Elude 801345 is cast on the caster in both phases (a real cast), the caster is at 3000 of 10000 health with regeneration off; the heal events of 524863 on the caster are summed. The read 2650 ms after the timed cast (about 3150 ms after the learn, 3000 ms +5%) already holds the first tick: 3% of 10000 = 300, so the period is at most 3150 ms; control: the before phase without 524864 reads 0. With heal_no_second_before_5850 it brackets $t1 = 3000 ms within 5%.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801345
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Elude 801345 is cast for real in both phases: present at both reads"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "target": "caster",
+      "wait_ms": 5350,
+      "expire_ms": 500,
+      "spell": 524864,
+      "name": "Forest Dweller (heal_no_second_before_5850)",
+      "variant": "heal_no_second_before_5850",
+      "label_suffix": "heal_no_second_before_5850",
+      "quote": "now regenerates $524863s1% maximum health every $t1 sec.",
+      "trigger_spell": 801345,
+      "gate_spell": 524864,
+      "measure_actor": "caster",
+      "caster_health": [
+        3000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 524863
+      },
+      "before_expected": 0,
+      "expected": 300,
+      "tolerance": 1,
+      "void_on_cast_failure": true,
+      "observe_source": "524864 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 3000 ms ($t1), triggers 524863 (Effect[0] SPELL_EFFECT_HEAL_PCT, BasePoints 2 + 1 = 3% of maximum health, $524863s1); the heal casts only while the Ranger has 524864 and Elude (AscensionClassMechanics19To25.cpp:151-154). Elude 801345 is cast on the caster in both phases (a real cast), the caster is at 3000 of 10000 health with regeneration off; the heal events of 524863 on the caster are summed. The read 5350 ms after the timed cast (about 5850 ms after the learn, twice 3000 ms -2.5%) holds one tick only: 300, the second tick (6000 ms) has not run, so the period is above 2925 ms; control: the before phase reads 0.",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801345
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Elude 801345 is cast for real in both phases: present at both reads"
+          }
+        ]
+      }
+    },
+    {
       "spell": 806448,
       "name": "Woodland Arrow (damage, +1000 ranged attack power)",
       "kind": "hit_ratio",
@@ -16855,6 +16947,64 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Lethal Cunning 704320: the Elude cast handler (AscensionClassMechanics.cpp:1610-1616) casts 704321 on the caster when the caster has 704320; 704321 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 5000, triggers 524860 (Advantage buffer, Effect[0] triggers Advantage 804329), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, BasePoints 9 + 1 = 10 Focus (MiscValue 2), amplitude 5000. Focus is set to 0 before each phase's Elude cast with regeneration off; 10700 ms later the Focus is 0 without the passive (control) and 20 with it learned (ticks at 5000 and 10000 ms), against 10 for one tick and 30 for a 3000 ms period.",
+      "disable_regeneration": true
+    },
+    {
+      "spell": 704320,
+      "name": "Lethal Cunning (first Focus tick by 5250 ms)",
+      "kind": "metric_delta",
+      "variant": "focus_by_5250",
+      "label_suffix": "focus_by_5250",
+      "quote": "and $704321s2 Focus every $704321t1 sec for $704321d.",
+      "trigger_spell": 801345,
+      "gate_spell": 704320,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 2.0,
+      "wait_ms": 5250,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lethal Cunning 704320: the Elude cast handler (AscensionClassMechanics.cpp:1610-1616) casts 704321 on the caster when the caster has 704320; 704321 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 5000, triggers 524860, Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, BasePoints 9 + 1 = 10 Focus (MiscValue 2), amplitude 5000 ($704321t1). Focus is set to 0 before each phase's Elude cast with regeneration off, so the control reads 0. The read 5250 ms after the cast (5000 ms +5%) already holds the first tick: 10 Focus, so the period is at most 5250 ms. With focus_no_second_before_9500 it brackets $704321t1 = 5000 ms within 5%.",
+      "disable_regeneration": true
+    },
+    {
+      "spell": 704320,
+      "name": "Lethal Cunning (no second Focus tick before 9500 ms)",
+      "kind": "metric_delta",
+      "variant": "focus_no_second_before_9500",
+      "label_suffix": "focus_no_second_before_9500",
+      "quote": "and $704321s2 Focus every $704321t1 sec for $704321d.",
+      "trigger_spell": 801345,
+      "gate_spell": 704320,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 2.0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lethal Cunning 704320: the Elude cast handler (AscensionClassMechanics.cpp:1610-1616) casts 704321 on the caster when the caster has 704320; 704321 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 5000, triggers 524860, Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, BasePoints 9 + 1 = 10 Focus (MiscValue 2), amplitude 5000 ($704321t1). Focus is set to 0 before each phase's Elude cast with regeneration off, so the control reads 0. The read 9500 ms after the cast (twice 5000 ms -5%) holds one tick only: 10 Focus, the second tick has not run, so the period is above 4750 ms.",
       "disable_regeneration": true
     },
     {
