@@ -13757,6 +13757,338 @@
       "observe_source": "Companion read of skydiver_consumed, same steps and timing: Skullpiercer 501721's damage events at the dummy. Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 1200 ms: its Effect[1] periodic (100 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD) has built Skydiver 800684 to its StackAmount 10 by 900 ms (Ranger ADR 0024, Woodland Stalker 705034 learned). Before phase: no Skullpiercer. After phase: Backstep again, 1200 ms, then a real Skullpiercer 501721 at the dummy 10 yd away (Advantage 804329, its CasterAuraSpell, set to 1 stack by the cast step: a precondition fixture, below the 5 stacks of the Backstep reset). Skullpiercer is a delayed spell (Speed 60) whose hit landed between 129 and 172 game ms after the cast in the owner8 diag (run 20261128-001722, the same steps); ranged_hit_rating 10000 rules out a miss. 0 before (no Skullpiercer), exactly 1 at the read 175 ms after the cast, so the Skydiver read of skydiver_consumed follows the hit."
     },
     {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Skullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "name": "Backstep (a Skullpiercer at 5 Advantage and 10 Skydiver stacks resets its cooldown)",
+      "variant": "backstep_reset",
+      "label_suffix": "backstep_reset",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800685
+      },
+      "before_expected": 18800,
+      "tolerance": 200,
+      "expected": 0,
+      "wait_ms": 175,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ranger ADR 0026: ranger_secondary_hits OnSpellBeforeEffects stores the caster's own Skydiver 800684 stacks in the Skullpiercer cast before launch (the launch then consumes Skydiver, Ranger ADR 0025), and HandleAscensionRangerBackstepReset, run at OnSpellCast in the Advantage consumer branch after Phoenix Plumes and before the Advantage is spent, clears Backstep 800685's cooldown (RecoveryTime 20000, Category 0) when the chain is Skullpiercer 802036, Advantage 804329 is at its 5 stacks and the stored stacks equal 800684's StackAmount 10. Skullpiercer 501721's CasterAuraSpell is 804329 (server Spell.dbc). Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 1200 ms (Woodland Stalker 705034 learned; the 100 ms periodic builds one Skydiver stack per tick, Ranger ADR 0024). Before phase: no Skullpiercer. After phase: Advantage 804329 set to 5 stacks by set_aura (a precondition fixture, G-21 point 6: the subject is Backstep's cooldown), Backstep again, 1200 ms, then a real Skullpiercer 501721 at the dummy 10 yd away; read 175 ms after the cast, after its hit (129 to 172 game ms, owner8 diag run 20261128-001722). Arm: ten Skydiver stacks (ticks at 0 to 900 ms) and 5 Advantage: the cooldown reads 0 after the cast. Before phase: Backstep's cooldown about 20000 - 1200 ms; the step overhead read 9 ms in prove-03 (tolerance 200). After: 0 (reset); 18702 ms before the change (owner7 diag). Companions backstep_reset_hit and backstep_reset_advantage read the Skullpiercer hit and the Advantage at this same moment."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Skullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "name": "Backstep (hit read: a Skullpiercer at 5 Advantage and 10 Skydiver stacks resets its cooldown)",
+      "variant": "backstep_reset_hit",
+      "label_suffix": "backstep_reset_hit",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501721,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 175,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion read of backstep_reset, same steps and timing: Skullpiercer 501721's damage events at the dummy. Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 1200 ms (Woodland Stalker 705034 learned; the 100 ms periodic builds one Skydiver stack per tick, Ranger ADR 0024). Before phase: no Skullpiercer. After phase: Advantage 804329 set to 5 stacks by set_aura (a precondition fixture, G-21 point 6: the subject is Backstep's cooldown), Backstep again, 1200 ms, then a real Skullpiercer 501721 at the dummy 10 yd away; read 175 ms after the cast, after its hit (129 to 172 game ms, owner8 diag run 20261128-001722). 0 before (no Skullpiercer), exactly 1 at the read: the cooldown read of the arm follows a Skullpiercer that hit (ranged_hit_rating 10000)."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Skullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "name": "Backstep (Advantage read: a Skullpiercer at 5 Advantage and 10 Skydiver stacks resets its cooldown)",
+      "variant": "backstep_reset_advantage",
+      "label_suffix": "backstep_reset_advantage",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 175,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion read of backstep_reset, same steps and timing: the caster's Advantage 804329 stacks. Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 1200 ms (Woodland Stalker 705034 learned; the 100 ms periodic builds one Skydiver stack per tick, Ranger ADR 0024). Before phase: no Skullpiercer. After phase: Advantage 804329 set to 5 stacks by set_aura (a precondition fixture, G-21 point 6: the subject is Backstep's cooldown), Backstep again, 1200 ms, then a real Skullpiercer 501721 at the dummy 10 yd away; read 175 ms after the cast, after its hit (129 to 172 game ms, owner8 diag run 20261128-001722). 0 before (no fixture in that phase) and 0 after: the 5 stacks the fixture set were spent by the Skullpiercer (the Advantage consumer branch spends them after the reset check), so the arm's cast was an Advantage spend."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Skullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 400,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "name": "Backstep (no reset below 10 Skydiver stacks)",
+      "variant": "backstep_reset_early",
+      "label_suffix": "backstep_reset_early",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800685
+      },
+      "before_expected": 19600,
+      "tolerance": 200,
+      "expected": 19425,
+      "after_at_least": 15000,
+      "wait_ms": 175,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "Ranger ADR 0026: ranger_secondary_hits OnSpellBeforeEffects stores the caster's own Skydiver 800684 stacks in the Skullpiercer cast before launch (the launch then consumes Skydiver, Ranger ADR 0025), and HandleAscensionRangerBackstepReset, run at OnSpellCast in the Advantage consumer branch after Phoenix Plumes and before the Advantage is spent, clears Backstep 800685's cooldown (RecoveryTime 20000, Category 0) when the chain is Skullpiercer 802036, Advantage 804329 is at its 5 stacks and the stored stacks equal 800684's StackAmount 10. Skullpiercer 501721's CasterAuraSpell is 804329 (server Spell.dbc). Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 400 ms (Woodland Stalker 705034 learned; the 100 ms periodic builds one Skydiver stack per tick, Ranger ADR 0024). Before phase: no Skullpiercer. After phase: Advantage 804329 set to 5 stacks by set_aura (a precondition fixture, G-21 point 6: the subject is Backstep's cooldown), Backstep again, 400 ms, then a real Skullpiercer 501721 at the dummy 10 yd away; read 175 ms after the cast, after its hit (129 to 172 game ms, owner8 diag run 20261128-001722). expire_ms 21000: the before phase's Skydiver lasts Backstep's 10 s plus 10 s after its last refresh, so the after phase starts without stacks left from it. Arm: about 5 Skydiver stacks (control, fewer than 10) and 5 Advantage: the cooldown keeps running. Before phase: Backstep's cooldown about 20000 - 400 ms; the step overhead read 9 ms in prove-03 (tolerance 200). After: still running, judged above 15000 ms. Companions backstep_reset_early_hit and backstep_reset_early_advantage read the Skullpiercer hit and the Advantage at this same moment."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Skullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 400,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "name": "Backstep (hit read: no reset below 10 Skydiver stacks)",
+      "variant": "backstep_reset_early_hit",
+      "label_suffix": "backstep_reset_early_hit",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501721,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 175,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion read of backstep_reset_early, same steps and timing: Skullpiercer 501721's damage events at the dummy. Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 400 ms (Woodland Stalker 705034 learned; the 100 ms periodic builds one Skydiver stack per tick, Ranger ADR 0024). Before phase: no Skullpiercer. After phase: Advantage 804329 set to 5 stacks by set_aura (a precondition fixture, G-21 point 6: the subject is Backstep's cooldown), Backstep again, 400 ms, then a real Skullpiercer 501721 at the dummy 10 yd away; read 175 ms after the cast, after its hit (129 to 172 game ms, owner8 diag run 20261128-001722). expire_ms 21000: the before phase's Skydiver lasts Backstep's 10 s plus 10 s after its last refresh, so the after phase starts without stacks left from it. 0 before (no Skullpiercer), exactly 1 at the read: the cooldown read of the arm follows a Skullpiercer that hit (ranged_hit_rating 10000)."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Skullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 400,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 5
+      },
+      "name": "Backstep (Advantage read: no reset below 10 Skydiver stacks)",
+      "variant": "backstep_reset_early_advantage",
+      "label_suffix": "backstep_reset_early_advantage",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 175,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion read of backstep_reset_early, same steps and timing: the caster's Advantage 804329 stacks. Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 400 ms (Woodland Stalker 705034 learned; the 100 ms periodic builds one Skydiver stack per tick, Ranger ADR 0024). Before phase: no Skullpiercer. After phase: Advantage 804329 set to 5 stacks by set_aura (a precondition fixture, G-21 point 6: the subject is Backstep's cooldown), Backstep again, 400 ms, then a real Skullpiercer 501721 at the dummy 10 yd away; read 175 ms after the cast, after its hit (129 to 172 game ms, owner8 diag run 20261128-001722). expire_ms 21000: the before phase's Skydiver lasts Backstep's 10 s plus 10 s after its last refresh, so the after phase starts without stacks left from it. 0 before (no fixture in that phase) and 0 after: the 5 stacks the fixture set were spent by the Skullpiercer (the Advantage consumer branch spends them after the reset check), so the arm's cast was an Advantage spend."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Skullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 4
+      },
+      "name": "Backstep (no reset at 4 Advantage)",
+      "variant": "backstep_reset_adv4",
+      "label_suffix": "backstep_reset_adv4",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800685
+      },
+      "before_expected": 18800,
+      "tolerance": 200,
+      "expected": 18625,
+      "after_at_least": 15000,
+      "wait_ms": 175,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ranger ADR 0026: ranger_secondary_hits OnSpellBeforeEffects stores the caster's own Skydiver 800684 stacks in the Skullpiercer cast before launch (the launch then consumes Skydiver, Ranger ADR 0025), and HandleAscensionRangerBackstepReset, run at OnSpellCast in the Advantage consumer branch after Phoenix Plumes and before the Advantage is spent, clears Backstep 800685's cooldown (RecoveryTime 20000, Category 0) when the chain is Skullpiercer 802036, Advantage 804329 is at its 5 stacks and the stored stacks equal 800684's StackAmount 10. Skullpiercer 501721's CasterAuraSpell is 804329 (server Spell.dbc). Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 1200 ms (Woodland Stalker 705034 learned; the 100 ms periodic builds one Skydiver stack per tick, Ranger ADR 0024). Before phase: no Skullpiercer. After phase: Advantage 804329 set to 4 stacks by set_aura (a precondition fixture, G-21 point 6: the subject is Backstep's cooldown), Backstep again, 1200 ms, then a real Skullpiercer 501721 at the dummy 10 yd away; read 175 ms after the cast, after its hit (129 to 172 game ms, owner8 diag run 20261128-001722). Arm: ten Skydiver stacks and 4 Advantage (control, below 5): the cooldown keeps running. Before phase: Backstep's cooldown about 20000 - 1200 ms; the step overhead read 9 ms in prove-03 (tolerance 200). After: still running, judged above 15000 ms. Companions backstep_reset_adv4_hit and backstep_reset_adv4_advantage read the Skullpiercer hit and the Advantage at this same moment."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Skullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 4
+      },
+      "name": "Backstep (hit read: no reset at 4 Advantage)",
+      "variant": "backstep_reset_adv4_hit",
+      "label_suffix": "backstep_reset_adv4_hit",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501721,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 175,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion read of backstep_reset_adv4, same steps and timing: Skullpiercer 501721's damage events at the dummy. Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 1200 ms (Woodland Stalker 705034 learned; the 100 ms periodic builds one Skydiver stack per tick, Ranger ADR 0024). Before phase: no Skullpiercer. After phase: Advantage 804329 set to 4 stacks by set_aura (a precondition fixture, G-21 point 6: the subject is Backstep's cooldown), Backstep again, 1200 ms, then a real Skullpiercer 501721 at the dummy 10 yd away; read 175 ms after the cast, after its hit (129 to 172 game ms, owner8 diag run 20261128-001722). 0 before (no Skullpiercer), exactly 1 at the read: the cooldown read of the arm follows a Skullpiercer that hit (ranged_hit_rating 10000)."
+    },
+    {
+      "spell": 800685,
+      "kind": "metric_delta",
+      "quote": "Skullpiercers used with 5 stacks of Advantage with 10 stacks of Skydiver will reset the cooldown of Backstep.",
+      "trigger_spell": 501721,
+      "learn": [
+        705034
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "setup_casts": [
+        800685
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "required_aura_stacks": {
+        "spell": 804329,
+        "stacks": 4
+      },
+      "name": "Backstep (Advantage read: no reset at 4 Advantage)",
+      "variant": "backstep_reset_adv4_advantage",
+      "label_suffix": "backstep_reset_adv4_advantage",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804329
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 175,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion read of backstep_reset_adv4, same steps and timing: the caster's Advantage 804329 stacks. Setup in both phases: a real Backstep 800685 at the caster (cooldown reset first), then 1200 ms (Woodland Stalker 705034 learned; the 100 ms periodic builds one Skydiver stack per tick, Ranger ADR 0024). Before phase: no Skullpiercer. After phase: Advantage 804329 set to 4 stacks by set_aura (a precondition fixture, G-21 point 6: the subject is Backstep's cooldown), Backstep again, 1200 ms, then a real Skullpiercer 501721 at the dummy 10 yd away; read 175 ms after the cast, after its hit (129 to 172 game ms, owner8 diag run 20261128-001722). 0 before (no fixture in that phase) and 0 after: the 4 stacks the fixture set were spent by the Skullpiercer (the Advantage consumer branch spends them after the reset check), so the arm's cast was an Advantage spend."
+    },
+    {
       "spell": 503453,
       "name": "Snapseed (damage, +1000 ranged attack power)",
       "kind": "hit_ratio",
