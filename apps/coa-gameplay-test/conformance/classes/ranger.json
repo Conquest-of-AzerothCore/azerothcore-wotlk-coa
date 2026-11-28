@@ -14835,6 +14835,49 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Highlander ready aura 712427 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 712428 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -41 + 1 = -40% = $712428s1, DurationIndex 31 = 8000 ms = $712428d, StackAmount 4); Falconstrike 806443 is cast only while 573060, its ready aura 573338 and Highlander 707534 are on the caster, set as precondition fixtures together with the ready aura 712427 (the cost entry ready_free precedent); the cast consumes 712427 and applies 712428 to the enemy."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (a second sap on an enemy player frees the first sapped Humanoid)",
+      "kind": "metric_delta",
+      "variant": "single_target",
+      "label_suffix": "single_target",
+      "quote": "Can only affect 1 target at a time.",
+      "trigger_spell": 520568,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "select_dummy": true,
+      "target_entry": 6,
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        520568
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520568,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Blackjack 520568 tooltip: Can only affect 1 target at a time. Both phases cast a real Blackjack at the Humanoid dummy (Kobold Vermin 6, setup, Elude 801345 on the caster); the before phase is the control (the sap alone reads 1), the after phase then casts Blackjack at the enemy player (race 2): the sap must leave the dummy (0), the Abyssal Covenant single_target shape for a hostile target."
     }
   ],
   "player_observations": [],
