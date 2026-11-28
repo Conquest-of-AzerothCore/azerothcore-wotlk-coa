@@ -1505,6 +1505,10 @@ An aura that travels to its target after the cast (`Speed` above 0) sets `read_a
 before its after read, and the single-arm expiry polls the aura right after the cast, times the pair from that poll
 with a 10% shift and states one poll period (25 ms) as `anchor_error_ms`, added to both sides of the bracket by the
 judge. Chains of Darkness 680521's 3000 ms taunt on the dummy is read 126 ms before and 99 ms after the end.
+The after reading must clear one step plus the anchor error (50 ms), or the judge cannot place it past the end
+(`after_ms` below `E + 25`); when the conservative margin falls short of that and the pair still fits, the margin
+is placed midway between that floor and the tight upper bound (`expiry.anchored_after`, ADR 1360). Toxic Dart
+807330's 2500 ms silence is read 126 ms before and 74 ms after the end.
 Heartseeking Bolt 807284 (3000 ms cast) reads its 807316 debuff on the dummy 3200 ms after the cast starts (it
 lands at the cast end, about 2950 ms); its expiry's applied poll waits 2000 ms plus that cast time.
 A clause whose ledger entry lists the `behaviour_expiry` label is behaviour-proven by it; an `unmeasured` or `alert`

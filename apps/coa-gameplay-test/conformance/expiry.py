@@ -26,6 +26,7 @@ SHIFT_FLOOR_MS = 2 * CLOCK_STEP_MS
 MARGIN_SHARE = 0.025
 BEFORE_SLACK_STEPS = 4
 AFTER_SLACK_STEPS = 7
+ANCHORED_PAIR_STEPS = 5
 ACT_BEFORE_STEPS = 2
 ACT_AFTER_STEPS = 4
 APPLY_WITHIN_MS = 2000
@@ -70,10 +71,19 @@ def margins_of(expected_ms: float, tail: list[dict], share: float = SHIFT_SHARE,
     slack = slack_steps(tail) + math.ceil(anchor_error_ms / CLOCK_STEP_MS)
     before = max(math.ceil(MARGIN_SHARE * expected_ms), (slack + BEFORE_SLACK_STEPS) * CLOCK_STEP_MS + 1)
     after = min(before, math.ceil(shift) - (slack + AFTER_SLACK_STEPS) * CLOCK_STEP_MS - 1)
-    if before > shift - CLOCK_STEP_MS or after < CLOCK_STEP_MS:
+    after_floor = CLOCK_STEP_MS + anchor_error_ms
+    if anchor_error_ms and after < after_floor:
+        after = anchored_after(shift, len(tail), anchor_error_ms, before)
+    if before > shift - CLOCK_STEP_MS or after < after_floor:
         raise NotModelled(f'an end stated at {expected_ms:g} ms with {len(tail)} steps after the act leaves no '
                           f'reading pair that a server {shift:g} ms off would fail at {CLOCK_STEP_MS} ms per step')
     return before, after
+
+
+def anchored_after(shift: float, tail_steps: int, anchor_error_ms: int, before: int) -> int:
+    floor = CLOCK_STEP_MS + anchor_error_ms
+    cap = math.ceil(shift) - (tail_steps + ANCHORED_PAIR_STEPS) * CLOCK_STEP_MS - anchor_error_ms - 1
+    return min(before, (floor + cap) // 2) if cap >= floor else 0
 
 
 def act_margins_of(expected_ms: float) -> tuple[int, int]:

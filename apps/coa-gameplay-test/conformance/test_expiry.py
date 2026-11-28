@@ -10,7 +10,7 @@ from behaviours import NotModelled, behaviour_entries, behaviour_scenario
 from compare import Run, Verdict, evaluate, judge_behaviour
 from coverage import BEHAVIOUR, EVIDENCE
 from expiry import (APPLY_WITHIN_MS, BEHAVIOUR_EXPIRIES, BEHAVIOUR_EXPIRY, CLOCK_STEP_MS, LOCKOUT_METRIC,
-                    SCHOOL_LOCKOUT,
+                    SCHOOL_LOCKOUT, TRAVEL_ANCHOR_ERROR_MS, TRAVEL_SHIFT_SHARE,
                     act_margins_of, arm_model, behaviour_expiry, expiry_arm, lands_within_its_cast_step, margins_of,
                     pair_steps, school_lockout_scenario, shift_of, trigger_expiry)
 from hits import MAX_ACCELERATED_SCENARIO_MS
@@ -114,6 +114,19 @@ class MarginTest(unittest.TestCase):
         self.assertLess(after, shift_of(2600) - 4 * CLOCK_STEP_MS)
         with self.assertRaises(NotModelled):
             act_margins_of(2500)
+
+    def test_an_anchored_pair_clears_the_step_and_the_anchor_error_after_the_end(self):
+        before, after = margins_of(2500, [], TRAVEL_SHIFT_SHARE, TRAVEL_ANCHOR_ERROR_MS)
+        self.assertEqual((before, after), (126, 74))
+        self.assertGreaterEqual(after, CLOCK_STEP_MS + TRAVEL_ANCHOR_ERROR_MS)
+        self.assertLess(after + 5 * CLOCK_STEP_MS + TRAVEL_ANCHOR_ERROR_MS, shift_of(2500, TRAVEL_SHIFT_SHARE))
+
+    def test_an_anchored_pair_that_already_clears_the_anchor_error_keeps_its_margins(self):
+        self.assertEqual(margins_of(3000, [], TRAVEL_SHIFT_SHARE, TRAVEL_ANCHOR_ERROR_MS), (126, 99))
+
+    def test_an_anchored_pair_without_room_for_the_anchor_error_is_refused(self):
+        with self.assertRaises(NotModelled):
+            margins_of(1000, [], TRAVEL_SHIFT_SHARE, TRAVEL_ANCHOR_ERROR_MS)
 
     def test_pair_reads_before_and_after_the_stated_end(self):
         arm = expiry_arm('1 2', 'with', 5100)
@@ -505,6 +518,8 @@ class GenerateExpiryTest(unittest.TestCase):
 
 CHAINS_OF_DARKNESS = 680521
 CHAINS_TAUNT = 680522
+TOXIC_DART = 807330
+BARBED_TOXIN = 807821
 
 
 def travelling_entry(**extra) -> dict:
@@ -585,6 +600,52 @@ class TravellingAuraExpiryTest(unittest.TestCase):
         self.assertNotIn('anchor_error_ms', arm_model(arm))
         self.assertEqual(arm_model(arm)['shift_ms'], shift_of(60000))
 
+
+
+def toxic_dart_entry(**changes) -> dict:
+    return {'spell': TOXIC_DART, 'name': 'Toxic Dart (the silence lasts 2.5 s)', 'kind': 'cast_applies_aura',
+            'variant': 'silence', 'label_suffix': 'silence', 'quote': 'and silencing them for $807821d.',
+            'expected_ms': 2500, 'applied_aura': BARBED_TOXIN, 'target': 'dummy', 'cast_spell': TOXIC_DART,
+            'cast_target': 'dummy', 'caster_auras': [801345, 823764], 'dummy_distance': 10, 'read_after_ms': 400,
+            **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class TwoAndAHalfSecondTravellingEndTest(unittest.TestCase):
+    def built(self):
+        scenario, (expectation,) = behaviour_expiry(CLASS_FILE, toxic_dart_entry())
+        return scenario, expectation
+
+    def test_the_after_read_clears_one_step_and_the_anchor_error(self):
+        scenario, expectation = self.built()
+        run.validate(scenario)
+        arm = expectation.model['arms'][0]
+        self.assertEqual((arm['before_margin_ms'], arm['after_margin_ms'], arm['anchor_error_ms'], arm['shift_ms']),
+                         (126, 74, TRAVEL_ANCHOR_ERROR_MS, 250.0))
+        self.assertGreaterEqual(arm['after_margin_ms'], CLOCK_STEP_MS + arm['anchor_error_ms'])
+
+    def test_the_stated_end_after_any_flight_is_ok(self):
+        scenario, expectation = self.built()
+        for flight in (0.0, 30.0, 80.0, 400.0):
+            verdict = travelling_verdict(expectation, travelling_run(scenario, expectation, flight, 2500.0))
+            self.assertEqual(verdict.status, 'ok', (flight, verdict.explanation))
+
+    def test_ends_ten_percent_off_alert(self):
+        scenario, expectation = self.built()
+        for end in (2250.0, 2750.0):
+            for flight in (0.0, 80.0):
+                verdict = travelling_verdict(expectation, travelling_run(scenario, expectation, flight, end))
+                self.assertEqual(verdict.status, 'alert', (end, flight, verdict.explanation))
+
+    def test_mutant_the_old_forty_nine_ms_after_read_is_unmeasured_by_one_millisecond(self):
+        scenario, expectation = self.built()
+        arm = expectation.model['arms'][0]
+        old = json.loads(json.dumps(scenario))
+        wait = next(step for step in old['steps'] if step.get('label') == f'{arm["after_label"]} wait')
+        wait['ms'] = arm['before_margin_ms'] + 49
+        verdict = travelling_verdict(expectation, travelling_run(old, expectation, 80.0, 2500.0))
+        self.assertEqual(verdict.status, 'unmeasured', verdict.explanation)
+        self.assertEqual(verdict.detail['expiry'][0]['after_ms'][0], 2500.0 + 49 - TRAVEL_ANCHOR_ERROR_MS)
 
 
 def bolt_entry(**extra) -> dict:
