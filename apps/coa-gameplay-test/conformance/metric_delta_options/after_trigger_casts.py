@@ -45,9 +45,8 @@ def check(spec, casts):
     units = {unit for cast in casts for unit in (cast.target, cast.destination_unit) if unit is not None}
     if TARGET in units and TARGET not in (spec.target, spec.measure_actor, spec.fields.get('target')):
         raise ValueError(f'{spec.spell} after_trigger_casts names the dummy without the dummy in its scenario')
-    if spec.attack_swings:
-        raise ValueError(f'{spec.spell} after_trigger_casts follows a trigger cast, not attack swings')
-    if any(cast.in_before for cast in casts) and (not spec.cast_in_before or spec.trigger_only_after):
+    if any(cast.in_before for cast in casts) and not spec.attack_swings and (not spec.cast_in_before
+                                                                             or spec.trigger_only_after):
         raise ValueError(f'{spec.spell} after_trigger_casts repeats a cast in the control phase only when that phase '
                          f'casts the trigger')
 
@@ -74,27 +73,34 @@ def after_trigger_steps(spec, casts: tuple[AfterTriggerCast, ...], after: bool) 
 
 
 def fixtures(class_file: dict, spec, casts: tuple[AfterTriggerCast, ...], scenario: dict):
-    from profile import DBC_DIR
+    from profile import CASTER, DBC_DIR
     from tooltip import Records
     from values import dataset, facts_of, required_aura_steps
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
-    auras = {cast_label(cast): required_aura_steps(facts_of(records, cast.spell)) for cast in casts}
+    prep = {}
+    for cast in casts:
+        facts = facts_of(records, cast.spell)
+        power = ([{'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': spec.cast_power}]
+                 if spec.attack_swings and spec.cast_power is not None else [])
+        prep[cast_label(cast)] = power + required_aura_steps(facts)
     steps = []
     for step in scenario['steps']:
-        if step.get('action') == 'cast' and step.get('label') in auras:
-            steps += auras[step['label']]
+        if step.get('action') == 'cast' and step.get('label') in prep:
+            steps += prep[step['label']]
         steps.append(step)
     scenario['steps'] = steps
     described = '; '.join(f'{cast.spell} at the {cast.target}'
                           + (f' with the {cast.destination_unit}\'s position as its destination'
                              if cast.destination_unit else '') + f' {cast.delay_ms} ms after the previous step'
                           for cast in casts)
+    trigger_text = (f'{spec.attack_swings} auto-attack swing interval(s)' if spec.attack_swings
+                    else f'the cast of {spec.trigger_spell}')
     if not any(cast.in_before or not cast.reset_cooldown for cast in casts):
-        scenario['contract'] += (f' In the treatment phase only, after the cast of {spec.trigger_spell} the caster '
+        scenario['contract'] += (f' In the treatment phase only, after {trigger_text} the caster '
                                  f'casts {described}, each a real cast with its cooldown reset.')
         return
     phases = '; '.join(f'{cast.spell}: ' + ('both phases' if cast.in_before else 'the treatment phase only')
                        + (', its cooldown reset first' if cast.reset_cooldown else ', its cooldown left running')
                        for cast in casts)
-    scenario['contract'] += (f' After the cast of {spec.trigger_spell} the caster casts {described}, each a real '
+    scenario['contract'] += (f' After {trigger_text} the caster casts {described}, each a real '
                              f'cast ({phases}).')

@@ -480,7 +480,8 @@ METRIC_EVIDENCE = {
                      'item_count', 'track_creature_type', 'owned_creature_stat', 'owned_creature_display',
                      'distance_2d', 'point_distance_2d', 'can_detect', 'temporary_spell_replacement',
                      'owned_creature_remaining_ms', 'block_value', 'school_prohibited', 'object_scale', 'rooted',
-                     'carried_aura_count', 'unit_scale', 'melee_crit_taken_chance', 'display_of_creature'), STATE),
+                     'carried_aura_count', 'unit_scale', 'melee_crit_taken_chance', 'display_of_creature',
+                     'forced_forward'), STATE),
     'enemy_player_aura_duration_ms': READBACK,
     **dict.fromkeys(('healing_power', 'swim_speed_rate', 'skill_bonus', 'mana_regen_interrupted'), STATE),
     'combat_rating_bonus': STATE,
@@ -544,6 +545,7 @@ STATE_PROMISES = {
     'melee_crit_taken_chance': rf'{CRIT_WORDS}|critically strike',
     'display_of_creature': r'transform\w*',
     'carried_aura_count': r'empower\w*|steal(?:s|ing)?|stolen',
+    'forced_forward': r'roll forward|force\w*.*forward|moves? forward',
 }
 EVENT_PROMISES = {'spell_go_count': r'unleash\w*|cast\w*'}
 CONTRAST_CHECKS = frozenset({PASSIVE_DELTA, BEHAVIOUR_METRIC_DELTA, BEHAVIOUR_PARTY_STAT_RATIO})
