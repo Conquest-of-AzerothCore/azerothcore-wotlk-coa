@@ -1137,6 +1137,104 @@
       "observe_source": "520628 Effect[0] and Effect[1] aura 77 SPELL_AURA_MECHANIC_IMMUNITY, MiscValue 7 (Root) and 11 (Snare), APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER (Spell.dbc), DurationIndex gives 8000 ms ($d). Fixtures from the Testament of Will 801455 immunity entry: Daze 38767 (Spell.dbc Mechanic 11 Snare, one aura 33 effect; Chilled Blood 35317 has Mechanic 0 and landed in prove-03) and Root 47021. The caster is the subject (an area aura of the raid owner reaches the caster itself); the dummy lands each fixture three times inside the window (none may land) and once after expiry as the control."
     },
     {
+      "spell": 520628,
+      "name": "Freedom (holders among the caster and eleven raid allies: ten in all)",
+      "kind": "metric_delta",
+      "variant": "freedom_cap",
+      "label_suffix": "freedom_cap",
+      "quote": "Free up to $i nearby allies within $a1 yds of you for $d",
+      "trigger_spell": 520628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 520628
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "cast_power": 100,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 11,
+        "arms": [
+          {
+            "actors": [
+              "caster",
+              "ally",
+              "ally2",
+              "ally3",
+              "ally4",
+              "ally5",
+              "ally6",
+              "ally7",
+              "ally8",
+              "ally9",
+              "ally10",
+              "ally11"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 520628
+            },
+            "before_expected": 0,
+            "expected": 10,
+            "tolerance": 0,
+            "source": "520628 MaxAffectedTargets 10 ($i, Spell.dbc), Effects[0-2] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), RadiusIndex 18 (15 yd), TARGET_UNIT_CASTER. Twelve candidates (the caster and eleven grouped allies standing with it): ten hold 520628 after one cast, the caster counted among the ten (owner \"N in all\" ruling Q-ext2-2, ADR 0294; Ranger ADR 0031). Before the fix all twelve held it (tool15 prove-01).",
+            "reach_source": "UnitAura::FillTargetMap, case SPELL_EFFECT_APPLY_AREA_AURA_RAID (SpellAuras.cpp:2933-2945): AnyGroupedUnitInObjectRangeCheck with raid = true keeps every raid member in range, raid subgroups 2 and 3 included; aura_ascension_ranger_freedom_recipients then accepts the caster and its nearest grouped units up to the cap (Ranger ADR 0031)"
+          }
+        ]
+      },
+      "observe_source": "One real cast of 520628 with eleven grouped allies (raid subgroups 1 to 3); the arm counts the holders of 520628. Control: nothing cast in the before phase; below-cap arm freedom_all."
+    },
+    {
+      "spell": 520628,
+      "name": "Freedom (holders among the caster and five raid allies: all six)",
+      "kind": "metric_delta",
+      "variant": "freedom_all",
+      "label_suffix": "freedom_all",
+      "quote": "Free up to $i nearby allies within $a1 yds of you for $d",
+      "trigger_spell": 520628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 520628
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "cast_power": 100,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 5,
+        "arms": [
+          {
+            "actors": [
+              "caster",
+              "ally",
+              "ally2",
+              "ally3",
+              "ally4",
+              "ally5"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 520628
+            },
+            "before_expected": 0,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "520628 MaxAffectedTargets 10 ($i, Spell.dbc), Effects[0-2] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), RadiusIndex 18 (15 yd), TARGET_UNIT_CASTER. Six candidates (the caster and five grouped allies standing with it), fewer than the cap: all six hold 520628 after one cast (Ranger ADR 0031 control).",
+            "reach_source": "UnitAura::FillTargetMap, case SPELL_EFFECT_APPLY_AREA_AURA_RAID (SpellAuras.cpp:2933-2945): AnyGroupedUnitInObjectRangeCheck with raid = true keeps every raid member in range, raid subgroups 2 and 3 included; aura_ascension_ranger_freedom_recipients then accepts the caster and its nearest grouped units up to the cap (Ranger ADR 0031)"
+          }
+        ]
+      },
+      "observe_source": "One real cast of 520628 with five grouped allies; the arm counts the holders of 520628. Control: nothing cast in the before phase."
+    },
+    {
       "spell": 520578,
       "name": "Adrenaline Rush (dispels harmful effects)",
       "kind": "dispel_removal",
