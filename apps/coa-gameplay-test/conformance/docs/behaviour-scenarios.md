@@ -673,6 +673,20 @@ first: nonzero is an immediate `alert` (fired again before the window closed). O
 between the last two readings: exactly `+1` is `ok`, anything else `alert`. No tolerated band — an integer event
 count at a fixed timing boundary has no near-miss.
 
+An optional `closed_gap_ms` (ADR 1366, provisional) replaces the half-cooldown first gap: the second attempt comes
+`closed_gap_ms` after the first and the third `internal_cooldown_ms - closed_gap_ms + reopen_margin_ms` after the
+second, so the two probes can sit on both edges of the G-19 band. Absent, the gaps are unchanged.
+
+`trigger_actor: "kill"` (ADR 1366, provisional) is a kill-event proc ("Killing an enemy that yields experience ...
+Can only occur once every 4 sec."): no `trigger_spell`, no `target`, and `closed_gap_ms` is required. Three dummies
+(creature 36 at 3, 5 and 7 yd, `dummy`, `dummy2`, `dummy3`) stand in for the victims; each attempt is the caster's
+killing blow on the nearest living one (harness `attack_nearby` with `kill`: `Unit::DealDamage`, then `Unit::Kill`
+hands the killer `PROC_FLAG_KILL`), and the caster's `game_time_ms` is read right after each kill. The judge then
+requires the first kill to fire exactly once and places the probes in game time: the refused kill must lie at least
+95% and the answered one at most 105% of `internal_cooldown_ms` after the first (G-19), so the gate lies in a bracket
+inside the band, `ok`. A probe outside that band with the expected outcome is `unmeasured`; a kill answered below 95%,
+refused above 105%, or a first kill that does not fire once alerts. Ranger: Falcon Diving 520783.
+
 ### Charge-recharge scenarios (`behaviour_charge_recharge`, `kind: "charge_recharge"`)
 
 A tooltip's "N Charges" / "T sec recharge" pair names the WotLK-era spell-charge system (`SpellInfo::MaxCharges`/

@@ -3806,6 +3806,10 @@ def oath_consumption_removal_spec(entry: dict) -> OathConsumptionRemovalSpec:
 
 ICD_GATE_REOPEN_MARGIN_MS = 500
 ICD_GATE_FORCE_CRIT_RATINGS = {'melee': 'melee_crit_rating', 'spell': 'spell_crit_rating'}
+ICD_GATE_KILL = 'kill'
+ICD_GATE_KILL_VICTIMS = ('dummy', 'dummy2', 'dummy3')
+ICD_GATE_KILL_STEP_YD = 2.0
+ICD_GATE_KILL_BAND = 0.05
 
 
 @dataclass(frozen=True)
@@ -3825,10 +3829,26 @@ class IcdGateSpec:
     striker_entry: int | None = None
     forced_roll: int | None = None
     dummy_distance: float | None = None
+    closed_gap_ms: int | None = None
 
 
 def icd_gate_label(spec: IcdGateSpec, moment: str) -> str:
     return f'{spec.spell} spell_cast_count icd_gate_{moment}'
+
+
+def icd_gate_time_label(spec: IcdGateSpec, moment: str) -> str:
+    return f'{spec.spell} game_time_ms icd_gate_{moment}'
+
+
+def icd_gate_kill_attempt(spec: IcdGateSpec, gap_ms: int, moment: str) -> list[dict]:
+    return [{'action': 'attack_nearby', 'actor': CASTER, 'entry': DUMMY_ENTRY, 'kill': True},
+            measurement(icd_gate_time_label(spec, moment), CASTER, 'game_time_ms'),
+            {'action': 'wait', 'ms': gap_ms}]
+
+
+def icd_gate_kill_victims(class_file: dict) -> list[dict]:
+    return [{**creature_fixture(class_file, DUMMY_DISTANCE + index * ICD_GATE_KILL_STEP_YD), 'id': victim}
+            for index, victim in enumerate(ICD_GATE_KILL_VICTIMS)]
 
 
 def icd_gate_attempt_fixtures(spec: IcdGateSpec) -> list[dict]:
@@ -3853,14 +3873,27 @@ def icd_gate_scenario(class_file: dict, spec: IcdGateSpec) -> tuple[dict, list[E
     if spec.trigger_actor == STRIKER and not (spec.striker_entry and spec.striker_entry > 0):
         raise ValueError(f'{spec.spell} internal_cooldown_gate needs a positive striker_entry when triggered by a '
                           f'striker')
+    if spec.closed_gap_ms is not None and not 0 < spec.closed_gap_ms < spec.internal_cooldown_ms:
+        raise ValueError(f'{spec.spell} internal_cooldown_gate closed_gap_ms {spec.closed_gap_ms} lies outside the '
+                         f'{spec.internal_cooldown_ms} ms internal cooldown')
+    kill = spec.trigger_actor == ICD_GATE_KILL
+    if kill and (spec.trigger_spell or spec.target is not None or spec.forced_roll is not None
+                 or spec.dummy_distance is not None or spec.force_crit or spec.restore_charges
+                 or spec.caster_health_pct is not None or spec.closed_gap_ms is None):
+        raise ValueError(f'{spec.spell} internal_cooldown_gate triggered by kills takes closed_gap_ms and no '
+                         f'trigger_spell, target, forced_roll, dummy_distance, force_crit, restore_charges or '
+                         f'caster_health_pct')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'internal_cooldown_gate', spec.quote, 0.0)
-    short_gap_ms = max(1, spec.internal_cooldown_ms // 2)
+    short_gap_ms = spec.closed_gap_ms or max(1, spec.internal_cooldown_ms // 2)
     reopen_gap_ms = spec.internal_cooldown_ms - short_gap_ms + spec.reopen_margin_ms
     labels = {moment: icd_gate_label(spec, moment) for moment in ('after1', 'after2', 'after3')}
     steps = []
     learn_steps = [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell}]
-    if spec.trigger_actor == STRIKER:
+    moments = iter(('kill1', 'kill2', 'kill3'))
+    if kill:
+        attempt = lambda gap_ms: icd_gate_kill_attempt(spec, gap_ms, next(moments))
+    elif spec.trigger_actor == STRIKER:
         attempt = lambda gap_ms: icd_gate_striker_attempt(spec, gap_ms)
     else:
         class_file = armed_for(class_file, records, spec.trigger_spell)
@@ -3877,10 +3910,13 @@ def icd_gate_scenario(class_file: dict, spec: IcdGateSpec) -> tuple[dict, list[E
     steps.append(measurement(labels['after2'], CASTER, 'spell_cast_count', spell=spec.observe_spell))
     steps += attempt(DRAIN_MS)
     steps.append(measurement(labels['after3'], CASTER, 'spell_cast_count', spell=spec.observe_spell))
+    trials = (f'Three killing blows of the caster on the dummies {list(ICD_GATE_KILL_VICTIMS)} (creature '
+              f'{DUMMY_ENTRY}, nearest living first, harness attack_nearby with kill)' if kill else
+              f'Three {"strikes" if spec.trigger_actor == STRIKER else "casts"} of {spec.trigger_spell}')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour internal cooldown gate',
-        'contract': f'Three {"strikes" if spec.trigger_actor == STRIKER else "casts"} of {spec.trigger_spell}, '
+        'contract': f'{trials}, '
                     f'{short_gap_ms} ms then {reopen_gap_ms} ms apart (total {short_gap_ms + reopen_gap_ms} ms, '
                     f'{spec.reopen_margin_ms} ms past the tooltip\'s own {spec.internal_cooldown_ms} ms internal '
                     f'cooldown): {spec.observe_spell}\'s spell_cast_count is read after each. It must not increase '
@@ -3889,7 +3925,9 @@ def icd_gate_scenario(class_file: dict, spec: IcdGateSpec) -> tuple[dict, list[E
                     f'between the second and third (the gate has reopened by then).',
         'players': [player_fixture(class_file)],
         'steps': base_steps(class_file) + learn_steps + steps}
-    if spec.trigger_actor == STRIKER:
+    if kill:
+        scenario['creatures'] = icd_gate_kill_victims(class_file)
+    elif spec.trigger_actor == STRIKER:
         scenario['creatures'] = [{'id': STRIKER, 'owner': CASTER, 'entry': spec.striker_entry,
                                   'level': class_file['level'], 'health': STRIKER_HEALTH,
                                   'distance': STRIKER_DISTANCE, 'reaction': 0, 'stationary': True}]
@@ -3906,24 +3944,37 @@ def icd_gate_scenario(class_file: dict, spec: IcdGateSpec) -> tuple[dict, list[E
     model = {'kind': 'internal_cooldown_gate', 'after1_label': labels['after1'], 'after2_label': labels['after2'],
             'after3_label': labels['after3'], 'internal_cooldown_ms': spec.internal_cooldown_ms,
             'short_gap_ms': short_gap_ms, 'reopen_gap_ms': reopen_gap_ms, 'quote': entry.quote}
+    if kill:
+        model['time_labels'] = [icd_gate_time_label(spec, moment) for moment in ('kill1', 'kill2', 'kill3')]
+        model['band'] = ICD_GATE_KILL_BAND
+        scenario['contract'] += (f' The first kill must fire exactly once. The game time is read right after each '
+                                 f'kill: the refused kill must lie at least {1 - ICD_GATE_KILL_BAND:.0%} and the '
+                                 f'answered one at most {1 + ICD_GATE_KILL_BAND:.0%} of the internal cooldown after '
+                                 f'the first (G-19), else the bracket is unmeasured; a kill answered below or '
+                                 f'refused above that band alerts.')
     if spec.forced_roll is not None:
         from metric_delta_options import forced_roll
         forced_roll.fixtures(class_file, spec, forced_roll.ForcedRoll(spec.forced_roll), scenario)
         scenario['contract'] += ' With the roll forced, the first cast must fire exactly once.'
         model['forced_roll'] = {'talent': spec.forced_roll, 'released_label': forced_roll.released_label(spec)}
     expectation = Expectation(f'{spec.spell} behaviour_internal_cooldown_gate', BEHAVIOUR_INTERNAL_COOLDOWN_GATE,
-                              spec.spell, spec.trigger_spell, None, '1', prose_rule(entry.quote, spec.spell), model)
+                              spec.spell, spec.spell if kill else spec.trigger_spell, None, '1',
+                              prose_rule(entry.quote, spec.spell), model)
     return scenario, [expectation]
 
 
 def icd_gate_spec(entry: dict) -> IcdGateSpec:
-    return IcdGateSpec(entry['spell'], entry['name'], entry['quote'], entry['trigger_spell'],
-                      entry['observe_spell'], entry['internal_cooldown_ms'], entry.get('target', TARGET),
+    kill = entry.get('trigger_actor') == ICD_GATE_KILL
+    return IcdGateSpec(entry['spell'], entry['name'], entry['quote'], entry.get('trigger_spell', 0) if kill
+                      else entry['trigger_spell'],
+                      entry['observe_spell'], entry['internal_cooldown_ms'],
+                      entry.get('target') if kill else entry.get('target', TARGET),
                       entry.get('caster_health_pct'), entry.get('restore_charges', False),
                       entry.get('force_crit'), entry.get('reopen_margin_ms', ICD_GATE_REOPEN_MARGIN_MS),
                       entry.get('trigger_actor', CASTER), entry.get('striker_entry'),
                       None if entry.get('forced_roll') is None else int(entry['forced_roll']),
-                      None if entry.get('dummy_distance') is None else float(entry['dummy_distance']))
+                      None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
+                      None if entry.get('closed_gap_ms') is None else int(entry['closed_gap_ms']))
 EXCLUSIVITY_CAST_WAIT_MS = 300
 
 

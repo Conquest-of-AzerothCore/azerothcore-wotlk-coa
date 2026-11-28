@@ -15,7 +15,7 @@ from values import MAX_SCENARIO_STEPS, Expectation, dataset
 
 KIND = 'debuff_resist_rate'
 ORDER = 55
-RATE, LOCKOUT = 'rate', 'lockout'
+RATE, LOCKOUT, ADDED = 'rate', 'lockout', 'added'
 CONTROL, TREATMENT, LOW_HEALTH = 'control', 'treatment', 'low_health'
 LOCKED, EXPIRY = 'locked', 'expiry'
 STRIKER_ENTRY = 36
@@ -25,6 +25,7 @@ DEFAULT_RESIDUAL = 1e-3
 TAIL_SDS = 14
 PAIR_RUNS = 2
 RATE_ARMS = (CONTROL, TREATMENT, LOW_HEALTH)
+ADDED_ARMS = (CONTROL, TREATMENT)
 HOLD_GROUPS = ('primed', 'unprimed', 'share')
 
 
@@ -48,6 +49,7 @@ class DebuffResistRateSpec:
     locked_trials: int = 0
     expiry_trials: int = 0
     expiry_margin_ms: int = 0
+    added_chance_pct: float = 0.0
 
 
 def boosted(chance: float) -> float:
@@ -92,8 +94,17 @@ def primed_share(chance: float) -> float:
     return (1 - chance) * chance
 
 
-def arm_residual(residual: float) -> float:
-    return residual / (PAIR_RUNS * len(RATE_ARMS))
+def arm_residual(residual: float, arms: tuple[str, ...] = RATE_ARMS) -> float:
+    return residual / (PAIR_RUNS * len(arms))
+
+
+def rate_arms(spec: DebuffResistRateSpec) -> tuple[str, ...]:
+    return ADDED_ARMS if spec.mode == ADDED else RATE_ARMS
+
+
+def treatment_chance(spec: DebuffResistRateSpec) -> float:
+    base = spec.base_chance_pct / 100
+    return base + spec.added_chance_pct / 100 if spec.mode == ADDED else boosted(base)
 
 
 def hold_residual(residual: float) -> float:
@@ -118,13 +129,19 @@ def debuff_resist_rate_spec(entry: dict) -> DebuffResistRateSpec:
         float(entry.get('residual', DEFAULT_RESIDUAL)), int(entry.get('low_health_pct', 0)),
         int(entry.get('lockout_aura', 0)), int(entry.get('lockout_ms', 0)), int(entry.get('locked_gap_ms', 0)),
         int(entry.get('locked_trials', 0)), int(entry.get('expiry_trials', 0)),
-        int(entry.get('expiry_margin_ms', 0)))
-    if mode not in (RATE, LOCKOUT):
-        raise ValueError(f'{spec.spell} {KIND} mode is {RATE!r} or {LOCKOUT!r}, not {mode!r}')
+        int(entry.get('expiry_margin_ms', 0)), float(entry.get('added_chance_pct', 0)))
+    if mode not in (RATE, LOCKOUT, ADDED):
+        raise ValueError(f'{spec.spell} {KIND} mode is {RATE!r}, {LOCKOUT!r} or {ADDED!r}, not {mode!r}')
     if not 0 < spec.base_chance_pct < 50 or spec.parts < 1 or not 0 < spec.residual < 1:
         raise ValueError(f'{spec.spell} {KIND} needs a base chance in (0, 50), parts and a residual in (0, 1)')
     if mode == RATE and not 0 < spec.low_health_pct < 100:
         raise ValueError(f'{spec.spell} {KIND} rate mode needs low_health_pct in (0, 100)')
+    if mode == ADDED and (spec.low_health_pct or not 0 < spec.added_chance_pct
+                          or spec.base_chance_pct + spec.added_chance_pct >= 100):
+        raise ValueError(f'{spec.spell} {KIND} added mode needs added_chance_pct above 0 with the base below 100 '
+                         f'and no low_health_pct')
+    if mode != ADDED and spec.added_chance_pct:
+        raise ValueError(f'{spec.spell} {KIND} added_chance_pct belongs to the added mode')
     if mode == LOCKOUT and (spec.lockout_aura <= 0 or spec.lockout_ms <= 0 or spec.locked_gap_ms <= 0
                             or spec.locked_trials < 1 or spec.expiry_trials < 1
                             or not 0 < spec.expiry_margin_ms < spec.lockout_ms):
@@ -167,20 +184,22 @@ def rate_arm_steps(spec: DebuffResistRateSpec, arm: str, trials: int) -> list[di
 
 def rate_trials(spec: DebuffResistRateSpec) -> dict:
     base = spec.base_chance_pct / 100
-    residual = arm_residual(spec.residual)
+    residual = arm_residual(spec.residual, rate_arms(spec))
     control = split_trials(base, residual, spec.parts)
-    return {CONTROL: control, TREATMENT: split_trials(boosted(base), residual, spec.parts),
-            LOW_HEALTH: control}
+    trials = {CONTROL: control, TREATMENT: split_trials(treatment_chance(spec), residual, spec.parts),
+              LOW_HEALTH: control}
+    return {arm: trials[arm] for arm in rate_arms(spec)}
 
 
 def rate_chances(spec: DebuffResistRateSpec) -> dict:
     base = spec.base_chance_pct / 100
-    return {CONTROL: base, TREATMENT: boosted(base), LOW_HEALTH: base}
+    chances = {CONTROL: base, TREATMENT: treatment_chance(spec), LOW_HEALTH: base}
+    return {arm: chances[arm] for arm in rate_arms(spec)}
 
 
 def rate_risk(spec: DebuffResistRateSpec) -> dict:
     trials, chances = rate_trials(spec), rate_chances(spec)
-    arms = {arm: exact_false_fail(trials[arm] * spec.parts, chances[arm]) for arm in RATE_ARMS}
+    arms = {arm: exact_false_fail(trials[arm] * spec.parts, chances[arm]) for arm in rate_arms(spec)}
     return {**arms, 'total': PAIR_RUNS * sum(arms.values())}
 
 
@@ -203,11 +222,13 @@ def lockout_trial_steps(spec: DebuffResistRateSpec, arm: str, trial: int) -> lis
 
 def scenario_steps(class_file: dict, spec: DebuffResistRateSpec) -> list[dict]:
     steps = base_steps(class_file)
-    if spec.mode == RATE:
+    if spec.mode in (RATE, ADDED):
         trials = rate_trials(spec)
         steps += rate_arm_steps(spec, CONTROL, trials[CONTROL])
         steps.append({'action': 'learn', 'actor': CASTER, 'spell': spec.spell})
         steps += rate_arm_steps(spec, TREATMENT, trials[TREATMENT])
+        if spec.mode == ADDED:
+            return steps
         return steps + rate_arm_steps(spec, LOW_HEALTH, trials[LOW_HEALTH])
     steps.append({'action': 'learn', 'actor': CASTER, 'spell': spec.spell})
     for arm, count in ((LOCKED, spec.locked_trials), (EXPIRY, spec.expiry_trials)):
@@ -236,6 +257,22 @@ def rate_contract(spec: DebuffResistRateSpec) -> str:
             f'{residual_text(risk[CONTROL])}, treatment {residual_text(risk[TREATMENT])}, low health '
             f'{residual_text(risk[LOW_HEALTH])} per run, {residual_text(risk["total"])} for the {len(RATE_ARMS)} arms '
             f'over a pair of {PAIR_RUNS} runs')
+
+
+def added_contract(spec: DebuffResistRateSpec) -> str:
+    base = spec.base_chance_pct / 100
+    trials, risk = rate_trials(spec), rate_risk(spec)
+    return (f'A stationary striker (creature {STRIKER_ENTRY}, no spell hit bonus) casts {spec.strike_spell} at the '
+            f'caster once per trial; the trial reads whether it took hold {STRIKE_WAIT_MS} ms later and removes it, '
+            f'and removes {list(spec.clear_auras)} before every strike. Control: {trials[CONTROL]} trials before '
+            f'{spec.spell} is learned, resisted at the stock chance {base:.4f}. Then {spec.spell} is learned (a real '
+            f'learn). Treatment: {trials[TREATMENT]} trials, resisted at {treatment_chance(spec):.4f} (the stock '
+            f'chance plus {spec.added_chance_pct / 100:.4f}, added to the same roll). Each arm is pooled over '
+            f'{spec.parts} part(s) and judged by its Wilson 99% interval inside the G-20 band; each arm is sized so '
+            f'that a conformant server leaves its band with probability at most '
+            f'{residual_text(arm_residual(spec.residual, ADDED_ARMS))} per run, exact binomial through the judge: '
+            f'control {residual_text(risk[CONTROL])}, treatment {residual_text(risk[TREATMENT])} per run, '
+            f'{residual_text(risk["total"])} for the {len(ADDED_ARMS)} arms over a pair of {PAIR_RUNS} runs')
 
 
 def lockout_minimum(spec: DebuffResistRateSpec) -> dict:
@@ -284,7 +321,7 @@ def debuff_resist_rate_scenario(class_file: dict, spec: DebuffResistRateSpec) ->
     steps = scenario_steps(class_file, spec)
     if len(steps) > MAX_SCENARIO_STEPS:
         raise ValueError(f'{spec.spell} {KIND} takes {len(steps)} steps, above {MAX_SCENARIO_STEPS}: add parts')
-    if spec.mode == RATE and rate_risk(spec)['total'] > spec.residual:
+    if spec.mode in (RATE, ADDED) and rate_risk(spec)['total'] > spec.residual:
         raise ValueError(f'{spec.spell} {KIND} fails a conformant pair with probability '
                          f'{residual_text(rate_risk(spec)["total"])}, above {residual_text(spec.residual)}')
     if spec.mode == LOCKOUT and lockout_risk(spec)['total'] > spec.residual:
@@ -295,7 +332,7 @@ def debuff_resist_rate_scenario(class_file: dict, spec: DebuffResistRateSpec) ->
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour debuff resist rate',
-        'contract': rate_contract(spec) if spec.mode == RATE else lockout_contract(spec),
+        'contract': {RATE: rate_contract, ADDED: added_contract, LOCKOUT: lockout_contract}[spec.mode](spec),
         'players': [{**player_fixture(class_file), 'allow_regeneration': False}],
         'creatures': [{'id': STRIKER, 'owner': CASTER, 'entry': STRIKER_ENTRY, 'level': level,
                        'health': STRIKER_HEALTH, 'distance': STRIKER_DISTANCE, 'stationary': True}],
@@ -304,7 +341,14 @@ def debuff_resist_rate_scenario(class_file: dict, spec: DebuffResistRateSpec) ->
     common = {'kind': KIND, 'metric': 'aura', 'quote': entry.quote, 'prefix': check_label(spec), 'base': base,
               'boosted': boosted(base), 'mode': spec.mode}
     rule = prose_rule(entry.quote, spec.spell)
-    if spec.mode == RATE:
+    if spec.mode == ADDED:
+        trials = rate_trials(spec)
+        minimum = {arm: count * spec.parts for arm, count in trials.items()}
+        model = {**common, 'trials': trials, 'minimum': minimum, 'treatment': treatment_chance(spec),
+                 'arms': list(ADDED_ARMS)}
+        expectations = [Expectation(check_label(spec), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.strike_spell, None,
+                                    f'{treatment_chance(spec):.4f}', rule, model)]
+    elif spec.mode == RATE:
         trials = rate_trials(spec)
         minimum = {arm: count * spec.parts for arm, count in trials.items()}
         model = {**common, 'trials': trials, 'minimum': minimum}
@@ -365,7 +409,8 @@ def rate_verdict(base: Verdict, runs: list[Run], model: dict) -> Verdict:
                 return replace(base, status='unmeasured', explanation=problem)
             counts[arm][0] += len(found)
             counts[arm][1] += sum(not trial['applied'] for trial in found)
-    expected = {CONTROL: model['base'], TREATMENT: model['boosted'], LOW_HEALTH: model['base']}
+    expected = {CONTROL: model['base'], TREATMENT: model.get('treatment', model['boosted']),
+                LOW_HEALTH: model['base']}
     statuses, parts, detail = [], [], {}
     for arm in model['arms']:
         trials, resisted = counts[arm]
@@ -458,7 +503,7 @@ def expiry_verdict(base: Verdict, runs: list[Run], model: dict) -> Verdict:
 
 
 def debuff_resist_rate_verdict(base: Verdict, runs: list[Run], model: dict) -> Verdict:
-    if model['mode'] == RATE:
+    if model['mode'] in (RATE, ADDED):
         return rate_verdict(base, runs, model)
     return locked_verdict(base, runs, model) if model['arms'] == [LOCKED] else expiry_verdict(base, runs, model)
 
@@ -473,6 +518,8 @@ def scenario(class_file: dict, entry: dict) -> tuple[dict, list[Expectation]]:
 
 def label(entry: dict) -> list[str]:
     base = f"{entry['spell']} {BEHAVIOUR_METRIC_DELTA} {entry['label_suffix']}"
+    if entry.get('mode') == ADDED:
+        return [base]
     return [base, f'{base}_low_health' if entry.get('mode', RATE) == RATE else f'{base}_expiry']
 
 

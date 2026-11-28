@@ -4291,6 +4291,35 @@ def behaviour_oath_consumption_removal_verdict(base: Verdict, run: Run, model: d
     return verdict
 
 
+def timed_internal_cooldown_gate_verdict(base: Verdict, run: Run, model: dict,
+                                        counts: tuple[float, float, float]) -> Verdict:
+    times = [run.values.get(label) for label in model['time_labels']]
+    missing = next((label for label, value in zip(model['time_labels'], times) if value is None), None)
+    if missing:
+        return replace(base, explanation=missing_measurement(run, missing))
+    after1, after2, after3 = counts
+    icd, band = float(model['internal_cooldown_ms']), float(model['band'])
+    low, high = icd * (1 - band), icd * (1 + band)
+    refused_ms, answered_ms = times[1] - times[0], times[2] - times[0]
+    bracket = (f'second kill {refused_ms:g} ms and third kill {answered_ms:g} ms after the first (game time), '
+               f'G-19 band [{low:g}, {high:g}] ms of the {icd:g} ms internal cooldown ({model["quote"]!r})')
+    judged = replace(base, measured=after3 - after2, expected=1.0, low=1.0, high=1.0)
+    if after1 != 1:
+        return replace(judged, status='alert', measured=after1,
+                       explanation=f'the first kill fired {after1:g} times, not once; {bracket}')
+    if after2 != after1:
+        status = 'alert' if refused_ms < low else 'unmeasured'
+        return replace(judged, status=status, measured=after2 - after1, expected=0.0, low=0.0, high=0.0,
+                       explanation=f'the second kill fired {after2 - after1:+g} times; {bracket}')
+    if after3 - after2 != 1:
+        status = 'alert' if after3 - after2 > 1 or answered_ms > high else 'unmeasured'
+        return replace(judged, status=status, explanation=f'the third kill fired {after3 - after2:+g} times; '
+                                                          f'{bracket}')
+    status = 'ok' if refused_ms >= low and answered_ms <= high else 'unmeasured'
+    return replace(judged, status=status, explanation=f'the second kill was refused and the third fired once, so the '
+                                                      f'gate lies in ({refused_ms:g}, {answered_ms:g}] ms; {bracket}')
+
+
 def behaviour_internal_cooldown_gate_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
     labels = ('after1_label', 'after2_label', 'after3_label')
     values = {label: run.values.get(model[label]) for label in labels}
@@ -4310,6 +4339,8 @@ def behaviour_internal_cooldown_gate_verdict(base: Verdict, run: Run, model: dic
             return replace(base, status='alert', measured=after1, expected=1.0, low=1.0, high=1.0,
                            explanation=f'{fixture}: the first cast fired {after1:g} times, not once '
                                        f'({model["quote"]!r})')
+    if 'time_labels' in model:
+        return timed_internal_cooldown_gate_verdict(base, run, model, (after1, after2, after3))
     blocked_delta = after2 - after1
     if blocked_delta != 0:
         return replace(base, status='alert', measured=blocked_delta, expected=0.0, low=0.0, high=0.0,
