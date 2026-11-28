@@ -832,7 +832,9 @@
       },
       {
         "claim": "you roll forward",
-        "labels": []
+        "labels": [
+          "500692 behaviour_metric_delta roll_forward"
+        ]
       }
     ]
   },
@@ -3406,12 +3408,16 @@
       {
         "claim": "within $301086d",
         "labels": [
-          "680395 spell_duration 301086 #1"
+          "680395 behaviour_metric_delta aftershock_duration"
         ]
       },
       {
         "claim": "Your next Geode Barrage or Earthquake is now instant cast",
-        "labels": []
+        "labels": [
+          "680395 behaviour_metric_delta aftershock_instant_geode",
+          "680395 behaviour_metric_delta aftershock_instant_earthquake",
+          "680395 behaviour_metric_delta aftershock_instant_consumed"
+        ]
       }
     ]
   },
@@ -3419,7 +3425,9 @@
     "spell": 680395,
     "clause": "and costs $s3% less.",
     "labels": [
-      "680395 effect_value 301086e2 #2"
+      "680395 behaviour_metric_delta aftershock_cost_geode",
+      "680395 behaviour_metric_delta aftershock_cost_earthquake",
+      "680395 behaviour_metric_delta aftershock_cost_consumed"
     ],
     "kind": "claim"
   },
@@ -3510,7 +3518,7 @@
     "spell": 680409,
     "clause": "Increases the chance to trigger Bash by $s1%",
     "labels": [
-      "680409 effect_value e0 #0"
+      "680964 proc_rate with 680409"
     ],
     "kind": "claim"
   },
@@ -3976,7 +3984,7 @@
       {
         "claim": "Your auto attacks have a $h% chance",
         "labels": [
-          "680964 effect_value #0"
+          "680964 proc_rate"
         ]
       },
       {
@@ -3991,7 +3999,7 @@
     "spell": 680964,
     "clause": "and stun enemies for $681377d.",
     "labels": [
-      "680964 spell_duration 681377 #2"
+      "680964 behaviour_metric_delta stun_expiry"
     ],
     "kind": "claim"
   },
@@ -4145,7 +4153,7 @@
     "spell": 681375,
     "clause": "Increases the chance to trigger Bash by $s1%",
     "labels": [
-      "681375 effect_value e0 #0"
+      "680964 proc_rate with 681375"
     ],
     "kind": "claim"
   },
@@ -5585,7 +5593,7 @@
       {
         "claim": "up to $i allies in the grove",
         "labels": [
-          "800180 effect_value #3"
+          "800180 behaviour_metric_delta raid_cap_12"
         ]
       },
       {
@@ -6199,7 +6207,8 @@
       {
         "claim": "repeating every $T1 sec",
         "labels": [
-          "803980 aura_amplitude_ms #1"
+          "803980 behaviour_metric_delta wildheart_cut",
+          "803980 behaviour_metric_delta wildheart_cut_period"
         ]
       },
       {
@@ -6795,11 +6804,16 @@
       },
       {
         "claim": "unable to attack",
-        "labels": []
+        "labels": [
+          "805867 behaviour_metric_delta cannot_attack",
+          "805867 behaviour_metric_delta pacify_no_attack"
+        ]
       },
       {
         "claim": "or cast spells.",
-        "labels": []
+        "labels": [
+          "805867 behaviour_metric_delta silence_casts"
+        ]
       }
     ]
   },
