@@ -767,7 +767,14 @@ namespace
         }
 
     private:
-        void Seal(bool sealed) { me->SetImmuneToPC(sealed); }
+        void Seal(bool sealed)
+        {
+            me->SetImmuneToPC(sealed);
+            if (sealed)
+                me->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
+            else
+                me->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
+        }
 
         InstanceScript* _instance;
         ObjectGuid _marli;
