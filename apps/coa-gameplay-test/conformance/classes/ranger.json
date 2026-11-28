@@ -265,6 +265,60 @@
       },
       "internal_cooldown_ms": 0,
       "band": true
+    },
+    {
+      "aura": 806359,
+      "name": "Horn of Endurance",
+      "tooltip": "|cff8fff7aGenerates 1 Advantage|r\r\nEmanate an aura for $d that grants party and raid members a $560809h% chance when they cast a spell or ability to heal themselves for ${$560808m1+$560808ppl1+$AP*0.1295}.\r\n\r\nWhile active, you generate 3 Focus every $t3 sec.\r\n\r\n@ext:All |cffffffffRanger's Horn|r spells share a cooldown.:ext@",
+      "chance_token": "$560809h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "trigger": {
+        "action": "cast",
+        "spell": 572732
+      },
+      "trigger_text": "when they cast a spell or ability",
+      "dummy_distance": 10,
+      "event_metric": "spell_cast_count",
+      "proc_spell": 560808,
+      "proc_spell_source": "EffectTriggerSpell[0] of 560809 Endurance of the Ranger (aura 42), the aura that Horn of Endurance 806359 grants through EffectTriggerSpell[1]; the script casts 560808 on the aura's owner (AscensionRangerPetalkeeper.cpp:247-253)",
+      "events_per_proc": 1,
+      "attempt_auras": [
+        {
+          "spell": 806359,
+          "stacks": 1,
+          "source": "Horn of Endurance 806359 is a cast, not a passive: its aura (Effect[2] aura 24, the Focus ticks, not a proc event of 560809) is set on the caster before every Quick Shot so the part reads the horn present"
+        },
+        {
+          "spell": 560809,
+          "stacks": 1,
+          "source": "Horn of Endurance 806359 Effect[1] SPELL_EFFECT_TRIGGER_SPELL grants Endurance of the Ranger 560809 to party and raid members; the proc aura is set on the caster before every Quick Shot"
+        }
+      ],
+      "handler": "aura_ascension_ranger_endurance (spell_script_names row of 560809, rev_20261014_01_ranger_horn_of_endurance.sql:11-13): the engine rolls the spell_proc row of 560809 (ProcFlags 87312 = the done-spell masks of the melee, ranged, none and magic damage classes, SpellTypeMask 7, SpellPhaseMask 2 hit, Chance 30, Cooldown 2000; rev_20261014_01_ranger_horn_of_endurance.sql:6-8) on a landed Quick Shot 572732 (DmgClass 3, the ranged done-spell mask), and Heal casts 560808 on the owner (AscensionRangerPetalkeeper.cpp:247-253). The casts are spaced beyond the 2000 ms internal cooldown, so every landed Quick Shot rolls once. The heal 560808 is a triggered self heal and lands inside the cooldown of the proc that cast it, so it does not roll again. Residual: residual_target 0.001 with min_detectable 5 points, beyond the 2-point band of 30% (G-19), as Shadow Rage 804192, so the false alert at the chance and the false pass of a 5-point deviation are each at most 0.1% per pair (normal approximation, ADR 0781). Reference search 2026-11-28: coa-history has no 560808 or 560809 rate that separates trials; nothing found beyond the tooltip, the DBC and the spell_proc row.",
+      "dbc": {
+        "806359": {
+          "ProcChance": 101,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "560809": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560809": {
+          "ProcFlags": 87312,
+          "Chance": 30,
+          "ProcsPerMinute": 0,
+          "Cooldown": 2000,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 2000
     }
   ],
   "triggers": [],
