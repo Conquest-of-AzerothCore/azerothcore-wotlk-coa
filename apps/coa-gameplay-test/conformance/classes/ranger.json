@@ -14761,6 +14761,80 @@
         ]
       },
       "observe_source": "Bushwhack 557333 (Stances 536870912 = form 30, Elude 801345 set as the precondition fixture) Effect[0] SPELL_EFFECT_TELEPORT_UNITS from TARGET_UNIT_CASTER to TARGET_DEST_TARGET_BACK with EffectRadiusIndex 7 = 2 yd, Effect[1] aura 12 SPELL_AURA_MOD_STUN on the enemy, DurationIndex 35 = 4000 ms ($d). The dummy faces +x and the caster stands behind it (the Reave cond_behind precedent), 10 yd away; the destination behind the target is 2 yd on the caster side, so the caster moves about 10 - 2 = 8 yd forward (a destination in front would move it about 12 yd or more) and ends about 2 yd from the dummy; the first read (prove-10) was 7.20 yd, 2.8 yd from the dummy, the own reach of the dummy adding to the 2 yd, so the bands are 5.5 to 9.0 yd moved and 0.5 to 3.5 yd from the dummy."
+    },
+    {
+      "spell": 707534,
+      "name": "Highlander (a readied Falconstrike reduces the enemy healing for 8 s)",
+      "kind": "cast_applies_aura",
+      "variant": "heal_reduction_duration",
+      "label_suffix": "heal_reduction_duration",
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "expected_ms": 8000,
+      "applied_aura": 712428,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_spell": 806443,
+      "cast_target": "dummy",
+      "caster_auras": [
+        573060,
+        573338,
+        707534,
+        712427
+      ],
+      "read_after_ms": 450,
+      "observe_source": "Highlander ready aura 712427 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 712428 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -41 + 1 = -40% = $712428s1, DurationIndex 31 = 8000 ms = $712428d, StackAmount 4); Falconstrike 806443 is cast only while 573060, its ready aura 573338 and Highlander 707534 are on the caster, set as precondition fixtures together with the ready aura 712427 (the cost entry ready_free precedent); the cast consumes 712427 and applies 712428 to the enemy."
+    },
+    {
+      "spell": 707534,
+      "name": "Highlander (a readied Falconstrike reduces the enemy healing received by 40%)",
+      "kind": "metric_delta",
+      "variant": "heal_reduction_amount",
+      "label_suffix": "heal_reduction_amount",
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "trigger_spell": 806443,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          573060,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573338,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707534,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712427,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 712428,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -40,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Highlander ready aura 712427 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 712428 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -41 + 1 = -40% = $712428s1, DurationIndex 31 = 8000 ms = $712428d, StackAmount 4); Falconstrike 806443 is cast only while 573060, its ready aura 573338 and Highlander 707534 are on the caster, set as precondition fixtures together with the ready aura 712427 (the cost entry ready_free precedent); the cast consumes 712427 and applies 712428 to the enemy."
     }
   ],
   "player_observations": [],
