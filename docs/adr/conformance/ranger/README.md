@@ -37,3 +37,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0028](0028-area-cap-excludes-the-primary-target.md) | Incendiary Shot and Fire Arrows count their cap past the primary target | accepted |
 | [0029](0029-blackjack-saps-players-for-eight-seconds.md) | Blackjack saps players for 8 seconds | accepted |
 | [0031](0031-freedom-frees-ten-in-all.md) | Freedom frees ten in all: the caster and its nine nearest allies | accepted |
+| [0035](0035-whipvine-arrow-roots-players-for-eight-seconds.md) | Whipvine Arrow roots players for 8 seconds | accepted |
