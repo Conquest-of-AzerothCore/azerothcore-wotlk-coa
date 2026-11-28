@@ -530,12 +530,42 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: with no living player near Grimstone the Arena Spoils still appear and the worldserver keeps running",
+      "label": "CONTROL: no Arena Spoils right after the last kill",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Grimstone spawns the chest 5 s after the last member of Theldren's team dies",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: still no Arena Spoils 4 s after the last kill",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with no living player near Grimstone the Arena Spoils still appear about 5 s after the last kill and the worldserver keeps running",
       "actor": "p",
       "metric": "nearby_gameobject_count",
       "entry": 181074,
       "equals": 1,
-      "within_ms": 15000
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the Arena Spoils are spawned: the player's client is sent them",
+      "actor": "p",
+      "metric": "nearby_gameobject_at_client",
+      "entry": 181074,
+      "equals": 1,
+      "within_ms": 2000
     },
     {
       "action": "assert",
@@ -556,6 +586,14 @@
       "label": "the Arena Spoils are still there 10 s later",
       "actor": "p",
       "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Arena Spoils are still spawned 10 s later",
+      "actor": "p",
+      "metric": "nearby_gameobject_at_client",
       "entry": 181074,
       "equals": 1
     },

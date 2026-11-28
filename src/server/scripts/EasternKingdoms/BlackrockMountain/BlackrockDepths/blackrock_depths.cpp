@@ -409,6 +409,7 @@ struct npc_grimstone : public npc_escortAI
                         HandleGameObject(DATA_ARENA3, true);
                         HandleGameObject(DATA_ARENA4, true);
                         SetEscortPaused(false);
+                        eventTimer = 0;
                         break;
                 }
                 ++eventPhase;

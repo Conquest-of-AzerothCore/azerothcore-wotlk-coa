@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Blackrock Depths: a group member who was away can loot the Arena Spoils after the player in the arena died",
-  "contract": "The Theldren version of the Ring of Law (a Banner of Provocation in the arena) ends 5 seconds after the last member of Theldren's team dies: High Justice Grimstone spawns the Arena Spoils (181074) at the arena and gives every player in the instance the Theldren Kill Credit (16166) for The Challenge (9015). He spawned the chest through the nearest living player within 100 yards without checking that one exists, so a group that was dead or away at that moment crashed the worldserver in WorldObject::SummonGameObject. Without such a player the map now spawns the chest itself, unowned, with the same position and timer. Here one group member dies in the arena while the other is alive but out of Grimstone's reach; the other gets the quest credit, then comes back and opens the unowned chest.",
+  "contract": "The Theldren version of the Ring of Law (a Banner of Provocation in the arena) ends 5 seconds after the last member of Theldren's team dies: High Justice Grimstone spawns the Arena Spoils (181074) at the arena and gives every player in the instance the Theldren Kill Credit (16166) for The Challenge (9015). He spawned the chest through the nearest living player within 100 yards without checking that one exists, so a group that was dead or away at that moment crashed the worldserver in WorldObject::SummonGameObject. Without such a player the map now spawns the chest itself, unowned, with the same position and timer. Here one group member dies in the arena while the other is alive in the world phase but more than 100 yards away; the other gets the quest credit, then comes back and opens the unowned chest.",
   "timeout_ms": 300000,
   "location": {
     "map": 0,
@@ -79,6 +79,12 @@
       "action": "set_phase",
       "label": "Join world phase 1",
       "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "label": "q joins world phase 1 too, so only distance keeps q out of reach",
+      "actor": "q",
       "value": 1
     },
     {
@@ -562,19 +568,49 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the other group member is alive, away from the arena and out of Grimstone's phase",
+      "label": "CONTROL: the other group member is alive in the world phase, more than 100 yards from the arena",
       "actor": "q",
       "metric": "alive",
       "equals": 1
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: with no living player near Grimstone the Arena Spoils still appear and the worldserver keeps running",
+      "label": "CONTROL: no Arena Spoils right after the last kill",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Grimstone spawns the chest 5 s after the last member of Theldren's team dies",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: still no Arena Spoils 4 s after the last kill",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 181074,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with no living player near Grimstone the Arena Spoils still appear about 5 s after the last kill and the worldserver keeps running",
       "actor": "p",
       "metric": "nearby_gameobject_count",
       "entry": 181074,
       "equals": 1,
-      "within_ms": 15000
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the Arena Spoils are spawned: the player's client is sent them",
+      "actor": "p",
+      "metric": "nearby_gameobject_at_client",
+      "entry": 181074,
+      "equals": 1,
+      "within_ms": 2000
     },
     {
       "action": "assert",
@@ -609,13 +645,16 @@
       "equals": 1
     },
     {
-      "action": "set_phase",
-      "label": "q comes back into the world phase",
-      "actor": "q",
-      "value": 1
+      "action": "assert",
+      "label": "the Arena Spoils are still spawned 10 s later",
+      "actor": "p",
+      "metric": "nearby_gameobject_at_client",
+      "entry": 181074,
+      "equals": 1
     },
     {
       "action": "teleport",
+      "label": "q comes back to the arena",
       "actor": "q",
       "map": 230,
       "x": 596.48,
