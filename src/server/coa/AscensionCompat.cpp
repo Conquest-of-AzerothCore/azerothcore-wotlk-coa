@@ -10796,6 +10796,7 @@ public:
                 case SPELL_PERSONAL_BANK:
                 case SPELL_CELESTIAL_PERSONAL_BANK:
                 case SPELL_REALM_BANK:
+                case 524835:
                     spellInfo->Effects[EFFECT_0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
                     spellInfo->Effects[EFFECT_0].TargetB = SpellImplicitTargetInfo(0);
                     spellInfo->AttributesCu |= SPELL_ATTR0_CU_NO_PVP_FLAG;
