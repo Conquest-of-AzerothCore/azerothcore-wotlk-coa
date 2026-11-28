@@ -7,6 +7,7 @@ from bonus import POINT_BAND, bonus_band
 import control_excluded
 import hit_ratio_amounts
 import hit_ratio_avoided
+import hit_ratio_mean_ratio
 import hit_ratio_versus
 import hit_ratio_void
 from hits import (ARMOR_LABEL, DAMAGE_TAKEN, DRAIN_MS, HEAL_KINDS, MAIN_HAND, MAX_ACCELERATED_SCENARIO_MS,
@@ -6992,6 +6993,7 @@ class HitRatioSpec:
     warmup_power: int | None = None
     avoided_grant: hit_ratio_avoided.AvoidedGrant | None = None
     treatment_amounts: tuple[tuple[int, int, int], ...] = ()
+    mean_ratio: dict | None = None
 
 
 ENGINE_AMOUNT_EPSILON = 1e-6
@@ -7312,6 +7314,10 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_versus.NAME} judges main-hand swings, without an '
                          f'expected_token, rate, stated parts or target_entry')
     hit_ratio_avoided.check(spec)
+    if spec.mean_ratio is not None and (spec.swing_hand is not None or spec.rate or spec.versus is not None
+                                        or spec.expected_token or spec.stated is not None):
+        raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_mean_ratio.NAME} compares plain per-hit means: no swings, '
+                         f'rate, versus, expected_token or stated parts')
     if spec.treatment_amounts and (spec.swing_hand is not None or spec.rate):
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_amounts.NAME} reads the caster\'s aura amounts before '
                          f'each treatment observed cast, with no swings or rate')
@@ -7544,7 +7550,19 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
     expectation = Expectation(hit_ratio_label(spec.spell, spec.label_suffix), BEHAVIOUR_HIT_RATIO, spec.spell,
                               spec.observe_spell, None, str(spec.expected), prose_rule(entry.quote, spec.spell),
                               model)
-    return scenario, [expectation]
+    if spec.mean_ratio is None:
+        return scenario, [expectation]
+    option = spec.mean_ratio
+    partner = next((item for item in class_file.get('behaviours', []) if item.get('kind') == 'hit_ratio'
+                    and hit_ratio_entry_label(item) == option['of']), None)
+    hit_ratio_mean_ratio.check_partner(spec.spell, expectation.label, option, partner, spec.metric, spec.critical,
+                                       spec.observe_spell)
+    scenario['contract'] += hit_ratio_mean_ratio.contract(option)
+    ratio = Expectation(hit_ratio_mean_ratio.label(expectation.label), BEHAVIOUR_HIT_RATIO, spec.spell,
+                        spec.observe_spell, None, str(option['expected']), prose_rule(entry.quote, spec.spell),
+                        hit_ratio_mean_ratio.model(option, hit_ratio_reads(spec, option['arm']), spec.parts,
+                                                   model['minimum_hits'], spec.metric))
+    return scenario, [expectation, ratio]
 
 
 def hit_ratio_streamed(class_file: dict, entry: dict) -> tuple[dict, list[Expectation]]:
@@ -7622,7 +7640,8 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                               for spell, stacks, owned in entry.get('owned_auras', ())),
                         hit_ratio_band_points(entry), hit_ratio_void.parse(entry.get(hit_ratio_void.NAME)),
                         entry.get('warmup_power'), hit_ratio_avoided.parse(entry.get(hit_ratio_avoided.NAME)),
-                        hit_ratio_amounts.parse(entry.get(hit_ratio_amounts.NAME)))
+                        hit_ratio_amounts.parse(entry.get(hit_ratio_amounts.NAME)),
+                        hit_ratio_mean_ratio.parse(entry.get(hit_ratio_mean_ratio.NAME)))
 
 
 def hit_ratio_band_points(entry: dict) -> float | None:

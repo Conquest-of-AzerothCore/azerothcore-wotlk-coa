@@ -1250,6 +1250,16 @@ and when they hold the explanation counts the reads. It proves that the cause wa
 warmup or summon shorter than the arm cannot (mentor M-r17-1). Refused with swings or a rate. Guidance 532261: one
 Dragonhawk counted, effect 0 = 1, before every treatment Quick Shot.
 
+`mean_ratio: {"of": LABEL, "arm": "control"|"treatment", "expected": ratio, "band_points"?: n}` (ADR 1359,
+provisional; `hit_ratio_mean_ratio.py`) adds a second expectation, `<label> mean_ratio`, that compares this entry's
+per-hit mean on one arm with the same arm of another `hit_ratio` entry of the class file (another scenario, typically
+another `weapon_set`), each pooled over its parts: the ratio of the two means against `expected`, with the hit_ratio
+band (the larger of 5% of the ratio and 2 points, or `band_points`) and the Welch interval of two independent samples.
+The partner must exist, differ from the entry and count the same metric, critical filter and observed spell; a
+partner or own part that did not run, another metric or a missing read is `unmeasured`. Refused with swings, a rate,
+versus, `expected_token` or stated parts. Flank 582530 Daggers set against Polearm set (Ranger claim 376): the
+dagger doubling shows in the absolute means, which a within-entry ratio cancels.
+
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and
 `lead_ms` whole numbers of `swing_ms`. The strikers of `proc_avoided` swing at the caster in both arms with the caster's dodge at 100%

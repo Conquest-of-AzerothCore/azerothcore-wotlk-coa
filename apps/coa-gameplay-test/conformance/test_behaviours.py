@@ -13706,6 +13706,7 @@ from test_required_aura_kept_stacks import (HitRatioKeepsArmStacksTests,  # noqa
 from test_weapon_flat_order import PercentThenNormalizedFlatTests  # noqa: E402,F401
 from test_hit_ratio_pooled_pilot import (PooledPilotSizeTests, TreatmentAmountJudgeTests,  # noqa: E402,F401
                                          TreatmentAmountReadTests)
+from test_hit_ratio_mean_ratio import MeanRatioGenerationTests, MeanRatioJudgeTests  # noqa: E402,F401
 
 
 UNBROKEN = 707407
