@@ -2063,9 +2063,15 @@
     "spell": 572372,
     "clause": "dealing $572419s1% Ranged Weapon damage as Nature damage, doubled against Poisoned targets.",
     "labels": [
-      "572372 effect_value 572419e0 #1"
+      "572372 effect_value 572419e0 #1",
+      "572372 behaviour_hit_ratio poisoned_double"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n145/prove-02",
+    "claim_index": 145,
+    "note": "poisoned_double ok in both runs of fix/n145/prove-02 (server fbb9f6b813, Ranger ADR 0034): ratio 2.0008 / 1.9951 against 2.0 (bonus +100.1% / +99.51%, 99% intervals +98.16..+102.0 / +97.61..+101.4, band +-5 points, 996 trials per arm in 6 pooled parts); positive control 92115 armor_poison_arm ok in the same pair, +14.66% / +14.52% against +14.33% (band 1.29), so the arm-level poison fixture leaves the dummy Poisoned. effect_value 572419e0 #1 ($572419s1 = 100) is a value readback judged ok in baseline c0b (run 20261127-161254); prove does not generate value scenarios, so prove-02's own fragment lists only claim 144. Before the fix (s6b prove-01): +0.81% / -1.09%."
   },
   {
     "spell": 573042,
