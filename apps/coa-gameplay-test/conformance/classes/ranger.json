@@ -231,7 +231,42 @@
       "tooltip_words": "Wild Strike"
     }
   ],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 560341,
+      "name": "Rapid Strikes",
+      "tooltip": "Melee and ranged auto attacks now have a $h% chance to strike an additional time for $s1% of the damage dealt.\r\n\r\nCan only occur once per sec.",
+      "chance_token": "$h",
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "trigger_text": "Melee and ranged auto attacks (the melee half: Polearm set, one 3800 ms swing at a time)",
+      "event_metric": "spell_damage_count",
+      "proc_spell": 560342,
+      "proc_spell_source": "EffectTriggerSpell[0] of 560341 (Rapid Strike 560342, SCHOOL_DAMAGE Physical)",
+      "events_per_proc": 1,
+      "handler": "aura_ascension_ranger_rapid_strikes (spell_script_names row, rev_20261127_06_ranger_rapid_strikes.sql:3-5): CheckProc keeps a melee or ranged auto attack of the owner that dealt damage (AscensionRangerTalents.cpp:454-461); the engine rolls the DBC ProcChance 25 (spell_proc Chance 0) and Strike casts Rapid Strike 560342 on the target for $s1 percent of the damage dealt (AscensionRangerTalents.cpp:463-472). The spell_proc Cooldown 1000 (rev_20261127_06_ranger_rapid_strikes.sql:7-11) is not modelled by this entry: the Polearm set swings every 3800 ms, so every swing lies outside the 1000 ms window and is eligible. Trials are the main-hand hits that deal damage, events the damage events of Rapid Strike on the dummy.",
+      "dbc": {
+        "560341": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560341": {
+          "ProcFlags": 68,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 1000,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "band": true
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
@@ -13912,6 +13947,150 @@
       "trials": 100,
       "parts": 6,
       "expected_source": "Positive control of arrow_beatdown with the modifier's own spell: Hunting Shot 547205 carries SpellFamilyFlags (0x1000, 0x10000, 0) and Beatdown's buff 801437 names word1 0x10000 (EffectSpellClassMask (0, 0x8018101, 0x20000)), SPELLMOD_IGNORE_ARMOR -100% (Unit.cpp:2446). Same fixture as arrow_beatdown: Lesser Armor 673 at 5000 on the dummy in both arms (armor 5528, K = 5500), Beatdown 801437 set before every trial of the treatment arm only (harness set_aura, a precondition), non-critical hits of Hunting Shot at the dummy 10 yd away with Focus set to 100 before each cast (cost 40). Expected mean ratio (5528 + 5500) / 5500 = 2.0051. The flat part, the weapon roll and the class aura 887009 cancel in the ratio. Reference search 2026-11-28: nothing found beyond the tooltip, the DBC and the mentor decision M-r17-2."
+    },
+    {
+      "spell": 705047,
+      "kind": "flat_chance_rate",
+      "variant": "chance_polearm",
+      "label_suffix": "chance_polearm",
+      "name": "Beatdown (20% chance with a polearm, Polearm set)",
+      "quote": "Chance increased by 15% while wielding a polearm.",
+      "chance_pct": 20,
+      "weapon_set": "Polearm",
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 15,
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 801437
+      },
+      "cycles": 450,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Auto Shot 75 is a single-target ranged shot at the stream's own dummy; the proc spells are casts on the caster itself (Beatdown 801437, Rapid Strike 560342 on the shot's target) and no chain, radius or owned creature is involved."
+      },
+      "observe_source": "Beatdown 705047 ProcChance 5; Effect[2] aura 23 PERIODIC_TRIGGER_SPELL every 10000 ms casts 706586 (EquippedItemClass 2, SubClassMask 64 polearm, DurationIndex 38 = 11000 ms) whose Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS +15 on 705047's family mask (8192) lifts 5% to 20% while a polearm is wielded. Polearm set (15811 plus bow 3027): each Auto Shot 75 hit is a trial, the event the cast of 801437. The first 10000 ms after each learn roll at 5% (about 4 of 1800 trials per part and stream), under the 2 point band. Control: talent unlearned for four cycles per stream and part."
+    },
+    {
+      "spell": 560341,
+      "kind": "flat_chance_rate",
+      "variant": "chance_ranged",
+      "label_suffix": "chance_ranged",
+      "name": "Rapid Strikes (25% chance on Auto Shot hits, Daggers set)",
+      "quote": "Melee and ranged auto attacks now have a $h% chance to strike an additional time",
+      "chance_pct": 25,
+      "weapon_set": "Daggers",
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 15,
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 560342
+      },
+      "cycles": 560,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Auto Shot 75 is a single-target ranged shot at the stream's own dummy; the proc spells are casts on the caster itself (Beatdown 801437, Rapid Strike 560342 on the shot's target) and no chain, radius or owned creature is involved."
+      },
+      "observe_source": "Rapid Strikes 560341 ProcChance 25 (spell_proc row rev_20261127_06: ProcFlags 68, SpellPhaseMask 2, Chance 0, Cooldown 1000; aura_ascension_ranger_rapid_strikes, AscensionRangerTalents.cpp:437-480). Auto Shot 75 hits are the trials (2400 ms apart, over the 1000 ms cooldown, so every shot is eligible); the event is the cast of Rapid Strike 560342. Control: talent unlearned for four cycles per stream and part, no 560342 cast may appear."
+    },
+    {
+      "spell": 705047,
+      "kind": "flat_chance_rate",
+      "variant": "chance_base",
+      "label_suffix": "chance_base",
+      "name": "Beatdown (5% base chance, the polearm chance aura 706586 removed before every shot)",
+      "quote": "Auto attacks now have a $h% chance to reveal a fault in the enemy's defenses",
+      "chance_pct": 5,
+      "weapon_set": "Daggers",
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 15,
+      "cast_wait_ms": 600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 801437
+      },
+      "cycles": 560,
+      "unlearned_cycles": 5,
+      "trials_per_cycle": 0.25,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Auto Shot 75 is a single-target ranged shot at the stream's own dummy; the proc spells are casts on the caster itself (Beatdown 801437, Rapid Strike 560342 on the shot's target) and no chain, radius or owned creature is involved."
+      },
+      "observe_source": "Beatdown 705047 ProcChance 5 (spell_proc row rev_20260921_40: ProcFlags 68). Auto Shot 75 hits at the dummy are the trials (2400 ms apart, one shot per four 600 ms cycles), the event is the cast of Beatdown 801437 on the caster. Aura 706586 (+15 on the proc chance while a polearm is wielded) is removed before every cycle; the periodic cast of 705047 puts it back every 10000 ms, so about 3% of the shots roll at 20% (expected overall 5.45%, inside the 3-7% band). Control: talent unlearned for five cycles per stream and part.",
+      "attempt_auras": [
+        {
+          "spell": 706586,
+          "stacks": 0,
+          "source": "Beatdown 706586 (the +15 chance modifier the periodic Effect[2] of 705047 casts every 10000 ms, DurationIndex 38 = 11000 ms) removed from the caster before every Auto Shot cast: the Daggers set alone does not keep it away (diagnostic daggers run prove-01: 0.2020), so the base chance is read in the windows between a removal and the next 10000 ms tick; the aura is present on about 3% of the shots (600 ms between removals, 10000 ms between ticks), so the expected rate is about 5.5%"
+        }
+      ]
+    },
+    {
+      "spell": 705044,
+      "name": "Dirty Fighter (Flank mean damage per hit with +50 critical strike chance)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "flank_crit_mean",
+      "label_suffix": "flank_crit_mean",
+      "quote": "Increases the chance for Flank to critically strike by $s1%",
+      "expected": 1.4793,
+      "observe_spell": 582530,
+      "learn": [
+        582530
+      ],
+      "cast_power": 100,
+      "dummy_distance": 3,
+      "control": {
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705044
+        ],
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "trials": 160,
+      "parts": 110,
+      "expected_source": "Flank 582530 is a melee Physical hit; a critical hit deals double damage (stock crit multiplier; the class file states no other). The natural critical chance of the reference Ranger against the dummy reads 4.32% (spell_taken_crit_chance, prove-04 flank_crit_chance), so the mean hit is 1 + 0.0432 = 1.0432 times a plain hit in the control arm and 1 + 0.0432 + 0.50 = 1.5432 times with Dirty Fighter 705044 (Effect[0] +50 critical strike chance on Flank, SPELLMOD_CRITICAL_CHANCE): ratio 1.5432 / 1.0432 = 1.4793 (+47.9%). The weapon roll, armor and the class aura 887009 cancel alike in the ratio. A chance of +45 gives 1.4472 (+44.7%) and +55 gives 1.5139 (+51.4%): the band of the bonus is max(5%, 2 points) = 2.4 points. The 2.0 crit multiplier is an assumption of this entry, not measured by it. Elude 801345 (the form fixture Flank needs, Stances 536870912) is set before every cast of both arms."
     }
   ],
   "player_observations": [],
@@ -14187,7 +14366,8 @@
     "800093": "Polearm",
     "803113": "Polearm",
     "803855": "Polearm",
-    "807023": "Polearm"
+    "807023": "Polearm",
+    "560341": "Polearm"
   },
   "honour_min_range": true
 }
