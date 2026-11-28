@@ -321,7 +321,28 @@
       "internal_cooldown_ms": 2000
     }
   ],
-  "triggers": [],
+  "triggers": [
+    {
+      "aura": 704311,
+      "name": "Quick-Witted",
+      "tooltip": "Avoiding an attack now causes you to quickly stab an enemy with one of the arrows from your quiver, dealing ${$704314m2+$704314ppl2+$AP*1} Physical damage and reducing their attack speed by $704314s1% for $704314d.",
+      "trigger": {
+        "action": "avoided",
+        "striker_entry": 36,
+        "swing_ms": 2000
+      },
+      "trigger_text": "Avoiding an attack",
+      "trial_metric": "melee_attacks_taken",
+      "trial_attempts_factor": 2.5,
+      "observe_spell": 704314,
+      "observe_source": "EffectTriggerSpell[0] of 704311",
+      "observe_note": "spell_proc row of 704311 (rev_20260921_40_ranger_dead_procs.sql:1325 region, #2266): ProcFlags 40 (PROC_FLAG_TAKEN_MELEE_AUTO_ATTACK | PROC_FLAG_TAKEN_SPELL_MELEE_DMG_CLASS), HitMask 48 (PROC_HIT_DODGE 16 | PROC_HIT_PARRY 32), Chance 0 so the DBC ProcChance 100, Cooldown 0; 704311 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL casts Quick-Witted 704314 at the attacker (AuraEffect::HandleProcTriggerSpellAuraProc picks the actor on a taken proc). An aggressive striker (creature 36) swings at the caster, who wears Evasion 26669 (+50% dodge) refreshed before every 2000 ms attempt as a precondition fixture (trigger action avoided, ADR 0709); every dodged (victim_state 2) or parried (victim_state 3) swing is a trial, and the caster's spell_cast_count of 704314 (the harness server-side cast counter, triggered casts included) must match it. 704314 has no SpellVisual, so it sends no SMSG_SPELL_GO; the counter is the server hook, not the packet. The attempt interval only paces the reads; the trials are counted, not assumed.",
+      "observe_metric": "spell_cast_count",
+      "per_trigger": 1,
+      "per_trigger_text": "quickly stab an enemy",
+      "trial_attempts_reason": "An attempt is one striker swing interval; only the dodged or parried swings are trials (Evasion gives +50% dodge, the rest hit or miss), so 2.5 times the swings are scheduled to reach the trigger trials (Witch Hunter Dark Intuition 806195 shape)."
+    }
+  ],
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
@@ -18356,6 +18377,251 @@
       "cast_power": 100,
       "void_on_cast_failure": true,
       "observe_source": "Elven Enchantments 705054 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 560698 (StackAmount 10, DurationIndex 1 = 10000 ms); its spell_proc row (rev_20260921_40_ranger_dead_procs.sql: family 27, mask word 1 525312 includes Poison Quiver 500104's 1024, ProcFlags 262400 includes PROC_FLAG_DONE_PERIODIC). Poison Quiver 800260 is cast on the caster before every Quick Shot in both phases; one real Quick Shot (instant) at the dummy 10 yd away applies Poison Quiver 500104 (Effect[0] aura 3 every 3000 ms, no SPELL_ATTR5_EXTRA_INITIAL_PERIOD, DurationIndex 8 = 15000 ms): its first Nature tick lands about 3000 ms after the shot and the second about 6000 ms. Stacks of 560698 read 4500 ms after the cast: 0 before the learn (the control), 1 after (one tick). The lot-a2f read at 500 ms came before the first tick. expire_ms 22500: the before-phase poison (applied at the first cast, 15000 ms) ticks after the learn at about 6000, 9000, 12000 and 15000 ms and each tick grants a stack (prove-01 read 5 = 4 + 1 with expire_ms 12000); 560698 lasts 10000 ms from its last refresh, so by 4500 + 22500 = 27000 ms the old poison and its stacks are gone and only the new poison's first tick counts."
+    },
+    {
+      "spell": 807626,
+      "name": "Assassin (Knockout incapacitate 4 s to 5 s)",
+      "kind": "metric_delta",
+      "variant": "knockout_duration",
+      "label_suffix": "knockout_duration",
+      "quote": "Increases the duration of Knockout and Crippling Shot by $/1000;s1 sec.",
+      "trigger_spell": 801435,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "target_entry": 6,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 706762,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4650,
+      "expiry_wait_ms": 750,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4500,
+          4950
+        ],
+        "expired": [
+          5050,
+          5500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807626 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 SPELLMOD_DURATION, BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec), EffectSpellClassMask word 0 = 32 and word 1 = 524288 (Spell.dbc 4e4ed9ba). The Knockout stun is 706762 (rank Incap: Effect[0] aura 12 SPELL_AURA_MOD_STUN, Mechanic 14, DurationIndex 35 = 4000 ms, SpellFamilyFlags[0] 32), which Knockout 801435's dummy cast on the target (spell_ascension_ranger_knockout, AscensionRangerTalents.cpp:277-281); 706763 (rank Cleanser, DurationIndex 327 = 500 ms, dispel and immunity on the caster) is not the stun. With 807626 learned at the start (gate_timing start, a real learn), the treatment phase casts Knockout at the Kobold Vermin 6 dummy (Humanoid, as the 801435 damage_breaks entry), reading 706762 of the caster on it 4650 ms after the cast: 1 (the 4000 ms base would be over), and 0 again 750 ms later (5000 ms). Game-time windows: after [4500, 4950] ms (above 90% of 5000 and 10% above 4000) and expired [5050, 5500] ms (below 110% of 5000). No damage reaches the dummy (706762 breaks on damage). The before phase casts nothing (0).",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 807626,
+      "name": "Assassin (Crippling Shot 5 s to 6 s)",
+      "kind": "metric_delta",
+      "variant": "crippling_duration",
+      "label_suffix": "crippling_duration",
+      "quote": "Increases the duration of Knockout and Crippling Shot by $/1000;s1 sec.",
+      "trigger_spell": 804725,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 804725,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 5650,
+      "expiry_wait_ms": 750,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          5500,
+          5950
+        ],
+        "expired": [
+          6050,
+          6600
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807626 Effect[0] SPELLMOD_DURATION +1000 ms, EffectSpellClassMask word 1 = 524288, the SpellFamilyFlags[1] of Crippling Shot 804725 (Effect[2] aura 11 SPELL_AURA_MOD_DECREASE_SPEED -50%, Mechanic 11, DurationIndex 28 = 5000 ms, RangeIndex 4, Spell.dbc 4e4ed9ba). With 807626 learned at the start (gate_timing start, a real learn), the treatment phase casts Crippling Shot at the dummy 10 yd away, reading 804725 of the caster on it 5650 ms after the cast: 1 (the 5000 ms base would be over), and 0 again 750 ms later (6000 ms). Game-time windows: after [5500, 5950] ms (10% above 5000 and above 90% of 6000) and expired [6050, 6600] ms (below 110% of 6000). The before phase casts nothing (0).",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 705044,
+      "name": "Dirty Fighter (root effects resisted 25% more often)",
+      "kind": "debuff_resist_rate",
+      "variant": "root_resist",
+      "label_suffix": "root_resist",
+      "quote": "and increases your chance to resist root effects by $s2%.",
+      "mode": "added",
+      "strike_spell": 993738,
+      "base_chance_pct": 3.99,
+      "added_chance_pct": 25,
+      "parts": 16,
+      "observe_source": "705044 Effect[1] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 7 (MECHANIC_ROOT), BasePoints 24 + DieSides 1 = 25 ($s2); Spell.dbc 4e4ed9ba. Unit::MagicSpellHitResult (Unit.cpp:3951-4090): a level 60 striker (creature 36, no spell hit bonus) against the level 60 caster has modHitChance 96 (levelDiff 0), tmp = 10000 - 9600 = 400 and rand = irand(1, 10000): a miss when rand < 400, so p = 399/10000 = 0.0399; then tmp += GetMechanicResistChance * 100 (the largest SPELL_AURA_MOD_MECHANIC_RESISTANCE over the spell's effect mechanics, Unit.cpp:3726-3743) and a resist when rand < tmp, so with 705044 the stock miss and the root resist share one roll: 2899/10000 = 0.0399 + 0.25. The strike is Grasping Void 993738 (SpellFamilyName 1, DmgClass 1 magic, SchoolMask 32, Mechanic 7 root, Dispel 0, Effect[0] aura 3 periodic damage every 2000 ms and Effect[1] aura 26 root, instant): SpellFamilyName 1 has no diminishing returns group (GetDiminishingReturnsGroupForSpell, case SPELLFAMILY_UNK1 returns DIMINISHING_NONE), while every other root (mechanic fallback DIMINISHING_ROOT or CONTROLLED_ROOT, DRTYPE_PLAYER) makes a player immune after three landings in 15 s (tool16 prove-03 with Frostbite 12494: 93% not applied in both arms). The caster has no debuff resistance and no shadow resistance (Human, no armor resistances), so the binary-spell resist term adds nothing; the first periodic tick comes 2000 ms after the strike, after the 300 ms read (Felsworn 804613 precedent: a same-level shadow curse read 3.7% of 4000 against p = 0.04). The control arm runs before 705044 is learned (a real learn); the treatment after it."
+    },
+    {
+      "spell": 520783,
+      "name": "Falcon Diving (one War Falcon per 4 s of kills)",
+      "kind": "internal_cooldown_gate",
+      "quote": "Can only occur once every 4 sec.",
+      "trigger_actor": "kill",
+      "observe_spell": 807119,
+      "internal_cooldown_ms": 4000,
+      "closed_gap_ms": 3850,
+      "reopen_margin_ms": 50,
+      "source": "spell_proc row of Falcon Diving 520783 (rev_20260921_40_ranger_dead_procs.sql:1325): ProcFlags 2 PROC_FLAG_KILL, AttributesMask 1 PROC_ATTR_REQ_EXP_OR_HONOR, Cooldown 4000 (Aura::PrepareProcToTrigger feeds procEntry->Cooldown to AddProcCooldown, an internal cooldown on the aura); 520783 Effect[0] aura 42 casts Falcon Diving 807119 (SPELL_EFFECT_SUMMON of War Falcon 50393), counted by the harness server-side cast counter (spell_cast_count, triggered casts included). Three killing blows of the caster (harness attack_nearby with kill: Unit::DealDamage then Unit::Kill hands the killer PROC_FLAG_KILL, Unit.cpp:15738) on three dummies (creature 36, level 60, the creature the falcon_kill entry already proved yields experience), 3850 ms then 200 ms apart (each gap also holds the read and kill steps, a few ms to one 25 ms step each): the first fires once, the second (inside the 4000 ms gate) is refused, the third (past it) fires once; the game time read after each kill places the refused kill at least 3800 ms and the answered one at most 4200 ms after the first (G-19 band of 4000 ms), so the gate lies in a bracket inside the band and a gate 10% off (3600 or 4400 ms) alerts. 807119's own RecoveryTime 60000 does not gate the proc (triggered cast, TRIGGERED_IGNORE_SPELL_AND_CATEGORY_CD)."
+    },
+    {
+      "spell": 524867,
+      "name": "Hunting with Precision (each ricochet +25% damage)",
+      "kind": "bounce_amounts",
+      "variant": "ricochet_damage",
+      "label_suffix": "ricochet_damage",
+      "quote": "Your Hunting Shot now deals $s1% increased damage for each subsequent target it ricochets to.",
+      "cast_spell": 547205,
+      "hit_spell": 547205,
+      "distances": [
+        10,
+        14,
+        18
+      ],
+      "cast_wait_ms": 3500,
+      "cast_power": 100,
+      "caster_auras": [
+        10031
+      ],
+      "modifier": "damage_multiplier",
+      "casts": 8,
+      "observe_source": "524867 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 20 SPELLMOD_DAMAGE_MULTIPLIER, BasePoints 24 + DieSides 1 = +25% ($s1), EffectSpellClassMask word 0 = 4096, the SpellFamilyFlags[0] of Hunting Shot 547205 (Effect[0] NORMALIZED_WEAPON_DMG, EffectChainTarget 3, EffectDamageMultiplier 1.0; Spell.dbc 4e4ed9ba). SpellEffectInfo::CalcDamageMultiplier applies the modifier to the jump multiplier (1.0 to 1.25) and Spell.cpp:8686-8687 multiplies each further target's damage by the running product: the second enemy takes 1.25 and the third 1.5625 of the primary's hit (a reading of 1 + 0.25 per jump, 1.5 for the third, also lies inside the 5% band of 1.5625). Without the talent every target takes the primary's hit (1.0, 1.0). Dummies at 10, 14 and 18 yd (4 yd apart, inside the 7.5 yd ranged jump radius, Spell::SearchChainTargets) and one at 34 yd; 8 Hunting Shots per arm; QA Test +1000 Melee and Ranged AP 10031 on the caster (a precondition fixture: the normalized ranged attack power term, about 248, dwarfs the bow die 20.8 to 39.7, so a per-hit mean of 8 hits carries about 0.6% noise). Non-critical hits only; armor, the class aura 887009 and Advantage stacks scale every target of a cast alike and cancel in the ratios."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (the caster teleports behind the enemy)",
+      "kind": "metric_delta",
+      "variant": "teleport",
+      "label_suffix": "teleport",
+      "quote": "Teleport to an enemy, summon a decoy beneath them, and mark them for $d.",
+      "trigger_spell": 557325,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "metric": "nearest_creature_distance",
+      "fields": {
+        "entry": 36
+      },
+      "before_expected": 10,
+      "expected": 2,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Outmaneuver 557325 Effect[0] 104 SPELL_EFFECT_TELEPORT_UNITS, TargetA TARGET_UNIT_CASTER, TargetB TARGET_DEST_TARGET_BACK, EffectRadiusIndex 7 (2 yd, SpellRadius.dbc); spell_ascension_outmaneuver::Begin (AscensionRangerOutmaneuver.cpp) NearTeleportTo the explicit destination after the decoy and the window are in place. nearest_creature_distance reads the caster's 2D distance to the nearest living creature 36 (the dummy): 10 yd before the cast (cast_in_before false, the control), about 2 yd after it (behind the target), tolerance 1 yd."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (a decoy is summoned)",
+      "kind": "metric_delta",
+      "variant": "decoy",
+      "label_suffix": "decoy",
+      "quote": "Teleport to an enemy, summon a decoy beneath them, and mark them for $d.",
+      "trigger_spell": 557325,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50171
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_ascension_outmaneuver::Begin summons the decoy NPC 50171 at the target's position (SummonCreature, TEMPSUMMON_MANUAL_DESPAWN) and npc_ascension_outmaneuver_decoy::IsSummonedBy sets the caster as its owner (AscensionRangerOutmaneuver.cpp; 557326 Effect[0] SUMMON MiscValue 50171 is the DBC record of the same decoy). Owned 50171 count: 0 before the cast (cast_in_before false), 1 500 ms after it."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (the mark lasts 8 s)",
+      "kind": "metric_delta",
+      "variant": "mark_lasts",
+      "label_suffix": "mark_lasts",
+      "quote": "Teleport to an enemy, summon a decoy beneath them, and mark them for $d.",
+      "trigger_spell": 557325,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 557325,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 7450,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7200,
+          7950
+        ],
+        "expired": [
+          8050,
+          8800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Outmaneuver 557325 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER on the target (the mark), DurationIndex 31 = 8000 ms ($d, SpellDuration.dbc); the decoy window 557326 (also 8000 ms) removes the mark when it ends (aura_ascension_decoy_window::Clear). The caster casts Outmaneuver at the dummy 10 yd away; 557325 of the caster on the dummy is read at game time [7200, 7950] ms after the cast (present) and [8050, 8800] ms (gone): the end lies inside 10% of 8000 ms. The before phase casts nothing (0)."
+    },
+    {
+      "spell": 704311,
+      "name": "Quick-Witted (704314 reduces enemy attack speed by 20%)",
+      "kind": "metric_delta",
+      "variant": "attack_speed",
+      "label_suffix": "attack_speed",
+      "quote": "and reducing their attack speed by $704314s1% for $704314d.",
+      "trigger_spell": 704314,
+      "cast_in_before": false,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2400,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Quick-Witted 704314 (the spell the 704311 proc casts at the attacker; its proc rate is the 704311 trigger_count entry) Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints -21 + DieSides 1 = -20% ($704314s1), DurationIndex 31 = 8000 ms ($704314d); Spell.dbc 4e4ed9ba. Unit::ApplyAttackTimePercentMod multiplies the attack time by 1.20 for -20% (Cultist 805110 attack_speed precedent, same dummy entry, 2000 ms main hand). 704314 is cast at the dummy 10 yd away (RangeIndex 13 Anywhere): dummy main-hand attack_time_ms 2000 ms in the uncast control, 2400 ms 1000 ms after the cast (ratio 1.200 +- 0.005; excludes 1.00 no slow and 1.44 double slow). Reference search 2026-11-28: coa-history not consulted for this pass (tool lane); the class tuning aura 887009 touches damage only."
+    },
+    {
+      "spell": 301365,
+      "name": "To The Skies! (Bushcraft Glider cooldown 60 s to 30 s)",
+      "kind": "item_cooldown_gate",
+      "quote": "Reduces the cooldown of Bushcraft Glider by $/1000;s1 sec.",
+      "item": 835211,
+      "item_spell": 803648,
+      "cooldown_ms": 30000,
+      "user": "caster",
+      "talent": 301365,
+      "base_cooldown_ms": 60000,
+      "observe_source": "Bushcraft Glider item 835211 (acore_world item_template: spellid_1 803648, spellcharges_1 -1, spellcategory_1 5004, spellcategorycooldown_1 60000, stackable 20): Player::AddSpellAndCategoryCooldowns takes the item's 60000 ms category cooldown and applies SPELLMOD_COOLDOWN to it (Player.cpp:11874-11879; 803648 has no SPELL_ATTR6_NO_CATEGORY_COOLDOWN_MODS). To The Skies! 301365 Effect[0] is SPELLMOD_COOLDOWN (MiscValue 11) -30000 on SpellFamilyFlags word 2 bit 1073741824, the glider's family flag (803648 SpellFamilyName 27, SpellFamilyFlags[2] 1073741824); the DBC aura is ADD_PCT_MODIFIER and AscensionRangerToTheSkies.cpp turns it into ADD_FLAT_MODIFIER at load, so the cooldown becomes 60000 - 30000 = 30000 ms ($/1000;s1 = 30 sec). The caster uses the glider through the real item-use handler: without 301365, refused 30500 ms after the first use; 60500 ms after it 301365 is learned (a real learn), then accepted, refused at 29500 ms and accepted at 30500 ms. 803648 Stances form 28 with SPELL_ATTR2_ALLOW_WHILE_NOT_SHAPESHIFTED: castable while not shapeshifted."
     }
   ],
   "player_observations": [],

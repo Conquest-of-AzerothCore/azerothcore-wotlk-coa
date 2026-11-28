@@ -264,9 +264,24 @@
     "spell": 301365,
     "clause": "Reduces the cooldown of Bushcraft Glider by $/1000;s1 sec.",
     "labels": [
-      "301365 effect_value e0 #0"
+      "301365 effect_value e0 #0",
+      "301365 item_cooldown_gate 835211 control_first cast_failure",
+      "301365 item_cooldown_gate 835211 control_first spell_go_count",
+      "301365 item_cooldown_gate 835211 control_reduced cast_failure",
+      "301365 item_cooldown_gate 835211 control_reduced spell_go_count",
+      "301365 item_cooldown_gate 835211 first cast_failure",
+      "301365 item_cooldown_gate 835211 first spell_go_count",
+      "301365 item_cooldown_gate 835211 early cast_failure",
+      "301365 item_cooldown_gate 835211 early spell_go_count",
+      "301365 item_cooldown_gate 835211 ready cast_failure",
+      "301365 item_cooldown_gate 835211 ready spell_go_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tool16/prove-03",
+    "claim_index": 17,
+    "note": "item_cooldown_gate caster talent route (ADR 1368) ok/ok: control 0/1 then 67/1, with 301365 0/2, 67/2, 0/3 (entry flow/tool16/entries-to-the-skies.json)."
   },
   {
     "spell": 500071,
@@ -922,8 +937,15 @@
   {
     "spell": 520783,
     "clause": "Can only occur once every 4 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520783 behaviour_internal_cooldown_gate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tool16/prove-02",
+    "claim_index": 66,
+    "note": "internal_cooldown_gate kill route (ADR 1366) ok/ok: gate in (3862, 4074] ms both runs, band [3800, 4200] (entry flow/tool16/entries-falcon-diving-gate.json)."
   },
   {
     "spell": 520804,
@@ -1273,9 +1295,15 @@
     "spell": 524867,
     "clause": "Your Hunting Shot now deals $s1% increased damage for each subsequent target it ricochets to.",
     "labels": [
-      "524867 effect_value e0 #0"
+      "524867 effect_value e0 #0",
+      "524867 behaviour_metric_delta ricochet_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tool16/prove-06",
+    "claim_index": 90,
+    "note": "bounce_amounts modifier damage_multiplier (ADR 1370) ok/ok: treatment ratios 1.266/1.5873 and 1.2472/1.5595 vs 1.25/1.5625, control about 1.0 (entry flow/tool16/entries-hunting-precision.json)."
   },
   {
     "spell": 524870,
@@ -2525,18 +2553,30 @@
     "spell": 704311,
     "clause": "Avoiding an attack now causes you to quickly stab an enemy with one of the arrows from your quiver, dealing ${$704314m2+$704314ppl2+$AP*1} Physical damage",
     "labels": [
-      "704311 effect_value 704314e1 #0"
+      "704311 effect_value 704314e1 #0",
+      "704311 trigger_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tool16/prove-01",
+    "claim_index": 182,
+    "note": "trigger_count ok/ok: 198/198 and 204/204 avoided swings cast 704314, 0 in baseline (entry flow/tool16/entries-quick-witted.json)."
   },
   {
     "spell": 704311,
     "clause": "and reducing their attack speed by $704314s1% for $704314d.",
     "labels": [
       "704311 effect_value 704314e0 #1",
-      "704311 spell_duration 704314 #2"
+      "704311 spell_duration 704314 #2",
+      "704311 behaviour_metric_delta attack_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tool16/prove-01",
+    "claim_index": 183,
+    "note": "attack_speed ok/ok: dummy main-hand attack time 2000 to 2400 ms after a 704314 cast (ratio 1.2)."
   },
   {
     "spell": 704312,
@@ -2775,9 +2815,15 @@
     "spell": 705044,
     "clause": "and increases your chance to resist root effects by $s2%.",
     "labels": [
-      "705044 effect_value e1 #1"
+      "705044 effect_value e1 #1",
+      "705044 behaviour_metric_delta root_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tool16/prove-04",
+    "claim_index": 201,
+    "note": "debuff_resist_rate added mode (ADR 1367) ok/ok: Grasping Void 993738, control 0.0418/0.0352 vs 0.0399, treatment 0.2903/0.2916 vs 0.2899 (entry flow/tool16/entries-dirty-fighter-root.json)."
   },
   {
     "spell": 705047,
@@ -5702,9 +5748,16 @@
     "spell": 807626,
     "clause": "Increases the duration of Knockout and Crippling Shot by $/1000;s1 sec.",
     "labels": [
-      "807626 effect_value e0 #0"
+      "807626 effect_value e0 #0",
+      "807626 behaviour_metric_delta knockout_duration",
+      "807626 behaviour_metric_delta crippling_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "tool16/prove-05",
+    "claim_index": 413,
+    "note": "incorrect test before: 706763 is the Knockout Cleanser (500 ms); the stun is 706762. knockout_duration and crippling_duration ok/ok (706762 present 4659 ms, gone 5418 ms; 804725 present 5659, gone 6418) (entry flow/tool16/entries-assassin-durations.json)."
   },
   {
     "spell": 807668,
