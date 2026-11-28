@@ -417,6 +417,50 @@ CoA.Battleground.WideBrackets.Ranges = "10-29,30-49,50-59"
 
 CoA.Battleground.WideBrackets.MaxLiftLevels = 0
 
+#    CoA.Battleground.WideBrackets.GearCatchUp.Enable
+#        Description: Compensate missing gear Health and Armor for lifted players below the bracket
+#                     top up to a green-gear reference budget scaled by the level gap. Read at startup
+#                     only.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+CoA.Battleground.WideBrackets.GearCatchUp.Enable = 1
+
+#    CoA.Battleground.WideBrackets.GearCatchUp.Scale
+#        Description: Multiplier applied to the reference gear Health and Armor budgets used for
+#                     wide-bracket defensive equipment catch-up. Read at startup only.
+#        Default:     1.0
+
+CoA.Battleground.WideBrackets.GearCatchUp.Scale = 1.0
+
+###################################################################################################
+# BATTLEGROUND CLASS TUNING
+#
+#    CoA.Battleground.Templar.DamageScale
+#        Description: Multiplier applied to Templar player and summon damage against players and
+#                     their pets inside battlegrounds (non-arena); excludes potions, and derived
+#                     damage copies (Retribution 525028, Deliverance 801456) inherit the scaled
+#                     source hit without scaling twice. Applies on startup and .reload config.
+#        Default:     0.80
+
+CoA.Battleground.Templar.DamageScale = 0.80
+
+#    CoA.Battleground.Templar.HealingScale
+#        Description: Multiplier applied to Templar healing (direct heals, HoTs, percent-health
+#                     heals, health leeches and copied heals; excludes potions) on friendly players
+#                     and their pets inside battlegrounds. Applies on startup and .reload config.
+#        Default:     0.50
+
+CoA.Battleground.Templar.HealingScale = 0.50
+
+#    CoA.Battleground.Templar.AbsorbScale
+#        Description: Multiplier applied to Templar absorb shields (such as Tome of Light and
+#                     Staffguard; excludes potions) on friendly players and their pets inside
+#                     battlegrounds. Applies on startup and .reload config.
+#        Default:     0.50
+
+CoA.Battleground.Templar.AbsorbScale = 0.50
+
 ###################################################################################################
 # RATED SOLO ARENA
 #

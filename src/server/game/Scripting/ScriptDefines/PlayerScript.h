@@ -272,6 +272,7 @@ enum PlayerHook
     PLAYERHOOK_ON_AFTER_GUILD_CHAT,
     PLAYERHOOK_ON_AFTER_CHANNEL_CHAT,
     PLAYERHOOK_ON_AFTER_SEND_MAIL,
+    PLAYERHOOK_ON_AFTER_APPLY_ENCHANTMENT,
     PLAYERHOOK_ON_AFTER_DESTROY_ITEM,
     PLAYERHOOK_ON_AFTER_SELL_ITEM,
     PLAYERHOOK_ON_AFTER_BUY_BACK_ITEM,
@@ -388,6 +389,11 @@ public:
 
     // Called when a player gains XP (before anything is given)
     virtual void OnPlayerGiveXP(Player* /*player*/, uint32& /*amount*/, Unit* /*victim*/, uint8 /*xpSource*/) { }
+    virtual void OnPlayerGiveXPWithGroupAverage(Player* player, uint32& amount, Unit* victim, uint8 xpSource,
+        double /*groupAverageLevel*/)
+    {
+        OnPlayerGiveXP(player, amount, victim, xpSource);
+    }
 
     // Level-up cap for Player::GiveXP. 0 = no restriction; a script returns the
     // highest level the player may reach right now (e.g. gate-1 for
@@ -716,6 +722,9 @@ public:
     virtual void OnPlayerApplyItemModsBefore(Player* /*player*/, uint8 /*slot*/, bool /*apply*/, uint8 /*itemProtoStatNumber*/, uint32 /*statType*/, int32& /*val*/) { }
 
     virtual void OnPlayerAfterApplyItemMods(Player* /*player*/, Item* /*item*/, uint8 /*slot*/, bool /*apply*/) { }
+
+    virtual void OnPlayerAfterApplyEnchantment(Player* /*player*/, Item* /*item*/, EnchantmentSlot /*slot*/,
+        bool /*apply*/) { }
 
     virtual void OnPlayerApplyEnchantmentItemModsBefore(Player* /*player*/, Item* /*item*/, EnchantmentSlot /*slot*/, bool /*apply*/, uint32 /*enchant_spell_id*/, uint32& /*enchant_amount*/) { }
 

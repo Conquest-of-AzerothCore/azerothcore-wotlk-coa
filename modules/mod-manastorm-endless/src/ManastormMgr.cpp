@@ -3,6 +3,7 @@
 #include "ManastormMgr.h"
 #include "ManastormPotionClient.h"
 #include "AscensionManastormGadgets.h"
+#include "AscensionRunemasterEchoes.h"
 
 #include "ObjectAccessor.h"
 #include "Creature.h"
@@ -2955,10 +2956,13 @@ namespace
         if (!unit || !unit->IsAlive() || !unit->IsInWorld())
             return;
 
-        if (Aura* aura = unit->GetAura(SPELL_SAFETY_BUBBLE_HELPER))
-            aura->RefreshDuration();
-        else
+        if (!unit->HasAura(SPELL_SAFETY_BUBBLE_HELPER))
             unit->CastSpell(unit, SPELL_SAFETY_BUBBLE_HELPER, true);
+        if (Aura* aura = unit->GetAura(SPELL_SAFETY_BUBBLE_HELPER); aura && aura->GetMaxDuration() != -1)
+        {
+            aura->SetMaxDuration(-1);
+            aura->SetDuration(-1);
+        }
     }
 
     void ShelterAtStageEntrance(Player* player)
@@ -6525,7 +6529,10 @@ bool ManastormMgr::OnPlayerEnterMap(Map* map, Player* player)
         auto const recovery = run->StageRecoveries.find(player->GetGUID().GetCounter());
         if (recovery != run->StageRecoveries.end() &&
             recovery->second.DestinationInstanceId == run->GetInstanceId())
+        {
             player->RemoveAllSpellCooldown();
+            ResetAscensionRunemasterEchoesCooldown(player);
+        }
         else
             for (auto const& gadget : Ascension::Manastorm::Gadgets)
                 if (!gadget.passive && player->HasSpell(gadget.spell) &&
@@ -7045,7 +7052,8 @@ void ManastormMgr::OnPlayerGiveXP(
     Player* player,
     uint32& amount,
     Unit* victim,
-    uint8 /*xpSource*/)
+    uint8 /*xpSource*/,
+    double groupAverageLevel)
 {
     if (!player ||
         !victim ||
@@ -7152,6 +7160,8 @@ void ManastormMgr::OnPlayerGiveXP(
         ManastormModuleConfig::ExperienceRate() *
         ManastormExperienceFormula::RaidSizeFactor(memberCount) *
         ManastormExperienceFormula::LevelGapFactor(player->GetLevel(), highestLevel, maxLevel) *
+        ManastormExperienceFormula::KillGroupLevelShareCap(
+            run->IsGroupRun(), player->GetLevel(), groupAverageLevel) *
         ManastormExperienceFormula::CombatContributionFactor(
             memberCount,
             run->GetMemberDamageDealt(playerGuid),

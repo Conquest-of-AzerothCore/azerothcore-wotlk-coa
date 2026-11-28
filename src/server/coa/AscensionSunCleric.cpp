@@ -312,11 +312,10 @@ void ActivateDawn(Player* player)
                 Cast(player, player, helper);
     Refresh(player);
 }
-void Fulfill(Player* player, Spell* spell, Spell* guard, Unit* target)
+namespace
 {
-    if (!spell || !guard || !spell->GetScriptValue(Dawn) || guard->GetScriptValue(807441))
-        return;
-    guard->SetScriptValue(807441, 1);
+void ApplyFulfillmentRewards(Player* player, Unit* target)
+{
     if (player->HasAura(805581))
         Reduce(player, 500154, std::abs(Amount(807445)));
     if (player->HasAura(680622))
@@ -324,10 +323,24 @@ void Fulfill(Player* player, Spell* spell, Spell* guard, Unit* target)
     if (player->HasAura(704562))
         Cast(player, player, 680672);
     if (player->HasSpell(92136) || player->HasAura(92136))
-        for (Unit* ally : Allies(player,player,Radius(704911),sSpellMgr->GetSpellInfo(704911)->MaxAffectedTargets))
+        for (Unit* ally : Allies(player, player, Radius(704911), sSpellMgr->GetSpellInfo(704911)->MaxAffectedTargets))
             Cast(player, ally, 704911);
     if (player->HasAura(707081) && target && player->IsValidAttackTarget(target))
         Cast(player, target, 657125);
+}
+}
+void Fulfill(Player* player, Spell* spell, Spell* guard, Unit* target)
+{
+    if (!spell || !guard || !spell->GetScriptValue(Dawn) || guard->GetScriptValue(807441))
+        return;
+    guard->SetScriptValue(807441, 1);
+    ApplyFulfillmentRewards(player, target);
+}
+void FulfillTaken(Player* player, Unit* target)
+{
+    if (!player)
+        return;
+    ApplyFulfillmentRewards(player, target);
 }
 static bool IsBoss(Unit const* target)
 {
@@ -346,6 +359,15 @@ void Eclipse(Player* player, Unit* target, uint32 amount)
         Copy(player, target, 505340, amount);
     if (player->HasAura(704579) && !IsBoss(target))
         Cast(player, target, 505342);
+}
+void EclipseHeal(Player* player, Unit* target, uint32 amount)
+{
+    if (!amount || !target || !player->IsValidAssistTarget(target))
+        return;
+    if (AuraEffect* effect = target->GetAuraEffect(505370, EFFECT_0, player->GetGUID()))
+        effect->SetAmount(int32(std::min<uint64>(INT32_MAX, uint64(std::max(0, effect->GetAmount())) + amount)));
+    else
+        Copy(player, target, 505370, amount);
 }
 bool Daytime()
 {
@@ -416,7 +438,7 @@ void Refresh(Player* player)
     SetHelper(player, 300364, day && extraHaste);
     SetAmount(player, 300364, 0, extraHaste);
     SetHelper(player, 301006, player->HasAura(300334));
-    SetAmount(player, 301006, 0, int32(player->GetArmor() * 3.0f / 125));
+    SetAmount(player, 301006, 0, int32(player->GetArmorWithoutBattlegroundLift() * 3.0f / 125));
     SetHelper(player, 707776, player->HasAura(704935));
     SetAmount(player, 707776, 0, int32(player->GetStat(STAT_INTELLECT)));
     SetAmount(player, 561023, 2, int32(player->GetItemArmorBySubclass(ITEM_SUBCLASS_ARMOR_SHIELD)));

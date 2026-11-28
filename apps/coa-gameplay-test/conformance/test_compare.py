@@ -23,7 +23,7 @@ from compare import (ALERT_COLUMNS, CONFORMANT, DATA_ONLY, EFFECT_VALUE_SCOPE, E
 from behaviours import BEHAVIOUR_METRIC_DELTA
 from bonus_data import BonusRow, BonusTable
 from hits import HitModel, Modifier
-from profile import DBC_DIR, FIXTURE_CLASSES_DIR, load_fixture_class_file
+from profile import DBC_DIR, FIXTURE_CLASSES_DIR, load_class_file, load_fixture_class_file
 from classes import class_spells
 from tooltip import CasterStats, Displayed, Readout, Unreadable, read_tooltip
 from values import (GAP_CLOSER_DISTANCE, GAP_CLOSER_MARGIN_YD, NOMINAL_MELEE_RANGE_YD, Expectation,
@@ -813,6 +813,95 @@ class CompareTest(unittest.TestCase):
             self.assertNotIn('trigger_with_value', verdict.detail or {})
             self.assertIn('read with the measured stats', verdict.explanation)
 
+    def test_a_rolled_effect_142_carrier_is_judged_on_its_unpowered_roll(self):
+        text = '${$m1+0+$AP*0.2}'
+
+        def tokens(caster, forced):
+            base_val = forced[2] if forced is not None else 245
+            return [Displayed(text, base_val + caster.ap * 0.2, 0, 'flat')]
+
+        label = '1001 effect_value e0 #0'
+        reads = [236 + i for i in range(19)] * 2
+        item = expectation(label, 'effect_value', text, 'read flat', 0, {'samples': len(reads)})
+        reader = FakeTooltips(tokens, points={(RANK, 0): (235, 19)}, fields={(RANK, 'Effect[0]'): 142})
+        steps = [assert_step(label if idx == 0 else f'{label} sample {idx}', str(val))
+                 for idx, val in enumerate(reads)]
+        verdict = self.value_run([item], [text], steps, reader)[label]
+        self.assertEqual(verdict.status, 'ok')
+        self.assertAlmostEqual(verdict.expected, 245.0)
+        detail = verdict.detail['trigger_with_value']
+        self.assertAlmostEqual(detail['power_term'], 313 * 0.2)
+        self.assertIn('SpellEffects.cpp:1862-1868', verdict.explanation)
+
+    def test_a_rolled_effect_142_carrier_holding_power_term_in_calc_value_alerts(self):
+        text = '${$m1+0+$AP*0.2}'
+
+        def tokens(caster, forced):
+            base_val = forced[2] if forced is not None else 245
+            return [Displayed(text, base_val + caster.ap * 0.2, 0, 'flat')]
+
+        label = '1001 effect_value e0 #0'
+        reads = [round(236 + i + 313 * 0.2) for i in range(19)] * 2
+        item = expectation(label, 'effect_value', text, 'read flat', 0, {'samples': len(reads)})
+        reader = FakeTooltips(tokens, points={(RANK, 0): (235, 19)}, fields={(RANK, 'Effect[0]'): 142})
+        steps = [assert_step(label if idx == 0 else f'{label} sample {idx}', str(val))
+                 for idx, val in enumerate(reads)]
+        verdict = self.value_run([item], [text], steps, reader)[label]
+        self.assertEqual(verdict.status, 'alert')
+
+    def test_a_rolled_non_142_effect_keeps_full_token_and_alerts_without_power(self):
+        text = '${$m1+0+$AP*0.2}'
+
+        def tokens(caster, forced):
+            base_val = forced[2] if forced is not None else 245
+            return [Displayed(text, base_val + caster.ap * 0.2, 0, 'flat')]
+
+        label = '1001 effect_value e0 #0'
+        reads = [236 + i for i in range(19)] * 2
+        item = expectation(label, 'effect_value', text, 'read flat', 0, {'samples': len(reads)})
+        reader = FakeTooltips(tokens, points={(RANK, 0): (235, 19)}, fields={(RANK, 'Effect[0]'): 2})
+        steps = [assert_step(label if idx == 0 else f'{label} sample {idx}', str(val))
+                 for idx, val in enumerate(reads)]
+        verdict = self.value_run([item], [text], steps, reader)[label]
+        self.assertEqual(verdict.status, 'alert')
+        self.assertNotIn('trigger_with_value', verdict.detail or {})
+
+    def rolled_aura_227_verdicts(self, measured: str = '1047', opted_in: bool = True):
+        text = '${$m1+0+$AP*1+$SP*1}'
+
+        def tokens(caster, forced):
+            base_val = forced[2] if forced is not None else 1047
+            return [Displayed(text, base_val + caster.ap + caster.sp_by_school.get(1, 0), 0, 'flat')]
+
+        labels = {'effect_value': '1001 effect_value e0 #0', 'aura_amount': '1001 aura_amount e0 #0'}
+        items = [expectation(label, check, text, 'read flat', 0, {'samples': 1}) for check, label in labels.items()]
+        reader = FakeTooltips(tokens, points={(RANK, 0): (1045, 3)},
+                              fields={(RANK, 'Effect[0]'): 6, (RANK, 'EffectApplyAuraName[0]'): 227})
+        if opted_in:
+            reader.class_file = {'effect_overrides': [{'spell': RANK, 'effect': 0, 'trigger_with_value': True,
+                                                       'citation': 'seeded'}]}
+        steps = [assert_step(label, measured) for label in labels.values()]
+        verdicts = self.value_run(items, [text], steps, reader)
+        return [verdicts[label] for label in labels.values()]
+
+    def test_a_rolled_aura_227_carrier_is_judged_on_its_unpowered_roll_for_effect_value_and_aura_amount(self):
+        for verdict in self.rolled_aura_227_verdicts():
+            self.assertEqual(verdict.status, 'ok')
+            self.assertAlmostEqual(verdict.expected, 1047.0)
+            detail = verdict.detail['trigger_with_value']
+            self.assertAlmostEqual(detail['power_term'], 313.0)
+            self.assertIn('SpellAuraEffects.cpp:6566', verdict.explanation)
+
+    def test_an_unflagged_rolled_aura_227_carrier_keeps_its_power_term(self):
+        for verdict in self.rolled_aura_227_verdicts(measured=str(1047 + 313), opted_in=False):
+            self.assertEqual(verdict.status, 'ok')
+            self.assertAlmostEqual(verdict.expected, 1047.0 + 313.0)
+            self.assertNotIn('trigger_with_value', verdict.detail or {})
+
+    def test_a_rolled_aura_227_carrier_holding_power_term_alerts(self):
+        for verdict in self.rolled_aura_227_verdicts(measured=str(1047 + 313)):
+            self.assertEqual(verdict.status, 'alert')
+
     def test_a_base_roll_only_token_whose_hit_labels_are_not_in_the_comparison_is_an_alert(self):
         verdict = self.base_roll_verdict()
         self.assertEqual(verdict.status, 'alert')
@@ -832,6 +921,34 @@ class CompareTest(unittest.TestCase):
         verdict = self.unlinked_base_roll_verdict(term=0.0)
         self.assertEqual(verdict.status, 'alert')
         self.assertIn('holds no power term', verdict.explanation)
+
+    def test_a_rolled_stat_base_roll_only_token_is_judged_on_its_base_roll_and_accepts_hit_ratio_link(self):
+        text = '${$m1+0+$STA*6}'
+
+        def tokens(caster, forced):
+            base = forced[2] if forced is not None else 746
+            return [Displayed(text, float(base) + caster.stats.get(2, 0.0) * 6.0, 0, 'flat')]
+
+        item = expectation('1001 effect_value e0 #0', 'effect_value', text, 'read flat', 0, {'samples': 28})
+        reader = FakeTooltips(tokens, points={(1001, 0): (745, 55)})
+        override = {'spell': 1001, 'effect': 0, 'base_roll_only': True, 'placeholder_sample_count': True,
+                    'power_term_label': '1001 behaviour_hit_ratio stamina_scaling',
+                    'contrast_label': '1001 hit_mean', 'citation': 'seeded'}
+        reader.class_file = {'effect_overrides': [override]}
+        steps = [assert_step('stat 2', '93')] + [assert_step(f'1001 effect_value e0 #0 sample {i}', '773')
+                                                 for i in range(1, 29)]
+        steps.append(assert_step('1001 effect_value e0 #0', '773'))
+        with mock.patch('compare.resolve_base_roll_links', side_effect=lambda verdicts: verdicts):
+            verdict = self.value_run([item], [text], steps, reader)['1001 effect_value e0 #0']
+        self.assertEqual(verdict.status, 'ok')
+        self.assertAlmostEqual(verdict.expected, 773.0)
+        self.assertAlmostEqual(verdict.detail['base_roll_only']['power_term'], 558.0)
+        linked = resolve_base_roll_links([
+            verdict,
+            self.linked_hit('1001 behaviour_hit_ratio stamina_scaling', 'ok', check='behaviour_hit_ratio'),
+            self.linked_hit('1001 hit_mean', 'ok', check='hit_mean'),
+        ])[0]
+        self.assertEqual(linked.status, 'ok')
 
     def test_fewer_reads_than_generation_sized_stay_measured(self):
         verdict = self.spell_power_roll_verdict(177)
@@ -2254,6 +2371,15 @@ class DbcTooltipsTest(unittest.TestCase):
         self.assertEqual(DbcTooltips(DBC_DIR, rewritten).effect_points(PATIENCE, 1), (4999, 1))
         self.assertEqual(DbcTooltips(DBC_DIR, rewritten).effect_points(PATIENCE, 0), (1999, 1))
 
+    def test_effect_override_base_points_are_applied_when_reading_tooltips(self):
+        override = {'spell': 706442, 'effect': 0, 'base_points': 14, 'citation': 'Q-sc-ex-3'}
+        caster = CasterStats(level=60, ap=0.0, rap=0.0, sp_by_school={school: 0.0 for school in range(1, 7)},
+                             stats={stat: 0.0 for stat in range(5)})
+        plain = {v.text: v.value for v in DbcTooltips(DBC_DIR).read(800622, caster).values}
+        overridden = {v.text: v.value for v in DbcTooltips(DBC_DIR, {'effect_overrides': [override]}).read(800622, caster).values}
+        self.assertEqual(plain['$706442s1'], 10.0)
+        self.assertEqual(overridden['$706442s1'], 15.0)
+
     def test_literal_token_entries_are_absent_for_a_spell_without_one(self):
         tooltips = DbcTooltips(DBC_DIR, CLASS_FILE)
         caster = CasterStats(level=60, ap=100.0, rap=0.0, sp_by_school={school: 0.0 for school in range(1, 7)},
@@ -2325,6 +2451,22 @@ class GeneratedTokenTest(unittest.TestCase):
         self.assertEqual(self.judged(KEEPING_THE_OATH, '$803237d', '8040').status, 'ok')
         self.assertEqual(self.judged(KEEPING_THE_OATH, '$803237d', '8041').status, 'tolerated')
         self.assertEqual(self.judged(KEEPING_THE_OATH, '$803237d', '9000').status, 'alert')
+
+    def test_permanent_spell_duration_requires_exact_sentinel(self):
+        from compare import Tokens, judge_token
+        from tooltip import PERMANENT_DURATION_MS, Displayed, Readout
+        from values import Expectation
+        exp = Expectation(
+            label='802281 spell_duration 802281 #0', check='spell_duration', spell_id=802281, rank_id=802281,
+            effect_index=None, displayed='$d', rule='read permanent duration', model={'effect_spell': 802281})
+        base = Verdict(
+            label=exp.label, status='unmeasured', measured=None, expected=None, low=None, high=None, explanation='',
+            scenario='s', spell_id=802281, rank_id=802281, check=exp.check, build='a' * 64)
+        tokens = Tokens(Readout([Displayed('$d', PERMANENT_DURATION_MS, None, 'duration_ms')], []))
+        ok = judge_token(base, exp, None, -1.0, tokens, None, 'Infiltrate')
+        self.assertEqual((ok.status, ok.expected, ok.low, ok.high), ('ok', -1.0, -1.0, -1.0))
+        zero = judge_token(base, exp, None, 0.0, tokens, None, 'Infiltrate')
+        self.assertEqual(zero.status, 'alert')
 
 
 def fixture_generate(class_id: int, out: Path, **options) -> Path:
@@ -2778,6 +2920,88 @@ class BetweenPartHitRatioTests(unittest.TestCase):
         verdict = behaviour_hit_ratio_verdict(base, spread, model)
         self.assertNotIn('between-part variance', verdict.explanation)
         self.assertIn('per-cast interval', verdict.explanation)
+
+
+class PerLevelTokenQuestionTests(unittest.TestCase):
+    def test_uppercase_and_mixed_case_per_level_tokens_build_tooltip_value_questions(self):
+        from compare import PER_LEVEL_TOKEN, TOOLTIP_VALUE, unreadable_question
+        for token, expected_match in (('${$m1+$PPL1+$bh*0.141131}', '$PPL1'),
+                                      ('${$502411PPL1+$bh*0.14}', '$502411PPL1'),
+                                      ('${$m1+$Ppl2+$bh*0.2}', '$Ppl2'),
+                                      ('${$m1+$ppl1+$bh*0.2}', '$ppl1')):
+            with self.subTest(token=token):
+                self.assertEqual(PER_LEVEL_TOKEN.findall(token), [expected_match])
+                reader = FakeTooltips([], fields={(RANK, 'Description[enUS]'): f'Heals an ally for {token}.'})
+                detail = unreadable_question(reader, RANK, 'Radiant Cascade', 60, token)
+                self.assertIsNotNone(detail)
+                self.assertEqual(detail['kind'], TOOLTIP_VALUE)
+                self.assertIn(expected_match, detail['question'])
+                self.assertIn('Heals an ally for ___.', detail['question'])
+
+    def test_non_per_level_unreadable_token_returns_no_per_level_question(self):
+        from compare import unreadable_question
+        reader = FakeTooltips([], fields={(RANK, 'Description[enUS]'): 'Jumps to $x1 allies.',
+                                          (RANK, 'SpellDescriptionVariableID'): 0})
+        self.assertIsNone(unreadable_question(reader, RANK, 'Radiant Cascade', 60, '$x1'))
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class ForcedOverrideTooltipTests(unittest.TestCase):
+    def test_forced_tooltip_read_preserves_other_effect_overrides(self):
+        class_file = load_class_file(27)
+        reader = DbcTooltips(DBC_DIR, class_file)
+        caster = CasterStats(60, 70.0, 25.0, {school: 0.0 for school in range(7)},
+                             {stat: 50.0 for stat in range(5)}, race=1, class_id=27)
+        for unscaled in (False, True):
+            with self.subTest(unscaled=unscaled):
+                readout = reader.read(800622, caster, forced=(800622, 0, -50), unscaled=unscaled)
+                tokens = {item.text: item.value for item in readout.values}
+                self.assertEqual(tokens['$706442s1'], 15.0)
+                self.assertEqual(tokens['$s1'], 50.0)
+        forced_override = reader.read(800622, caster, forced=(706442, 0, 20))
+        self.assertEqual({item.text: item.value for item in forced_override.values}['$706442s1'], 20.0)
+
+
+class HitRatioSecondHitTests(unittest.TestCase):
+    def model(self, trials: int = 20) -> dict:
+        first_pairs, second_pairs = {}, {}
+        for arm in ('control', 'treatment'):
+            marks = [[f'{arm} start total', f'{arm} start count'],
+                     *[[f'{arm} {i} total', f'{arm} {i} count'] for i in range(1, trials + 1)]]
+            seconds = [[f'{arm} second {i} total', f'{arm} second {i} count'] for i in range(1, trials + 1)]
+            first_pairs[arm] = [[marks[0] if i == 0 else seconds[i - 1], marks[i + 1]] for i in range(trials)]
+            second_pairs[arm] = [[marks[i + 1], seconds[i]] for i in range(trials)]
+        return {'kind': 'hit_ratio', 'reads': {arm: [] for arm in ('control', 'treatment')},
+                'expected': 1.5, 'expected_bonus': 50.0, 'trials': trials, 'minimum_hits': 10,
+                'second_hit': {'expected': 1.0, 'expected_bonus': 0.0,
+                               'first_pairs': first_pairs, 'second_pairs': second_pairs}}
+
+    def run_for(self, first_mult: float, second_mult: float, trials: int = 20):
+        values = {}
+        for arm, m1, m2 in (('control', 1.0, 1.0), ('treatment', first_mult, second_mult)):
+            total, count = 0.0, 0.0
+            values[f'{arm} start total'], values[f'{arm} start count'] = total, count
+            for i in range(1, trials + 1):
+                base = 560.0 + (i % 5)
+                total += base * m1
+                count += 1.0
+                values[f'{arm} {i} total'], values[f'{arm} {i} count'] = total, count
+                total += base * m2
+                count += 1.0
+                values[f'{arm} second {i} total'], values[f'{arm} second {i} count'] = total, count
+        return type('Part', (), {'values': values, 'key': 'part', 'status': 'completed', 'message': ''})()
+
+    def test_first_hit_boosted_and_second_hit_unboosted_passes_while_persistent_bonus_alerts(self):
+        from compare import behaviour_hit_ratio_verdict
+        model = self.model()
+        base = Verdict('x', 'alert', None, None, None, None, '')
+        consumed = behaviour_hit_ratio_verdict(base, self.run_for(1.5, 1.0), model)
+        self.assertEqual(consumed.status, 'ok')
+        self.assertIn('second_hit', consumed.detail)
+        persisted = behaviour_hit_ratio_verdict(base, self.run_for(1.5, 1.5), model)
+        self.assertEqual(persisted.status, 'alert')
+        missing_first = behaviour_hit_ratio_verdict(base, self.run_for(1.0, 1.0), model)
+        self.assertEqual(missing_first.status, 'alert')
 
 
 if __name__ == '__main__':

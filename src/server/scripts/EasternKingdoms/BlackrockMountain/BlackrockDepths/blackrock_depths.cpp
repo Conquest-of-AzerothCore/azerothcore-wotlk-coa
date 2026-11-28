@@ -391,8 +391,13 @@ struct npc_grimstone : public npc_escortAI
                         if (theldrenEvent)
                         {
                             // All objects are removed from world once tempsummons despawn, so have a player spawn it instead.
-                            Player* player = me->SelectNearestPlayer(100.0f);
-                            if (GameObject* go = player->SummonGameObject(GO_ARENA_SPOILS, 596.48f, -187.91f, -54.14f, 4.9f, 0.0f, 0.0f, 0.0f, 0.0f, 300))
+                            GameObject* go = nullptr;
+                            if (Player* player = me->SelectNearestPlayer(100.0f))
+                                go = player->SummonGameObject(GO_ARENA_SPOILS, 596.48f, -187.91f, -54.14f, 4.9f, 0.0f, 0.0f, 0.0f, 0.0f, 300);
+                            else
+                                go = me->GetMap()->SummonGameObject(GO_ARENA_SPOILS, 596.48f, -187.91f, -54.14f, 4.9f, 0.0f, 0.0f, 0.0f, 0.0f, 300);
+
+                            if (go)
                                 go->SetOwnerGUID(ObjectGuid::Empty);
 
                             Map::PlayerList const& pl = me->GetMap()->GetPlayers();
@@ -404,6 +409,7 @@ struct npc_grimstone : public npc_escortAI
                         HandleGameObject(DATA_ARENA3, true);
                         HandleGameObject(DATA_ARENA4, true);
                         SetEscortPaused(false);
+                        eventTimer = 0;
                         break;
                 }
                 ++eventPhase;

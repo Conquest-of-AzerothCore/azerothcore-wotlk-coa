@@ -2,6 +2,7 @@
 #include <cmath>
 #include <iostream>
 #include <cstdlib>
+#include <limits>
 
 #define CHECK(condition) \
     do \
@@ -97,11 +98,17 @@ static LevelValues const HumanWarriorLevelFiftyNine = { 1619, 0, { 118, 79, 108,
 
 static void LiftsWarriorHealthOnly()
 {
-    Lift const lift = LiftBetween(HumanWarriorLevelTwelve, HumanWarriorLevelTwentyNine);
-    CHECK(lift.health == 239.0f && lift.stamina == 22.0f);
-    CHECK(!lift.Empty());
+    Lift const baseLift = LiftBetween(HumanWarriorLevelTwelve, HumanWarriorLevelTwentyNine);
+    CHECK(baseLift.health == 239.0f);
+    CHECK(!baseLift.Empty());
     CHECK(LiftBetween(HumanWarriorLevelTwentyNine, HumanWarriorLevelTwelve).Empty());
     CHECK(LiftBetween(HumanWarriorLevelTwelve, HumanWarriorLevelTwelve).Empty());
+
+    Lift const playerLift = PlayerLiftBetween(HumanWarriorLevelTwelve, HumanWarriorLevelTwentyNine);
+    CHECK(playerLift.health == 459.0f);
+    CHECK(!playerLift.Empty());
+    CHECK(PlayerLiftBetween(HumanWarriorLevelTwentyNine, HumanWarriorLevelTwelve).Empty());
+    CHECK(PlayerLiftBetween(HumanWarriorLevelTwelve, HumanWarriorLevelTwelve).Empty());
 }
 
 static void CapsLiftLevel()
@@ -115,8 +122,8 @@ static void CapsLiftLevel()
 
 static void ComputesWarriorRatio()
 {
-    float const own = static_cast<float>(HumanWarriorLevelTwelve.health) + PlayerStaminaHealth(34);
-    float const top = static_cast<float>(HumanWarriorLevelTwentyNine.health) + PlayerStaminaHealth(56);
+    float const own = PlayerOutputHealth(HumanWarriorLevelTwelve);
+    float const top = PlayerOutputHealth(HumanWarriorLevelTwentyNine);
     CHECK(own == 269.0f && top == 728.0f);
     CHECK(std::abs(OutputRatio(own, top) - 728.0f / 269.0f) < 1e-6f);
     CHECK(OutputRatio(728.0f, 269.0f) == 1.0f);
@@ -148,6 +155,94 @@ static void KeepsHealthShare()
     CHECK(KeptHealth(728, 728, 269) == 269);
 }
 
+static void ComputesGearBudgetsAndCatchUp()
+{
+    CHECK(GearHealthBudget(10) == 140.0f);
+    CHECK(GearHealthBudget(12) == 158.0f);
+    CHECK(GearHealthBudget(13) == 167.0f);
+    CHECK(GearHealthBudget(29) == 365.0f);
+    CHECK(GearHealthBudget(59) == 900.0f);
+    CHECK(GearHealthBudget(5) == 140.0f);
+    CHECK(GearHealthBudget(70) == 900.0f);
+
+    for (std::uint32_t level = 10; level < 59; ++level)
+    {
+        CHECK(GearHealthBudget(level) <= GearHealthBudget(level + 1));
+        CHECK(GearShieldArmorBudget(level, true) <= GearShieldArmorBudget(level + 1, true));
+        CHECK(GearShieldArmorBudget(level, false) <= GearShieldArmorBudget(level + 1, false));
+        for (ArmorTier tier : { ArmorTier::Cloth, ArmorTier::Leather, ArmorTier::Mail, ArmorTier::Plate })
+        {
+            CHECK(GearArmorBudget(tier, level, true) <= GearArmorBudget(tier, level + 1, true));
+            CHECK(GearArmorBudget(tier, level, false) <= GearArmorBudget(tier, level + 1, false));
+        }
+    }
+
+    CHECK(GearArmorBudget(ArmorTier::Plate, 15, true) == 638.0f);
+    CHECK(GearArmorBudget(ArmorTier::Plate, 59, true) == 2798.0f);
+    CHECK(GearArmorBudget(ArmorTier::Cloth, 59, false) == 1471.0f);
+
+    CHECK(GearCatchUpAmount(185.0f, 900.0f, 185.0f, 1.0f) == 715.0f);
+    CHECK(GearCatchUpAmount(185.0f, 900.0f, 0.0f, 1.0f) == 715.0f);
+    CHECK(GearCatchUpAmount(880.0f, 900.0f, 200.0f, 1.0f) == 20.0f);
+    CHECK(GearCatchUpAmount(820.0f, 900.0f, 1100.0f, 1.0f) == 0.0f);
+    CHECK(GearCatchUpAmount(185.0f, 900.0f, 185.0f, 0.0f) == 0.0f);
+    CHECK(GearCatchUpAmount(185.0f, 900.0f, 185.0f, 0.5f) == 265.0f);
+    CHECK(GearCatchUpAmount(185.0f, 900.0f, -50.0f, 1.0f) == 715.0f);
+    CHECK(GearCatchUpAmount(185.0f, 900.0f, 0.0f, -0.5f) == 0.0f);
+    CHECK(PlayerGearLift(15, 59, ArmorTier::Plate, ArmorTier::Plate, true, GearValues{}, -0.5f).Empty());
+    CHECK(GearArmorBudget(ArmorTier::Plate, 45, true) == 1512.0f);
+    CHECK(GearArmorBudget(ArmorTier::Plate, 46, true) == 2258.0f);
+
+    Lift const greenFifteen = PlayerGearLift(15, 59, ArmorTier::Cloth, ArmorTier::Cloth, true,
+        GearValues{ 185.0f, 130.0f, 0.0f, false }, 1.0f);
+    CHECK(greenFifteen.health == 715.0f && greenFifteen.armor == 264.0f);
+
+    Lift const nakedFifteen = PlayerGearLift(15, 59, ArmorTier::Cloth, ArmorTier::Cloth, true,
+        GearValues{ 0.0f, 0.0f, 0.0f, false }, 1.0f);
+    CHECK(nakedFifteen.health == 715.0f && nakedFifteen.armor == 264.0f);
+    CHECK(nakedFifteen.health < 185.0f + greenFifteen.health);
+
+    Lift const withShield = PlayerGearLift(15, 59, ArmorTier::Plate, ArmorTier::Plate, true,
+        GearValues{ 185.0f, 638.0f, 231.0f, true }, 1.0f);
+    CHECK(withShield.health == 715.0f);
+    CHECK(withShield.armor == (2798.0f - 638.0f) + (1513.0f - 231.0f));
+
+    Lift const warFifteenToFiftyNine = PlayerGearLift(15, 59, ArmorTier::Mail, ArmorTier::Plate, false,
+        GearValues{ 185.0f, 794.0f, 0.0f, false }, 1.0f);
+    CHECK(warFifteenToFiftyNine.armor == 2536.0f - 794.0f);
+
+    CHECK(PlayerGearLift(59, 59, ArmorTier::Plate, ArmorTier::Plate, true, GearValues{}, 1.0f).Empty());
+    CHECK(PlayerGearLift(15, 59, ArmorTier::Plate, ArmorTier::Plate, true, GearValues{}, 0.0f).Empty());
+}
+
+static void ComputesTemplarTuningDeltaAndScaleClamp()
+{
+    CHECK(ClampOutputScale(0.8f) == 0.8f);
+    CHECK(ClampOutputScale(0.5f) == 0.5f);
+    CHECK(ClampOutputScale(0.0f) == 0.0f);
+    CHECK(ClampOutputScale(-0.5f) == 1.0f);
+    CHECK(ClampOutputScale(std::numeric_limits<float>::quiet_NaN()) == 1.0f);
+    CHECK(ClampOutputScale(std::numeric_limits<float>::infinity()) == 1.0f);
+
+    CHECK(LevelScaledPointsDelta(12, 29, 10, 10, 60, -0.40f) == -7);
+    CHECK(LevelScaledPointsDelta(16, 59, 10, 10, 60, -0.40f) == -17);
+    CHECK(LevelScaledPointsDelta(59, 59, 10, 10, 60, -0.40f) == 0);
+    CHECK(LevelScaledPointsDelta(60, 60, 10, 10, 60, -0.40f) == 0);
+    CHECK(LevelScaledPointsDelta(29, 12, 10, 10, 60, -0.40f) == 0);
+
+    CHECK(LevelScaledPointsDelta(16, 59, 10, 10, 60, -0.56f) == -24);
+    CHECK(LevelScaledPointsDelta(16, 59, 10, 10, 60, 0.50f) == 21);
+
+    CHECK(LevelScaledPointsDelta(5, 29, 10, 10, 60, -0.40f) == -7);
+    CHECK(LevelScaledPointsDelta(16, 70, 10, 10, 60, -0.40f) == -18);
+    CHECK(LevelScaledPointsDelta(16, 59, 10, 10, 60, 0.0f) == 0);
+
+    CHECK(BoundedSignedHeal(500u, 1000u) == 500u);
+    CHECK(BoundedSignedHeal(ScaleAmount(6u, 536870912.0f), 1000u) ==
+        static_cast<std::uint32_t>(std::numeric_limits<std::int32_t>::max()) - 1000u);
+    CHECK(BoundedSignedHeal(100u, static_cast<std::uint32_t>(std::numeric_limits<std::int32_t>::max())) == 0u);
+}
+
 int main()
 {
     ParsesDefaultRanges();
@@ -161,5 +256,7 @@ int main()
     ComputesWarriorRatio();
     BridgesFortyNineLevels();
     KeepsHealthShare();
+    ComputesGearBudgetsAndCatchUp();
+    ComputesTemplarTuningDeltaAndScaleClamp();
     std::cout << "Battleground wide bracket policy checks passed\n";
 }
