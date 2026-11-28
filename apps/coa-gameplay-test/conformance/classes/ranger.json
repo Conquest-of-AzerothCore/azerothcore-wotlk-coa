@@ -14908,6 +14908,972 @@
       "margin_ms": 400,
       "target": "caster",
       "observe_source": "$/1000;s1 = 4 (804939 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 11 SPELLMOD_COOLDOWN, EffectBasePoints[0] -4001 + 1 = -4000 ms, EffectSpellClassMask[0] 32, EffectSpellClassMask[1] 8). Elude 801345 (SpellFamilyFlags[1] 8, RecoveryTime 10000, CategoryRecoveryTime 10000) goes from 10000 ms to 6000 ms; Knockout 801435 (SpellFamilyFlags[0] 32, RecoveryTime 18000) has its own entry: 2 of 2 spells named in the clause are tested."
+    },
+    {
+      "spell": 501721,
+      "name": "Skullpiercer (damage grows with Advantage: 5 stacks against 1)",
+      "kind": "hit_ratio",
+      "variant": "advantage_stack",
+      "label_suffix": "advantage_stack",
+      "quote": "Damage increased for each stack of Advantage.",
+      "effect": 0,
+      "expected": 1.9231,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            5
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 2,
+      "expected_source": "Advantage 804329 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 29 + 1 = +30% per stack, EffectSpellClassMask word 1 201326592 which contains the SpellFamilyFlags[1] 134217728 of Skullpiercer 501721 (StackAmount 5, Spell.dbc): the modifier scales with the stacks. The cast requires one stack (CasterAuraSpell 804329), so the control carries 1 stack (+30%) and the treatment 5 stacks (+150%): a non-critical Skullpiercer reads (1 + 5 x 0.3) / (1 + 0.3) = 1.9231 (ADR 1346: the arm stack count reaches the cast). The armor and the class aura 887009 cancel alike."
+    },
+    {
+      "spell": 524870,
+      "name": "Incendiary Shot (damage grows with Advantage: 5 stacks against 1)",
+      "kind": "hit_ratio",
+      "variant": "advantage_stack",
+      "label_suffix": "advantage_stack",
+      "quote": "Direct damage increased by $801429s3% for each stack of Advantage.",
+      "effect": 0,
+      "expected": 1.6667,
+      "observe_spell": 524870,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804329,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804329,
+            5
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 3,
+      "expected_source": "Advantage Hidden BASE 801429 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 19 + 1 = +20% per stack ($801429s3), EffectSpellClassMask word 2 4194304 = the SpellFamilyFlags[2] of Incendiary Shot 524870 (StackAmount 5, Spell.dbc). The cast requires one stack, so the control carries 1 stack (+20%) and the treatment 5 stacks (+100%): a non-critical hit reads (1 + 5 x 0.2) / (1 + 0.2) = 1.6667. The armor, the dummy resist (823764 set in both arms) and the class aura 887009 cancel alike."
+    },
+    {
+      "spell": 561186,
+      "name": "Quills (damage grows with Advantage: 5 stacks against 1)",
+      "kind": "hit_ratio",
+      "variant": "advantage_damage",
+      "label_suffix": "advantage_damage",
+      "quote": "Damage increased and strikes $801429s2 additional target for each stack of Advantage.",
+      "effect": 0,
+      "expected": 2.3333,
+      "observe_spell": 561186,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            804329,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            5
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 2,
+      "expected_source": "Advantage 804329 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 49 + 1 = +50% per stack, EffectSpellClassMask word 2 131072 = the SpellFamilyFlags[2] of Quills 561186 (StackAmount 5, Spell.dbc). The cast requires one stack, so the control carries 1 stack (+50%) and the treatment 5 stacks (+250%): a non-critical hit reads (1 + 5 x 0.5) / (1 + 0.5) = 2.3333. Non-critical hits at the dummy 3 yd away (the area around the caster); the armor and the class aura 887009 cancel alike."
+    },
+    {
+      "spell": 561186,
+      "name": "Quills (strikes 6 enemies at 1 Advantage stack of 12 in range)",
+      "kind": "metric_delta",
+      "variant": "targets_1_stack",
+      "label_suffix": "targets_1_stack",
+      "quote": "Launch darts at up to $i nearby enemies,",
+      "trigger_spell": 561186,
+      "cast_in_before": false,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "area_dummies": [
+        3.4,
+        3.8,
+        4.2,
+        4.6,
+        5.0,
+        5.4,
+        5.8,
+        6.2,
+        6.6,
+        7.0,
+        7.4
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 561186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Quills 561186 Effect[0] TargetA 22 TARGET_SRC_CASTER, TargetB 15 TARGET_UNIT_SRC_AREA_ENEMY, EffectRadiusIndex 14 = 8 yd; $i = 5 (the tooltip: up to 5 nearby enemies) and Advantage Hidden BASE 801429 Effect[1] aura 107 MiscValue 34 (additional targets), BasePoints 0 + 1 = 1 per stack ($801429s2), EffectSpellClassMask word 1 4 = SpellFamilyFlags[1] of Quills (AscensionClassMechanics.cpp ApplyAdditionalTargetContracts turns it into SPELL_AURA_MOD_MAX_AFFECTED_TARGETS). Twelve enemies stand within 8 yd (the dummy at 3 yd and 11 area dummies at 3.4 to 7.4 yd); the damage events of the cast over all of them (area_sum) read 0 uncast and 6 with 1 Advantage stack (5 + 1), excluding the one fewer and the one more."
+    },
+    {
+      "spell": 561186,
+      "name": "Quills (strikes 8 enemies at 3 Advantage stacks of 12 in range)",
+      "kind": "metric_delta",
+      "variant": "targets_3_stack",
+      "label_suffix": "targets_3_stack",
+      "quote": "Damage increased and strikes $801429s2 additional target for each stack of Advantage.",
+      "trigger_spell": 561186,
+      "cast_in_before": false,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "area_dummies": [
+        3.4,
+        3.8,
+        4.2,
+        4.6,
+        5.0,
+        5.4,
+        5.8,
+        6.2,
+        6.6,
+        7.0,
+        7.4
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804329,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 561186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Quills 561186 Effect[0] TargetA 22 TARGET_SRC_CASTER, TargetB 15 TARGET_UNIT_SRC_AREA_ENEMY, EffectRadiusIndex 14 = 8 yd; $i = 5 (the tooltip: up to 5 nearby enemies) and Advantage Hidden BASE 801429 Effect[1] aura 107 MiscValue 34 (additional targets), BasePoints 0 + 1 = 1 per stack ($801429s2), EffectSpellClassMask word 1 4 = SpellFamilyFlags[1] of Quills (AscensionClassMechanics.cpp ApplyAdditionalTargetContracts turns it into SPELL_AURA_MOD_MAX_AFFECTED_TARGETS). Twelve enemies stand within 8 yd (the dummy at 3 yd and 11 area dummies at 3.4 to 7.4 yd); the damage events of the cast over all of them (area_sum) read 0 uncast and 8 with 3 Advantage stacks (5 + 3), excluding the one fewer and the one more."
+    },
+    {
+      "spell": 705075,
+      "name": "Falcon's Aid (a periodic Serrated Shot tick summons a War Falcon 10% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "summon_rate",
+      "label_suffix": "summon_rate",
+      "quote": "Periodic damage dealt now has a $h% chance to summon a War Falcon to aid you in battle for $520588d.",
+      "chance_pct": 10,
+      "trigger_spell": 575836,
+      "trigger_target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "attempt_auras": [
+        {
+          "spell": 804329,
+          "stacks": 1,
+          "source": "Advantage 804329 held at one stack before each cast (a precondition fixture, not the claim): Serrated Shot is cast with CasterAuraSpell 804329"
+        },
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764 (target resistance -9999): no Serrated Shot tick is resisted, so every counted tick is a damage event the proc check sees (a precondition fixture, not the claim)"
+        }
+      ],
+      "stop_trigger_aura": true,
+      "cast_wait_ms": 8500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 575836,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "owned_creature_summon_count",
+        "entry": 50393
+      },
+      "cycles": 130,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 3,
+      "parts": 8,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Serrated Shot 575836 is a single-target bleed cast at the stream own dummy by id; the War Falcon 50393 it may summon is the stream owner pet, and the streams are 100 / 3 yd apart, beyond the combat reach of any ward.",
+        "wards": [
+          {
+            "entries": [
+              50393
+            ],
+            "within_yd": 20,
+            "reach_yd": 5,
+            "combat_reach_yd": 3,
+            "spells": []
+          }
+        ]
+      },
+      "observe_source": "Falcon's Aid 705075 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on Falconstrike Summon 520588 (ProcChance 10 = $h); the spell_proc row of rev_20260921_40_ranger_dead_procs.sql lets a periodic damage tick of the owner roll it. Serrated Shot 575836 (aura 3, EffectAmplitude 3000, first tick at the apply) is cast at the dummy 10 yd away: each cycle holds the ticks of one cast (3 over its 8 s with one Advantage stack: 4 s + 4 s per stack), counted as spell_damage_count periodic, against the summons of creature 50393 counted over the cycles before and after the talent is learned."
+    },
+    {
+      "spell": 301066,
+      "name": "Nimble (ranged attack time at Agility 130: 20% of the Agility as ranged haste rating)",
+      "kind": "metric_delta",
+      "variant": "attack_time_130",
+      "label_suffix": "attack_time_130",
+      "quote": "Increases your ranged haste by $s1% of your Agility.",
+      "trigger_spell": 60229,
+      "gate_spell": 301066,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 2
+      },
+      "before_expected": 2400,
+      "expected": 2339.18,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Nimble 301066 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 262144 (CR_HASTE_RANGED), BasePoints 19 + 1 = 20% of the stat. At Agility 130 the rating is 26; gtCombatRatings.dbc gives 10 rating per 1% haste for rating 18 at level 60 and gtOCTClassCombatRatingScalar.dbc 1.0 for class 21 (both read from /srv/coa/server-data/dbc), so the ranged attack time of the 2400 ms bow falls to 2400 / (1 + 0.0260) = 2339.18 ms. The attack time (hand 2) is read before 301066 is learned (2400) and after, with the Greatness trigger 60229 cast first in both phases."
+    },
+    {
+      "spell": 301066,
+      "name": "Nimble (ranged attack time at Agility 430: 20% of the Agility as ranged haste rating)",
+      "kind": "metric_delta",
+      "variant": "attack_time_430",
+      "label_suffix": "attack_time_430",
+      "quote": "Increases your ranged haste by $s1% of your Agility.",
+      "trigger_spell": 60233,
+      "gate_spell": 301066,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 2
+      },
+      "before_expected": 2400,
+      "expected": 2209.94,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Nimble 301066 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 262144 (CR_HASTE_RANGED), BasePoints 19 + 1 = 20% of the stat. At Agility 430 the rating is 86; gtCombatRatings.dbc gives 10 rating per 1% haste for rating 18 at level 60 and gtOCTClassCombatRatingScalar.dbc 1.0 for class 21 (both read from /srv/coa/server-data/dbc), so the ranged attack time of the 2400 ms bow falls to 2400 / (1 + 0.0860) = 2209.94 ms. The attack time (hand 2) is read before 301066 is learned (2400) and after, with the Greatness trigger 60233 cast first in both phases."
+    },
+    {
+      "spell": 705044,
+      "name": "Dirty Fighter (Flank critical share +50 points against a full-health dummy, pooled)",
+      "kind": "hit_ratio",
+      "variant": "flank_crit_share",
+      "label_suffix": "flank_crit_share",
+      "quote": "Increases the chance for Flank to critically strike by $s1%",
+      "expected": 1.0,
+      "observe_spell": 582530,
+      "control": {
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ],
+        "learn": [
+          705044
+        ]
+      },
+      "rate": "critical",
+      "expected_points": 50,
+      "trials": 50,
+      "parts": 25,
+      "streams": 8,
+      "cast_power": 100,
+      "dummy_distance": 3,
+      "void_on_cast_failure": true,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Flank 582530 is a single-target melee strike cast at the stream own dummy by id; Dirty Fighter 705044 only adds critical strike chance to its owner Flank, and the streams are never grouped"
+      },
+      "observe_source": "Dirty Fighter 705044 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 49 + 1 = +50 ($s1) on Flank; the share of critical hits of the treatment arm (705044 learned for real, unlearned at the arm end) must exceed the control arm by 50 points inside the band of 2.5 points. Flank is cast by id with Elude 801345 (its form 30 stance) set in both arms."
+    },
+    {
+      "spell": 707744,
+      "name": "Highwayman (a melee critical strike from behind hastes the caster by 15%)",
+      "kind": "metric_delta",
+      "variant": "haste_behind",
+      "label_suffix": "haste_behind",
+      "quote": "Direct critical strikes while behind your target increase your haste by $704545s1% for $704545d,",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1600,
+      "expected": 1391.3,
+      "tolerance": 1.0,
+      "observe_source": "Highwayman 707744 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (Spell.dbc); the haste aura 704545 is Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 14 + 1 = 15% ($704545s1), DurationIndex 28 (5000 ms). A forced melee critical Wild Strike 501732 (force_crit melee) is cast at the dummy 3 yd away; the dummy faces +x and the caster stands behind it at x=0 (the Reave cond_behind precedent), or in front after relocate_before_trigger dx 3.2 (the cond_front precedent). 823764 removes resists. The melee attack time (hand 0) reads 1600 ms before the talent and 1600 / 1.15 = 1391.30 ms after the critical hit.",
+      "trigger_spell": 501732,
+      "gate_spell": 707744,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707744,
+      "name": "Highwayman (the haste aura carries 2 charges: the next 2 attacks)",
+      "kind": "metric_delta",
+      "variant": "two_attacks",
+      "label_suffix": "two_attacks",
+      "quote": "or for your next 2 attacks.",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 704545
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "observe_source": "Highwayman 707744 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (Spell.dbc); the haste aura 704545 is Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 14 + 1 = 15% ($704545s1), DurationIndex 28 (5000 ms). A forced melee critical Wild Strike 501732 (force_crit melee) is cast at the dummy 3 yd away; the dummy faces +x and the caster stands behind it at x=0 (the Reave cond_behind precedent), or in front after relocate_before_trigger dx 3.2 (the cond_front precedent). 823764 removes resists. The haste aura 704545 holds 2 charges right after the critical hit (the tooltip: for your next 2 attacks), none before the talent.",
+      "trigger_spell": 501732,
+      "gate_spell": 707744,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807023,
+      "name": "Tip of the Spear (a polearm Wild Strike strikes 3 additional times 15% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "extra_strikes_rate",
+      "label_suffix": "extra_strikes_rate",
+      "quote": "While you have a polearm equipped, your Wild Strike now has a $h% chance to strike 3 additional times.",
+      "chance_pct": 15,
+      "trigger_spell": 501732,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764 (target resistance -9999): no Wild Strike is resisted, so every counted cast enters the proc check (a precondition fixture, not the claim)"
+        }
+      ],
+      "cast_wait_ms": 1800,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 501732,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 807024
+      },
+      "events_per_proc": 3,
+      "cycles": 100,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Wild Strike 501732 is a single-target melee strike cast at the stream own dummy by id; the 3 additional strikes of Tip of the Spear 807023 are triggered casts of 800083 on the same target, and the streams are never grouped"
+      },
+      "observe_source": "Tip of the Spear 807023 (ProcChance 15 = $h) has three Effect aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, each naming Tip of the Spear 807024 (Effect[0] triggers Wild Strike 800083): one proc casts 807024 three times, the 3 additional strikes. The class file gives the spell the Polearm set (spell_weapon_sets 807023). Wild Strike 501732 is cast at the dummy 3 yd away each cycle (the trial is its landed hit); the events are the casts of 807024, 3 per proc."
+    },
+    {
+      "spell": 560810,
+      "name": "A Quick Demise (an Auto Shot extends Serrated Shot 20% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "quick_demise_rate",
+      "label_suffix": "quick_demise_rate",
+      "quote": "Auto shots now have a $h% chance to extend the duration of your Serrated Shot by $/1000;561109s1 sec.",
+      "chance_pct": 20,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 0,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764: no shot is resisted (a precondition fixture, not the claim)"
+        }
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 561109
+      },
+      "cycles": 110,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream own dummy by id; A Quick Demise acts on the owner Serrated Shot only, and the streams are never grouped"
+      },
+      "observe_source": "A Quick Demise 560810 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 561109 (ProcChance 20 = $h; 561109 Effect[0] BasePoints 1999 + 1 = 2000 ms, $561109s1). Auto Shot 75 is cast at the dummy 20 yd away each cycle (the trial is its landed shot); the events are the casts of 561109."
+    },
+    {
+      "spell": 572372,
+      "name": "Corrosive Shot (an Auto Shot hit shoots an additional shot 5% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "extra_shot_rate",
+      "label_suffix": "extra_shot_rate",
+      "quote": "Gives a $h% chance to shoot an additional shot when doing damage with your auto shot,",
+      "chance_pct": 5,
+      "trigger_spell": 75,
+      "trigger_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 0,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "caster aura 823764: no shot is resisted (a precondition fixture, not the claim)"
+        }
+      ],
+      "cast_wait_ms": 2600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 75,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 572419
+      },
+      "cycles": 150,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Auto Shot 75 is a single-target ranged attack at the stream own dummy by id; the additional shot 572419 is a triggered cast on the same target, and the streams are never grouped"
+      },
+      "observe_source": "Corrosive Shot 572372 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 572419 (ProcChance 5 = $h; class mask word 2 131072 = SpellFamilyFlags[2] of 572419). Auto Shot 75 is cast at the dummy 20 yd away each cycle (the trial is its landed shot); the events are the casts of 572419."
+    },
+    {
+      "spell": 707744,
+      "name": "Highwayman (a ranged critical strike from behind hastes the caster by 15%)",
+      "kind": "metric_delta",
+      "variant": "haste_behind_ranged",
+      "label_suffix": "haste_behind_ranged",
+      "quote": "Direct critical strikes while behind your target increase your haste by $704545s1% for $704545d,",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1600,
+      "expected": 1391.3,
+      "tolerance": 1.0,
+      "observe_source": "Highwayman 707744 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (Spell.dbc); the haste aura 704545 is Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints 14 + 1 = 15% ($704545s1), DurationIndex 28 (5000 ms). A forced melee critical Wild Strike 501732 (force_crit melee) is cast at the dummy 3 yd away; the dummy faces +x and the caster stands behind it at x=0 (the Reave cond_behind precedent), or in front after relocate_before_trigger dx 3.2 (the cond_front precedent). 823764 removes resists. The same read with a forced ranged critical Quick Shot 572732 from 10 yd behind the dummy.",
+      "trigger_spell": 572732,
+      "gate_spell": 707744,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705033,
+      "name": "Pierced (a Skullpiercer critical strike bleeds 15% of its damage on the first tick)",
+      "kind": "metric_delta",
+      "variant": "bleed_first_tick",
+      "label_suffix": "bleed_first_tick",
+      "quote": "Critical strikes with Skullpiercer and Precision Shot cause the enemy to bleed for an additional 15% damage of the damage dealt,",
+      "expected": 0.15,
+      "tolerance": 0.01,
+      "wait_ms": 700,
+      "observe_source": "Pierced 705033 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 14 + 1 = 15% ($s1) naming Pierced 782754 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000, EffectMechanic 15 bleed, DurationIndex 35 = 4000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD); AscensionRangerArchery.cpp ApplyPierced casts 782754 with the damage dealt, the first tick pays the talent amount (15%) and the later ticks LingeringShare = 35% / 2 each (PIERCED_LINGERING_PCT 35, PIERCED_LINGERING_TICKS 2): 15% on the first tick and 15% + 35% = 50% over the 4 s. The bleed is a bleed-mechanic periodic damage (no armor), and the class tuning aura 887009 (-20% damage to creatures, known_auras) lowers the hit, the bleed carries the damage dealt, so the tooltip ratio is 0.15 after the first tick and 0.15 + 0.35 = 0.50 in all (a first reading assumed the tuning aura lowered the bleed once more and expected 0.12 and 0.40; prove-06 read 0.1491 and 0.4987, so the bleed is the stated share of the damage dealt). A forced ranged critical Skullpiercer 501721 is cast at the dummy 10 yd away (force_crit ranged) with 823764 against resists; the bleed damage of 782754 is read over the Skullpiercer damage of the same cast.",
+      "trigger_spell": 501721,
+      "gate_spell": 705033,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 782754,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501721,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 705033,
+      "name": "Pierced (the bleed of a Skullpiercer critical strike totals 15% + 35% of its damage over 4 s)",
+      "kind": "metric_delta",
+      "variant": "bleed_total",
+      "label_suffix": "bleed_total",
+      "quote": "plus an additional 35% over $782754d.",
+      "expected": 0.5,
+      "tolerance": 0.02,
+      "wait_ms": 4800,
+      "observe_source": "Pierced 705033 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 14 + 1 = 15% ($s1) naming Pierced 782754 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000, EffectMechanic 15 bleed, DurationIndex 35 = 4000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD); AscensionRangerArchery.cpp ApplyPierced casts 782754 with the damage dealt, the first tick pays the talent amount (15%) and the later ticks LingeringShare = 35% / 2 each (PIERCED_LINGERING_PCT 35, PIERCED_LINGERING_TICKS 2): 15% on the first tick and 15% + 35% = 50% over the 4 s. The bleed is a bleed-mechanic periodic damage (no armor), and the class tuning aura 887009 (-20% damage to creatures, known_auras) lowers the hit, the bleed carries the damage dealt, so the tooltip ratio is 0.15 after the first tick and 0.15 + 0.35 = 0.50 in all (a first reading assumed the tuning aura lowered the bleed once more and expected 0.12 and 0.40; prove-06 read 0.1491 and 0.4987, so the bleed is the stated share of the damage dealt). A forced ranged critical Skullpiercer 501721 is cast at the dummy 10 yd away (force_crit ranged) with 823764 against resists; the bleed damage of 782754 is read over the Skullpiercer damage of the same cast.",
+      "trigger_spell": 501721,
+      "gate_spell": 705033,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "force_crit": "ranged",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 782754,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 501721,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (saps a Humanoid for 40 s)",
+      "kind": "cast_applies_aura",
+      "variant": "sap_duration",
+      "label_suffix": "sap_duration",
+      "quote": "Knock an enemy over the head, sapping them for $520568d (8 sec vs players).",
+      "expected_ms": 40000,
+      "applied_aura": 520568,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "dummy_entry": 6,
+      "cast_spell": 520568,
+      "cast_target": "dummy",
+      "caster_auras": [
+        801345
+      ],
+      "observe_source": "Blackjack 520568 (Stances 536870912 = form 30, so Elude 801345 is set as the precondition fixture of the cost entries) Effect[1] aura 12 SPELL_AURA_MOD_STUN, Mechanic 30 sap, DurationIndex 64 = 40000 ms = $520568d, cast at Kobold Vermin 6 (a Humanoid, the target entry of the Ghoulify and Blackjack cost entries). The player half of the clause (8 sec vs players) needs a player target the harness does not provide."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (damage dealt interrupts the sap)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage dealt will interrupt this effect.",
+      "trigger_spell": 572732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        520568
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520568,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Blackjack 520568 (Stances 536870912 = form 30, so Elude 801345 is set as the precondition fixture of the cost entries) Effect[1] aura 12 SPELL_AURA_MOD_STUN, Mechanic 30 sap, DurationIndex 64 = 40000 ms = $520568d, cast at Kobold Vermin 6 (a Humanoid, the target entry of the Ghoulify and Blackjack cost entries). Both phases cast a real Blackjack at the dummy (setup); the before phase is the control (the sap alone reads 1), the after phase then casts a real Quick Shot 572732 at the dummy and the damage taken removes the sap (0), the Hexing Effigy hexed_interrupt shape."
+    },
+    {
+      "spell": 806924,
+      "name": "Emerald Arrow (flare tick, +1000 ranged attack power)",
+      "kind": "hit_ratio",
+      "variant": "flare_tick_rap",
+      "label_suffix": "flare_tick_rap",
+      "quote": "Creates an enchanted flare on the ground, causing nearby enemies to take ${$801935m1*$<scalingbp>+$RAP*0.2} Nature damage every $801935t1 sec,",
+      "effect": 0,
+      "expected": 1.743,
+      "observe_spell": 801935,
+      "cast_spell": 806924,
+      "cast_wait_ms": 7000,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "parts": 14,
+      "expected_source": "Emerald Arrow 806924 creates the Enchanted Flare 801935 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000) under the dummy; the tick reads ${$801935m1*$<scalingbp>+$RAP*0.2} = 269.185 at the reference ranged attack power 240 (packet token), of which $RAP*0.2 is 48 and the rest 221.185 (the tooltip own flat part). At RAP 1240 (QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only) the tick reads 221.185 + 248 = 469.185: ratio 469.185 / 269.185 = 1.7430 (the Quel'dorei Poison tick_rap precedent). One Emerald Arrow per trial at the dummy 10 yd away with one Advantage stack (a 2 s flare, one tick), 7000 ms apart (4000 ms cast); the non-critical ticks of 801935 are counted. 823764 removes the Nature resists in both arms."
+    },
+    {
+      "spell": 557333,
+      "name": "Bushwhack (stuns the target for 4 s)",
+      "kind": "cast_applies_aura",
+      "variant": "stun_duration",
+      "label_suffix": "stun_duration",
+      "quote": "Appear behind your target from the shadows, stunning them for $d.",
+      "expected_ms": 4000,
+      "applied_aura": 557333,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_spell": 557333,
+      "cast_target": "dummy",
+      "caster_auras": [
+        801345
+      ],
+      "observe_source": "Bushwhack 557333 (Stances 536870912 = form 30, Elude 801345 set as the precondition fixture) Effect[0] SPELL_EFFECT_TELEPORT_UNITS from TARGET_UNIT_CASTER to TARGET_DEST_TARGET_BACK with EffectRadiusIndex 7 = 2 yd, Effect[1] aura 12 SPELL_AURA_MOD_STUN on the enemy, DurationIndex 35 = 4000 ms ($d). The stun aura is read on the dummy right after the cast and its expiry pair times the 4 s."
+    },
+    {
+      "spell": 557333,
+      "name": "Bushwhack (the caster appears 2 yd behind the target)",
+      "kind": "metric_delta",
+      "variant": "appear_behind",
+      "label_suffix": "appear_behind",
+      "quote": "Appear behind your target from the shadows, stunning them for $d.",
+      "trigger_spell": 557333,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "position_x",
+      "fields": {},
+      "displacement": {
+        "bearing": 0
+      },
+      "before_expected": 0,
+      "expected": 7.5,
+      "after_at_least": 5.5,
+      "after_at_most": 9.0,
+      "tolerance": 1.5,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 10.0,
+            "expected": 2.0,
+            "tolerance": 1.5,
+            "source": "The caster stands 2 yd (EffectRadiusIndex 7) from the dummy after the teleport."
+          }
+        ]
+      },
+      "observe_source": "Bushwhack 557333 (Stances 536870912 = form 30, Elude 801345 set as the precondition fixture) Effect[0] SPELL_EFFECT_TELEPORT_UNITS from TARGET_UNIT_CASTER to TARGET_DEST_TARGET_BACK with EffectRadiusIndex 7 = 2 yd, Effect[1] aura 12 SPELL_AURA_MOD_STUN on the enemy, DurationIndex 35 = 4000 ms ($d). The dummy faces +x and the caster stands behind it (the Reave cond_behind precedent), 10 yd away; the destination behind the target is 2 yd on the caster side, so the caster moves about 10 - 2 = 8 yd forward (a destination in front would move it about 12 yd or more) and ends about 2 yd from the dummy; the first read (prove-10) was 7.20 yd, 2.8 yd from the dummy, the own reach of the dummy adding to the 2 yd, so the bands are 5.5 to 9.0 yd moved and 0.5 to 3.5 yd from the dummy."
+    },
+    {
+      "spell": 707534,
+      "name": "Highlander (a readied Falconstrike reduces the enemy healing for 8 s)",
+      "kind": "cast_applies_aura",
+      "variant": "heal_reduction_duration",
+      "label_suffix": "heal_reduction_duration",
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "expected_ms": 8000,
+      "applied_aura": 712428,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_spell": 806443,
+      "cast_target": "dummy",
+      "caster_auras": [
+        573060,
+        573338,
+        707534,
+        712427
+      ],
+      "read_after_ms": 450,
+      "observe_source": "Highlander ready aura 712427 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 712428 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -41 + 1 = -40% = $712428s1, DurationIndex 31 = 8000 ms = $712428d, StackAmount 4); Falconstrike 806443 is cast only while 573060, its ready aura 573338 and Highlander 707534 are on the caster, set as precondition fixtures together with the ready aura 712427 (the cost entry ready_free precedent); the cast consumes 712427 and applies 712428 to the enemy."
+    },
+    {
+      "spell": 707534,
+      "name": "Highlander (a readied Falconstrike reduces the enemy healing received by 40%)",
+      "kind": "metric_delta",
+      "variant": "heal_reduction_amount",
+      "label_suffix": "heal_reduction_amount",
+      "quote": "Each time you spawn a green Dreamflower you are granted 1 stack of Highlander.",
+      "trigger_spell": 806443,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          573060,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          573338,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707534,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712427,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 712428,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -40,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Highlander ready aura 712427 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 712428 (Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints -41 + 1 = -40% = $712428s1, DurationIndex 31 = 8000 ms = $712428d, StackAmount 4); Falconstrike 806443 is cast only while 573060, its ready aura 573338 and Highlander 707534 are on the caster, set as precondition fixtures together with the ready aura 712427 (the cost entry ready_free precedent); the cast consumes 712427 and applies 712428 to the enemy."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (a second sap on an enemy player frees the first sapped Humanoid)",
+      "kind": "metric_delta",
+      "variant": "single_target",
+      "label_suffix": "single_target",
+      "quote": "Can only affect 1 target at a time.",
+      "trigger_spell": 520568,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "select_dummy": true,
+      "target_entry": 6,
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        520568
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520568,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Blackjack 520568 tooltip: Can only affect 1 target at a time. Both phases cast a real Blackjack at the Humanoid dummy (Kobold Vermin 6, setup, Elude 801345 on the caster); the before phase is the control (the sap alone reads 1), the after phase then casts Blackjack at the enemy player (race 2): the sap must leave the dummy (0), the Abyssal Covenant single_target shape for a hostile target."
     }
   ],
   "player_observations": [],
