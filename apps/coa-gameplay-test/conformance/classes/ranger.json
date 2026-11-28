@@ -16932,6 +16932,55 @@
       ]
     },
     {
+      "spell": 800150,
+      "kind": "flat_chance_rate",
+      "variant": "combat_only_skirmish",
+      "label_suffix": "combat_only_skirmish",
+      "name": "Forest Herald (no green Dreamflower from a Skirmish cast out of combat, 20% in combat)",
+      "quote": "You can only spawn Dreamflowers while in combat.",
+      "chance_pct": 20,
+      "trigger_spell": 802039,
+      "trigger_target": "caster",
+      "learn": [
+        572732
+      ],
+      "setup": {
+        "spell": 572732,
+        "target": "dummy",
+        "power": 100,
+        "every": 1
+      },
+      "setup_wait_ms": 1500,
+      "cast_wait_ms": 1500,
+      "dummy_distance": 10,
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 802039
+      },
+      "event": {
+        "metric": "owned_creature_summon_count",
+        "entry": 454239
+      },
+      "cycles": 450,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 12,
+      "streams": 4,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Quick Shot 572732 is a single-target ranged shot cast at the stream's own dummy and Skirmish 802039 has three effects on the caster itself (target 1); the Dream Flower 561005 summons at the caster within 15 yd and the streams stand 100/(streams-1) yd apart."
+      },
+      "observe_source": "Forest Herald 800150 tooltip: Dreamflowers spawn only while in combat. ranger_flower_casts (AscensionRangerFlowers.cpp:248-258) returns when !player->IsInCombat(), then rolls ProcChance 20 for a family-27 spell whose CasterAuraSpell is Advantage 804329. Skirmish 802039 (family 27, CasterAuraSpell 804329, three effects on the caster, ManaCost 0, no Stances) is the trigger: cast on the caster it has no hostile target, so the cast cannot start combat (mentor decision 20: a hostile cast that starts combat counts as in combat, Spell.cpp:4058 before :4203, live log 2026-08-25-21.53.55 lines 70/77, 18720/18725, 24172/24176). Treatment: a real Quick Shot 572732 at the dummy before every cycle puts the caster in combat (Quick Shot has no CasterAuraSpell, it never rolls a flower itself), then Skirmish with Advantage set; 20% expected. Control (out_of_combat_control): the talent learned, each cycle repeats the Quick Shot, then .combatstop and an asserted combat 0 before the Skirmish cast: no 454239 summon may occur. Only summons are counted over casts of Skirmish 802039.",
+      "attempt_auras": [
+        {
+          "spell": 804329,
+          "stacks": 3,
+          "source": "Advantage 804329 held at three stacks before each cast (a precondition fixture, not the claim): Skirmish's CasterAuraSpell is Advantage, the stacks the metric_delta entry of Skirmish 802039 uses"
+        }
+      ],
+      "out_of_combat_control": true
+    },
+    {
       "spell": 520925,
       "name": "Petalkeeper (Red Dream heals the holder for 10% of the direct damage dealt)",
       "kind": "metric_delta",
