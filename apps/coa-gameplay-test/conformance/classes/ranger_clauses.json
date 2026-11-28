@@ -611,8 +611,17 @@
   {
     "spell": 520568,
     "clause": "Can only be used on Humanoids and Beasts that are not in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520568 behaviour_metric_delta undead_refused",
+      "520568 behaviour_metric_delta beast_allowed",
+      "520568 behaviour_metric_delta combat_control",
+      "520568 behaviour_metric_delta combat_refused"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lx/prove-01",
+    "claim_index": 47
   },
   {
     "spell": 520574,
@@ -830,9 +839,14 @@
     "spell": 520753,
     "clause": "and allows you to see nearby stealthed enemies for $520791d.",
     "labels": [
-      "520753 spell_duration 520791 #0"
+      "520753 spell_duration 520791 #0",
+      "520753 behaviour_metric_delta detect_stealth"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lx/prove-02",
+    "claim_index": 63
   },
   {
     "spell": 520753,
@@ -2025,9 +2039,14 @@
     "spell": 573057,
     "clause": "Increases the effectiveness of your Waterskins by $s1%.",
     "labels": [
-      "573057 effect_value e0 #0"
+      "573057 effect_value e0 #0",
+      "573057 behaviour_metric_delta waterskin_focus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lx/prove-02",
+    "claim_index": 151
   },
   {
     "spell": 573059,
@@ -3384,12 +3403,13 @@
       "707744 effect_value 704545e0 #0",
       "707744 spell_duration 704545 #1",
       "707744 behaviour_metric_delta haste_behind",
-      "707744 behaviour_metric_delta haste_behind_ranged"
+      "707744 behaviour_metric_delta haste_behind_ranged",
+      "707744 behaviour_metric_delta no_haste_front"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06",
+    "source_prove": "lx/prove-02",
     "claim_index": 252
   },
   {
