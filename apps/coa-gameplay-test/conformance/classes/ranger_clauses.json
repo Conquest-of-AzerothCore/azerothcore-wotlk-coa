@@ -464,9 +464,16 @@
     "spell": 500617,
     "clause": "Punch an enemy in the throat, interrupting the enemy's spellcast, preventing any spell from that school of magic from being cast for $d.",
     "labels": [
-      "500617 aura_duration_ms #0"
+      "500617 behaviour_expiry lockout"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "reason": "Throatpunch 2.0 s lockout end judged by the act-anchored arm at 10% (ten_percent_shift): 5% cannot bracket a 2000 ms end after the anchor error. Ruling D-200 (10% retry only where 5% cannot bracket, stated in the verdict), mentor M-r21; ADR 1361. 2 runs ok. Dropped data labels 500617 aura_duration_ms #0: linked to the behaviour expiry label measuring the same stated duration (mentor M-r23-1 link).",
+    "source_prove": "e34/prove-03",
+    "dropped_labels": [
+      "500617 aura_duration_ms #0"
+    ]
   },
   {
     "spell": 504008,
@@ -5518,9 +5525,17 @@
     "spell": 807330,
     "clause": "and silencing them for $807821d.",
     "labels": [
-      "807330 spell_duration 807821 #2"
+      "807330 behaviour_cast_applies_aura silence",
+      "807330 behaviour_expiry silence"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "reason": "Toxic Dart silence 2.5 s expiry pair judged at 10% shift with the anchored after wait (126/74, ADR 1360). Ruling D-200 (10% retry only where 5% cannot bracket, stated in the verdict), mentor M-r21. 2 runs ok. Dropped data labels 807330 spell_duration 807821 #2: linked to the behaviour expiry label measuring the same stated duration (mentor M-r23-1 link).",
+    "source_prove": "e34/prove-03",
+    "dropped_labels": [
+      "807330 spell_duration 807821 #2"
+    ]
   },
   {
     "spell": 807330,
