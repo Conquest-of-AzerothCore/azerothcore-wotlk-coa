@@ -17662,6 +17662,155 @@
       "expected": 1,
       "measure_actor": "dummy",
       "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. The same two casts as second_refused; the possess aura on A reads 1 after the second cast (A 1 / B 0 is the stock outcome)."
+    },
+    {
+      "spell": 804669,
+      "name": "Sticky Fingers (picking a hostile Humanoid's pocket opens a loot window with its pickpocket item)",
+      "kind": "metric_delta",
+      "variant": "pick_pocket",
+      "label_suffix": "pick_pocket",
+      "quote": "Pick an enemy target's pocket.",
+      "trigger_spell": 804669,
+      "target": "dummy",
+      "target_entry": 17336,
+      "dummy_distance": 3,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "loot_count",
+      "fields": {
+        "item": 5371
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Sticky Fingers 804669 Effect[0] SPELL_EFFECT_PICKPOCKET (71) on TARGET_UNIT_TARGET_ENEMY, Stances form 30 (Elude 801345 set as the fixture), RangeIndex 2. Spell::EffectPickPocket calls Player::SendLoot(LOOT_PICKPOCKETING), which fills the creature's loot from its pickpocketLootId (Player.cpp:8686-8700). Wrathscale Sorceress 17336 (type 7 Humanoid, pickpocketloot 17336: Piece of Coral 5371 at Chance 100, QuestRequired 0, acore_world.pickpocketing_loot_template) stands 3 yd away. loot_count of item 5371 in the caster's open loot window reads 0 with no cast and 1 after one real cast. Reference search 2026-11-28: coa-history spell 804669: 24 SPELL_CAST_SUCCESS and 8 SPELL_CAST_FAILED by players in 2 logs (aggregates only; no loot read in a combat log). The Elude form (30) is set through the Elude 801345 aura as the fixture; no stance fixture claim is made beyond that (Ranger owner question on form fixtures stays open)."
+    },
+    {
+      "spell": 570737,
+      "kind": "flat_chance_rate",
+      "variant": "peck_rate",
+      "label_suffix": "peck_rate",
+      "name": "Pecking (25% chance per War Falcon melee hit to cast Pecking 570749)",
+      "quote": "Your War Falcons and Dragonhawks now have a $h% chance to deal additional Physical damage to $570749x nearby enemies.",
+      "chance_pct": 25,
+      "learn": [
+        807119
+      ],
+      "trigger_spell": 572732,
+      "trigger_target": "dummy",
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "setup": {
+        "spell": 807119,
+        "target": "caster",
+        "every": 1
+      },
+      "layout": [
+        {
+          "do": "setup",
+          "wait_ms": 1500
+        },
+        {
+          "do": "start"
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 1500
+        },
+        {
+          "do": "wait",
+          "ms": 8000
+        },
+        {
+          "do": "end"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "trial": {
+        "metric": "pet_melee_hits",
+        "entry": 50393
+      },
+      "event": {
+        "metric": "owned_creature_spell_cast_count",
+        "spell": 570749,
+        "entry": 50393
+      },
+      "cycles": 220,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 4.2,
+      "parts": 24,
+      "observe_source": "Pecking 570737 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Pecking 570749, ProcChance 25 ($h); spell_proc row (rev_20260921_40_ranger_dead_procs.sql: ProcFlags 20 = done melee auto attack | done spell melee, HitMask 0 = the done default NORMAL|CRITICAL|ABSORB, SpellPhaseMask 2). Each cycle Falcon Diving 807119 summons a War Falcon 50393 (DurationIndex 29 = 12000 ms) at the caster and Quick Shot 572732 at the dummy 10 yd away sends it in. Trial: the falcon's landed melee hits seen by the caster (pet_melee_hits by entry 50393); event: a 570749 cast by a falcon (owned_creature_spell_cast_count, read 1.5 s and 11 s after the summon, inside the falcon's life). Control: 570737 unlearned for 2 cycles per part: no 570749 may appear. The falcon swings every 2000 ms (BaseAttackTime), about 4.4 landed hits per cycle (tool15 pilot: 87/335 and 85/337 against 25%); 24 parts x 220 cycles x 4.2 planned hits = 22,176 against the 19,966 the flip-proof rule needs at 24 parts (band 25% +/- 2 points, residual flip probability at most 1e-4 per band edge, 2e-4 both); one part is 222 cycles x 13.7 s = about 3,040 s of game time, inside the one hour accelerated cap. Single stream: pet_melee_hits counts every War Falcon swing the caster sees, so streams would pool other streams' falcons. Reference search 2026-11-28: coa-history spell 570749 (Pecking): 12,660 SPELL_DAMAGE events by minions in 7 logs (the proc fires in play; no per-swing trial to read a rate from), spell 570737: 0 events (a passive)."
+    },
+    {
+      "spell": 573059,
+      "kind": "flat_chance_rate",
+      "variant": "gut_rate",
+      "label_suffix": "gut_rate",
+      "name": "Gutpiercer (15% chance per War Falcon damage to cast Gutpiercer 803505 on the enemy)",
+      "quote": "Damage dealt by War Falcons and Dragonhawks now has a $h% chance to reduce the enemy's resistances by ${-($803505m1+$803505ppl1)} and increase their Magic damage taken by $803505s2% for $803505d.",
+      "chance_pct": 15,
+      "learn": [
+        807119
+      ],
+      "trigger_spell": 572732,
+      "trigger_target": "dummy",
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "setup": {
+        "spell": 807119,
+        "target": "caster",
+        "every": 1
+      },
+      "layout": [
+        {
+          "do": "setup",
+          "wait_ms": 1500
+        },
+        {
+          "do": "start"
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 1500
+        },
+        {
+          "do": "wait",
+          "ms": 8000
+        },
+        {
+          "do": "end"
+        },
+        {
+          "do": "wait",
+          "ms": 2000
+        }
+      ],
+      "trial": {
+        "metric": "pet_melee_hits",
+        "entry": 50393
+      },
+      "event": {
+        "metric": "owned_creature_spell_cast_count",
+        "spell": 803505,
+        "entry": 50393
+      },
+      "cycles": 150,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 4.2,
+      "parts": 24,
+      "observe_source": "Gutpiercer 573059 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Gutpiercer 803505, ProcChance 15 ($h); spell_proc row (rev_20260921_40_ranger_dead_procs.sql: ProcFlags 20, SpellTypeMask 1, SpellPhaseMask 2, HitMask 0): damage by a War Falcon rolls the 15%, and HandleProcTriggerSpellAuraProc casts 803505 from the pet onto the struck enemy. The War Falcon 50393 has no creature_template_spell rows, so its white swings are the only damage and pet_melee_hits (landed swings) is the trial; Pecking is not learned, so no spell damage adds trials. Each cycle Falcon Diving 807119 summons a War Falcon at the caster and Quick Shot 572732 at the dummy 10 yd away sends it in; the event is a 803505 cast by a falcon (owned_creature_spell_cast_count, per-cycle reads inside the 12000 ms life). Control: 573059 unlearned for 2 cycles per part: no 803505 cast may appear. 24 parts x 150 cycles x 4.2 planned hits = 15,120 against the 13,577 the flip-proof rule needs at 24 parts (band 15% +/- 2 points, residual flip probability at most 1e-4 per band edge); one part about 2,080 s of game time. Single stream for the reason of the Pecking entry. The forced-roll entry gut_aura keeps the aura's application and values; this entry measures only the chance. Reference search 2026-11-28: coa-history spell 803505 (Gutpiercer): 1,714 SPELL_AURA_APPLIED by minions in 7 logs (the effect happens in play), spell 573059: 0 events (a passive)."
     }
   ],
   "player_observations": [],
