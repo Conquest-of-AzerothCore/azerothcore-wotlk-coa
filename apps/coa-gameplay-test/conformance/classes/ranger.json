@@ -16892,6 +16892,252 @@
         ]
       },
       "expected_source": "Footpad's Adaptation 523493 and Greater Footpad's Adaptation 523513 each give +285 armor (Effect[0] aura 22) and +12 to every primary attribute (Effect[1] aura 29) and share spell_group 2100002 (EXCLUSIVE_HIGHEST, rev_20260928_22_ranger_adaptation_exclusive.sql). At the reference stats attack power is level x 2 + Strength + Agility - 20 = 291, so +12 Strength and +12 Agility add 24 attack power and a plain main-hand dagger swing (28.46 to 45.46, 1600 ms) gains 24 / 14 x 1.6 = 2.74 of about 70, +3.9%. Plain main-hand white hits at the dummy with Greater Footpad's set (control) and with Footpad's set too (treatment): the clause says it does not stack, so the mean ratio is 1.0 (bonus 0 within the 2 point band); a stacked reading would be about +3.9%. The dummy's armor and the class aura 887009 cancel in the ratio."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (an Undead target is refused)",
+      "kind": "metric_delta",
+      "variant": "undead_refused",
+      "label_suffix": "undead_refused",
+      "quote": "Can only be used on Humanoids and Beasts that are not in combat.",
+      "trigger_spell": 520568,
+      "target": "dummy",
+      "target_entry": 201,
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520568
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Blackjack 520568 TargetCreatureType 65 (Beast 1 | Humanoid 64, Spell.dbc 4e4ed9ba) and AttributesEx SPELL_ATTR1_ONLY_PEACEFUL_TARGETS (SpellInfo.cpp:2018 refuses a target in combat with SPELL_FAILED_TARGET_AFFECTING_COMBAT 110; SpellInfo.cpp:2143 refuses a creature type outside the mask with SPELL_FAILED_BAD_TARGETS 12). Stances 536870912 (form 30), so Elude 801345 is set as the precondition fixture on the caster in both phases. The dummy is Brittlebones Skeleton 201 (creature_template type 6 Undead, hostile faction 21, not in combat). The uncast before phase reads 0 (no cast); the after phase casts a real Blackjack at it and reads the refusal code 12 (SPELL_FAILED_BAD_TARGETS, SharedDefines.h:1062). The Humanoid (Kobold Vermin 6, sap_duration) and Beast (beast_allowed) are the allowed controls."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (a Beast target not in combat is sapped)",
+      "kind": "metric_delta",
+      "variant": "beast_allowed",
+      "label_suffix": "beast_allowed",
+      "quote": "Can only be used on Humanoids and Beasts that are not in combat.",
+      "trigger_spell": 520568,
+      "target": "dummy",
+      "target_entry": 69,
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520568,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Blackjack 520568 TargetCreatureType 65 (Beast 1 | Humanoid 64, Spell.dbc 4e4ed9ba) and AttributesEx SPELL_ATTR1_ONLY_PEACEFUL_TARGETS (SpellInfo.cpp:2018 refuses a target in combat with SPELL_FAILED_TARGET_AFFECTING_COMBAT 110; SpellInfo.cpp:2143 refuses a creature type outside the mask with SPELL_FAILED_BAD_TARGETS 12). Stances 536870912 (form 30), so Elude 801345 is set as the precondition fixture on the caster in both phases. The dummy is Timber Wolf 69 (type 1 Beast, level 2, faction 32, not in combat): the sap 520568 is on it 500 ms after one real cast (1) and absent in the uncast before phase (0)."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (a Humanoid target not in combat is sapped, with the grouped ally of the combat arm)",
+      "kind": "metric_delta",
+      "variant": "combat_control",
+      "label_suffix": "combat_control",
+      "quote": "Can only be used on Humanoids and Beasts that are not in combat.",
+      "trigger_spell": 520568,
+      "target": "dummy",
+      "target_entry": 6,
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "grouped_ally": {
+        "dy": -1,
+        "grouped": true
+      },
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520568,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Blackjack 520568 TargetCreatureType 65 (Beast 1 | Humanoid 64, Spell.dbc 4e4ed9ba) and AttributesEx SPELL_ATTR1_ONLY_PEACEFUL_TARGETS (SpellInfo.cpp:2018 refuses a target in combat with SPELL_FAILED_TARGET_AFFECTING_COMBAT 110; SpellInfo.cpp:2143 refuses a creature type outside the mask with SPELL_FAILED_BAD_TARGETS 12). Stances 536870912 (form 30), so Elude 801345 is set as the precondition fixture on the caster in both phases. Control of combat_refused with the same fixture (Kobold Vermin 6 at 10 yd, a grouped ally 1 yd from the caster) and no combat: the sap is on the dummy after one real cast (1), absent in the uncast before phase (0)."
+    },
+    {
+      "spell": 520568,
+      "name": "Blackjack (a Humanoid already in combat is refused)",
+      "kind": "metric_delta",
+      "variant": "combat_refused",
+      "label_suffix": "combat_refused",
+      "quote": "Can only be used on Humanoids and Beasts that are not in combat.",
+      "trigger_spell": 520568,
+      "target": "dummy",
+      "target_entry": 6,
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "grouped_ally": {
+        "dy": -1,
+        "grouped": true
+      },
+      "dummy_casts_at_caster": {
+        "spell": 2653,
+        "casts": 3,
+        "gap_ms": 1000,
+        "lead_ms": 500,
+        "target": "ally"
+      },
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 520568
+      },
+      "before_expected": 0,
+      "expected": 110,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Blackjack 520568 TargetCreatureType 65 (Beast 1 | Humanoid 64, Spell.dbc 4e4ed9ba) and AttributesEx SPELL_ATTR1_ONLY_PEACEFUL_TARGETS (SpellInfo.cpp:2018 refuses a target in combat with SPELL_FAILED_TARGET_AFFECTING_COMBAT 110; SpellInfo.cpp:2143 refuses a creature type outside the mask with SPELL_FAILED_BAD_TARGETS 12). Stances 536870912 (form 30), so Elude 801345 is set as the precondition fixture on the caster in both phases. The dummy (Kobold Vermin 6) casts Damage 100 (TEST) 2653 at the grouped ally three times in the uncast before phase (the dummy_casts_at_caster point phase_steps), so it is in combat with the ally and the caster, which keeps Elude, is never hit. The before phase reads 0 (no cast); the after phase casts a real Blackjack at the dummy and reads the refusal code 110 (SPELL_FAILED_TARGET_AFFECTING_COMBAT, SharedDefines.h:1160). combat_control is the same fixture without the dummy's casts: accepted."
+    },
+    {
+      "spell": 707744,
+      "name": "Highwayman (a melee critical strike from in front gives no haste)",
+      "kind": "metric_delta",
+      "variant": "no_haste_front",
+      "label_suffix": "no_haste_front",
+      "quote": "Direct critical strikes while behind your target increase your haste by $704545s1% for $704545d,",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1600.0,
+      "expected": 1600.0,
+      "tolerance": 1.0,
+      "observe_source": "Same fixture as haste_behind, but the after phase's Wild Strike 501732 is cast after the caster steps 3.5 yd along x (relocate_before_trigger), from x=0 to 0.5 yd past the dummy centre at x=3, so it stands in front of the dummy, which faces +x like the caster (a summoned fixture takes the summoner's orientation). Spell::CheckCast refuses UNIT_NOT_INFRONT only when the target is outside the caster's arc AND outside IsWithinBoundaryRadius (Spell.cpp:7392, Unit::IsWithinBoundaryRadius uses max(boundary radius, MIN_MELEE_REACH)); within it the cast goes through although the caster still faces +x. The uncast before phase has no trigger cast, so the step is made once (prove-01 stepped it twice when both phases cast, 7 yd from the dummy, and the second cast was refused with 134). The proc gate is !victim->HasInArc(M_PI, ranger) (aura_ascension_ranger_highwayman::CheckProc, AscensionRangerTalents.cpp), false in front. void_on_cast_failure makes a refused cast unmeasured; haste_behind is the positive control of the same pair.",
+      "trigger_spell": 501732,
+      "gate_spell": 707744,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "relocate_before_trigger": {
+        "dx": 3.5
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 520753,
+      "name": "Guise (the caster sees a stealthed enemy within its arc)",
+      "kind": "metric_delta",
+      "variant": "detect_stealth",
+      "label_suffix": "detect_stealth",
+      "quote": "and allows you to see nearby stealthed enemies",
+      "trigger_spell": 520753,
+      "target": "caster",
+      "measure_actor": "caster",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          2144558,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "can_detect",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Guise 520753 Effect[0] triggers 520791 on the caster, whose Effect[2] is SPELL_AURA_DETECT_STEALTH (228), BasePoints -1 + 1 = 0, MiscValue 0 (general stealth), DurationIndex 8 (Spell.dbc 4e4ed9ba). WorldObject::CanDetectStealthOf (Object.cpp:2065-2100) returns true for a unit in the observer's arc when the observer holds aura 228 of that stealth type, before any detection value is computed, so the strength of Stealth Dummy 2144558 (aura 16, 999999 + 1) does not hide the dummy from the aura holder. Elude 801345 (Effect[2] aura 36 MOD_SHAPESHIFT form 30, the form Guise needs) is cast for real before each reading as a setup cast in both phases, 1500 ms before it, which also lets the dummy's stealth settle (prove-01 read can_detect 1 in the before phase one tick after set_aura). The dummy carries Stealth Dummy in both phases, 10 yd in front of the caster: Unit::CanSeeOrDetect of the caster reads 0 in the uncast before phase (the dummy hidden, the control) and 1 after one real Guise cast.",
+      "setup_casts": [
+        801345
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "setup_in_before": true
+    },
+    {
+      "spell": 573057,
+      "name": "Improved Waterskins (the Waterskin drink restores 31 Focus instead of 25)",
+      "kind": "metric_delta",
+      "variant": "waterskin_focus",
+      "label_suffix": "waterskin_focus",
+      "quote": "Increases the effectiveness of your Waterskins by $s1%.",
+      "trigger_spell": 800269,
+      "target": "caster",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_power": [
+        2,
+        0,
+        0
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 800269
+      },
+      "before_expected": 25,
+      "expected": 56,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Improved Waterskins 573057 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 24 + 1 = 25 ($s1), SpellClassMask[2] 2 (Spell.dbc 4e4ed9ba). The Waterskin drink 800269 (the use spell of the Crude Waterskin item 10521) has SpellFamilyFlags[2] 2 and Effect[2] SPELL_EFFECT_ENERGIZE_PCT on Focus (MiscValue 2), BasePoints 24 + 1 = 25 percent of the maximum Focus (Spell::EffectEnergizePct, SpellEffects.cpp:3032-3062: CalculatePct(maxPower, damage)); the modifier is applied to the effect value by Unit::ApplyEffectModifiers (Unit.cpp:12985-12990), 25 x 1.25 = 31.25, truncated to 31. The caster's Focus is set to 0 before each cast with regeneration off; the energize events of 800269 read 25 per cast without the talent (before phase) and 31 with it learned. spell_energize_total is a running total since the scenario started: the after reading is 25 (before phase) + 31 (after phase) = 56 (prove-01 read 25 and 56)."
     }
   ],
   "player_observations": [],
