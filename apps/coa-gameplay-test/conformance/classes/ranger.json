@@ -17497,6 +17497,19 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "Improved Waterskins 573057 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 24 + 1 = 25 ($s1), SpellClassMask[2] 2 (Spell.dbc 4e4ed9ba). The Waterskin drink 800269 (the use spell of the Crude Waterskin item 10521) has SpellFamilyFlags[2] 2 and Effect[2] SPELL_EFFECT_ENERGIZE_PCT on Focus (MiscValue 2), BasePoints 24 + 1 = 25 percent of the maximum Focus (Spell::EffectEnergizePct, SpellEffects.cpp:3032-3062: CalculatePct(maxPower, damage)); the modifier is applied to the effect value by Unit::ApplyEffectModifiers (Unit.cpp:12985-12990), 25 x 1.25 = 31.25, truncated to 31. The caster's Focus is set to 0 before each cast with regeneration off; the energize events of 800269 read 25 per cast without the talent (before phase) and 31 with it learned. spell_energize_total is a running total since the scenario started: the after reading is 25 (before phase) + 31 (after phase) = 56 (prove-01 read 25 and 56)."
+    },
+    {
+      "spell": 500617,
+      "name": "Throatpunch (2 sec school lockout)",
+      "kind": "school_lockout",
+      "variant": "lockout",
+      "label_suffix": "lockout",
+      "quote": "interrupting the enemy's spellcast, preventing any spell from that school of magic from being cast for $d.",
+      "interrupt_spell": 500617,
+      "cast_spell": 500617,
+      "channel_spell": 12051,
+      "observe_source": "Throatpunch 500617 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST, DurationIndex 39 = 2000 ms ($d), instant (Spell.dbc). The dummy channels Evocation 12051 (Arcane, PreventionType 1, ChannelInterruptFlags 31756, 8 s); Arcane is unlocked before 500617 (control = 0), locked before 2000 ms and free after 2000 ms (Creature::ProhibitSpellSchool). Same shape as Aneurysm 806099 (Blood Mage).",
+      "ten_percent_shift": true
     }
   ],
   "player_observations": [],
