@@ -288,6 +288,10 @@ class aura_ascension_ranger_freedom_recipients : public AuraScript
         Acore::UnitListSearcher<Acore::AnyGroupedUnitInObjectRangeCheck> searcher(owner, allies, check);
         Cell::VisitObjects(owner, searcher, radius);
         allies.remove(owner);
+        allies.remove_if([this, owner](Unit* ally)
+        {
+            return !sScriptMgr->CanUnitAssist(owner, ally, GetSpellInfo());
+        });
         if (allies.size() < cap)
             return true;
 
