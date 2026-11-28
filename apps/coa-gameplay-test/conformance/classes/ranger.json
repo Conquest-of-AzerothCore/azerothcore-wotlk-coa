@@ -16343,20 +16343,6 @@
       "observe_source": "Whipvine Arrow 806342 (MaxAffectedTargets 6, ChainTarget 5, radius index 13 = 10 yd) is limited by spell_ascension_ranger_whipvine_targets (AscensionRangerSecondary.cpp:207-239) to the Advantage stacks (at most 5); the tooltip $704337S1/1000 reads 999 + 1 = 1000 -> 1: one additional nearby target per stack. Five more dummies stand 10.5 to 12.5 yd from the caster beside the dummy at 10 yd (six enemies, inside 10 yd of the primary, in line of sight). With 5 stacks the arrow damages the primary and 5 more: 6 hits of 806342 summed over the six (area_sum), 0 in the before phase."
     },
     {
-      "spell": 804939,
-      "name": "Excessive But Necessary (Elude cooldown -4 sec)",
-      "kind": "cost_gate",
-      "variant": "elude",
-      "label_suffix": "elude",
-      "quote": "Reduces the cooldown of Elude and Knockout by $/1000;s1 sec.",
-      "gated_spell": 801345,
-      "resource": "cooldown",
-      "reduction": 4000,
-      "margin_ms": 400,
-      "target": "caster",
-      "observe_source": "$/1000;s1 = 4 (804939 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 11 SPELLMOD_COOLDOWN, EffectBasePoints[0] -4001 + 1 = -4000 ms, EffectSpellClassMask[0] 32, EffectSpellClassMask[1] 8). Elude 801345 (SpellFamilyFlags[1] 8, RecoveryTime 10000, CategoryRecoveryTime 10000) goes from 10000 ms to 6000 ms; its cooldown starts when the Elude aura ends (COOLDOWN_ON_EVENT), which the cost_gate cooldown step ends by cancelling the aura after the cast (tool T19, prove-02 of tool9 read 67 without, 0 with, 67 beyond in both runs). Knockout 801435 (SpellFamilyFlags[0] 32, RecoveryTime 18000) has its own entry: 2 of 2 spells named in the clause are tested."
-    },
-    {
       "spell": 801345,
       "name": "Elude (an enemy player 20 yd away no longer sees the stealthed Ranger)",
       "kind": "metric_delta",
