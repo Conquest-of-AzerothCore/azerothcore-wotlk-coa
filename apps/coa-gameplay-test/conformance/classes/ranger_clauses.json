@@ -1248,12 +1248,13 @@
     "clause": "Increases your Physical and Nature damage dealt by $632512s1% for each War Falcon or Dragonhawk you have active.",
     "labels": [
       "532261 effect_value 632512e0 #0",
-      "532261 behaviour_metric_delta one_dragonhawk"
+      "532261 behaviour_metric_delta one_dragonhawk",
+      "532261 behaviour_hit_ratio one_dragonhawk_damage"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
+    "source_prove": "prove-01",
     "claim_index": 97
   },
   {
@@ -1374,8 +1375,15 @@
   {
     "spell": 560341,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560341 behaviour_metric_delta period_below_gate",
+      "560341 behaviour_metric_delta period_above_gate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-01",
+    "claim_index": 108
   },
   {
     "spell": 560344,
@@ -3927,9 +3935,14 @@
     "spell": 800358,
     "clause": "dealing ${$801192m1+$801192ppl1}% Ranged Weapon Damage.",
     "labels": [
-      "800358 effect_value 801192e0 #2"
+      "800358 effect_value 801192e0 #2",
+      "800358 script_hit 801192 arrow_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 307
   },
   {
     "spell": 800358,
@@ -4812,9 +4825,16 @@
     "labels": [
       "582530 effect_value e1 #0",
       "582530 effect_value e1 #1",
-      "582530 effect_value e0 #2"
+      "582530 effect_value e0 #2",
+      "582530 behaviour_hit_ratio rap_daggers",
+      "582530 behaviour_hit_ratio rap_daggers mean_ratio",
+      "582530 behaviour_hit_ratio rap_polearm"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02",
+    "claim_index": 376
   },
   {
     "spell": 805888,
