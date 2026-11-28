@@ -49,7 +49,9 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [],
+  "known_auras": [
+    887019
+  ],
   "probe_auras": [],
   "extra_spells": [
     {
@@ -51290,6 +51292,1735 @@
           100
         ]
       ]
+    },
+    {
+      "spell": 520566,
+      "name": "Wildclaw (dual-wield off-hand 504240 normalized weapon damage + half flat bonus: [46, 55])",
+      "kind": "metric_delta",
+      "variant": "oh_hit",
+      "label_suffix": "oh_hit",
+      "quote": "Strike with both weapons",
+      "weapon_set": "Mountain King",
+      "trigger_spell": 520566,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 main-hand strike lands once on dummy while dual-wielding."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504240,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw (Offhand) 504240 triggered by 520566 Effect[1] lands once on dummy."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504240,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 51,
+      "after_at_least": 46,
+      "after_at_most": 55,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Proves 'Strike with both weapons' using per-entry weapon_set 'Mountain King' (ADR 1331; dual 2028 Hammer 1H Mace MH+OH, 19.98-33.30, normalized speed 2.4, native Dual Wield 674). Spell.dbc 520566 Effect[1] 142 SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE (BasePoints 80 + DieSides 1 + floor(4 * 0.833334) = 84 at level 60; SpellEffects.cpp:1862-1867) triggers Wildclaw (Offhand) 504240 (AttributesEx3 16777216 SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON, Effect[0] 121 SPELL_EFFECT_NORMALIZED_WEAPON_DMG). Under OFF_ATTACK (SpellEffects.cpp:4714-4723, Unit.cpp:519 TOTAL_PCT 0.5), off-hand normalized weapon roll at ref AP 126 is 0.5*(19.98..33.30 + 126/14*2.4) = 20.79..27.45 plus int32(84*0.5) = 42 -> 62..69; times Primalist tuning 887019 (0.85, AscensionClassTuning.h:40) and dummy 36 armor (528..562 -> 0.9073..0.9124) = 47.8..53.5 -> band [46, 55] (midpoint 51; excludes 0, weapon-only [15..22], and unhalved MH-scale [96..110]). Anti-crit fixture 33143 on dummy; ally_arm confirms both MH 520566 and OH 504240 hit once with 0 cast failures. Paired with oh_2h_no_offhand_control. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 520566,
+      "name": "Wildclaw (negative control: 2H without off-hand suppresses off-hand 504240 while MH 520566 still hits)",
+      "kind": "metric_delta",
+      "variant": "oh_2h_no_offhand_control",
+      "label_suffix": "oh_2h_no_offhand_control",
+      "quote": "Strike with both weapons",
+      "weapon_set": "Wildwalker",
+      "trigger_spell": 520566,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms main-hand Wildclaw 520566 still lands 1 hit with 2H War Maul 2533."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw 520566 cast succeeds (0 failures; triggered 504240 legitimately refuses with SPELL_FAILED_EQUIPPED_ITEM_CLASS_OFFHAND when no off-hand weapon is equipped)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504240,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "No-off-hand negative control for Wildclaw 520566 'Strike with both weapons' using weapon_set 'Wildwalker' (2H War Maul 2533 in slot 15 auto-unequips the class-31 starter Stone Mallet 629941 from slot 16, AscensionCustomClassData.h:1770-1771): Spell::CheckItems (Spell.cpp:8064-8070) checks Player::GetWeaponForAttack(OFF_ATTACK) for SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON and returns SPELL_FAILED_EQUIPPED_ITEM_CLASS_OFFHAND when slot 16 is empty, so triggered Wildclaw (Offhand) 504240 lands 0 hits (0 -> 0, tol 0) while ally_arm proves main-hand 520566 still casts cleanly (cast_failure 0) and hits dummy once (0 -> 1). (Note: off-hand disarm aura 47974 does not suppress triggered 504240 because Spell.cpp:8066 calls GetWeaponForAttack(OFF_ATTACK) with usableCheck=false.) Paired with oh_hit. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 704099,
+      "name": "Totem Warrior (dual-wield Wildclaw fires 2 extra strikes 555732: MH 520566 + OH 504240)",
+      "kind": "metric_delta",
+      "variant": "dual_wield_both_weapons",
+      "label_suffix": "dual_wield_both_weapons",
+      "quote": "with both weapons",
+      "weapon_set": "Mountain King",
+      "trigger_spell": 520566,
+      "gate_spell": 704099,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        500939
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "player_attack_power": 1000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw main-hand 520566 lands 1 hit in control and 1 hit in treatment (2 cumulative)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504240,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Wildclaw off-hand 504240 lands 1 hit in control and 1 hit in treatment (2 cumulative)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 555732,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Proves Totem Warrior 704099 'with both weapons' under per-entry weapon_set 'Mountain King' (ADR 1331; dual 2028 Hammer MH+OH). rev_1789913110501354400.sql binds spell_ascension_totem_warrior (AscensionPrimalistSecondary.cpp:68-103) to both -800140 (Wildclaw 520566) and 504240 (Wildclaw Offhand): before learning 704099, casting Wildclaw under Boon of the Bear 500939 lands 1 MH + 1 OH hit and 0 Totem Warrior 555732 strikes; after learning 704099, BOTH 520566 and 504240 fire 555732 (spell_damage_count 0 -> 2, tol 0, strictly excluding 1 MH-only strike and 0). Paired with dual_wield_both_weapons_ratio and dual_wield_2h_no_offhand_control. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 704099,
+      "name": "Totem Warrior (dual-wield 555732 total deals 40% of combined MH 520566 + OH 504240 damage)",
+      "kind": "metric_delta",
+      "variant": "dual_wield_both_weapons_ratio",
+      "label_suffix": "dual_wield_both_weapons_ratio",
+      "quote": "with both weapons",
+      "weapon_set": "Mountain King",
+      "trigger_spell": 520566,
+      "gate_spell": 704099,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        500939
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "player_attack_power": 2000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 555732,
+              "target": "dummy"
+            },
+            "count_metric": "spell_damage_count",
+            "source": "Total damage of the 2 Totem Warrior 555732 strikes (MH + OH)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "count_metric": "spell_damage_count",
+            "source": "Main-hand Wildclaw 520566 damage."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "fields": {
+              "spell": 504240,
+              "target": "dummy"
+            },
+            "count_metric": "spell_damage_count",
+            "source": "Off-hand Wildclaw 504240 damage."
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": [
+              1,
+              2
+            ],
+            "expected": 0.4,
+            "tolerance": 0.005,
+            "floor_count": 2,
+            "source": "AscensionPrimalistSecondary.cpp:92: each of MH 520566 and OH 504240 triggers 555732 for int32(hit * 40 / 100), so sum(555732) / (520566 + 504240) == 0.40 +- 0.005."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 555732,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Damage-ratio proof for dual-wield Totem Warrior 704099 under weapon_set 'Mountain King' at +2000 AP (33143 non-crit on dummy): uncast control reads 0; after casting Boon of the Bear 500939 + Wildclaw 520566, both MH 520566 and OH 504240 land and fire 2 strikes of 555732 (each int32(hit * 40 / 100), bypassing modifiers/armor per AscensionPrimalistSecondary.cpp:303-310). ally_arm.ratios verifies 555732 / (520566 + 504240) == 0.40 +- 0.005 (floor_count 2, strictly excluding MH-only ~0.27 and doubled 0.80). Paired with dual_wield_both_weapons and dual_wield_2h_no_offhand_control. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 704099,
+      "name": "Totem Warrior (negative control: 2H without off-hand drops 555732 strikes from 2 to 1)",
+      "kind": "metric_delta",
+      "variant": "dual_wield_2h_no_offhand_control",
+      "label_suffix": "dual_wield_2h_no_offhand_control",
+      "quote": "with both weapons",
+      "weapon_set": "Wildwalker",
+      "trigger_spell": 520566,
+      "gate_spell": 704099,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        500939
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1100,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 520566,
+              "target": "dummy"
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Main-hand Wildclaw 520566 lands 1 hit per phase (2 cumulative)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504240,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "With 2H War Maul 2533 auto-unequipping starter off-hand 629941 from slot 16, off-hand Wildclaw 504240 lands 0 hits in both phases."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 520566
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Wildclaw 520566 cast succeeds (0 failures; triggered 504240 refuses with SPELL_FAILED_EQUIPPED_ITEM_CLASS_OFFHAND)."
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 555732,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "No-off-hand negative control for Totem Warrior 704099 'with both weapons' under weapon_set 'Wildwalker' (2H War Maul 2533 in slot 15 auto-unequips starter Stone Mallet 629941 from slot 16, AscensionCustomClassData.h:1770-1771): Spell.cpp:8066 refuses off-hand 504240 (0 hits in both phases) while MH 520566 lands 1 hit per phase; learning 704099 yields exactly 1 strike of 555732 (0 -> 1, tol 0) instead of 2 in dual_wield_both_weapons, proving the 2nd 555732 strike comes specifically from off-hand 504240. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 303014,
+      "name": "Power Hammer (1H weapon grants +10% Rage standalone and does NOT apply 2H bonus 303030)",
+      "kind": "metric_delta",
+      "variant": "rage_1h",
+      "label_suffix": "rage_1h",
+      "quote": "You now generate $s2% more Rage from damage dealt,",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 303014,
+      "gate_spell": 303014,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "force_crit": "melee",
+      "player_attack_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          47974,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 303030
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "AscensionPrimalistPowerHammer.cpp:19-24: with 1H Hammer 2028 (INVTYPE_WEAPON != INVTYPE_2HWEAPON), TwoHandedRage 303030 (+15%) must remain absent."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0,
+              "critical": true
+            },
+            "before_expected": 2,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms exact 2 forced main-hand melee crits land in before and 2 in after (4 cumulative)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 1
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms 47974 (SPELL_AURA_MOD_DISARM_OFFHAND) suppresses off-hand swings from starter Stone Mallet 629941 in slot 16."
+          }
+        ]
+      },
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 250,
+      "expected": 525,
+      "expected_ratio": 2.1,
+      "tolerance": 0.04,
+      "wait_ms": 110000,
+      "expire_ms": 500,
+      "observe_source": "$s2 = 10% (Spell.dbc 303014 Effect[1] aura 213 SPELL_AURA_MOD_RAGE_FROM_DAMAGE_DEALT BasePoints 9 + DieSides 1 = +10%). Uses per-entry weapon_set 'Geomancy' (ADR 1331; 1H Hammer 2028 INVTYPE_WEAPON slot 15, 19.98-33.30, speed 2400 ms) plus Disarm Shield Test 47974 (SPELL_AURA_MOD_DISARM_OFFHAND) suppressing off-hand swings from the class-31 starter Stone Mallet 629941 left in slot 16 (AscensionCustomClassData.h:1770-1771; ally_arm confirms hand 1 == 0). AscensionPrimalistPowerHammer.cpp:15-25 gates TwoHandedRage 303030 (+15% au=213) strictly on INVTYPE_2HWEAPON, so with 1H 2028 equipped aura 303030 stays 0 in both phases (verified by ally_arm). Wait_ms 110000 drains starting Rage out of combat before before swings; at player_attack_power 1000 (total AP 1126, 2 forced MH crits per phase, Unit.cpp:1256 weaponSpeedHitFactor uint32(2.4*3.5)*2 = 16, Unit::RewardRage Unit.cpp:17780 rageconversion = 230.6), before yields ~264-272 raw Rage and after adds 1.10x (~290-300) -> cumulative ~554-572 (< 1000 cap), cumulative ratio after/before = 1 + 1.10 = 2.10 +- 0.04 ([2.06, 2.14], strictly excluding 2.00 unmodified and 2.25 2H leaked). Paired with rage_2h (2.25x with 303030 active under 2H War Maul 2533) to isolate both +10% base (row 53) and +15% 2H-only bonus (row 54). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Hammer grants Bestial Might 801242 and not Primal Might 704098)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_grant",
+      "label_suffix": "bestial_might_grant",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 704098
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "With 1H Hammer 2028 equipped, Primal Might 704098 must remain absent."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 563262
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "With 1H Hammer 2028 equipped, Primal Might's Wildclaw bonus 563262 must remain absent."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 801242
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionPrimalistWeapons.cpp:24-66 (rev_20260913_01_primal_weapons.sql, rev_20261020_82_coa_primal_weapons_spellbook_patch.sql): casting 537218 (15% base mana, cast_power 2000) in spec 59 under per-entry weapon_set 'Geomancy' (ADR 1331; 1H Hammer 2028 INVTYPE_WEAPON) grants Bestial Might 801242 (0 -> 1, tol 0) while leaving Primal Might 704098 and Wildclaw bonus 563262 absent (0 -> 0). Paired with 2H counterpart primal_might_grant. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might: Physical crit enrages player with 806070 for 8 sec)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_player_enrage_duration",
+      "label_suffix": "bestial_might_player_enrage_duration",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 582532,
+      "gate_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        537218
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801242
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 537218 granted Bestial Might 801242 under 1H Hammer 2028."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Physical Seismic Spike 582532 landed 1 critical hit in treatment."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806070
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7300,
+          7800
+        ],
+        "expired": [
+          8200,
+          8700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$806070d = 8000 ms (Spell.dbc 806070 Talonfury DurationIndex 31 = 8000 ms, Mechanic 31 Enrage; rev_20260913_01_primal_weapons.sql spell_proc 801242 SchoolMask 1 Physical, ProcFlags 332116, HitMask 2 CRITICAL, Chance 100; AscensionPrimalistWeapons.cpp:111-128). Under weapon_set 'Geomancy' (1H Hammer 2028) in spec 59: uncast control reads 806070 == 0; treatment casts 537218 (granting 801242) then Physical Seismic Spike 582532 (SchoolMask 1, DmgClass 1, forced spell crit -> 1 Physical crit, no auto-attacks so 806070's 2 melee charges stay intact) and reads 806070 == 1 at 7500 ms (game_time [7300, 7800], strictly > 7200 ms = -10%) and 0 at 8500 ms (game_time [8200, 8700], strictly < 8800 ms = +10%). Paired with bestial_might_noncrit_control, bestial_might_nonphysical_crit_control, and bestial_might_2h_control. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might negative control: non-crit Physical hit does not enrage)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_noncrit_control",
+      "label_suffix": "bestial_might_noncrit_control",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 582532,
+      "gate_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        537218
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801242
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Bestial Might 801242 is active in treatment."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Physical Seismic Spike 582532 landed 1 hit."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms 33143 kept Seismic Spike 582532 non-critical (0 crits)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806070
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Non-critical negative control for Bestial Might 801242 (AscensionPrimalistWeapons.cpp:115 PROC_HIT_CRITICAL): with 1H Hammer 2028 and 801242 active, a non-crit Physical Seismic Spike 582532 (33143 on dummy; 1 hit, 0 crits) leaves Talonfury 806070 absent (0 -> 0, tol 0). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might negative control: non-Physical Fire crit does not enrage)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_nonphysical_crit_control",
+      "label_suffix": "bestial_might_nonphysical_crit_control",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 803829,
+      "gate_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        537218
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801242
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Bestial Might 801242 is active in treatment."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 803829,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms non-Physical Fire Magma Fissure 803829 landed 1 critical hit."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806070
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Non-Physical school negative control for Bestial Might 801242 (AscensionPrimalistWeapons.cpp:115 SPELL_SCHOOL_MASK_NORMAL; rev_20260913_01_primal_weapons.sql SchoolMask 1): with 1H Hammer 2028 and 801242 active, a forced-crit Fire Magma Fissure 803829 (SchoolMask 4 Fire, spellpen 823764; 1 crit landed) leaves Talonfury 806070 absent (0 -> 0, tol 0). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (2H negative control: 2H Physical crit does not grant Bestial Might enrage 806070)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_2h_control",
+      "label_suffix": "bestial_might_2h_control",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Wildwalker",
+      "trigger_spell": 582532,
+      "gate_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        537218
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 704098
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 2H War Maul 2533 grants Primal Might 704098."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801242
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Bestial Might 801242 stays absent under 2H War Maul 2533."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Physical Seismic Spike 582532 landed 1 critical hit under 2H."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806070
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "2H weapon negative control for 'While wielding a one-handed weapon': under weapon_set 'Wildwalker' (2H War Maul 2533 INVTYPE_2HWEAPON), casting 537218 grants Primal Might 704098 (1) and not Bestial Might 801242 (0), so a Physical critical strike (Seismic Spike 582532, 1 crit) leaves Talonfury 806070 absent (0 -> 0, tol 0). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might: Physical crit enrages active pet with 806071 for 8 sec)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_pet_enrage_duration",
+      "label_suffix": "bestial_might_pet_enrage_duration",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 582532,
+      "gate_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        537218
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801242
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 537218 granted Bestial Might 801242 under 1H Hammer 2028."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806070
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms player Talonfury 806070 is also active at 7500 ms."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Physical Seismic Spike 582532 landed 1 critical hit."
+          }
+        ]
+      },
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 806071
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7300,
+          7800
+        ],
+        "expired": [
+          8200,
+          8700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Pet half of '$806070d' (Spell.dbc 806071 Pet Talonfury DurationIndex 31 = 8000 ms, Mechanic 31 Enrage; AscensionPrimalistWeapons.cpp:126-127 casts SPELL_PET_TALONFURY 806071 on active alive pet). Under weapon_set 'Geomancy' (1H Hammer 2028) with tamed pet (spec 59, passive pet_stance 0 so pet does not consume charges): uncast control reads pet_aura_stacks(806071) == 0; after 537218 + forced-crit Physical Seismic Spike 582532, reads pet_aura_stacks(806071) == 1 at 7500 ms (game_time [7300, 7800], > 7200 ms) and 0 at 8500 ms (game_time [8200, 8700], < 8800 ms, excluding +-10% on both sides). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might: Talonfury 806070 increases player melee haste by 10%)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_player_haste",
+      "label_suffix": "bestial_might_player_haste",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 582532,
+      "gate_spell": 537218,
+      "setup_casts": [
+        537218
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "specialization": 59,
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806070
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Talonfury 806070 is absent after crit without 537218 (0) and present with 537218 (1)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Physical Seismic Spike 582532 landed 1 crit in control and 1 crit in treatment."
+          }
+        ]
+      },
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2400.0,
+      "expected": 2181.8182,
+      "expected_ratio": 0.909091,
+      "tolerance": 0.004,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$806070s1% = +10% melee haste (Spell.dbc 806070 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 9 + DieSides 1 = +10%). Under weapon_set 'Geomancy' (1H Hammer 2028, speed_ms 2400) in spec 59: control casts forced-crit Physical Seismic Spike 582532 without 537218 (806070 == 0, attack_time_ms == 2400.0 ms); treatment casts 537218 (own-cast contrast) then 582532 crit (806070 == 1), dropping live attack_time_ms to 2400 / 1.10 = 2181.82 ms (ratio 0.909091 +- 0.004, strictly excluding 1.000 unmodified, +-10% of the +10% shift, and doubled +20% at 0.8333). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might: player Talonfury 806070 persists with 1 charge after 1 attack)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_player_1_attack_kept",
+      "label_suffix": "bestial_might_player_1_attack_kept",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 537218,
+      "gate_spell": 537218,
+      "gate_cast": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "phase_auras": [
+        [
+          63058,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          24353,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          47974,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801242
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms gate_cast of 537218 granted Bestial Might 801242 before treatment swings."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 2400.0,
+            "expected": 2181.8182,
+            "tolerance": 2,
+            "source": "Confirms player remains hasted (+10%, 2181.82 ms) for the 2nd attack."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0,
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 main-hand crit per phase (Swing 1 consumes 1-charge 24353; Swing 2 is non-crit under 63058)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 1.5,
+            "expected": 3.5,
+            "tolerance": 0.5,
+            "source": "Confirms 1..2 unhasted MH swings in 2400 ms control and exact 2 hasted MH swings (t=0 crit + t=2182 non-crit) in treatment (3..4 cumulative)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 1
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms 47974 (SPELL_AURA_MOD_DISARM_OFFHAND) suppresses off-hand swings from starter Stone Mallet 629941 in slot 16."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806070
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 3000,
+      "observe_source": "1-attack lower bound for player 'for your next 2 attacks' (rev_20260913_01_primal_weapons.sql spell_proc 806070 ProcFlags 4 DONE_MELEE_AUTO_ATTACK, Charges 2). Under weapon_set 'Geomancy' (1H Hammer 2028 slot 15, speed 2400 ms) with tamed_pet switching to spec 59 (passive pet_stance 0) and expire_ms 3000 (> 2400 ms so treatment starts with a ready swing timer): phase_auras set Glyph of Barkskin 63058 (-25% attacker crit on dummy, 0% natural crit), 1-charge Primal Instinct 24353 (+1000% melee crit, ProcFlags 20, ProcCharges 1 on caster), and Disarm Shield Test 47974 (SPELL_AURA_MOD_DISARM_OFFHAND on caster, suppressing auto-attacks from the class-31 starter Stone Mallet 629941 left in slot 16 per AscensionCustomClassData.h:1770-1771; ally_arm confirms hand 1 == 0). Control swings 2400 ms -> 0 806070; treatment casts 537218 (801242 == 1) then swings 2400 ms: Swing 1 at t=0 crits (consumes 24353, procs 806070 with 2 charges -> attack_time_ms 2181.82 ms); Swing 2 at t=2182 ms lands non-crit (consumes 1 charge -> aura 806070 == 1, attack_time_ms == 2181.82 ms, total crits == 2, total MH hits 3..4), strictly excluding a 1-attack cap. Paired with bestial_might_player_2_attacks_consumed. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might: player Talonfury 806070 is consumed on 2nd attack before 8 s expiry)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_player_2_attacks_consumed",
+      "label_suffix": "bestial_might_player_2_attacks_consumed",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 537218,
+      "gate_spell": 537218,
+      "gate_cast": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 2,
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "phase_auras": [
+        [
+          63058,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          24353,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          47974,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 801242
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Bestial Might 801242 is active in treatment."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806070
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Talonfury 806070 is completely consumed (0) after 2 follow-up non-crit swings at 4800 ms << 8000 ms."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "attack_time_ms",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 2400.0,
+            "expected": 2400.0,
+            "tolerance": 2,
+            "source": "Confirms player attack_time_ms returns to unhasted 2400 ms after 2nd attack consumes 806070."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0,
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms exactly 1 main-hand crit per phase (Swings 2 & 3 in treatment were non-crit under 63058)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 0
+            },
+            "before_expected": 2.5,
+            "expected": 5.5,
+            "tolerance": 0.5,
+            "source": "Confirms 2..3 unhasted MH swings in 4800 ms control and exact 3 hasted MH swings (t=0 crit + t=2182 + t=4364 non-crits) in treatment (5..6 cumulative)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {
+              "hand": 1
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms 47974 suppresses off-hand swings from starter Stone Mallet 629941 in slot 16."
+          }
+        ]
+      },
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 806070
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 3000,
+      "observe_source": "2-attack upper bound for player 'for your next 2 attacks' (rev_20260913_01_primal_weapons.sql 806070 Charges 2, DurationIndex 31 = 8000 ms). Same setup as bestial_might_player_1_attack_kept (Geomancy 1H Hammer 2028, expire_ms 3000, 63058 on dummy, 1-charge 24353 on caster, 47974 disarming starter off-hand 629941 so hand 1 == 0) with attack_swings 2 (4800 ms window, strictly before 8000 ms duration expiry): Swing 1 at t=0 crits via 24353 (aura_apply_count 806070: 0 -> 1); Swing 2 at t=2182 ms (non-crit under 63058) drops charge 1; Swing 3 at t=4364 ms (non-crit) drops charge 2, removing 806070 (aura 0, attack_time_ms back to 2400 ms) well before 8000 ms expiry, strictly excluding >=3 attacks. Paired with bestial_might_player_1_attack_kept. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might: Pet Talonfury 806071 increases pet melee haste by 80%)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_pet_haste",
+      "label_suffix": "bestial_might_pet_haste",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 582532,
+      "gate_spell": 537218,
+      "setup_casts": [
+        537218
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 806071
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Pet Talonfury 806071 is absent after crit without 537218 (0) and present with 537218 (1)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "Confirms Physical Seismic Spike 582532 landed 1 crit in control and 1 crit in treatment."
+          }
+        ]
+      },
+      "metric": "pet_attack_time_ms",
+      "fields": {},
+      "before_expected": 2000.0,
+      "expected": 1111.11,
+      "expected_ratio": 0.555556,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$806071s1% = +80% pet melee haste (Spell.dbc 806071 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 79 + DieSides 1 = +80% on TARGET_UNIT_PET; AscensionPrimalistWeapons.cpp:126-127). Under weapon_set 'Geomancy' (1H Hammer 2028) with tamed pet (base BaseAttackTime 2000 ms, passive pet_stance 0): control casts forced-crit Physical Seismic Spike 582532 without 537218 (pet_aura_stacks 806071 == 0, pet_attack_time_ms == 2000.0 ms); treatment casts 537218 (own-cast contrast) then 582532 crit (806071 == 1), dropping pet_attack_time_ms to 2000 / 1.80 = 1111.11 ms (ratio 0.555556 +- 0.005, strictly excluding 1.000 unmodified, +-10% of +80% [0.581, 0.532], and doubled +160% at 0.3846). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might: pet Talonfury 806071 persists after 1 pet attack)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_pet_1_attack_kept",
+      "label_suffix": "bestial_might_pet_1_attack_kept",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 582532,
+      "gate_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        537218
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0,
+        "pet_attack_ms": 800,
+        "pet_attack_in_before": false
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_melee_hits",
+            "fields": {},
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms pet landed exactly 1 melee hit inside 800 ms (< 1111 ms hasted swing interval)."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_attack_time_ms",
+            "fields": {},
+            "before_expected": 2000.0,
+            "expected": 1111.11,
+            "tolerance": 2,
+            "source": "Confirms pet remains hasted (+80%, 1111.11 ms) for its 2nd attack after 1st hit."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806070
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Bestial Might proc fired on the 582532 Physical crit."
+          }
+        ]
+      },
+      "metric": "pet_aura_stacks",
+      "fields": {
+        "spell": 806071
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "1-attack lower bound for pet 'for their next 2 attacks' (rev_20260913_01_primal_weapons.sql spell_proc 806071 ProcFlags 4 DONE_MELEE_AUTO_ATTACK, Charges 2). Under weapon_set 'Geomancy' with tamed pet: treatment casts 537218 + forced-crit Physical 582532 (granting 806071 with 2 charges -> pet swing time 1111.11 ms), then pet_attack_ms 800 (< 1111 ms) delivers exactly 1 pet melee hit (pet_melee_hits 0 -> 1); pet_aura_stacks(806071) stays 1 and pet_attack_time_ms stays 1111.11 ms (strictly excluding 1-attack cap). Pet crits never re-proc 801242 (AscensionPrimalistWeapons.cpp:113 checks event.GetActor() == player). Paired with bestial_might_pet_2_attacks_consumed. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 537218,
+      "name": "Primal Weapons (1H Bestial Might: pet Talonfury 806071 is consumed on 2nd pet attack before 8 s expiry)",
+      "kind": "metric_delta",
+      "variant": "bestial_might_pet_2_attacks_consumed",
+      "label_suffix": "bestial_might_pet_2_attacks_consumed",
+      "quote": "Empower yourself according to your equipped weapon: one-handed weapons grant Bestial Might; two-handed weapons grant Primal Might.@s:801242:0@@s:704098:0@",
+      "weapon_set": "Geomancy",
+      "trigger_spell": 582532,
+      "gate_spell": 537218,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        537218
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "force_crit": "spell",
+      "tamed_pet": {
+        "level": 60,
+        "settle_ms": 3500,
+        "pet_stance": 0,
+        "pet_attack_ms": 1800,
+        "pet_attack_in_before": false
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 806071
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Pet Talonfury 806071 is completely consumed (0) after 2 pet melee hits at ~2.0 s << 8.0 s."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_attack_time_ms",
+            "fields": {},
+            "before_expected": 2000.0,
+            "expected": 2000.0,
+            "tolerance": 2,
+            "source": "Confirms pet attack_time_ms returns to unhasted 2000 ms after 2nd attack consumes 806071."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 806070
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Bestial Might proc fired on 582532 crit and its 8 s duration is still running at ~2.0 s."
+          }
+        ]
+      },
+      "metric": "pet_melee_hits",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "2-attack upper bound for pet 'for their next 2 attacks' (rev_20260913_01_primal_weapons.sql 806071 Charges 2, DurationIndex 31 = 8000 ms). Same setup as bestial_might_pet_1_attack_kept with pet_attack_ms 1800 (strictly between 2nd hasted swing at 1111 ms and 3rd unhasted swing at 3111 ms, and << 8000 ms expiry): pet lands exactly 2 melee hits (pet_melee_hits 0 -> 2); pet_aura_stacks(806071) drops to 0 and pet_attack_time_ms returns to 2000.0 ms while caster 806070 is still active (1) at ~2.0 s, proving 806071 ended via 2-charge consumption rather than duration expiry (strictly excluding >=3 attacks). Paired with bestial_might_pet_1_attack_kept. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 500764,
+      "name": "Throat Clamp (3 sec pet school lockout via 500811)",
+      "kind": "school_lockout",
+      "variant": "lockout_3s",
+      "label_suffix": "lockout_3s",
+      "quote": "preventing any spell in that school from being cast for $d",
+      "interrupt_spell": 500811,
+      "cast_spell": 500764,
+      "channel_spell": 12051,
+      "cast_power": 2000,
+      "tamed_pet": {
+        "entry": 1188,
+        "level": 19
+      },
+      "observe_source": "$d = 3000 ms (Spell.dbc 500764 & helper 500811 DurationIndex 27 = 3000 ms; AscensionPrimalistTalents.cpp:174-196 commands pet to cast 500811 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST). Uses ADR 1331 A7 school_lockout + tamed_pet (entry 1188 level 19 tamed in spec 59 via 574301): dummy channels Evocation 12051 (Arcane, PreventionType 1, ChannelInterruptFlags 31756, 8 s); Arcane school_prohibited reads 0 before 500764 (control), 1 before 3000 ms and 0 after 3000 ms (Creature::ProhibitSpellSchool, excluding +-5% shift on both sides). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 573365,
+      "name": "Spirit Beast Communion (Spirit Stable 573310 swaps active pet with stabled pet)",
+      "kind": "spirit_stable",
+      "variant": "spirit_stable_swap",
+      "label_suffix": "spirit_stable_swap",
+      "quote": "Call forth a stabled animal spirit to replace your current one.",
+      "quote_spell": 573310,
+      "active_spell": 573310,
+      "cast_power": 2000,
+      "check_expiry": true,
+      "observe_source": "Proves embedded Spirit Stable 573310 ('Call forth a stabled animal spirit to replace your current one.', Spell.dbc Effect[0] aura 292 SPELL_AURA_OPEN_STABLE, DurationIndex 1 = 10000 ms, ManaCostPercentage 12; PetHandler.cpp:652-673 WorldSession::CheckStableMaster) via ADR 1330 spirit_stable kind: tames beast 1188, buys a stable slot (626 -> 10) and stables 1188 into slot 1 (624 -> stabled 1, pet 0, DB row saved), then tames distinct beast 299. Negative control without 573310: self-GUID CMSG_STABLE_SWAP_PET (629) is refused (stable_result == 6, pet_entry stays 299). Treatment after real cast of 573310 (cast_failure == 0, aura == 1, remaining_ms inside <10% band of 10000 ms): self-GUID swap succeeds (stable_result == 9, pet_entry 299 -> 1188, stabled_pet_count == 1). Expiry stage past 10000 + 1000 ms: aura expires (0) and self-GUID swap is refused again (stable_result == 6, pet_entry stays 1188). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 680424,
+      "name": "Legacy of the Bronzebeards (Earthen Avatar melee haste +20% -> +40%: 2000 -> 1714.29 ms)",
+      "kind": "effectiveness_delta",
+      "variant": "avatar_melee_haste",
+      "label_suffix": "avatar_melee_haste",
+      "quote": "Increases the effectiveness of Earthen Avatar by $s2%.",
+      "trigger_spell": 680421,
+      "gate_spell": 680424,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000.0,
+      "expected": 1714.2857,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 100% (Spell.dbc 680424 Effect[1] aura 108 SPELLMOD_ALL_EFFECTS MiscValue 8, BasePoints 99 + DieSides 1 = +100%, mask [1] 0x80000 matching Earthen Avatar 680421). Earthen Avatar 680421 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE is +20% (BasePoints 19 + DieSides 1); under Mountain King set (dual 2028 Hammer, base MH speed 2400 ms), effectiveness_delta (ADR 1331 H3 attack_time_ms) casts real 680421 in both phases (21000 ms expiry wait > 20000 ms duration) and learns 680424 between: control reads 2400 / 1.20 = 2000.0 ms, treatment (+40% melee haste) reads 2400 / 1.40 = 1714.29 ms (tolerance 2 ms; strictly excludes 2000 unmodified, +-10% of the -285.7 ms shift [1685.7, 1742.9], and +60% at 1500 ms). Paired with avatar_damage_done and avatar_damage_taken on row 282. Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 582532,
+      "name": "Seismic Spike (Nature/Magic SP aura scaling alert at +861 SP via 1175473: [1638, 1778])",
+      "kind": "metric_delta",
+      "variant": "damage_sp_nature_aura",
+      "label_suffix": "damage_sp_nature_aura",
+      "quote": "dealing ${$m1+0+$spn*1.2675+$AP*0.12675} Physical damage.",
+      "trigger_spell": 582532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          1175473,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 861,
+            "expected": 861,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming Twilight Flames 1175473 (aura 13 MiscValue 126, +861 Magic SP) raises Nature spell_power (school 3) to 861 in both phases."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 582532,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Seismic Spike 582532 hits dummy once under 1175473."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582532,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1708,
+      "after_at_least": 1638,
+      "after_at_most": 1778,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Real Nature/Magic SP aura arm ($spn*1.2675, rev_20261026_09_coa_primalist_tooltip_coefficients.sql spell_bonus_data 804433 direct_bonus 1.2675, ap_bonus 0.12675) for Seismic Spike 582532 using Twilight Flames 1175473 (Spell.dbc Effect[0] aura 13 SPELL_AURA_MOD_DAMAGE_DONE MiscValue 126 Magic including Nature bit 8, BasePoints 860 + DieSides 1 = +861 SP, DurationIndex 8 = 15000 ms; precondition confirms Nature spell_power == 861). Expected with +861 Nature SP (+1091.32 pre-mit), ref AP 126 (+15.97), base 825..979 (804 + floor(4*5.15) + 1..155), zero dummy armor (673 -528), non-crit (33143), and Primalist class tuning 887019 (0.85x): floor((1932.29..2086.29) * 0.85) = [1642, 1773] -> band [1638, 1778] (midpoint 1708; strictly excludes unscaled [714, 845], half-SP ~1245, and doubled SP ~2635). Reproduces real Unit.cpp:9907-9919 defect (OD-01 / N1) where firstRank 804433 (SchoolMask 1 Physical, DmgClass 1) is omitted from the Physical->Nature spellPowerSchool remap so real Magic/Nature SP aura 1175473 contributes 0 SP (measures ~714..845 -> deterministic ALERT, matching 681424/806185/500692/706220 precedent). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 503264,
+      "name": "Seismic Crash (Magic SP aura scaling alert at +861 SP via 1175473: [2395, 2425])",
+      "kind": "metric_delta",
+      "variant": "damage_sp_magic_aura",
+      "label_suffix": "damage_sp_magic_aura",
+      "quote": "dealing ${(($d*1000/$T1)+1)*($m1+$SP*.20+$AP*0.06)} Physical damage",
+      "trigger_spell": 503264,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          673,
+          1,
+          "dummy",
+          "caster"
+        ],
+        [
+          1175473,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          673,
+          0,
+          -528
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 3
+            },
+            "before_expected": 861,
+            "expected": 861,
+            "tolerance": 0,
+            "precondition": true,
+            "source": "Precondition confirming Twilight Flames 1175473 (aura 13 MiscValue 126, +861 Magic SP) raises Nature spell_power (school 3) to 861 in both phases."
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503264,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 5,
+            "tolerance": 0,
+            "source": "Confirms all 5 Seismic Crash 503264 periodic ticks hit dummy under 1175473."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 503264,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2410,
+      "after_at_least": 2395,
+      "after_at_most": 2425,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Real Magic SP aura arm ($SP*.20 per tick x 5 ticks = 1.0*SP, rev_1789922390770829400.sql spell_bonus_data 803981 dot_bonus 0.2, ap_dot_bonus 0.06) for Seismic Crash 503264 using Twilight Flames 1175473 (Spell.dbc Effect[0] aura 13 SPELL_AURA_MOD_DAMAGE_DONE MiscValue 126 Magic, BasePoints 860 + DieSides 1 = +861 SP, DurationIndex 8 = 15000 ms; precondition confirms Nature spell_power == 861). Expected with +861 SP (+172.2/tick), ref AP 126 (+7.56/tick), base 388/tick, zero dummy armor (673 -528), non-crit (33143), and Primalist class tuning 887019 (0.85x): per tick floor((388 + 7 + 172) * 0.85) = 481..482 -> 5 ticks = 2405..2410 -> band [2395, 2425] (midpoint 2410; strictly excludes unscaled 1675, +-10% of the +735 gain [2336, 2483], half-SP ~2042, and doubled SP ~3145). Reproduces real Unit.cpp:9907-9919 defect (OD-01 / N2) where Physical DoT 503264 (Effect[0] APPLY_AURA PERIODIC_DAMAGE, firstRank 803981) is excluded by the Effects[EFFECT_0].Effect == SPELL_EFFECT_SCHOOL_DAMAGE guard so real Magic SP aura 1175473 contributes 0 SP (measures 1675 -> deterministic ALERT, matching 681424/806185/500692/706220 precedent). Reference search 2026-11-28: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 520566 Wildclaw 7717 hits, 504240 Wildclaw OH 16460 hits, 555732 Totem Warrior 5590 hits, 704098 Primal Might 1657 ticks, 806070 2371 / 806071 2964 applies, 500764 5 casts / 500811 3 interrupts, 573364 1 cast / 500860 4 casts, 680421 444 applies, 582532 2666 hits, 503264 3179 ticks) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     }
   ],
   "player_observations": [],
