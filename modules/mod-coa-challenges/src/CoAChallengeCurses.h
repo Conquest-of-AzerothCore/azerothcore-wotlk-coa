@@ -1,7 +1,9 @@
 #ifndef MOD_COA_CHALLENGES_CURSES_H
 #define MOD_COA_CHALLENGES_CURSES_H
 
+#include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -410,7 +412,19 @@ namespace CoACurses
         void const* attacker = nullptr;
         void const* victim = nullptr;
         uint32_t share = 0;
+        uint32_t noted = 0;
     };
+
+    inline uint32_t ShownDamage(uint32_t noted, uint32_t finalPool, double poolPerShown, uint32_t shownHealth)
+    {
+        if (!finalPool || poolPerShown <= 0.0)
+            return 0;
+        double const expectedPool = double(noted) * poolPerShown;
+        bool const notedIsShown = noted != finalPool
+            && expectedPool >= double(finalPool) - 1.0 && expectedPool <= double(finalPool) + 1.0;
+        uint64_t const shown = notedIsShown ? noted : uint64_t(std::llround(double(finalPool) / poolPerShown));
+        return uint32_t(std::min<uint64_t>(shown, shownHealth));
+    }
 
     struct HitNotes
     {

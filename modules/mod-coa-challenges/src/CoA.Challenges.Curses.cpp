@@ -1,6 +1,7 @@
 #include "CoA.Challenges.Review.h"
 #include "CoAChallengeCurses.h"
 #include "GameTime.h"
+#include "LocalLevelScaling.h"
 #include "Random.h"
 
 namespace CoAChallenges
@@ -406,6 +407,17 @@ namespace CoAChallenges
             return std::min(damage, health);
         }
 
+        uint32 ReflectedHit(Player const* attacker, Unit const* victim, uint32 noted, uint32 damage)
+        {
+            Creature const* creature = victim->ToCreature();
+            uint32 const viewMaxHealth = creature ? LocalLevelScaling::ViewMaxHealthFor(attacker, creature) : 0;
+            if (!viewMaxHealth)
+                return DamageAfterDuelFloor(attacker, victim, damage);
+            double const poolPerShown = double(std::max<uint32>(creature->GetMaxHealth(), 1)) / double(viewMaxHealth);
+            return CoACurses::ShownDamage(noted, damage, poolPerShown,
+                LocalLevelScaling::ShownHealthFor(attacker, victim));
+        }
+
         CursedState* FindState(Player* player)
         {
             auto it = CursesStates.find(player->GetGUID().GetCounter());
@@ -580,7 +592,7 @@ namespace CoAChallenges
                 if (player->GetAura(spell, player->GetGUID()))
                     share = std::max(share, pct);
         }
-        t_hitNotes.Push({ attacker, victim, share });
+        t_hitNotes.Push({ attacker, victim, share, damage });
     }
 
     void CursesOnDamageApplied(Unit* attacker, Unit* victim, uint32 damage)
@@ -591,7 +603,7 @@ namespace CoAChallenges
         Player* player = attacker->ToPlayer();
         if (Player const* target = victim->ToPlayer(); target && target->GetCommandStatus(CHEAT_GOD))
             return;
-        uint32 const dealt = DamageAfterDuelFloor(player, victim, damage);
+        uint32 const dealt = ReflectedHit(player, victim, hit.noted, damage);
         int32 const amount = int32(uint64(dealt) * hit.share / 100);
         if (amount <= 0)
             return;

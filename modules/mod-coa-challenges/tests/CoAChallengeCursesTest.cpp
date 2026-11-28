@@ -571,3 +571,16 @@ TEST(CoACurses, LaneClock_LateSendOfAnOlderAnnouncementIsIgnored)
     clock.OnAnnouncementSent(clock.warningSerial, 4000);
     EXPECT_EQ(clock.windowStartMs, 5000u);
 }
+
+TEST(CoACurses, Reflection_ScaledCreatureUsesTheShownHit)
+{
+    EXPECT_EQ(ShownDamage(100, 2, 40.0 / 2432.0, 2432), 100u);
+    EXPECT_EQ(ShownDamage(100, 1, 40.0 / 2432.0, 2432), 100u);
+    EXPECT_EQ(ShownDamage(100, 2, 40.0 / 2432.0, 60), 60u);
+}
+
+TEST(CoACurses, Reflection_ScaledCreatureFallsBackToThePoolHit)
+{
+    EXPECT_EQ(ShownDamage(2, 2, 0.5, 1000), 4u);
+    EXPECT_EQ(ShownDamage(100, 0, 0.5, 1000), 0u);
+}
