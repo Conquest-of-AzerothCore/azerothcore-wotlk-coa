@@ -316,16 +316,18 @@
     "clause": "repeating every $t1 sec for $d.",
     "labels": [
       "575836 aura_amplitude_ms #1",
-      "575836 aura_duration_ms #2",
       "575836 behaviour_metric_delta period",
       "575836 behaviour_metric_delta stack_duration"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
+    "source_prove": "ly/prove-02",
     "claim_index": 22,
-    "note": "Duration 4000 + 4000 per Advantage stack: 7500 within 500 with one stack, 23500 with five (named fixture); period 3000 (existing entry). The same stack_duration entry also measures claim 23's clause (not claimed here)."
+    "reason": "The value scenario casts Serrated Shot with the mandatory Advantage stack (CasterAuraSpell 804329, +4000 ms per stack through its SPELLMOD_DURATION effect), so the aura reads 7988 ms against the bare $d of 4000 ms; a bare cast cannot occur. The duration is measured as 4000 ms plus 4000 ms per stack by 575836 stack_duration (7488 and 23491 ms) and the period by 575836 period.",
+    "dropped_labels": [
+      "575836 aura_duration_ms #2"
+    ]
   },
   {
     "spell": 575836,
@@ -1059,14 +1061,18 @@
     "spell": 523493,
     "clause": "@ext:Does not stack with other similar effects.:ext@",
     "labels": [
-      "523493 effect_value #3",
-      "523493 behaviour_metric_delta no_stack"
+      "523493 behaviour_metric_delta no_stack",
+      "523493 behaviour_hit_ratio no_stack_damage"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
-    "claim_index": 80
+    "source_prove": "ly/prove-02",
+    "claim_index": 80,
+    "reason": "The clause is the @ext text 'Does not stack with other similar effects.'; its effect_value #3 label has no readable value (unmodelled). The clause is measured as melee damage of the stacked pair against Greater Footpad's alone (523493 no_stack_damage: ratio 0.994 and 0.999 over 1896 swings per arm, a stacked +24 attack power would read about 1.039) next to the armor read (no_stack, gain 0).",
+    "dropped_labels": [
+      "523493 effect_value #3"
+    ]
   },
   {
     "spell": 523513,
@@ -1120,16 +1126,15 @@
     "spell": 524600,
     "clause": "causing allied players to deal ${$RAP*0.35} additional damage as Stormstrike Damage when they deal direct damage.",
     "labels": [
-      "524600 effect_value #1",
       "524600 behaviour_metric_delta rider",
       "524600 behaviour_metric_delta ally_rider"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
+    "source_prove": "ly/prove-02",
     "claim_index": 84,
-    "reason": "effect_value #1 is unmodelled for the ${$RAP*0.35} formula (no data readback exists); the coefficient is proven by behaviour: the rider reads 67 against 67.2 and the grouped ally's rider reads 49974333 against 49974332.8 (0.35 x 240 x 0.8 class aura).",
+    "reason": "The $RAP*0.35 token is a flat value with no no-combat metric (unmodelled); the rider is measured as applied damage: 537249 deals 67.2 within 5% of 0.35 x 240 x 0.8 for the caster and for a grouped ally (524600 rider, ally_rider).",
     "dropped_labels": [
       "524600 effect_value #1"
     ]
@@ -1290,7 +1295,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
+    "source_prove": "ly/prove-02",
     "claim_index": 96
   },
   {
@@ -2106,7 +2111,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
+    "source_prove": "ly/prove-02",
     "claim_index": 158
   },
   {
@@ -2479,15 +2484,19 @@
     "clause": "and $704321s2 Focus every $704321t1 sec for $704321d.",
     "labels": [
       "704320 effect_value 704321e1 #0",
-      "704320 aura_amplitude_ms #1",
       "704320 spell_duration 704321 #2",
-      "704320 behaviour_metric_delta focus_tick"
+      "704320 behaviour_metric_delta focus_tick",
+      "704320 behaviour_metric_delta focus_two_ticks"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03",
-    "claim_index": 188
+    "source_prove": "ly/prove-02",
+    "claim_index": 188,
+    "reason": "The amplitude of the foreign periodic spell 704321 has no scenario (unmodelled); the 5000 ms period is measured by focus_tick (10 Focus by 5700 ms) and focus_two_ticks (20 Focus by 10700 ms with regeneration off, against 30 for a 3000 ms period).",
+    "dropped_labels": [
+      "704320 aura_amplitude_ms #1"
+    ]
   },
   {
     "spell": 705026,
@@ -2910,12 +2919,13 @@
     "spell": 706399,
     "clause": "Does not stack with similar effects.",
     "labels": [
-      "706399 behaviour_metric_delta no_stack"
+      "706399 behaviour_metric_delta no_stack",
+      "706399 behaviour_hit_ratio no_stack_damage"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-05",
+    "source_prove": "ly/prove-02",
     "claim_index": 220
   },
   {
@@ -3009,7 +3019,6 @@
     "spell": 705075,
     "clause": "Periodic damage dealt now has a $h% chance to summon a War Falcon to aid you in battle for $520588d.",
     "labels": [
-      "705075 effect_value #0",
       "705075 spell_duration 520588 #1",
       "705075 behaviour_metric_delta falcon_summoned",
       "705075 behaviour_metric_delta summon_rate"
@@ -3017,9 +3026,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-05",
+    "source_prove": "ly/prove-02",
     "claim_index": 227,
-    "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate over periodic Serrated Shot ticks.",
+    "reason": "The $h chance token has no readable value (unmodelled); the 10% rate is measured as a flat chance rate of summons per periodic tick (705075 summon_rate).",
     "dropped_labels": [
       "705075 effect_value #0"
     ]
@@ -3777,7 +3786,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
+    "source_prove": "ly/prove-02",
     "claim_index": 284
   },
   {
@@ -4228,7 +4237,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
+    "source_prove": "ly/prove-02",
     "claim_index": 317
   },
   {
@@ -4490,14 +4499,17 @@
     "spell": 501721,
     "clause": "Aim for the skull, dealing ${$m1+0+$RAP*0.25+$AP*.1} Physical damage.",
     "labels": [
-      "501721 effect_value e0 #0",
       "501721 behaviour_hit_ratio rap_ap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
-    "claim_index": 337
+    "source_prove": "ly/prove-02",
+    "claim_index": 337,
+    "reason": "Triage group C1 (c1/alerts/triage.md): the AP and RAP terms are added at OnEffectLaunchTarget after CalcValue, so the value read stays on the base roll (321.3 against 409.1, deviation -88 = 0.25 x 240 + 0.1 x 291 = 89.1) while the applied hit carries the term; the term is measured as applied damage by 501721 rap_ap.",
+    "dropped_labels": [
+      "501721 effect_value e0 #0"
+    ]
   },
   {
     "spell": 501721,
@@ -4840,7 +4852,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09",
+    "source_prove": "ly/prove-02",
     "claim_index": 364
   },
   {
@@ -4874,7 +4886,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08",
+    "source_prove": "ly/prove-02",
     "claim_index": 367
   },
   {
