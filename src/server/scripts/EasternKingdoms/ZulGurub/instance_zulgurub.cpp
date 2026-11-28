@@ -116,6 +116,8 @@ public:
                     return _jindoTheHexxerGUID;
                 case NPC_ARLOKK:
                     return _arlokkGUID;
+                case NPC_VILEBRANCH_SPEAKER:
+                    return _vilebranchSpeakerGUID;
                 case GO_GONG_OF_BETHEKK:
                     return _goGongOfBethekkGUID;
                 case DATA_HAKKAR:
