@@ -26,6 +26,7 @@ SHIFT_FLOOR_MS = 2 * CLOCK_STEP_MS
 MARGIN_SHARE = 0.025
 BEFORE_SLACK_STEPS = 4
 AFTER_SLACK_STEPS = 7
+ANCHORED_PAIR_STEPS = 5
 ACT_BEFORE_STEPS = 2
 ACT_AFTER_STEPS = 4
 APPLY_WITHIN_MS = 2000
@@ -70,14 +71,23 @@ def margins_of(expected_ms: float, tail: list[dict], share: float = SHIFT_SHARE,
     slack = slack_steps(tail) + math.ceil(anchor_error_ms / CLOCK_STEP_MS)
     before = max(math.ceil(MARGIN_SHARE * expected_ms), (slack + BEFORE_SLACK_STEPS) * CLOCK_STEP_MS + 1)
     after = min(before, math.ceil(shift) - (slack + AFTER_SLACK_STEPS) * CLOCK_STEP_MS - 1)
-    if before > shift - CLOCK_STEP_MS or after < CLOCK_STEP_MS:
+    after_floor = CLOCK_STEP_MS + anchor_error_ms
+    if anchor_error_ms and after < after_floor:
+        after = anchored_after(shift, len(tail), anchor_error_ms, before)
+    if before > shift - CLOCK_STEP_MS or after < after_floor:
         raise NotModelled(f'an end stated at {expected_ms:g} ms with {len(tail)} steps after the act leaves no '
                           f'reading pair that a server {shift:g} ms off would fail at {CLOCK_STEP_MS} ms per step')
     return before, after
 
 
-def act_margins_of(expected_ms: float) -> tuple[int, int]:
-    shift = shift_of(expected_ms)
+def anchored_after(shift: float, tail_steps: int, anchor_error_ms: int, before: int) -> int:
+    floor = CLOCK_STEP_MS + anchor_error_ms
+    cap = math.ceil(shift) - (tail_steps + ANCHORED_PAIR_STEPS) * CLOCK_STEP_MS - anchor_error_ms - 1
+    return min(before, (floor + cap) // 2) if cap >= floor else 0
+
+
+def act_margins_of(expected_ms: float, share: float = SHIFT_SHARE) -> tuple[int, int]:
+    shift = shift_of(expected_ms, share)
     before = math.floor(shift) - CLOCK_STEP_MS - 1
     after = CLOCK_STEP_MS + 1
     if before <= ACT_BEFORE_STEPS * CLOCK_STEP_MS or after >= shift - ACT_AFTER_STEPS * CLOCK_STEP_MS:
@@ -87,9 +97,23 @@ def act_margins_of(expected_ms: float) -> tuple[int, int]:
 
 
 def act_anchored_arm(prefix: str, name: str, expected_ms: float,
-                     requires: tuple[tuple[str, float], ...] = ()) -> ExpiryArm:
+                     requires: tuple[tuple[str, float], ...] = (), share: float = SHIFT_SHARE) -> ExpiryArm:
     return ExpiryArm(name, float(expected_ms), f'{prefix} {name} expiry act', None, f'{prefix} {name} before_expiry',
-                     f'{prefix} {name} after_expiry', *act_margins_of(expected_ms), 0, requires)
+                     f'{prefix} {name} after_expiry', *act_margins_of(expected_ms, share), 0, requires, share)
+
+
+def act_anchored_arm_widening(prefix: str, name: str, expected_ms: float,
+                              requires: tuple[tuple[str, float], ...] = (),
+                              ten_percent_shift: bool = False) -> ExpiryArm:
+    try:
+        return act_anchored_arm(prefix, name, expected_ms, requires)
+    except NotModelled as refused:
+        if not ten_percent_shift:
+            raise
+        try:
+            return act_anchored_arm(prefix, name, expected_ms, requires, TRAVEL_SHIFT_SHARE)
+        except NotModelled:
+            raise refused
 
 
 def lands_within_its_cast_step(records: Records, spell: int, aura: int) -> bool:
@@ -314,6 +338,14 @@ def applied_within_ms(records: Records, spec: CastAppliesAuraSpec) -> int:
     return APPLY_WITHIN_MS + facts_of(records, spec.cast_spell or spec.spell).cast_time_ms
 
 
+def widened_shift_text(arm: ExpiryArm) -> str:
+    if arm.shift_share == SHIFT_SHARE:
+        return ''
+    shift = shift_of(arm.expected_ms, arm.shift_share)
+    return (f' A 5% shift of the stated end leaves no reading pair, so it is judged at {arm.shift_share:.0%}: an end '
+            f'{shift:g} ms off fails and one 5% off is not excluded.')
+
+
 def travel_contract(arm: ExpiryArm) -> str:
     return (f'timed from the poll that first sees it on the target after it travels from the cast, with '
             f'{arm.anchor_error_ms} ms of anchor error (one poll period) added to both sides, and '
@@ -517,12 +549,21 @@ class SchoolLockoutSpec:
     channel_spell: int
     label_suffix: str = ''
     target_auras: tuple[tuple[int, int], ...] = ()
+    ten_percent_shift: bool = False
+
+
+def ten_percent_shift_of(entry: dict) -> bool:
+    raw = entry.get('ten_percent_shift', False)
+    if not isinstance(raw, bool):
+        raise ValueError(f'{entry["spell"]} ten_percent_shift {raw!r} is not true or false')
+    return raw
 
 
 def school_lockout_spec(entry: dict) -> SchoolLockoutSpec:
     return SchoolLockoutSpec(entry['spell'], entry['name'], entry['quote'], entry['interrupt_spell'],
                              entry['cast_spell'], entry['channel_spell'], entry.get('label_suffix', ''),
-                             tuple((int(spell), int(stacks)) for spell, stacks in entry.get('target_auras', ())))
+                             tuple((int(spell), int(stacks)) for spell, stacks in entry.get('target_auras', ())),
+                             ten_percent_shift_of(entry))
 
 
 def lockout_fixture_steps(spec: SchoolLockoutSpec) -> list[dict]:
@@ -572,8 +613,10 @@ def school_lockout_scenario(class_file: dict, entry: dict) -> tuple[dict, list[E
         raise NotModelled(f'{spec.cast_spell} has a cast time; the lockout would not begin within its cast step')
     prefix = f'{spec.spell} {spec.interrupt_spell}'
     fixture_reads, fixture_requires = lockout_fixture_reads(spec, prefix)
-    arm = act_anchored_arm(prefix, 'cast', expected_ms, ((f'{prefix} lockout before cast', 0.0),
-                                                         (f'{prefix} channel before cast', 1.0)) + fixture_requires)
+    arm = act_anchored_arm_widening(
+        prefix, 'cast', expected_ms,
+        ((f'{prefix} lockout before cast', 0.0), (f'{prefix} channel before cast', 1.0)) + fixture_requires,
+        spec.ten_percent_shift)
     fields = {'school_mask': school}
     cast = {'action': 'cast', 'actor': CASTER, 'spell': spec.cast_spell, 'target': TARGET}
     steps = (base_steps(class_file)
@@ -589,7 +632,8 @@ def school_lockout_scenario(class_file: dict, entry: dict) -> tuple[dict, list[E
     contract = (f'The {TARGET} channels {spec.channel_spell} (school mask {school}); {spec.cast_spell} cast at it '
                 f'interrupts the channel through {spec.interrupt_spell}, whose duration locks that school: locked '
                 f'{arm.before_margin_ms} ms before the stated {expected_ms:g} ms end and free {arm.after_margin_ms} '
-                f'ms after it, timed from the cast; not locked while the channel runs before the cast.')
+                f'ms after it, timed from the cast; not locked while the channel runs before the cast.'
+                f'{widened_shift_text(arm)}')
     if spec.target_auras:
         contract += (f' The fixture auras {[list(aura) for aura in spec.target_auras]} are set on the {TARGET} '
                      f'before its channel; after the pair the {TARGET} reads not stunned and no longer channelling, '
