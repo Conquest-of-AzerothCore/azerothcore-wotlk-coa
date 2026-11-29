@@ -2306,9 +2306,19 @@
     "spell": 573060,
     "clause": "@ext:Redirects all active summons to attack your target.:ext@",
     "labels": [
+      "573060 behaviour_metric_delta summon_redirect",
+      "573060 behaviour_metric_delta summon_redirect_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n160/prove-01",
+    "claim_index": 160,
+    "note": "ok/ok in both runs of fix/n160/prove-01 (counted pair, behaviour 573060 with falcon_lasts ok, one build, server commit 70a4dc72c0f7, Spell.dbc 4e4ed9ba). summon_redirect: the Falcon's Call War Falcon 50264 sat 12.95/12.82 yd from the dummy on area1, then 2.77/2.76 yd from the dummy 3000 ms after Falconstrike 806443 (band 0 to 5), where it read 12.96/14.25 yd before the fix (s7b prove-03). summon_redirect_control (Quick Shot 572732): 12.96/12.79 yd, band 7 to 19. Fix: AfterCast hook RedirectSummons of spell_ascension_ranger_falconstrike, Ranger ADR 0036, mentor decision 25 (M-r34). Regression scenario ranger-falconstrike-redirects-summons passed (verify run 20261129-095303).",
+    "dropped_labels": [
       "573060 effect_value #4"
     ],
-    "kind": "claim"
+    "reason": "generic client extension note placeholder, never a number and never judged (docs/tooltip-reading.md:102-104); the clause has no $ token; the claim's measuring labels are summon_redirect and summon_redirect_control, which measure the whole sentence; drop approved by mentor decision 25 (M-r34), effective with the filing of this row"
   },
   {
     "spell": 573069,
