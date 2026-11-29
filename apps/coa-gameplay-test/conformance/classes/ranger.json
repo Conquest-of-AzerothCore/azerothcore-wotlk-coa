@@ -217,7 +217,13 @@
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
-  "unmodelled_effects": [],
+  "unmodelled_effects": [
+    {
+      "spell": 582855,
+      "effect": 0,
+      "reason": "Ranger ADR 0042 contract neutralizes the flat modifier of 582855 Effect[0]; a UnitScript scales Advantage 804329 and its companions 801429 and 801700 instead, so no spell modifier is registered and the behaviour entries precision_relative, incendiary_relative, quills_advantage_sharpshooter and targets_3_stack_sharpshooter carry the bonus."
+    }
+  ],
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [
@@ -15413,6 +15419,51 @@
       "min_trials": 65
     },
     {
+      "spell": 582855,
+      "name": "Sharpshooter (Incendiary Shot: five stacks of Advantage give 25% per stack instead of 20%)",
+      "kind": "hit_ratio",
+      "variant": "incendiary_relative",
+      "label_suffix": "incendiary_relative",
+      "quote": "Adds $s1% to the bonuses that your stacks of Advantage provide.",
+      "effect": 0,
+      "expected": 1.125,
+      "observe_spell": 524870,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "critical": false,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804329,
+            5
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            804329,
+            5
+          ]
+        ],
+        "learn": [
+          582855
+        ]
+      },
+      "trials": 65,
+      "parts": 3,
+      "expected_source": "Sharpshooter 582855 Effect[0] (aura 107 flat modifier on every effect, class mask (0, 2097152, 0)) is neutralized at load and a UnitScript adds BasePoints 24 + 1 = 25 percent of each percentage bonus of Advantage 804329 and its companions 801429 and 801700 (Ranger ADR 0042, owner Q-r22-2 pct_relative). Incendiary Shot 524870 is raised by 801429 Effect[2] (aura 108, MiscValue 0, BasePoints 19 + 1 = +20% per stack, mask (0, 0, 4194304)). With five stacks the damage factor is 1 + 5 x 0.20 = 2.0 without Sharpshooter and 1 + 5 x 0.25 = 2.25 with it: expected mean ratio 2.25 / 2.0 = 1.125 (+12.5%). The old flat reading gave 1 + 5 x 0.45 = 3.25. Non-critical hits at the dummy 10 yd away; 823764 (no Nature resist) is set in both arms and the armor and the class aura 887009 cancel alike."
+    },
+    {
       "spell": 524870,
       "name": "Incendiary Shot (strikes an enemy and up to 5 more of 12 within 6 yd)",
       "kind": "metric_delta",
@@ -15488,9 +15539,45 @@
         ]
       },
       "critical": false,
-      "trials": 20,
-      "parts": 2,
+      "trials": 100,
+      "parts": 3,
       "expected_source": "Advantage 804329 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 49 + 1 = +50% per stack, EffectSpellClassMask word 2 131072 = the SpellFamilyFlags[2] of Quills 561186 (StackAmount 5, Spell.dbc). The cast requires one stack, so the control carries 1 stack (+50%) and the treatment 5 stacks (+250%): a non-critical hit reads (1 + 5 x 0.5) / (1 + 0.5) = 2.3333. Non-critical hits at the dummy 3 yd away (the area around the caster); the armor and the class aura 887009 cancel alike."
+    },
+    {
+      "spell": 582855,
+      "name": "Sharpshooter (Quills: five stacks of Advantage give 62% per stack instead of 50%)",
+      "kind": "hit_ratio",
+      "variant": "quills_advantage_sharpshooter",
+      "label_suffix": "quills_advantage_sharpshooter",
+      "quote": "Adds $s1% to the bonuses that your stacks of Advantage provide.",
+      "effect": 0,
+      "expected": 1.1714,
+      "observe_spell": 561186,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "critical": false,
+      "control": {
+        "auras": [
+          [
+            804329,
+            5
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            5
+          ]
+        ],
+        "learn": [
+          582855
+        ]
+      },
+      "trials": 166,
+      "parts": 5,
+      "expected_source": "Sharpshooter 582855 Effect[0] (aura 107 flat modifier on every effect, class mask (0, 2097152, 0)) is neutralized at load and a UnitScript adds BasePoints 24 + 1 = 25 percent of each percentage bonus of Advantage 804329 and its companions 801429 and 801700 (Ranger ADR 0042, owner Q-r22-2 pct_relative). Quills 561186 is raised by Advantage 804329 Effect[0] (aura 108, MiscValue 0, BasePoints 49 + 1 = +50% per stack, mask (0, 0, 131072)); owner decision D1 of mentor decision M-r46 treats 804329 like the two companions. The per-stack value is 50 x 1.25 = 62.5, which the engine truncates to 62 (G-30). With five stacks the damage factor is 1 + 5 x 0.50 = 3.5 without Sharpshooter and 1 + 5 x 0.62 = 4.1 with it: expected mean ratio 4.1 / 3.5 = 1.1714 (+17.14%). The old flat reading gave 1 + 5 x 0.75 = 4.75. Non-critical hits of 561186 at the dummy 3 yd away (the area around the caster); the armor and the class aura 887009 cancel alike."
     },
     {
       "spell": 561186,
@@ -15597,6 +15684,62 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Quills 561186 Effect[0] TargetA 22 TARGET_SRC_CASTER, TargetB 15 TARGET_UNIT_SRC_AREA_ENEMY, EffectRadiusIndex 14 = 8 yd; $i = 5 (the tooltip: up to 5 nearby enemies) and Advantage Hidden BASE 801429 Effect[1] aura 107 MiscValue 34 (additional targets), BasePoints 0 + 1 = 1 per stack ($801429s2), EffectSpellClassMask word 1 4 = SpellFamilyFlags[1] of Quills (AscensionClassMechanics.cpp ApplyAdditionalTargetContracts turns it into SPELL_AURA_MOD_MAX_AFFECTED_TARGETS). Twelve enemies stand within 8 yd (the dummy at 3 yd and 11 area dummies at 3.4 to 7.4 yd); the damage events of the cast over all of them (area_sum) read 0 uncast and 8 with 3 Advantage stacks (5 + 3), excluding the one fewer and the one more."
+    },
+    {
+      "spell": 561186,
+      "name": "Quills (strikes 8 enemies at 3 Advantage stacks of 12 in range, Sharpshooter learned)",
+      "kind": "metric_delta",
+      "variant": "targets_3_stack_sharpshooter",
+      "label_suffix": "targets_3_stack_sharpshooter",
+      "quote": "Damage increased and strikes $801429s2 additional target for each stack of Advantage.",
+      "trigger_spell": 561186,
+      "cast_in_before": false,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "area_dummies": [
+        3.4,
+        3.8,
+        4.2,
+        4.6,
+        5.0,
+        5.4,
+        5.8,
+        6.2,
+        6.6,
+        7.0,
+        7.4
+      ],
+      "area_sum": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804329,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 561186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Quills 561186 Effect[0] TargetA 22 TARGET_SRC_CASTER, TargetB 15 TARGET_UNIT_SRC_AREA_ENEMY, EffectRadiusIndex 14 = 8 yd; $i = 5 (the tooltip: up to 5 nearby enemies) and Advantage Hidden BASE 801429 Effect[1] aura 107 MiscValue 34 (additional targets), BasePoints 0 + 1 = 1 per stack ($801429s2), EffectSpellClassMask word 1 4 = SpellFamilyFlags[1] of Quills (AscensionClassMechanics.cpp ApplyAdditionalTargetContracts turns it into SPELL_AURA_MOD_MAX_AFFECTED_TARGETS). Twelve enemies stand within 8 yd (the dummy at 3 yd and 11 area dummies at 3.4 to 7.4 yd); the damage events of the cast over all of them (area_sum) read 0 uncast and 8 with 3 Advantage stacks (5 + 3), excluding the one fewer and the one more. Sharpshooter 582855 is learned before the stacks are set: its load contract leaves Effect[1] of 801429 at +1 target per stack (owner Q-r22-3 quills_one, Ranger ADR 0042), so the count stays 5 + 3 = 8 instead of every enemy in range.",
+      "learn": [
+        582855
+      ]
     },
     {
       "spell": 705075,
@@ -17216,6 +17359,43 @@
       "trials": 40,
       "parts": 2,
       "expected_source": "Precision Shot 572113 (SpellFamilyFlags 67108864, 8388608, 0) is matched by Advantage Hidden BASE 801429 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (damage), BasePoints 39 + 1 = 40 per stack, class mask (0, 8388608, 0); 801429 is mirrored on the Ranger's stacks of Advantage 804329 (AscensionRangerSecondary.cpp:69-82, AdvantageCompanions). The damage factor is therefore 1 + 0.40 x stacks. Non-critical hits of 572113 at the dummy 15 yd away in two arms, Advantage held at the arm's stacks by harness set_aura before every trial (a precondition fixture, the stack count is the axis, not the subject). Control one stack (1.4), treatment 5 stacks (3.0): expected mean ratio 2.1429 (+114.29%); a server with a flat bonus, or one that does not scale with the stacks, reads 1.0, and 40% of the one-stack bonus gives a different ratio."
+    },
+    {
+      "spell": 582855,
+      "name": "Sharpshooter (Precision Shot: five stacks of Advantage give 50% per stack instead of 40%)",
+      "kind": "hit_ratio",
+      "variant": "precision_relative",
+      "label_suffix": "precision_relative",
+      "quote": "Adds $s1% to the bonuses that your stacks of Advantage provide.",
+      "effect": 0,
+      "expected": 1.1667,
+      "observe_spell": 572113,
+      "cast_power": 100,
+      "dummy_distance": 15,
+      "void_on_cast_failure": true,
+      "critical": false,
+      "control": {
+        "auras": [
+          [
+            804329,
+            5
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            804329,
+            5
+          ]
+        ],
+        "learn": [
+          582855
+        ]
+      },
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "Sharpshooter 582855 Effect[0] (aura 107 flat modifier on every effect, class mask (0, 2097152, 0)) is neutralized at load and a UnitScript adds BasePoints 24 + 1 = 25 percent of each percentage bonus of Advantage 804329 and its companions 801429 and 801700 (Ranger ADR 0042, owner Q-r22-2 pct_relative). Precision Shot 572113 is raised by Advantage Hidden BASE 801429 Effect[0] (aura 108, MiscValue 0, BasePoints 39 + 1 = +40% per stack, mask (0, 8388608, 0)). With five stacks the damage factor is 1 + 5 x 0.40 = 3.0 without Sharpshooter and 1 + 5 x 0.50 = 3.5 with it: expected mean ratio 3.5 / 3.0 = 1.1667 (+16.67%). The old flat reading (+25 points per stack) gave 1 + 5 x 0.65 = 4.25 and +41.67%. Non-critical hits of 572113 at the dummy 15 yd away; both arms hold five stacks set before every trial, Sharpshooter is learned for the treatment arm only."
     },
     {
       "spell": 572113,

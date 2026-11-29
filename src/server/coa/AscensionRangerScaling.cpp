@@ -261,6 +261,114 @@ public:
         value = std::min(value, float(std::numeric_limits<int32>::max() / 2));
     }
 };
+
+enum class SharpshooterShare : uint8
+{
+    None,
+    Percent,
+    Duration
+};
+
+constexpr uint32 SharpshooterPassive = 582855;
+constexpr uint32 AdvantageQuillsCompanion = 801429;
+constexpr uint32 AdvantageDurationCompanion = 801700;
+constexpr uint32 AdvantageStacks = 804329;
+constexpr uint32 AdvantageFamilyFlags = 2097152;
+
+SharpshooterShare GetSharpshooterShare(uint32 spellId, uint8 index)
+{
+    switch (spellId)
+    {
+        case AdvantageQuillsCompanion:
+            return index == EFFECT_1 ? SharpshooterShare::None : SharpshooterShare::Percent;
+        case AdvantageDurationCompanion:
+            return index == EFFECT_1 ? SharpshooterShare::Percent : SharpshooterShare::Duration;
+        case AdvantageStacks:
+            return index == EFFECT_1 ? SharpshooterShare::Duration : SharpshooterShare::Percent;
+        default:
+            return SharpshooterShare::None;
+    }
+}
+
+void NeutralizeSharpshooterFlatModifier(SpellInfo* info)
+{
+    if (info->Id != SharpshooterPassive)
+        return;
+    SpellEffectInfo& modifier = info->Effects[EFFECT_0];
+    if (info->SpellFamilyName == uint32(CLASS_RANGER) + 6 && modifier.Effect == SPELL_EFFECT_APPLY_AURA &&
+        modifier.ApplyAuraName == SPELL_AURA_ADD_FLAT_MODIFIER && modifier.MiscValue == SPELLMOD_ALL_EFFECTS &&
+        modifier.BasePoints == 24 && modifier.DieSides == 1 &&
+        modifier.TargetA.GetTarget() == TARGET_UNIT_CASTER &&
+        modifier.SpellClassMask == flag96(0, AdvantageFamilyFlags, 0))
+        modifier.Effect = 0;
+    else
+        LOG_ERROR("coa", "Skipped unexpected Sharpshooter record {}", info->Id);
+}
+
+class ranger_sharpshooter_contract : public GlobalScript
+{
+public:
+    ranger_sharpshooter_contract() : GlobalScript("ranger_sharpshooter_contract",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info)
+            NeutralizeSharpshooterFlatModifier(info);
+    }
+};
+
+class ranger_sharpshooter_scaling : public UnitScript
+{
+public:
+    ranger_sharpshooter_scaling() : UnitScript("ranger_sharpshooter_scaling", true,
+        {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE}) { }
+
+    void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
+    {
+        SharpshooterShare const share = GetSharpshooterShare(info->Id, index);
+        if (share == SharpshooterShare::None)
+            return;
+        Player const* player = caster ? caster->ToPlayer() : nullptr;
+        if (!player || player->getClass() != CLASS_RANGER || !player->HasAura(SharpshooterPassive))
+            return;
+        SpellInfo const* passive = sSpellMgr->GetSpellInfo(SharpshooterPassive);
+        if (!passive)
+            return;
+        float const percent = float(passive->Effects[EFFECT_0].CalcValue());
+        if (share == SharpshooterShare::Percent)
+            value += value * percent / 100.0f;
+        else
+            value += percent;
+    }
+};
+
+class ranger_sharpshooter_recalculation : public PlayerScript
+{
+public:
+    ranger_sharpshooter_recalculation() : PlayerScript("ranger_sharpshooter_recalculation",
+        {PLAYERHOOK_ON_LEARN_SPELL, PLAYERHOOK_ON_FORGOT_SPELL}) { }
+
+    void OnPlayerLearnSpell(Player* player, uint32 spellId) override
+    {
+        Recalculate(player, spellId);
+    }
+
+    void OnPlayerForgotSpell(Player* player, uint32 spellId) override
+    {
+        Recalculate(player, spellId);
+    }
+
+private:
+    static void Recalculate(Player* player, uint32 spellId)
+    {
+        if (spellId != SharpshooterPassive || !player || player->getClass() != CLASS_RANGER)
+            return;
+        for (uint32 id : {AdvantageQuillsCompanion, AdvantageDurationCompanion, AdvantageStacks})
+            if (Aura* aura = player->GetAura(id, player->GetGUID()))
+                aura->RecalculateAmountOfEffects();
+    }
+};
 }
 
 void AddAscensionRangerScalingScripts()
@@ -270,4 +378,7 @@ void AddAscensionRangerScalingScripts()
     RegisterSpellScript(spell_ascension_ranger_burning_toxin);
     RegisterSpellAndAuraScriptPair(spell_ascension_ranger_toxic_dart, aura_ascension_ranger_toxic_dart);
     new ranger_quick_witted_scaling();
+    new ranger_sharpshooter_contract();
+    new ranger_sharpshooter_scaling();
+    new ranger_sharpshooter_recalculation();
 }
