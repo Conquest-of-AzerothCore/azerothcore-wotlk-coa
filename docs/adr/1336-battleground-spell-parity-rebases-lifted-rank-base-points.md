@@ -64,13 +64,23 @@ excludes; the remaining hooks add coefficient terms, multiply by level-independe
 ## Consequences
 
 - With both keys off, nothing changes: outside a lift the call returns after one level comparison.
-- Battleground NPC targets of a lifted player receive the rebased base part without a following `R` (accepted).
+- Any target that today's ratio does not reach receives the rebased base part without a following `R` (accepted):
+  battleground NPCs, a non-hostile target of a chain damage effect (self-damage) and a friendly NPC target of a chain
+  heal.
 - Chains whose amount also carries Attack Power, weapon or stat terms have only their base part moved; the sweep showed
   factors above 2 on some of them (up to 5.07, Reaper Doomrend at L=19/T=59).
 - Heals are covered by the same rule but were not measured in the default configuration; the measured Sun Cleric
   Illumination ratio (0.99-1.45 with gear) is not yet explained.
 - A cast rank above the top rank yields `K < 1` and is lowered when `LowerSpellsAboveTop` is on.
-- Absorbs, periodic effects, pets, summons, mana and costs, `UnscaledFactor`, `UnitUnscaledFactor` and the
-  `scaled_output` read are unchanged. Warcraft Reborn twins of chain spells are not in the rank data and are not
+- Absorb and periodic aura effects, pets, summons, mana and costs, `UnscaledFactor`, `UnitUnscaledFactor` and the
+  `scaled_output` read are not rebased. Warcraft Reborn twins of chain spells are not in the rank data and are not
   covered.
+- Amounts that a script derives from a rebased hit or heal follow it: damage copies, procs and inherited shields (the
+  Life For Power shield stores a share of each heal taken). This is intended: they land as the top player's would. The
+  two Necromancer sites that read a chain member's value, Corpse Explosion 533236 effect 0 and Blight 500217 effect 1,
+  read a `SPELL_EFFECT_DUMMY` and a `SPELL_EFFECT_APPLY_AURA` effect in the DBC set `/srv/coa/server-data/dbc`, so the
+  effect-type gate leaves them unchanged and the copies 533240 and 500267 are not moved by the rebase itself.
+- Known limit: a script that casts a chain spell with an explicit base value equal to the spell's own data (its base
+  points, or the base points plus one for a spell with a die) is taken for spell data and rebased. No such case was
+  found.
 - Switching either key on in production waits for the production-configuration and geared measurements.

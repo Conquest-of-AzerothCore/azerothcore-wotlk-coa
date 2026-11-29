@@ -434,12 +434,19 @@ CoA.Battleground.WideBrackets.GearCatchUp.Enable = 1
 CoA.Battleground.WideBrackets.GearCatchUp.Scale = 1.0
 
 #    CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop
-#        Description: A player lifted to the bracket top casts ranked spells (spells with higher ranks
-#                     learned at later levels). When one of their direct damage or direct heal spells
-#                     lands below what a player of the same class at the bracket top does with the rank
-#                     learned by then, it is raised to that value. Only the spell's own base amount
-#                     moves; spell power, attack power and other bonuses keep the usual lift. Damage
-#                     and heals over time, absorbs and pets are not changed. Applies on startup and
+#        Description: A player lifted to a higher level casts ranked spells (spells with higher ranks
+#                     learned at later levels). The level they are lifted to is the bracket top, or at
+#                     most MaxLiftLevels above their own level when that key is set. When one of their
+#                     direct damage or direct heal spells lands below what a player of the same class at
+#                     that level does with the rank learned by then, it is raised to that value. A lower
+#                     rank cast on purpose is raised by the same factor, so it stays proportionally
+#                     lower than the best rank. Only the spell's own base amount moves; spell power,
+#                     attack power and other bonuses keep the usual lift. Damage and heals over time,
+#                     absorb effects and pets are not changed, but an amount that a class script
+#                     derives from a changed hit or heal (a damage copy, a proc, a shield that stores a
+#                     share of the heals taken) follows it. The change does not depend on the target:
+#                     it also applies to battleground NPCs and to any other target the usual lift does
+#                     not reach, such as a friendly target of a damage spell. Applies on startup and
 #                     .reload config.
 #        Default:     0 - (Disabled, the usual lift only)
 #                     1 - (Enabled)
@@ -449,8 +456,9 @@ CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop = 0
 #    CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop
 #        Description: The other direction of RaiseSpellsBelowTop: when a lifted player's ranked direct
 #                     damage or direct heal spell lands above what a player of the same class at the
-#                     bracket top does with the rank learned by then, it is lowered to that value. The
-#                     same spells and limits apply. Applies on startup and .reload config.
+#                     level they are lifted to does with the rank learned by then, it is lowered to that
+#                     value. The same spells, derived amounts, targets and limits apply. Applies on
+#                     startup and .reload config.
 #        Default:     0 - (Disabled, the usual lift only)
 #                     1 - (Enabled)
 
