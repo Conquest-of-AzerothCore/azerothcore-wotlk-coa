@@ -104,6 +104,17 @@ class FlatChanceRateTests(unittest.TestCase):
         self.assertTrue(all(step['periodic'] is True and step['target'] == 'dummy' for step in reads))
         self.assertEqual(expectation.model['metric'], 'flat_chance_rate')
 
+    def test_an_event_can_count_the_cooldown_modify_packets_of_a_spell(self):
+        entry = {**TICK, 'event': {'metric': 'spell_cooldown_modify_count', 'spell': HEX}}
+        scenario, [expectation] = self.built(entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = [step for step in scenario['steps'] if step.get('metric') == 'spell_cooldown_modify_count']
+        self.assertEqual(len(reads), 4)
+        self.assertTrue(all(step['spell'] == HEX and step['actor'] == 'caster' for step in reads))
+        self.assertEqual(expectation.model['event'], 'spell_cooldown_modify_count')
+        with self.assertRaises(ValueError):
+            self.built({**TICK, 'event': {'metric': 'spell_cooldown_modify_count'}})
+
     def test_a_heal_cycle_holds_the_caster_health_before_every_self_cast(self):
         scenario, _ = self.built(HEAL)
         steps = scenario['steps']

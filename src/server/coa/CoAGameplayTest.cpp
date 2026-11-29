@@ -150,7 +150,7 @@ public:
         return !NoRegenerationActors.contains(player->GetGUID());
     }
 };
-constexpr uint32 MaximumCreatures = 12;
+constexpr uint32 MaximumCreatures = 16;
 constexpr uint32 MeleeHitSamples = 2000;
 
 uint32 MaximumPlayers(uint32 schema)
@@ -1413,6 +1413,7 @@ struct Actor
     Tree castFailures;
     std::map<uint32, uint8> castFailureReason;
     std::map<uint32, uint32> spellCooldownPacketMs;
+    std::map<uint32, uint32> spellCooldownModifyPackets;
     uint32 itemLootReleases = 0;
     std::map<uint32, std::array<int32, MAX_SPELL_EFFECTS>> sentAuraAmounts;
     uint32 bankShows = 0;
@@ -1893,6 +1894,15 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
             if (unit == actor.guid)
                 actor.spellCooldownPacketMs[spell] = cooldown;
         }
+    }
+    if (packet.GetOpcode() == SMSG_MODIFY_COOLDOWN && packet.size() >= 4 + 8 + 4)
+    {
+        WorldPacket response(packet);
+        uint32 spell;
+        ObjectGuid unit;
+        response >> spell >> unit;
+        if (unit == actor.guid)
+            ++actor.spellCooldownModifyPackets[spell];
     }
 
     if (packet.GetOpcode() == SMSG_LOOT_RELEASE_RESPONSE && packet.size() >= sizeof(uint64))
@@ -6814,6 +6824,12 @@ private:
             auto const& packets = _actors.at(step.get<std::string>("actor")).spellCooldownPacketMs;
             auto const found = packets.find(spell);
             return found == packets.end() ? -1.0 : double(found->second);
+        }
+        if (metric == "spell_cooldown_modify_count")
+        {
+            auto const& packets = _actors.at(step.get<std::string>("actor")).spellCooldownModifyPackets;
+            auto const found = packets.find(spell);
+            return found == packets.end() ? 0.0 : double(found->second);
         }
         if (metric == "item_loot_releases")
             return _actors.at(step.get<std::string>("actor")).itemLootReleases;
