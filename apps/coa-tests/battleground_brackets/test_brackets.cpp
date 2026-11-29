@@ -1,4 +1,6 @@
 #include "../../../src/server/game/Battlegrounds/AscensionBattlegroundBracketsPolicy.h"
+#include "../../../src/server/coa/AscensionCustomClassData.h"
+#include "../../../src/server/coa/AscensionSpellProgressionData.h"
 #include <cmath>
 #include <iostream>
 #include <cstdlib>
@@ -243,6 +245,167 @@ static void ComputesTemplarTuningDeltaAndScaleClamp()
     CHECK(BoundedSignedHeal(100u, static_cast<std::uint32_t>(std::numeric_limits<std::int32_t>::max())) == 0u);
 }
 
+static bool Near(float actual, float expected, float tolerance)
+{
+    return std::abs(actual - expected) <= tolerance;
+}
+
+static void ComputesMeanEffectPoints()
+{
+    CHECK(EffectiveSpellLevel(15, 12, 12, 16) == 3);
+    CHECK(EffectiveSpellLevel(29, 24, 24, 28) == 4);
+    CHECK(EffectiveSpellLevel(5, 10, 10, 60) == 0);
+    CHECK(EffectiveSpellLevel(70, 10, 10, 0) == 60);
+
+    CHECK(MeanEffectPoints({ 65, 5, 0.99f, 12, 12, 16 }, 15) == 70.0f);
+    CHECK(MeanEffectPoints({ 168, 9, 2.425f, 24, 24, 28 }, 29) == 182.0f);
+    CHECK(MeanEffectPoints({ 72, 12, 1.06f, 10, 10, 15 }, 15) == 83.5f);
+    CHECK(MeanEffectPoints({ 255, 48, 3.7883f, 28, 28, 33 }, 29) == 282.5f);
+    CHECK(MeanEffectPoints({ 87, 12, 1.32f, 11, 11, 16 }, 15) == 98.5f);
+    CHECK(MeanEffectPoints({ 87, 12, 1.32f, 11, 11, 16 }, 11) == 93.5f);
+    CHECK(MeanEffectPoints({ 157, 26, 4.44023f, 24, 24, 30 }, 29) == 192.5f);
+
+    CHECK(MeanEffectPoints({ 100, 0, 0.0f, 10, 10, 20 }, 15) == 100.0f);
+    CHECK(MeanEffectPoints({ 100, 1, 0.0f, 10, 10, 20 }, 15) == 101.0f);
+    CHECK(MeanEffectPoints({ 100, -3, 0.0f, 10, 10, 20 }, 15) == 99.0f);
+    CHECK(MeanEffectPoints({ 100, 0, 2.0f, 10, 10, 20 }, 5) == 100.0f);
+}
+
+static std::vector<RankStep> const LichfrostToThirty = {
+    { 801722, 1 }, { 501969, 6 }, { 501970, 12 }, { 501971, 18 }, { 501972, 24 }, { 501973, 30 } };
+
+static void ResolvesTopAndOwnRanks()
+{
+    auto const ranks = ResolveCatchUpRanks(LichfrostToThirty, 501970, 15, 29, 1);
+    CHECK(ranks && ranks->top == 4 && ranks->denominator == 2);
+
+    std::vector<RankStep> fullChain = LichfrostToThirty;
+    for (RankStep step : { RankStep{ 501974, 36 }, RankStep{ 501975, 42 }, RankStep{ 501976, 48 },
+             RankStep{ 501977, 54 }, RankStep{ 501978, 60 }, RankStep{ 501979, 68 }, RankStep{ 501980, 76 } })
+        fullChain.push_back(step);
+    auto const toFiftyNine = ResolveCatchUpRanks(fullChain, 501970, 15, 59, 1);
+    CHECK(toFiftyNine && fullChain[toFiftyNine->top].spellId == 501977 && toFiftyNine->denominator == 2);
+}
+
+static void ResolvesDenominatorToHigherOfOwnBestAndCastRank()
+{
+    auto const ownedAbove = ResolveCatchUpRanks(LichfrostToThirty, 501971, 15, 29, 1);
+    CHECK(ownedAbove && ownedAbove->top == 4 && ownedAbove->denominator == 3);
+    auto const castBelow = ResolveCatchUpRanks(LichfrostToThirty, 501969, 15, 29, 1);
+    CHECK(castBelow && castBelow->top == 4 && castBelow->denominator == 2);
+}
+
+static void RejectsUnresolvableRanks()
+{
+    CHECK(!ResolveCatchUpRanks(LichfrostToThirty, 2653, 15, 29, 1));
+    CHECK(!ResolveCatchUpRanks(LichfrostToThirty, 501970, 15, 15, 1));
+    CHECK(!ResolveCatchUpRanks(LichfrostToThirty, 501970, 29, 15, 1));
+    CHECK(!ResolveCatchUpRanks({}, 501970, 15, 29, 1));
+
+    std::vector<RankStep> const fromSix(LichfrostToThirty.begin() + 1, LichfrostToThirty.end());
+    CHECK(!ResolveCatchUpRanks(fromSix, 501969, 5, 29, 1));
+
+    std::vector<RankStep> const dawnsear = { { 500146, 0 }, { 502366, 18 }, { 502367, 24 } };
+    auto const fallback = ResolveCatchUpRanks(dawnsear, 500146, 15, 29, 11);
+    CHECK(fallback && fallback->top == 2 && fallback->denominator == 0);
+    CHECK(!ResolveCatchUpRanks(dawnsear, 500146, 15, 29, 16));
+}
+
+static void ComputesRankCatchUpFactor()
+{
+    RankCatchUpDirections const off{ false, false };
+    RankCatchUpDirections const raiseOnly{ true, false };
+    RankCatchUpDirections const lowerOnly{ false, true };
+    RankCatchUpDirections const both{ true, true };
+
+    CHECK(RankCatchUpFactor(182.0f, 70.0f, 1.8597f, off) == 1.0f);
+    CHECK(Near(RankCatchUpFactor(182.0f, 70.0f, 1.8597f, raiseOnly), 1.398f, 0.001f));
+    CHECK(RankCatchUpFactor(182.0f, 70.0f, 1.8597f, lowerOnly) == 1.0f);
+    CHECK(Near(RankCatchUpFactor(182.0f, 70.0f, 1.8597f, both), 1.398f, 0.001f));
+    CHECK(Near(RankCatchUpFactor(282.5f, 83.5f, 1.7343f, raiseOnly), 1.951f, 0.001f));
+
+    CHECK(RankCatchUpFactor(192.5f, 93.5f, 2.1127f, off) == 1.0f);
+    CHECK(RankCatchUpFactor(192.5f, 93.5f, 2.1127f, raiseOnly) == 1.0f);
+    CHECK(Near(RankCatchUpFactor(192.5f, 93.5f, 2.1127f, lowerOnly), 0.9745f, 0.0005f));
+    CHECK(Near(RankCatchUpFactor(192.5f, 93.5f, 2.1127f, both), 0.9745f, 0.0005f));
+
+    for (RankCatchUpDirections const directions : { off, raiseOnly, lowerOnly, both })
+    {
+        CHECK(RankCatchUpFactor(182.0f, 70.0f, 1.0f, directions) == 1.0f);
+        CHECK(RankCatchUpFactor(50.0f, 70.0f, 0.5f, directions) == 1.0f);
+        CHECK(RankCatchUpFactor(182.0f, 0.0f, 1.8597f, directions) == 1.0f);
+        CHECK(RankCatchUpFactor(0.0f, 70.0f, 1.8597f, directions) == 1.0f);
+        CHECK(RankCatchUpFactor(-182.0f, 70.0f, 1.8597f, directions) == 1.0f);
+        CHECK(RankCatchUpFactor(182.0f, 70.0f, std::numeric_limits<float>::quiet_NaN(), directions) == 1.0f);
+        CHECK(RankCatchUpFactor(std::numeric_limits<float>::infinity(), 70.0f, 1.8597f, directions) == 1.0f);
+        CHECK(RankCatchUpFactor(140.0f, 70.0f, 2.0f, directions) == 1.0f);
+    }
+}
+
+static void RebasesWithExistingScaleAmount()
+{
+    CHECK(ScaleAmount(std::int32_t(68), 1.3981f) == 95);
+    CHECK(ScaleAmount(std::int32_t(72), 1.3981f) == 101);
+}
+
+static std::vector<std::vector<RankStep>> ChainsFromRankData()
+{
+    std::vector<RankRow> rows;
+    for (AscensionProgression::Rank const& rank : AscensionProgression::Ranks)
+        rows.push_back({ rank.ClassId, rank.FirstSpellId, rank.SpellId, rank.RequiredLevel });
+    std::vector<FirstRankLevel> firstLevels;
+    for (AscensionCompatData::ClassSpell const& spell : AscensionCompatData::ClassSpells)
+        firstLevels.push_back({ spell.ClassId, spell.SpellId, spell.RequiredLevel });
+    return BuildRankChains(rows, firstLevels);
+}
+
+static std::vector<RankStep> const* ChainStartingWith(std::vector<std::vector<RankStep>> const& chains,
+    std::uint32_t firstSpellId)
+{
+    for (std::vector<RankStep> const& chain : chains)
+        if (!chain.empty() && chain.front().spellId == firstSpellId)
+            return &chain;
+    return nullptr;
+}
+
+static void BuildsChainsFromRankData()
+{
+    std::vector<RankRow> const rows = {
+        { 23, 801722, 501970, 12 }, { 23, 801722, 501969, 6 }, { 27, 500146, 502366, 18 } };
+    std::vector<FirstRankLevel> const firstLevels = { { 23, 801722, 1 }, { 27, 801722, 3 }, { 23, 500146, 9 } };
+    auto const small = BuildRankChains(rows, firstLevels);
+    CHECK(small.size() == 2);
+    CHECK(small[0].size() == 3 && small[0][0].spellId == 801722 && small[0][0].requiredLevel == 1);
+    CHECK(small[0][1].spellId == 501969 && small[0][2].spellId == 501970 && small[0][2].requiredLevel == 12);
+    CHECK(small[1].size() == 2 && small[1][0].spellId == 500146 && small[1][0].requiredLevel == 0);
+
+    auto const chains = ChainsFromRankData();
+    CHECK(chains.size() == 456);
+    std::size_t members = 0;
+    for (std::vector<RankStep> const& chain : chains)
+    {
+        CHECK(chain.size() >= 2);
+        members += chain.size();
+        std::uint32_t previous = 0;
+        for (RankStep const& step : chain)
+        {
+            if (step.requiredLevel == 0)
+                continue;
+            CHECK(step.requiredLevel > previous);
+            previous = step.requiredLevel;
+        }
+    }
+    CHECK(members == AscensionProgression::Ranks.size() + chains.size());
+
+    auto const* lichfrost = ChainStartingWith(chains, 801722);
+    CHECK(lichfrost && lichfrost->size() == 13);
+    CHECK((*lichfrost)[0].requiredLevel == 1 && (*lichfrost)[2].spellId == 501970 && (*lichfrost)[4].spellId == 501972);
+    auto const* dawnsear = ChainStartingWith(chains, 500146);
+    CHECK(dawnsear && (*dawnsear)[0].requiredLevel == 0 && (*dawnsear)[2].spellId == 502367);
+    auto const* horusathBlast = ChainStartingWith(chains, 500154);
+    CHECK(horusathBlast && (*horusathBlast)[0].requiredLevel == 0 && (*horusathBlast)[2].spellId == 502381);
+}
+
 int main()
 {
     ParsesDefaultRanges();
@@ -258,5 +421,12 @@ int main()
     KeepsHealthShare();
     ComputesGearBudgetsAndCatchUp();
     ComputesTemplarTuningDeltaAndScaleClamp();
+    ComputesMeanEffectPoints();
+    ResolvesTopAndOwnRanks();
+    ResolvesDenominatorToHigherOfOwnBestAndCastRank();
+    RejectsUnresolvableRanks();
+    ComputesRankCatchUpFactor();
+    RebasesWithExistingScaleAmount();
+    BuildsChainsFromRankData();
     std::cout << "Battleground wide bracket policy checks passed\n";
 }

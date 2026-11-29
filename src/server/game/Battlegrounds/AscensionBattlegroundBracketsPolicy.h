@@ -8,9 +8,11 @@
 #include <charconv>
 #include <cmath>
 #include <cstdint>
+#include <iterator>
 #include <limits>
 #include <optional>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 namespace AscensionBattlegroundBracketsPolicy
@@ -309,28 +311,160 @@ namespace AscensionBattlegroundBracketsPolicy
         return std::isfinite(scale) && scale >= 0.0f ? scale : 1.0f;
     }
 
+    inline std::int32_t EffectiveSpellLevel(std::uint32_t level, std::uint32_t baseLevel, std::uint32_t spellLevel,
+        std::uint32_t maxLevel)
+    {
+        std::int32_t effective = static_cast<std::int32_t>(level);
+        if (maxLevel > 0 && effective > static_cast<std::int32_t>(maxLevel))
+            effective = static_cast<std::int32_t>(maxLevel);
+        else if (effective < static_cast<std::int32_t>(baseLevel))
+            effective = static_cast<std::int32_t>(baseLevel);
+        effective -= static_cast<std::int32_t>(std::max(baseLevel, spellLevel));
+        return effective;
+    }
+
     inline std::int32_t LevelScaledPointsDelta(std::uint32_t ownLevel, std::uint32_t liftedLevel,
         std::uint32_t baseLevel, std::uint32_t spellLevel, std::uint32_t maxLevel, float pointsPerLevel)
     {
         if (liftedLevel <= ownLevel || pointsPerLevel == 0.0f)
             return 0;
 
-        auto const effectiveLevel = [baseLevel, spellLevel, maxLevel](std::uint32_t level) -> std::int32_t
-        {
-            std::int32_t effective = static_cast<std::int32_t>(level);
-            if (maxLevel > 0 && effective > static_cast<std::int32_t>(maxLevel))
-                effective = static_cast<std::int32_t>(maxLevel);
-            else if (effective < static_cast<std::int32_t>(baseLevel))
-                effective = static_cast<std::int32_t>(baseLevel);
-            effective -= static_cast<std::int32_t>(std::max(baseLevel, spellLevel));
-            return effective;
-        };
-
         std::int32_t const ownPoints = static_cast<std::int32_t>(
-            static_cast<float>(effectiveLevel(ownLevel)) * pointsPerLevel);
+            static_cast<float>(EffectiveSpellLevel(ownLevel, baseLevel, spellLevel, maxLevel)) * pointsPerLevel);
         std::int32_t const liftedPoints = static_cast<std::int32_t>(
-            static_cast<float>(effectiveLevel(liftedLevel)) * pointsPerLevel);
+            static_cast<float>(EffectiveSpellLevel(liftedLevel, baseLevel, spellLevel, maxLevel)) * pointsPerLevel);
         return liftedPoints - ownPoints;
+    }
+
+    struct RankEffectPoints
+    {
+        std::int32_t basePoints;
+        std::int32_t dieSides;
+        float pointsPerLevel;
+        std::uint32_t baseLevel;
+        std::uint32_t spellLevel;
+        std::uint32_t maxLevel;
+    };
+
+    inline float MeanEffectPoints(RankEffectPoints const& rank, std::uint32_t casterLevel)
+    {
+        std::int32_t points = rank.basePoints;
+        if (rank.pointsPerLevel != 0.0f)
+        {
+            std::int32_t const level =
+                EffectiveSpellLevel(casterLevel, rank.baseLevel, rank.spellLevel, rank.maxLevel);
+            points += static_cast<std::int32_t>(static_cast<float>(level) * rank.pointsPerLevel);
+        }
+        float const dieMean = rank.dieSides == 0 ? 0.0f : static_cast<float>(rank.dieSides + 1) / 2.0f;
+        return static_cast<float>(points) + dieMean;
+    }
+
+    struct RankStep
+    {
+        std::uint32_t spellId;
+        std::uint32_t requiredLevel;
+    };
+
+    struct RankCatchUpRanks
+    {
+        std::size_t top;
+        std::size_t denominator;
+    };
+
+    inline std::optional<std::size_t> HighestRankAtLevel(std::vector<RankStep> const& chain, std::uint32_t level,
+        std::uint32_t firstRankFallbackLevel)
+    {
+        std::optional<std::size_t> highest;
+        for (std::size_t index = 0; index < chain.size(); ++index)
+        {
+            std::uint32_t const required = index == 0 && chain[index].requiredLevel == 0
+                ? firstRankFallbackLevel : chain[index].requiredLevel;
+            if (required <= level)
+                highest = index;
+        }
+        return highest;
+    }
+
+    inline std::optional<RankCatchUpRanks> ResolveCatchUpRanks(std::vector<RankStep> const& chain,
+        std::uint32_t castSpellId, std::uint32_t ownLevel, std::uint32_t liftLevel,
+        std::uint32_t firstRankFallbackLevel)
+    {
+        if (liftLevel <= ownLevel)
+            return std::nullopt;
+
+        auto const cast = std::find_if(chain.begin(), chain.end(),
+            [castSpellId](RankStep const& step) { return step.spellId == castSpellId; });
+        if (cast == chain.end())
+            return std::nullopt;
+
+        std::optional<std::size_t> const ownBest = HighestRankAtLevel(chain, ownLevel, firstRankFallbackLevel);
+        std::optional<std::size_t> const top = HighestRankAtLevel(chain, liftLevel, firstRankFallbackLevel);
+        if (!ownBest || !top)
+            return std::nullopt;
+
+        std::size_t const castIndex = static_cast<std::size_t>(std::distance(chain.begin(), cast));
+        return RankCatchUpRanks{ *top, std::max(*ownBest, castIndex) };
+    }
+
+    struct RankCatchUpDirections
+    {
+        bool raiseBelowTop = false;
+        bool lowerAboveTop = false;
+    };
+
+    inline float RankCatchUpFactor(float topMean, float ownMean, float ratio, RankCatchUpDirections directions)
+    {
+        if (!std::isfinite(ratio) || ratio <= 1.0f || !(topMean > 0.0f) || !(ownMean > 0.0f))
+            return 1.0f;
+
+        float const factor = topMean / (ownMean * ratio);
+        if (!std::isfinite(factor))
+            return 1.0f;
+        if (factor > 1.0f && directions.raiseBelowTop)
+            return factor;
+        if (factor < 1.0f && directions.lowerAboveTop)
+            return factor;
+        return 1.0f;
+    }
+
+    struct RankRow
+    {
+        std::uint8_t classId;
+        std::uint32_t firstSpellId;
+        std::uint32_t spellId;
+        std::uint32_t requiredLevel;
+    };
+
+    struct FirstRankLevel
+    {
+        std::uint8_t classId;
+        std::uint32_t spellId;
+        std::uint32_t level;
+    };
+
+    inline std::vector<std::vector<RankStep>> BuildRankChains(std::vector<RankRow> const& rows,
+        std::vector<FirstRankLevel> const& firstLevels)
+    {
+        std::vector<RankRow> sorted = rows;
+        std::stable_sort(sorted.begin(), sorted.end(),
+            [](RankRow const& left, RankRow const& right) { return left.requiredLevel < right.requiredLevel; });
+
+        std::vector<std::vector<RankStep>> chains;
+        std::unordered_map<std::uint32_t, std::size_t> chainIndexByFirstSpell;
+        for (RankRow const& row : rows)
+        {
+            if (chainIndexByFirstSpell.count(row.firstSpellId))
+                continue;
+            std::uint32_t firstLevel = 0;
+            for (FirstRankLevel const& first : firstLevels)
+                if (first.classId == row.classId && first.spellId == row.firstSpellId)
+                    firstLevel = first.level;
+            chainIndexByFirstSpell.emplace(row.firstSpellId, chains.size());
+            chains.push_back({ RankStep{ row.firstSpellId, firstLevel } });
+        }
+        for (RankRow const& row : sorted)
+            chains[chainIndexByFirstSpell.at(row.firstSpellId)].push_back({ row.spellId, row.requiredLevel });
+        return chains;
     }
 
     template <typename Integer>
