@@ -72,8 +72,11 @@ Route H, in `AscensionRangerScaling.cpp`.
 - At 5 stacks with Sharpshooter: `801429` 250 / 5 / 125, `801700` 10125 / 125 / 25125, `804329` 310 / 20125 / 185.
   Quills strikes 5 + stacks targets (8 at 3 stacks) instead of every enemy in range.
 - A Ranger without Sharpshooter is unchanged; so is every status-1 scenario of the Advantage spells.
-- The generated passive labels `582855 e0 spell_modifier <801429|801700|804329>` read 0 against +25 and are dropped
-  from the class file; the behaviour entries carry the bonus.
+- The generated passive labels `582855 e0 spell_modifier <801429|801700|804329>` read 0 against +25 and are not
+  generated (class-file `unmodelled_effects` entry for 582855 effect 0); the behaviour entries carry the bonus.
+- Client display (code reading, not rendered): the client DBC is unchanged, so the `582855` tooltip still shows 25%.
+  The server no longer sends the flat spell-modifier packet for this mask (`Player.cpp:10775`), so values the client
+  computes for the Advantage spells show their base values (40, not the old 40 + 25).
 - Regression `ranger-sharpshooter-adds-a-quarter-of-each-advantage-bonus`: the nine amounts above against the
   unchanged amounts of a Ranger that did not learn Sharpshooter, for a Ranger that learned it before Advantage and for
   one that learned it while holding five stacks.
