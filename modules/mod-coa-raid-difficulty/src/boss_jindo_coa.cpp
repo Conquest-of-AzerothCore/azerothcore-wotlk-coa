@@ -483,12 +483,13 @@ namespace
 
         void EnterEvadeMode(EvadeReason why) override
         {
+            bool const reset = ResetEncounter(me, why);
             if (!CreatureAI::_EnterEvadeMode(why))
                 return;
 
             DespawnShades();
             Reset();
-            if (ResetEncounter(me, why))
+            if (reset)
                 return;
 
             me->SetUInt32Value(UNIT_NPC_EMOTESTATE, EMOTE_STATE_DANCE);

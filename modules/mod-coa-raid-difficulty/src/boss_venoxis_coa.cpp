@@ -134,7 +134,7 @@ namespace
     constexpr float CORPSE_RANGE     = 80.0f;
     constexpr float VENOXIS_RANGE    = 200.0f;
     constexpr uint8 CORPSE_EXPLOSION_MIN_SPAWN_MODE = 2;
-    // His four arena cobras stand at most 15.1 yards from his spawn; no other pack is this close.
+    // His four arena cobras stand 6.6 to 15.8 yards from his spawn; no other cobra is this close.
     constexpr float COBRA_POST_RANGE = 30.0f;
 
     struct boss_venoxis_coa : public BossAI

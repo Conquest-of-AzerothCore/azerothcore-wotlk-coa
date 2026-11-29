@@ -163,13 +163,18 @@ namespace coa_zg
     }
 
     // A wipe despawns the boss, its summons and its pack, and brings them back
-    // together after ENCOUNTER_RESPAWN. A boss that only lost its path stays,
-    // and so does one a player summoned, which has no encounter spawn to return to.
+    // together after ENCOUNTER_RESPAWN. Only a boss still engaged in its fight
+    // is reset: an idle boss told to evade, or one already on its way home, stays.
+    // A boss that only lost its path stays too, and so does one a player
+    // summoned, which has no encounter spawn to return to.
     // A pack member can already be gone by then (a formation respawns its dead
     // when a living member evades first), so its queued respawn is moved too.
+    // Call it before the boss's own evade, which ends the engagement.
     // Returns whether the encounter was reset.
     inline bool ResetEncounter(Creature* boss, CreatureAI::EvadeReason why, SpawnIds const& companions = {})
     {
+        if (!boss->IsAlive() || boss->IsInEvadeMode() || !boss->IsEngaged())
+            return false;
         if (why == CreatureAI::EVADE_REASON_NO_PATH)
             return false;
         if (TempSummon* summon = boss->ToTempSummon())
