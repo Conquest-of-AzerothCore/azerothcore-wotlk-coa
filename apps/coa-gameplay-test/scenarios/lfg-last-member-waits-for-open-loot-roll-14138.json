@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "The last member of a finished Dungeon Finder group keeps an open loot roll before leaving the dungeon (#14138)",
+  "contract": [
+    "Issue #14138: when the other members of a finished Dungeon Finder group left while a loot roll was open, the last member was teleported out at once (the #10561 rule), which disbanded the group and dropped the roll, so the item was lost.",
+    "The Rake (5807) drops Lionfur Armor (17922, uncommon, Bind on Equip) at 100% with no condition; a Dungeon Finder group uses Need Before Greed at the uncommon threshold, so killing it inside the finished run opens a roll for both members.",
+    "The leaver leaves before anyone votes. Expected: the stayer stays in Deadmines while the roll is open, wins the armor by greed as the only remaining roller, and is then teleported out as #10561 requires."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "stayer", "race": 1, "class": 1, "level": 20 },
+    { "id": "leaver", "race": 1, "class": 1, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "group", "actor": "stayer", "target": "leaver" },
+    { "action": "lfg_dungeon", "label": "The group is assigned Deadmines", "actor": "stayer", "dungeon": 6 },
+    { "action": "lfg_teleport", "actor": "stayer" },
+    { "action": "lfg_teleport", "actor": "leaver" },
+    { "action": "assert", "label": "The stayer enters Deadmines", "actor": "stayer", "metric": "map_id", "equals": 36, "within_ms": 15000 },
+    { "action": "assert", "label": "The leaver enters Deadmines", "actor": "leaver", "metric": "map_id", "equals": 36, "within_ms": 15000 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "lfg_final_credit", "label": "The group finishes Deadmines", "actor": "stayer" },
+    { "action": "assert", "label": "CONTROL: the dungeon is finished", "actor": "stayer", "metric": "lfg_state", "equals": 6, "within_ms": 5000 },
+    { "action": "summon", "actor": "stayer", "as": "rake", "entry": 5807, "distance": 3, "unowned": true },
+    { "action": "attack_nearby", "label": "The stayer kills The Rake", "actor": "stayer", "entry": 5807, "radius": 10, "kill": true },
+    { "action": "wait", "ms": 500 },
+    { "action": "loot_creature", "actor": "stayer", "target": "rake" },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "CONTROL: the armor is in the loot", "actor": "stayer", "metric": "loot_count", "item": 17922, "equals": 1 },
+    { "action": "close_loot", "actor": "stayer" },
+    { "action": "leave_group", "actor": "leaver" },
+    { "action": "assert", "label": "CONTROL: the leaver is teleported out", "actor": "leaver", "metric": "map_id", "equals": 0, "within_ms": 15000 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: the last member stays while the roll is open", "actor": "stayer", "metric": "map_id", "equals": 36 },
+    { "action": "loot_roll", "label": "The last member greeds the armor", "actor": "stayer", "item": 17922, "vote": 2 },
+    { "action": "assert", "label": "DISCRIMINATING: the last member wins the armor", "actor": "stayer", "metric": "item_count", "item": 17922, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The last member is teleported out after the roll", "actor": "stayer", "metric": "map_id", "equals": 0, "within_ms": 15000 }
+  ]
+}

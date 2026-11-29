@@ -1571,6 +1571,7 @@ bool Group::CountRollVote(ObjectGuid playerGUID, ObjectGuid Guid, uint8 Choice)
     if (roll->totalPass + roll->totalNeed + roll->totalGreed >= roll->totalPlayersRolling)
     {
         CountTheRoll(rollI);
+        sLFGMgr->TeleportLastMemberOutOfFinishedDungeon(this);
         return true;
     }
     return false;
@@ -1589,6 +1590,8 @@ void Group::EndRoll(Loot* pLoot)
         else
             ++itr;
     }
+
+    sLFGMgr->TeleportLastMemberOutOfFinishedDungeon(this);
 }
 
 void Group::RemovePlayerFromRolls(ObjectGuid guid)
