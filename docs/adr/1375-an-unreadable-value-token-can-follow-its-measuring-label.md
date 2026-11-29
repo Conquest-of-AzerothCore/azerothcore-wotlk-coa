@@ -22,6 +22,15 @@ but not an `unreadable` one, so the claim could not close although its radius is
   `unreadable` gets the "checked by value link" explanation and follows its measuring labels (`closed` when all are
   conformant, `alert` when one alerts, its own status otherwise), as ADR 0610 states for the other statuses.
 - An unreadable label not listed in `value_links` keeps its status.
+- Safeguard for every value link on an `unreadable` label: an unreadable token can hide a formula, so a link from it
+  to a label that measures only presence or duration would close a value that nothing measured. A link on such a
+  label is accepted only when:
+  - (a) its `arithmetic` names the token's resolved server-DBC value;
+  - (b) its measuring labels discriminate that value: a count exactly, a radius or edge bracketed within the
+    `area_dummies` edge-form margin (10% each side, `metric_delta_options/area_dummies.md` in the conformance docs),
+    an amount within its G-19 band;
+  - (c) it is not a link on a group B label (a stock per-level term awaiting the lab render) while that ruling stands.
+  The class mentor reviews each such link as a class-file row; the tool does not enforce (a) to (c).
 
 ## Consequences
 
