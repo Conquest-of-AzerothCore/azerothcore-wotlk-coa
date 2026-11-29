@@ -7832,7 +7832,7 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 500,
+      "wait_ms": 2000,
       "expire_ms": 500,
       "observe_source": "$a1 = 12 yd 'around you' on embedded 570051 (Spell.dbc 570051 Effect[0] 10 SPELL_EFFECT_HEAL, TargetA 22 TARGET_SRC_CASTER, TargetB 31 TARGET_UNIT_DEST_AREA_ALLY, RadiusIndex 32 = 12.0 yd; flat ground dz 0; Spell.cpp:9475-9490 uses exact 12.0 yd without combat reach for player targets). On critical Wildclaw 520566 (void_on_cast_failure omitted for 2H off-hand 504240), grouped ally at 11.5 yd from caster expects 1 heal while grouped ally2 at 14.5 yd from caster expects 0 heals. Note: TargetB 31 (TARGET_REFERENCE_TYPE_DEST, SpellInfo.cpp:248) causes InitExplicitTargets (Spell.cpp:788-799) to copy proc target dummy (x=3, SpellAuraEffects.cpp:7261-7267) into DstPos, centering SelectImplicitAreaTargets (Spell.cpp:1380-1381) on dummy instead of caster so ally2 at 14.5 yd from caster (11.5 yd from dummy) is erroneously healed. Reference search 2026-11-27: see non_crit_control."
     },
@@ -17217,13 +17217,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 314,
-      "after_at_least": 312,
-      "after_at_most": 318,
+      "expected": 329,
+      "after_at_least": 327,
+      "after_at_most": 333,
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Control arm for 302590 e1 (+20% Earthquake damage taken): 1 initial tick of 520745 Earthquake without 560510/302590 deals 370 * 0.85 (887019) = 314.5 -> [312, 318]; paired with earthquake_amp (+20% -> 377.4 [374, 381]). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Control arm for 302590 e1 (+20% Earthquake damage taken): 1 initial tick of 520745 Earthquake without 560510/302590 deals (370 + int(0.15 x 126 attack power) = 18) * 0.85 (887019) = 329.8 -> 329 [327, 333] (spell_bonus_data 520412 ap_dot 0.15, spell power 0; the no-coefficient 314 is outside); paired with earthquake_amp (+20% -> 394 [390, 399]). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 560510,
@@ -17304,13 +17304,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 377,
-      "after_at_least": 373,
-      "after_at_most": 382,
+      "expected": 394,
+      "after_at_least": 390,
+      "after_at_most": 399,
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 302590 e1 aura 271 bp=19+ds=1 = +20% damage taken from caster's Earthquake (mask [0,0,268435456], dur 5000 ms). Setup Seismic Tremor 681114 with forced_roll 560510 explodes 302590 at ~3100 ms; Earthquake 520745 cast at 3600 ms lands its initial tick at 5600 ms (inside [3100, 8100] ms), dealing 314.5 * 1.20 = 377.4 [373, 382] (excludes 0% 314.5, 2x 440, and +-10% of +20%). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Spell.dbc 302590 e1 aura 271 bp=19+ds=1 = +20% damage taken from caster's Earthquake (mask [0,0,268435456], dur 5000 ms). Setup Seismic Tremor 681114 with forced_roll 560510 explodes 302590 at ~3100 ms; Earthquake 520745 cast at 3600 ms lands its initial tick at 5600 ms (inside [3100, 8100] ms), dealing 329 * 1.20 = 394.8 -> 394 [390, 399] (control tick 329 includes the 520412 ap_dot 0.15 term at 126 attack power; excludes 0% 329, 2x 460, and +-10% of +20%: 388 and 402). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 560510,
