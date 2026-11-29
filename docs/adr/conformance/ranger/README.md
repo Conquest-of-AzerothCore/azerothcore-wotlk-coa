@@ -45,6 +45,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0039](0039-barbed-quills-proc-row-follows-its-later-file.md) | Barbed Quills procs on Wild Strike, Flank and Quills: its spell_proc row follows the later file | accepted |
 | [0040](0040-falconstrike-is-ready-after-the-fifth-quick-shot.md) | Falconstrike is ready after the fifth Quick Shot, not the fourth | accepted |
 | [0042](0042-sharpshooter-adds-a-quarter-of-each-advantage-bonus.md) | Sharpshooter adds a quarter of each Advantage bonus | accepted |
+| [0043](0043-poison-quiver-ranged-attack-power-from-live-logs.md) | Poison Quiver ranged attack power calibrated on live logs | accepted |
 
 ## Count of record
 

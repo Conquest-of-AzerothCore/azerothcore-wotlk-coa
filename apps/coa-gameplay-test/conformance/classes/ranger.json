@@ -9549,6 +9549,90 @@
       "observe_source": "HandleRangerQuiverHit (AscensionClassMechanics.cpp:923-942) casts Poison Quiver's poison 500104 (StackAmount 3, periodic damage) on the target for every hit of a ranged-class spell while the caster holds Poison Quiver 800260 Effect[1]. Before phase: one Quick Shot 572732 without the Quiver leaves no poison (0). After phase: the Quiver is cast at the caster, then three Quick Shots as setup casts and a fourth as the trigger: four hits, so the poison reads the cap of 3 stacks, not 4 (500104 StackAmount 3)."
     },
     {
+      "spell": 800260,
+      "name": "Poison Quiver (one stack ticks 33 at the reference ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "tick_one_stack_reference_rap",
+      "label_suffix": "tick_one_stack_reference_rap",
+      "quote": "Ranged abilities fire a poisoned arrow, dealing $500104o1 Nature damage over $500104d,",
+      "trigger_spell": 572732,
+      "setup_casts": [
+        800260
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500104,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 33,
+      "after_at_least": 32.0,
+      "after_at_most": 34.0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Poison Quiver 800260 fires the poisoned arrow 500104 (Effect[0] aura 3 periodic damage, BasePoints 5 + DieSides 1, RealPointsPerLevel 0.636364 from level 14, amplitude 3000 ms, 3 stacks, Nature). Ranger ADR 0043 (owner Q-rg-21 live_calib, mentor decision M-r46): spell_bonus_data 500104 ap_dot_bonus 0.03 and the Ranger ranged attack power flag. At level 60 the per-stack base is 6 + int(46 x 0.636364) = 35; one stack ticks floor((35 + int(0.03 x RAP)) x 0.8) with the class tuning 887009 (-20% against creatures). At the reference ranged attack power 240: int(0.03 x 240) = 7, (35 + 7) x 0.8 = 33.6, read 33. The first tick lands about 3 s after the Quick Shot hit and the next one 3 s later, so a 4500 ms read holds exactly one tick. The first phase casts Quick Shot without the quiver and reads 0 (the control); the second casts Poison Quiver and then Quick Shot. Per-tick amounts are deterministic, so the band is one point for the float truncation; 823764 removes the Nature resist."
+    },
+    {
+      "spell": 800260,
+      "name": "Poison Quiver (one stack ticks 57 with +1000 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "tick_one_stack_plus_1000_rap",
+      "label_suffix": "tick_one_stack_plus_1000_rap",
+      "quote": "Ranged abilities fire a poisoned arrow, dealing $500104o1 Nature damage over $500104d,",
+      "trigger_spell": 572732,
+      "setup_casts": [
+        800260
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          300114,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500104,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 57,
+      "after_at_least": 56.0,
+      "after_at_most": 58.0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Poison Quiver 800260 fires the poisoned arrow 500104 (Effect[0] aura 3 periodic damage, BasePoints 5 + DieSides 1, RealPointsPerLevel 0.636364 from level 14, amplitude 3000 ms, 3 stacks, Nature). Ranger ADR 0043 (owner Q-rg-21 live_calib, mentor decision M-r46): spell_bonus_data 500104 ap_dot_bonus 0.03 and the Ranger ranged attack power flag. At level 60 the per-stack base is 6 + int(46 x 0.636364) = 35; one stack ticks floor((35 + int(0.03 x RAP)) x 0.8) with the class tuning 887009 (-20% against creatures). QA Test +1000 RaP 300114 (aura 124, ranged attack power only, BasePoints 999) raises the ranged attack power to 1240 and leaves melee attack power at 291: int(0.03 x 1240) = 37, (35 + 37) x 0.8 = 57.6, read 57. A row without the ranged flag would read the melee attack power: (35 + 8) x 0.8 = 34. The first tick lands about 3 s after the Quick Shot hit and the next one 3 s later, so a 4500 ms read holds exactly one tick. The first phase casts Quick Shot without the quiver and reads 0 (the control); the second casts Poison Quiver and then Quick Shot. Per-tick amounts are deterministic, so the band is one point for the float truncation; 823764 removes the Nature resist."
+    },
+    {
       "spell": 300897,
       "name": "Hunting Tactics (Skullpiercer +30% against a Poisoned target)",
       "kind": "hit_ratio",
