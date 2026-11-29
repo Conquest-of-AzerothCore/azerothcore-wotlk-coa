@@ -27,7 +27,7 @@ The owner chose to correct the text and keep the spells as they are: Q-t18-1 for
 
 ## Decision
 
-Option A. `rev_20261130_04_ranger_client_texts.sql` deletes and re-inserts the three IDs. Each `Description` is copied
+Option A. `rev_20261129_04_ranger_client_texts.sql` deletes and re-inserts the three IDs. Each `Description` is copied
 from Spell.dbc 4e4ed9ba, read with `coa-dbc-viewer`, with `Physical` replaced by `Nature` and nothing else.
 
 The conformance tooling follows the streamed text. In `classes/ranger_clauses.json` every clause of `800077` and

@@ -1462,7 +1462,7 @@
     "note": "ok/ok in both runs of s7a/prove-01 (counted pair, one build): teleport (dummy distance 10 -> 2.79688 yd, expected 2 +-1), decoy (owned 50171 0 -> 1), decoy_beneath (nearest living 50171 from the caster: -1 -> 2.79688 yd, expected 2.8 +-1, which rules out a decoy on the caster (0) and at the starting point (about 12.8); the caster-to-decoy distance equals the caster-to-dummy distance of the teleport entry, so the decoy stands on the target; the 0.8 yd above the 2 yd radius is the target's UNIT_FIELD_BOUNDINGRADIUS added for TARGET_DEST_TARGET_BACK, Spell.cpp:1798-1801), mark_lasts (557325 on the dummy present at about 7450 ms, gone at about 8450 ms). Closes M-r32 (mentor decision tool16, row 99).",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261130_04_ranger_client_texts.sql",
+      "file": "rev_20261129_04_ranger_client_texts.sql",
       "commit": "d36148eb8e",
       "pr": null,
       "basis": "owner_ruling",
@@ -1488,7 +1488,7 @@
     "note": "stack_per_hit ok/ok (the caster's mark on the dummy 1 after Outmaneuver, 2 after one landed Wild Strike), stack_per_hit_three ok/ok (3 after two, 4 after three; Polearm set, one hit per Wild Strike), stack_cap ok/ok (19-stack fixture after the cast, ADR 1376 commit 14805c9403, then Daggers Wild Strikes: 20 before and 20 after, after_setup_stacks 20 in both phases). max_stacks 557325 #1 ok in c0b (entry flow/tool19/entries-outmaneuver-100.json).",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261130_04_ranger_client_texts.sql",
+      "file": "rev_20261129_04_ranger_client_texts.sql",
       "commit": "d36148eb8e",
       "pr": null,
       "basis": "owner_ruling",
@@ -1516,7 +1516,7 @@
     "dbc_clause": "Reactivating this ability within $557326d deals ${$557328m1+$AP*.55} Physical damage to your target,",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261130_04_ranger_client_texts.sql",
+      "file": "rev_20261129_04_ranger_client_texts.sql",
       "commit": "d36148eb8e",
       "pr": null,
       "basis": "owner_ruling",
@@ -1542,7 +1542,7 @@
     "note": "stack_damage ok/ok (Decoy Strike at 4 mark stacks from three real Wild Strikes against 1: ratio 1.6882 and 1.6959 against 1.6923, 94 non-critical hits per arm, band 3.46 points), strike_return ok/ok (caster-to-dummy distance 2.797 after Outmaneuver, 0 after Decoy Strike: back on the decoy beneath the target, not behind it nor at the start 10 yd away). effect_value e2 #4 and aura_amount e2 #4 ok in c0b (entry flow/tool19/entries-outmaneuver-102.json).",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261130_04_ranger_client_texts.sql",
+      "file": "rev_20261129_04_ranger_client_texts.sql",
       "commit": "d36148eb8e",
       "pr": null,
       "basis": "owner_ruling",
@@ -1565,7 +1565,7 @@
     "reason": "Owner ruling Q-rg-4 positive_only, 2026-11-27: \"Usable while in Elude/stealthed\" counts as proven when the cast succeeds in Elude; Outmaneuver is cast at the dummy in Elude, refusal reason 0.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261130_04_ranger_client_texts.sql",
+      "file": "rev_20261129_04_ranger_client_texts.sql",
       "commit": "d36148eb8e",
       "pr": null,
       "basis": "owner_ruling",
@@ -3865,7 +3865,7 @@
     "dbc_clause": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed for $801472o1 Physical damage over $801472d,",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261130_04_ranger_client_texts.sql",
+      "file": "rev_20261129_04_ranger_client_texts.sql",
       "commit": "d36148eb8e",
       "pr": null,
       "basis": "owner_ruling",
@@ -3889,7 +3889,7 @@
     "note": "stack_cap ok/ok in both runs: the caster's 801472 on the dummy 0 before 800077 and 4 after five Quills 561186 hits, still exactly 4 after the proc row fix (AttributesMask 2 lets triggered damage proc). max_stacks 801472 #1 ok in c0b (801472 StackAmount 4).",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261130_04_ranger_client_texts.sql",
+      "file": "rev_20261129_04_ranger_client_texts.sql",
       "commit": "d36148eb8e",
       "pr": null,
       "basis": "owner_ruling",
@@ -3915,7 +3915,7 @@
     "note": "spread_cap ok/ok (area1-5 at 6.0-8.0 yd 0->1, area6 at 9.0 yd and area7 at 14 yd 0->0) and spread_radius ok/ok, now with a placed dummy 11.3 yd from the primary (10% inside the 12.55 yd effective edge, 16.8 yd from the caster): copied at 9.5 yd (x2) and 11.3 yd, not at 13.5 yd (x2), both runs. effect_value #2 (unmodelled) and #5 (unreadable $560965a) close through the value links of classes/ranger.json (#5 needs ADR 1375 and its safeguard (a)-(c): the arithmetic names 560965 EffectRadiusIndex 13 = 10.0 yd, the arms bracket the edge within 10%, no group B label) at the class-end pair, where the value scenario runs with the entries.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261130_04_ranger_client_texts.sql",
+      "file": "rev_20261129_04_ranger_client_texts.sql",
       "commit": "d36148eb8e",
       "pr": null,
       "basis": "owner_ruling",
@@ -3940,7 +3940,7 @@
     "note": "extend_ravage and extend_ravage_control ok/ok in both runs of the fix build (game_time_anchor, ADR 1374); effect_value 561161e0 #3 ok in c0b (2000).",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261130_04_ranger_client_texts.sql",
+      "file": "rev_20261129_04_ranger_client_texts.sql",
       "commit": "d36148eb8e",
       "pr": null,
       "basis": "owner_ruling",
