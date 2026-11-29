@@ -116,7 +116,7 @@ class aura_ascension_ranger_marked_for_death : public AuraScript
 {
     PrepareAuraScript(aura_ascension_ranger_marked_for_death);
 
-    bool Check(ProcEventInfo& /*eventInfo*/)
+    bool Check(ProcEventInfo&)
     {
         return HasDaggerInEitherHand(GetTarget()->ToPlayer());
     }
