@@ -47,6 +47,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0041](0041-vipers-bite-strikes-are-nature-on-poisoned-targets.md) | Viper's Bite strikes are Nature damage on poisoned targets | accepted |
 | [0042](0042-sharpshooter-adds-a-quarter-of-each-advantage-bonus.md) | Sharpshooter adds a quarter of each Advantage bonus | accepted |
 | [0043](0043-poison-quiver-ranged-attack-power-from-live-logs.md) | Poison Quiver ranged attack power calibrated on live logs | accepted |
+| [0046](0046-barbed-quills-ranged-attack-power-from-live-logs.md) | Barbed Quills bleed ranged attack power calibrated on live logs | accepted |
 
 ## Count of record
 
