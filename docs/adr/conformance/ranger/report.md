@@ -667,10 +667,10 @@ the lost sets stays open.
 ### 9.3 Checklist before publication
 
 - Class-end pair finished, flips settled by focused reruns, count of record 389 / 14 / 0 / 1 / 15 (statuses 1 to 5).
-- Source stage alone with `TMPDIR` on disk on the final head: {{SOURCE_STAMP}} (last before finalization:
-  `20261129-153039` PASSED); `codestyle-cpp.py` and `codestyle-sql.py --files` on the
-  changed C++ and SQL: {{CODESTYLE_STAMP}}.
-- `python -B tools/verify_all.py --stages source --base origin/main` before the PR (`verification.md`).
+- Source stage alone with `TMPDIR` on disk on the final head: `VERIFY ALL: PASSED` on 7ae7e494dd,
+  `--stages source --base c090eb19f7`, 76 passed, 0 failed (verify-all 20261129-154846; last before finalization:
+  `20261129-153039` PASSED). `codestyle-cpp.py` and `codestyle-sql.py --files` on the 13 changed C++ files and the
+  13 changed SQL files since c090eb19f7 both report "Everything looks good" (7ae7e494dd).
 - `VERIFY ALL` lines and the stages that ran: section 3 (pair and reruns `INCOMPLETE`, gameplay only, every scenario
   passed); source stages above. Only `PASSED` is a pass, and only for what ran.
 - M-r38 condition 2 re-checked if the head moved (section 3.3).
