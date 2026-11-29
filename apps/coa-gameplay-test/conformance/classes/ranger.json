@@ -16408,15 +16408,15 @@
     },
     {
       "spell": 705033,
-      "name": "Barbed Quills (the Wild Strike bleed deals 132 Nature damage in 4 ticks over its 9 sec: the server's own total, not the tooltip's)",
+      "name": "Pierced (the bleed of a Skullpiercer critical strike totals 15% + 35% of its damage over 4 s)",
       "kind": "metric_delta",
       "variant": "bleed_total",
       "label_suffix": "bleed_total",
       "quote": "plus an additional 35% over $782754d.",
-      "expected": 132,
+      "expected": 0.5,
       "tolerance": 0.02,
       "wait_ms": 4800,
-      "observe_source": "801472 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectBasePoints 22, DieSides 3 (+1 to +3), RealPointsPerLevel 0.4 from BaseLevel 13 (int(47 x 0.4) = +18 at level 60, SpellEffectInfo::CalcValue, SpellInfo.cpp:487-497), EffectAmplitude 3000 ms, DurationIndex 105 = 9000 ms, AttributesEx5 512 (a tick at the apply: 9000 / 3000 + 1 = 4 ticks). No spell_bonus_data row, so no attack power term. Class tuning aura 887009 (-20%, MiscValue 127 covers Nature school 8): per tick int((22 + 18 + roll 1 to 3) x 0.8) = 32 to 34, mean 33, so 4 ticks read 128 to 136 (132 at the mean roll). Diagnostic of the owner question on claim 262: this label measures what the server deals, with the hidden per-level term, and says nothing on conformance with the text $801472o1 (the effect_value #4 label stays unreadable). Live (coa-history, 14 logs, 5077 ticks at one stack, level not in the logs): median 308 per tick (10th percentile 133, 90th 798), 4 to 9 times the server's 33 and 13 times the 23 of the display; neither value matches live.",
+      "observe_source": "Pierced 705033 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 14 + 1 = 15% ($s1) naming Pierced 782754 (Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 2000, EffectMechanic 15 bleed, DurationIndex 35 = 4000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD); AscensionRangerArchery.cpp ApplyPierced casts 782754 with the damage dealt, the first tick pays the talent amount (15%) and the later ticks LingeringShare = 35% / 2 each (PIERCED_LINGERING_PCT 35, PIERCED_LINGERING_TICKS 2): 15% on the first tick and 15% + 35% = 50% over the 4 s. The bleed is a bleed-mechanic periodic damage (no armor), and the class tuning aura 887009 (-20% damage to creatures, known_auras) lowers the hit, the bleed carries the damage dealt, so the tooltip ratio is 0.15 after the first tick and 0.15 + 0.35 = 0.50 in all (a first reading assumed the tuning aura lowered the bleed once more and expected 0.12 and 0.40; prove-06 read 0.1491 and 0.4987, so the bleed is the stated share of the damage dealt). A forced ranged critical Skullpiercer 501721 is cast at the dummy 10 yd away (force_crit ranged) with 823764 against resists; the bleed damage of 782754 is read over the Skullpiercer damage of the same cast.",
       "trigger_spell": 501721,
       "gate_spell": 705033,
       "target": "dummy",
@@ -16452,9 +16452,7 @@
       },
       "before_expected": 0,
       "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "after_at_least": 128,
-      "after_at_most": 136
+      "void_on_cast_failure": true
     },
     {
       "spell": 520568,
@@ -21627,7 +21625,7 @@
     },
     {
       "spell": 800077,
-      "name": "Barbed Quills (DIAGNOSTIC: total of the Wild Strike bleed over its duration)",
+      "name": "Barbed Quills (the Wild Strike bleed deals 132 Nature damage in 4 ticks over its 9 sec: the server's own total, not the tooltip's)",
       "kind": "metric_delta",
       "variant": "bleed_total",
       "label_suffix": "bleed_total",
@@ -21641,9 +21639,9 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 134,
-      "after_at_least": 0,
-      "after_at_most": 100000,
+      "expected": 132,
+      "after_at_least": 128,
+      "after_at_most": 136,
       "wait_ms": 10500,
       "expire_ms": 500,
       "dummy_distance": 3,
@@ -21656,7 +21654,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "diagnostic"
+      "observe_source": "801472 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectBasePoints 22, DieSides 3 (+1 to +3), RealPointsPerLevel 0.4 from BaseLevel 13 (int(47 x 0.4) = +18 at level 60, SpellEffectInfo::CalcValue, SpellInfo.cpp:487-497), EffectAmplitude 3000 ms, DurationIndex 105 = 9000 ms, AttributesEx5 512 (a tick at the apply: 9000 / 3000 + 1 = 4 ticks). No spell_bonus_data row, so no attack power term. Class tuning aura 887009 (-20%, MiscValue 127 covers Nature school 8): per tick int((22 + 18 + roll 1 to 3) x 0.8) = 32 to 34, mean 33, so 4 ticks read 128 to 136 (132 at the mean roll). Diagnostic of the owner question on claim 262: this label measures what the server deals, with the hidden per-level term, and says nothing on conformance with the text $801472o1 (the effect_value #4 label stays unreadable). Live (coa-history, 15 logs, mentor M-r47 section 5.2): 3258 ticks at one stack, median 229 per tick, median 194 per stack from the four-stack ticks, 6 to 8 times the server's 33 and about 10 times the 23 of the display; the level is not in the logs; the owner card Q-r47-1 decides the target."
     }
   ],
   "player_observations": [],
