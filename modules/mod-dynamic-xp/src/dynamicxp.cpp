@@ -12,6 +12,7 @@ Local additions:
     the realm every Dynamic.XP.Reminder.Interval minutes.
 */
 
+#include "AscensionQuestLog.h"
 #include "Chat.h"
 #include "CommandScript.h"
 #include "Configuration/Config.h"
@@ -391,6 +392,7 @@ private:
         }
 
         StorePersonalPreset(player, preset);
+        AscensionQuestLog::SendAll(player);
         handler->PSendSysMessage("Your XP rate is now |cff4CFF00{}|r, saved for this character.",
                                  DescribePreset(preset));
         return true;
@@ -408,6 +410,7 @@ private:
             return false;
 
         ClearPersonalPreset(player);
+        AscensionQuestLog::SendAll(player);
         handler->PSendSysMessage("Your XP rate now follows the realm: |cff4CFF00{}|r.",
                                  DescribePreset(RealmPreset()));
         return true;
