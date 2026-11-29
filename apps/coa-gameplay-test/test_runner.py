@@ -801,6 +801,22 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, error):
                 run.validate(scenario)
 
+    def test_battleground_rank_catch_up_accepts_boolean_directions(self):
+        for value in ({}, {'raise_below_top': True}, {'lower_above_top': True},
+                      {'raise_below_top': True, 'lower_above_top': False}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_rank_catch_up'] = value
+            self.assertIs(run.validate(scenario), scenario)
+        for value, error in ((True, 'battleground_rank_catch_up: expected an object'),
+                             ({'raise_below_top': 1}, 'battleground_rank_catch_up.raise_below_top must be boolean'),
+                             ({'lower_above_top': 'true'},
+                              'battleground_rank_catch_up.lower_above_top must be boolean'),
+                             ({'enable': True}, 'battleground_rank_catch_up: unknown fields')):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_rank_catch_up'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, error):
+                run.validate(scenario)
+
     def test_guild_fixture_and_raid_group_take_players(self):
         scenario = copy.deepcopy(self.scenario)
         scenario['players'].append({'id': 'mate', 'race': 1, 'class': 1, 'level': 20})

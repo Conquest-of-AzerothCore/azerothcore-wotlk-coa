@@ -8,6 +8,7 @@
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 #include "AscensionBattlegroundCatchUp.h"
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionCoATalentState.h"
 #include "AscensionEquippedGearLoot.h"
 #include "AscensionItemScaling.h"
@@ -695,6 +696,28 @@ public:
 
 private:
     bool _original;
+};
+
+class BattlegroundRankCatchUpConfig
+{
+public:
+    explicit BattlegroundRankCatchUpConfig(boost::property_tree::ptree const& settings)
+        : _original(AscensionBattlegroundCombat::SetRankCatchUpDirections(
+              AscensionBattlegroundBracketsPolicy::RankCatchUpDirections{ settings.get<bool>("raise_below_top", false),
+                  settings.get<bool>("lower_above_top", false) }))
+    {
+    }
+
+    BattlegroundRankCatchUpConfig(BattlegroundRankCatchUpConfig const&) = delete;
+    BattlegroundRankCatchUpConfig& operator=(BattlegroundRankCatchUpConfig const&) = delete;
+
+    ~BattlegroundRankCatchUpConfig()
+    {
+        AscensionBattlegroundCombat::SetRankCatchUpDirections(_original);
+    }
+
+private:
+    AscensionBattlegroundBracketsPolicy::RankCatchUpDirections _original;
 };
 
 class EconomyLogConfig
@@ -2510,6 +2533,8 @@ public:
         }
         if (_scenario.get<bool>("battleground_kill_xp", false))
             _battlegroundKillXp.emplace();
+        if (auto rankCatchUp = _scenario.get_child_optional("battleground_rank_catch_up"))
+            _battlegroundRankCatchUp.emplace(*rankCatchUp);
         if (_scenario.get<bool>("economy_log", false))
             _economyLog.emplace();
         if (auto questLogSize = _scenario.get_optional<uint32>("quest_log_size"))
@@ -10243,6 +10268,7 @@ private:
     std::optional<TwoSideConfig> _twoSide;
     std::optional<ChatLogConfig> _chatLog;
     std::optional<BattlegroundKillXpConfig> _battlegroundKillXp;
+    std::optional<BattlegroundRankCatchUpConfig> _battlegroundRankCatchUp;
     std::optional<QuestLogSizeConfig> _questLogSize;
     std::optional<MaxPlayerLevelConfig> _maxPlayerLevel;
     std::optional<EconomyLogConfig> _economyLog;
