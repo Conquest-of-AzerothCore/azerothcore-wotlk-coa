@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: after consuming the Avatar of Shadra Hakkar brings four Spawn of Mar'li that join the fight",
+  "contract": [
+    "Round 12 (user, 2026-11-27): Hakkar (14834) brings no adds for the Avatar of Shadra, Mar'li's loa. No source",
+    "records Hakkar's spider wave, so it mirrors Arlokk's prowlers (an estimate the user approved on 2026-11-29):",
+    "four Spawn of Mar'li (15041) from the platforms below as he takes the Aspect of Shadra (2118703), and four",
+    "more every 45 s. In a fresh Normal instance every High Priest but Mar'li is set DONE; once Hakkar has lost",
+    "15 % of his health he drains Shadra, takes its Aspect and four spiders come and stay at the hero.",
+    "The hero clears the altar trash first so a Soulflayer's Soul Tap cannot send the hero to the Blood Realm."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub on Normal",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "set_phase",
+      "label": "See the avatar Hakkar summons into the instance's own phase",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The raid has cleared the Sons of Hakkar",
+      "actor": "hero",
+      "entry": 11357,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Soulflayers, whose Soul Tap sends the hero to the Blood Realm",
+      "actor": "hero",
+      "entry": 11359,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Hakkari Blood Priests",
+      "actor": "hero",
+      "entry": 11340,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Hakkari Priests",
+      "actor": "hero",
+      "entry": 11830,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Gurubashi Champions",
+      "actor": "hero",
+      "entry": 11356,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Gurubashi Berserkers",
+      "actor": "hero",
+      "entry": 11352,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Gurubashi Blood Drinker",
+      "actor": "hero",
+      "entry": 11353,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "and the Hakkari Shadowcaster around the altar",
+      "actor": "hero",
+      "entry": 11338,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no living Soulflayers remain near the altar",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11359,
+      "equals": 0
+    },
+    {
+      "action": "encounter_start",
+      "label": "Record the instance's boss states",
+      "actor": "hero",
+      "boss_entry": 14834,
+      "radius": 10
+    },
+    {
+      "action": "command",
+      "label": "The raid has killed Jeklik",
+      "actor": "hero",
+      "command": ".instance setbossstate 0 3"
+    },
+    {
+      "action": "command",
+      "label": "Venoxis",
+      "actor": "hero",
+      "command": ".instance setbossstate 1 3"
+    },
+    {
+      "action": "command",
+      "label": "Arlokk",
+      "actor": "hero",
+      "command": ".instance setbossstate 3 3"
+    },
+    {
+      "action": "command",
+      "label": "and Thekal; only Mar'li lives",
+      "actor": "hero",
+      "command": ".instance setbossstate 4 3"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: four High Priests are DONE before Hakkar comes",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "boss_state",
+      "state": "DONE",
+      "equals": 4,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 14834,
+      "as": "hakkar",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "attack",
+      "label": "Pull Hakkar",
+      "actor": "hero",
+      "target": "hakkar"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hakkar fights",
+      "actor": "hakkar",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Spawn of Mar'li before the drain",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15041,
+      "equals": 0
+    },
+    {
+      "action": "set_health_pct",
+      "label": "Hakkar below 85 %, his first drain step",
+      "actor": "hero",
+      "target": "hakkar",
+      "pct": 84
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hakkar consumes the Avatar of Shadra and takes its Aspect",
+      "actor": "hakkar",
+      "metric": "aura",
+      "spell": 2118703,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "label": "Sample the first wave before the 45 s repeat",
+      "ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: four Spawn of Mar'li come with the Aspect",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15041,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "action": "wait",
+      "label": "Let the first wave settle",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: exactly four spiders are still here 40 s after the Aspect",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15041,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: they fight the hero",
+      "actor": "hero",
+      "metric": "nearest_creature_distance",
+      "entry": 15041,
+      "min": 0,
+      "max": 8
+    }
+  ]
+}

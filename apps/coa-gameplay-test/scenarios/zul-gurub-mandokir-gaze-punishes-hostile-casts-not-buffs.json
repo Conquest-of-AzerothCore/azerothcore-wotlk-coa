@@ -9,7 +9,8 @@
     "Die (2118424). The round 6 script skipped casts whose paid cost was 0, so free damaging casts went unpunished",
     "(tester, round 7: damaging spells on Mandokir 'didn't get decapitated sometimes'). Mandokir gazes his only",
     "enemy 15 s into the fight and turns it into Menacing Gaze 4 s later; the hero stands in melee and does not",
-    "attack."
+    "attack. The hero's 10000 spell hit rating lifts the hit chance to 100 %, so Fire Blast cannot miss the",
+    "level-63 boss; without it a level-60 caster misses about 17 % of the time."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -23,7 +24,8 @@
       "id": "hero",
       "race": 1,
       "class": 8,
-      "level": 60
+      "level": 60,
+      "spell_hit_rating": 10000
     }
   ],
   "steps": [

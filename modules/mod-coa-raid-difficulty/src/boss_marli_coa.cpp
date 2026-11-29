@@ -255,6 +255,15 @@ namespace
             Talk(SAY_DEATH);
         }
 
+        void EnterEvadeMode(EvadeReason why) override
+        {
+            EndDrainLifeSplash();
+            EndHunt();
+            ResetEncounter(me, why);
+            _avatar.Release(me);
+            BossAI::EnterEvadeMode(why);
+        }
+
         void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
         {
             BossAI::DamageTaken(attacker, damage, type, school);
@@ -758,7 +767,14 @@ namespace
         }
 
     private:
-        void Seal(bool sealed) { me->SetImmuneToPC(sealed); }
+        void Seal(bool sealed)
+        {
+            me->SetImmuneToPC(sealed);
+            if (sealed)
+                me->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
+            else
+                me->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
+        }
 
         InstanceScript* _instance;
         ObjectGuid _marli;

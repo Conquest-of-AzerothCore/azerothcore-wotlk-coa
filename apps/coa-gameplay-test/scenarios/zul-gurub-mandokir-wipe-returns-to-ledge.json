@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Mandokir wipe returns him to his ledge with the Vilebranch Speaker back",
+  "contract": [
+    "Round 12 (user, 2026-11-27): after a wipe Bloodlord Mandokir (11382) stayed down in the arena and yelled",
+    "his aggro line at the next player who came close. On a wipe he now despawns and respawns 5 s later at his",
+    "ledge spawn (guid 49286, z 153.73), where he waits untouchable and out of combat for the Vilebranch",
+    "Speaker (11391, guid 49288), who respawns with him; Ohgan (14988) and the Chained Spirits (15117) go.",
+    "The hero joins phase 1, kills the Speaker, lets Mandokir ride down and engage, and dies; the raid release",
+    "lock revives the hero at the instance start once the fight is over, and the hero runs back. The harness",
+    "cannot count a creature's yell, so the untouchable, out-of-combat ledge state stands in for the aggro",
+    "yell it gates. Killing the Speaker again starts the fight again."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 309,
+    "x": -12197.86,
+    "y": -1949.392,
+    "z": 130.2745,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir stands in view",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11382,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: on his ledge, high above the hero",
+      "actor": "hero",
+      "metric": "nearby_creature_height",
+      "entry": 11382,
+      "target": "hero",
+      "min": 15
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and cannot be targeted there",
+      "actor": "hero",
+      "metric": "nearby_creature_selectable",
+      "entry": 11382,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Vilebranch Speaker stands in the arena",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11391,
+      "equals": 1
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 11382
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill the Speaker",
+      "actor": "hero",
+      "entry": 11391,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir rides down and can be targeted",
+      "actor": "hero",
+      "metric": "nearby_creature_selectable",
+      "entry": 11382,
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in the fight",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ohgan comes to the fight",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14988,
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Chained Spirits stand around the arena",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15117,
+      "min": 1
+    },
+    {
+      "action": "die",
+      "label": "The raid wipes",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wipe revives the hero at the instance start",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "The hero runs back to the arena",
+      "actor": "hero",
+      "map": 309,
+      "x": -12197.86,
+      "y": -1949.392,
+      "z": 130.2745,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir is back in view",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11382,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: he is back on his ledge, not down in the arena",
+      "actor": "hero",
+      "metric": "nearby_creature_height",
+      "entry": 11382,
+      "target": "hero",
+      "min": 15,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: he cannot be targeted, so he does not engage or yell at the hero",
+      "actor": "hero",
+      "metric": "nearby_creature_selectable",
+      "entry": 11382,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Vilebranch Speaker lives again",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11391,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nothing fights the hero",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Ohgan is left near the hero",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14988,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Chained Spirit is left near the hero",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 15117,
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill the Speaker again",
+      "actor": "hero",
+      "entry": 11391,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mandokir rides down again and can be targeted",
+      "actor": "hero",
+      "metric": "nearby_creature_selectable",
+      "entry": 11382,
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and the fight starts again",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}
