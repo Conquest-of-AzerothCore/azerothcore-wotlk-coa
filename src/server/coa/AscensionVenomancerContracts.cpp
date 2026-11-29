@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionVenomancer.h"
 #include "AscensionVenomancerData.h"
+#include "AscensionVenomancerVenomPayloads.h"
 #include "DBCStores.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -359,6 +360,8 @@ public:
     }
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
+        if (index == EFFECT_0)
+            ScaleRejuvenatingVenomBaseValue(caster, info, value);
         Player* player = Owner(caster);
         if (!player && caster && info && info->Id == EnvenomedJet && std::isfinite(value))
         {

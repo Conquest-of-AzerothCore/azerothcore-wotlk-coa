@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "name": "Winning a battleground completes the Call to Arms: Battleground daily and losing does not (#11025)",
+  "contract": "#11025 reports no daily cache for winning battlegrounds. The Hero's Call Board PvP daily Call to Arms: Battleground (81260, coa_world quest_template: daily, SpecialFlags 3 EXPLORATION_OR_EVENT, LogDescription 'Win any battleground match and return to the Call Board for your reward', 20 Call Board cache points) has no kill or item objective, so it completes only through AreaExploredOrEventHappens. mod-hero-call-board's HeroCallBoardBattlegrounds credits it in OnBattlegroundEndReward for the winning team of a non-arena, non-War Game match. With Call to Arms off, one Alliance and one Horde level 30 player who both have 81260 in progress finish Warsong Gulch; the Alliance player wins. The winner's daily must be complete and the loser's still in progress. The per-match Battleground Spoils rewards are covered by battleground-spoils-rewards-level-30.",
+  "timeout_ms": 600000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "alliance",
+      "race": 1,
+      "class": 1,
+      "level": 30
+    },
+    {
+      "id": "horde",
+      "race": 2,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "game_event",
+      "event": 19,
+      "active": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "The winner has Call to Arms: Battleground in progress",
+      "actor": "alliance",
+      "quest": 81260,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "The loser has Call to Arms: Battleground in progress",
+      "actor": "horde",
+      "quest": 81260,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the winner's daily is in progress",
+      "actor": "alliance",
+      "metric": "quest_status",
+      "quest": 81260,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the loser's daily is in progress",
+      "actor": "horde",
+      "metric": "quest_status",
+      "quest": 81260,
+      "equals": 3
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "alliance"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance enters Warsong Gulch",
+      "actor": "alliance",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "horde"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "horde enters Warsong Gulch",
+      "actor": "horde",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "The match leaves preparation",
+      "actor": "alliance",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "end_battleground",
+      "label": "Alliance wins Warsong Gulch",
+      "actor": "alliance",
+      "winner": "alliance"
+    },
+    {
+      "action": "assert",
+      "label": "Winning the battleground completes the winner's daily",
+      "actor": "alliance",
+      "metric": "quest_status",
+      "quest": 81260,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Losing the battleground leaves the loser's daily in progress",
+      "actor": "horde",
+      "metric": "quest_status",
+      "quest": 81260,
+      "equals": 3
+    }
+  ]
+}

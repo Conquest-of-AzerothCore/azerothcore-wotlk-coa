@@ -393,6 +393,7 @@ void AddSC_AscensionRangerTalents();
 void AddSC_AscensionRangerFlowers();
 void AddSC_AscensionDeadminesBosses();
 void AddSC_AscensionRangerPetalkeeper();
+void AddSC_AscensionPetItemAuras();
 void AddSC_AscensionRangerFalconstrike();
 void AddSC_AscensionRangerArchery();
 void AddSC_AscensionChronomancerTalents();
@@ -480,11 +481,13 @@ void AddSC_AscensionDailyLogin();
 void AddSC_AscensionClassBundleStore();
 void AddSC_AscensionHeirloomWeaponStore();
 void AddSC_AscensionRealmLevelPurchase();
+void AddSC_CoAEconomyLog();
 void AddSC_AscensionLfgObjective();
 void AddSC_AscensionBushcraft();
 void AddSC_AscensionVoidPortal();
 void AddSC_AscensionWoollyPride();
 void AddSC_AscensionIdleGaze();
+void AddSC_AscensionDamageShields();
 
 void AddSC_XPHotspots();
 
@@ -706,6 +709,7 @@ void AddCoAScripts()
     AddSC_AscensionRangerFlowers();
     AddSC_AscensionDeadminesBosses();
     AddSC_AscensionRangerPetalkeeper();
+    AddSC_AscensionPetItemAuras();
     AddSC_AscensionRangerFalconstrike();
     AddSC_AscensionRangerArchery();
     AddSC_AscensionChronomancerTalents();
@@ -967,9 +971,11 @@ void AddCoAScripts()
     AddSC_AscensionClassBundleStore();
     AddSC_AscensionHeirloomWeaponStore();
     AddSC_AscensionRealmLevelPurchase();
+    AddSC_CoAEconomyLog();
     AddSC_AscensionLfgObjective();
     AddSC_AscensionBushcraft();
     AddSC_AscensionVoidPortal();
     AddSC_AscensionWoollyPride();
     AddSC_AscensionIdleGaze();
+    AddSC_AscensionDamageShields();
 }

@@ -373,6 +373,8 @@ public:
     bool AscensionIgnoreAbsorb = false;
     bool AscensionTargetAuraStateOnlyPrimary = false;
     bool AscensionInheritsResolvedAmount = false;
+    bool AscensionDispelsFriendlyBuffs = false;
+    bool AscensionBurnsMaxManaPct = false;
     uint8 AscensionBattlegroundCatchUpSkip = BG_CATCH_UP_SKIP_NONE;
     bool AscensionInheritsPowerScaling = false;
     bool AscensionFlatAfterWeaponPercent = false;

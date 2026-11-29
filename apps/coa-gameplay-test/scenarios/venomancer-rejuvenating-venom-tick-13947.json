@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "Venomancer: Rejuvenating Venom heals its tooltip amount every 2 sec and scales with healing power (#13947)",
+  "contract": [
+    "Rejuvenating Venom 630869 is a periodic heal, BasePoints 66 / DieSides 6 every 2000 ms for 6 sec. Its buff",
+    "tooltip reads 'Healing for ${$m1*$<scalingbp>} every $t1 sec.' and the activation text adds $bh*0.092. At level",
+    "60 the scaling curve is 0.98743, so a tick is 66.2-71.1 before healing power. The server divided each tick by 3",
+    "and added no healing power, about 22-24 per tick at any spell power. Expected: 66-72 per tick without healing",
+    "power, and 0.092 x 1000 = 92 more with 1000 healing power. At level 30 the base curve is about 0.33972,",
+    "so the base is 22-24 after truncation and the same 92-point bonus gives 114-116."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "bare", "race": 1, "class": 29, "level": 60},
+    {"id": "geared", "race": 1, "class": 29, "level": 60, "spell_power": 1000},
+    {"id": "geared30", "race": 1, "class": 29, "level": 30, "spell_power": 1000}
+  ],
+  "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
+  "steps": [
+    {"action": "wait", "label": "Let spawn settle", "ms": 3000},
+    {"action": "assert", "label": "SETUP: the bare Venomancer has no Nature healing power", "actor": "bare",
+     "metric": "healing_power", "school": 3, "equals": 0},
+    {"action": "assert", "label": "SETUP: the geared Venomancer has 1000 Nature healing power", "actor": "geared",
+     "metric": "healing_power", "school": 3, "equals": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: a level-60 tick heals the tooltip's 67-72 x 0.98743, not a third",
+     "actor": "bare", "metric": "spell_effect_value", "spell": 630869, "effect": 0, "min": 66, "max": 72},
+    {"action": "assert", "label": "DISCRIMINATING: 1000 healing power adds 0.092 x 1000 = 92 to each tick",
+     "actor": "geared", "metric": "spell_effect_value", "spell": 630869, "effect": 0, "min": 157, "max": 164},
+    {"action": "assert", "label": "SETUP: the level-30 Venomancer has 1000 Nature healing power",
+     "actor": "geared30", "metric": "healing_power", "school": 3, "equals": 1000},
+    {"action": "assert", "label": "The level-30 curve scales the base while healing power still adds 92",
+     "actor": "geared30", "metric": "spell_effect_value", "spell": 630869, "effect": 0, "min": 114, "max": 116}
+  ]
+}
