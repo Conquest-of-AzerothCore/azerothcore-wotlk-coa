@@ -5731,6 +5731,107 @@
       "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms, DurationIndex 35 = 4000 ms, AttributesEx5 512 (SPELL_ATTR5_EXTRA_INITIAL_PERIOD: a tick at the apply and one per period), RangeIndex 54 (5 to 30 yd): the dummy stands 15 yd away. One stack of Advantage 804329 is set on the caster in each phase (+4000 ms per stack, 575836's tooltip), so the aura lasts 8000 ms. The caster's spell_damage events of 575836 on the dummy since the cast are read after 7600 ms and the median interval between them is judged (event_interval_median_ms, the Felsworn 300485 shape): a hit_period read_at_cast of this instant first tick flipped in prove-03 (the tick lands in (9, 28] ms in one run and (0, 9] in the other, against the first poll). $t1 = 3000 (575836 Effect[0] EffectAmplitude, Spell.dbc). Two real casts in turn (the first aura ends before the second cast), each read at 7600 ms: the median interval is 3000 ms within 100 ms both times. Reference search 2026-11-27: coa-history spell 575836: 850 casts and 13624 periodic damage events in 26 logs, aggregates only, so no tick spacing is available."
     },
     {
+      "spell": 575836,
+      "name": "Serrated Shot (3 bleed ticks at the reference ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "tick_amount_reference_rap",
+      "label_suffix": "tick_amount_reference_rap",
+      "quote": "causing them to bleed for ${$m1+0+$RAP*.25} Physical damage,",
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 575836,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 470.4,
+      "after_at_least": 461.0,
+      "after_at_most": 479.8,
+      "wait_ms": 8500,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectBasePoints 135 + DieSides 1 = 136 ($m1), EffectRealPointsPerLevel 0.6 (+3 at level 60, the engine adds it, owner Q-r1-2 open), EffectAmplitude 3000 ms, Mechanic 15 bleed (no armor reduction), DurationIndex 35 = 4000 ms, AttributesEx5 512 (a tick at the apply), RangeIndex 54 (5 to 30 yd: the dummy stands 15 yd away). The coefficient is the ap_dot_bonus 0.25 of the first rank 500073 row of spell_bonus_data (bonus_data.py; the tooltip token ${$m1+0+$RAP*.25}). One Advantage stack 804329 (the cast gate, +4000 ms per stack) makes the aura last 8000 ms: ticks at 0, 3000 and 6000 ms, so 3 ticks. The class tuning aura 887009 (known_auras) takes 20% of the damage dealt to creatures: x0.8 per tick. Physical bleed, no crit source learned. Reference ranged attack power 240 (class file reference_stats): per tick (136 + 0.25 x 240) x 0.8 = 156.8, 3 ticks = 470.4; with the engine's +3 per level 159 per tick = 477. Band 2% (the measured 159 is +1.4% over 156.8). Paired with tick_amount_high_rap: the two readings fix the base amount and the slope."
+    },
+    {
+      "spell": 575836,
+      "name": "Serrated Shot (3 bleed ticks at +20000 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "tick_amount_high_rap",
+      "label_suffix": "tick_amount_high_rap",
+      "quote": "causing them to bleed for ${$m1+0+$RAP*.25} Physical damage,",
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 575836,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 12470.4,
+      "after_at_least": 12221.0,
+      "after_at_most": 12719.8,
+      "player_ranged_attack_power": 20000,
+      "wait_ms": 8500,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectBasePoints 135 + DieSides 1 = 136 ($m1), EffectRealPointsPerLevel 0.6 (+3 at level 60, the engine adds it, owner Q-r1-2 open), EffectAmplitude 3000 ms, Mechanic 15 bleed (no armor reduction), DurationIndex 35 = 4000 ms, AttributesEx5 512 (a tick at the apply), RangeIndex 54 (5 to 30 yd: the dummy stands 15 yd away). The coefficient is the ap_dot_bonus 0.25 of the first rank 500073 row of spell_bonus_data (bonus_data.py; the tooltip token ${$m1+0+$RAP*.25}). One Advantage stack 804329 (the cast gate, +4000 ms per stack) makes the aura last 8000 ms: ticks at 0, 3000 and 6000 ms, so 3 ticks. The class tuning aura 887009 (known_auras) takes 20% of the damage dealt to creatures: x0.8 per tick. Physical bleed, no crit source learned. Ranged attack power 240 + 20000 = 20240 (player_ranged_attack_power, ADR 0863): per tick (136 + 0.25 x 20240) x 0.8 = 4156.8, 3 ticks = 12470.4; with +3 per level 4159.2 per tick = 12477.6. Band 2%. The slope between the two readings is 0.25 x 0.8 = 0.2 damage per ranged attack power per tick."
+    },
+    {
+      "spell": 575836,
+      "name": "Serrated Shot (3 bleed ticks with one Advantage stack)",
+      "kind": "metric_delta",
+      "variant": "tick_count",
+      "label_suffix": "tick_count",
+      "quote": "causing them to bleed for ${$m1+0+$RAP*.25} Physical damage,",
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          804329,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 575836,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 8500,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectBasePoints 135 + DieSides 1 = 136 ($m1), EffectRealPointsPerLevel 0.6 (+3 at level 60, the engine adds it, owner Q-r1-2 open), EffectAmplitude 3000 ms, Mechanic 15 bleed (no armor reduction), DurationIndex 35 = 4000 ms, AttributesEx5 512 (a tick at the apply), RangeIndex 54 (5 to 30 yd: the dummy stands 15 yd away). The coefficient is the ap_dot_bonus 0.25 of the first rank 500073 row of spell_bonus_data (bonus_data.py; the tooltip token ${$m1+0+$RAP*.25}). One Advantage stack 804329 (the cast gate, +4000 ms per stack) makes the aura last 8000 ms: ticks at 0, 3000 and 6000 ms, so 3 ticks. The class tuning aura 887009 (known_auras) takes 20% of the damage dealt to creatures: x0.8 per tick. Physical bleed, no crit source learned. The tick count that divides the two totals into per-tick amounts: 8000 ms / 3000 ms + the tick at the apply = 3 damage events."
+    },
+    {
       "spell": 573060,
       "name": "Falconstrike (War Falcon lasts 6 s)",
       "kind": "metric_delta",
