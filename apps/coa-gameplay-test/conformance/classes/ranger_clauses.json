@@ -871,7 +871,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "owner12/prove-01",
     "claim_index": 60,
-    "note": "Freedom frees up to 10, the caster counted (owner N in all, Q-ext2-2 / ADR 0294). With aura_ascension_ranger_freedom_recipients bound to 520628 (rev_20261128_02, Ranger ADR 0031) the area aura keeps the caster and its 9 nearest grouped units: freedom_cap reads 10 holders of 12 candidates and the control freedom_all 6 of 6, in both runs. Regression ranger-freedom-ten-nearest-recipients: allies at 1-9 yd hold it, 10 and 11 yd do not, at 0.5 s and 3 s, twice; control 6 of 6. Before the fix (tool15 prove-01) 12 of 12 in both runs."
+    "note": "Freedom frees up to 10, the caster counted (owner N in all, Q-ext2-2 / ADR 0294). With aura_ascension_ranger_freedom_recipients bound to 520628 (rev_20261128_02, Ranger ADR 0031) the area aura keeps the caster and its 9 nearest grouped units: freedom_cap reads 10 holders of 12 candidates and the control freedom_all 6 of 6, in both runs. Regression ranger-freedom-ten-nearest-recipients: allies at 1-9 yd hold it, 10 and 11 yd do not, at 0.5 s and 3 s, twice; control 6 of 6. Before the fix (tool15 prove-01) 12 of 12 in both runs. 520628 effect_value #0 is value-linked to freedom_cap and freedom_all (mentor decision M-r39, ADR 1375 shape). Owner card Q-rg-22 (cap against live) is non-blocking: an answer for no cap reopens the row."
   },
   {
     "spell": 520628,
@@ -2269,9 +2269,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "fix/n156/prove-02",
     "claim_index": 154,
-    "note": "Transform after 4 Quick Shots (the 'itself' reading, mentor G-38) and the counter window 573248 (15000 ms) by an expiry pair. Claim 156 does not take the label."
+    "note": "Counter window 573248 (15000 ms) by an expiry pair, and the counter_transform entry read as a metric_delta: four setup Quick Shots leave Quick Shot unreplaced (572732), the fifth reads Falconstrike 806443 (live 865 of 868 runs, mentor decision M-r39, Ranger ADR 0040). The previous 'itself' reading (replacement after 4 Quick Shots, mentor G-38) measured the server defect N156 and is superseded. The label counter_transform is shared with claim 156."
   },
   {
     "spell": 573060,
@@ -2289,9 +2289,18 @@
     "spell": 573060,
     "clause": "$?a573338[][]Requires a Ranger's Horn or 5 Quick Shots",
     "labels": [
+      "573060 behaviour_metric_delta horn_transform",
+      "573060 behaviour_metric_delta counter_transform"
+    ],
+    "kind": "claim",
+    "dropped_labels": [
       "573060 effect_value #3"
     ],
-    "kind": "claim"
+    "reason": "$?a573338[][] is an aura-known conditional with two empty branches: it shows nothing and is never a number (docs/tooltip-reading.md:73-76); the sentence is measured by horn_transform (a Horn readies Falconstrike) and counter_transform (the 5th Quick Shot readies it, live 865 of 868 runs, mentor decision M-r39, Ranger ADR 0040)",
+    "promise_of": "Every 5th Quick Shot within $573248d transforms into Falconstrike.",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n156/prove-02"
   },
   {
     "spell": 573060,
@@ -4173,7 +4182,6 @@
     "spell": 800150,
     "clause": "@ext:You can only spawn Dreamflowers while in combat.:ext@",
     "labels": [
-      "800150 effect_value #4",
       "800150 behaviour_metric_delta combat_only_skirmish"
     ],
     "kind": "claim",
@@ -4181,7 +4189,11 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c291/prove-01",
     "claim_index": 291,
-    "note": "Mentor decision 20: the cast that starts combat counts as in combat. Counted pair c291/prove-01 ok/ok: control (Skirmish 802039 on self after .combatstop, combat asserted 0) 0 summons in 192 casts both runs; treatment 4315/21600 (0.1998) and 4323/21600 (0.2001) vs 20%, inside the band [0.18, 0.22]. The tool15 entry combat_only_dart is retired."
+    "note": "Mentor decision 20: the cast that starts combat counts as in combat. Counted pair c291/prove-01 ok/ok: control (Skirmish 802039 on self after .combatstop, combat asserted 0) 0 summons in 192 casts both runs; treatment 4315/21600 (0.1998) and 4323/21600 (0.2001) vs 20%, inside the band [0.18, 0.22]. The tool15 entry combat_only_dart is retired.",
+    "dropped_labels": [
+      "800150 effect_value #4"
+    ],
+    "reason": "generic client extension note placeholder, never a number and never judged (docs/tooltip-reading.md:102-104); the clause has no $ token; combat_only_skirmish measures the whole sentence (control 0 summons in 192 casts out of combat, treatment 0.1998 / 0.2001 in combat, both runs of c291/prove-01, mentor decision 20 M-r28: the cast that starts combat counts as in combat); drop approved by mentor decision M-r39 (precedent M-r34, claim 160)"
   },
   {
     "spell": 800260,
