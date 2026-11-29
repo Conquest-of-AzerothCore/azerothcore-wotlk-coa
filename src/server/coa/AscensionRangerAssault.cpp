@@ -126,6 +126,40 @@ class aura_ascension_ranger_marked_for_death : public AuraScript
         DoCheckProc += AuraCheckProcFn(aura_ascension_ranger_marked_for_death::Check);
     }
 };
+
+class spell_ascension_ranger_vipers_bite_strike : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_ranger_vipers_bite_strike);
+
+    static constexpr uint32 VipersBite = 803104;
+    static constexpr uint32 VipersBiteStrike = 803105;
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo && spellInfo->Id == VipersBiteStrike &&
+            spellInfo->SpellFamilyName == uint32(CLASS_RANGER) + 6 &&
+            spellInfo->GetSchoolMask() == SPELL_SCHOOL_MASK_NORMAL &&
+            spellInfo->Effects[EFFECT_0].Effect == SPELL_EFFECT_WEAPON_PERCENT_DAMAGE;
+    }
+
+    bool Load() override
+    {
+        return IsRangerCaster(GetCaster());
+    }
+
+    void ConvertToNature()
+    {
+        SpellInfo const* trigger = GetSpell()->GetTriggeredByAuraSpellInfo();
+        Unit* target = GetExplTargetUnit();
+        if (trigger && trigger->Id == VipersBite && target && target->HasAuraState(AURA_STATE_ASCENSION_POISONED))
+            GetSpell()->SetSpellSchoolMask(SPELL_SCHOOL_MASK_NATURE);
+    }
+
+    void Register() override
+    {
+        BeforeCast += SpellCastFn(spell_ascension_ranger_vipers_bite_strike::ConvertToNature);
+    }
+};
 }
 
 void AddAscensionRangerAssaultScripts()
@@ -133,4 +167,5 @@ void AddAscensionRangerAssaultScripts()
     RegisterSpellScript(spell_ascension_ranger_assault);
     RegisterSpellScript(spell_ascension_ranger_flank);
     RegisterSpellScript(aura_ascension_ranger_marked_for_death);
+    RegisterSpellScript(spell_ascension_ranger_vipers_bite_strike);
 }

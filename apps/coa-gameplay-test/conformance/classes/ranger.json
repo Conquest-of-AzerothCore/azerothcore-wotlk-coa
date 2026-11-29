@@ -19420,6 +19420,59 @@
       "observe_source": "Owner ruling Q-rg-6 viper_no (2026-11-27): Viper's Bite strikes every 250 ms. Viper's Bite 803104 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 250 ms, 4 strikes of 803105 over DurationIndex 36 (1000 ms, $d), melee range. The strikes of 803105 on the dummy are polled with game-time stamps (the 705055 viper_period_control shape, owned here by 803104): the first near 250 ms, the last near 1000 ms, so the 4 strikes span $d."
     },
     {
+      "spell": 803104,
+      "name": "Viper's Bite (strikes on a poisoned target deal Nature damage: armor no longer reduces them)",
+      "kind": "hit_ratio",
+      "variant": "poisoned_nature",
+      "label_suffix": "poisoned_nature",
+      "quote": "If the target is poisoned, each strike deals Nature damage instead of Physical damage.",
+      "effect": 0,
+      "expected": 2.0051,
+      "observe_spell": 803105,
+      "cast_spell": 803104,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "critical": false,
+      "trials": 40,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ],
+          [
+            586212,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Viper's Bite 803104 casts 803105 (4 strikes, SchoolMask 1 Physical, Effect[0] 31 weapon percent damage). Lesser Armor 673 (Effect[0] aura 22 armor) is set on the dummy with its amount changed to 5000 in both arms (a fixture size, not a claimed value: the dummy reads 528 pinned armor + 5000 = 5528, the Skirmisher 92115 armor_poisoned fixture). Control: no poison, so a Physical strike keeps K / (armor + K) = 5500 / 11028 of its damage (K = 85 x 60 + 400 = 5500, Unit.cpp ClassicPlusCombat::ArmorConstant). Treatment: Quel'dorei Poison 586212 (Dispel 4, a real Ranger poison, owner ruling Q-rg-7 real_poison) held on the dummy at 1 damage per tick, so the dummy is Poisoned: a Nature strike ignores armor (823764 on the caster removes the Nature resists in both arms). Expected mean ratio 11028 / 5500 = 2.0051; a Physical strike on the poisoned dummy reads 1.0. Non-critical hits of 803105. Read through a diagnostic scenario of verify_all (Ranger ADR 0041; these reads do not depend on the fix; caster at 291 attack power): the main-hand damage reads 61.717 to 78.717, which is the dagger 28.46 to 45.46 plus 291 / 14 x 1.6, so UNIT_MOD_DAMAGE_MAINHAND TOTAL_PCT is 1.0 and the weapon percent modifier a Nature strike drops changes nothing; spell_damage_done at base 1000 against the dummy reads 800 for 803105 (Physical) and 800 for Neurotoxin Arrow 570244 (Nature, no coefficient), with and without the poison on the dummy, so no school-specific done modifier or versus-creature modifier separates the two schools. Expected = 2.0051 x 1.0 / 1.0 = 2.0051. A Nature strike crit-rolls and logs as Nature through Spell::SetSpellSchoolMask in BeforeCast (ADR 0041).",
+      "parts": 4
+    },
+    {
       "spell": 806924,
       "name": "Emerald Arrow (the Enchanted Flare ticks every 2 s)",
       "kind": "metric_delta",
