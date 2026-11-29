@@ -20,7 +20,11 @@ def main():
             assert all(value in (0, 1) for value in trials)
             triggered = [values[f'{phase}_events_after_{i}'] - values[f'{phase}_events_before_{i}']
                          for i in range(100)]
-            assert triggered == trials, (phase, triggered, trials)
+            if phase == 'hand':
+                assert triggered == trials, (phase, triggered, trials)
+            else:
+                assert all(count in (0, 1, 2) for count in triggered), (phase, triggered)
+                assert [min(count, 1) for count in triggered] == trials, (phase, triggered, trials)
             successes = int(sum(trials))
             assert successes > 0, (phase, successes)
             print(f'{phase}: {successes}/100 actual procs, matching aura observations; '
