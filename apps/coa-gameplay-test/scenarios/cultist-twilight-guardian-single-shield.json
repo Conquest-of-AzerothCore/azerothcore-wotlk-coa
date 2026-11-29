@@ -152,6 +152,14 @@
       "save_as": "first_primary"
     },
     {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804208,
+      "target": "bounce",
+      "save_as": "bounces_before"
+    },
+    {
       "action": "reset_cooldown",
       "actor": "cultist",
       "spell": 804208
@@ -165,11 +173,22 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the Shieldtoss bounced to the second dummy",
+      "label": "CONTROL: the second Shieldtoss hit the primary dummy",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804208,
+      "target": "dummy",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second Shieldtoss bounced to the second dummy",
       "actor": "cultist",
       "metric": "spell_damage_count",
       "spell": 804208,
       "target": "bounce",
+      "relative_to": "bounces_before",
       "equals": 1,
       "within_ms": 3000
     },

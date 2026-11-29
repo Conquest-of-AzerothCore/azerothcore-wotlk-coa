@@ -3974,7 +3974,7 @@
       "kind": "metric_delta",
       "variant": "darkward_absorb",
       "label_suffix": "darkward_absorb",
-      "quote": "Damage dealt by Twilight Shieldtoss shields you for $s1% of the damage dealt for $850002d.",
+      "quote": "The first instance of damage dealt by Twilight Shieldtoss now shields you for $s1% of the damage dealt for $850002d.",
       "trigger_spell": 572141,
       "gate_spell": 706181,
       "learn": [
@@ -4022,7 +4022,8 @@
       "ratio_to_metric": {
         "metric": "spell_damage_total",
         "fields": {
-          "spell": 572141
+          "spell": 572141,
+          "target": "dummy"
         },
         "increments": true
       },
@@ -4040,7 +4041,7 @@
       "wait_ms": 500,
       "expire_ms": 9000,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling O-12 Q-cu-7 (Cultist ADR 0009): Twilight Guardian 704889 -> Copy 850002 (SpellFamilyName 31, SpellFamilyFlags [0, 0, 0], reached only by Darkward 706181 Effect[0] aura 317 at SpellAuraEffects.cpp:639-657) shields for 100% of Twilight Shieldtoss 572141 damage (for_entry(704889) equips Dreadnought 2534 + 2129 shield). Struck by 2x Light of the Naaru 41394 (2200 Holy > max shield) in both phases, ratio_to_metric (increments) divides absorbed damage by 572141 damage dealt: 1.00 before learning 706181 and 1.20 (+20% preserved) after learning 706181. Reference search 2026-11-24: coa-history 706181: 0 events; coabuildhub has no entry for 706181."
+      "observe_source": "Owner ruling 2026-11-29 (Cultist ADR 0038): only the first hit of a Twilight Shieldtoss (its explicit target, Spell::GetOriginalTarget) creates 850002, and only while no 850002 is active (AscensionCultistAbilities.cpp, 524876 branch); the streamed text rev_20261129_40_cultist_twilight_guardian_text.sql restores the older official wording. Darkward 706181 Effect[0] aura 317 still scales the copied 850002 (Cultist ADR 0009): the absorbed damage divided by the primary dummy's 572141 damage reads 1.00 before learning 706181 and 1.20 after; the bounce to the striker no longer counts."
     },
     {
       "spell": 706189,
@@ -34555,11 +34556,11 @@
     },
     {
       "spell": 704889,
-      "name": "Twilight Guardian (shields caster for 100% of Twilight Shieldtoss damage at base SP)",
+      "name": "Twilight Guardian (shields caster for 100% of the first Twilight Shieldtoss hit at base SP)",
       "kind": "metric_delta",
       "variant": "shield_ratio_base",
       "label_suffix": "shield_ratio_base",
-      "quote": "Damage dealt by Twilight Shieldtoss shields you for $s1% of the damage dealt for $850002d.",
+      "quote": "The first instance of damage dealt by Twilight Shieldtoss now shields you for $s1% of the damage dealt for $850002d.",
       "trigger_spell": 572141,
       "gate_spell": 704889,
       "target": "dummy",
@@ -34617,7 +34618,8 @@
       "ratio_to_metric": {
         "metric": "spell_damage_total",
         "fields": {
-          "spell": 572141
+          "spell": 572141,
+          "target": "dummy"
         },
         "increments": true
       },
@@ -34627,15 +34629,15 @@
       "wait_ms": 500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "Dreadnought weapon set (2534 + 2129; slot 16 == 2129 read in both phases). 704889 Effect[0] bp=99+die=1=100% ($s1 = 100); AscensionCultistAbilities.cpp:289-299 applies 850002 for CalculatePct(damage, 100) on every 572141 hit (572141 bounces from dummy to the hostile striker, dealing 1.0x + 0.8x = 1.8x damage across both targets). ratio_to_metric (increments: true, fields.spell 572141 across all targets) divides absorbed damage against 3x Light of the Naaru 41394 (3300 Holy) by total 572141 damage dealt: 0 before learning 704889, 1.00 +- 0.02 after. Paired with shield_ratio_sp (+20000 SP). Reference search 2026-11-25: coa-history 704889/850002 0 events, 572141 4 casts/4 hits in 1 log; coabuildhub 704889 holds older text; installed Spell.dbc governs per G-9."
+      "observe_source": "Owner ruling 2026-11-29 (Cultist ADR 0038): only the first hit of a Twilight Shieldtoss (its explicit target, Spell::GetOriginalTarget) creates 850002, and only while no 850002 is active (AscensionCultistAbilities.cpp, 524876 branch); the streamed text rev_20261129_40_cultist_twilight_guardian_text.sql restores the older official wording. 704889 Effect[0] bp=99+die=1=100% ($s1 = 100). 572141 hits the dummy then bounces to the hostile striker; ratio_to_metric divides the absorbed damage against 3x Light of the Naaru 41394 (3300 Holy) by the dummy's 572141 damage only: 0 before learning 704889, 1.00 +- 0.02 after (counting the bounce would read about 1.8). Paired with shield_ratio_sp (+20000 SP)."
     },
     {
       "spell": 704889,
-      "name": "Twilight Guardian (shields caster for 100% of Twilight Shieldtoss damage at +20000 SP)",
+      "name": "Twilight Guardian (shields caster for 100% of the first Twilight Shieldtoss hit at +20000 SP)",
       "kind": "metric_delta",
       "variant": "shield_ratio_sp",
       "label_suffix": "shield_ratio_sp",
-      "quote": "Damage dealt by Twilight Shieldtoss shields you for $s1% of the damage dealt for $850002d.",
+      "quote": "The first instance of damage dealt by Twilight Shieldtoss now shields you for $s1% of the damage dealt for $850002d.",
       "trigger_spell": 572141,
       "gate_spell": 704889,
       "target": "dummy",
@@ -34694,7 +34696,8 @@
       "ratio_to_metric": {
         "metric": "spell_damage_total",
         "fields": {
-          "spell": 572141
+          "spell": 572141,
+          "target": "dummy"
         },
         "increments": true
       },
@@ -34704,7 +34707,7 @@
       "wait_ms": 500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "High-damage contrast arm (+20000 SP, 572141 bounces across dummy + striker for ~10645 total damage -> ~10645 shield broken by 12x Light of the Naaru 41394 = 13200 Holy) separating 100% of damage dealt from a flat absorb: 0 before learning 704889, 1.00 +- 0.02 after. Reference search 2026-11-25: see shield_ratio_base. Note (M3): striker is hostile (default react state 1), so a single low-damage melee nibble (~19 damage) during the 500 ms delay can absorb ~0.18% of the ~10600 shield before the 41394 strikes, leaving the measured ratio at ~0.998 inside [0.98, 1.02]. Note (M3): striker is hostile (default react state 1), so a single low-damage melee nibble (~19 damage) during the 500 ms delay can absorb ~0.18% of the ~10600 shield before the 41394 strikes, leaving the measured ratio at ~0.998 inside [0.98, 1.02]. Note (M3): striker is hostile (default react state 1), so a single low-damage melee nibble (~19 damage) during the 500 ms delay can absorb ~0.18% of the ~10600 shield before the 41394 strikes, leaving the measured ratio at ~0.998 inside [0.98, 1.02]. Note (M3): striker is hostile (default react state 1), so a single low-damage melee nibble (~19 damage) during the 500 ms delay can absorb ~0.18% of the ~10600 shield before the 41394 strikes, leaving the measured ratio at ~0.998 inside [0.98, 1.02]."
+      "observe_source": "Owner ruling 2026-11-29 (Cultist ADR 0038): only the first hit of a Twilight Shieldtoss (its explicit target, Spell::GetOriginalTarget) creates 850002, and only while no 850002 is active (AscensionCultistAbilities.cpp, 524876 branch); the streamed text rev_20261129_40_cultist_twilight_guardian_text.sql restores the older official wording. High-damage contrast arm (+20000 SP) separating 100% of the first hit from a flat absorb: absorbed damage against 12x Light of the Naaru 41394 (13200 Holy) divided by the dummy's 572141 damage, 0 before learning 704889, 1.00 +- 0.02 after. Note (M3): the hostile striker's single ~19-point melee nibble during the 500 ms delay can absorb a little of the shield before the strikes, leaving the ratio near 0.998."
     },
     {
       "spell": 704889,
@@ -34712,7 +34715,7 @@
       "kind": "metric_delta",
       "variant": "duration",
       "label_suffix": "duration",
-      "quote": "Damage dealt by Twilight Shieldtoss shields you for $s1% of the damage dealt for $850002d.",
+      "quote": "The first instance of damage dealt by Twilight Shieldtoss now shields you for $s1% of the damage dealt for $850002d.",
       "trigger_spell": 572141,
       "gate_spell": 704889,
       "gate_timing": "start",
@@ -34760,15 +34763,15 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "850002 DurationIndex 31 = 8000 ms ($850002d, SpellDuration.dbc); 572141 speed 35 yd/s at 3 yd -> ~86 ms flight. Reads 850002 absent before cast (0), present (1) at [7300..7700] ms (~7414 ms after apply, > 7200 = 0.9*8000), and gone (0) at [8400..8850] ms (~8514 ms after apply, < 8800 = 1.1*8000). Reference search 2026-11-25: coa-history spell 704889 has 0 events (passive), 850002 has 0 events, 572141 Twilight Shieldtoss has 4 casts / 4 SPELL_DAMAGE events in 1 log; coabuildhub spells_master_index.json 704889 holds an older text ('The first instance of damage dealt by Twilight Shieldtoss now shields you for 100% of the damage dealt for 8 sec.'; installed server Spell.dbc governs per G-9, no pending_db_world spell_dbc or streamed description override)."
+      "observe_source": "Owner ruling 2026-11-29 (Cultist ADR 0038): only the first hit of a Twilight Shieldtoss (its explicit target, Spell::GetOriginalTarget) creates 850002, and only while no 850002 is active (AscensionCultistAbilities.cpp, 524876 branch); the streamed text rev_20261129_40_cultist_twilight_guardian_text.sql restores the older official wording. 850002 DurationIndex 31 = 8000 ms ($850002d, SpellDuration.dbc); 572141 speed 35 yd/s at 3 yd -> ~86 ms flight. Reads 850002 absent before cast (0), present (1) at [7300..7700] ms (> 7200 = 0.9*8000), and gone (0) at [8400..8850] ms (< 8800 = 1.1*8000)."
     },
     {
       "spell": 704889,
-      "name": "Twilight Guardian (second shield adds to remaining absorb amount across two Shieldtoss hits)",
+      "name": "Twilight Guardian (a second Shieldtoss while the shield is active adds nothing)",
       "kind": "metric_delta",
-      "variant": "stack_sum",
-      "label_suffix": "stack_sum",
-      "quote": "Additional shields add to the remaining absorb amount and refresh its duration.",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "The first instance of damage dealt by Twilight Shieldtoss now shields you for $s1% of the damage dealt for $850002d.",
       "setup_casts": [
         572141
       ],
@@ -34832,13 +34835,13 @@
       "ratio_to_metric": {
         "metric": "spell_damage_total",
         "fields": {
-          "spell": 572141
+          "spell": 572141,
+          "target": "dummy"
         },
         "increments": true
       },
       "before_expected": 0,
-      "expected": 1.0,
-      "tolerance": 0.02,
+      "expected": 0.5,
       "wait_ms": 500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
@@ -34861,15 +34864,18 @@
           }
         ]
       },
-      "observe_source": "AscensionCultistAbilities.cpp:291-298: reads remaining amount of 850002, reapplies 850002 with newly added amount, then calls shield->ChangeAmount(added + remaining). Each phase casts 572141 twice 2000 ms apart (setup_casts + trigger_reset_after_setup + trigger_spell; both hits on dummy verified via ally_arm count 2 -> 4, plus bounces to striker). After the second cast, 5x Light of the Naaru 41394 (5500 Holy) breaks the accumulated shield: ratio_to_metric divides absorbed total by total 572141 damage across all hits of both casts, reading 0 before learning 704889 and 1.00 +- 0.02 after (replacing instead of adding would read <= 0.50). Reference search 2026-11-25: see shield_ratio_base. Note (M3): tests full first shield + second shield (broken after cast 2); striker's single ~19-point melee nibble during the 500 ms delay accounts for the ~0.993-0.995 ratio inside [0.98, 1.02]. Note (M3): tests full first shield + second shield (broken after cast 2); striker's single ~19-point melee nibble during the 500 ms delay accounts for the ~0.993-0.995 ratio inside [0.98, 1.02]. Note (M3): tests full first shield + second shield (broken after cast 2); striker's single ~19-point melee nibble during the 500 ms delay accounts for the ~0.993-0.995 ratio inside [0.98, 1.02]. Note (M3): tests full first shield + second shield (broken after cast 2); striker's single ~19-point melee nibble during the 500 ms delay accounts for the ~0.993-0.995 ratio inside [0.98, 1.02]."
+      "observe_source": "Owner ruling 2026-11-29 (Cultist ADR 0038): only the first hit of a Twilight Shieldtoss (its explicit target, Spell::GetOriginalTarget) creates 850002, and only while no 850002 is active (AscensionCultistAbilities.cpp, 524876 branch); the streamed text rev_20261129_40_cultist_twilight_guardian_text.sql restores the older official wording. Each phase casts 572141 twice 2000 ms apart (both dummy hits verified by ally_arm 2 -> 4); the second lands while the first shield is active. 5x Light of the Naaru 41394 (5500 Holy) then break the shield: absorbed damage divided by both casts' dummy damage reads 0 before learning 704889 and about 0.5 after (two similar hits; [0.25, 0.75] allows one critical hit), while adding the second shield would read 1.0.",
+      "tolerance": 0.25,
+      "after_at_least": 0.25,
+      "after_at_most": 0.75
     },
     {
       "spell": 704889,
-      "name": "Twilight Guardian (second shield at 4000 ms refreshes 850002 duration to 8 sec from the second hit)",
+      "name": "Twilight Guardian (a second Shieldtoss 4000 ms later does not refresh the shield)",
       "kind": "metric_delta",
-      "variant": "stack_refresh",
-      "label_suffix": "stack_refresh",
-      "quote": "Additional shields add to the remaining absorb amount and refresh its duration.",
+      "variant": "no_refresh",
+      "label_suffix": "no_refresh",
+      "quote": "The first instance of damage dealt by Twilight Shieldtoss now shields you for $s1% of the damage dealt for $850002d.",
       "setup_casts": [
         572141
       ],
@@ -34908,18 +34914,18 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 7500,
-      "expiry_wait_ms": 1100,
+      "wait_ms": 3000,
+      "expiry_wait_ms": 1600,
       "after_expiry_expected": 0,
       "expire_ms": 500,
       "game_time": {
         "after": [
-          7300,
-          7700
+          2800,
+          3400
         ],
         "expired": [
-          8400,
-          8850
+          4400,
+          5200
         ]
       },
       "void_on_cast_failure": true,
@@ -34942,7 +34948,7 @@
           }
         ]
       },
-      "observe_source": "Duration-refresh proof for 704889 (AscensionCultistAbilities.cpp:296 Copy reapplies 850002, refreshing its 8000 ms timer): treatment casts 572141, waits 4000 ms, resets CD and casts a second 572141 (both hits confirmed via ally_arm count 0 -> 2). At 7500 ms after the second cast (11500 ms after the first, 3.5 sec past the first shield's unrefreshed 8000 ms expiry), 850002 is still present (1, > 7200 ms from cast 2); 1100 ms later (8600 ms after cast 2, < 8800 ms), 850002 is gone (0). Reference search 2026-11-25: coa-history spell 704889 has 0 events (passive), 850002 has 0 events, 572141 Twilight Shieldtoss has 4 casts / 4 SPELL_DAMAGE events in 1 log; coabuildhub spells_master_index.json 704889 holds an older text ('The first instance of damage dealt by Twilight Shieldtoss now shields you for 100% of the damage dealt for 8 sec.'; installed server Spell.dbc governs per G-9, no pending_db_world spell_dbc or streamed description override)."
+      "observe_source": "Owner ruling 2026-11-29 (Cultist ADR 0038): only the first hit of a Twilight Shieldtoss (its explicit target, Spell::GetOriginalTarget) creates 850002, and only while no 850002 is active (AscensionCultistAbilities.cpp, 524876 branch); the streamed text rev_20261129_40_cultist_twilight_guardian_text.sql restores the older official wording. Treatment casts 572141, waits 4000 ms, resets the cooldown and casts a second 572141 (both hits confirmed via ally_arm 0 -> 2). The first shield keeps its own 8000 ms: 3000 ms after the second cast (about 7000 ms after the first) 850002 is still present (1), and 1600 ms later (about 8600 ms after the first, 4600 ms after the second) it is gone (0); a refresh by the second hit would keep it until about 8000 ms after the second cast."
     },
     {
       "spell": 800430,
