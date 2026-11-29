@@ -1,4 +1,4 @@
-# Owned spawn pickup (`behaviour_metric_delta`, `kind: "owned_spawn_pickup"`, ADR 1340, provisional)
+# Owned spawn pickup (`behaviour_metric_delta`, `kind: "owned_spawn_pickup"`, ADR 1348, provisional)
 
 A spawning spell summons an owned creature that hands an effect to the first ally who comes close and is consumed: a
 periodic aura on the creature triggers an area search for one ally, which receives the pickup spell. The caster learns
@@ -16,7 +16,7 @@ creature's lifetime is `spawn_spell`'s duration, and the scenario's waits after 
 Control: for three periods plus 200 ms the ally stays `beyond_yd` away; the creature must remain, and the ally gets
 neither the pickup aura nor its heal. Treatment: the same ally is placed `inside_yd` from the creature; the creature
 count, game time and the pickup aura's remaining duration on the ally are polled every 25 ms for one period plus 200 ms.
-The game time is also read just before the inside placement (ADR 1347): a pickup that lands before the first poll is
+The game time is also read just before the inside placement (ADR 1354): a pickup that lands before the first poll is
 bracketed from that read. The creature must go exactly once and the aura be on the ally from then on. The 2D distances
 (`owned_creature_distance_2d`) and the creature's position are read in the control arm; the inside distance comes from
 the ally's position after its placement and the creature's position at the end of the control (the creature must not

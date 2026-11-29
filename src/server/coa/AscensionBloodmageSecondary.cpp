@@ -911,6 +911,29 @@ public:
     }
 };
 
+constexpr std::array<uint32, 3> BattlegroundFlagAuras = {23333, 23335, 34976};
+
+class bloodmage_running_wild_flag_carrier : public UnitScript
+{
+public:
+    bloodmage_running_wild_flag_carrier() : UnitScript("bloodmage_running_wild_flag_carrier", true,
+        {UNITHOOK_ON_AURA_APPLY}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!unit->IsPlayer())
+            return;
+        if (aura->GetId() == SPELL_RUNNING_WILD)
+        {
+            for (uint32 flag : BattlegroundFlagAuras)
+                unit->RemoveAurasDueToSpell(flag);
+        }
+        else if (std::find(BattlegroundFlagAuras.begin(), BattlegroundFlagAuras.end(), aura->GetId()) !=
+            BattlegroundFlagAuras.end())
+            unit->RemoveAurasDueToSpell(SPELL_RUNNING_WILD);
+    }
+};
+
 constexpr uint32 FemaleWorgenDisplay = 142818;
 
 bool ShowsFemaleWorgen(Player const* player)
@@ -1047,4 +1070,5 @@ void AddSC_AscensionBloodmageSecondary()
     RegisterSpellScript(spell_ascension_bloodmage_excision);
     new bloodmage_running_wild_journeyman();
     new bloodmage_running_wild_transform_visual();
+    new bloodmage_running_wild_flag_carrier();
 }

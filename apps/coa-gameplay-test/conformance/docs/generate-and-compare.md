@@ -294,7 +294,7 @@ without that tooling it cannot run as documented. Run the generated scenarios tw
    run, else `data`) and the server `Spell.dbc` sha256. Without `--clauses` the fragment is empty. A row with
    `promise_of` is judged with its source clause's words even when the source's own labels do not run here: the
    source joins the judged list as a `no_claim` entry before the rows, so it gets no row of its own, and the row
-   keeps `promise_of` in the fragment (ADR 1335). The ledger's promise sources are checked when the rows are built.
+   keeps `promise_of` in the fragment (ADR 1343). The ledger's promise sources are checked when the rows are built.
 5. Writes `DIR/summary.json`: `sizing` (the pilot's trials and per-label records, null without a pilot, see
    below); per run the `coa-verify`
    command, status, stage seconds (`gameplay_seconds`), scenarios with and without a result (`missing_results`
@@ -322,7 +322,7 @@ sizes the judged runs, never below the pilot's 20 and capped at what one scenari
 `capped` in the record); an entry's `min_trials` floors the size (ADR 1255, `min_trials` in the record); a label
 without a pilot verdict or interval keeps its class-file trials. A label whose 20 trials do not fit one scenario
 (its `trial_limit` below 20) pilots ceil(20 / limit) parts of ceil(20 / parts) trials, pooled like the judged parts
-(ADR 1357, `conformance.pooled_pilot_sizes`); the judged runs keep the entry's own parts.
+(ADR 1364, `conformance.pooled_pilot_sizes`); the judged runs keep the entry's own parts.
 
 ### Server mutants and K3 consumption
 
@@ -608,7 +608,7 @@ from the expectation. A token's value includes its caster stat terms: Argent Bla
   `SpellPctDamageModsDone` brings in the class tuning aura (`Unit.cpp:9385`). This is the same fold a hit mean gets
   (`hit-scenarios.md`). The verdict keeps `factor` and `modifiers` in `detail.done_damage_fold`, and its uint32
   truncation (`Unit.cpp:9975`) lies within the deterministic margin. Other auras, absent known auras and other
-  schools are judged on the plain token (ADR 1373).
+  schools are judged on the plain token (ADR 1380).
 - Counts (`max_stacks`): `measured == expected`, no tolerance.
 - Sign: the client shows `$sN`, `$mN` and `$MN` (with or without `$/N;` or a spell id) unsigned, while the
   `Spell.dbc` record is signed. The expected value of such a token takes the sign of the points it shows

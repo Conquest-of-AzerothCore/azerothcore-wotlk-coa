@@ -1,4 +1,4 @@
-# After setup auras (`metric_delta` `after_setup_auras`, ADR 1376, provisional)
+# After setup auras (`metric_delta` `after_setup_auras`, ADR 1383, provisional)
 
 `after_setup_auras` is `{"index": i, "auras": [[spell, stacks, on, by], ...]}`, with `i` a setup cast index from 0,
 `stacks` from 1, and `on` and `by` each `caster` or `dummy` (a spell names one unit once). In every phase that makes

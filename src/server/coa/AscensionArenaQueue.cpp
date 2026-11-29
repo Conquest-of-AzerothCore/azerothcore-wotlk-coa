@@ -7,10 +7,12 @@
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 #include "AscensionCompatOpcodes.h"
+#include "AscensionConquest.h"
 #include "Battleground.h"
 #include "BattlegroundMgr.h"
 #include "BattlegroundQueue.h"
 #include "Chat.h"
+#include "CoAEconomyLog.h"
 #include "Config.h"
 #include "DBCStores.h"
 #include "DisableMgr.h"
@@ -1109,7 +1111,10 @@ namespace
     {
         GrantWinArenaPoints(player, teamType);
         if (WinRewards.RunesOfAscension)
+        {
+            CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::Arena));
             player->AddItem(RUNE_OF_ASCENSION_ITEM, WinRewards.RunesOfAscension);
+        }
     }
 
     void GrantRatingTitles(Player* player, uint32 personalRating)
@@ -1512,6 +1517,12 @@ namespace
             return false;
         }
     };
+}
+
+void AscensionConquest::AnnounceArenaPoints(Player* player, uint32 points)
+{
+    ChatHandler(player->GetSession()).PSendSysMessage(
+        "You've received {} Arena Points. Current Points: ({})", points, player->GetArenaPoints());
 }
 
 void AddAscensionArenaQueueScripts()

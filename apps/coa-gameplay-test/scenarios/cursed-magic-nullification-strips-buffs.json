@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "name": "Cursed!: Curse of Magic Nullification strips the player's own magic buffs",
+  "contract": [
+    "Issue #10788. Curse of Magic Nullification 901851 casts 901863 on the player every 10 s; each cast",
+    "dispels one magic buff. The dispel is self-cast, so core would treat the target as friendly and strip",
+    "only debuffs; the curse marks it to strip buffs instead. Two custom-class magic buffs, Whispers of",
+    "Y'shaarj 561389 and Greater Call of the Storm 578316, are gone after two ticks, while the magic debuff",
+    "Faerie Fire 770 stays."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9465,
+    "y": 64,
+    "z": 56,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "set_aura", "actor": "hero", "spell": 561389, "stacks": 1 },
+    { "action": "set_aura", "actor": "hero", "spell": 578316, "stacks": 1 },
+    { "action": "set_aura", "actor": "hero", "spell": 770, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 561389,
+      "equals": 1,
+      "label": "CONTROL: Whispers of Y'shaarj is on"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 578316,
+      "equals": 1,
+      "label": "CONTROL: Greater Call of the Storm is on"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 770,
+      "equals": 1,
+      "label": "CONTROL: Faerie Fire is on"
+    },
+    { "action": "set_aura", "actor": "hero", "spell": 901851, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 561389,
+      "equals": 0,
+      "within_ms": 23000,
+      "label": "Whispers of Y'shaarj is dispelled"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 578316,
+      "equals": 0,
+      "within_ms": 23000,
+      "label": "Greater Call of the Storm is dispelled"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 770,
+      "equals": 1,
+      "label": "the magic debuff stays"
+    }
+  ]
+}

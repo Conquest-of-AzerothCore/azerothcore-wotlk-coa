@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Venomancer: Tome of Ahn'kahet gained during a cast is kept for the next spell (#13491)",
+  "contract": [
+    "Tome of Ahn'kahet 504341 reads 'The next spell has its costs reduced by 100%.' A spell's cost is fixed when its",
+    "cast starts, so a cast that was already running when the buff arrived pays full mana. The server still removed",
+    "the buff when that cast finished, so the reporter lost it and paid full mana. Expected: Emerald Veil 801152",
+    "(2500 ms cast, 39% of base mana) started before the buff pays its mana and leaves the buff in place; the next",
+    "Emerald Veil, started with the buff, costs nothing and spends it."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "v", "race": 1, "class": 29, "level": 60}
+  ],
+  "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
+  "steps": [
+    {"action": "wait", "label": "Let spawn settle", "ms": 3000},
+    {"action": "learn", "actor": "v", "spell": 801152},
+    {"action": "assert", "label": "SETUP: Emerald Veil costs mana without the buff", "actor": "v",
+     "metric": "spell_power_cost", "spell": 801152, "min": 100},
+    {"action": "assert", "label": "SETUP: no Tome of Ahn'kahet before the cast", "actor": "v", "metric": "aura",
+     "spell": 504341, "equals": 0},
+    {"action": "snapshot", "actor": "v", "metric": "power", "power": 0, "save_as": "mana_before_full"},
+    {"action": "snapshot", "actor": "v", "metric": "spell_cast_count", "spell": 801152, "save_as": "veil_casts"},
+    {"action": "cast", "label": "Start Emerald Veil without the buff", "actor": "v", "spell": 801152,
+     "target": "v"},
+    {"action": "assert", "label": "SETUP: Emerald Veil is being cast", "actor": "v", "metric": "casting",
+     "equals": 1, "within_ms": 500},
+    {"action": "wait", "label": "Gain the buff in the middle of the cast", "ms": 1000},
+    {"action": "set_aura", "label": "Tome of Ahn'kahet procs during the cast", "actor": "v", "spell": 504341,
+     "stacks": 1},
+    {"action": "assert", "label": "SETUP: the cast that started without the buff completes", "actor": "v",
+     "metric": "spell_cast_count", "spell": 801152, "relative_to": "veil_casts", "equals": 1, "within_ms": 3000},
+    {"action": "assert", "label": "SETUP: that cast paid its mana", "actor": "v", "metric": "power", "power": 0,
+     "relative_to": "mana_before_full", "max": -100},
+    {"action": "wait", "ms": 300},
+    {"action": "assert", "label": "DISCRIMINATING: the buff gained mid-cast is still there for the next spell",
+     "actor": "v", "metric": "aura", "spell": 504341, "equals": 1},
+    {"action": "assert", "label": "The next Emerald Veil is free", "actor": "v", "metric": "spell_power_cost",
+     "spell": 801152, "equals": 0},
+    {"action": "wait", "label": "Let the global cooldown pass", "ms": 1500},
+    {"action": "snapshot", "actor": "v", "metric": "power", "power": 0, "save_as": "mana_before_free"},
+    {"action": "cast", "label": "Cast Emerald Veil with the buff", "actor": "v", "spell": 801152, "target": "v"},
+    {"action": "assert", "label": "The free cast completes", "actor": "v", "metric": "spell_cast_count",
+     "spell": 801152, "relative_to": "veil_casts", "equals": 2, "within_ms": 4000},
+    {"action": "assert", "label": "The cast started with the buff spends it", "actor": "v", "metric": "aura",
+     "spell": 504341, "equals": 0, "within_ms": 1000},
+    {"action": "assert", "label": "The cast started with the buff costs no mana", "actor": "v", "metric": "power",
+     "power": 0, "relative_to": "mana_before_free", "min": 0}
+  ]
+}

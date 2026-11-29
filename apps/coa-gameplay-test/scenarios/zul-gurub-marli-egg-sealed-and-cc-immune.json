@@ -7,7 +7,9 @@
     "cannot attack the nearer egg; once it casts Hatching (2118119) the hero can. By the user's decision the egg is",
     "immune to all crowd control: stun, fear, polymorph and silence probes are immune, Shadow Bolt is not. Mar'li",
     "dies mid-cast, her eggs' Hatching breaks, and the out-of-combat egg is sealed again; on the old behaviour every",
-    "egg was attackable and could be crowd controlled. Round 10 (user, 2026-11-16): each egg has scale 1.5."
+    "egg was attackable and could be crowd controlled. Round 10 (user, 2026-11-16): each egg has scale 1.5.",
+    "Round 12 (tester, 2026-11-27): a sealed egg could still be selected; it now cannot be selected until it",
+    "casts Hatching, and cannot be selected again once its Hatching breaks."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -92,12 +94,28 @@
     },
     {
       "action": "assert",
+      "label": "DISCRIMINATING: before its Hatching the hero cannot select the egg (round-12 tester)",
+      "actor": "tank",
+      "metric": "nearby_creature_selectable",
+      "entry": 14915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
       "label": "DISCRIMINATING: the egg is half as large again as its model (round-10 user decision)",
       "actor": "tank",
       "metric": "nearby_creature_scale",
       "entry": 14915,
       "min": 1.49,
       "max": 1.51
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero can select Mar'li before the pull",
+      "actor": "tank",
+      "metric": "nearby_creature_selectable",
+      "entry": 14510,
+      "equals": 1
     },
     {
       "action": "attack",
@@ -140,6 +158,14 @@
       "label": "CONTROL: a Hatching egg is open to the hero",
       "actor": "tank",
       "metric": "nearby_creature_can_attack",
+      "entry": 14915,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a Hatching egg can be selected",
+      "actor": "tank",
+      "metric": "nearby_creature_selectable",
       "entry": 14915,
       "equals": 1
     },
@@ -222,6 +248,14 @@
       "label": "DISCRIMINATING: an egg whose Hatching broke is sealed again",
       "actor": "tank",
       "metric": "nearby_creature_can_attack",
+      "entry": 14915,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: an egg whose Hatching broke cannot be selected again",
+      "actor": "tank",
+      "metric": "nearby_creature_selectable",
       "entry": 14915,
       "equals": 0
     }

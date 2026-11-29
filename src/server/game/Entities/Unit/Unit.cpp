@@ -200,6 +200,20 @@ float LocalLevelScaling::PoolThreatFor(Unit const* source, Unit const* threatOwn
     return factor > 0.0 ? float(double(threat) * factor) : threat;
 }
 
+static std::atomic<LocalLevelScaling::PoolConversionObserver> PoolConversionOwner{nullptr};
+
+void LocalLevelScaling::SetPoolConversionObserver(PoolConversionObserver observer)
+{
+    PoolConversionOwner.store(observer, std::memory_order_relaxed);
+}
+
+void LocalLevelScaling::NotePoolConversion(Unit const* attacker, Unit const* victim, std::uint32_t shown,
+    std::uint32_t pool)
+{
+    if (PoolConversionObserver const owner = PoolConversionOwner.load(std::memory_order_relaxed))
+        owner(attacker, victim, shown, pool);
+}
+
 uint32 LocalLevelScaling::ShownHealthFor(Unit const* attacker, Unit const* victim)
 {
     uint32 const health = victim ? victim->GetHealth() : 0;
@@ -3024,8 +3038,9 @@ void Unit::CalcHealAbsorb(HealInfo& healInfo)
             int32 stored = 0;
             if (AuraEffect const* old = target->GetAuraEffect(707194, EFFECT_0))
                 stored = std::max(0, old->GetAmount());
-            // The shield cannot grow past the Necromancer's maximum health; healing beyond that is not converted.
-            int32 room = std::max<int32>(0, int32(target->GetMaxHealth()) - stored);
+            // Ascension live combat logs (August 2026) show the shield holding at most 10% of maximum health;
+            // healing beyond that is not converted.
+            int32 room = std::max<int32>(0, CalculatePct(int32(target->GetMaxHealth()), 10) - stored);
             int32 converted = std::min(CalculatePct(std::max(0, healing - absorbAmount), 20), room);
             absorbAmount += converted;
             if (converted)
@@ -6750,6 +6765,9 @@ void Unit::GetDispellableAuraList(Unit* caster, uint32 dispelMask, DispelCharges
             }
         }
     }
+
+    if (dispelSpell && dispelSpell->AscensionDispelsFriendlyBuffs)
+        positive = false;
 
     Unit::VisibleAuraMap const* visibleAuras = GetVisibleAuras();
     for (Unit::VisibleAuraMap::const_iterator itr = visibleAuras->begin(); itr != visibleAuras->end(); ++itr)

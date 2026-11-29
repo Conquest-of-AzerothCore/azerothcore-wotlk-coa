@@ -14,7 +14,7 @@ from behaviours import (BEHAVIOUR_ABSORB_PIERCE_RATIO, BEHAVIOUR_AGGRO_REDIRECT,
                         BEHAVIOUR_CHARGE_RECHARGE, BEHAVIOUR_FIXED_COUNT, BEHAVIOUR_HEAL_BLOCK, BEHAVIOUR_IMMUNITY,
                         BEHAVIOUR_INTERNAL_COOLDOWN, BEHAVIOUR_METRIC_DELTA, BEHAVIOUR_METRIC_RATIO_DELTA,
                         BEHAVIOUR_MOUNT_GRANT, BEHAVIOUR_PARTY_STAT_RATIO, BEHAVIOUR_THREAT_SLOPE, CONDITION_CONTRAST,
-                        LEARNED_CONTRAST)
+                        LEARNED_CONTRAST, OWN_CAST_CONTRAST)
 from compare import DATA_ONLY, NOT_MEASURED, Verdict, evaluate, judge_behaviour, observed, read_verdicts, write_verdicts
 from conformance import DIFF_EXIT, main
 from coverage import (BEHAVIOUR, BY_METRIC, CONSUMED, CONTRAST_PROOF, COVERAGE_FILE, DATA, EFFECTIVENESS_OF, EVENT, EVIDENCE, K3,
@@ -518,6 +518,29 @@ class EvidenceStatusTest(unittest.TestCase):
 
     def test_the_point_distance_rows_leave_the_unit_distance_rows_alone(self):
         self.assertEqual(STATE_PROMISES['distance_2d'], r'location|hook\w*|pull\w*')
+
+    def test_teleport_coordinates_and_viewpoint_entry_are_promised_states(self):
+        for metric in ('position_y', 'position_z'):
+            label = f'535595 behaviour_metric_delta {metric}'
+            self.assertEqual(METRIC_EVIDENCE[metric], STATE)
+            verdicts = [judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=OWN_CAST_CONTRAST)]
+            promised = claim('Break open a rift through the nether, teleporting group members to Stormwind.', label)
+            unpromised = claim('Increases your armor by 285.', label)
+            self.assertEqual(evidence_of([promised], verdicts)[0], [BEHAVIOUR])
+            self.assertEqual(evidence_of([unpromised], verdicts)[0], [DATA])
+        self.assertEqual(METRIC_EVIDENCE['map_id'], READBACK)
+        self.assertNotIn('map_id', STATE_PROMISES)
+        map_label = '535595 behaviour_metric_delta ally_map'
+        map_verdicts = [judged(map_label, BEHAVIOUR_METRIC_DELTA, 'map_id', contrast=OWN_CAST_CONTRAST)]
+        map_claim = claim('Break open a rift through the nether, teleporting group members to Stormwind.', map_label)
+        self.assertEqual(evidence_of([map_claim], map_verdicts)[0], [DATA])
+        label = '532229 behaviour_metric_delta viewpoint'
+        self.assertEqual(METRIC_EVIDENCE['viewpoint_entry'], STATE)
+        verdicts = [judged(label, BEHAVIOUR_METRIC_DELTA, 'viewpoint_entry', contrast=OWN_CAST_CONTRAST)]
+        promised = claim('bind your vision to it', label)
+        unpromised = claim('Increases your armor by 285.', label)
+        self.assertEqual(evidence_of([promised], verdicts)[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([unpromised], verdicts)[0], [DATA])
         self.assertEqual(METRIC_EVIDENCE['distance_2d'], STATE)
 
     def test_spell_damage_promises_the_spell_power_stat(self):
@@ -2233,6 +2256,32 @@ class SummonPendingEvidenceTest(unittest.TestCase):
         unclassed = {key: kind for key, kind in METRIC_EVIDENCE.items() if key != 'summon_pending'}
         with mock.patch.dict(METRIC_EVIDENCE, unclassed, clear=True), self.assertRaises(EvidenceError):
             evidence_of(clauses, [judged(label, BEHAVIOUR_METRIC_DELTA, 'summon_pending')])
+
+
+class WitchHunterExtraMetricsEvidenceTest(unittest.TestCase):
+    def test_new_state_metrics_prove_matching_clauses(self):
+        cases = (
+            ('stealth_detection', 'Increases your stealth detection significantly.'),
+            ('reputation_gain', 'Increase reputation gains of your party by $s1% for $d.'),
+            ('pet_entry', 'Dismiss your Shadow Hound.'),
+            ('pet_health', 'Coalesces the shadows, bringing back your Shadow Hound from the dead.'),
+            ('reaction_to', 'While active you will appear as neutral to all aggressive creatures.'),
+            ('display_id', 'Take on the form of the target enemy Undead or Demon.'),
+            ('display_of_creature', 'Take on the form of the target enemy Undead or Demon.'),
+        )
+        for metric, text in cases:
+            with self.subTest(metric=metric):
+                label = f'1 behaviour_metric_delta {metric}'
+                self.assertEqual(METRIC_EVIDENCE[metric], STATE)
+                read = judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=LEARNED_CONTRAST)
+                self.assertEqual(evidence_of([claim(text, label)], [read])[0], [BEHAVIOUR])
+                self.assertEqual(evidence_of([claim('Deals 50 Fire damage.', label)], [read])[0], [DATA])
+                unlearned = judged(label, BEHAVIOUR_METRIC_DELTA, metric)
+                self.assertEqual(evidence_of([claim(text, label)], [unlearned])[0], [DATA])
+        for metric in ('display_id', 'display_of_creature'):
+            label = f'1 behaviour_metric_delta {metric}_form_guard'
+            read = judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=LEARNED_CONTRAST)
+            self.assertEqual(evidence_of([claim('Deals 50 Fire damage while in this form.', label)], [read])[0], [DATA])
 
 
 if __name__ == '__main__':

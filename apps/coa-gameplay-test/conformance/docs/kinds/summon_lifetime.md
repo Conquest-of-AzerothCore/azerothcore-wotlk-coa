@@ -27,14 +27,14 @@ alerts when that bound lies wholly outside the band and is otherwise `unmeasured
 names the server line that rolls the talent outside the forcing modifier, cited in the contract; such entries pool
 `parts`.
 
-`spawn_at_cast: true` (ADR 1339, absent by default) is for a creature summoned inside the trigger's cast, which the
+`spawn_at_cast: true` (ADR 1347, absent by default) is for a creature summoned inside the trigger's cast, which the
 first spawn poll already sees: the count is read right before the treatment cast and that read, stamped with the
 treatment start, opens the spawn polls (as the baseline form does), so the spawn edge lies in (start, first poll]. A
 creature present before the cast leaves the spawn edge open (`unmeasured`); a lifetime outside the band alerts as in the
 plain form. Ranger Dragonhawk Tamer 573056 with Horn of
 War 800086: spawn in (0, 8] ms, gone in (14974, 15008] ms against 15000.
 
-`setup_casts` (spell ids) and `setup_auras` (`[spell, stacks]` pairs) with `dummy_distance` (ADR 1344, provisional;
+`setup_casts` (spell ids) and `setup_auras` (`[spell, stacks]` pairs) with `dummy_distance` (ADR 1351, provisional;
 opt-in, absent by default) put the caster in the state the clause names before every trigger cast, in both arms: each
 setup cast is learned once, then cast at the dummy with its cooldown reset, its cost set, its `CasterAuraSpell` set and
 one global cooldown waited; the `setup_auras` are then set on the caster with `set_aura` (Phoenix Plumes needs

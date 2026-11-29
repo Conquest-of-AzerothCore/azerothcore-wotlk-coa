@@ -194,7 +194,7 @@ label when more than one `procs` entry shares the aura or the `aura`+`proc_spell
 undisambiguated label a shared-aura group would otherwise collide on. A `behaviours` entry gets its kind's label
 (`passives.BEHAVIOUR_LABELS`); `hit_ratio` and `cast_applies_aura` carry their `label_suffix` (ADR 0142), and so
 do `crit_rate` (`behaviour_crit_rate`) and `stat_gain` (`behaviour_metric_delta`, ADR
-[1352](../../../../docs/adr/1352-crit-rate-and-stat-gain-p5-link-labels.md)). A kind without a format stops `generate`
+[1359](../../../../docs/adr/1359-crit-rate-and-stat-gain-p5-link-labels.md)). A kind without a format stops `generate`
 when its entry links a P5 effect. A P5
 effect with more than one candidate entry prefers the ones whose own `effect` field matches this effect index (the
 same precedence `passive_targets`/`effect_overrides`/`effect_notes`/`unmodelled_effects` already use for their

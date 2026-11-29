@@ -1,4 +1,4 @@
-# Game time anchor (`metric_delta` `game_time_anchor`, ADR 1374, provisional)
+# Game time anchor (`metric_delta` `game_time_anchor`, ADR 1381, provisional)
 
 `game_time_anchor` is `{"setup_spell": id, "after": [LOW, HIGH], optional "expired": [LOW, HIGH], "source": text}` on
 an entry with `game_time` whose `setup_casts` name `setup_spell` (not the trigger). It brackets a reading from a setup

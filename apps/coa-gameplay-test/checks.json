@@ -720,6 +720,20 @@
         "ranger-falconstrike-ranged-weapon-arms"
       ],
       "args": []
+    },
+    {
+      "script": "check_cursed_helper_picks.py",
+      "scenarios": [
+        "cursed-clumsiness-picks-helper"
+      ],
+      "args": []
+    },
+    {
+      "script": "check_cursed_helper_picks.py",
+      "scenarios": [
+        "cursed-sickness-picks-helper"
+      ],
+      "args": []
     }
   ]
 }

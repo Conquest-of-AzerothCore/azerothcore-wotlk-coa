@@ -4,7 +4,7 @@
 that far along x from the shared spawn, right after the `group` steps and before either phase, in harness `relocate`
 steps of at most 20 yd (the `run.py` bound) with dz 0. The caster stays at the spawn. Each distance is above 0 and at
 most 150 yd, so an ally can stand outside a 100 yd radius (ADR
-[1354](../../../../../docs/adr/1354-ally-offsets-reach-past-a-100-yd-radius.md)); an id that is not a grouped ally of
+[1361](../../../../../docs/adr/1361-ally-offsets-reach-past-a-100-yd-radius.md)); an id that is not a grouped ally of
 the entry is refused.
 
 It adds no check and no reading. State the distances with `ally_arm` arms reading `distance_2d` (`fields.target`

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "name": "Runemaster Fracture hits hostile players without mana from Runeshroud and its windows (#13866, #13867)",
+  "contract": [
+    "#13866 (Runic Breakout 705583) and #13867 (Waveforged 705565) report 'invalid target' when Fracture 803018",
+    "is used in PvP, except against mana classes. Fracture's tooltip deals Frost damage and burns the target's mana;",
+    "effect 0 is SCHOOL_DAMAGE and effect 2 POWER_BURN (MiscValue 0 = mana), all TARGET_UNIT_TARGET_ENEMY.",
+    "Spell::CheckCast refused a player caster's POWER_BURN/POWER_DRAIN spell with SPELL_FAILED_BAD_TARGETS when",
+    "the explicit target could not lose that power, so the damage never happened against a rage Warrior. The",
+    "tooltip promises damage to any enemy; the burn has nothing to take from a target without mana and",
+    "Spell::EffectPowerBurn already skips such a target. Fracture requires Stealth (Stances 1 << 29); Runeshroud",
+    "500288 grants it, and the Runic Breakout window 520767 and the Waveforged window 500469 apply",
+    "SPELL_AURA_MOD_IGNORE_SHAPESHIFT for family 38 word 2 0x04000000, Fracture's family flag. A hostile,",
+    "PvP-flagged orc Warrior at the established Elwynn PvP fixture is hit from Runeshroud, from the Runic",
+    "Breakout window after Runeshroud breaks, and from the Waveforged window, which is injected as Hurricane's",
+    "result. Each cast must land a Fracture damage event on the Warrior and leave no cast failure for 803018."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "players": [
+    { "id": "rm", "race": 1, "class": 32, "level": 80, "melee_hit_rating": 10000, "expertise_rating": 10000 },
+    { "id": "warrior", "race": 2, "class": 1, "level": 80, "allow_regeneration": false }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the characters settle", "ms": 3000 },
+    { "action": "pvp", "actor": "rm", "enabled": true },
+    { "action": "pvp", "actor": "warrior", "enabled": true },
+    { "action": "set_health", "actor": "warrior", "maximum": 2000000, "value": 2000000 },
+    { "action": "learn", "actor": "rm", "spell": 197 },
+    { "action": "add_item", "actor": "rm", "item": 12784 },
+    { "action": "equip", "actor": "rm", "item": 12784, "slot": 15 },
+    { "action": "learn", "actor": "rm", "spell": 500288 },
+    { "action": "learn", "actor": "rm", "spell": 803018 },
+    { "action": "learn", "actor": "rm", "spell": 705583 },
+    {
+      "action": "assert", "label": "SETUP: the target has no mana pool", "actor": "warrior", "metric": "max_power",
+      "power": 0, "equals": 0
+    },
+
+    { "action": "set_aura", "label": "Runeshroud grants stealth", "actor": "rm", "spell": 500288, "stacks": 1 },
+    { "action": "cast", "actor": "rm", "spell": 803018, "target": "warrior" },
+    {
+      "action": "assert", "label": "Fracture from Runeshroud hits the Warrior", "actor": "rm",
+      "metric": "spell_damage_count", "spell": 803018, "target": "warrior", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "Fracture from Runeshroud is not refused", "actor": "rm", "metric": "cast_failure",
+      "spell": 803018, "equals": 0
+    },
+    { "action": "wait", "ms": 1700 },
+
+    { "action": "reset_cooldown", "actor": "rm", "spell": 803018 },
+    { "action": "set_aura", "actor": "rm", "spell": 500288, "stacks": 1 },
+    { "action": "set_aura", "label": "Runeshroud breaks", "actor": "rm", "spell": 500288, "stacks": 0 },
+    {
+      "action": "assert", "label": "SETUP: Runic Breakout opens its window", "actor": "rm", "metric": "aura",
+      "spell": 520767, "equals": 1, "within_ms": 1000
+    },
+    { "action": "cast", "actor": "rm", "spell": 803018, "target": "warrior" },
+    {
+      "action": "assert", "label": "Fracture from the Runic Breakout window hits the Warrior", "actor": "rm",
+      "metric": "spell_damage_count", "spell": 803018, "target": "warrior", "equals": 2, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "Fracture from the Runic Breakout window is not refused", "actor": "rm",
+      "metric": "cast_failure", "spell": 803018, "equals": 0
+    },
+    { "action": "wait", "ms": 3500 },
+
+    {
+      "action": "assert", "label": "SETUP: the Runic Breakout window has ended", "actor": "rm", "metric": "aura",
+      "spell": 520767, "equals": 0
+    },
+    { "action": "reset_cooldown", "actor": "rm", "spell": 803018 },
+    { "action": "set_aura", "label": "Hurricane opens the Waveforged window", "actor": "rm", "spell": 500469,
+      "stacks": 1 },
+    { "action": "cast", "actor": "rm", "spell": 803018, "target": "warrior" },
+    {
+      "action": "assert", "label": "Fracture from the Waveforged window hits the Warrior", "actor": "rm",
+      "metric": "spell_damage_count", "spell": 803018, "target": "warrior", "equals": 3, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "Fracture from the Waveforged window is not refused", "actor": "rm",
+      "metric": "cast_failure", "spell": 803018, "equals": 0
+    }
+  ]
+}

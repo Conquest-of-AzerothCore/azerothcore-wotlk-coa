@@ -1,0 +1,1 @@
+UPDATE `gameobject` SET `position_x` = 1099.900, `position_y` = -4946.349, `position_z` = 15.600 WHERE `guid` = 6941950 AND `id` = 95668 AND `map` = 1 AND `position_x` BETWEEN 1098.9 AND 1108.0 AND `position_y` BETWEEN -4972.5 AND -4945.3;

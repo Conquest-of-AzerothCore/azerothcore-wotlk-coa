@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Thekal wipe brings him, both zealots and his tigers back at their spawns",
+  "contract": [
+    "Round 12 (user, 2026-11-27): on a wipe High Priest Thekal (14509, spawn 49310) despawns and respawns at",
+    "his spawn 5 s later, and Zealot Zath (11348, spawn 49313), and Zealot Lor'Khan (11347, spawn 49314)",
+    "respawn with him, dead or alive, as do his two Zulian Tigers (11361). Before, he walked home and",
+    "a killed zealot stayed a corpse. The hero joins phase 1 on Thekal's spawn, kills Zath, pulls Thekal and",
+    "dies; the raid release lock revives the hero at the instance start once the fight is over, and the hero",
+    "runs back. Thekal's own spawn event after the wipe tells a respawn from the old walk home; the respawned",
+    "pack may engage the hero standing on its spawn, so the hero's combat is not asserted. A second pull",
+    "engages him."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 309,
+    "x": -11700.8,
+    "y": -1998.94,
+    "z": 62.42,
+    "o": 4.817,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Thekal stands at his spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14509,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 14509,
+      "radius": 10
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zealot Zath stands with him",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11348,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zealot Lor'Khan stands with him",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11347,
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill Zath",
+      "actor": "hero",
+      "entry": 11348,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zath lies dead",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11348,
+      "dead": true,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Thekal",
+      "actor": "hero",
+      "entry": 14509,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Thekal",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "die",
+      "label": "The raid wipes",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wipe revives the hero at the instance start",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "The hero runs back to Thekal's altar",
+      "actor": "hero",
+      "map": 309,
+      "x": -11700.8,
+      "y": -1998.94,
+      "z": 62.42,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Thekal despawned and came back as a new spawn",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 14509,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one Thekal stands in view",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14509,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Thekal stands within 5 yards of his spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14509,
+      "min_home_distance": 5,
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Zath lives again",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11348,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Zath corpse is left",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11348,
+      "dead": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Lor'Khan stands at his spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11347,
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Thekal again",
+      "actor": "hero",
+      "entry": 14509,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Thekal",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    }
+  ]
+}

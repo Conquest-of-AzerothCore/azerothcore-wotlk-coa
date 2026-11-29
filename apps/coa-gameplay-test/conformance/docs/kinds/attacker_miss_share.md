@@ -20,20 +20,20 @@ melee the caster after one engaging swing each. Two arms of `arm_ms`, in whole c
   cast needs the first attacker inside the 180 degree front arc (the caster faces +x) and the attackers settle on a
   3 yd circle around the caster, so a small step back keeps all of them in front while they still swing.
 
-  `caster_auras` (ADR 1371, opt-in, distinct spell ids) are set on the caster right before every treatment cast of
+  `caster_auras` (ADR 1378, opt-in, distinct spell ids) are set on the caster right before every treatment cast of
   `cast_spell` and cancelled right after it: a named precondition fixture of the cast (a stance the spell's
   `Stances` require), never present during the counted swings.
 
 The aura is never set by the harness. Expected: the miss share rises by minus the amount of `aura` effect
 `aura_effect`, which must be `SPELL_AURA_MOD_HIT_CHANCE` (54) or `SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT` (333,
-ADR 1371: its handler applies the same melee hit term, `HandleModHitChance`); `expected` must equal it. The judge
+ADR 1378: its handler applies the same melee hit term, `HandleModHitChance`); `expected` must equal it. The judge
 sums swings and misses per arm over every part and takes the difference of the shares in points against `expected`,
 with the taken-outcome 99% normal interval and `bonus_status`: the band is the larger of 5% and 2 points, and a
 verdict needs a half-width of at most half the band. Unmeasured: a missing part, fewer than 100 swings in an arm, a
 treatment aura read 0 or a control aura read 1 on any attacker (the failing part is named), or a control share within
 `expected` points of the 0 to 60% miss clamp (`Unit::MeleeSpellMissChance`).
 
-Full reduction (ADR 1371): `expected` 100 states that the hit chance falls by 100 points, the attackers' whole
+Full reduction (ADR 1378): `expected` 100 states that the hit chance falls by 100 points, the attackers' whole
 chance to hit. The quote must carry the literal `100%` and the DBC amount must lower the hit chance by at least 100
 points. Every treatment swing is then expected to miss: the judge reads the treatment miss share against 100% with
 the taken-outcome 99% interval and the band of 5 points (`bonus_band(100)`). The control share must lie below
@@ -44,7 +44,7 @@ entry whose tooltip does not embed it is refused.
 
 Refused: more than 8 attackers, arms that are not whole positive cycles, a cycle at or above the aura's duration, a
 settle shorter than the cast, a settle or a cycle under the cast's global cooldown (`StartRecoveryTime`, which
-`reset_cooldown` leaves running; ADR 1371), an aura effect that is not aura 54 or 333 or a stated value that differs
+`reset_cooldown` leaves running; ADR 1378), an aura effect that is not aura 54 or 333 or a stated value that differs
 from the DBC (a full reduction: a quote without `100%` or a DBC amount under 100 points), malformed `caster_auras`,
 a percent-of-base-mana cost without `base_mana`, more than 10000 steps, or a wait over the accelerated cap.
 

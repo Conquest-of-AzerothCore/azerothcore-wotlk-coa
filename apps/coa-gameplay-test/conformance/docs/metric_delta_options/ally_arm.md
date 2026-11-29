@@ -1,4 +1,4 @@
-# Ally arm (`metric_delta` `ally_arm`, ADR 1186, ADR 1199, ADR 1214, ADR 1215, ADR 1244, ADR 1281, ADR 1362)
+# Ally arm (`metric_delta` `ally_arm`, ADR 1186, ADR 1199, ADR 1214, ADR 1215, ADR 1244, ADR 1281, ADR 1369)
 
 `ally_arm` is an object of these keys, at least one:
 
@@ -8,7 +8,7 @@
   (`CoAGameplayTest.cpp` `action == "group"`), and a raid member joins the first subgroup with fewer than five
   (`Group::AddMember`): from `ally5` on, the allies stand in raid subgroup 2, outside the caster's party (code
   reading only), where a party-scoped spell (`TARGET_CHECK_PARTY`, `IsInPartyWith`, `GetPartyMembers`) reads 0;
-  `ally10` and `ally11` stand in raid subgroup 3, also outside the caster's party (ADR 1362), so an area aura capped
+  `ally10` and `ally11` stand in raid subgroup 3, also outside the caster's party (ADR 1369), so an area aura capped
   at ten targets (`MaxAffectedTargets` 10) can be offered twelve recipients.
   Up to seven allies and the caster keep scenario schema 1 (cap 8 players, `run.py` `MAX_PLAYERS`); eight to eleven
   allies switch the scenario to schema 2 (cap 25, `CoAGameplayTest.cpp` `MaximumPlayers`) and the contract says so

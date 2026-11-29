@@ -226,6 +226,14 @@ class ExpectedHitTest(unittest.TestCase):
         self.assertEqual(model.kind, 'weapon')
         self.assertEqual(model.hits_per_cast, 1)
 
+    def test_weapon_flat_effect_with_die_sides_convolves_its_roll_distribution(self):
+        model = expected_hit(argent_blade_readout(), ARGENT_BLADE_EFFECTS, caster(), walking_stick(), NO_MITIGATION,
+                             rolls={0: (568.0, 569.0, 570.0)}, percent_before_flat=True)
+        outcomes = [roll * 215 // 100 + flat for roll in range(80, 85) for flat in (568, 569, 570)]
+        mean, sigma = moments(outcomes)
+        self.assertAlmostEqual(model.mean, mean, places=9)
+        self.assertAlmostEqual(model.sigma, sigma, places=9)
+
     def test_class_tuning_and_armor_are_applied_after_the_hit_with_their_own_rounding(self):
         armor = expected_mitigation(PHYSICAL, ARMOR_528, 60)
         model = expected_hit(argent_blade_readout(), ARGENT_BLADE_EFFECTS, caster(), walking_stick(), armor,
@@ -2027,6 +2035,50 @@ class DamageFromCasterAndLevelPointsTest(unittest.TestCase):
         with self.assertRaises(Unmodelled):
             script_hit_model(self.witch_doctor, self.VOLLEY_TALENT, self.VOLLEY, reference_caster(self.witch_doctor),
                              REFERENCE_TARGET, [], weapon_only=True, level_points=True)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class PlainWeaponAndDawnBladeHitTests(unittest.TestCase):
+    DAWN_BLADE = 574343
+    SABER_SLASH_FIRE = 680230
+
+    def witch_hunter(self, **extra) -> dict:
+        base = load_class_file(WITCH_HUNTER_CLASS_ID)
+        weapon_sets = {**base.get('spell_weapon_sets', {}), str(self.DAWN_BLADE): 'Inquisition',
+                       str(self.SABER_SLASH_FIRE): 'Inquisition'}
+        school_hits = [spell for spell in base.get('weapon_school_hits', []) if spell != self.DAWN_BLADE]
+        plain_hits = [spell for spell in base.get('plain_weapon_hits', []) if spell != self.SABER_SLASH_FIRE]
+        return {**base, 'spell_weapon_sets': weapon_sets, 'weapon_school_hits': school_hits,
+                'plain_weapon_hits': plain_hits, **extra}
+
+    def test_dawn_blade_in_weapon_school_hits_adds_normalized_weapon_damage_to_holyfire_part(self):
+        plain = reference_hit_model(self.witch_hunter(), self.DAWN_BLADE)
+        combined = reference_hit_model(self.witch_hunter(weapon_school_hits=[self.DAWN_BLADE]), self.DAWN_BLADE)
+        self.assertEqual(combined.kind, 'school')
+        self.assertIn('Weapon Damage', combined.displayed)
+        self.assertIn('${$m1+0+$spfi*0.15+$AP*0.15}', combined.displayed)
+        armed = armed_for(self.witch_hunter(), records_of(self.witch_hunter()), self.DAWN_BLADE)
+        weapon = weapon_profile(armed)
+        caster_stats = reference_caster(armed)
+        weapon_mean = (weapon.min_damage + weapon.max_damage) / 2 + caster_stats.ap / 14.0 * weapon.normalized_speed
+        self.assertAlmostEqual(combined.tooltip_mean - plain.tooltip_mean, weapon_mean, delta=0.05)
+
+    def test_saber_slash_fire_stays_unmodelled_until_opted_into_plain_weapon_hits(self):
+        with self.assertRaises(Unmodelled):
+            reference_hit_model(self.witch_hunter(), self.SABER_SLASH_FIRE)
+        model = reference_hit_model(self.witch_hunter(plain_weapon_hits=[self.SABER_SLASH_FIRE]), self.SABER_SLASH_FIRE)
+        self.assertEqual(model.kind, 'weapon')
+        self.assertEqual(model.displayed, ('Weapon Damage',))
+        armed = armed_for(self.witch_hunter(), records_of(self.witch_hunter()), self.SABER_SLASH_FIRE)
+        weapon = weapon_profile(armed)
+        caster_stats = reference_caster(armed)
+        expected = (weapon.min_damage + weapon.max_damage) / 2 + caster_stats.ap / 14.0 * weapon.normalized_speed
+        self.assertAlmostEqual(model.tooltip_mean, expected, delta=0.05)
+
+    def test_plain_weapon_hits_refuses_tokened_weapon_or_school_spells(self):
+        for bad in (680515, 501342):
+            with self.subTest(spell=bad), self.assertRaises(Unmodelled):
+                reference_hit_model(self.witch_hunter(plain_weapon_hits=[bad]), bad)
 
 
 if __name__ == '__main__':

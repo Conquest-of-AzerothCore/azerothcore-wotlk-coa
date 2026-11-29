@@ -447,7 +447,7 @@ METRIC_EVIDENCE = {
                      'pet_melee_crits', 'pet_melee_plain_count', 'pet_melee_hits',
                      'pet_melee_blocked', 'health', 'owned_creature_avoided_count', 'owned_creature_attack_count',
                      'owned_creature_health', 'server_packets', 'server_packet_u32', 'server_packet_float',
-                     'owned_creature_spell_cast_count', 'summon_pending'),
+                     'owned_creature_spell_cast_count', 'owned_creature_summon_count', 'summon_pending'),
                     EVENT),
     **dict.fromkeys(('spell_modifier', 'spell_power_cost', 'spell_effect_value', 'spell_max_stacks',
                      'spell_cast_time_ms', 'spell_duration_ms', 'spell_effect_radius', 'spell_max_range',
@@ -483,7 +483,10 @@ METRIC_EVIDENCE = {
                      'carried_aura_count', 'unit_scale', 'melee_crit_taken_chance', 'display_of_creature',
                      'loot_count'), STATE),
     'enemy_player_aura_duration_ms': READBACK,
-    **dict.fromkeys(('healing_power', 'swim_speed_rate', 'skill_bonus', 'mana_regen_interrupted'), STATE),
+    'map_id': READBACK,
+    **dict.fromkeys(('healing_power', 'swim_speed_rate', 'skill_bonus', 'mana_regen_interrupted',
+                     'position_y', 'position_z', 'viewpoint_entry', 'stealth_detection', 'reputation_gain',
+                     'pet_entry', 'pet_health', 'reaction_to'), STATE),
     'combat_rating_bonus': STATE,
 }
 CRIT_WORDS = r'critical strike chance|chance to critically'
@@ -514,7 +517,7 @@ STATE_PROMISES = {
     'nearest_creature_distance': r'return\w*|teleport\w*',
     'track_creature_type': r'location|track\w*',
     'owned_creature_stat': r'stamina|strength|agility|intellect|spirit',
-    'display_id': r'transform\w*',
+    'display_id': r'transform\w*|take on the form',
     'owned_creature_display': r'transform\w*',
     'threat_per_damage': r'threat',
     'threat_multiplier': r'threat',
@@ -543,9 +546,17 @@ STATE_PROMISES = {
     'rooted': r'root\w*|unable to move',
     'unit_scale': r'size|scale',
     'melee_crit_taken_chance': rf'{CRIT_WORDS}|critically strike',
-    'display_of_creature': r'transform\w*',
+    'display_of_creature': r'transform\w*|take on the form',
     'carried_aura_count': r'empower\w*|steal(?:s|ing)?|stolen',
     'loot_count': r'pocket\w*|loot\w*',
+    'position_y': r'teleport\w*',
+    'position_z': r'teleport\w*',
+    'viewpoint_entry': r'vision|sight|eye',
+    'stealth_detection': r'stealth detection|detect\w*.*stealth|stealth\w*',
+    'reputation_gain': r'reputation',
+    'pet_entry': r'hound|pet|summon\w*|dismiss\w*|bring\w* back',
+    'pet_health': r'dead|resurrect\w*|reviv\w*|bring\w* back|health',
+    'reaction_to': r'neutral|hostile|friendly|aggressive|reaction',
 }
 EVENT_PROMISES = {'spell_go_count': r'unleash\w*|cast\w*'}
 CONTRAST_CHECKS = frozenset({PASSIVE_DELTA, BEHAVIOUR_METRIC_DELTA, BEHAVIOUR_PARTY_STAT_RATIO})

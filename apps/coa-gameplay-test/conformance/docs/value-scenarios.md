@@ -15,7 +15,7 @@ stats, since the value depends on them. The scenario learns the rank, then measu
 | `spell_duration` | `spell_duration_ms` of spell `<id>` of a `$<id>d` token, `model` `{'effect_spell': id}`, label `<rank> spell_duration <id> #<ordinal>` | the token: `Duration` of that spell, capped by `MaxDuration` |
 | `power_cost` | `spell_power_cost` (`SpellInfo::CalcPowerCost`, before any cast; not power actually spent in a cast) | `ManaCost` (or, under `"base_mana_power_cost": true`, ADR 1318, `ManaCost + floor(base_mana.value * ManaCostPercentage / 100)` for `PowerType == 0` and `ManaCost + floor(base_health.value * ManaCostPercentage / 100)` for `PowerType == 4294967294` `POWER_HEALTH` when `base_health` is set, where `base_mana`/`base_health` is the server's create mana/health from `player_class_stats` — proving that `ManaCostPercentage` is applied in `CalcPowerCost`, not that the base mana/health table value itself is right) divided by the client display divisor of the power type (1, 10 rage and runic power, 1000 happiness) |
 | `cooldown_ms` | `cooldown_ms` right after the cast | `max(RecoveryTime, CategoryRecoveryTime)`, as the client tooltip |
-| `aura_amount` | `aura_amount` of the effect after the cast | the same tooltip token as `effect_value`, for an effect that applies an aura; for `SPELL_AURA_PERIODIC_DAMAGE` (3) or `SPELL_AURA_PERIODIC_LEECH` (53), times the damage modifiers of the known auras of its school measured on the character, which `SpellDamageBonusDone` applies to the amount at apply (ADR 1373) |
+| `aura_amount` | `aura_amount` of the effect after the cast | the same tooltip token as `effect_value`, for an effect that applies an aura; for `SPELL_AURA_PERIODIC_DAMAGE` (3) or `SPELL_AURA_PERIODIC_LEECH` (53), times the damage modifiers of the known auras of its school measured on the character, which `SpellDamageBonusDone` applies to the amount at apply (ADR 1380) |
 | `aura_duration_ms` | `aura_duration_ms` after the cast | the `$d` token of the rank, for an instant spell that applies an aura |
 | `known_aura` | `aura` before any learn | the class file; the aura's own tooltip gives its modifier |
 
@@ -29,7 +29,7 @@ simulated clock; the harness runs one step per world update); otherwise the effe
 `measured`. Templar: 51 rolled tokens, 2 to 1716 reads (Vindication 501589 102, Reckoning 572741 366).
 
 When a rolled token, or a fixed one (`DieSides` 0 or 1, the single read of an `effect_value`; Ranger Viper's Bite
-803106 in 803104's tooltip, ADR 1333), carries a power term (`$AP`, `$RAP`, `$SP`, `$sp<school>`) and the effect
+803106 in 803104's tooltip, ADR 1341), carries a power term (`$AP`, `$RAP`, `$SP`, `$sp<school>`) and the effect
 owner has a `spell_bonus_data` row with terms (its own row, or for a rank without one the row of the first rank of its
 `SpellRank.dbc` chain, as `SpellMgr::GetSpellBonusData` resolves it; ADR 0688), the reads are modelled before the
 judgement (ADR 0679): a direct damage effect
@@ -47,7 +47,7 @@ spell's points.
 
 `generate` writes a value scenario for every rank of a spell's progression chain. When the class file sets
 `"skip_ranks_above_level": true`, the ranks whose progression `required_level` exceeds the class file's `level` are
-skipped (`classes.ranks_above_level`, ADR 1328): a level-60 player never learns them (rulings G-32, G-33), and the
+skipped (`classes.ranks_above_level`, ADR 1336): a level-60 player never learns them (rulings G-32, G-33), and the
 engine downranks an aura cast at a level-60 target (`SpellInfo::GetAuraRankForLevel`). The first rank always stays.
 
 The cast, when a cooldown or an aura is measured, targets the fixture creature `dummy` (entry 36) when an active
@@ -76,11 +76,11 @@ The remaining aura duration is read in the cast step's own tick: measured 12 to 
 A rank with `SPELL_ATTR0_COOLDOWN_ON_EVENT` (0x02000000) that applies an aura to the caster holds a placeholder
 cooldown while that aura is up; the engine starts the real cooldown when the aura is removed (`Aura::_UnapplyForTarget`
 calls `Player::SendCooldownEvent`). Its `cooldown_ms` is read last, after a `cancel_aura` of the rank on the caster
-(Ranger Elude 801345; ADR 1330). The category flag `SPELL_CATEGORY_FLAG_COOLDOWN_STARTS_ON_EVENT` is not read.
+(Ranger Elude 801345; ADR 1338). The category flag `SPELL_CATEGORY_FLAG_COOLDOWN_STARTS_ON_EVENT` is not read.
 A hostile missile (`Speed` > 0) cast from a ranged distance is waited for before the aura reads (`missile travel`,
 ADR 0680). At the 3 yd melee distance it is waited for only when the class file sets
 `"missile_wait_at_melee_distance": true`: the engine still delays the hit by `floor(max(dist, 5) / Speed x 1000)` ms
-(`Spell.cpp` `AddUnitTarget`), so Ranger Crippling Shot 804725 (Speed 55) waits 591 ms (ADR 1329).
+(`Spell.cpp` `AddUnitTarget`), so Ranger Crippling Shot 804725 (Speed 55) waits 591 ms (ADR 1337).
 A rank whose record names a `TargetAuraState` gets a health fixture on its hostile target before the cast
 (`required_target_health_steps`, `values.py`): `AURA_STATE_HEALTHLESS_35_PERCENT` (13) sets the target to 30% of its
 max health, strictly below the 35% gate and above any lower-threshold check that might also apply, then waits 1000

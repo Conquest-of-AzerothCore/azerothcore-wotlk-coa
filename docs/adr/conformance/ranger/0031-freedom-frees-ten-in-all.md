@@ -8,7 +8,7 @@
 Freedom `520628` (server Spell.dbc): "Free up to $i nearby allies within $a1 yds of you for $d" ($i = 10, 15 yd,
 8 sec). Effects 0-2 are `SPELL_EFFECT_APPLY_AREA_AURA_RAID` (65) on TARGET_UNIT_CASTER, MaxAffectedTargets 10.
 
-Measured before the change (tool lane tool15, Ranger tool ADR 1362, two runs): the caster and 11 grouped allies
+Measured before the change (tool lane tool15, Ranger tool ADR 1369, two runs): the caster and 11 grouped allies
 standing together all held 520628 after one cast, 12 of 12.
 
 Cause (stock engine). `UnitAura::FillTargetMap`, case `SPELL_EFFECT_APPLY_AREA_AURA_RAID`, keeps the aura owner and

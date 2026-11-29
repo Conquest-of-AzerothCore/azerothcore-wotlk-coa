@@ -399,6 +399,25 @@ void RefreshFatigueTracking(Player* player, std::vector<ActiveChallengeRow> cons
 void TrackSpellbind(Player* player, uint32 challengeID);
 void UntrackSpellbind(Player* player);
 void RefreshSpellbindTracking(Player* player);
+void CursesUpdate(Player* player, uint32 diff);
+void CursesOnLogin(Player* player);
+void CursesOnPacketSent(WorldSession* session, WorldPacket const& packet);
+void CursesOnPacketReceived(WorldSession* session, WorldPacket const& packet);
+void CursesLoadSpellInfo(SpellInfo* spellInfo);
+bool CursesPlayerAbsent(Player const* player);
+void CursesModifyDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo);
+void CursesModifyPeriodicTick(Unit* target, Unit* attacker, uint32& damage, SpellInfo const* spellInfo);
+void CursesOnDamageDealt(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType type);
+void CursesOnDamageApplied(Unit* attacker, Unit* victim, uint32 damage);
+void CursesOnPoolConversion(Unit const* attacker, Unit const* victim, uint32 shown, uint32 pool);
+void CursesOnSpellCast(Unit* caster, SpellInfo const* spellInfo);
+bool HandleCoACursedForceCommand(ChatHandler* handler, Acore::ChatCommands::PlayerIdentifier target, uint32 spell);
+bool HandleCoACursedPresenceCommand(ChatHandler* handler, Acore::ChatCommands::PlayerIdentifier target,
+    std::string mode);
+bool HandleCoACursedReplyCommand(ChatHandler* handler, Acore::ChatCommands::PlayerIdentifier target,
+    std::string which);
+bool HandleCoACursedExpectCommand(ChatHandler* handler, Acore::ChatCommands::PlayerIdentifier target,
+    std::string lane, std::string phase, Optional<std::string> detail);
 void TrackInvertedBreath(Player* player, uint32 challengeID);
 void UntrackInvertedBreath(Player* player);
 void RefreshInvertedBreathTracking(Player* player);

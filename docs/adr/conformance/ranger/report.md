@@ -43,7 +43,7 @@ Source key (paths are relative to P unless they start with `docs/` or `src/`):
 - Branch base `c090eb19f7` (merge base with `origin/main`, checked) [PAIR]. Changes against it: 13 pending SQL files, 12
   C++ files under `src/` (11 under `src/server/coa/`, one engine file `SpellMgr.cpp`), 96 files under
   `apps/coa-gameplay-test/conformance`, 53 under `apps/coa-gameplay-test/scenarios`, 38 under `docs/adr/conformance`,
-  plus shared ADRs 1327 to 1376 (none of them exists at the base), `tools/check_source.py`, `tools/test_source.py` and
+  plus shared ADRs 1327 and 1336 to 1383 (none of them exists at the base), `tools/check_source.py`, `tools/test_source.py` and
   four `docs/coa` files (`git diff --name-only c090eb19f7..bd589ce4f7`; the same counts at `b749006909`, whose three
   commits change only `classes/ranger.json` and `ranger_clauses.json`). The finalization commit `80b5fcac2b` adds
   `snapshots/ranger.json`, the `snapshots.py` and conformance `README.md` lines, `.gitattributes` and
@@ -90,7 +90,7 @@ does not hold.
   five, except `800077 effect_value #4`.
 - Claim 262 value: `800077 effect_value #4` (`${$801472o1+$RAP*0.045*4}`) is unreadable. `bec881f94a` adds the
   class-file entry `800077 bleed_total_plus_1000_rap` (QA Test +1000 RaP 300114, expected 308, band 300 to 316) and
-  closes the label by a value link to `bleed_total`, that entry and `spell_duration 801472 #0` (ADR 1375 safeguards,
+  closes the label by a value link to `bleed_total`, that entry and `spell_duration 801472 #0` (ADR 1382 safeguards,
   M-r49 section 1.2). Regeneration against B2: one new file, one manifest-only rule string, nothing else. The 12
   generated 800077 files ran twice on B2, stamps `20261129-214419` and `-214609`: 12 with a result and 0 refused in
   each; `effect_value #4` closed in both, `bleed_total_plus_1000_rap` 308 and 304, `bleed_total` 168 and 164, every
@@ -510,8 +510,9 @@ rank 1 [DEC 2026-11-27; M-r45 section 11].
 
 ### 5.1 Shared conformance ADRs added during the Ranger pass
 
-ADR files `docs/adr/1328` to `1376` (1343 has no file), all with status "proposed (provisional number, renumbered at
-merge)". ADR 1327 reached the branch from PR #14008 and is already on `origin/main`; it is not part of the Ranger
+ADR files `docs/adr/1336` to `1383` (renumbered at the merge of `origin/main` fd0fe7e57a, which uses 1328 to 1335;
+the branch numbers 1328 to 1342 and 1344 to 1376 map in order onto 1336 to 1383), all with status "proposed
+(provisional number, renumbered at merge)". ADR 1327 reached the branch from PR #14008 and is already on `origin/main`; it is not part of the Ranger
 diff [M-r43-1]. Every extension was checked against the finished classes with generated scenarios byte-identical
 (`diff -rq`), or with only the stdout logs differing [DEC tool passes; M-r39 section 7]. Approval is the owner's
 delegation O-12 (a shared conformance tool change with no in-game effect and green finished-class guards is approved by
@@ -520,27 +521,27 @@ the mentor) unless noted.
 | ADRs | Subject | Approval record |
 |---|---|---|
 | 1327 | `extra_spells` audit before the ledger | already on `origin/main` as #14008 (`f2b8382283`), merged 2026-11-27; not part of the Ranger diff [M-r43-1] |
-| 1328-1333 | ranks above the class level skipped; missile wait at melee distance; cooldown on event read after aura removal; cost gate on a rooted dummy; act-anchored expiry for triggered instant auras; bonus data on fixed effect values | M-r3-1 to M-r3-6 (`flow/tool/mentor-decision.md`); M-r3-5 conditional, met by `d35fa4c97f` |
-| 1334-1339 | `cast_applies_aura` dummy entry; `prove` judges promise rows with their source; per-level `group_stack_cap`; `cast_state` kept form; `hit_period` dummy distance; `summon_lifetime` spawn at cast | M-r6-1 to M-r6-7 (`flow/tool3/mentor-decision.md`); the 1339 condition met by M-r8-1 |
-| 1340, 1341 | `owned_spawn_pickup`, `counter_transform` kinds | M-r8-3, M-r8-4 (`flow/tool4/mentor-decision.md`); minors closed by M-r9-1, M-r9-2 |
-| 1342, 1344, 1345 | `crit_rate` arm refresh; `summon_lifetime` setup; `hit_period` first tick at apply | M-r9-3, M-r9-5, M-r9-6 (`flow/tool5/mentor-decision.md`) |
-| 1346 | required-aura step keeps the entry's stacks (updated by tool8) | M-r43-2 (`endgame/mentor-decision-43.md`) |
-| 1347-1349 | pickup bracket from placement; `counter_transform` target-health precondition; cost-gate cooldown on event aura removal | M-r43-2 (`endgame/mentor-decision-43.md`) |
-| 1350 | heavy source commands get a 240 s timeout and a job limit | owner answer Q-r3-1 `per_command_240`; the mentor confirmed it sound (M-r14-5), not an O-12 approval |
-| 1351-1354 | entry-level weapon set; P5 labels for `crit_rate` and `stat_gain`; `mount_block` stated refusal code; `ally_offsets` past 100 yd | M-r14-1 to M-r14-4 (`flow/tool11/mentor-decision.md`) |
-| 1355-1359 | `crit_rate` target-state precondition; weapon flat per-level term and percent-first order; pooled pilot and treatment reads; `flat_chance_rate` attempt aura amounts; `mean_ratio` judge across two entries | M-r21-1, M-r21-4 to M-r21-7 (`flow/tool13/mentor-decision.md`); counts only after the source stage passes on the merged head (met, see 2.1) |
-| 1360-1365 | anchored-expiry after-point; ten percent judging of a two-second act-anchored end; eleven allies across three raid subgroups; `loot_count` evidence; out-of-combat control for flat-chance; creature melee count trials | M-r39 section 7, approved under O-12 |
-| 1366-1368, 1370 | kill-triggered ICD gate; `debuff_resist_rate`; item cooldown gate on the caster's own item; `bounce_amounts` jump-multiplier talent | M-r32 (`flow/tool16/mentor-decision.md`) |
-| 1369 | server packet float read as an event | M-r30 (`flow/fix/mentor-decision-22.md`) |
-| 1371-1373 | attacker miss share; after-trigger cast moves the caster and allows a named refusal; periodic damage judged with the known aura modifiers | M-r35 (`flow/tool17/mentor-decision.md`) |
-| 1374, 1375 | metric-delta reading timed from a setup cast; unreadable value token follows its measuring label | M-r36 (`flow/tool18/mentor-decision.md`); 1375 needs its safeguard doc commit |
-| 1376 | metric-delta sets an aura stack count after a setup cast | M-r37 (`flow/tool19/mentor-decision.md`) |
+| 1336-1341 | ranks above the class level skipped; missile wait at melee distance; cooldown on event read after aura removal; cost gate on a rooted dummy; act-anchored expiry for triggered instant auras; bonus data on fixed effect values | M-r3-1 to M-r3-6 (`flow/tool/mentor-decision.md`); M-r3-5 conditional, met by `d35fa4c97f` |
+| 1342-1347 | `cast_applies_aura` dummy entry; `prove` judges promise rows with their source; per-level `group_stack_cap`; `cast_state` kept form; `hit_period` dummy distance; `summon_lifetime` spawn at cast | M-r6-1 to M-r6-7 (`flow/tool3/mentor-decision.md`); the 1347 condition met by M-r8-1 |
+| 1348, 1349 | `owned_spawn_pickup`, `counter_transform` kinds | M-r8-3, M-r8-4 (`flow/tool4/mentor-decision.md`); minors closed by M-r9-1, M-r9-2 |
+| 1350, 1351, 1352 | `crit_rate` arm refresh; `summon_lifetime` setup; `hit_period` first tick at apply | M-r9-3, M-r9-5, M-r9-6 (`flow/tool5/mentor-decision.md`) |
+| 1353 | required-aura step keeps the entry's stacks (updated by tool8) | M-r43-2 (`endgame/mentor-decision-43.md`) |
+| 1354-1356 | pickup bracket from placement; `counter_transform` target-health precondition; cost-gate cooldown on event aura removal | M-r43-2 (`endgame/mentor-decision-43.md`) |
+| 1357 | heavy source commands get a 240 s timeout and a job limit | owner answer Q-r3-1 `per_command_240`; the mentor confirmed it sound (M-r14-5), not an O-12 approval |
+| 1358-1361 | entry-level weapon set; P5 labels for `crit_rate` and `stat_gain`; `mount_block` stated refusal code; `ally_offsets` past 100 yd | M-r14-1 to M-r14-4 (`flow/tool11/mentor-decision.md`) |
+| 1362-1366 | `crit_rate` target-state precondition; weapon flat per-level term and percent-first order; pooled pilot and treatment reads; `flat_chance_rate` attempt aura amounts; `mean_ratio` judge across two entries | M-r21-1, M-r21-4 to M-r21-7 (`flow/tool13/mentor-decision.md`); counts only after the source stage passes on the merged head (met, see 2.1) |
+| 1367-1372 | anchored-expiry after-point; ten percent judging of a two-second act-anchored end; eleven allies across three raid subgroups; `loot_count` evidence; out-of-combat control for flat-chance; creature melee count trials | M-r39 section 7, approved under O-12 |
+| 1373-1375, 1377 | kill-triggered ICD gate; `debuff_resist_rate`; item cooldown gate on the caster's own item; `bounce_amounts` jump-multiplier talent | M-r32 (`flow/tool16/mentor-decision.md`) |
+| 1376 | server packet float read as an event | M-r30 (`flow/fix/mentor-decision-22.md`) |
+| 1378-1380 | attacker miss share; after-trigger cast moves the caster and allows a named refusal; periodic damage judged with the known aura modifiers | M-r35 (`flow/tool17/mentor-decision.md`) |
+| 1381, 1382 | metric-delta reading timed from a setup cast; unreadable value token follows its measuring label | M-r36 (`flow/tool18/mentor-decision.md`); 1382 needs its safeguard doc commit |
+| 1383 | metric-delta sets an aura stack count after a setup cast | M-r37 (`flow/tool19/mentor-decision.md`) |
 
-Every row now has an approval record; M-r43-2 closed the gap for 1346 to 1349.
+Every row now has an approval record; M-r43-2 closed the gap for 1353 to 1356.
 
 Other shared files changed and their approval:
 
-- `tools/check_source.py`, `tools/test_source.py` (ADR 1350): owner Q-r3-1.
+- `tools/check_source.py`, `tools/test_source.py` (ADR 1357): owner Q-r3-1.
 - Harness C++ in `src/server/coa/CoAGameplayTest.cpp` (21 lines): read-only additions, commit `444b4c938f` plus the
   periodic-damage recording flag: tick resist and absorb reads, `weapon_damage_max`, a `periodic` filter defaulting to
   false [DEC 2026-11-27; M-r38 section 2; note `flow/fix/impl2/g39-note.md`]. Standing owner delegation O-35 covers
@@ -553,7 +554,7 @@ tool13]. Last source stage before finalization: 20261129-153039, 75 passed, `--b
 
 ### 5.2 Gaps still open
 
-Closed since the draft: the tool17 to tool19 lanes (ADRs 1371 to 1376), s7b (claims 58, 98, 132, 160), the claim 414,
+Closed since the draft: the tool17 to tool19 lanes (ADRs 1378 to 1383), s7b (claims 58, 98, 132, 160), the claim 414,
 141, 23, 142, 165, 178 and 408 lanes [DEC 10:41 to 14:12] and claim 21 (s10, section 2.1). Still open:
 
 - Harness C++ `duration_forced` recording flag and owned-creature aura stack reads (G-39): the mentor approved it as a
@@ -564,7 +565,7 @@ Closed since the draft: the tool17 to tool19 lanes (ADRs 1371 to 1376), s7b (cla
 - Tool observation: Flank rank 1 with a fist displayed 76, uncapped, where ADR 0682 caps the rank at the spell's own
   MaxLevel; if a conclusive client render confirms it, a note on `tooltip.py` and a superseding ADR follow [MD-18].
 - The source stage under load: `test_kinds`, `test_coverage` and the snapshot checks time out when other gameplay
-  runs, so the pre-PR source stage runs alone with `TMPDIR` on disk (ADR 1350) [DEC 2026-11-27].
+  runs, so the pre-PR source stage runs alone with `TMPDIR` on disk (ADR 1357) [DEC 2026-11-27].
 - Re-audit of finished classes' verdict archives with the new compare path (T6) is impossible: no finished-class archive
   exists here (section 9.2) [DEC tool2 merge].
 - Claim 4's `owned_creature_count` read can read 0 when the caster picks the flower up before the 500 ms read (about
@@ -639,7 +640,7 @@ Shared tools and harness:
   ADR 0034]; it also forces 60 s and hid the Skydiver DurationIndex 0 [DEC inv10].
 - Two agents shared the scratchpad file `ranger.json.orig` at 19:41 on 2026-11-27, so lot diffs were checked at merge
   [DEC tool4].
-- ADR 1373 changes the judged `aura_amount` of unlabelled Cultist `800432 aura_amount e0 #0` (known modifier 887013,
+- ADR 1380 changes the judged `aura_amount` of unlabelled Cultist `800432 aura_amount e0 #0` (known modifier 887013,
   +12%); it is not a ledger label, so no count moves [`flow/tool17/mentor-decision.md` section 1].
 - `README.md:826-827` states a harness limit as a fact about periodic damage while the server sends the tick resist; the
   Sword + Sword and Mixed residuals may be a weapon-damage defect lead outside the lane [MD-2].
