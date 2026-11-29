@@ -19908,6 +19908,386 @@
       "critical": false,
       "trials": 20,
       "expected_source": "807668 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 (SPELLMOD_DOT), EffectBasePoints[0] 24 + 1 = +25% ($s1 = 25), EffectSpellClassMask word 1 = 4096 = SpellFamilyFlags[1] of Ravage 803864 (Spell.dbc 4e4ed9ba). The non-critical ticks of Ravage (EffectAmplitude 3000, 12000 ms) read at the dummy without 807668 (control) and with it learned: expected mean tick ratio 1.25 (stated +25%, band 2 points). Each trial waits 6500 ms after the cast and Ravage is recast for every trial."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (Quills damage applies the bleed)",
+      "kind": "metric_delta",
+      "variant": "bleed_quills",
+      "label_suffix": "bleed_quills",
+      "quote": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed",
+      "trigger_spell": 561186,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 801472,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same mechanism as bleed_wild_strike. Quills 561186 (level 60 rank, SpellFamilyFlags[1] 4, TARGET_SRC_CASTER area 8 yd, Speed 40, CasterAuraSpell Advantage 804329 set before the cast) is cast with the dummy 3 yd away in both phases; the caster's 801472 on the dummy reads 0 before 800077 is learned (control) and 1 after, 1500 ms after the cast."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (the bleed stacks at most 4 times)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $801472u times.",
+      "trigger_spell": 803864,
+      "setup_casts": [
+        561186,
+        561186,
+        561186,
+        561186,
+        561186
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801472,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$801472u = 4 (801472 StackAmount 4, Spell.dbc 4e4ed9ba). Five Quills 561186 setup casts 1600 ms apart (GCD StartRecoveryTime 1000, Advantage 804329 set before each, the dummy 3 yd away inside the 8 yd area), each landing one bleed application, then Ravage 803864 (SpellFamilyFlags[1] 4096, outside the proc mask: no bleed) as the trigger cast that closes the phase. The stacks of the caster's 801472 on the dummy read 0 before 800077 is learned (control) and 4 after it, against 5 for an uncapped bleed and 1 for one that does not stack. Quills feeds the stacks because the effective spell_proc row of 800077 lets only Quills proc (fix note tool18/fix-note-barbed-quills-proc-row.md); Ravage is the trigger because every Quills cast spends its Advantage gate and the metric_delta trigger after setup casts gets no new gate aura. Pattern of the Poison Quiver 800260 stack_cap entry."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (Quills spreads the bleed to the 5 nearest of 6 enemies within 10 yd)",
+      "kind": "metric_delta",
+      "variant": "spread_cap",
+      "label_suffix": "spread_cap",
+      "quote": "Damage dealt by Quills now spreads your periodic effects to $560965i enemies within $560965a yds",
+      "trigger_spell": 561186,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 801472,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 14.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 13.6292,
+            "dy": 3.25,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 14.0622,
+            "dy": -3.5,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 11.75,
+            "dy": 6.4952,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 12.0,
+            "dy": -6.9282,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 11.0782,
+            "dy": 8.4572,
+            "before_expected": 0,
+            "expected": 0
+          },
+          {
+            "dx": 22.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "observe_source": "aura_ascension_ranger_barbed_quills (AscensionRangerTalents.cpp): on a Quills hit (SpellFamilyFlags[1] 4) the caster first casts the bleed 801472 on the struck enemy, then copies each of its own negative family-27 periodic auras with a duration on that enemy (the bleed included; 560965 Effect[2] lists 801472) to the living, attackable, in-line-of-sight units within Barbed Quills 560965 Effect[0] EffectRadiusIndex 13 = 10 yd of it ($560965a, AnyUnitInObjectRangeCheck, which adds both combat reaches), nearest first, at most 560965 MaxAffectedTargets 5 ($560965i). The struck dummy stands 8 yd from the caster, inside Quills' area edge (8 yd radius + the dummy's 1.275 yd reach + the player's 2.66 yd leeway = 11.935 yd); seven placed dummies stand 13.43 to 22 yd from the caster, outside that edge, so only the primary is struck. Six of them stand 6.0, 6.5, 7.0, 7.5, 8.0 and 9.0 yd from the primary (centre to centre, within 10 yd and inside the cell search square), the seventh 14 yd away (beyond 10 yd plus both reaches, 12.55 yd). Before 800077 is learned no unit carries the bleed; after it the primary carries it and so do exactly the five nearest placed dummies, not the sixth (the cap) nor the seventh (the radius)."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (Quills spreads the bleed within 10 yd plus both reaches, not to 13.5 yd)",
+      "kind": "metric_delta",
+      "variant": "spread_radius",
+      "label_suffix": "spread_radius",
+      "quote": "Damage dealt by Quills now spreads your periodic effects to $560965i enemies within $560965a yds",
+      "trigger_spell": 561186,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 801472,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 17.5,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 15.2774,
+            "dy": 6.1065,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 20.6858,
+            "dy": -4.6173,
+            "before_expected": 0,
+            "expected": 0
+          },
+          {
+            "dx": 10.3443,
+            "dy": 13.2949,
+            "before_expected": 0,
+            "expected": 0
+          },
+          {
+            "dx": 13.65,
+            "dy": -9.7861,
+            "before_expected": 0,
+            "expected": 1
+          }
+        ]
+      },
+      "observe_source": "Same mechanism and caster-side layout as spread_cap (primary 8 yd from the caster, every placed dummy at least 16.4 yd from the caster, outside Quills' 11.935 yd area edge). Fewer dummies than the 5-unit cap: two stand 9.5 yd from the primary (within 10 yd, centre to centre), one 11.3 yd from it (10% inside the effective edge 10 + 2 x 1.275 = 12.55 yd that AnyUnitInObjectRangeCheck uses through IsWithinDistInMap, and 16.8 yd from the caster, outside Quills' own 11.935 yd area) and two 13.5 yd from it (beyond the edge). After 800077 is learned the bleed is copied to the three within 11.3 yd and to neither at 13.5 yd; before it, to none. The 11.3 yd dummy brackets the radius within the area_dummies edge-form margin of ADR 1375 (b); mentor decision M-r36 section 1.3."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (a Quills hit extends Ravage from 12 to 14 sec)",
+      "kind": "metric_delta",
+      "variant": "extend_ravage",
+      "label_suffix": "extend_ravage",
+      "quote": "and extends their duration by $/1000;561161s1 sec.",
+      "trigger_spell": 561186,
+      "setup_casts": [
+        803864
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 803864,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 12000,
+      "expiry_wait_ms": 700,
+      "game_time": {
+        "after": [
+          11800,
+          12300
+        ],
+        "expired": [
+          12500,
+          13000
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 803864,
+        "after": [
+          13450,
+          13950
+        ],
+        "expired": [
+          14150,
+          14650
+        ],
+        "source": "Ravage 803864 DurationIndex 29 = 12000 ms, plus $/1000;561161s1 = 561161 Effect[0] BasePoints 1999 + 1 = 2000 ms: 14000 ms from the Ravage cast; the after window excludes 12000 ms and 14000 ms, the expired window opens 150 ms after 14000 ms"
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "observe_source": "aura_ascension_ranger_barbed_quills (AscensionRangerTalents.cpp): on a Quills hit (SpellFamilyFlags[1] 4) every negative family-27 periodic aura of the caster with a duration on the struck enemy gets its remaining duration plus 561161 Effect[0] CalcValue = 1999 + 1 = 2000 ms ($/1000;561161s1 = 2 sec; 561161 Effect[0] 177 MODIFY_AURA_DURATION names Ravage 803851 in its MiscValues). Ravage 803864 (level 60 rank of 803851, Effect[0] aura 3 PERIODIC_DAMAGE, DurationIndex 29 = 12000 ms, melee) is the pre-existing periodic. With 800077 learned at the start, the treatment phase casts Ravage at the dummy 3 yd away, Quills 561186 1600 ms later (Advantage 804329 set before), and reads the caster's 803864 on the dummy 12000 ms after the Quills cast: 1, and 0 again 700 ms later. game_time_anchor brackets both reads from the Ravage cast: present at 13450..13950 ms (past the 12000 ms base) and gone at 14150..14650 ms (the 14000 ms extended end), so the extension lies between 1450 and 2650 ms. The before phase casts nothing (0)."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (control: a Wild Strike hit leaves Ravage at 12 sec)",
+      "kind": "metric_delta",
+      "variant": "extend_ravage_control",
+      "label_suffix": "extend_ravage_control",
+      "quote": "and extends their duration by $/1000;561161s1 sec.",
+      "trigger_spell": 501732,
+      "setup_casts": [
+        803864
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 803864,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 10200,
+      "expiry_wait_ms": 700,
+      "game_time": {
+        "after": [
+          10000,
+          10500
+        ],
+        "expired": [
+          10700,
+          11200
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 803864,
+        "after": [
+          11550,
+          11950
+        ],
+        "expired": [
+          12150,
+          12650
+        ],
+        "source": "Ravage 803864 DurationIndex 29 = 12000 ms with no Quills hit: the after window closes 50 ms before 12000 ms, the expired window opens 150 ms after it and closes before 14000 ms"
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of extend_ravage: the same Ravage 803864 setup cast with 800077 known, then Wild Strike 501732 (SpellFamilyFlags[1] 256: the script applies the bleed 801472 but neither spreads nor extends, only a Quills hit with SpellFamilyFlags[1] 4 does) 1600 ms later. The caster's 803864 on the dummy reads 1 at 11550..11950 ms and 0 at 12150..12650 ms from the Ravage cast (game_time_anchor): Ravage keeps its 12000 ms duration, so the 2000 ms of extend_ravage come from the Quills hit, not from the talent alone. The before phase casts nothing (0)."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (Wild Strike damage applies the bleed)",
+      "kind": "metric_delta",
+      "variant": "bleed_wild_strike",
+      "label_suffix": "bleed_wild_strike",
+      "quote": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed",
+      "trigger_spell": 501732,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 801472,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800077 Effect[0] aura 42 PROC_TRIGGER_SPELL, spell_proc row (rev_1790862132324374664.sql: SpellFamilyMask1 131332 = 256 | 131072 | 4, ProcFlags 272, DisableEffectsMask 6) and aura_ascension_ranger_barbed_quills (AscensionRangerTalents.cpp): a damaging family-27 spell with SpellFamilyFlags[1] 256 (Wild Strike), 131072 (Flank) or 4 (Quills) makes the caster cast the bleed 801472 (Effect[0] aura 3 PERIODIC_DAMAGE, DurationIndex 105 = 9000 ms, StackAmount 4) on the struck enemy. Wild Strike 501732 (level 60 rank, SpellFamilyFlags[1] 256) is cast at the dummy 3 yd away in both phases; the caster's 801472 on the dummy reads 0 before 800077 is learned (control) and 1 after. Alert/alert in tool18 prove-01 and prove-02 (no bleed): confirmed defect, the effective spell_proc row of 800077 lets only Quills proc (flow/tool18/fix-note-barbed-quills-proc-row.md); merge with the fix and re-prove."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (Flank damage applies the bleed)",
+      "kind": "metric_delta",
+      "variant": "bleed_flank",
+      "label_suffix": "bleed_flank",
+      "quote": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed",
+      "trigger_spell": 582530,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801472,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same mechanism as bleed_wild_strike. Flank 582530 (level 60 rank, SpellFamilyFlags[1] 131072, Stances 536870912 = form 30) is cast at the dummy 3 yd away in both phases with Elude 801345 set on the caster as the form fixture (as the Flank 582530 advantage entry); the caster's 801472 on the dummy reads 0 before 800077 is learned (control) and 1 after. Alert/alert in tool18 prove-01 and prove-02 (no bleed): confirmed defect, the effective spell_proc row of 800077 lets only Quills proc (flow/tool18/fix-note-barbed-quills-proc-row.md); merge with the fix and re-prove."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (the Wild Strike bleed lasts 9 sec)",
+      "kind": "metric_delta",
+      "variant": "bleed_duration",
+      "label_suffix": "bleed_duration",
+      "quote": "causing them to bleed for $801472o1 Physical damage over $801472d,",
+      "trigger_spell": 501732,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 801472,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 8650,
+      "expiry_wait_ms": 750,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          8500,
+          8950
+        ],
+        "expired": [
+          9050,
+          9500
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "void_on_cast_failure": true,
+      "observe_source": "$801472d = SpellDuration.dbc index 105 = 9000 ms (801472 DurationIndex 105, Spell.dbc 4e4ed9ba). With 800077 learned at the start (gate_timing start, a real learn), the treatment phase casts Wild Strike 501732 at the dummy 3 yd away (SpellFamilyFlags[1] 256: no spread or extension, only Quills extends) and reads the caster's 801472 on the dummy 8650 ms after the cast: 1, and 0 again 750 ms later (9400 ms). Game-time windows: after [8500, 8950] ms, expired [9050, 9500] ms (both 9000 +- 450..500). The before phase casts nothing (0). Pattern of the Assassin 807626 knockout_duration entry. Alert/alert in tool18 prove-01 and prove-02 (no bleed): confirmed defect, the effective spell_proc row of 800077 lets only Quills proc (flow/tool18/fix-note-barbed-quills-proc-row.md); merge with the fix and re-prove."
     }
   ],
   "player_observations": [],
@@ -20206,5 +20586,22 @@
     "807023": "Polearm",
     "560341": "Polearm"
   },
-  "honour_min_range": true
+  "honour_min_range": true,
+  "value_links": [
+    {
+      "label": "800077 effect_value #2",
+      "checked_by": [
+        "800077 behaviour_metric_delta spread_cap"
+      ],
+      "arithmetic": "$560965i = 560965 MaxAffectedTargets 5 (server DBC set), the cap aura_ascension_ranger_barbed_quills resizes its target list to (AscensionRangerTalents.cpp, targets.resize(spread->MaxAffectedTargets)); the spread_cap entry measures it: the bleed 801472 copied to exactly the 5 nearest of 6 enemies within 10 yd of the struck one"
+    },
+    {
+      "label": "800077 effect_value #5",
+      "checked_by": [
+        "800077 behaviour_metric_delta spread_cap",
+        "800077 behaviour_metric_delta spread_radius"
+      ],
+      "arithmetic": "$560965a = 560965 Effect[0] EffectRadiusIndex 13 = SpellRadius 13, 10.0 yd (server DBC set), the radius the script searches around the struck enemy (spread->Effects[EFFECT_0].CalcRadius, AnyUnitInObjectRangeCheck adds both combat reaches); spread_cap and spread_radius measure it within the effective edge 10 + 2 x 1.275 = 12.55 yd: copies at 6.0 to 11.3 yd from the struck enemy (11.3 yd is 10% inside the edge), none at 13.5 or 14 yd (beyond it)"
+    }
+  ]
 }
