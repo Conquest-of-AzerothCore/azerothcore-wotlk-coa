@@ -365,8 +365,9 @@ ownership, burst consumption, direct-damage copying, SQL and in-memory model
 preparation. `apps/coa-spells/ranger_red_flower.py` supplies captured display/model
 records for later delivery. Appearance and full combat execution remain untested.
 
-Falconstrike's talent now prepares the fifth shot after four completed Quick Shots
-within the native fifteen-second counter window. Horns prepare it immediately for
+Falconstrike's talent now prepares Falconstrike after five completed Quick Shots
+within the native fifteen-second counter window (the fifth is still cast as Quick
+Shot). Horns prepare it immediately for
 the copied ready aura's sixty seconds. The current level selects the temporary
 Falconstrike rank and the native replacement packet updates learned Quick Shot
 buttons. A completed Falconstrike, expiry, death or talent loss restores Quick Shot;
