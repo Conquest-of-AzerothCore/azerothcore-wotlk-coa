@@ -202,11 +202,11 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the shade casts another bar",
+      "label": "CONTROL: the shade has more than 1 s of casting left, plus polling slack",
       "actor": "shade",
       "metric": "cast_remaining_ms",
       "spell": 2118556,
-      "min": 1000,
+      "min": 1250,
       "within_ms": 5000
     },
     {
@@ -218,7 +218,7 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the bar is interrupted",
+      "label": "DISCRIMINATING: the bar ends within 1 s of Counterspell",
       "actor": "shade",
       "metric": "cast_remaining_ms",
       "spell": 2118556,

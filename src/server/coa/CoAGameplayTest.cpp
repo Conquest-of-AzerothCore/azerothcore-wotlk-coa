@@ -5258,7 +5258,8 @@ private:
         if (metric == "nearby_creature_selectable")
         {
             Creature* creature = player->FindNearestCreature(step.get<uint32>("entry"), 60.0f, true);
-            Require(creature != nullptr, "Creature selectable metric needs a living nearby creature");
+            if (!creature)
+                return std::numeric_limits<double>::quiet_NaN();
             return creature->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE) ? 0 : 1;
         }
         if (metric == "nearby_creature_at_client")

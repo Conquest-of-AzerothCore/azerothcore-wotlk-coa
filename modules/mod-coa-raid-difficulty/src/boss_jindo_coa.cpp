@@ -484,7 +484,7 @@ namespace
         void EnterEvadeMode(EvadeReason why) override
         {
             bool const reset = ResetEncounter(me, why);
-            if (!CreatureAI::_EnterEvadeMode(why))
+            if (!CreatureAI::_EnterEvadeMode(why) && !reset)
                 return;
 
             DespawnShades();

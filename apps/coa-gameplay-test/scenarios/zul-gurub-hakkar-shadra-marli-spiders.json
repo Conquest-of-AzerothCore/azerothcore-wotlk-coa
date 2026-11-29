@@ -6,7 +6,8 @@
     "records Hakkar's spider wave, so it mirrors Arlokk's prowlers (an estimate the user approved on 2026-11-29):",
     "four Spawn of Mar'li (15041) from the platforms below as he takes the Aspect of Shadra (2118703), and four",
     "more every 45 s. In a fresh Normal instance every High Priest but Mar'li is set DONE; once Hakkar has lost",
-    "15 % of his health he drains Shadra, takes its Aspect and four spiders come and stay at the hero."
+    "15 % of his health he drains Shadra, takes its Aspect and four spiders come and stay at the hero.",
+    "The hero clears the altar trash first so a Soulflayer's Soul Tap cannot send the hero to the Blood Realm."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -62,6 +63,86 @@
       "label": "See the avatar Hakkar summons into the instance's own phase",
       "actor": "hero",
       "value": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The raid has cleared the Sons of Hakkar",
+      "actor": "hero",
+      "entry": 11357,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Soulflayers, whose Soul Tap sends the hero to the Blood Realm",
+      "actor": "hero",
+      "entry": 11359,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Hakkari Blood Priests",
+      "actor": "hero",
+      "entry": 11340,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Hakkari Priests",
+      "actor": "hero",
+      "entry": 11830,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Gurubashi Champions",
+      "actor": "hero",
+      "entry": 11356,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Gurubashi Berserkers",
+      "actor": "hero",
+      "entry": 11352,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "the Gurubashi Blood Drinker",
+      "actor": "hero",
+      "entry": 11353,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "attack_nearby",
+      "label": "and the Hakkari Shadowcaster around the altar",
+      "actor": "hero",
+      "entry": 11338,
+      "radius": 120,
+      "kill": true,
+      "all": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no living Soulflayers remain near the altar",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11359,
+      "equals": 0
     },
     {
       "action": "encounter_start",
@@ -158,13 +239,18 @@
       "within_ms": 15000
     },
     {
+      "action": "wait",
+      "label": "Sample the first wave before the 45 s repeat",
+      "ms": 30000
+    },
+    {
       "action": "assert",
       "label": "DISCRIMINATING: four Spawn of Mar'li come with the Aspect",
       "actor": "hero",
       "metric": "nearby_creature_count",
       "entry": 15041,
       "min": 4,
-      "within_ms": 30000
+      "max": 4
     },
     {
       "action": "wait",
@@ -173,11 +259,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: all four are still here",
+      "label": "CONTROL: exactly four spiders are still here 40 s after the Aspect",
       "actor": "hero",
       "metric": "nearby_creature_count",
       "entry": 15041,
-      "min": 4
+      "min": 4,
+      "max": 4
     },
     {
       "action": "assert",

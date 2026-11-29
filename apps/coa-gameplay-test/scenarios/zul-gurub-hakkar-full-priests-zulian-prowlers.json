@@ -264,11 +264,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: all four are still here",
+      "label": "CONTROL: exactly four prowlers are still here before the 45 s repeat",
       "actor": "hero",
       "metric": "nearby_creature_count",
       "entry": 15101,
-      "min": 4
+      "min": 4,
+      "max": 4
     },
     {
       "action": "assert",

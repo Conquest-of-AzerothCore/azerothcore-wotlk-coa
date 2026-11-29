@@ -454,6 +454,7 @@ namespace
             ThreatManager& threat = me->GetThreatMgr();
             if (unreachable && threat.GetThreatListSize() > 1 && threat.IsThreatenedBy(unreachable))
             {
+                _outOfReachFor = 0;
                 threat.ClearThreat(unreachable);
                 me->SetCannotReachTarget();
                 return;
