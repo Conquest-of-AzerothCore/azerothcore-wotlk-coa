@@ -83,6 +83,10 @@
       "label": "nothing lands while the client is absent"
     },
     {
+      "action": "console",
+      "command": "coa cursed expect Harnessa major warning unrequested"
+    },
+    {
       "action": "snapshot",
       "actor": "hero",
       "metric": "system_messages",

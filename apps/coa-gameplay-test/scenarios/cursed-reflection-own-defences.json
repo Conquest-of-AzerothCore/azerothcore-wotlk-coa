@@ -102,6 +102,14 @@
       "save_as": "shield_0"
     },
     {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "caster": "hero",
+      "save_as": "shield_amount_0"
+    },
+    {
       "action": "attack_until_swings",
       "actor": "hero",
       "target": "foe",
@@ -126,6 +134,24 @@
       "equals": 0,
       "within_ms": 2000,
       "label": "the player's own shield absorbs the reflected damage"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 48066,
+      "equals": 1,
+      "label": "the shield is still on the player"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "caster": "hero",
+      "relative_to": "shield_amount_0",
+      "max": -1,
+      "label": "the shield's remaining absorb went down, so reflected damage reached it"
     },
     {
       "action": "set_aura",

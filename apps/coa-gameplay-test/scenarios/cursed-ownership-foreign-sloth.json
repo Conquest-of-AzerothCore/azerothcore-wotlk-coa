@@ -98,6 +98,14 @@
       "equals": 1,
       "label": "Shortening lands beside the foreign Sloth",
       "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901801,
+      "equals": 1,
+      "label": "the foreign Sloth is still on the player beside Shortening"
     }
   ]
 }

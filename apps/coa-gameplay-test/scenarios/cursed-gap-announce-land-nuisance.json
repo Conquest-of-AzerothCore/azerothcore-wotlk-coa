@@ -282,12 +282,16 @@
       "command": "coa cursed reply Harnessa minor"
     },
     {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
       "action": "assert",
       "actor": "hero",
       "metric": "aura",
       "spell": 901844,
       "equals": 0,
-      "label": "the curse waits for its 5 s warning"
+      "label": "the curse is still held 4 s into its 5 s warning"
     },
     {
       "action": "assert",
@@ -295,8 +299,8 @@
       "metric": "aura",
       "spell": 901844,
       "equals": 1,
-      "label": "Shortening lands after the warning",
-      "within_ms": 6000
+      "label": "Shortening lands at the end of the warning",
+      "within_ms": 3000
     }
   ]
 }

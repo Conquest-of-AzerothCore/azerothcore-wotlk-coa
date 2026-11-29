@@ -632,3 +632,15 @@ TEST(CoACurses, Reflection_PoolReportAttachesToTheMatchingOpenHit)
     EXPECT_EQ(*outer.pool, 5u);
     EXPECT_FALSE(notes.NotePool(&attacker, &victim, 98, 5));
 }
+
+TEST(CoACurses, LaneClock_ReturnWindowFollowsALateReannouncement)
+{
+    LaneClock clock;
+    clock.Begin(FindCurse(901841), 0);
+    clock.Step(14000, true, 14000);
+    clock.OnReturn(26000);
+    clock.OnAnnouncementSent(clock.warningSerial, 28000);
+    EXPECT_TRUE(clock.Step(6000, true, 26000).empty());
+    EXPECT_FALSE(Has(clock.Step(5000, true, 31000), Event::Remind));
+    EXPECT_TRUE(Has(clock.Step(2000, true, 33000), Event::Remind));
+}

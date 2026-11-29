@@ -75,6 +75,10 @@
       "ms": 1000
     },
     {
+      "action": "console",
+      "command": "coa cursed expect Harnessa major warning 901841"
+    },
+    {
       "action": "stop_challenge",
       "actor": "hero",
       "challenge": 617
