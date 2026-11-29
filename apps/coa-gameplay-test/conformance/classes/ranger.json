@@ -21411,6 +21411,13 @@
         "520628 behaviour_metric_delta freedom_all"
       ],
       "arithmetic": "$i = 520628 MaxAffectedTargets 10 (server DBC set 4e4ed9ba), the cap aura_ascension_ranger_freedom_recipients enforces on the area aura (rev_20261128_02, Ranger ADR 0031: the caster and its 9 nearest grouped units, the caster counted, mentor decision 19 M-r27); freedom_cap measures it: 10 holders of 12 candidates (the caster and eleven grouped allies), and the control freedom_all: 6 of 6 below the cap, which rules out 9 and 11"
+    },
+    {
+      "label": "570737 effect_value #1",
+      "checked_by": [
+        "570737 behaviour_metric_delta peck_chain"
+      ],
+      "arithmetic": "$570749x = 570749 EffectChainTarget[0] 3 (server DBC set 4e4ed9ba): Pecking strikes its target and jumps twice to the nearest enemies within 10 yd (Spell.cpp:2219-2221, 2281-2295); peck_chain reads three struck dummies and never the fourth candidate, a valid chain target 1 yd from the third (struck in flow/s8 prove-04 peck_diag_c)"
     }
   ]
 }
