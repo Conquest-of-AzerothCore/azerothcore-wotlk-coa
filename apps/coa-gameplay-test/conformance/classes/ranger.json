@@ -20749,6 +20749,346 @@
       "expire_ms": 9000,
       "void_on_cast_failure": true,
       "observe_source": "spell_ascension_outmaneuver::Begin summons the decoy 50171 at target->GetPosition() (the dummy's own position, claim 99 decoy_beneath) and teleports the caster 2.8 yd behind the dummy; spell_ascension_decoy_strike::Record keeps the decoy's position before the strike and Return removes the window and NearTeleportTo that position after it (AscensionRangerOutmaneuver.cpp). Both phases cast Outmaneuver at the dummy 10 yd away; the treatment phase casts Decoy Strike 557328 1000 ms later. nearest_creature_distance reads the caster's 2D distance to the dummy (entry 36): about 2.8 yd after Outmaneuver alone, about 0 after the strike (tolerance 1 yd), which excludes staying behind the target (2.8) and a return to the starting point (10). The decoy despawns with the window, so the dummy, which the decoy stood beneath, is the read anchor."
+    },
+    {
+      "spell": 680276,
+      "name": "Dirty Blades (still on 23.4 s after the cast with five stacks of Advantage: 24 s)",
+      "kind": "metric_delta",
+      "variant": "stack_lasts_five",
+      "label_suffix": "stack_lasts_five",
+      "quote": "For $d,",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 680276,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680276
+      },
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 21400,
+      "after_expiry_expected": 1,
+      "observe_source": "Dirty Blades 680276 Effect[0] aura 354 and Effect[1] aura 6, DurationIndex 35 = 4000 ms ($d); it needs Advantage (CasterAuraSpell 804329, a cast without it fails 22), and 804329 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) BasePoints 3999 + 1 = +4000 ms per stack ($/1000;804329s2 = 4 sec), so the buff lasts 4000 + 4000 x stacks. Five stacks are a precondition fixture (phase_auras, set on the caster before the cast); one real cast of 680276 at the caster, the aura read on the caster 2000 ms after the cast (present) and again 23400 ms after it (present): 4000 + 5 x 4000 = 24000 ms +- 2.5% (the default expiry margin share, expiry.py MARGIN_SHARE). The one-stack pair is the proved expiry pair of claim 169 (8000 ms)."
+    },
+    {
+      "spell": 680276,
+      "name": "Dirty Blades (gone 24.6 s after the cast with five stacks of Advantage: 24 s)",
+      "kind": "metric_delta",
+      "variant": "stack_ends_five",
+      "label_suffix": "stack_ends_five",
+      "quote": "For $d,",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 680276,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680276
+      },
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 22600,
+      "after_expiry_expected": 0,
+      "observe_source": "Dirty Blades 680276 Effect[0] aura 354 and Effect[1] aura 6, DurationIndex 35 = 4000 ms ($d); it needs Advantage (CasterAuraSpell 804329, a cast without it fails 22), and 804329 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) BasePoints 3999 + 1 = +4000 ms per stack ($/1000;804329s2 = 4 sec), so the buff lasts 4000 + 4000 x stacks. Five stacks are a precondition fixture (phase_auras, set on the caster before the cast); one real cast of 680276 at the caster, the aura read on the caster 2000 ms after the cast (present) and again 24600 ms after it (gone): 4000 + 5 x 4000 = 24000 ms +- 2.5% (the default expiry margin share, expiry.py MARGIN_SHARE). The one-stack pair is the proved expiry pair of claim 169 (8000 ms)."
+    },
+    {
+      "spell": 572178,
+      "name": "Uncover Weakness (still on 29.25 s after the cast with five stacks of Advantage: 30 s)",
+      "kind": "metric_delta",
+      "variant": "stack_lasts_five",
+      "label_suffix": "stack_lasts_five",
+      "quote": "reduces their armor by $s1% for $d.",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 572178,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572178,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 27250,
+      "after_expiry_expected": 1,
+      "observe_source": "Uncover Weakness 572178 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT, DurationIndex 28 = 5000 ms ($d); it needs Advantage (CasterAuraSpell 804329), and Advantage Hidden 801700 Effect[2] aura 107 SPELLMOD_DURATION BasePoints 4999 + 1 = +5000 ms per stack (StackAmount 5; $/1000;801700s3 = 5 sec), so the debuff lasts 5000 + 5000 x stacks. Five stacks are a precondition fixture (phase_auras); one real cast at the dummy 10 yd away (Speed 0), the aura read on the dummy 2000 ms after the cast (present) and again 29250 ms after it (present): 5000 + 5 x 5000 = 30000 ms +- 2.5% (MARGIN_SHARE). The one-stack pair is the proved expiry pair of claim 143 (10000 ms)."
+    },
+    {
+      "spell": 572178,
+      "name": "Uncover Weakness (gone 30.75 s after the cast with five stacks of Advantage: 30 s)",
+      "kind": "metric_delta",
+      "variant": "stack_ends_five",
+      "label_suffix": "stack_ends_five",
+      "quote": "reduces their armor by $s1% for $d.",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 572178,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572178,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 28750,
+      "after_expiry_expected": 0,
+      "observe_source": "Uncover Weakness 572178 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT, DurationIndex 28 = 5000 ms ($d); it needs Advantage (CasterAuraSpell 804329), and Advantage Hidden 801700 Effect[2] aura 107 SPELLMOD_DURATION BasePoints 4999 + 1 = +5000 ms per stack (StackAmount 5; $/1000;801700s3 = 5 sec), so the debuff lasts 5000 + 5000 x stacks. Five stacks are a precondition fixture (phase_auras); one real cast at the dummy 10 yd away (Speed 0), the aura read on the dummy 2000 ms after the cast (present) and again 30750 ms after it (gone): 5000 + 5 x 5000 = 30000 ms +- 2.5% (MARGIN_SHARE). The one-stack pair is the proved expiry pair of claim 143 (10000 ms)."
+    },
+    {
+      "spell": 575836,
+      "name": "Serrated Shot (still on 7.8 s after the cast with one stack of Advantage: 8 s)",
+      "kind": "metric_delta",
+      "variant": "stack_lasts_one",
+      "label_suffix": "stack_lasts_one",
+      "quote": "Duration increased by $/1000;804329s2 sec per stack of Advantage.",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 575836,
+        "caster": "caster"
+      },
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 5800,
+      "after_expiry_expected": 1,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, DurationIndex 35 = 4000 ms ($d); it needs Advantage (CasterAuraSpell 804329, a cast without it fails 22), and 804329 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) BasePoints 3999 + 1 = +4000 ms per stack on 575836's SpellFamilyFlags[2] 128 ($/1000;804329s2 = 4 sec), so the bleed lasts 4000 + 4000 x stacks. One stack of Advantage is the automatic precondition fixture of the cast (ADR 1346), one real cast at the dummy 15 yd away (Speed 0), the aura read on the dummy 2000 ms after the cast (present) and again 7800 ms after it (present): 4000 + 1 x 4000 = 8000 ms, +- 2.5% (MARGIN_SHARE)."
+    },
+    {
+      "spell": 575836,
+      "name": "Serrated Shot (gone 8.2 s after the cast with one stack of Advantage: 8 s)",
+      "kind": "metric_delta",
+      "variant": "stack_ends_one",
+      "label_suffix": "stack_ends_one",
+      "quote": "Duration increased by $/1000;804329s2 sec per stack of Advantage.",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 575836,
+        "caster": "caster"
+      },
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 6200,
+      "after_expiry_expected": 0,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, DurationIndex 35 = 4000 ms ($d); it needs Advantage (CasterAuraSpell 804329, a cast without it fails 22), and 804329 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) BasePoints 3999 + 1 = +4000 ms per stack on 575836's SpellFamilyFlags[2] 128 ($/1000;804329s2 = 4 sec), so the bleed lasts 4000 + 4000 x stacks. One stack of Advantage is the automatic precondition fixture of the cast (ADR 1346), one real cast at the dummy 15 yd away (Speed 0), the aura read on the dummy 2000 ms after the cast (present) and again 8200 ms after it (gone): 4000 + 1 x 4000 = 8000 ms, +- 2.5% (MARGIN_SHARE)."
+    },
+    {
+      "spell": 575836,
+      "name": "Serrated Shot (still on 23.4 s after the cast with five stacks of Advantage: 24 s)",
+      "kind": "metric_delta",
+      "variant": "stack_lasts_five",
+      "label_suffix": "stack_lasts_five",
+      "quote": "Duration increased by $/1000;804329s2 sec per stack of Advantage.",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 575836,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 21400,
+      "after_expiry_expected": 1,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, DurationIndex 35 = 4000 ms ($d); it needs Advantage (CasterAuraSpell 804329, a cast without it fails 22), and 804329 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) BasePoints 3999 + 1 = +4000 ms per stack on 575836's SpellFamilyFlags[2] 128 ($/1000;804329s2 = 4 sec), so the bleed lasts 4000 + 4000 x stacks. Five stacks are a precondition fixture (phase_auras), one real cast at the dummy 15 yd away (Speed 0), the aura read on the dummy 2000 ms after the cast (present) and again 23400 ms after it (present): 4000 + 5 x 4000 = 24000 ms, +- 2.5% (MARGIN_SHARE)."
+    },
+    {
+      "spell": 575836,
+      "name": "Serrated Shot (gone 24.6 s after the cast with five stacks of Advantage: 24 s)",
+      "kind": "metric_delta",
+      "variant": "stack_ends_five",
+      "label_suffix": "stack_ends_five",
+      "quote": "Duration increased by $/1000;804329s2 sec per stack of Advantage.",
+      "expected": 1,
+      "before_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 575836,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 575836,
+        "caster": "caster"
+      },
+      "phase_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 22600,
+      "after_expiry_expected": 0,
+      "observe_source": "Serrated Shot 575836 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, DurationIndex 35 = 4000 ms ($d); it needs Advantage (CasterAuraSpell 804329, a cast without it fails 22), and 804329 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) BasePoints 3999 + 1 = +4000 ms per stack on 575836's SpellFamilyFlags[2] 128 ($/1000;804329s2 = 4 sec), so the bleed lasts 4000 + 4000 x stacks. Five stacks are a precondition fixture (phase_auras), one real cast at the dummy 15 yd away (Speed 0), the aura read on the dummy 2000 ms after the cast (present) and again 24600 ms after it (gone): 4000 + 5 x 4000 = 24000 ms, +- 2.5% (MARGIN_SHARE)."
+    },
+    {
+      "spell": 572178,
+      "name": "Uncover Weakness (the target's armor falls by 25%)",
+      "kind": "metric_delta",
+      "variant": "armor_reduction",
+      "label_suffix": "armor_reduction",
+      "quote": "reduces their armor by $s1% for $d.",
+      "expected": 375,
+      "before_expected": 500,
+      "expected_ratio": 0.75,
+      "tolerance": 0.0025,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "trigger_spell": 572178,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "armor",
+      "fields": {},
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Uncover Weakness 572178 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT, MiscValue 1 (armor), BasePoints -26 + 1 = -25 ($s1), a TOTAL_PCT factor of 0.75 on the target's armor, stored truncated. The dummy's armor (528 in earlier runs) is read with no cast and 1000 ms after one real cast of 572178 at it (the one Advantage stack is the automatic fixture of the cast, ADR 1346): the ratio must be 0.75 within 0.0025, the truncation of an armor above 400. Same shape as Necromancer Pierced 570216 pierced_armor (expected_ratio 0.9, ADR 0380)."
+    },
+    {
+      "spell": 570737,
+      "kind": "metric_delta",
+      "variant": "peck_chain",
+      "label_suffix": "peck_chain",
+      "name": "Pecking (a forced proc strikes its target and the two nearest enemies, never a fourth)",
+      "quote": "Your War Falcons and Dragonhawks now have a $h% chance to deal additional Physical damage to $570749x nearby enemies.",
+      "trigger_spell": 572732,
+      "target": "dummy",
+      "dummy_distance": 14,
+      "cast_power": 100,
+      "gate_spell": 570737,
+      "setup_casts": [
+        807119
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "forced_roll": {
+        "talent": 570737
+      },
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 13,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 3.5
+          },
+          {
+            "dx": 11.5,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 3.5
+          },
+          {
+            "dx": 10,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 3.5
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 570749,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Pecking 570737 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Pecking 570749 (SCHOOL_DAMAGE, TargetA 6 enemy target, EffectChainTarget[0] 3, DmgClass 2 melee, $570749x = 3). Chain: Spell::SearchChainTargets (Spell.cpp:2204-2300) takes a jump radius of 10 yd for DmgClass melee, keeps the targets in the front half-circle of the caster (the War Falcon) and each jump takes the closest remaining candidate to the last target struck. The roll is forced with the ADR 0588 mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 570737; Aura::CalcProcChance applies the spell-mod owner of the aura caster, the summon's owner player), an effect claim, never a rate: peck_rate holds the 25%. Falcon Diving 807119 summons a War Falcon 50393 (setup_only_after: the talent is learned at the start, the before phase summons nothing; setup_target dummy because area_dummies needs it) and Quick Shot 572732 at the dummy sends it in. The falcon does not attack the cast target: it attacked the last placed dummy in every layout of flow/s8 prove-03 to prove-05 (placed list order, not distance), so the layout is built for that victim: the dummy (the cast target) stands at 14 yd and three placed dummies on the +x line at 13, 11.5 and 10 yd, the last (10 yd) being the falcon's victim. Every Pecking strikes the victim at 10 yd, jumps to the 11.5 yd dummy and then to the 13 yd dummy (1.5 yd steps, nearest first); the 14 yd dummy is the fourth candidate, 4 yd from the victim and inside the 10 yd jump radius, and is never struck: the cast-target read is exactly 0. The 570749 damage events, which the harness logs under the owner (read by caster_entry 50393 they read 0), are read on the three placed dummies, each between 1 and 7 hits (expected 4 +- 3.5; the falcon cast Pecking 5 times in 8 s in the diagnostics and every landed swing procs under the forced roll), the in-run control of the 0 on the 14 yd dummy (a falcon that never engaged would read 0 everywhere and alert). The before phase has no falcon: 0 everywhere."
     }
   ],
   "player_observations": [],
