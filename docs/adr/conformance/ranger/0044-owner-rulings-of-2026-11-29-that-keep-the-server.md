@@ -18,7 +18,7 @@ below.
 ## Decision
 
 - **Q-t11a-1, accept_multiplicative** ("Accepter x1,62 : les deux bonus se multiplient"). Ambuscade 705053 (+20%) and
-  its polearm helper 707887 (+35%) multiply, as every damage-percent modifier does in this engine
+  its polearm helper 707887 (+35%) multiply, as the engine does for damage spell modifiers
   (`Player::ApplySpellMod`, `Player.cpp:10630-10635`, `totalmul *=`). With a polearm the factor is 1.20 x 1.35 = 1.62.
   The expected value of claims 206 and 207 is 1.62, not 1.55.
 - **Q-rg-20, keep_gate**. Skydiver charges only for Rangers who know Woodland Stalker 705034, as shipped in
