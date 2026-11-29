@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Bloodmage: Running Wild and a battleground flag exclude each other (#13387)",
+  "contract": [
+    "Running Wild 800175 reads 'Increases movement speed by 60%. Acts like a mount.' A mount drops a carried",
+    "battleground flag and a flag pickup dismounts the carrier, but Running Wild is a transform with a speed aura, not",
+    "a mounted aura, so neither rule applied and a Bloodmage carried the Warsong Gulch flag at Running Wild speed. Its",
+    "Spell.dbc 'Drop Flags' trigger 804298 has proc flags 0 and no handler. Expected: running wild while holding the",
+    "Warsong flag 23333 drops the flag, and gaining the flag while running wild ends Running Wild."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "carrier", "race": 1, "class": 20, "level": 60},
+    {"id": "runner", "race": 1, "class": 20, "level": 60}
+  ],
+  "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
+  "steps": [
+    {"action": "wait", "label": "Let login and level scaling settle", "ms": 4000},
+    {"action": "learn", "actor": "carrier", "spell": 800175},
+    {"action": "learn", "actor": "runner", "spell": 800175},
+    {"action": "set_aura", "label": "The carrier holds the Warsong flag", "actor": "carrier", "spell": 23333,
+     "stacks": 1},
+    {"action": "assert", "label": "SETUP: the carrier has the flag", "actor": "carrier", "metric": "aura",
+     "spell": 23333, "equals": 1},
+    {"action": "cast", "label": "Run wild while holding the flag", "actor": "carrier", "spell": 800175},
+    {"action": "assert", "label": "SETUP: Running Wild is active", "actor": "carrier", "metric": "aura",
+     "spell": 800175, "equals": 1, "within_ms": 3000},
+    {"action": "assert", "label": "DISCRIMINATING: running wild drops the carried flag", "actor": "carrier",
+     "metric": "aura", "spell": 23333, "equals": 0, "within_ms": 500},
+    {"action": "cast", "label": "Run wild without a flag", "actor": "runner", "spell": 800175},
+    {"action": "assert", "label": "SETUP: the runner is running wild", "actor": "runner", "metric": "aura",
+     "spell": 800175, "equals": 1, "within_ms": 3000},
+    {"action": "set_aura", "label": "The runner picks up the Warsong flag", "actor": "runner", "spell": 23333,
+     "stacks": 1},
+    {"action": "assert", "label": "The runner holds the flag", "actor": "runner", "metric": "aura", "spell": 23333,
+     "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING: gaining the flag ends Running Wild", "actor": "runner",
+     "metric": "aura", "spell": 800175, "equals": 0, "within_ms": 500}
+  ]
+}

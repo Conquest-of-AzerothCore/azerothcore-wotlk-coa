@@ -1196,7 +1196,8 @@ public:
             return;
         }
 
-        if (!run->IsGadgetEquipped(
+        if (Ascension::Manastorm::IsLoadoutGadget(*gadget) &&
+            !run->IsGadgetEquipped(
                 player->GetGUID()
                     .GetCounter(),
                 gadget->spell))

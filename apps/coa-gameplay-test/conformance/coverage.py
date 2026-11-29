@@ -484,7 +484,8 @@ METRIC_EVIDENCE = {
     'enemy_player_aura_duration_ms': READBACK,
     'map_id': READBACK,
     **dict.fromkeys(('healing_power', 'swim_speed_rate', 'skill_bonus', 'mana_regen_interrupted',
-                     'position_y', 'position_z', 'viewpoint_entry'), STATE),
+                     'position_y', 'position_z', 'viewpoint_entry', 'stealth_detection', 'reputation_gain',
+                     'pet_entry', 'pet_health', 'reaction_to'), STATE),
     'combat_rating_bonus': STATE,
 }
 CRIT_WORDS = r'critical strike chance|chance to critically'
@@ -515,7 +516,7 @@ STATE_PROMISES = {
     'nearest_creature_distance': r'return\w*|teleport\w*',
     'track_creature_type': r'location|track\w*',
     'owned_creature_stat': r'stamina|strength|agility|intellect|spirit',
-    'display_id': r'transform\w*',
+    'display_id': r'transform\w*|take on the form',
     'owned_creature_display': r'transform\w*',
     'threat_per_damage': r'threat',
     'threat_multiplier': r'threat',
@@ -544,11 +545,16 @@ STATE_PROMISES = {
     'rooted': r'root\w*|unable to move',
     'unit_scale': r'size|scale',
     'melee_crit_taken_chance': rf'{CRIT_WORDS}|critically strike',
-    'display_of_creature': r'transform\w*',
+    'display_of_creature': r'transform\w*|take on the form',
     'carried_aura_count': r'empower\w*|steal(?:s|ing)?|stolen',
     'position_y': r'teleport\w*',
     'position_z': r'teleport\w*',
     'viewpoint_entry': r'vision|sight|eye',
+    'stealth_detection': r'stealth detection|detect\w*.*stealth|stealth\w*',
+    'reputation_gain': r'reputation',
+    'pet_entry': r'hound|pet|summon\w*|dismiss\w*|bring\w* back',
+    'pet_health': r'dead|resurrect\w*|reviv\w*|bring\w* back|health',
+    'reaction_to': r'neutral|hostile|friendly|aggressive|reaction',
 }
 EVENT_PROMISES = {'spell_go_count': r'unleash\w*|cast\w*'}
 CONTRAST_CHECKS = frozenset({PASSIVE_DELTA, BEHAVIOUR_METRIC_DELTA, BEHAVIOUR_PARTY_STAT_RATIO})

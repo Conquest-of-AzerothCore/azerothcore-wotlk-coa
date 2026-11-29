@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "name": "Venomancer: Sage spreads Shadra's Balm when Alkahest heals a full-health ally (#13527)",
+  "contract": [
+    "Sage 680768 reads 'Direct healing done by Alkahest now spreads an active Shadra's Balm from the primary target to",
+    "a nearby ally.' The event check gated it on the effective heal, which is 0 when Alkahest lands on a full-health",
+    "target, so the Balm never spread in that case; Viridian Renewal had the same gate (#13686). Expected: with Sage,",
+    "Alkahest on a full-health grouped ally that carries the Venomancer's Shadra's Balm 800901 puts the Balm on the",
+    "other grouped ally within 10 yd (radius of 681417), who had none before. The spread picks the lowest-health",
+    "ally, so the second ally is injured to make it the deterministic recipient."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "v", "race": 1, "class": 29, "level": 60},
+    {"id": "a", "race": 1, "class": 1, "level": 60},
+    {"id": "b", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn settle", "ms": 3000},
+    {"action": "group", "actor": "v", "target": "a"},
+    {"action": "group", "actor": "v", "target": "b"},
+    {"action": "learn", "actor": "v", "spell": 680768},
+    {"action": "learn", "actor": "v", "spell": 800901},
+    {"action": "learn", "actor": "v", "spell": 504342},
+    {"action": "assert", "label": "SETUP: Sage is active", "actor": "v", "metric": "aura", "spell": 680768,
+     "equals": 1, "within_ms": 2000},
+    {"action": "assert", "label": "SETUP: the primary ally is at full health", "actor": "a", "metric": "health_pct",
+     "equals": 100},
+    {"action": "cast", "label": "Shadra's Balm on the primary ally", "actor": "v", "spell": 800901, "target": "a"},
+    {"action": "assert", "label": "SETUP: Shadra's Balm is cast", "actor": "v", "metric": "cast_failure",
+     "spell": 800901, "equals": 0, "within_ms": 2000},
+    {"action": "assert", "label": "SETUP: the primary ally has Shadra's Balm", "actor": "a", "metric": "aura",
+     "spell": 800901, "equals": 1, "within_ms": 3000},
+    {"action": "wait", "label": "Let the global cooldown pass", "ms": 1600},
+    {"action": "set_health", "label": "Injure the second ally so it is the lowest-health ally in range", "actor": "b",
+     "value": 1000},
+    {"action": "assert", "label": "CONTROL: the second ally has no Balm before Alkahest", "actor": "b",
+     "metric": "aura", "spell": 800901, "equals": 0},
+    {"action": "assert", "label": "SETUP: the primary ally is still at full health", "actor": "a",
+     "metric": "health_pct", "equals": 100},
+    {"action": "cast", "label": "Alkahest on the full-health primary ally", "actor": "v", "spell": 504342,
+     "target": "a"},
+    {"action": "assert", "label": "SETUP: Alkahest heals the primary ally", "actor": "v", "metric": "spell_heal_count",
+     "spell": 504342, "target": "a", "min": 1, "within_ms": 5000},
+    {"action": "assert", "label": "DISCRIMINATING: Sage spreads the Balm to the second ally on an overheal",
+     "actor": "b", "metric": "aura", "spell": 800901, "equals": 1, "within_ms": 1000},
+    {"action": "assert", "label": "The primary ally keeps its Balm", "actor": "a", "metric": "aura", "spell": 800901,
+     "equals": 1}
+  ]
+}

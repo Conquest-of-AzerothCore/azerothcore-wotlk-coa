@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "Venomancer: gathering an herb keeps Sea Serpent Form; a combat cast still ends it (#13533)",
+  "contract": [
+    "Sea Serpent Form 803212 ends when the Venomancer begins a cast or attacks (#12109), but that flag also fired for",
+    "Herb Gathering, mining and opening, so clicking an herb or a chest underwater dropped the form and its water",
+    "breathing. Druid Aquatic Form keeps its form while gathering. Expected: Herb Gathering 2366 on a Peacebloom",
+    "node leaves the form in place for the whole cast; Venom Bolt 502870 still ends it."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "v", "race": 1, "class": 29, "level": 60, "spell_hit_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "dummy", "owner": "v", "entry": 36, "level": 60, "health": 1000000, "distance": 10}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI settle", "ms": 3000},
+    {"action": "learn", "actor": "v", "spell": 803212},
+    {"action": "learn", "actor": "v", "spell": 2366},
+    {"action": "learn", "actor": "v", "spell": 502870},
+    {"action": "set_skill", "label": "Herbalism high enough for Peacebloom", "actor": "v", "skill": 182,
+     "value": 300, "maximum": 300},
+    {"action": "summon_gameobject", "label": "A Peacebloom node in reach", "actor": "v", "entry": 1618,
+     "distance": 2},
+    {"action": "cast", "label": "Sea Serpent Form", "actor": "v", "spell": 803212},
+    {"action": "assert", "label": "SETUP: the Venomancer is in Sea Serpent Form", "actor": "v", "metric": "aura",
+     "spell": 803212, "equals": 1, "within_ms": 2000},
+    {"action": "wait", "label": "Let the shapeshift global cooldown pass", "ms": 2000},
+    {"action": "cast", "label": "Herb Gathering from Sea Serpent Form", "actor": "v", "spell": 2366,
+     "target_gameobject": 1618},
+    {"action": "assert", "label": "SETUP: Herb Gathering is being cast", "actor": "v", "metric": "casting",
+     "equals": 1, "within_ms": 500},
+    {"action": "assert", "label": "DISCRIMINATING: beginning Herb Gathering keeps Sea Serpent Form", "actor": "v",
+     "metric": "aura", "spell": 803212, "equals": 1},
+    {"action": "assert", "label": "SETUP: Herb Gathering finishes", "actor": "v", "metric": "spell_cast_count",
+     "spell": 2366, "min": 1, "within_ms": 6000},
+    {"action": "assert", "label": "The form is still there after gathering", "actor": "v", "metric": "aura",
+     "spell": 803212, "equals": 1},
+    {"action": "wait", "label": "Let the global cooldown pass", "ms": 1600},
+    {"action": "cast", "label": "Venom Bolt from Sea Serpent Form", "actor": "v", "spell": 502870,
+     "target": "dummy"},
+    {"action": "assert", "label": "CONTROL: a combat cast still ends Sea Serpent Form", "actor": "v",
+     "metric": "aura", "spell": 803212, "equals": 0, "within_ms": 500}
+  ]
+}

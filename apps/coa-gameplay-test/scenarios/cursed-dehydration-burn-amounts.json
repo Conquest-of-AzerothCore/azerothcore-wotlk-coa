@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "name": "Cursed!: Curse of Dehydration burns 10% mana, 10 Rage and 10 energy per tick",
+  "contract": [
+    "Issue #10788. Curse of Dehydration 901872 triggers 901873 every 2 s, which burns mana, Rage and energy.",
+    "The DBC holds 10 points of each. Rage is stored in tenths, so the loaded spell burns 100 rage points",
+    "(10 Rage); mana burns 10% of maximum mana, in line with 10 of 100 Rage or energy, and resilience does not",
+    "reduce it (curses skip resilience). A warrior, a mage and a rogue with no regeneration (so no Rage decay or mana",
+    "regeneration), the mage carrying Raw Determination 43717 (+215 resilience), lose exactly that per tick and",
+    "take no damage, because the burn's value multiplier is 0 and the tooltip promises none."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9465,
+    "y": 64,
+    "z": 56,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "mage",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "rogue",
+      "race": 1,
+      "class": 4,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "hero",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "power",
+      "power": 1,
+      "equals": 1000,
+      "label": "CONTROL: the warrior starts at 100 Rage"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "health",
+      "save_as": "health_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 43717,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "mage",
+      "metric": "combat_rating_bonus",
+      "rating": 16,
+      "min": 1,
+      "label": "CONTROL: Raw Determination gives the mage spell crit-taken resilience"
+    },
+    {
+      "action": "snapshot",
+      "actor": "mage",
+      "metric": "max_power",
+      "power": 0,
+      "save_as": "mana_max"
+    },
+    {
+      "action": "assert",
+      "actor": "mage",
+      "metric": "max_power",
+      "power": 0,
+      "min": 1000,
+      "label": "CONTROL: the mage has a mana pool"
+    },
+    {
+      "action": "snapshot",
+      "actor": "mage",
+      "metric": "power",
+      "power": 0,
+      "save_as": "mana_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "mage",
+      "metric": "health",
+      "save_as": "mage_health_0"
+    },
+    {
+      "action": "set_power",
+      "actor": "rogue",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "assert",
+      "actor": "rogue",
+      "metric": "power",
+      "power": 3,
+      "equals": 100,
+      "label": "CONTROL: the rogue starts at 100 energy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "rogue",
+      "metric": "health",
+      "save_as": "rogue_health_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "hero",
+      "spell": 901872,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 901872,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "rogue",
+      "spell": 901872,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "power",
+      "power": 1,
+      "equals": 900,
+      "within_ms": 3000,
+      "label": "the first tick burns 10 Rage"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "power",
+      "power": 1,
+      "equals": 800,
+      "within_ms": 3000,
+      "label": "the second tick burns 10 more Rage"
+    },
+    {
+      "action": "assert",
+      "actor": "mage",
+      "metric": "power",
+      "power": 0,
+      "relative_to": "mana_0",
+      "ratio_to": "mana_max",
+      "min": -0.201,
+      "max": -0.199,
+      "within_ms": 500,
+      "label": "the same two ticks burn 10% of maximum mana each"
+    },
+    {
+      "action": "assert",
+      "actor": "rogue",
+      "metric": "power",
+      "power": 3,
+      "equals": 80,
+      "within_ms": 500,
+      "label": "the same two ticks burn 10 energy each"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "health",
+      "relative_to": "health_0",
+      "equals": 0,
+      "label": "the burn deals no damage"
+    },
+    {
+      "action": "assert",
+      "actor": "mage",
+      "metric": "health",
+      "relative_to": "mage_health_0",
+      "equals": 0,
+      "label": "the mana burn deals no damage"
+    },
+    {
+      "action": "assert",
+      "actor": "rogue",
+      "metric": "health",
+      "relative_to": "rogue_health_0",
+      "equals": 0,
+      "label": "the energy burn deals no damage"
+    }
+  ]
+}

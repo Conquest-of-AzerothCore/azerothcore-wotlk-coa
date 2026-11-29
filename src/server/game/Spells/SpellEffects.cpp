@@ -2480,10 +2480,12 @@ void Spell::EffectPowerBurn(SpellEffIndex effIndex)
         // Remove fear
         unitTarget->RemoveAurasByType(SPELL_AURA_MOD_FEAR);
     }
+    else if (m_spellInfo->AscensionBurnsMaxManaPct && PowerType == POWER_MANA)
+        damage = int32(CalculatePct(unitTarget->GetMaxPower(PowerType), damage));
 
     int32 power = damage;
     // resilience reduce mana draining effect at spell crit damage reduction (added in 2.4)
-    if (PowerType == POWER_MANA)
+    if (PowerType == POWER_MANA && !m_spellInfo->AscensionBurnsMaxManaPct)
         power -= unitTarget->GetSpellCritDamageReduction(power);
 
     int32 newDamage = -(unitTarget->ModifyPower(PowerType, -power));

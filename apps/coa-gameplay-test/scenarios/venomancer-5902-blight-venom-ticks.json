@@ -46,13 +46,13 @@
     },
     {
       "action": "assert",
-      "label": "Rejuvenating Venom's heal keeps its level-5 amount per tick, 67-72 x 0.0556 / 3",
+      "label": "Rejuvenating Venom's heal keeps its level-5 amount per tick, 67-72 x 0.0556",
       "actor": "v",
       "metric": "spell_effect_value",
       "spell": 630869,
       "effect": 0,
-      "min": 1,
-      "max": 2
+      "min": 3,
+      "max": 5
     },
     {
       "action": "learn",

@@ -9,9 +9,9 @@ class Map;
 
 namespace Ascension::BattleResurrection
 {
-constexpr std::uint32_t LargeRaidPlayers = 16;
-constexpr std::uint32_t SmallRaidCharges = 2;
-constexpr std::uint32_t LargeRaidCharges = 3;
+constexpr std::uint32_t LargeRaidPlayers = 20;
+constexpr std::uint32_t SmallRaidCharges = 1;
+constexpr std::uint32_t LargeRaidCharges = 2;
 constexpr std::uint32_t MythicPlusCharges = 1;
 
 constexpr std::uint32_t RaidCharges(std::uint32_t players)

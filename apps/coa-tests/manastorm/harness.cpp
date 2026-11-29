@@ -487,7 +487,7 @@ int main(int argc, char** argv)
     assert(old->pendingCommits == 0 && s.readyMails[player.guid].size() >= 6);
     Run& loadout = s.runs[player.guid];
     loadout.encounter->phase = Phase::Idle;
-    player.known = {93430};
+    player.known = {93430, 93429};
     s.SetLoadout(&player, loadout, 0, 93430);
     assert(loadout.loadoutPending && loadout.slots[0] == 0);
     assert(CharacterDatabase.Commit(s.transactions.back()));
