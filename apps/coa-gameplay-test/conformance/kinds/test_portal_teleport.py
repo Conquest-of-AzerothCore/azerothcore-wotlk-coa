@@ -36,7 +36,7 @@ ENTRY = {
 SAME_MAP_ENTRY = {
     'spell': SERADANE, 'name': 'Dreamway: Seradane', 'kind': 'portal_teleport',
     'variant': 'portal_teleport', 'label_suffix': 'portal_teleport',
-    'quote': ('Creates a Dreamway to Bough Shadow in The Hinterlands, '
+    'quote': ('Creates a Dreamway to Seradane in The Hinterlands, '
               'allowing party and raid members to teleport there.'),
     'portal_entry': 376299,
     'destination': {'map': 0, 'x': 799.721, 'y': -3995.68},
