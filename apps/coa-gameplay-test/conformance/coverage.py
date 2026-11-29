@@ -549,7 +549,7 @@ STATE_PROMISES = {
     'forced_forward': r'roll forward|forc(?:e[ds]?|ing)\s+(?:you|the target|them|to move)\s+forward|moves? forward',
     'stealth_detection': r'stealth detection|detect\w*.*stealth|stealth\w*',
     'reputation_gain': r'reputation',
-    'pet_entry': r'hound|pet|summon\w*|dismiss\w*|bring\w* back',
+    'pet_entry': r'hound|pet|summon\w*|dismiss\w*|bring\w* back|tame\w*',
     'pet_health': r'dead|resurrect\w*|reviv\w*|bring\w* back|health',
     'reaction_to': r'neutral|hostile|friendly|aggressive|reaction',
 }

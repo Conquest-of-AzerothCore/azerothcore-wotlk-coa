@@ -32,7 +32,7 @@ KEYS = frozenset({
     'pet_casts', 'unlearn_after_tame',
 })
 METRIC_EVIDENCE = {
-    **dict.fromkeys(('pet_entry', 'pet_aura_stacks', 'pet_health', 'pet_melee_swings', 'pet_melee_damage'), 'event'),
+    **dict.fromkeys(('pet_aura_stacks', 'pet_melee_swings', 'pet_melee_damage'), 'event'),
     **dict.fromkeys(('pet_aura_amount', 'pet_aura_duration_ms'), 'readback'),
     **dict.fromkeys(('pet_power', 'pet_max_power', 'pet_max_health', 'pet_attack_power', 'pet_attack_time_ms',
                      'pet_run_speed_rate', 'pet_free_talent_points', 'pet_distance', 'pet_stat'), 'state'),

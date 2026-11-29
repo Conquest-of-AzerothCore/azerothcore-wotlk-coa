@@ -49,11 +49,15 @@ guards that precondition in the judge (any mismatch returns `unmeasured`). Zero 
 
 The module also registers the C++ `pet_*` metrics in `METRIC_EVIDENCE` and `STATE_PROMISES`:
 
-- `event`: `pet_entry`, `pet_aura_stacks`, `pet_health`, `pet_melee_swings`, `pet_melee_damage`
+- `event`: `pet_aura_stacks`, `pet_melee_swings`, `pet_melee_damage`
 - `readback`: `pet_aura_amount`, `pet_aura_duration_ms`
 - `state`: `pet_power`, `pet_max_power`, `pet_max_health`, `pet_attack_power`, `pet_attack_time_ms`,
   `pet_run_speed_rate`, `pet_free_talent_points`, `pet_distance`, `pet_stat` (using resource words `mana|energy|rage|
   focus|runic power` rather than bare `power`, and `talent\w*` for `pet_free_talent_points`)
+
+`pet_entry` and `pet_health` are base `coverage.py` `state` rows (ADR 1336): they prove a claim only when its words
+promise the pet (`pet_entry`: hound, pet, summon, dismiss, bring back, tame; `pet_health`: dead, resurrect, revive,
+bring back, health).
 
 Named points: `phase_steps`, `after_trigger_steps`, `attack_phase_steps`, `fixtures`, `model`, `verdict`.
 

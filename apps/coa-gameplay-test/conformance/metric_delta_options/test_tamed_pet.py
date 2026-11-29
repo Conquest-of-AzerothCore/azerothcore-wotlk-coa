@@ -199,9 +199,14 @@ class TamedPetTests(unittest.TestCase):
         self.assertEqual(sum(1 for step in scenario['steps'] if step['action'] == 'attack' and step.get('pet')), 1)
 
     def test_pet_metrics_have_evidence_rows_and_do_not_override_base_tables(self):
+        for metric in ('pet_entry', 'pet_health'):
+            with self.subTest(base_metric=metric):
+                self.assertEqual(METRIC_EVIDENCE[metric], STATE)
+                self.assertIn(metric, STATE_PROMISES)
+                self.assertNotIn(metric, tamed_pet.METRIC_EVIDENCE)
+                self.assertNotIn(metric, tamed_pet.STATE_PROMISES)
         expected_classes = {
-            'pet_entry': EVENT, 'pet_aura_stacks': EVENT, 'pet_health': EVENT,
-            'pet_melee_swings': EVENT, 'pet_melee_damage': EVENT,
+            'pet_aura_stacks': EVENT, 'pet_melee_swings': EVENT, 'pet_melee_damage': EVENT,
             'pet_aura_amount': READBACK, 'pet_aura_duration_ms': READBACK,
             'pet_power': STATE, 'pet_max_power': STATE, 'pet_max_health': STATE,
             'pet_attack_power': STATE, 'pet_attack_time_ms': STATE, 'pet_run_speed_rate': STATE,
@@ -226,6 +231,8 @@ class TamedPetTests(unittest.TestCase):
              'Increases pet maximum Focus by 20.', 'Increases pet attack power by 20%.'),
             ('pet_free_talent_points', '574301 behaviour_metric_delta pet_talents',
              'Grants 1 additional talent point.', 'You may now tame beasts in Azeroth.'),
+            ('pet_entry', '92148 behaviour_metric_delta tame_beast',
+             'You may now tame beasts in Azeroth to aid you as a companion.', 'Grants 1 additional talent point.'),
         ):
             verdict = Verdict(label, 'ok', 1.0, 1.0, 1.0, 1.0, '', 's', 806549, 806549,
                               BEHAVIOUR_METRIC_DELTA, build=build,

@@ -28,6 +28,6 @@ stable actions and metrics (`client_packet` opcodes `626`, `624`, `629`, `stable
   reads `aura == 0`, sends `CMSG_STABLE_SWAP_PET` (`629`) again, and asserts refusal (`stable_result == 6`,
   `pet_entry == first_entry`).
 - **Evidence rows:** Registers `stable_result` (`event`) and `stabled_pet_count` (`state`,
-  `STATE_PROMISES: r'stabl\w*'`) on the module (`pet_entry` is registered in `metric_delta_options/tamed_pet.py`).
+  `STATE_PROMISES: r'stabl\w*'`) on the module (`pet_entry` is a base `coverage.py` `state` row).
 
 Primalist: Spirit Stable `573310` / Level 40 Passive `573365`.
