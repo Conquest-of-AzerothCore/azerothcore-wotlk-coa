@@ -58,7 +58,8 @@ The record is the class-end pair final01 plus the focused reruns that the mentor
 | Focused rerun x2 | 20261129-152904, -152948 (10 scenarios each) | b749006909 | 21 |
 
 The class is in `FINISHED_CLASSES` of `apps/coa-gameplay-test/conformance/snapshots.py`, with its digests in
-`snapshots/ranger.json`.
+`snapshots/ranger.json`. The [class report](report.md) gives the coverage by status, the server fixes with their
+evidence, the open owner questions, the tool gaps and what could not be verified.
 
 ## Re-auditable verdict set
 
