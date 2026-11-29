@@ -343,7 +343,7 @@
     {
       "action": "assert",
       "actor": "one",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 803140,
       "target": "one_target",
       "label": "one_damage",
