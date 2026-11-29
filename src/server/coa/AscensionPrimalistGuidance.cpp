@@ -12,6 +12,8 @@ namespace
 enum GuidanceSpells : uint32
 {
     SeismicGrasp = 807432,
+    SeismicTremor = 680442,
+    SeismicWave = 805462,
     BoulderDash = 500692,
     PrimalConvergence = 800181,
     Bearskin = 800094,
@@ -125,7 +127,8 @@ class spell_ascension_spiritbound_cooldowns : public SpellScript
         PreventHitDefaultEffect(index);
         ReduceRankCooldowns(GetHitPlayer(), GetSpellInfo()->Effects[index].MiscValue, GetEffectValue());
         if (index == EFFECT_0)
-            ReduceRankCooldowns(GetHitPlayer(), SeismicGrasp, GetEffectValue());
+            for (uint32 seismic : {SeismicGrasp, SeismicTremor, SeismicWave})
+                ReduceRankCooldowns(GetHitPlayer(), seismic, GetEffectValue());
     }
 
     void Register() override
