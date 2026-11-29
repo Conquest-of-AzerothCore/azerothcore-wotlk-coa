@@ -50,6 +50,8 @@ public:
     {
         if (!unit || !aura || !unit->IsPlayer() || unit->getClass() != CLASS_WILDWALKER)
             return;
+        if (aura->GetType() != UNIT_AURA_TYPE || aura->GetOwner() != unit)
+            return;
         SpellInfo const* info = aura->GetSpellInfo();
         if (info->Id == Bearskin || aura->GetMaxDuration() <= 0 || aura->GetDuration() != aura->GetMaxDuration() ||
             info->HasAttribute(SPELL_ATTR7_NO_TARGET_DURATION_MOD))
@@ -57,7 +59,7 @@ public:
         AuraApplication const* application = aura->GetApplicationOfTarget(unit->GetGUID());
         if (!application || application->IsPositive())
             return;
-        uint64 mechanics = info->GetSpellMechanicMaskByEffectMask(application->GetEffectMask());
+        uint64 mechanics = info->GetSpellMechanicMaskByEffectMask(aura->GetEffectMask());
         if (!(mechanics & BearskinIncapacitateMechanics))
             return;
         AuraEffect const* bearskin = unit->GetAuraEffect(Bearskin, EFFECT_1, unit->GetGUID());
