@@ -1912,7 +1912,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "l1/prove-02",
     "claim_index": 126,
     "reason": "effect_value #0 is unmodelled for the $i token; the count is proven by the area_sum damage-event count of the cast.",
     "dropped_labels": [
@@ -1938,13 +1938,15 @@
     "labels": [
       "561186 effect_value 801429e1 #2",
       "561186 behaviour_hit_ratio advantage_damage",
-      "561186 behaviour_metric_delta targets_3_stack"
+      "561186 behaviour_metric_delta targets_3_stack",
+      "561186 behaviour_metric_delta targets_3_stack_sharpshooter"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
-    "claim_index": 128
+    "source_prove": "l1/prove-02",
+    "claim_index": 128,
+    "source": "behaviour labels from l1/prove-02 (both runs ok); value label from l1/gen-values3 compare (same build)"
   },
   {
     "spell": 561106,
@@ -2488,9 +2490,17 @@
     "spell": 582855,
     "clause": "Adds $s1% to the bonuses that your stacks of Advantage provide.",
     "labels": [
-      "582855 effect_value e0 #0"
+      "582855 effect_value e0 #0",
+      "582855 behaviour_hit_ratio precision_relative",
+      "582855 behaviour_hit_ratio incendiary_relative",
+      "582855 behaviour_hit_ratio quills_advantage_sharpshooter"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "claim_index": 164,
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour",
+    "source_prove": "l1/prove-02",
+    "source": "behaviour labels from l1/prove-02 (both runs ok); value label from l1/gen-values3 compare (same build)"
   },
   {
     "spell": 680276,
@@ -4339,8 +4349,10 @@
     "spell": 800260,
     "clause": "Ranged abilities fire a poisoned arrow, dealing ${$500104o1+$RAP*0.03*5} Nature damage over $500104d,",
     "labels": [
-      "800260 effect_value #0",
-      "800260 spell_duration 500104 #1"
+      "800260 effect_value #2",
+      "800260 spell_duration 500104 #0",
+      "800260 behaviour_metric_delta tick_one_stack_reference_rap",
+      "800260 behaviour_metric_delta tick_one_stack_plus_1000_rap"
     ],
     "kind": "claim",
     "text_source": {
@@ -4353,13 +4365,19 @@
       "spell": 800260,
       "dbc_differs": "Description differs from Spell.dbc"
     },
-    "dbc_clause": "Ranged abilities fire a poisoned arrow, dealing $500104o1 Nature damage over $500104d,"
+    "dbc_clause": "Ranged abilities fire a poisoned arrow, dealing $500104o1 Nature damage over $500104d,",
+    "claim_index": 292,
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour",
+    "source_prove": "l1/prove-03",
+    "source": "behaviour labels from l1/prove-03 (both runs ok); spell_duration label and the value-link verdict of 800260 effect_value #0 from l1/gen-values4 compare (same build ea2b734942); audit l1/coverage-e.json: behaviour",
+    "value_link": "class file value_links row, label \"800260 effect_value #2\" (the generator names it so since the lane L4 text 3048d5a263; \"800260 effect_value #0\" before)"
   },
   {
     "spell": 800260,
     "clause": "stacks $500104u times.",
     "labels": [
-      "800260 max_stacks 500104 #2",
+      "800260 max_stacks 500104 #1",
       "800260 behaviour_metric_delta stack_cap"
     ],
     "kind": "claim",
@@ -5178,8 +5196,14 @@
   {
     "spell": 803104,
     "clause": "If the target is poisoned, each strike deals Nature damage instead of Physical damage.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803104 behaviour_hit_ratio poisoned_nature"
+    ],
+    "kind": "claim",
+    "claim_index": 349,
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour",
+    "source_prove": "l1/prove-02"
   },
   {
     "spell": 503103,
@@ -5570,7 +5594,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-02",
+    "source_prove": "answers/l3/prove-01",
     "claim_index": 376,
     "dropped_labels": [
       "582530 effect_value e1 #1"
