@@ -2589,6 +2589,16 @@ class ApplyValueLinksTest(unittest.TestCase):
         self.assertEqual(self.linked('ok', 'ambiguous_tooltip').status, 'closed')
         self.assertEqual(self.linked('alert', 'ambiguous_tooltip').status, 'alert')
 
+    def test_an_unreadable_value_label_follows_its_link(self):
+        self.assertEqual(self.linked('ok', 'unreadable').status, 'closed')
+        self.assertEqual(self.linked('alert', 'unreadable').status, 'alert')
+        self.assertEqual(self.linked('unmeasured', 'unreadable').status, 'unreadable')
+
+    def test_an_unlinked_unreadable_value_label_keeps_its_status(self):
+        verdicts = [replace(value_verdict('unreadable'), label='2 effect_value #1'),
+                    verdict('1 behaviour_metric_delta rate', 'ok')]
+        self.assertEqual(resolve_linked_statuses(apply_value_links(verdicts, VALUE_LINKS))[0].status, 'unreadable')
+
     def test_an_unlinked_ambiguous_value_label_keeps_its_status(self):
         verdicts = [replace(value_verdict('ambiguous_tooltip'), label='2 effect_value #1'),
                     verdict('1 behaviour_metric_delta rate', 'ok')]
