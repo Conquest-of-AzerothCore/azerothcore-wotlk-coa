@@ -20682,7 +20682,7 @@
       "kind": "metric_delta",
       "variant": "bleed_duration",
       "label_suffix": "bleed_duration",
-      "quote": "causing them to bleed for $801472o1 Nature damage over $801472d,",
+      "quote": "causing them to bleed for ${$801472o1+$RAP*0.045*4} Nature damage over $801472d,",
       "trigger_spell": 501732,
       "target": "dummy",
       "measure_actor": "dummy",
