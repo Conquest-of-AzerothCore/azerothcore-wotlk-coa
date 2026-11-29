@@ -300,7 +300,7 @@ void NeutralizeSharpshooterFlatModifier(SpellInfo* info)
         modifier.BasePoints == 24 && modifier.DieSides == 1 &&
         modifier.TargetA.GetTarget() == TARGET_UNIT_CASTER &&
         modifier.SpellClassMask == flag96(0, AdvantageFamilyFlags, 0))
-        modifier.Effect = 0;
+        modifier.ApplyAuraName = SPELL_AURA_DUMMY;
     else
         LOG_ERROR("coa", "Skipped unexpected Sharpshooter record {}", info->Id);
 }

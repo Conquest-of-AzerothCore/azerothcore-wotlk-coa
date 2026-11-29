@@ -47,7 +47,9 @@ Route H, in `AscensionRangerScaling.cpp`.
 
 - `ranger_sharpshooter_contract` (`OnLoadSpellCustomAttr`) checks the `582855` record (family 27, Effect[0] apply
   aura, `ADD_FLAT_MODIFIER`, MiscValue `SPELLMOD_ALL_EFFECTS`, BasePoints 24, DieSides 1, `TARGET_UNIT_CASTER`, the
-  class mask) and sets Effect[0] to 0. BasePoints stay 24, so the share still reads 25. A record of another shape is
+  class mask) and turns Effect[0] into `SPELL_AURA_DUMMY`, which carries no gameplay value. BasePoints stay 24, so the
+  share still reads 25 and the value reader still finds the effect (an `Effect` of 0 made `582855 effect_value e0 #0`
+  fail with "Spell effect does not exist"; an empty class mask was the other candidate). A record of another shape is
   logged and left alone.
 - `ranger_sharpshooter_scaling` (`MODIFY_SPELL_EFFECT_BASE_VALUE`) acts on the table above for a Ranger player holding
   `582855`: a percent effect gains `share` percent of its base value (the share is read from `582855` Effect[0], 25),
