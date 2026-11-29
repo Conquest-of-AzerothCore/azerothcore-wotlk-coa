@@ -1,9 +1,10 @@
 # Battle resurrection limit
 
 Live Conquest of Azeroth limits in-combat resurrections in raid boss fights and Mythic+ runs. The rule comes from the
-Zul'Gurub tester feedback of 2026-11-04: "Combat resurrection restriction supposed to be there per fight, total of 2 up
-to 15 man raid, 3 for 25 man raid, yellow text on top of screen", with in-combat resurrections defined as "like the Pyro
-and Necro's in-combat resurrections". The Mythic+ budget of one per run is a user decision.
+Zul'Gurub tester feedback of 2026-11-04: "Combat resurrection restriction supposed to be there per fight, [...] yellow
+text on top of screen", with in-combat resurrections defined as "like the Pyro and Necro's in-combat resurrections".
+The counts are a user decision of 2026-11-27 (ZG feedback round 12), which replaced the tester's original 2 and 3. The
+Mythic+ budget of one per run is a user decision.
 
 ## Behavior
 
@@ -13,8 +14,8 @@ Reborn from Ash (804231), Tidal Rebirth (801793), Spawn (805568), their ranks an
 Reincarnation, which only resurrect their owner (`SPELL_EFFECT_SELF_RESURRECT`), are not counted. Resurrections outside
 combat are not counted either.
 
-- **Raids, every difficulty:** a boss fight starts with 2 charges when 15 or fewer players (game masters excluded) are in
-  the instance at the pull, 3 when 16 or more. The charges are reset whenever an encounter enters `IN_PROGRESS` while no
+- **Raids, every difficulty:** a boss fight starts with 1 charge when fewer than 20 players (game masters excluded) are in
+  the instance at the pull, 2 when 20 or more. The charges are reset whenever an encounter enters `IN_PROGRESS` while no
   other encounter is in progress, so a wipe and the next pull start full, but a second boss pulled into a running fight
   shares its charges. They apply only while an encounter is in progress.
 - **Mythic+:** starting a keystone gives the run one charge for the whole run, in and out of boss fights.
