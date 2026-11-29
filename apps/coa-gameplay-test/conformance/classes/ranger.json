@@ -19773,6 +19773,27 @@
           }
         ]
       }
+    },
+    {
+      "spell": 807820,
+      "name": "Dust Toss (the dusted attacker misses every swing)",
+      "kind": "attacker_miss_share",
+      "variant": "attacker_miss",
+      "label_suffix": "attacker_miss",
+      "quote": "reducing their chance to hit by 100%",
+      "cast_spell": 807820,
+      "aura": 807820,
+      "aura_effect": 0,
+      "expected": 100,
+      "attackers": 1,
+      "caster_auras": [
+        801345
+      ],
+      "arm_ms": 245000,
+      "cycle_ms": 3500,
+      "settle_ms": 1200,
+      "parts": 2,
+      "observe_source": "Dust Toss 807820 Effect[0] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints -1001 + DieSides 1 = -1000, TARGET_UNIT_TARGET_ENEMY, DurationIndex 35 (4000 ms), RangeIndex 11 (0 to 15 yd), instant (Spell.dbc 4e4ed9ba). AuraEffect::HandleAscensionModHitChanceAll calls HandleModHitChance and HandleModSpellHitChance: on a creature the amount goes to m_modMeleeHitChance, which Unit::MeleeSpellMissChance subtracts from the attacker's hit. The tooltip states the literal 100%: a reduction of 100 points covers the whole chance to hit, so every swing of the dusted attacker is expected to miss (the DBC's 1000 points deliver at least that). One stationary attacker (single target) melees the caster; the control arm counts its swings and misses with no cast, the treatment arm recasts Dust Toss every 3500 ms (inside the 4000 ms aura; reset_cooldown fixture). Stances 536870912 (form 30): Elude 801345 is set on the caster right before every cast and cancelled right after it (a precondition fixture of the cast, as in the Dust Toss advantage, daze and stealth entries; cancelled so that the stealth never hides the caster from the attacker during the counted swings; the stealth clause is claim 418). Two parts of about 120 swings per arm each. Expected from the tooltip, never from a run; the 60% clamp of Unit::MeleeSpellMissChance (Unit.cpp:17004-17008) is not part of the expectation. Reference search 2026-11-28: coa-history 807820: 4 casts, 4 aura applications in 4 logs; log 2026-08-25-21.53.55 (fight with Anvilrage Footman): the dusted Footman swung 3 times at the Ranger's group member during the 4.3 s aura, all SWING_MISSED MISS (22:11:39.596, 40.665, 41.746); log 2026-08-04-15.08.00: the dusted Doomforge Arcanasmith's Arcane Bolt missed (MISS) 0.5 s after the aura; 3 of 3 swings cannot separate 100% from 60% (0.6^3 = 0.22). Nothing else found."
     }
   ],
   "player_observations": [],

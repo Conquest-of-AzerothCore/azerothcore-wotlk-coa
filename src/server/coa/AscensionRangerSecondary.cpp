@@ -24,6 +24,8 @@ constexpr uint32 Skydiver = 800684;
 constexpr uint32 Backstep = 800685;
 constexpr uint32 WoodlandStalker = 705034;
 constexpr uint32 SkullpiercerChain = 802036;
+constexpr uint32 DustToss = 807820;
+constexpr int32 GuaranteedMeleeMiss = 10001;
 
 std::mutex neurotoxinSilenceLock;
 std::map<std::pair<ObjectGuid, ObjectGuid>, int32> neurotoxinSilenceBonus;
@@ -311,6 +313,20 @@ class aura_ascension_ranger_freedom_recipients : public AuraScript
     }
 };
 
+class ranger_dust_toss_miss : public UnitScript
+{
+public:
+    ranger_dust_toss_miss() : UnitScript("ranger_dust_toss_miss", true,
+        {UNITHOOK_ON_BEFORE_ROLL_MELEE_OUTCOME_AGAINST}) { }
+
+    void OnBeforeRollMeleeOutcomeAgainst(Unit const* attacker, Unit const*, WeaponAttackType, int32&, int32&, int32&,
+        int32&, int32&, int32& miss, int32&, int32&, int32&) override
+    {
+        if (attacker && attacker->HasAura(DustToss))
+            miss = GuaranteedMeleeMiss;
+    }
+};
+
 class spell_ascension_ranger_polearm_gate : public SpellScript
 {
     PrepareSpellScript(spell_ascension_ranger_polearm_gate);
@@ -335,6 +351,7 @@ void AddSC_AscensionRangerSecondary()
     RegisterSpellScript(aura_ascension_ranger_advantage);
     new ranger_secondary_hits();
     new ranger_secondary_contracts();
+    new ranger_dust_toss_miss();
     RegisterSpellScript(spell_ascension_ranger_area_extra_targets);
     RegisterSpellScript(aura_ascension_ranger_freedom_recipients);
     RegisterSpellScript(spell_ascension_ranger_polearm_gate);

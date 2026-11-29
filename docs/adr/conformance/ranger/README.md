@@ -41,3 +41,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0035](0035-whipvine-arrow-roots-players-for-eight-seconds.md) | Whipvine Arrow roots players for 8 seconds | accepted |
 | [0036](0036-falconstrike-redirects-active-summons.md) | Falconstrike redirects the active summons to its target | accepted |
 | [0037](0037-marked-for-death-needs-a-dagger.md) | Marked for Death needs a dagger in either hand | accepted |
+| [0038](0038-dust-toss-forces-the-attackers-white-swings-to-miss.md) | Dust Toss forces the dusted attacker's white swings to miss | accepted |
