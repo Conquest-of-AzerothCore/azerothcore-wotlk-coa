@@ -601,6 +601,14 @@ from the expectation. A token's value includes its caster stat terms: Argent Bla
   (`SpellAuraEffects.cpp:6566`), whose hit labels carry the power term. The verdict keeps `full_value`,
   `power_term` and `judged_amount` in `detail.trigger_with_value`; a token without a power term at the measured
   stats is judged as before (ADR 1240, mentor D-292).
+- Periodic damage amounts (`aura_amount` of a fixed-roll effect whose `EffectApplyAuraName` is 3
+  PERIODIC_DAMAGE or 53 PERIODIC_LEECH): the expected value is the token times `(100 + percent) / 100` of every
+  `known_modifiers` damage row whose school mask meets the spell's `SchoolMask` and whose `known_aura` read is 1. The
+  server applies `SpellDamageBonusDone` to the amount when the aura is applied (`SpellAuraEffects.cpp:613-616`), and
+  `SpellPctDamageModsDone` brings in the class tuning aura (`Unit.cpp:9385`). This is the same fold a hit mean gets
+  (`hit-scenarios.md`). The verdict keeps `factor` and `modifiers` in `detail.done_damage_fold`, and its uint32
+  truncation (`Unit.cpp:9975`) lies within the deterministic margin. Other auras, absent known auras and other
+  schools are judged on the plain token (ADR 1373).
 - Counts (`max_stacks`): `measured == expected`, no tolerance.
 - Sign: the client shows `$sN`, `$mN` and `$MN` (with or without `$/N;` or a spell id) unsigned, while the
   `Spell.dbc` record is signed. The expected value of such a token takes the sign of the points it shows

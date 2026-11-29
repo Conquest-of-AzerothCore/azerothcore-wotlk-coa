@@ -119,6 +119,8 @@ BASE_ROLL_ONLY = 'base_roll_only'
 POWER_TERM_LABEL = 'power_term_label'
 TRIGGER_WITH_VALUE = 'trigger_with_value'
 TRIGGER_WITH_VALUE_CHECKS = ('effect_value', 'aura_amount')
+DONE_DAMAGE_AURAS = {3: 'SPELL_AURA_PERIODIC_DAMAGE', 53: 'SPELL_AURA_PERIODIC_LEECH'}
+DONE_DAMAGE_FOLD = 'done_damage_fold'
 PERIODIC_TRIGGER_SPELL_WITH_VALUE = 227
 CONTRAST_LABEL = 'contrast_label'
 BASE_ROLL_READ_STATUS = 'read_status'
@@ -958,7 +960,8 @@ def token_drift(expectation: Expectation, tokens: Tokens | None) -> str | None:
 
 
 def judge_token(base: Verdict, expectation: Expectation, run: Run, measured: float, tokens: Tokens,
-                tooltips: TooltipSource, name: str, class_file: dict | None = None) -> Verdict:
+                tooltips: TooltipSource, name: str, class_file: dict | None = None,
+                known_modifiers: list[dict] = ()) -> Verdict:
     index = int(ORDINAL.search(expectation.label).group(1))
     token = tokens.readout.values[index]
     if expectation.check == 'aura_duration_ms':
@@ -992,14 +995,25 @@ def judge_token(base: Verdict, expectation: Expectation, run: Run, measured: flo
     expected = undivided(token) / ticks if ticks else undivided(token)
     per_tick = (f', divided by its {ticks:g} ticks: {undivided(token):g} over the application, {expected:g} per '
                 'tick' if ticks else '')
+    fold = done_damage_fold(expectation, run, tooltips, effect, known_modifiers)
+    if fold is not None:
+        expected *= fold.factor
+        per_tick += fold.text
+
+    def folded(verdict: Verdict) -> Verdict:
+        if fold is None:
+            return verdict
+        return replace(verdict, detail={**(verdict.detail or {}), DONE_DAMAGE_FOLD: {
+            'factor': fold.factor, 'modifiers': fold.labels}})
+
     plain = PLAIN_TOKEN.fullmatch(token.text)
     if plain:
         points = displayed_points(tooltips, plain, token.spell_id or expectation.rank_id)
         why = (f'{token.text} is shown unsigned; the expected value takes the sign of its Spell.dbc points '
                f'{points}{per_tick}')
         signed = expected * plain_sign(points)
-        return (judge_fixed_per_level(base, expectation, run, measured, tokens, tooltips, index, signed, why)
-                or deterministic(base, measured, measured, signed, why, ticks or 1))
+        return folded(judge_fixed_per_level(base, expectation, run, measured, tokens, tooltips, index, signed, why)
+                      or deterministic(base, measured, measured, signed, why, ticks or 1))
     if measured * expected < 0:
         return replace(base, status='ambiguous_tooltip', measured=measured, expected=expected,
                        explanation=f'{token.text} evaluates to {expected:g}, the measured value has the opposite sign',
@@ -1016,8 +1030,36 @@ def judge_token(base: Verdict, expectation: Expectation, run: Run, measured: flo
         verdict = (judge_fixed_per_level(base, expectation, run, judged, tokens, tooltips, index, expected, why)
                    or deterministic(base, measured, judged, expected, why))
         return replace(verdict, detail={**(verdict.detail or {}), BONUS_DATA: terms.detail()})
-    return (judge_fixed_per_level(base, expectation, run, measured, tokens, tooltips, index, expected, why)
-            or deterministic(base, measured, measured, expected, why, ticks or 1))
+    return folded(judge_fixed_per_level(base, expectation, run, measured, tokens, tooltips, index, expected, why)
+                  or deterministic(base, measured, measured, expected, why, ticks or 1))
+
+
+@dataclass(frozen=True)
+class DoneDamageFold:
+    factor: float
+    text: str
+    labels: list[str]
+
+
+def done_damage_fold(expectation: Expectation, run: Run, tooltips: TooltipSource, effect: tuple[int, int] | None,
+                     known_modifiers) -> DoneDamageFold | None:
+    if expectation.check != 'aura_amount' or effect is None:
+        return None
+    spell_id, index = effect
+    aura = tooltips.spell_field(spell_id, f'EffectApplyAuraName[{index}]')
+    if aura not in DONE_DAMAGE_AURAS:
+        return None
+    school = tooltips.spell_field(spell_id, 'SchoolMask')
+    rows = [row for row in known_modifiers if row['applies_to'] == 'damage' and row['school_mask'] & school
+            and run.values.get(known_aura_label(row['spell_id']), 0) > 0]
+    if not rows:
+        return None
+    factor = math.prod((100 + row['percent']) / 100 for row in rows)
+    named = ', '.join(f'{known_label(row)} {row["percent"]:+d}%' for row in rows)
+    return DoneDamageFold(factor, f'; times {factor:g} for the known aura modifiers measured on the character '
+                                  f'({named}): SpellDamageBonusDone multiplies a {DONE_DAMAGE_AURAS[aura]} amount '
+                                  f'by them when the aura is applied (SpellAuraEffects.cpp:613-616, Unit.cpp:9385 '
+                                  f'and 9975)', [known_label(row) for row in rows])
 
 
 def base_roll_entry(tooltips: TooltipSource, spell_id: int, effect: int) -> dict | None:
@@ -6032,7 +6074,7 @@ def judge_expectation(manifest: dict, entry: dict, run: Run | None, expectation:
         return judge_gap_closer_distance(base, measured, float(expectation.displayed), rule)
     if check in TOKEN_CHECKS and rule.startswith(READ_RULE):
         verdict = judge_token(base, expectation, run, measured, tokens, tooltips, entry['spell_name'],
-                              manifest['class_file'])
+                              manifest['class_file'], manifest.get('known_modifiers', []))
         if check == 'effect_value':
             return calc_amount_verdict(replace(verdict, detail={**(verdict.detail or {}), 'scope': EFFECT_VALUE_SCOPE}),
                                        run, expectation)

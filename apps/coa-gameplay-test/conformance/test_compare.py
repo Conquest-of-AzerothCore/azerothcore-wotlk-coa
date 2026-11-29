@@ -839,6 +839,37 @@ class CompareTest(unittest.TestCase):
             self.assertEqual(verdict.status, 'alert')
             self.assertNotIn('trigger_with_value', verdict.detail or {})
 
+    DOT_TEXT = '${$m1+0+$RAP*.25}'
+
+    def dot_amount(self, measured, aura=3, school=1, tuning='1'):
+        label = '1001 aura_amount e0 #0'
+        reader = FakeTooltips([Displayed(self.DOT_TEXT, 196.0, 0, 'flat')],
+                              fields={(RANK, 'EffectApplyAuraName[0]'): aura, (RANK, 'SchoolMask'): school})
+        self.workspace.scenario(VALUE_KEY, 'value', [expectation(label, 'aura_amount', self.DOT_TEXT, 'read flat', 0)],
+                                [self.DOT_TEXT], [assert_step(label, measured)])
+        verdicts = {verdict.label: verdict for verdict in self.verdicts(reader, **{'known_aura 887007': tuning})}
+        return verdicts[label]
+
+    def test_a_periodic_damage_amount_carries_the_known_damage_modifiers(self):
+        verdict = self.dot_amount('156')
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.expected, 196 * 0.8)
+        self.assertEqual(verdict.detail['done_damage_fold'],
+                         {'factor': 0.8, 'modifiers': ['known aura 887007 effect 0 aura 341']})
+        self.assertIn('SpellAuraEffects.cpp:613-616', verdict.explanation)
+        self.fresh()
+        self.assertEqual(self.dot_amount('196').status, 'alert')
+        self.fresh()
+        self.assertEqual(self.dot_amount('156', aura=53).status, 'ok')
+
+    def test_an_absent_tuning_aura_another_aura_or_school_keeps_the_plain_token(self):
+        for changes in ({'tuning': '0'}, {'aura': 4}, {'school': 0}):
+            with self.subTest(changes=changes):
+                self.fresh()
+                verdict = self.dot_amount('196', **changes)
+                self.assertEqual((verdict.status, verdict.expected), ('ok', 196.0))
+                self.assertNotIn('done_damage_fold', verdict.detail or {})
+
     def test_an_aura_227_carrier_without_a_power_term_keeps_its_plain_judgement(self):
         for verdict in self.carrier_verdicts(term=0.0):
             self.assertEqual(verdict.status, 'ok')
