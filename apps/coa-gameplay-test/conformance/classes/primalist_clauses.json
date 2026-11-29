@@ -297,12 +297,14 @@
   },
   {
     "spell": 300695,
-    "clause": "and haste by ${$m2}% for $d,",
+    "clause": "and melee haste by ${$m2}% for $d,",
     "kind": "claim",
     "claims": [
       {
-        "claim": "and haste by ${$m2}%",
-        "labels": []
+        "claim": "and melee haste by ${$m2}%",
+        "labels": [
+          "300695 behaviour_metric_delta haste"
+        ]
       },
       {
         "claim": "for $d",
@@ -1051,16 +1053,29 @@
           "502732 behaviour_metric_delta radius_8yd"
         ]
       }
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-19 A (2026-11-29, Primalist ADR 0019): keep the 8 bleed ticks (EXTRA_INITIAL_PERIOD, live, Witch Hunter D-143) and count the extra initial tick in the text formula.",
+      "spell": 502732,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 502732,
-    "clause": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
+    "clause": "causing them to bleed, dealing ${(($504684d*1000/$504684t1)+1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
     "kind": "claim",
     "claims": [
       {
-        "claim": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage",
-        "labels": []
+        "claim": "causing them to bleed, dealing ${(($504684d*1000/$504684t1)+1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage",
+        "labels": [
+          "502732 behaviour_metric_delta bleed_base",
+          "502732 behaviour_metric_delta bleed_ap"
+        ]
       },
       {
         "claim": "over $504684d",
@@ -1068,7 +1083,18 @@
           "502732 behaviour_metric_delta bleed_duration_21s"
         ]
       }
-    ]
+    ],
+    "dbc_clause": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-19 A (2026-11-29, Primalist ADR 0019): keep the 8 bleed ticks (EXTRA_INITIAL_PERIOD, live, Witch Hunter D-143) and count the extra initial tick in the text formula.",
+      "spell": 502732,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500943,
@@ -4089,7 +4115,7 @@
   },
   {
     "spell": 681424,
-    "clause": "Throw a hammer at an enemy$?s680405[ and up to $x nearby enemies,][] dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
+    "clause": "Throw a hammer at an enemy$?s681435[ and up to $x nearby enemies,][] dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
     "kind": "claim",
     "claims": [
       {
@@ -4102,12 +4128,23 @@
         ]
       },
       {
-        "claim": "$?s680405[ and up to $x nearby enemies,][]",
+        "claim": "$?s681435[ and up to $x nearby enemies,][]",
         "labels": [
-          "681424 behaviour_metric_delta nearby_enemies_680405"
+          "681424 behaviour_metric_delta nearby_enemies_681435"
         ]
       }
-    ]
+    ],
+    "dbc_clause": "Throw a hammer at an enemy$?s680405[ and up to $x nearby enemies,][] dealing ${$m1+0+$spn*0.355+$AP*0.155} Physical damage",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Mountain Hammer gates its extra targets on Hammer Time! 681435 instead of Everythings A Nail 680405.",
+      "spell": 681424,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 681424,
@@ -4116,7 +4153,17 @@
       "681424 behaviour_metric_delta stun_duration",
       "681424 behaviour_metric_delta stun_interrupt"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Mountain Hammer gates its extra targets on Hammer Time! 681435 instead of Everythings A Nail 680405.",
+      "spell": 681424,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 681281,
@@ -4241,15 +4288,36 @@
     "labels": [
       "681479 behaviour_metric_delta stamina"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Mountain Thane rank 2 says 'to stack 2 additional times' as its +2 SPELLMOD_MAX_STACKS effect and live (7 stacks) do.",
+      "spell": 681479,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 681479,
-    "clause": "and causes Earth's Rage to stack 1 additional times.",
+    "clause": "and causes Earth's Rage to stack 2 additional times.",
     "labels": [
       "681479 behaviour_metric_delta earths_rage_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "and causes Earth's Rage to stack 1 additional times.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Mountain Thane rank 2 says 'to stack 2 additional times' as its +2 SPELLMOD_MAX_STACKS effect and live (7 stacks) do.",
+      "spell": 681479,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 681480,
@@ -4718,12 +4786,14 @@
   },
   {
     "spell": 706201,
-    "clause": "and haste by ${$m2}% for $d,",
+    "clause": "and melee haste by ${$m2}% for $d,",
     "kind": "claim",
     "claims": [
       {
-        "claim": "and haste by ${$m2}%",
-        "labels": []
+        "claim": "and melee haste by ${$m2}%",
+        "labels": [
+          "706201 behaviour_metric_delta haste"
+        ]
       },
       {
         "claim": "for $d",
@@ -5554,11 +5624,21 @@
           "802557 behaviour_metric_delta primary_ap"
         ]
       }
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-10 A (2026-11-29, Primalist ADR 0019): Totemic Smash stays uncapped as on live; the text drops 'up to $500945i' and keeps 'within $500945a1 yds' (controller ruling OQ-2).",
+      "spell": 802557,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 802557,
-    "clause": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+    "clause": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
     "kind": "claim",
     "claims": [
       {
@@ -5569,9 +5649,9 @@
         ]
       },
       {
-        "claim": "to up to $500945i enemies",
+        "claim": "to enemies",
         "labels": [
-          "802557 behaviour_metric_delta aoe_target_cap"
+          "802557 behaviour_metric_delta aoe_uncapped"
         ]
       },
       {
@@ -5580,7 +5660,18 @@
           "802557 behaviour_metric_delta aoe_radius_edge"
         ]
       }
-    ]
+    ],
+    "dbc_clause": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-10 A (2026-11-29, Primalist ADR 0019): Totemic Smash stays uncapped as on live; the text drops 'up to $500945i' and keeps 'within $500945a1 yds' (controller ruling OQ-2).",
+      "spell": 802557,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 800180,
@@ -6342,22 +6433,22 @@
   },
   {
     "spell": 582532,
-    "clause": "Bring forth a massive stalagmite from the ground beneath an enemy and up to $?s706173[6][4] nearby enemies,",
+    "clause": "Bring forth a massive stalagmite from the ground beneath an enemy and up to 4 nearby enemies,",
     "kind": "claim",
-    "claims": [
-      {
-        "claim": "Bring forth a massive stalagmite from the ground beneath an enemy and up to 4 nearby enemies,",
-        "labels": [
-          "582532 behaviour_metric_delta target_cap_5"
-        ]
-      },
-      {
-        "claim": "$?s706173[6][] nearby enemies,",
-        "labels": [
-          "582532 behaviour_metric_delta terrasmash_706173_targets"
-        ]
-      }
-    ]
+    "dbc_clause": "Bring forth a massive stalagmite from the ground beneath an enemy and up to $?s706173[6][4] nearby enemies,",
+    "labels": [
+      "582532 behaviour_metric_delta target_cap_5"
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Seismic Spike says 'up to 4 nearby enemies'; the Terrasmash 706173 conditional names an unobtainable spell.",
+      "spell": 582532,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 582532,
@@ -6368,7 +6459,17 @@
       "582532 behaviour_metric_delta damage_ap",
       "582532 behaviour_metric_delta damage_sp_nature_aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Seismic Spike says 'up to 4 nearby enemies'; the Terrasmash 706173 conditional names an unobtainable spell.",
+      "spell": 582532,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 582532,
@@ -6377,7 +6478,17 @@
       "582532 behaviour_metric_delta rage_single_target",
       "582532 behaviour_metric_delta rage_multi_target"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Seismic Spike says 'up to 4 nearby enemies'; the Terrasmash 706173 conditional names an unobtainable spell.",
+      "spell": 582532,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 582532,
@@ -6385,7 +6496,17 @@
     "labels": [
       "582532 behaviour_metric_delta earthshaping_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Seismic Spike says 'up to 4 nearby enemies'; the Terrasmash 706173 conditional names an unobtainable spell.",
+      "spell": 582532,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 582532,
@@ -6394,7 +6515,17 @@
       "582532 behaviour_metric_delta shared_refusal_crash",
       "582532 behaviour_metric_delta shared_refusal_grasp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Seismic Spike says 'up to 4 nearby enemies'; the Terrasmash 706173 conditional names an unobtainable spell.",
+      "spell": 582532,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804664,
@@ -7556,12 +7687,23 @@
   },
   {
     "spell": 809937,
-    "clause": "Creates a Dreamway to Bough Shadow in Duskwood, allowing party and raid members to teleport there.",
+    "clause": "Creates a Dreamway to The Twilight Grove in Duskwood, allowing party and raid members to teleport there.",
     "labels": [
       "809937 behaviour_metric_delta portal_teleport",
-      "809937 behaviour_metric_delta literal_bough_shadow_alert"
+      "809937 behaviour_metric_delta named_destination"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "Creates a Dreamway to Bough Shadow in Duskwood, allowing party and raid members to teleport there.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Dreamway: Twilight Grove names The Twilight Grove instead of the copy-paste Bough Shadow.",
+      "spell": 809937,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 809937,
@@ -7569,16 +7711,37 @@
     "labels": [
       "809937 behaviour_metric_delta portal_teleport"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Dreamway: Twilight Grove names The Twilight Grove instead of the copy-paste Bough Shadow.",
+      "spell": 809937,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 809938,
-    "clause": "Creates a Dreamway to Bough Shadow in The Hinterlands, allowing party and raid members to teleport there.",
+    "clause": "Creates a Dreamway to Seradane in The Hinterlands, allowing party and raid members to teleport there.",
     "labels": [
       "809938 behaviour_metric_delta portal_teleport",
-      "809938 behaviour_metric_delta literal_bough_shadow_alert"
+      "809938 behaviour_metric_delta named_destination"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "Creates a Dreamway to Bough Shadow in The Hinterlands, allowing party and raid members to teleport there.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Dreamway: Seradane names Seradane instead of the copy-paste Bough Shadow.",
+      "spell": 809938,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 809938,
@@ -7586,6 +7749,16 @@
     "labels": [
       "809938 behaviour_metric_delta portal_teleport"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261129_40_primalist_client_texts.sql",
+      "commit": "b54bfeb1ab",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019): Dreamway: Seradane names Seradane instead of the copy-paste Bough Shadow.",
+      "spell": 809938,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   }
 ]

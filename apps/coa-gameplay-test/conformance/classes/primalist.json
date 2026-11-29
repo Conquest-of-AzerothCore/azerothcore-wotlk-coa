@@ -3202,11 +3202,11 @@
     },
     {
       "spell": 681479,
-      "name": "Mountain Thane R2 (Earth's Rage stack cap vs literal tooltip '1 additional times')",
+      "name": "Mountain Thane R2 (Earth's Rage stacks 2 additional times: cap 5 -> 7)",
       "kind": "metric_delta",
       "variant": "earths_rage_stacks",
       "label_suffix": "earths_rage_stacks",
-      "quote": "and causes Earth's Rage to stack 1 additional times.",
+      "quote": "and causes Earth's Rage to stack 2 additional times.",
       "trigger_spell": 806068,
       "gate_spell": 681479,
       "target": "caster",
@@ -3225,12 +3225,12 @@
         "spell": 806068
       },
       "before_expected": 5,
-      "expected": 6,
+      "expected": 7,
       "tolerance": 0,
       "wait_ms": 300,
       "expire_ms": 9000,
       "void_on_cast_failure": true,
-      "observe_source": "Literal tooltip of 681479 in /srv/coa/server-data/dbc/Spell.dbc states 'causes Earth's Rage to stack 1 additional times' (base 5 + 1 = 6), whereas 681479 Effect[1] aura 107 SPELLMOD_MAX_STACKS (MiscValue 31) has BasePoints 1 + DieSides 1 = +2 (5 + 2 = 7). Eight real casts of 806068 (7 setup + 1 trigger) cap at 5 without 681479; expecting literal tooltip 6 reproduces the tooltip-vs-DBC mismatch cleanly as an alert if the server applies 7. Reference search 2026-11-27: coa-history 0 events (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
+      "observe_source": "681479 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 31 (SPELLMOD_MAX_STACKS) BasePoints 1 + DieSides 1 = +2 (Spell.dbc); owner decision OD-20 A (2026-11-29, Primalist ADR 0019) streams the text as 'to stack 2 additional times' (rev_20261129_40_primalist_client_texts.sql; the DBC said '1 additional times', rank 1 680404 BasePoints 0 = +1 says '1 additional time'). Live coa-history: Earth's Rage reaches 7 stacks 329 times (Gromi Log 150). Eight real casts of 806068 (7 setup + 1 trigger) cap at 5 without 681479 and at 5 + 2 = 7 with it (tol 0 excludes 6 and 8). Reference search 2026-11-27: coa-history 0 events for 681479 itself (passive talent); ~/CoaServer/reference (coabuildhub/extracted/advancement.tsv, mind_of_ascension_talent.csv) checked; installed server /srv/coa/server-data/dbc/Spell.dbc governs."
     },
     {
       "spell": 680408,
@@ -19786,7 +19786,7 @@
     },
     {
       "spell": 300695,
-      "name": "Blessed by the Earth (Earth's Rage 806068 increases haste by 3%: MH 2400 -> 2330.1 ms)",
+      "name": "Blessed by the Earth (Earth's Rage 806068 increases melee haste by 3%: MH 2400 -> 2330.1 ms)",
       "kind": "metric_delta",
       "variant": "haste",
       "label_suffix": "haste",
@@ -19821,7 +19821,7 @@
         "duration_ms": 8000
       },
       "void_on_cast_failure": true,
-      "observe_source": "${$m2}% = 3% (Spell.dbc 806068 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE, MiscValue 127, BasePoints 2 + DieSides 1 = +3%; SpellAuraEffects.cpp:5115-5132; modifies melee haste only while 806068's tooltip says bare 'haste', so this entry is kept unlinked from primalist_clauses.json pending owner ruling Q-pr-h4-1 per Mentor Decision D-8). Mountain King set (dual 2028 Hammer, base MH speed 2400 ms): 1 stack of 806068 granted via Quake 505157 reduces attack_time_ms from 2400 to 2400 / 1.03 = 2330.097 ms (tolerance 2 excludes 2400, +-10% of -69.9 ms [2337.1, 2323.1], and doubled 2264.2 ms); ended_read confirms return to 2400 ms after 9000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul carry older 2% value vs installed Spell.dbc 3% (installed Spell.dbc governs)."
+      "observe_source": "${$m2}% = 3% (Spell.dbc 806068 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE, MiscValue 127, BasePoints 2 + DieSides 1 = +3%; SpellAuraEffects.cpp:5115-5132; melee haste only; owner decision OD-18 A (2026-11-29, Primalist ADR 0019) keeps the server and streams 806068 as 'and melee haste by ${$m2}%' (rev_20261129_40_primalist_client_texts.sql), so this entry proves that claim). Mountain King set (dual 2028 Hammer, base MH speed 2400 ms): 1 stack of 806068 granted via Quake 505157 reduces attack_time_ms from 2400 to 2400 / 1.03 = 2330.097 ms (tolerance 2 excludes 2400, +-10% of -69.9 ms [2337.1, 2323.1], and doubled 2264.2 ms); ended_read confirms return to 2400 ms after 9000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul carry older 2% value vs installed Spell.dbc 3% (installed Spell.dbc governs)."
     },
     {
       "spell": 300695,
@@ -20946,7 +20946,7 @@
     },
     {
       "spell": 706201,
-      "name": "Stonefaced (2 stacks of Earth's Rage 806068 increase haste by 6%: War Maul 3300 -> 3113.2 ms)",
+      "name": "Stonefaced (2 stacks of Earth's Rage 806068 increase melee haste by 6%: War Maul 3300 -> 3113.2 ms)",
       "kind": "metric_delta",
       "variant": "haste",
       "label_suffix": "haste",
@@ -20973,7 +20973,7 @@
         "duration_ms": 8000
       },
       "void_on_cast_failure": true,
-      "observe_source": "${$m2}% = 3% per stack (Spell.dbc 806068 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE +3%; modifies melee haste only while 806068's tooltip says bare 'haste', so this entry is kept unlinked from primalist_clauses.json pending owner ruling Q-pr-h4-1 per Mentor Decision D-8). Default Wildwalker set (2533 War Maul, base MH speed 3300 ms): 2 stacks via 582532 + 706201 give +6% melee haste -> 3300 / 1.06 = 3113.2075 ms (tolerance 2 excludes 3300, 1 stack 3203.9 ms, +-10% of -186.8 ms [3131.9, 3094.5], and doubled 2946.4 ms); ended_read confirms return to 3300 ms after 9000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul carry older 2% vs installed Spell.dbc 3%."
+      "observe_source": "${$m2}% = 3% per stack (Spell.dbc 806068 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE +3%; melee haste only; owner decision OD-18 A (2026-11-29, Primalist ADR 0019) keeps the server and streams 806068 as 'and melee haste by ${$m2}%' (rev_20261129_40_primalist_client_texts.sql), so this entry proves that claim). Default Wildwalker set (2533 War Maul, base MH speed 3300 ms): 2 stacks via 582532 + 706201 give +6% melee haste -> 3300 / 1.06 = 3113.2075 ms (tolerance 2 excludes 3300, 1 stack 3203.9 ms, +-10% of -186.8 ms [3131.9, 3094.5], and doubled 2946.4 ms); ended_read confirms return to 3300 ms after 9000 ms. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 806068 2385 REFRESH / 1965 APPLIED_DOSE in 28-29 logs; coabuildhub/bindmysoul carry older 2% vs installed Spell.dbc 3%."
     },
     {
       "spell": 706201,
@@ -23595,13 +23595,13 @@
     },
     {
       "spell": 681424,
-      "name": "Mountain Hammer (tooltip $?s680405 mismatch alert: 680405 grants 0 extra nearby targets)",
+      "name": "Mountain Hammer (Hammer Time! 681435 adds the nearby enemies its text gates on)",
       "kind": "metric_delta",
-      "variant": "nearby_enemies_680405",
-      "label_suffix": "nearby_enemies_680405",
-      "quote": "$?s680405[ and up to $x nearby enemies,][]",
+      "variant": "nearby_enemies_681435",
+      "label_suffix": "nearby_enemies_681435",
+      "quote": "$?s681435[ and up to $x nearby enemies,][]",
       "trigger_spell": 681424,
-      "gate_spell": 680405,
+      "gate_spell": 681435,
       "target": "dummy",
       "measure_actor": "caster",
       "cast_power": 1000,
@@ -23626,7 +23626,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Reproducing alert for DBC tooltip mismatch across all 6 ranks of Mountain Hammer (681130, 681420..681424): Description[enUS] writes '$?s680405[ and up to $x nearby enemies,][]', gating the multi-target text on 680405 (Everythings A Nail: Effect[0] aura 108 SPELLMOD_DAMAGE +50%, 0 jump targets) instead of 681435 (Hammer Time!: Effect[0] aura 107 SPELLMOD_JUMP_TARGETS +5, already proven in 681435). With 6 dummies inside 10 yd, learning 680405 leaves Mountain Hammer hitting only 1 enemy (cumulative 2, gain 1 vs expected 5) -> genuine ALERT. Reference search 2026-11-27: see damage_base."
+      "observe_source": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019) streams all 6 Mountain Hammer ranks (681130, 681420..681424) with '$?s681435[ and up to $x nearby enemies,][]' (rev_20261129_40_primalist_client_texts.sql) instead of the DBC's $?s680405 (Everythings A Nail: Effect[0] aura 108 SPELLMOD_DAMAGE, no jump targets). 681435 Hammer Time! Effect[0] aura 107 SPELLMOD_JUMP_TARGETS MiscValue 17 BasePoints 4 + DieSides 1 = +5 on mask [0] 0x100000 (Mountain Hammer); Spell::SelectImplicitChainTargets gives maxTargets 5 (1 primary + 4 extra, as the passing 681435 count entry proves). With the primary plus 5 area dummies at 3.5..5.5 yd (inside the 10 yd jump radius, headroom 1), one cast before learning 681435 hits 1 and one cast after hits 5: cumulative area_sum 1 -> 6, gain 5 (tol 0 excludes a single-target cast and 6 targets). Live coa-history: Mountain Hammer 56 hits. Reference search 2026-11-27: see damage_base."
     },
     {
       "spell": 681424,
@@ -29361,7 +29361,7 @@
       "kind": "metric_delta",
       "variant": "target_cap_5",
       "label_suffix": "target_cap_5",
-      "quote": "Bring forth a massive stalagmite from the ground beneath an enemy and up to $?s706173[6][4] nearby enemies,",
+      "quote": "Bring forth a massive stalagmite from the ground beneath an enemy and up to 4 nearby enemies,",
       "trigger_spell": 582532,
       "target": "dummy",
       "measure_actor": "caster",
@@ -29386,43 +29386,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 582532 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, TargetA 6 TARGET_UNIT_TARGET_ENEMY, EffectChainTarget[0] 5, MaxAffectedTargets 5, RadiusIndex 14 = 8 yd (Spell.cpp:1930-1952 SelectImplicitChainTargets). Places primary dummy at 3.0 yd plus 5 area_dummies at 3.2..4.0 yd (6 total inside 8 yd, headroom 1): area_sum spell_damage_count reads 0 in uncast control and exactly 5 after casting 582532 (tol 0, excludes 1 single-target and 6 over-cap). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 582532 has 590 CAST_SUCCESS / 2059 SPELL_DAMAGE across 12 logs (mean 3.49 hits/cast), 681356 has 2880 ENERGIZE (4..6 Rage, mean 4.0); coabuildhub 804433 matches verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
-    },
-    {
-      "spell": 582532,
-      "name": "Seismic Spike (conditional $?s706173[6][] grants 6 nearby = 7 total targets)",
-      "kind": "metric_delta",
-      "variant": "terrasmash_706173_targets",
-      "label_suffix": "terrasmash_706173_targets",
-      "quote": "Bring forth a massive stalagmite from the ground beneath an enemy and up to $?s706173[6][4] nearby enemies,",
-      "trigger_spell": 582532,
-      "gate_spell": 706173,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "cast_power": 2000,
-      "area_dummies": [
-        3.2,
-        3.4,
-        3.6,
-        3.8,
-        4.0,
-        4.2,
-        4.4
-      ],
-      "area_sum": true,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 582532,
-        "target": "dummy"
-      },
-      "before_expected": 5,
-      "expected": 12,
-      "expected_gain": 7,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Conditional '$?s706173[6][4] nearby enemies': Spell.dbc 706173 (Terrasmash) carries Effect[2] aura 107 SPELLMOD_JUMP_TARGETS +2 on Mask[6] 16 (Seismic Spike), but Attributes 384 (DO_NOT_DISPLAY|DO_NOT_LOG, lacks SPELL_ATTR0_PASSIVE 64) and DurationIndex 0, and coa-obtainable --class 31 706173 reports NOT FOUND (no CharacterAdvancement, trainer, or calculator row; superseded by 574326 Tears of the Earthmother +4 targets). Places 8 dummies inside 8 yd (headroom 1 beyond 7): reads 5 hits before learning 706173 and tests whether learning 706173 raises hits to 7 (cumulative area_sum 5 -> 12, expected_gain 7, tol 0; alerts if 706173 does not apply as a passive). Reference search 2026-11-27: see target_cap_5."
+      "observe_source": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019) streams 'up to 4 nearby enemies' (rev_20261129_40_primalist_client_texts.sql) instead of the unobtainable Terrasmash 706173 conditional '$?s706173[6][4]'. Spell.dbc 582532 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, TargetA 6 TARGET_UNIT_TARGET_ENEMY, EffectChainTarget[0] 5, MaxAffectedTargets 5, RadiusIndex 14 = 8 yd (Spell.cpp:1930-1952 SelectImplicitChainTargets). Places primary dummy at 3.0 yd plus 5 area_dummies at 3.2..4.0 yd (6 total inside 8 yd, headroom 1): area_sum spell_damage_count reads 0 in uncast control and exactly 5 after casting 582532 (tol 0, excludes 1 single-target and 6 over-cap). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 582532 has 590 CAST_SUCCESS / 2059 SPELL_DAMAGE across 12 logs (mean 3.49 hits/cast), 681356 has 2880 ENERGIZE (4..6 Rage, mean 4.0); coabuildhub 804433 matches verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 582532,
@@ -29774,7 +29738,7 @@
       "kind": "metric_delta",
       "variant": "aoe_base",
       "label_suffix": "aoe_base",
-      "quote": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+      "quote": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
       "trigger_spell": 802557,
       "target": "dummy",
       "measure_actor": "caster",
@@ -29823,7 +29787,7 @@
       "kind": "metric_delta",
       "variant": "aoe_ap",
       "label_suffix": "aoe_ap",
-      "quote": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+      "quote": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
       "trigger_spell": 802557,
       "target": "dummy",
       "measure_actor": "caster",
@@ -29869,11 +29833,11 @@
     },
     {
       "spell": 802557,
-      "name": "Totemic Smash (AoE caps at up to 5 enemies)",
+      "name": "Totemic Smash (AoE strikes every enemy in range: no target cap, OD-10 A)",
       "kind": "metric_delta",
-      "variant": "aoe_target_cap",
-      "label_suffix": "aoe_target_cap",
-      "quote": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+      "variant": "aoe_uncapped",
+      "label_suffix": "aoe_uncapped",
+      "quote": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
       "trigger_spell": 802557,
       "target": "dummy",
       "measure_actor": "caster",
@@ -29884,7 +29848,11 @@
         3.2,
         3.3,
         3.4,
-        3.5
+        3.5,
+        3.6,
+        3.7,
+        3.8,
+        3.9
       ],
       "area_sum": true,
       "metric": "spell_damage_count",
@@ -29893,12 +29861,12 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 5,
+      "expected": 10,
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip states 'to up to $500945i[=5] enemies'. Places primary dummy at 3.0 yd plus 5 area_dummies at 3.1..3.5 yd (6 enemies total within 0.5 yd of primary, well inside both 5 yd and 8 yd): expects area_sum spell_damage_count == 5 (headroom 1 unstruck). Note: Spell.dbc 802557 has MaxAffectedTargets 0 (only 500945 carries MaxAffectedTargets 5), so uncapped 6 hits alerts as a server/DBC defect. Reference search 2026-11-27: see primary_base."
+      "observe_source": "Owner decision OD-10 A (2026-11-29, Primalist ADR 0019): Totemic Smash is uncapped as on live (coa-history: up to 9, 7 and 20-31 targets per cast) and its text drops 'up to $500945i' (rev_20261129_40_primalist_client_texts.sql; controller ruling OQ-2 wording 'to enemies within $500945a1 yds'). Spell.dbc 802557 MaxAffectedTargets 0 (only 500945 carries MaxAffectedTargets 5). Places the primary dummy at 3.0 yd plus 9 area_dummies at 3.1..3.9 yd (10 enemies, all within 0.9 yd of the primary and inside both the 5 yd DBC and 8 yd tooltip radii; 10 creatures stay under the 12-creature harness cap): area_sum spell_damage_count reads 0 in the uncast control and 10 after one cast (tol 0 excludes the old 5-target cap and any cap from 6 to 9). Reference search 2026-11-27: see primary_base."
     },
     {
       "spell": 802557,
@@ -29906,7 +29874,7 @@
       "kind": "radius_edge",
       "variant": "aoe_radius_edge",
       "label_suffix": "aoe_radius_edge",
-      "quote": "Deals an additional ${$m2+$AP*0.35} damage to up to $500945i enemies within $500945a1 yds.",
+      "quote": "Deals an additional ${$m2+$AP*0.35} damage to enemies within $500945a1 yds.",
       "gate_spell": 802557,
       "cast_spell": 802557,
       "hit_spell": 802557,
@@ -45368,7 +45336,7 @@
       "kind": "metric_delta",
       "variant": "bleed_base",
       "label_suffix": "bleed_base",
-      "quote": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
+      "quote": "causing them to bleed, dealing ${(($504684d*1000/$504684t1)+1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
       "trigger_spell": 502732,
       "gate_timing": "start",
       "trigger_only_after": true,
@@ -45422,7 +45390,7 @@
       "wait_ms": 22000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Per-tick formula $504684m1+$504684ppl1+$AP*0.05 at level 60, ref AP 126 (Spell.dbc 504684 BasePoints 75 + DieSides 1 = 76, RealPointsPerLevel 0.458333, BaseLevel 55, MaxLevel 61 -> int32(76 + 5*0.458333) = 78; primalist_primal_shred_bleed AscensionPrimalistTalents.cpp:247,255-270 adds 0.05 * owner AP = 6.3 -> 84.3; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 \u2014 G-7 cast spell governs; Bear family passive 17208 SkillLine 210 Effect[0] aura 79 adds +5% Physical -> int(84.3*1.05) = 88/tick; periodic bleed ignores armor and player tuning auras 887019/887084 do not apply to pet). D-9 / Q-pr-e2a-1: 504684 carries AttributesEx5 0x8200 (0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD) over DurationIndex 86 (21000 ms) / Amplitude 3000 ms -> 8 ticks (1 immediate + 7 periodic; archived live Ascension coa-history confirms 648/648 immediate ticks and 109/115 full-duration 8-tick casts, e.g. 2026-08-16-18.59.34 19:03:20.118..19:03:41.089, vs literal 7-tick tooltip formula $504684d*1000/$504684t1 = 616); kept passing at 8*88 = 704 ([696, 712]) and unlabelled in primalist_clauses.json pending owner ruling on Option A (adopt Witch Hunter D-143) vs Option B (literal 7-tick alert). Level-60 pet with settle_ms 3500 (61017) and 33143 on dummy (snapshotted at apply, AscensionPrimalistTalents.cpp:228-237); paired with bleed_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "Per-tick formula $504684m1+$504684ppl1+$AP*0.05 at level 60, ref AP 126 (Spell.dbc 504684 BasePoints 75 + DieSides 1 = 76, RealPointsPerLevel 0.458333, BaseLevel 55, MaxLevel 61 -> int32(76 + 5*0.458333) = 78; primalist_primal_shred_bleed AscensionPrimalistTalents.cpp:247,255-270 adds 0.05 * owner AP = 6.3 -> 84.3; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 \u2014 G-7 cast spell governs; Bear family passive 17208 SkillLine 210 Effect[0] aura 79 adds +5% Physical -> int(84.3*1.05) = 88/tick; periodic bleed ignores armor and player tuning auras 887019/887084 do not apply to pet). D-9 / Q-pr-e2a-1: 504684 carries AttributesEx5 0x8200 (0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD) over DurationIndex 86 (21000 ms) / Amplitude 3000 ms -> 8 ticks (1 immediate + 7 periodic; archived live Ascension coa-history confirms 648/648 immediate ticks and 109/115 full-duration 8-tick casts, e.g. 2026-08-16-18.59.34 19:03:20.118..19:03:41.089, vs the DBC 7-tick formula $504684d*1000/$504684t1 = 616); owner decision OD-19 A (2026-11-29, Primalist ADR 0019, Witch Hunter D-143 precedent) keeps 8 ticks and streams the formula as ${(($504684d*1000/$504684t1)+1)*(...)} (rev_20261129_40_primalist_client_texts.sql), so 8*88 = 704 ([696, 712]) proves the claim. Level-60 pet with settle_ms 3500 (61017) and 33143 on dummy (snapshotted at apply, AscensionPrimalistTalents.cpp:228-237); paired with bleed_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 502732,
@@ -45430,7 +45398,7 @@
       "kind": "metric_delta",
       "variant": "bleed_ap",
       "label_suffix": "bleed_ap",
-      "quote": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
+      "quote": "causing them to bleed, dealing ${(($504684d*1000/$504684t1)+1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
       "trigger_spell": 502732,
       "gate_timing": "start",
       "trigger_only_after": true,
@@ -45485,7 +45453,7 @@
       "wait_ms": 22000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner AP scaling arm for Primal Shred 504684 (AscensionPrimalistTalents.cpp:247,267-268 adds 0.05 * owner AP per tick; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 \u2014 G-7 cast spell governs; Bear passive 17208 adds +5% Physical). D-9 / Q-pr-e2a-1: 504684 AttributesEx5 0x200 EXTRA_INITIAL_PERIOD delivers 8 ticks (live coa-history 648/648 immediate + 109/115 full-duration 8-tick casts vs literal 7-tick tooltip formula 7966); kept passing at owner AP 126 + 20000 = 20126 -> tick int((78 + 0.05*20126) * 1.05) = 1138 -> 8*1138 = 9104 ([9070, 9138]) and unlabelled in primalist_clauses.json pending owner ruling (Option A adopt D-143 vs Option B literal 7-tick alert). Level-60 pet with settle_ms 3500 (61017) and 33143 snapshotted at apply on dummy; uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "Owner AP scaling arm for Primal Shred 504684 (AscensionPrimalistTalents.cpp:247,267-268 adds 0.05 * owner AP per tick; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 \u2014 G-7 cast spell governs; Bear passive 17208 adds +5% Physical). D-9 / Q-pr-e2a-1: 504684 AttributesEx5 0x200 EXTRA_INITIAL_PERIOD delivers 8 ticks (live coa-history 648/648 immediate + 109/115 full-duration 8-tick casts vs the DBC 7-tick formula 7966); owner decision OD-19 A (2026-11-29, Primalist ADR 0019) streams the 8-tick formula ${(($504684d*1000/$504684t1)+1)*(...)}, so owner AP 126 + 20000 = 20126 -> tick int((78 + 0.05*20126) * 1.05) = 1138 -> 8*1138 = 9104 ([9070, 9138]) proves the claim. Level-60 pet with settle_ms 3500 (61017) and 33143 snapshotted at apply on dummy; uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 502732,
@@ -45493,7 +45461,7 @@
       "kind": "metric_delta",
       "variant": "bleed_duration_21s",
       "label_suffix": "bleed_duration_21s",
-      "quote": "causing them to bleed, dealing ${($504684d*1000/$504684t1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
+      "quote": "causing them to bleed, dealing ${(($504684d*1000/$504684t1)+1)*($504684m1+$504684ppl1+$AP*0.05)} Physical damage over $504684d.",
       "trigger_spell": 502732,
       "gate_timing": "start",
       "trigger_only_after": true,
@@ -46641,7 +46609,7 @@
       "kind": "portal_teleport",
       "variant": "portal_teleport",
       "label_suffix": "portal_teleport",
-      "quote": "Creates a Dreamway to Bough Shadow in Duskwood, allowing party and raid members to teleport there. Lasts $d.",
+      "quote": "Creates a Dreamway to The Twilight Grove in Duskwood, allowing party and raid members to teleport there. Lasts $d.",
       "portal_entry": 376298,
       "location": {
         "map": 1,
@@ -46660,15 +46628,15 @@
       "expiry_margin_ms": 3000,
       "cast_power": 2000,
       "party_only": true,
-      "observe_source": "Runtime behaviour proof for 809937 Dreamway: Twilight Grove: Spell.dbc Effect[0] SPELL_EFFECT_TRANS_DOOR places GO 376298 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms = $d, Reagent 17021 x1). rev_20261107_04_primalist_dreamway_portals.sql:16,37 binds GO 376298 (partyOnly=1) to 804742 -> map 0 (-10384.3, -421.588) (Twilight Grove in Duskwood, game_tele 1247). Starts on Kalimdor map 1 (1629.36, -4373.39, 31.2) matching #11514 scenario; verifies portal spawn (0->1), remaining_ms in [55000, 60000] ms (excluding +-10%), outsider refusal, grouped member arrival at Twilight Grove in Duskwood (map 0) while caster stays on map 1, and portal despawn at 63000 ms. Paired with literal_bough_shadow_alert so DBC Description[enUS] copy-paste typo ('Bough Shadow in Duskwood') is not masked. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20527; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+      "observe_source": "Runtime behaviour proof for 809937 Dreamway: Twilight Grove: Spell.dbc Effect[0] SPELL_EFFECT_TRANS_DOOR places GO 376298 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms = $d, Reagent 17021 x1). rev_20261107_04_primalist_dreamway_portals.sql:16,37 binds GO 376298 (partyOnly=1) to 804742 -> map 0 (-10384.3, -421.588) (Twilight Grove in Duskwood, game_tele 1247). Starts on Kalimdor map 1 (1629.36, -4373.39, 31.2) matching #11514 scenario; verifies portal spawn (0->1), remaining_ms in [55000, 60000] ms (excluding +-10%), outsider refusal, grouped member arrival at Twilight Grove in Duskwood (map 0) while caster stays on map 1, and portal despawn at 63000 ms. Paired with named_destination (Eastern Kingdoms start); owner decision OD-20 A (2026-11-29, Primalist ADR 0019) streams the destination as 'The Twilight Grove' instead of the DBC copy-paste 'Bough Shadow' (rev_20261129_40_primalist_client_texts.sql). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20527; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
     },
     {
       "spell": 809937,
-      "name": "Dreamway: Twilight Grove (literal tooltip 'Bough Shadow' copy-paste typo reproducing alert)",
+      "name": "Dreamway: Twilight Grove (named destination The Twilight Grove reached from Eastern Kingdoms)",
       "kind": "portal_teleport",
-      "variant": "literal_bough_shadow_alert",
-      "label_suffix": "literal_bough_shadow_alert",
-      "quote": "Creates a Dreamway to Bough Shadow in Duskwood, allowing party and raid members to teleport there.",
+      "variant": "named_destination",
+      "label_suffix": "named_destination",
+      "quote": "Creates a Dreamway to The Twilight Grove in Duskwood, allowing party and raid members to teleport there.",
       "portal_entry": 376298,
       "location": {
         "map": 0,
@@ -46677,16 +46645,16 @@
         "z": 55.5
       },
       "destination": {
-        "map": 1,
-        "x": 3155.52,
-        "y": -3526.2
+        "map": 0,
+        "x": -10384.3,
+        "y": -421.588
       },
       "duration_ms": 60000,
       "duration_tolerance_ms": 5000,
       "check_expiry": false,
       "cast_power": 2000,
       "party_only": true,
-      "observe_source": "Literal-tooltip reproducing alert for 809937 Spell.dbc Description[enUS] copy-paste typo (ADR 0002): SpellName is 'Dreamway: Twilight Grove' and tooltip zone says 'in Duskwood', but sub-location text reads 'Bough Shadow' (map 1 Ashenvale 3155.52, -3526.2) instead of 'Twilight Grove' (map 0 Duskwood -10384.3, -421.588). Expecting literal 'Bough Shadow' coordinates alerts honestly because GO 376298 teleports grouped member to Duskwood Twilight Grove (map 0 -10384.3, -421.588). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20527; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+      "observe_source": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019) streams Dreamway 809937 as 'to The Twilight Grove in Duskwood' (rev_20261129_40_primalist_client_texts.sql) instead of the DBC copy-paste 'Bough Shadow' (map 1 Ashenvale 3155.52, -3526.2). GO 376298 (partyOnly=1, rev_20261107_04_primalist_dreamway_portals.sql) teleports a grouped member to The Twilight Grove (map 0 -10384.3, -421.588); this entry starts in Eastern Kingdoms (map 0 -9458.0, 42.0, 55.5), unlike portal_teleport's Kalimdor start, and expects the named destination. Live: both Dreamway portals already teleport to Twilight Grove and Seradane (owner card OD-20). Reference search 2026-11-27: see portal_teleport."
     },
     {
       "spell": 809938,
@@ -46694,7 +46662,7 @@
       "kind": "portal_teleport",
       "variant": "portal_teleport",
       "label_suffix": "portal_teleport",
-      "quote": "Creates a Dreamway to Bough Shadow in The Hinterlands, allowing party and raid members to teleport there. Lasts $d.",
+      "quote": "Creates a Dreamway to Seradane in The Hinterlands, allowing party and raid members to teleport there. Lasts $d.",
       "portal_entry": 376299,
       "location": {
         "map": 1,
@@ -46713,15 +46681,15 @@
       "expiry_margin_ms": 3000,
       "cast_power": 2000,
       "party_only": true,
-      "observe_source": "Runtime behaviour proof for 809938 Dreamway: Seradane: Spell.dbc Effect[0] SPELL_EFFECT_TRANS_DOOR places GO 376299 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms = $d, Reagent 17021 x1). rev_20261107_04_primalist_dreamway_portals.sql:18,36 binds GO 376299 (partyOnly=1) to 804741 -> map 0 (799.721, -3995.68) (Seradane in The Hinterlands, game_tele 827). Starts on Kalimdor map 1 (1629.36, -4373.39, 31.2) matching #11514 scenario; verifies portal spawn (0->1), remaining_ms in [55000, 60000] ms (excluding +-10%), outsider refusal, grouped member arrival at Seradane in The Hinterlands (map 0) while caster stays on map 1, and portal despawn at 63000 ms. Paired with literal_bough_shadow_alert so DBC Description[enUS] copy-paste typo ('Bough Shadow in The Hinterlands') is not masked. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20526; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+      "observe_source": "Runtime behaviour proof for 809938 Dreamway: Seradane: Spell.dbc Effect[0] SPELL_EFFECT_TRANS_DOOR places GO 376299 (CastingTimeIndex 7 = 10000 ms, DurationIndex 3 = 60000 ms = $d, Reagent 17021 x1). rev_20261107_04_primalist_dreamway_portals.sql:18,36 binds GO 376299 (partyOnly=1) to 804741 -> map 0 (799.721, -3995.68) (Seradane in The Hinterlands, game_tele 827). Starts on Kalimdor map 1 (1629.36, -4373.39, 31.2) matching #11514 scenario; verifies portal spawn (0->1), remaining_ms in [55000, 60000] ms (excluding +-10%), outsider refusal, grouped member arrival at Seradane in The Hinterlands (map 0) while caster stays on map 1, and portal despawn at 63000 ms. Paired with named_destination (Eastern Kingdoms start); owner decision OD-20 A (2026-11-29, Primalist ADR 0019) streams the destination as 'Seradane' instead of the DBC copy-paste 'Bough Shadow' (rev_20261129_40_primalist_client_texts.sql). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20526; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
     },
     {
       "spell": 809938,
-      "name": "Dreamway: Seradane (literal tooltip 'Bough Shadow' copy-paste typo reproducing alert)",
+      "name": "Dreamway: Seradane (named destination Seradane reached from Eastern Kingdoms)",
       "kind": "portal_teleport",
-      "variant": "literal_bough_shadow_alert",
-      "label_suffix": "literal_bough_shadow_alert",
-      "quote": "Creates a Dreamway to Bough Shadow in The Hinterlands, allowing party and raid members to teleport there.",
+      "variant": "named_destination",
+      "label_suffix": "named_destination",
+      "quote": "Creates a Dreamway to Seradane in The Hinterlands, allowing party and raid members to teleport there.",
       "portal_entry": 376299,
       "location": {
         "map": 0,
@@ -46730,16 +46698,16 @@
         "z": 55.5
       },
       "destination": {
-        "map": 1,
-        "x": 3155.52,
-        "y": -3526.2
+        "map": 0,
+        "x": 799.721,
+        "y": -3995.68
       },
       "duration_ms": 60000,
       "duration_tolerance_ms": 5000,
       "check_expiry": false,
       "cast_power": 2000,
       "party_only": true,
-      "observe_source": "Literal-tooltip reproducing alert for 809938 Spell.dbc Description[enUS] copy-paste typo (ADR 0002): SpellName is 'Dreamway: Seradane' and tooltip zone says 'in The Hinterlands', but sub-location text reads 'Bough Shadow' (map 1 Ashenvale 3155.52, -3526.2) instead of 'Seradane' (map 0 The Hinterlands 799.721, -3995.68). Expecting literal 'Bough Shadow' coordinates alerts honestly because GO 376299 teleports grouped member to The Hinterlands Seradane (map 0 799.721, -3995.68). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 809935..809938 and 804741..804744 (positive Primalist controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 800146 Nature's Call 7 casts); ~/CoaServer/reference/snapshots/ (skill_line_ability.csv SkillLine ID 114 (line 20526; 809935 line 20528, lines 20526-20529), ascensionsidekick data.js Primalist Grovekeeper kit) confirm all four Dreamway portals; data/sql/updates/pending_db_world/rev_20261107_04_primalist_dreamway_portals.sql (#11514) defines GO 376296..376299 (type 22 SPELLCASTER, Data2 partyOnly=1 -> GameObject::Use GameObject.cpp:1913-1925 group->IsMember(ownerGuid) allowing party and raid members, refusing ungrouped outsiders) and spell_target_position 804741..804744; installed /srv/coa/server-data/dbc/Spell.dbc governs."
+      "observe_source": "Owner decision OD-20 A (2026-11-29, Primalist ADR 0019) streams Dreamway 809938 as 'to Seradane in The Hinterlands' (rev_20261129_40_primalist_client_texts.sql) instead of the DBC copy-paste 'Bough Shadow' (map 1 Ashenvale 3155.52, -3526.2). GO 376299 (partyOnly=1, rev_20261107_04_primalist_dreamway_portals.sql) teleports a grouped member to Seradane (map 0 799.721, -3995.68); this entry starts in Eastern Kingdoms (map 0 -9458.0, 42.0, 55.5), unlike portal_teleport's Kalimdor start, and expects the named destination. Live: both Dreamway portals already teleport to Twilight Grove and Seradane (owner card OD-20). Reference search 2026-11-27: see portal_teleport."
     },
     {
       "spell": 681480,
