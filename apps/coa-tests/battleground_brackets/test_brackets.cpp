@@ -1,4 +1,5 @@
 #include "../../../src/server/game/Battlegrounds/AscensionBattlegroundBracketsPolicy.h"
+#include "../../../src/server/coa/AscensionClassTuningData.h"
 #include "../../../src/server/coa/AscensionCustomClassData.h"
 #include "../../../src/server/coa/AscensionSpellProgressionData.h"
 #include <cmath>
@@ -428,6 +429,72 @@ static void ExcludesTemplarPerLevelCancellation()
     CHECK(!IsChainMember(chains, 807035));
 }
 
+static bool IsTuningEntry(std::uint32_t spellId, std::uint8_t classId, std::uint32_t specId)
+{
+    AscensionClassTuning::Entry const* entry = AscensionClassTuning::FindEntry(spellId);
+    return entry && entry->ClassId == classId && entry->SpecId == specId;
+}
+
+static void FindsTuningEntriesAndTwins()
+{
+    CHECK(AscensionClassTuning::Entries.size() == 91);
+    CHECK(IsTuningEntry(887085, 31, 60));
+    CHECK(IsTuningEntry(887185, 31, 60));
+    CHECK(IsTuningEntry(887129, 14, 9));
+    CHECK(IsTuningEntry(887015, 27, 0));
+    CHECK(IsTuningEntry(887115, 27, 0));
+    CHECK(IsTuningEntry(887181, 30, 56));
+    CHECK(AscensionClassTuning::FindEntry(887007) && AscensionClassTuning::FindEntry(887007)->ClassId == 19);
+    for (std::uint32_t const spellId : { 886999u, 887091u, 887099u, 887191u })
+        CHECK(!AscensionClassTuning::FindEntry(spellId));
+
+    std::size_t resolved = 0;
+    for (std::uint32_t spellId = 886000; spellId < 888000; ++spellId)
+        if (AscensionClassTuning::FindEntry(spellId))
+            ++resolved;
+    CHECK(resolved == 182);
+}
+
+static void SelectsOnlyPlayerFacingLevelScaledEffects()
+{
+    for (TuningEffectScope const scope :
+        { TuningEffectScope::DamageToPlayers, TuningEffectScope::DamageTaken, TuningEffectScope::HealingDone })
+    {
+        CHECK(TuningEffectFollowsLift(scope, -0.56f));
+        CHECK(TuningEffectFollowsLift(scope, 0.50f));
+        CHECK(TuningEffectFollowsLift(scope, 0.25f));
+        CHECK(!TuningEffectFollowsLift(scope, 0.0f));
+    }
+    CHECK(!TuningEffectFollowsLift(TuningEffectScope::Other, -0.4f));
+    CHECK(!TuningEffectFollowsLift(TuningEffectScope::Other, 0.0f));
+}
+
+static void ComputesClassTuningLiftDeltas()
+{
+    CHECK(LevelScaledPointsDelta(15, 29, 10, 10, 60, -0.56f) == -8);
+    CHECK(LevelScaledPointsDelta(15, 29, 10, 10, 60, 0.50f) == 7);
+    CHECK(LevelScaledPointsDelta(15, 29, 10, 10, 60, -0.40f) == -5);
+    CHECK(LevelScaledPointsDelta(15, 29, 0, 0, 0, 0.55f) == 7);
+
+    CHECK(LevelScaledPointsDelta(20, 29, 0, 0, 0, 0.55f) == 4);
+    CHECK(LevelScaledPointsDelta(20, 29, 10, 10, 60, -0.56f) == -5);
+    CHECK(LevelScaledPointsDelta(20, 29, 10, 10, 60, -0.40f) == -3);
+
+    CHECK(LevelScaledPointsDelta(10, 59, 10, 10, 60, -0.56f) == -27);
+    CHECK(LevelScaledPointsDelta(10, 59, 10, 10, 60, 0.50f) == 24);
+    CHECK(LevelScaledPointsDelta(10, 59, 0, 0, 0, 0.55f) == 27);
+    CHECK(LevelScaledPointsDelta(10, 59, 10, 10, 60, 0.25f) == 12);
+    CHECK(LevelScaledPointsDelta(10, 59, 0, 0, 0, 0.10f) == 4);
+    CHECK(LevelScaledPointsDelta(10, 59, 10, 10, 60, -0.66f) == -32);
+    CHECK(LevelScaledPointsDelta(20, 59, 10, 10, 60, -0.40f) == -15);
+}
+
+static void CapsTheTuningLiftWithMaxLiftLevels()
+{
+    CHECK(LevelScaledPointsDelta(15, CappedLiftLevel(15, 29, 5), 10, 10, 60, -0.56f) ==
+        LevelScaledPointsDelta(15, 20, 10, 10, 60, -0.56f));
+}
+
 int main()
 {
     ParsesDefaultRanges();
@@ -451,5 +518,9 @@ int main()
     RebasesWithExistingScaleAmount();
     BuildsChainsFromRankData();
     ExcludesTemplarPerLevelCancellation();
+    FindsTuningEntriesAndTwins();
+    SelectsOnlyPlayerFacingLevelScaledEffects();
+    ComputesClassTuningLiftDeltas();
+    CapsTheTuningLiftWithMaxLiftLevels();
     std::cout << "Battleground wide bracket policy checks passed\n";
 }

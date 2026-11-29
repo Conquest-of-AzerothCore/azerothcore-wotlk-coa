@@ -336,6 +336,19 @@ namespace AscensionBattlegroundBracketsPolicy
         return liftedPoints - ownPoints;
     }
 
+    enum class TuningEffectScope
+    {
+        Other,
+        DamageToPlayers,
+        DamageTaken,
+        HealingDone
+    };
+
+    inline bool TuningEffectFollowsLift(TuningEffectScope scope, float pointsPerLevel)
+    {
+        return scope != TuningEffectScope::Other && pointsPerLevel != 0.0f;
+    }
+
     struct RankEffectPoints
     {
         std::int32_t basePoints;
