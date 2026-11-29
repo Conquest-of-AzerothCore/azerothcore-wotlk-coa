@@ -10952,12 +10952,14 @@ class FixedCountCapArmTests(unittest.TestCase):
         primary = scenario['creatures'][0]['distance']
         self.assertTrue(all(creature['distance'] - primary < spec.radius for creature in scenario['creatures']))
 
-    def test_thirteen_creatures_are_refused_by_the_harness_schema(self):
+    def test_seventeen_creatures_are_refused_by_the_harness_schema(self):
         scenario, _ = fixed_target_count_scenario(CLASS_FILE, fixed_target_count_spec(r1a_entry(524739, 'fixed_count',
                                                                                               'cap')))
-        extra = {**scenario['creatures'][0], 'id': 'thirteenth'}
+        extras = [{**scenario['creatures'][0], 'id': f'sixteen{index}'} for index in range(4)]
+        run.validate({**scenario, 'creatures': scenario['creatures'] + extras})
         with self.assertRaises(Exception):
-            run.validate({**scenario, 'creatures': scenario['creatures'] + [extra]})
+            run.validate({**scenario, 'creatures': scenario['creatures'] + extras + [
+                {**scenario['creatures'][0], 'id': 'seventeenth'}]})
 
     def test_seeded_dummy_beyond_the_radius_or_a_cap_overrun_alerts(self):
         _, [expectation] = behaviour_scenario(CLASS_FILE, r1a_entry(524739, 'fixed_count', 'cap'))
