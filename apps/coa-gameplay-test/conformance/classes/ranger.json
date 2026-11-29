@@ -9606,7 +9606,7 @@
       },
       "critical": false,
       "trials": 10,
-      "expected_source": "Neurotoxin Arrow 500071 Effect[0] SCHOOL_DAMAGE BasePoints 24, DieSides 1 (25) plus RealPointsPerLevel 1.0 at level 60 (the stock CalcValue per-level term, +33; the effect_value label of the claim reads 58 and its per-level expectation is the open triage group B / lab render question): the flat part is 58. The tooltip adds $RAP*0.360687 (power coefficient merged in the class branch, Ranger ADR 0003, spell_bonus_data 500071 ap_bonus). Reference ranged attack power 240: 58 + 86.57 = 144.57; QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (RAP 1240): 58 + 447.26 = 505.26: ratio 3.495. A flat part of 25 (no per-level term) would read 4.232 and the unfixed spell 1.0. Precondition fixture: the class aura 887009 and the dummy resist cancel in the ratio; 823764 (beeg spellpen) is set in both arms and removes the partial resists of the dummy. Non-critical hits of 500071 at the dummy 10 yd away."
+      "expected_source": "Neurotoxin Arrow 500071 Effect[0] SCHOOL_DAMAGE BasePoints 24, DieSides 1 (25) plus RealPointsPerLevel 1.0 at level 60 (the stock CalcValue per-level term, +33, kept by owner ruling Q-r1-2 always, 2026-11-29: the effect_value label of the claim reads 58): the flat part is 58. The tooltip adds $RAP*0.360687 (power coefficient merged in the class branch, Ranger ADR 0003, spell_bonus_data 500071 ap_bonus). Reference ranged attack power 240: 58 + 86.57 = 144.57; QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (RAP 1240): 58 + 447.26 = 505.26: ratio 3.495. A flat part of 25 (no per-level term) would read 4.232 and the unfixed spell 1.0. Precondition fixture: the class aura 887009 and the dummy resist cancel in the ratio; 823764 (beeg spellpen) is set in both arms and removes the partial resists of the dummy. Non-critical hits of 500071 at the dummy 10 yd away. The control mean 149 per hit (10 hits) is (58 + 86) x 0.8 x 1.3 = 149.8: the class aura 887009 and the 1.3 of Advantage 804329 Effect[2] (+30%) multiply the whole formula, and the treatment adds 1000 x 0.360687 x 1.04 = 375, 525 read (the generic hit_mean label, which models neither the per-level term nor Advantage, is the standing gap)."
     },
     {
       "spell": 524870,
@@ -15200,7 +15200,7 @@
       "void_on_cast_failure": true,
       "critical": false,
       "trials": 60,
-      "parts": 8,
+      "parts": 20,
       "control": {
         "auras": [
           [
@@ -15221,7 +15221,7 @@
           ]
         ]
       },
-      "expected_source": "Flank 582530 Effect[0] 121 NORMALIZED_WEAPON_DMG flat (BasePoints 134, die 54: mean 161.5) and Effect[1] 31 WEAPON_PERCENT_DAMAGE 150% (300% with a dagger, the Flank script); the percent multiplies the whole sum (Skewer rap entry). Dagger 2534 mean 36.96 plus attack power 291 / 14 x 1.7 = 35.34 plus 161.5 = 233.8; with +1000 attack power (aura 10031, treatment only) + 121.43: ratio 1.5194. The factor (2 or 1) cancels in the ratio: this entry cannot see the dagger doubling. Tool13 focused run of mean_ratio (ADR 1359, diagnostic: Flank is held for owner question Q-r2-1): the control arm (no +1000 attack power) per-hit mean over the rap_polearm control arm; pr1 model (mean weapon + 291 / 14 x normalized speed + 161.5) x factor: dagger 233.8 x 2 = 467.6 against polearm 322.8 x 1, ratio 1.4486 with the doubling (0.7243 without).",
+      "expected_source": "Flank 582530 Effect[0] 121 NORMALIZED_WEAPON_DMG flat (BasePoints 134, die 54: mean 161.5) and Effect[1] 31 WEAPON_PERCENT_DAMAGE 150% (300% with a dagger, the Flank script); the percent multiplies the whole sum (Skewer rap entry). Dagger 2534 mean 36.96 plus attack power 291 / 14 x 1.7 = 35.34 plus 161.5 = 233.8; with +1000 attack power (aura 10031, treatment only) + 121.43: ratio 1.5194. The factor (2 or 1) cancels in the ratio: this entry cannot see the dagger doubling. Tool13 focused run of mean_ratio (ADR 1359, diagnostic: Flank is held for owner question Q-r2-1): the control arm (no +1000 attack power) per-hit mean over the rap_polearm control arm; pr1 model (mean weapon + 291 / 14 x normalized speed + 161.5) x factor: dagger 233.8 x 2 = 467.6 against polearm 322.8 x 1, ratio 1.4486 with the doubling (0.7243 without). Owner ruling Q-r1-2 always (2026-11-29): the server keeps the hidden per-level term on every weapon, so Flank's dagger readback is only the dagger doubling's own entry here. Sized to 20 parts (1200 trials per arm) after the pair read insufficient_trials at 480: the 99% half-width 1.53 and 1.55 points of the two judged labels need to fall under 1.3 and 1.12, half the bands (1.53 x sqrt(480 / 1200) = 0.97).",
       "mean_ratio": {
         "of": "582530 behaviour_hit_ratio rap_polearm",
         "arm": "control",
@@ -15247,7 +15247,7 @@
       "void_on_cast_failure": true,
       "critical": false,
       "trials": 60,
-      "parts": 8,
+      "parts": 20,
       "control": {
         "auras": [
           [
@@ -15268,7 +15268,7 @@
           ]
         ]
       },
-      "expected_source": "Same structure on the Polearm set: polearm 15811 mean 92.72 plus 291 / 14 x 3.3 = 68.59 plus 161.5 = 322.8; with +1000 attack power + 235.71: ratio 1.7301. The factor cancels in the ratio."
+      "expected_source": "Same structure on the Polearm set: polearm 15811 mean 92.72 plus 291 / 14 x 3.3 = 68.59 plus 161.5 = 322.8; with +1000 attack power + 235.71: ratio 1.7301. The factor cancels in the ratio. Sized to 20 parts (1200 trials per arm) for the mean_ratio of rap_daggers against its control arm."
     },
     {
       "spell": 532261,
@@ -21347,6 +21347,314 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Pecking 570737 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Pecking 570749 (SCHOOL_DAMAGE, TargetA 6 enemy target, EffectChainTarget[0] 3, DmgClass 2 melee, $570749x = 3). Chain: Spell::SearchChainTargets (Spell.cpp:2204-2300) takes a jump radius of 10 yd for DmgClass melee, keeps the targets in the front half-circle of the caster (the War Falcon) and each jump takes the closest remaining candidate to the last target struck. The roll is forced with the ADR 0588 mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 570737; Aura::CalcProcChance applies the spell-mod owner of the aura caster, the summon's owner player), an effect claim, never a rate: peck_rate holds the 25%. Falcon Diving 807119 summons a War Falcon 50393 (setup_only_after: the talent is learned at the start, the before phase summons nothing; setup_target dummy because area_dummies needs it) and Quick Shot 572732 at the dummy sends it in. The falcon does not attack the cast target: it attacked the last placed dummy in every layout of flow/s8 prove-03 to prove-05 (placed list order, not distance), so the layout is built for that victim: the dummy (the cast target) stands at 14 yd and three placed dummies on the +x line at 13, 11.5 and 10 yd, the last (10 yd) being the falcon's victim. Every Pecking strikes the victim at 10 yd, jumps to the 11.5 yd dummy and then to the 13 yd dummy (1.5 yd steps, nearest first); the 14 yd dummy is the fourth candidate, 4 yd from the victim and inside the 10 yd jump radius, and is never struck: the cast-target read is exactly 0. The 570749 damage events, which the harness logs under the owner (read by caster_entry 50393 they read 0), are read on the three placed dummies, each between 1 and 7 hits (expected 4 +- 3.5; the falcon cast Pecking 5 times in 8 s in the diagnostics and every landed swing procs under the forced roll), the in-run control of the 0 on the 14 yd dummy (a falcon that never engaged would read 0 everywhere and alert). The before phase has no falcon: 0 everywhere."
+    },
+    {
+      "spell": 705053,
+      "kind": "hit_ratio",
+      "effect": 0,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          705053
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 2,
+      "dummy_distance": 10,
+      "weapon_set": "Daggers",
+      "warmup": [
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721
+      ],
+      "warmup_power": 100,
+      "name": "Ambuscade (Skullpiercer +20% without a polearm, Daggers set)",
+      "variant": "skullpiercer_daggers",
+      "label_suffix": "skullpiercer_daggers",
+      "quote": "Increases the base damage of Skullpiercer and Flank by $s1%,",
+      "expected": 1.2,
+      "expected_source": "705053 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 19 + 1 = +20% ($s1), EffectMiscValue 0 (SPELLMOD_DAMAGE), EffectSpellClassMask[1] 134348800 = 134217728 (Skullpiercer SpellFamilyFlags[1]) | 131072 (Flank 582530/804940); Effect[1] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL every 10000 ms triggers Ambuscade 707887 (EquippedItemClass 2, EquippedItemSubClassMask 64 = polearm, DurationIndex 38 = 11000 ms, Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 34 + 1 = +35% on the same mask). Owner ruling Q-t11a-1 accept_multiplicative (2026-11-29): the two modifiers multiply, as the engine does for every class (Player.cpp:10631-10635, totalmul *= for SPELLMOD_DAMAGE), so the passive adds +20% and, with a polearm in the main hand, x1.20 x 1.35 = x1.62 (the t11a measurements read 1.627, 1.6197, 1.6165 and 1.6193; additive 1.55 is outside the band). Non-critical hits of Skullpiercer 501721 at the dummy 10 yd away without the passive (control) and with 705053 learned. Each arm first casts Skullpiercer seven times (warmup, not read) so more than 10000 ms pass after the learn and the 707887 trigger has fired before the first read. Daggers set: dagger 2534 in each hand and the bow 3027, no polearm; the passive's own periodic trigger 707887 is refused every 10000 ms (equipped item), expected here, so the entry does not void on a cast failure. Expected mean ratio 1.20."
+    },
+    {
+      "spell": 705053,
+      "kind": "hit_ratio",
+      "effect": 0,
+      "observe_spell": 501721,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          705053
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 2,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "warmup": [
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721,
+        501721
+      ],
+      "warmup_power": 100,
+      "name": "Ambuscade (Skullpiercer +20% and +35% with a polearm, multiplied: x1.62)",
+      "variant": "skullpiercer_polearm",
+      "label_suffix": "skullpiercer_polearm",
+      "quote": "plus an additional $707887s1% if you have a polearm equipped.",
+      "expected": 1.62,
+      "expected_source": "705053 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 19 + 1 = +20% ($s1), EffectMiscValue 0 (SPELLMOD_DAMAGE), EffectSpellClassMask[1] 134348800 = 134217728 (Skullpiercer SpellFamilyFlags[1]) | 131072 (Flank 582530/804940); Effect[1] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL every 10000 ms triggers Ambuscade 707887 (EquippedItemClass 2, EquippedItemSubClassMask 64 = polearm, DurationIndex 38 = 11000 ms, Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 34 + 1 = +35% on the same mask). Owner ruling Q-t11a-1 accept_multiplicative (2026-11-29): the two modifiers multiply, as the engine does for every class (Player.cpp:10631-10635, totalmul *= for SPELLMOD_DAMAGE), so the passive adds +20% and, with a polearm in the main hand, x1.20 x 1.35 = x1.62 (the t11a measurements read 1.627, 1.6197, 1.6165 and 1.6193; additive 1.55 is outside the band). Non-critical hits of Skullpiercer 501721 at the dummy 10 yd away without the passive (control) and with 705053 learned. Each arm first casts Skullpiercer seven times (warmup, not read) so more than 10000 ms pass after the learn and the 707887 trigger has fired before the first read. Polearm set 15811 (class file spell_weapon_sets 705053) with the bow 3027: expected mean ratio 1.62."
+    },
+    {
+      "spell": 705053,
+      "kind": "hit_ratio",
+      "effect": 0,
+      "observe_spell": 582530,
+      "learn": [
+        582530
+      ],
+      "cast_power": 100,
+      "weapon_set": "Daggers",
+      "critical": false,
+      "trials": 60,
+      "parts": 24,
+      "dummy_distance": 3,
+      "control": {
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705053
+        ],
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "warmup": [
+        582530,
+        582530,
+        582530,
+        582530,
+        582530,
+        582530,
+        582530,
+        582530,
+        582530
+      ],
+      "name": "Ambuscade (Flank +20% without a polearm, Daggers set)",
+      "variant": "flank_daggers",
+      "label_suffix": "flank_daggers",
+      "quote": "Increases the base damage of Skullpiercer and Flank by $s1%,",
+      "expected": 1.2,
+      "expected_source": "705053 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 19 + 1 = +20% ($s1), EffectMiscValue 0 (SPELLMOD_DAMAGE), EffectSpellClassMask[1] 134348800 = 134217728 (Skullpiercer SpellFamilyFlags[1]) | 131072 (Flank 582530/804940); Effect[1] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL every 10000 ms triggers Ambuscade 707887 (EquippedItemClass 2, EquippedItemSubClassMask 64 = polearm, DurationIndex 38 = 11000 ms, Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 34 + 1 = +35% on the same mask). Owner ruling Q-t11a-1 accept_multiplicative (2026-11-29): the two modifiers multiply, as the engine does for every class (Player.cpp:10631-10635, totalmul *= for SPELLMOD_DAMAGE), so the passive adds +20% and, with a polearm in the main hand, x1.20 x 1.35 = x1.62 (the t11a measurements read 1.627, 1.6197, 1.6165 and 1.6193; additive 1.55 is outside the band). Non-critical hits of Flank 582530 at the dummy 3 yd away, Elude 801345 set on the caster before every cast as the form fixture (Flank has Stances 536870912), without the passive (control) and with 705053 learned. Each arm first casts Flank nine times (warmup, not read: 9 x 1600 ms) so more than 10000 ms pass after the learn and the 707887 trigger has fired before the first read. The weapon roll, the armor, the class aura 887009 and Flank's own dagger factor (x2) cancel in the ratio of the two arms of one weapon set. Daggers set: the passive's own periodic trigger 707887 is refused every 10000 ms (equipped item), expected here, so the entry does not void on a cast failure. Expected mean ratio 1.20."
+    },
+    {
+      "spell": 705053,
+      "kind": "hit_ratio",
+      "effect": 0,
+      "observe_spell": 582530,
+      "learn": [
+        582530
+      ],
+      "cast_power": 100,
+      "weapon_set": "Polearm",
+      "critical": false,
+      "trials": 60,
+      "parts": 24,
+      "dummy_distance": 3,
+      "control": {
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705053
+        ],
+        "auras": [
+          [
+            801345,
+            1
+          ]
+        ]
+      },
+      "warmup": [
+        582530,
+        582530,
+        582530,
+        582530,
+        582530,
+        582530,
+        582530,
+        582530,
+        582530
+      ],
+      "name": "Ambuscade (Flank +20% and +35% with a polearm, multiplied: x1.62)",
+      "variant": "flank_polearm",
+      "label_suffix": "flank_polearm",
+      "quote": "plus an additional $707887s1% if you have a polearm equipped.",
+      "expected": 1.62,
+      "expected_source": "705053 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 19 + 1 = +20% ($s1), EffectMiscValue 0 (SPELLMOD_DAMAGE), EffectSpellClassMask[1] 134348800 = 134217728 (Skullpiercer SpellFamilyFlags[1]) | 131072 (Flank 582530/804940); Effect[1] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL every 10000 ms triggers Ambuscade 707887 (EquippedItemClass 2, EquippedItemSubClassMask 64 = polearm, DurationIndex 38 = 11000 ms, Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 34 + 1 = +35% on the same mask). Owner ruling Q-t11a-1 accept_multiplicative (2026-11-29): the two modifiers multiply, as the engine does for every class (Player.cpp:10631-10635, totalmul *= for SPELLMOD_DAMAGE), so the passive adds +20% and, with a polearm in the main hand, x1.20 x 1.35 = x1.62 (the t11a measurements read 1.627, 1.6197, 1.6165 and 1.6193; additive 1.55 is outside the band). Non-critical hits of Flank 582530 at the dummy 3 yd away, Elude 801345 set on the caster before every cast as the form fixture (Flank has Stances 536870912), without the passive (control) and with 705053 learned. Each arm first casts Flank nine times (warmup, not read: 9 x 1600 ms) so more than 10000 ms pass after the learn and the 707887 trigger has fired before the first read. The weapon roll, the armor, the class aura 887009 and Flank's own dagger factor (x2) cancel in the ratio of the two arms of one weapon set. Polearm set 15811: expected mean ratio 1.62. No void on a cast failure: the warmup casts of Flank after the first are refused (Elude is set once before them and the first cast consumes it, SPELL_FAILED_ONLY_SHAPESHIFT), which does not touch the read trials, each of which sets Elude again."
+    },
+    {
+      "spell": 560344,
+      "name": "Wild Man (Wild Strike strikes 3 of 5 enemies in reach: the target plus 2 more, 4 damage events counted after the first cast of 1)",
+      "kind": "metric_delta",
+      "variant": "targets_three",
+      "label_suffix": "targets_three",
+      "quote": "Your Wild Strike now strikes 2 additional nearby enemies,",
+      "trigger_spell": 501732,
+      "gate_spell": 560344,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "area_dummies": [
+        3.4,
+        3.8,
+        4.2,
+        4.6
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 501732,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wild Man 560344 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 17 (SPELLMOD_JUMP_TARGETS), EffectBasePoints 2 + 1 = +2 chain targets ($s1 of the tooltip: 2 additional nearby enemies), EffectSpellClassMask word 1 on Wild Strike 501732; Effect[1] aura 108 SPELLMOD_EFFECT_PAST_FIRST (EffectMiscValue 20, BasePoints -11 + 1 = -10%), the per-enemy reduction: owner ruling Q-r22-1 keep_equal (2026-11-29) keeps the live behaviour (the second and third enemies take the same damage as the first, 317 live volleys, second/first 0.980 and third/first 0.998), so only the count is judged here. Five enemies stand within reach (the dummy at 3 yd and four area dummies at 3.4 to 4.6 yd); the damage events of Wild Strike 501732 over all of them (area_sum) are cumulative: the before phase casts once without 560344 and reads 1, the after phase casts again with it and reads 4 (the dummy's 1 from the first cast plus 3 events of the second: the target and 2 more), excluding 3 (one more enemy missing) and 5. The off-hand strike is a separate spell, 560962."
+    },
+    {
+      "spell": 503103,
+      "name": "Assault (damage with +1000 attack power, Daggers set; the dagger factor against the Polearm set)",
+      "kind": "hit_ratio",
+      "variant": "assault_daggers",
+      "label_suffix": "assault_daggers",
+      "effect": 0,
+      "quote": "dealing $s3% Weapon Damage (${$m3*1.75}% with a dagger equipped)",
+      "expected": 3.0257,
+      "observe_spell": 503103,
+      "learn": [
+        503103
+      ],
+      "weapon_set": "Daggers",
+      "cast_power": 100,
+      "critical": true,
+      "force_crit": "melee",
+      "void_on_cast_failure": true,
+      "control": {
+        "target_health_pct": 10
+      },
+      "treatment": {
+        "target_health_pct": 10,
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "trials": 60,
+      "parts": 4,
+      "mean_ratio": {
+        "of": "503103 behaviour_hit_ratio assault_polearm",
+        "arm": "control",
+        "expected": 0.9239
+      },
+      "expected_source": "Assault 503103 (rank 803108) Effect[0] SCHOOL_DAMAGE flat S = mean 179 + attack power x 1 (spell_bonus_data 803108) and Effect[2] WEAPON_PERCENT_DAMAGE 100% (175% with a dagger in either hand, Ranger ADR 0004): the percent scales the main-hand weapon term W only, the flat S is not scaled (the ADR's measured model, hit = k x (S + W x f)). Reference attack power 291 (the effect_value e0 #2 read 469.5 = 178.5 + 291). W = weapon mean + attack power / 14 x the weapon speed: dagger 2534 36.96 + 291 / 14 x 1.6 = 70.22, polearm 15811 92.72 + 291 / 14 x 3.8 = 171.71. Daggers, +1000 attack power (aura 10031, treatment only): flat S 469.5 -> 1469.5 and W 70.22 -> 70.22 + 1000 / 14 x 1.6 = 184.50; the dagger factor 1.75 gives (1469.5 + 1.75 x 184.50) / (469.5 + 1.75 x 70.22) = 3.0257. The factor changes the ratio little, so this label only checks the arithmetic; the dagger factor is judged by mean_ratio: the control arm per-hit mean over the control arm of assault_polearm, (469.5 + 1.75 x 70.22) / (469.5 + 171.71) = 0.9239 with the factor (0.8417 without it, 0.9507 at 2.0). Both arms are forced melee critical hits against a target held at 10% health (Assault needs it), so the critical multiplier, the armor, the class aura 887009 and k cancel. Owner ruling Q-r1-2 always (2026-11-29): the hidden per-level term stays in S, so the displayed 100 of effect 2 is the readback before the Ranger script and the dagger factor is read from damage."
+    },
+    {
+      "spell": 503103,
+      "name": "Assault (damage with +1000 attack power, Polearm set: no dagger factor)",
+      "kind": "hit_ratio",
+      "variant": "assault_polearm",
+      "label_suffix": "assault_polearm",
+      "effect": 0,
+      "quote": "dealing $s3% Weapon Damage (${$m3*1.75}% with a dagger equipped)",
+      "expected": 2.9829,
+      "observe_spell": 503103,
+      "learn": [
+        503103
+      ],
+      "weapon_set": "Polearm",
+      "cast_power": 100,
+      "critical": true,
+      "force_crit": "melee",
+      "void_on_cast_failure": true,
+      "control": {
+        "target_health_pct": 10
+      },
+      "treatment": {
+        "target_health_pct": 10,
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "trials": 60,
+      "parts": 4,
+      "expected_source": "Assault 503103 (rank 803108) Effect[0] SCHOOL_DAMAGE flat S = mean 179 + attack power x 1 (spell_bonus_data 803108) and Effect[2] WEAPON_PERCENT_DAMAGE 100% (175% with a dagger in either hand, Ranger ADR 0004): the percent scales the main-hand weapon term W only, the flat S is not scaled (the ADR's measured model, hit = k x (S + W x f)). Reference attack power 291 (the effect_value e0 #2 read 469.5 = 178.5 + 291). W = weapon mean + attack power / 14 x the weapon speed: dagger 2534 36.96 + 291 / 14 x 1.6 = 70.22, polearm 15811 92.72 + 291 / 14 x 3.8 = 171.71. Polearm, +1000 attack power: (1469.5 + 171.71 + 1000 / 14 x 3.8) / (469.5 + 171.71) = 2.9829. Partner of assault_daggers for its mean_ratio."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (the Wild Strike bleed deals 132 Nature damage in 4 ticks over its 9 sec: the server's own total, not the tooltip's)",
+      "kind": "metric_delta",
+      "variant": "bleed_total",
+      "label_suffix": "bleed_total",
+      "quote": "causing them to bleed for $801472o1 Physical damage over $801472d,",
+      "trigger_spell": 501732,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801472,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 132,
+      "after_at_least": 128,
+      "after_at_most": 136,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "801472 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectBasePoints 22, DieSides 3 (+1 to +3), RealPointsPerLevel 0.4 from BaseLevel 13 (int(47 x 0.4) = +18 at level 60, SpellEffectInfo::CalcValue, SpellInfo.cpp:487-497), EffectAmplitude 3000 ms, DurationIndex 105 = 9000 ms, AttributesEx5 512 (a tick at the apply: 9000 / 3000 + 1 = 4 ticks). No spell_bonus_data row, so no attack power term. Class tuning aura 887009 (-20%, MiscValue 127 covers Nature school 8): per tick int((22 + 18 + roll 1 to 3) x 0.8) = 32 to 34, mean 33, so 4 ticks read 128 to 136 (132 at the mean roll). Diagnostic of the owner question on claim 262: this label measures what the server deals, with the hidden per-level term, and says nothing on conformance with the text $801472o1 (the effect_value #4 label stays unreadable). Live (coa-history, 15 logs, mentor M-r47 section 5.2): 3258 ticks at one stack, median 229 per tick, median 194 per stack from the four-stack ticks, 6 to 8 times the server's 33 and about 10 times the 23 of the display; the level is not in the logs; the owner card Q-r47-1 decides the target."
     }
   ],
   "player_observations": [],
