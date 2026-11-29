@@ -19177,6 +19177,550 @@
       "talent": 301365,
       "base_cooldown_ms": 60000,
       "observe_source": "Bushcraft Glider item 835211 (acore_world item_template: spellid_1 803648, spellcharges_1 -1, spellcategory_1 5004, spellcategorycooldown_1 60000, stackable 20): Player::AddSpellAndCategoryCooldowns takes the item's 60000 ms category cooldown and applies SPELLMOD_COOLDOWN to it (Player.cpp:11874-11879; 803648 has no SPELL_ATTR6_NO_CATEGORY_COOLDOWN_MODS). To The Skies! 301365 Effect[0] is SPELLMOD_COOLDOWN (MiscValue 11) -30000 on SpellFamilyFlags word 2 bit 1073741824, the glider's family flag (803648 SpellFamilyName 27, SpellFamilyFlags[2] 1073741824); the DBC aura is ADD_PCT_MODIFIER and AscensionRangerToTheSkies.cpp turns it into ADD_FLAT_MODIFIER at load, so the cooldown becomes 60000 - 30000 = 30000 ms ($/1000;s1 = 30 sec). The caster uses the glider through the real item-use handler: without 301365, refused 30500 ms after the first use; 60500 ms after it 301365 is learned (a real learn), then accepted, refused at 29500 ms and accepted at 30500 ms. 803648 Stances form 28 with SPELL_ATTR2_ALLOW_WHILE_NOT_SHAPESHIFTED: castable while not shapeshifted."
+    },
+    {
+      "spell": 520621,
+      "name": "Coordination (one stack raises critical strike chance by 1%)",
+      "kind": "metric_delta",
+      "variant": "crit_one",
+      "label_suffix": "crit_one",
+      "quote": "Coordination when they deal damage. @s:520622:0@",
+      "trigger_spell": 572732,
+      "gate_spell": 520621,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "after_auras": [
+        [
+          520622,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Coordination 520622 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 0 + DieSides 1 = 1 ($s1) per stack (StackAmount 10, DurationIndex 8 = 15000 ms), TARGET_UNIT_MASTER: the War Falcon or Dragonhawk proc of 520621 casts it on the Ranger (the stack_grant entries). Player::UpdateWeaponDependentCritAuras (Player.cpp:7637-7644) adds aura 290 to the melee crit percentage. The caster's melee critical strike chance (PLAYER_CRIT_PERCENTAGE after Player::UpdateCritPercentage, the refreshed read: the plain field read 0 before any crit aura change in s7b prove-01) around a Quick Shot 572732: without the buff (control), then with one 520622 stack set on the caster: gain 1. The stack is a fixture: how a falcon grants it is the stack_grant claim. Reference search 2026-11-28: coa-history spell 520622: 143 SPELL_AURA_APPLIED and 738 SPELL_AURA_APPLIED_DOSE on minion-sourced events in 7 logs (aggregates only, no crit chance in a log)."
+    },
+    {
+      "spell": 520621,
+      "name": "Coordination (ten stacks raise critical strike chance by 10%)",
+      "kind": "metric_delta",
+      "variant": "crit_ten",
+      "label_suffix": "crit_ten",
+      "quote": "Coordination when they deal damage. @s:520622:0@",
+      "trigger_spell": 572732,
+      "gate_spell": 520621,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "after_auras": [
+        [
+          520622,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Coordination 520622 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, 1% ($s1) per stack, StackAmount 10 ($u); AuraEffect::CalculateAmount multiplies the amount by the stack count. The caster's melee critical strike chance around a Quick Shot 572732: without the buff (control), then with ten 520622 stacks set on the caster: gain 10 (1% per stack). Reference search as crit_one."
+    },
+    {
+      "spell": 534605,
+      "name": "Feral Pressure (the ally takes the threat of the next attack and of the 4 s after it)",
+      "kind": "metric_delta",
+      "variant": "redirect_window",
+      "label_suffix": "redirect_window",
+      "quote": "The current party or raid member targeted will receive the threat caused by your next damaging attack and all actions taken for $535214d afterwards.",
+      "trigger_spell": 534605,
+      "target": "ally",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "learn": [
+        501732
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 1500
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 2000
+        }
+      ],
+      "measure_actor": "dummy",
+      "metric": "threat",
+      "fields": {
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "threat",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "534605 Effect[0] BasePoints 99 + 1 = 100%: the whole of the caster's threat goes to the ally while the redirect holds (ThreatManager.cpp:425-440)"
+          }
+        ]
+      },
+      "observe_source": "Feral Pressure 534605 Effect[0] 130 SPELL_EFFECT_REDIRECT_THREAT BasePoints 99 + 1 = 100% on TARGET_UNIT_TARGET_RAID (RangeIndex 6, 100 yd), Effect[1] aura 4 DUMMY on the caster, DurationIndex 9; aura_ascension_threat_redirect (AscensionThreatRedirect.cpp:41-80, spell_script_names rev_1789379311228000700.sql) waits for the caster's first damaging proc, casts 535214 (DurationIndex 35 = 4000 ms, $535214d) and keeps the redirect until 535214 ends (:82-96 UnregisterRedirectThreat). ThreatManager::AddThreat (ThreatManager.cpp:425-440) sends the redirected percent to the ally. A grouped ally stands with the caster; the caster casts 534605 at the ally, then two Wild Strikes 501732 at the dummy 3 yd away, 1500 ms and 3500 ms after it (the second 2000 ms after the first hit, inside the 4000 ms window). The dummy's threat on the ally: 0 in the control phase (no cast) and at least 1 after; its threat on the caster: 0 in both (all of it redirected). Reference search 2026-11-28: coa-history spell 534605: 227 SPELL_CAST_SUCCESS and 224 SPELL_AURA_APPLIED by players in 27 logs; 535214: 213 SPELL_AURA_APPLIED and 215 SPELL_AURA_REMOVED in the same 27 logs, so the 4 s window opens in play (aggregates only, no threat in a combat log)."
+    },
+    {
+      "spell": 534605,
+      "name": "Feral Pressure (the caster takes its own threat again after the 4 s window)",
+      "kind": "metric_delta",
+      "variant": "redirect_ends",
+      "label_suffix": "redirect_ends",
+      "quote": "The current party or raid member targeted will receive the threat caused by your next damaging attack and all actions taken for $535214d afterwards.",
+      "trigger_spell": 534605,
+      "target": "ally",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "learn": [
+        501732
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 1500
+        },
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 4600
+        }
+      ],
+      "measure_actor": "dummy",
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "observe_source": "Feral Pressure 534605 Effect[0] 130 SPELL_EFFECT_REDIRECT_THREAT BasePoints 99 + 1 = 100% on TARGET_UNIT_TARGET_RAID (RangeIndex 6, 100 yd), Effect[1] aura 4 DUMMY on the caster, DurationIndex 9; aura_ascension_threat_redirect (AscensionThreatRedirect.cpp:41-80, spell_script_names rev_1789379311228000700.sql) waits for the caster's first damaging proc, casts 535214 (DurationIndex 35 = 4000 ms, $535214d) and keeps the redirect until 535214 ends (:82-96 UnregisterRedirectThreat). ThreatManager::AddThreat (ThreatManager.cpp:425-440) sends the redirected percent to the ally. A grouped ally stands with the caster; the caster casts 534605 at the ally, then a Wild Strike 501732 at the dummy 3 yd away 1500 ms after it (the first damaging attack, which opens the 4000 ms window) and a second one 4600 ms after the first (past 4000 ms plus 13%). The dummy's threat on the caster: 0 in the control phase (no cast) and at least 1 after the second strike (the redirect ended with 535214). The pair with redirect_window brackets the window. Reference search 2026-11-28: coa-history spell 534605: 227 SPELL_CAST_SUCCESS and 224 SPELL_AURA_APPLIED by players in 27 logs; 535214: 213 SPELL_AURA_APPLIED and 215 SPELL_AURA_REMOVED in the same 27 logs, so the 4 s window opens in play (aggregates only, no threat in a combat log)."
+    },
+    {
+      "spell": 561315,
+      "kind": "metric_delta",
+      "quote": "Stab an enemy with a rusty shiv, accumulating 20% of all damage you deal to them over the next $d and dealing damage at the end of the duration for the total amount.",
+      "trigger_spell": 561315,
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "learn": [
+        501732
+      ],
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1003260,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 1700
+        }
+      ],
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Rusty Shiv (the payout at the end is 20% of the damage dealt meanwhile)",
+      "variant": "shiv_share",
+      "label_suffix": "shiv_share",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681459,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8800,
+      "game_time": {
+        "after": [
+          10100,
+          11300
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 681459,
+              "target": "dummy"
+            },
+            "source": "the payout Rusty Shiv 681459 on the dummy"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 501732,
+              "target": "dummy"
+            },
+            "source": "Wild Strike 501732 main-hand damage on the dummy"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 560962,
+              "target": "dummy"
+            },
+            "source": "Wild Strike off-hand 560962 (501732 Effect[1] TRIGGER_SPELL, dual daggers) damage on the dummy"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "melee_damage_count",
+            "fields": {},
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "no auto attack runs, so the strike is all the damage the shiv keeps"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": [
+              1,
+              2
+            ],
+            "expected": 0.2,
+            "tolerance": 0.001,
+            "floor_count": 0,
+            "source": "tooltip 20% of all damage dealt; the script truncates the fifth once at the payout (AscensionRangerDamage.cpp:145-151), the floor_count widening"
+          }
+        ]
+      },
+      "observe_source": "Rusty Shiv 561315 (DurationIndex 1 = 10000 ms, $d; Stances 536870912 = form 30, RangeIndex 2 melee) carries spell_ascension_ranger_rusty_shiv (AscensionRangerDamage.cpp:98-185): every damage the caster deals to the target, other than the payout, is added to Effect[0] in fifths (RUSTY_SHIV_DAMAGE_DIVISOR 5, the remainder kept in Effect[1]), and at the expiry the caster casts Rusty Shiv 681459 (Effect[0] SCHOOL_DAMAGE, SPELL_ATTR2_CANT_CRIT, caster and damage-taken modifiers ignored) for that total. Elude 801345 (Effect[2] aura 36 MOD_SHAPESHIFT form 30) is set on the caster at the start of each phase, as the Bounty Hunter shiv_debuff entry does; the dummy stands at 3 yd. Battered Armor 1003260 (Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT on armor, BasePoints -101, DurationIndex 21 infinite) is set on the dummy in both phases, so no armor (528 on the dummy) reduces the strike or the payout and the payout lands at the total the shiv kept. The caster casts the shiv at the dummy, then a Wild Strike 501732 1700 ms later (main hand 501732 and off hand 560962); 10500 ms after the shiv (game time [10100, 11300] ms, past the 10000 ms end) the payout 681459 has hit once (0 in the control phase, nothing cast) and its damage over the strike's two parts is 0.2 (truncation of one fifth allowed). Reference search 2026-11-28: coa-history spells 561315 and 681459: 0 events in 186 logs (positive control: Feral Pressure 534605, a Brigand kit spell like the shiv, 227 casts in 27 logs), so the payout has no live evidence."
+    },
+    {
+      "spell": 561315,
+      "kind": "metric_delta",
+      "quote": "Stab an enemy with a rusty shiv, accumulating 20% of all damage you deal to them over the next $d and dealing damage at the end of the duration for the total amount.",
+      "trigger_spell": 561315,
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "learn": [
+        501732
+      ],
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1003260,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 501732,
+          "target": "dummy",
+          "delay_ms": 1700
+        }
+      ],
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Rusty Shiv (no payout before the end of the 10 s)",
+      "variant": "shiv_held",
+      "label_suffix": "shiv_held",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681459,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 7200,
+      "game_time": {
+        "after": [
+          8700,
+          9900
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 561315,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the shiv aura 561315 is still on the dummy before its 10000 ms end"
+          }
+        ]
+      },
+      "observe_source": "Rusty Shiv 561315 (DurationIndex 1 = 10000 ms, $d; Stances 536870912 = form 30, RangeIndex 2 melee) carries spell_ascension_ranger_rusty_shiv (AscensionRangerDamage.cpp:98-185): every damage the caster deals to the target, other than the payout, is added to Effect[0] in fifths (RUSTY_SHIV_DAMAGE_DIVISOR 5, the remainder kept in Effect[1]), and at the expiry the caster casts Rusty Shiv 681459 (Effect[0] SCHOOL_DAMAGE, SPELL_ATTR2_CANT_CRIT, caster and damage-taken modifiers ignored) for that total. Elude 801345 (Effect[2] aura 36 MOD_SHAPESHIFT form 30) is set on the caster at the start of each phase, as the Bounty Hunter shiv_debuff entry does; the dummy stands at 3 yd. Battered Armor 1003260 (Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT on armor, BasePoints -101, DurationIndex 21 infinite) is set on the dummy in both phases, so no armor (528 on the dummy) reduces the strike or the payout and the payout lands at the total the shiv kept. Same casts as shiv_share; 8900 ms after the shiv (game time [8700, 9900] ms, before the 10000 ms end) the payout 681459 has not hit (0) while the shiv aura is still on the dummy (arm: 0 in the control phase, 1 after). With shiv_share it brackets the payout at the end of $d. Reference search 2026-11-28: coa-history spells 561315 and 681459: 0 events in 186 logs (positive control: Feral Pressure 534605, a Brigand kit spell like the shiv, 227 casts in 27 logs), so the payout has no live evidence."
+    },
+    {
+      "spell": 561315,
+      "kind": "metric_delta",
+      "quote": "Stab an enemy with a rusty shiv, accumulating 20% of all damage you deal to them over the next $d and dealing damage at the end of the duration for the total amount.",
+      "trigger_spell": 561315,
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1003260,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Rusty Shiv (lasts 10 s)",
+      "variant": "shiv_duration",
+      "label_suffix": "shiv_duration",
+      "measure_actor": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 561315,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "observe_source": "Rusty Shiv 561315 (DurationIndex 1 = 10000 ms, $d; Stances 536870912 = form 30, RangeIndex 2 melee) carries spell_ascension_ranger_rusty_shiv (AscensionRangerDamage.cpp:98-185): every damage the caster deals to the target, other than the payout, is added to Effect[0] in fifths (RUSTY_SHIV_DAMAGE_DIVISOR 5, the remainder kept in Effect[1]), and at the expiry the caster casts Rusty Shiv 681459 (Effect[0] SCHOOL_DAMAGE, SPELL_ATTR2_CANT_CRIT, caster and damage-taken modifiers ignored) for that total. Elude 801345 (Effect[2] aura 36 MOD_SHAPESHIFT form 30) is set on the caster at the start of each phase, as the Bounty Hunter shiv_debuff entry does; the dummy stands at 3 yd. Battered Armor 1003260 (Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT on armor, BasePoints -101, DurationIndex 21 infinite) is set on the dummy in both phases, so no armor (528 on the dummy) reduces the strike or the payout and the payout lands at the total the shiv kept. The shiv aura's remaining time on the dummy 500 ms after the cast: 0 in the control phase (nothing cast), 9500 after (10000 ms, $d). The value scenario's own cast fails with SPELL_FAILED_ONLY_SHAPESHIFT (94), it sets no form. Reference search 2026-11-28: coa-history spells 561315 and 681459: 0 events in 186 logs (positive control: Feral Pressure 534605, a Brigand kit spell like the shiv, 227 casts in 27 logs), so the payout has no live evidence."
+    },
+    {
+      "spell": 573060,
+      "kind": "metric_delta",
+      "quote": "Using a Horn instantly transforms Quick Shot into Falconstrike.@s:806345:0@",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "area_dummies": [
+        25.0
+      ],
+      "setup_casts": [
+        804715
+      ],
+      "setup_target": "dummy",
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "cast_power": 100,
+      "metric": "owned_creature_distance_2d",
+      "fields": {
+        "entry": 50264,
+        "target": "dummy"
+      },
+      "before_expected": 13,
+      "tolerance": 6,
+      "wait_ms": 3000,
+      "expire_ms": 13500,
+      "void_on_cast_failure": true,
+      "name": "Falconstrike (the Falcon's Call War Falcon on another enemy turns to the Falconstrike target)",
+      "variant": "summon_redirect",
+      "label_suffix": "summon_redirect",
+      "trigger_spell": 806443,
+      "phase_auras": [
+        [
+          573338,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 2,
+      "after_at_least": 0,
+      "after_at_most": 5,
+      "observe_source": "The @ext extension text of Falconstrike 806443 (and 806345): 'Redirects all active summons to attack your target.' No CoA code names it: AscensionRangerFalconstrike.cpp holds the counter, ready and summon scripts only, and the stock PetAI::OwnerAttacked (called by Spell.cpp:3937-3942 on every harmful unit-targeted cast) keeps a summon on a live current victim. Falcon's Call 804715 is cast at the dummy 10 yd away; a second dummy area1 stands 25 yd away on the same line. Its one War Falcon 50264 (owned count 1) settles on area1, 2 yd from it and 13 yd from the dummy 2500 ms after the cast (s7b prove-02 diagnostic reads, both runs), so the falcon has a current victim other than the dummy when Falconstrike (30 yd, RangeIndex 4) is cast at the dummy. The talent 573060 is learned between the phases (the gate) and its ready aura 573338 set on the caster at the start of each phase (falcon_lasts). Each phase casts Falcon's Call at the dummy and waits 2500 ms; the control phase casts nothing more, the treatment phase casts Falconstrike 806443 at the dummy. 3000 ms later the War Falcon 50264's distance to the dummy: about 13 yd in the control (on area1, band [7, 19]) and at most 5 yd after (it attacks the dummy). Reference search 2026-11-28: coa-history spell 520588 (Falconstrike Summon): 3854 SPELL_SUMMON by players in 15 logs (aggregates only; a combat log carries no summon target switch).",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_count",
+            "fields": {
+              "entry": 50264
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Falcon's Call summons one War Falcon per enemy affected (804715 tooltip); only the dummy is in its 10 yd radius"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_distance_2d",
+            "fields": {
+              "entry": 50264,
+              "target": "area1"
+            },
+            "before_expected": 2,
+            "expected": 15,
+            "tolerance": 4,
+            "source": "the War Falcon's distance to area1: on it in the control phase (s7b prove-02 read 2.1 yd), 15 yd off once it attacks the dummy"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 573060,
+      "kind": "metric_delta",
+      "quote": "Using a Horn instantly transforms Quick Shot into Falconstrike.@s:806345:0@",
+      "target": "dummy",
+      "dummy_distance": 10,
+      "area_dummies": [
+        25.0
+      ],
+      "setup_casts": [
+        804715
+      ],
+      "setup_target": "dummy",
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "cast_power": 100,
+      "metric": "owned_creature_distance_2d",
+      "fields": {
+        "entry": 50264,
+        "target": "dummy"
+      },
+      "before_expected": 13,
+      "tolerance": 6,
+      "wait_ms": 3000,
+      "expire_ms": 13500,
+      "void_on_cast_failure": true,
+      "name": "Falconstrike (control: a Quick Shot at the dummy leaves the War Falcon on area1)",
+      "variant": "summon_redirect_control",
+      "label_suffix": "summon_redirect_control",
+      "trigger_spell": 572732,
+      "expected": 13,
+      "after_at_least": 7,
+      "after_at_most": 19,
+      "observe_source": "The @ext extension text of Falconstrike 806443 (and 806345): 'Redirects all active summons to attack your target.' No CoA code names it: AscensionRangerFalconstrike.cpp holds the counter, ready and summon scripts only, and the stock PetAI::OwnerAttacked (called by Spell.cpp:3937-3942 on every harmful unit-targeted cast) keeps a summon on a live current victim. Falcon's Call 804715 is cast at the dummy 10 yd away; a second dummy area1 stands 25 yd away on the same line. Its one War Falcon 50264 (owned count 1) settles on area1, 2 yd from it and 13 yd from the dummy 2500 ms after the cast (s7b prove-02 diagnostic reads, both runs), so the falcon has a current victim other than the dummy when Falconstrike (30 yd, RangeIndex 4) is cast at the dummy. The talent 573060 is learned between the phases (the gate) and its ready aura 573338 set on the caster at the start of each phase (falcon_lasts). Control of summon_redirect: the treatment phase casts Quick Shot 572732, a harmful ranged cast at the dummy that is not Falconstrike, instead. 3000 ms later the War Falcon 50264 is still about 13 yd from the dummy (band [7, 19]) and on area1 in both phases, so a switch in summon_redirect comes from Falconstrike, not from the stock owner-attack assist. Reference search 2026-11-28: coa-history spell 520588 (Falconstrike Summon): 3854 SPELL_SUMMON by players in 15 logs (aggregates only; a combat log carries no summon target switch).",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_count",
+            "fields": {
+              "entry": 50264
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Falcon's Call summons one War Falcon per enemy affected (804715 tooltip); only the dummy is in its 10 yd radius"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_distance_2d",
+            "fields": {
+              "entry": 50264,
+              "target": "area1"
+            },
+            "before_expected": 2,
+            "expected": 2,
+            "tolerance": 4,
+            "source": "the War Falcon's distance to area1: on it in the control phase (s7b prove-02 read 2.1 yd), still on it after a cast that is not Falconstrike"
+          }
+        ]
+      }
     }
   ],
   "player_observations": [],
