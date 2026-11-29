@@ -404,7 +404,11 @@ way, and is likewise run exclusively.
 Optional `battleground_rank_catch_up: {"raise_below_top": true, "lower_above_top": false}` sets
 `CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop` and
 `CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop` for that case (an omitted field is disabled, so `{}`
-turns both off), restores both when the case ends, and is likewise run exclusively. Optional `max_player_level` (1-255) sets `MaxPlayerLevel` for that case and restores it when the case ends, and is likewise run exclusively. Optional `economy_log: true` turns on `CoA.EconomyLog.Enable` for that case and is
+turns both off), restores both when the case ends, and is likewise run exclusively. Optional
+`battleground_class_tuning_follow_lift: true` (or `false`) sets
+`CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel` for that case, restores it when the case ends, and is
+likewise run exclusively. Optional `max_player_level` (1-255) sets `MaxPlayerLevel` for that case and restores
+it when the case ends, and is likewise run exclusively. Optional `economy_log: true` turns on `CoA.EconomyLog.Enable` for that case and is
 likewise run exclusively. Optional
 `ptr_character_copy: true` makes this realm both the source and the target of `.ptr copy` for that case, with no
 cooldown, and is likewise run exclusively. Queued copies load and report within a 5-second poll, so wait after

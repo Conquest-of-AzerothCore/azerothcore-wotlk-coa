@@ -720,6 +720,26 @@ private:
     AscensionBattlegroundBracketsPolicy::RankCatchUpDirections _original;
 };
 
+class BattlegroundClassTuningLiftConfig
+{
+public:
+    explicit BattlegroundClassTuningLiftConfig(bool enabled)
+        : _original(AscensionBattlegroundCatchUp::SetClassTuningFollowsLiftLevel(enabled))
+    {
+    }
+
+    BattlegroundClassTuningLiftConfig(BattlegroundClassTuningLiftConfig const&) = delete;
+    BattlegroundClassTuningLiftConfig& operator=(BattlegroundClassTuningLiftConfig const&) = delete;
+
+    ~BattlegroundClassTuningLiftConfig()
+    {
+        AscensionBattlegroundCatchUp::SetClassTuningFollowsLiftLevel(_original);
+    }
+
+private:
+    bool _original;
+};
+
 class EconomyLogConfig
 {
 public:
@@ -2535,6 +2555,8 @@ public:
             _battlegroundKillXp.emplace();
         if (auto rankCatchUp = _scenario.get_child_optional("battleground_rank_catch_up"))
             _battlegroundRankCatchUp.emplace(*rankCatchUp);
+        if (auto followLift = _scenario.get_optional<bool>("battleground_class_tuning_follow_lift"))
+            _battlegroundClassTuningLift.emplace(*followLift);
         if (_scenario.get<bool>("economy_log", false))
             _economyLog.emplace();
         if (auto questLogSize = _scenario.get_optional<uint32>("quest_log_size"))
@@ -10269,6 +10291,7 @@ private:
     std::optional<ChatLogConfig> _chatLog;
     std::optional<BattlegroundKillXpConfig> _battlegroundKillXp;
     std::optional<BattlegroundRankCatchUpConfig> _battlegroundRankCatchUp;
+    std::optional<BattlegroundClassTuningLiftConfig> _battlegroundClassTuningLift;
     std::optional<QuestLogSizeConfig> _questLogSize;
     std::optional<MaxPlayerLevelConfig> _maxPlayerLevel;
     std::optional<EconomyLogConfig> _economyLog;

@@ -240,6 +240,7 @@ Policy::LevelValues PetLevelValues(PetLevelInfo const& info, bool hasMana)
 std::atomic<float> TemplarDamageScale{ 0.80f };
 std::atomic<float> TemplarHealingScale{ 0.50f };
 std::atomic<float> TemplarAbsorbScale{ 0.50f };
+std::atomic<bool> ClassTuningFollowsLiftLevel{ false };
 
 constexpr uint32 SPELL_BATTLEGROUND_DAMPENING = 74411;
 constexpr uint32 SPELL_TEMPLAR_CLASS_TUNING = 887007;
@@ -933,6 +934,11 @@ public:
 
 namespace AscensionBattlegroundCatchUp
 {
+bool SetClassTuningFollowsLiftLevel(bool enabled)
+{
+    return ClassTuningFollowsLiftLevel.exchange(enabled, std::memory_order_relaxed);
+}
+
 float OutputRatio(Unit const* unit)
 {
     return AscensionBattlegroundCombat::OutputRatio(unit);

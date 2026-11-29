@@ -817,6 +817,18 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, error):
                 run.validate(scenario)
 
+    def test_battleground_class_tuning_follow_lift_accepts_booleans(self):
+        for value in (True, False):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_class_tuning_follow_lift'] = value
+            self.assertIs(run.validate(scenario), scenario)
+        for value in (1, 'true', {}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['battleground_class_tuning_follow_lift'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(
+                    ValueError, 'battleground_class_tuning_follow_lift must be boolean'):
+                run.validate(scenario)
+
     def test_guild_fixture_and_raid_group_take_players(self):
         scenario = copy.deepcopy(self.scenario)
         scenario['players'].append({'id': 'mate', 'race': 1, 'class': 1, 'level': 20})
