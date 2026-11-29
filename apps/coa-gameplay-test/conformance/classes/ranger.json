@@ -21972,6 +21972,45 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "801472 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectBasePoints 22, DieSides 3 (+1 to +3), RealPointsPerLevel 0.4 from BaseLevel 13 (+18 at level 60), so b = 41 to 43 rolled once per snapshot; EffectAmplitude 3000 ms, DurationIndex 105 = 9000 ms, AttributesEx5 512 (a tick at the apply: 4 ticks). spell_bonus_data 801472 ap_dot_bonus 0.045 (rev_20261129_05) on ranged attack power (801472 on the UseRangedAttackPowerForDamage line, AscensionRangerSecondary.cpp; Unit.cpp:9953-9971), class tuning 887009 x 0.8: per tick floor((b + int(0.045 x 240)) x 0.8) = 40 to 42 at the reference ranged attack power 240, so 4 ticks read 160 to 168 (164 at the mid roll; study answers/q-r47-1 section 7). Band widened by 1 per tick for the float truncation (G-19, mentor M-r48 section 7b): 156 to 172. The calibration uncertainty lives in Ranger ADR 0046, never in the band."
+    },
+    {
+      "spell": 800077,
+      "name": "Barbed Quills (with +1000 ranged attack power the Wild Strike bleed deals 308 Nature damage in 4 ticks over its 9 sec, Ranger ADR 0046)",
+      "kind": "metric_delta",
+      "variant": "bleed_total_plus_1000_rap",
+      "label_suffix": "bleed_total_plus_1000_rap",
+      "quote": "causing them to bleed for ${$801472o1+$RAP*0.045*4} Nature damage over $801472d,",
+      "trigger_spell": 501732,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801472,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 308,
+      "after_at_least": 300,
+      "after_at_most": 316,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          300114,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "801472 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectBasePoints 22, DieSides 3, RealPointsPerLevel 0.4 from BaseLevel 13: b = 41 to 43 rolled once per snapshot at level 60; EffectAmplitude 3000 ms, DurationIndex 105 = 9000 ms, AttributesEx5 512 (a tick at the apply: 4 ticks). spell_bonus_data 801472 ap_dot_bonus 0.045 (rev_20261129_05) on ranged attack power (801472 on the UseRangedAttackPowerForDamage line, AscensionRangerSecondary.cpp; Unit.cpp:9953-9971), class tuning 887009 x 0.8. QA Test +1000 RaP 300114 (aura 124, ranged attack power only, BasePoints 999) raises the ranged attack power to 1240 and leaves melee attack power at 291: per tick floor((b + int(0.045 x 1240)) x 0.8) = floor((b + 55) x 0.8) = 76 to 78, so 4 ticks read 304 to 312 (308 at the mid roll). Band widened by 1 per tick for the float truncation (G-19, mentor M-r48 section 7b): 300 to 316. Without the ranged flag the melee attack power gives floor((b + 13) x 0.8) = 43 to 44, 172 to 176; a coefficient of 0.03 gives 248 to 256 and 0.049 gives 320 to 328. The calibration uncertainty lives in Ranger ADR 0046, never in the band."
     }
   ],
   "player_observations": [],
@@ -22288,6 +22327,15 @@
       "arithmetic": "$560965a = 560965 Effect[0] EffectRadiusIndex 13 = SpellRadius 13, 10.0 yd (server DBC set), the radius the script searches around the struck enemy (spread->Effects[EFFECT_0].CalcRadius, AnyUnitInObjectRangeCheck adds both combat reaches); spread_cap and spread_radius measure it within the effective edge 10 + 2 x 1.275 = 12.55 yd: copies at 6.0 to 11.3 yd from the struck enemy (11.3 yd is 10% inside the edge), none at 13.5 or 14 yd (beyond it)"
     },
     {
+      "label": "800077 effect_value #4",
+      "checked_by": [
+        "800077 behaviour_metric_delta bleed_total",
+        "800077 behaviour_metric_delta bleed_total_plus_1000_rap",
+        "800077 spell_duration 801472 #0"
+      ],
+      "arithmetic": "${$801472o1+$RAP*0.045*4} = the bleed 801472 over its duration at one stack. $801472o1: 801472 Effect[0] aura 3, EffectBasePoints 22 + DieSides 3 (23 to 25), RealPointsPerLevel 0.4 from BaseLevel 13 (+18 at level 60: b = 41 to 43, rolled once per application), EffectAmplitude[0] 3000 ms over DurationIndex 105 = 9000 ms with AttributesEx5 512 (a tick at the apply) = 4 ticks (server DBC set 4e4ed9ba). The server adds int(0.045 x RAP) per tick (Ranger ADR 0046: spell_bonus_data 801472 ap_dot_bonus 0.045, rev_20261129_05, and 801472 on the UseRangedAttackPowerForDamage line; basis owner Q-r47-1 live_calib), so the value per stack over the duration is 4 x (b + int(0.045 x RAP)) at level 60 before the creature tuning; a measured tick carries the tuning 887009 x 0.8 and the floor: floor((b + int(0.045 x RAP)) x 0.8). bleed_total reads the 4 ticks at the reference RAP 240 within 156 to 172 (160 to 168 by the roll, 1 per tick for the truncation) against 128 to 136 without the RAP term; bleed_total_plus_1000_rap reads them with QA Test +1000 RaP 300114 (RAP 1240, melee attack power 291) within 300 to 316 against 172 to 176 without the ranged flag, 248 to 256 at a coefficient of 0.03 and 320 to 328 at 0.049, so the term, its coefficient and its stat are separated; spell_duration 801472 #0 fixes the 9000 ms and so the 4 ticks"
+    },
+    {
       "label": "520628 effect_value #0",
       "checked_by": [
         "520628 behaviour_metric_delta freedom_cap",
@@ -22317,7 +22365,7 @@
         "800260 behaviour_metric_delta tick_one_stack_plus_1000_rap",
         "800260 spell_duration 500104 #0"
       ],
-      "arithmetic": "$500104o1 = the flat token of 500104 (Effect[0] aura 3, BasePoints 5 + DieSides 1, RealPointsPerLevel 0.636364 from level 14; DurationIndex 8 = SpellDuration 15000 ms over EffectAmplitude[0] 3000 ms = 5 ticks, server DBC set 4e4ed9ba, StackAmount 3). The value the server delivers per stack over the duration is 5 ticks x (35 + int(0.03 x RAP)) at level 60 before the creature tuning (Ranger ADR 0043: spell_bonus_data 500104 ap_dot_bonus 0.03 and UseRangedAttackPowerForDamage, basis owner Q-rg-21); one measured tick carries the tuning 887009 x 0.8 and the floor: floor((35 + int(0.03 x RAP)) x 0.8). tick_one_stack_reference_rap reads 33 within 32 to 34 at the reference RAP 240 and tick_one_stack_plus_1000_rap reads 57 within 56 to 58 at 1240, against 28 without the RAP term and 34 without the ranged flag, so the coefficient and the flag are separated; spell_duration 500104 #1 fixes the 5 ticks"
+      "arithmetic": "$500104o1 = the flat token of 500104 (Effect[0] aura 3, BasePoints 5 + DieSides 1, RealPointsPerLevel 0.636364 from level 14; DurationIndex 8 = SpellDuration 15000 ms over EffectAmplitude[0] 3000 ms = 5 ticks, server DBC set 4e4ed9ba, StackAmount 3). The value the server delivers per stack over the duration is 5 ticks x (35 + int(0.03 x RAP)) at level 60 before the creature tuning (Ranger ADR 0043: spell_bonus_data 500104 ap_dot_bonus 0.03 and UseRangedAttackPowerForDamage, basis owner Q-rg-21); one measured tick carries the tuning 887009 x 0.8 and the floor: floor((35 + int(0.03 x RAP)) x 0.8). tick_one_stack_reference_rap reads 33 within 32 to 34 at the reference RAP 240 and tick_one_stack_plus_1000_rap reads 57 within 56 to 58 at 1240, against 28 without the RAP term and 34 without the ranged flag, so the coefficient and the flag are separated; spell_duration 500104 #0 fixes the 5 ticks"
     }
   ]
 }

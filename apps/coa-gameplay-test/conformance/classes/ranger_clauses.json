@@ -1514,7 +1514,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "tool19/prove-02",
     "claim_index": 101,
-    "note": "strike_in_window ok/ok (557328 damage 0 -> 1, the reading 7517 ms of game time after the Outmaneuver cast, window 7400..7950), strike_after_window ok/ok (0 -> 0 at 8618 ms, window 8150..8800: the window ends in (7400, 8700] ms), strike_ap ok/ok (+1000 attack power: ratio 1.5235 and 1.5241 against 1.5236, 166 non-critical hits per arm, 99% half-width 0.75 and 0.79 points, band 2.62; 823764 removes the partial Nature resists). spell_duration 557326 #2 and effect_value 557328e0 #3 ok in c0b (entry flow/tool19/entries-outmaneuver-101.json). The claim stays open for the school word only (owner question Q-t19-1, Physical against the data's Nature, mentor decision M-r37 section 3): the window gate and the damage halves hold under every answer. Do not count as proven until it is settled.",
+    "note": "strike_in_window ok/ok (557328 damage 0 -> 1, the reading 7517 ms of game time after the Outmaneuver cast, window 7400..7950), strike_after_window ok/ok (0 -> 0 at 8618 ms, window 8150..8800: the window ends in (7400, 8700] ms), strike_ap ok/ok (+1000 attack power: ratio 1.5235 and 1.5241 against 1.5236, 166 non-critical hits per arm, 99% half-width 0.75 and 0.79 points, band 2.62; 823764 removes the partial Nature resists). spell_duration 557326 #2 and effect_value 557328e0 #3 ok in c0b (entry flow/tool19/entries-outmaneuver-101.json). The claim stays open for the school word only (owner question Q-t19-1, Physical against the data's Nature, mentor decision M-r37 section 3): the window gate and the damage halves hold under every answer. Settled by owner Q-t19-1 (text Nature, Ranger ADR 0045)",
     "dbc_clause": "Reactivating this ability within $557326d deals ${$557328m1+$AP*.55} Physical damage to your target,",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3888,14 +3888,15 @@
       "800077 behaviour_metric_delta bleed_flank",
       "800077 behaviour_metric_delta bleed_quills",
       "800077 behaviour_metric_delta bleed_duration",
-      "800077 behaviour_metric_delta bleed_total"
+      "800077 behaviour_metric_delta bleed_total",
+      "800077 behaviour_metric_delta bleed_total_plus_1000_rap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fix/n262/prove-01",
+    "source_prove": "answers/b2/runs262",
     "claim_index": 262,
-    "note": "Behaviour halves proven: bleed_wild_strike, bleed_flank, bleed_quills ok/ok (the caster's 801472 on the dummy 0 before 800077, 1 after) and bleed_duration ok/ok (present 8659 ms, gone 9418 ms after the Wild Strike cast; windows 8500..8950 and 9050..9500, 801472 DurationIndex 105 = 9000 ms) on the fix build 6450292c68 (rev_20261129_01_ranger_barbed_quills_proc_row.sql, Ranger ADR 0039); before the fix all of them alerted (flow/tool18/fix-note-barbed-quills-proc-row.md). The claim stays open: effect_value #4 ($801472o1, unreadable, stock per-level term, triage group B awaiting the lab render, mentor decision M-r36 section 5) and the school word (owner question Q-t18-1, Physical against the data's Nature). Do not count as proven until both are settled.",
+    "note": "Settled: school by owner Q-t18-1 (text Nature, Ranger ADR 0045); amount by owner Q-r47-1 (Ranger ADR 0046), value label closed by the M-r49 value link",
     "dbc_clause": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed for $801472o1 Physical damage over $801472d,",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3906,7 +3907,9 @@
       "ruling": "Owner answer Q-t18-1 (nature_fix_text, 2026-11-29, Ranger ADR 0045): Barbed Quills' bleed 801472 stays Nature (SchoolMask 8); client text updates 'Physical damage' -> 'Nature damage'. Owner answer Q-r47-1 (live_calib, 2026-11-29, Ranger ADR 0046): the bleed total reads ${$801472o1+$RAP*0.045*4} (0.045 per tick on ranged attack power, 4 ticks).",
       "spell": 800077,
       "dbc_differs": "Description differs from Spell.dbc"
-    }
+    },
+    "source": "behaviour and duration labels from the five B2 reruns (answers/b2, bd38d6ef); effect_value #4 (value link) and bleed_total_plus_1000_rap from answers/b2/runs262 (two runs, same build)",
+    "value_link": "class file value_links row, label \"800077 effect_value #4\" (mentor M-r49)"
   },
   {
     "spell": 800077,
