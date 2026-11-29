@@ -2459,6 +2459,8 @@ Options with a module:
   each phase, a mismatch is `unmeasured` (ADR 1227)
 - [`after_setup_stacks`](metric_delta_options/after_setup_stacks.md): an exact stack count on the caster or the dummy
   after the last setup cast of each phase, a mismatch is `unmeasured` (ADR 1257)
+- [`after_setup_auras`](metric_delta_options/after_setup_auras.md): a stack-count fixture on the caster or the dummy
+  right after a named setup cast of each phase, for a cap no real feed reaches in time (ADR 1376, provisional)
 - [`setup_cast_targets`](metric_delta_options/setup_cast_targets.md): one target per setup cast, the named point
   `setup_cast_target` (ADR 1256)
 - [`before_trigger_reads`](metric_delta_options/before_trigger_reads.md): a unit aura (caster or dummy) read before the

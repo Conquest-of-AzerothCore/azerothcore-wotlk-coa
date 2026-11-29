@@ -20425,6 +20425,301 @@
       "trigger_only_after": true,
       "void_on_cast_failure": true,
       "observe_source": "$801472d = SpellDuration.dbc index 105 = 9000 ms (801472 DurationIndex 105, Spell.dbc 4e4ed9ba). With 800077 learned at the start (gate_timing start, a real learn), the treatment phase casts Wild Strike 501732 at the dummy 3 yd away (SpellFamilyFlags[1] 256: no spread or extension, only Quills extends) and reads the caster's 801472 on the dummy 8650 ms after the cast: 1, and 0 again 750 ms later (9400 ms). Game-time windows: after [8500, 8950] ms, expired [9050, 9500] ms (both 9000 +- 450..500). The before phase casts nothing (0). Pattern of the Assassin 807626 knockout_duration entry. Alert/alert in tool18 prove-01 and prove-02 (no bleed): confirmed defect, the effective spell_proc row of 800077 lets only Quills proc (flow/tool18/fix-note-barbed-quills-proc-row.md); merge with the fix and re-prove."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (a landed Wild Strike adds one stack to the mark)",
+      "kind": "metric_delta",
+      "variant": "stack_per_hit",
+      "label_suffix": "stack_per_hit",
+      "quote": "Dealing melee damage to them adds a stack to this effect, up to $u stacks.",
+      "trigger_spell": 501732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_wait_ms": 1100,
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 557325,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "weapon_set": "Polearm",
+      "setup_casts": [
+        557325
+      ],
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Outmaneuver 557325 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER on the target (the mark), StackAmount 20 ($u), DurationIndex 31 (8000 ms); spell_proc 557325 ProcFlags 40 (TAKEN_MELEE_AUTO_ATTACK | TAKEN_SPELL_MELEE_DMG_CLASS), SpellTypeMask 1, HitMask 3, Chance 100, Cooldown 0 (data/sql/updates/pending_db_world/rev_1789379311228000700.sql); aura_ascension_outmaneuver_mark::Check accepts a damaging melee hit of the caster on the marked target other than Decoy Strike 557328 and Stack calls Aura::ModStackAmount(1), which caps at CalcMaxAuraStacks (SpellAuras.cpp). The cast applies the mark at 1 stack. Wild Strike 501732 (DmgClass MELEE, Effect[0] WEAPON_PERCENT_DAMAGE, Effect[2] NORMALIZED_WEAPON_DMG, StartRecoveryTime 1000) on the Polearm set: its off-hand component 560962 (SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON, SPELL_ATTR3_NOT_A_PROC, so it could proc) is refused without an off-hand weapon, one hit per cast. Ratings 10000 melee hit and expertise, the caster behind the dummy after the teleport (no parry or block): every Wild Strike lands. The teleport puts the caster at the dummy's back with the dummy's orientation (TARGET_DEST_TARGET_BACK keeps the target orientation, Spell.cpp:1782-1806), facing the dummy. No void_on_cast_failure: on the Polearm set every Wild Strike makes its off-hand 560962 refused (reason 27, no off-hand weapon; tool19/prove-01 read exactly one refusal per Wild Strike), and a refused Outmaneuver or Wild Strike can only lower the count, an alert, never a false ok. Both phases cast Outmaneuver at the dummy 10 yd away (setup_in_before); the treatment phase then lands one Wild Strike. The caster's 557325 on the dummy reads 1 stack after the cast alone and 2 after the strike."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (three landed Wild Strikes add three stacks)",
+      "kind": "metric_delta",
+      "variant": "stack_per_hit_three",
+      "label_suffix": "stack_per_hit_three",
+      "quote": "Dealing melee damage to them adds a stack to this effect, up to $u stacks.",
+      "trigger_spell": 501732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_wait_ms": 1100,
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 557325,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "weapon_set": "Polearm",
+      "setup_casts": [
+        557325,
+        501732,
+        501732
+      ],
+      "before_expected": 3,
+      "expected": 4,
+      "observe_source": "Outmaneuver 557325 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER on the target (the mark), StackAmount 20 ($u), DurationIndex 31 (8000 ms); spell_proc 557325 ProcFlags 40 (TAKEN_MELEE_AUTO_ATTACK | TAKEN_SPELL_MELEE_DMG_CLASS), SpellTypeMask 1, HitMask 3, Chance 100, Cooldown 0 (data/sql/updates/pending_db_world/rev_1789379311228000700.sql); aura_ascension_outmaneuver_mark::Check accepts a damaging melee hit of the caster on the marked target other than Decoy Strike 557328 and Stack calls Aura::ModStackAmount(1), which caps at CalcMaxAuraStacks (SpellAuras.cpp). The cast applies the mark at 1 stack. Wild Strike 501732 (DmgClass MELEE, Effect[0] WEAPON_PERCENT_DAMAGE, Effect[2] NORMALIZED_WEAPON_DMG, StartRecoveryTime 1000) on the Polearm set: its off-hand component 560962 (SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON, SPELL_ATTR3_NOT_A_PROC, so it could proc) is refused without an off-hand weapon, one hit per cast. Ratings 10000 melee hit and expertise, the caster behind the dummy after the teleport (no parry or block): every Wild Strike lands. The teleport puts the caster at the dummy's back with the dummy's orientation (TARGET_DEST_TARGET_BACK keeps the target orientation, Spell.cpp:1782-1806), facing the dummy. No void_on_cast_failure: on the Polearm set every Wild Strike makes its off-hand 560962 refused (reason 27, no off-hand weapon; tool19/prove-01 read exactly one refusal per Wild Strike), and a refused Outmaneuver or Wild Strike can only lower the count, an alert, never a false ok. Both phases cast Outmaneuver then two Wild Strikes 1100 ms apart (the 1000 ms global cooldown); the treatment phase adds a third. The caster's 557325 on the dummy reads 3 stacks after two strikes and 4 after three: one stack per landed melee hit, within the 8000 ms mark."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (the mark stops at 20 stacks)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Dealing melee damage to them adds a stack to this effect, up to $u stacks.",
+      "trigger_spell": 501732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_wait_ms": 1100,
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 557325,
+        "caster": "caster"
+      },
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        557325,
+        501732
+      ],
+      "before_expected": 20,
+      "expected": 20,
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            557325,
+            19,
+            "dummy",
+            "caster"
+          ]
+        ]
+      },
+      "after_setup_stacks": [
+        {
+          "spell": 557325,
+          "actor": "dummy",
+          "stacks": 20
+        }
+      ],
+      "observe_source": "Outmaneuver 557325 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER on the target (the mark), StackAmount 20 ($u), DurationIndex 31 (8000 ms); spell_proc 557325 ProcFlags 40 (TAKEN_MELEE_AUTO_ATTACK | TAKEN_SPELL_MELEE_DMG_CLASS), SpellTypeMask 1, HitMask 3, Chance 100, Cooldown 0 (data/sql/updates/pending_db_world/rev_1789379311228000700.sql); aura_ascension_outmaneuver_mark::Check accepts a damaging melee hit of the caster on the marked target other than Decoy Strike 557328 and Stack calls Aura::ModStackAmount(1), which caps at CalcMaxAuraStacks (SpellAuras.cpp). The cast applies the mark at 1 stack. Wild Strike 501732 on the Daggers set (the default): the main-hand hit and its off-hand component 560962 (SPELL_ATTR3_NOT_A_PROC, so it may proc) both land (ratings 10000 melee hit and expertise, the caster behind the dummy after the teleport, facing it), so no cast is refused and void_on_cast_failure voids any refusal. Twenty landed hits do not fit in the 8000 ms window (one Wild Strike per 1000 ms global cooldown), so a fixture (after_setup_auras, the cap half only, mentor M-r35 item 5; the stacking route is stack_per_hit and stack_per_hit_three) sets the caster's mark the cast applied to 19 stacks right after Outmaneuver; one Wild Strike then brings it to 20 (after_setup_stacks reads exactly 20 in both phases, or the run is void), and the treatment phase lands a further Wild Strike, main and off hand: the mark still reads 20, not 21 or 22."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (Decoy Strike lands 7.4 s into the 8 s window)",
+      "kind": "metric_delta",
+      "variant": "strike_in_window",
+      "label_suffix": "strike_in_window",
+      "quote": "Reactivating this ability within $557326d deals ${$557328m1+$AP*.55} Physical damage to your target,",
+      "trigger_spell": 557325,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 557328,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 557328,
+          "target": "dummy",
+          "delay_ms": 7400
+        }
+      ],
+      "expected": 1,
+      "game_time": {
+        "after": [
+          7400,
+          7950
+        ]
+      },
+      "observe_source": "Outmaneuver 557325 applies the window 557326 (DurationIndex 31, 8000 ms, $557326d) and teaches Decoy Strike 557328 (spell_ascension_outmaneuver::Begin); ranger_decoy_target forces the strike onto the marked unit while the window, a live owned decoy and the mark hold. The window's end (aura_ascension_decoy_window::Clear) unlearns 557328, so a later cast packet is dropped by WorldSession::HandleCastSpellOpcode (spell not in the spellbook) with no SMSG_CAST_FAILED. Reactivation is a direct cast of 557328 (mentor M-r35 item 5). The treatment phase casts Outmaneuver at the dummy and Decoy Strike 7400 ms later; the caster's 557328 damage events on the dummy read 0 before (no cast) and 1 after. The reading is stamped in game time [7400, 7950] ms after the Outmaneuver cast, 100 ms after the strike: the strike lands inside the 8000 ms window, within the 10% band below its end."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (no Decoy Strike 8.5 s after the cast)",
+      "kind": "metric_delta",
+      "variant": "strike_after_window",
+      "label_suffix": "strike_after_window",
+      "quote": "Reactivating this ability within $557326d deals ${$557328m1+$AP*.55} Physical damage to your target,",
+      "trigger_spell": 557325,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 557328,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 557328,
+          "target": "dummy",
+          "delay_ms": 8500
+        }
+      ],
+      "expected": 0,
+      "game_time": {
+        "after": [
+          8150,
+          8800
+        ]
+      },
+      "observe_source": "Outmaneuver 557325 applies the window 557326 (DurationIndex 31, 8000 ms, $557326d) and teaches Decoy Strike 557328 (spell_ascension_outmaneuver::Begin); ranger_decoy_target forces the strike onto the marked unit while the window, a live owned decoy and the mark hold. The window's end (aura_ascension_decoy_window::Clear) unlearns 557328, so a later cast packet is dropped by WorldSession::HandleCastSpellOpcode (spell not in the spellbook) with no SMSG_CAST_FAILED. Reactivation is a direct cast of 557328 (mentor M-r35 item 5). The same cast with the strike 8500 ms later: no 557328 damage event (0 and 0). The reading is stamped in game time [8150, 8800] ms after the cast, 100 ms after the attempt, so the attempt comes after the 8000 ms window ended; with strike_in_window the end lies in (7400, 8700] ms. A refused Outmaneuver or strike (SMSG_CAST_FAILED) voids the run."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (Decoy Strike damage, +1000 attack power)",
+      "kind": "hit_ratio",
+      "variant": "strike_ap",
+      "label_suffix": "strike_ap",
+      "quote": "Reactivating this ability within $557326d deals ${$557328m1+$AP*.55} Physical damage to your target,",
+      "expected": 1.5236,
+      "observe_spell": 557328,
+      "control": {
+        "casts": [
+          557325
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "casts": [
+          557325
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "expected_source": "Decoy Strike 557328 Effect[0] SCHOOL_DAMAGE BasePoints 850 + 1..80 ($557328m1 851, roll mean 890.5), RealPointsPerLevel 0.85 from SpellLevel 58 (+1 at level 60, the stock per-level term the tooltip does not show), plus spell_bonus_data 557328 ap_bonus 0.55 (data/sql/updates/pending_db_world/rev_1789379311228000700.sql), int32 truncated: 160 at the reference attack power 291, 710 at 1291 (QA Test +1000 Melee and Ranged AP 10031 on the caster, treatment arm only): 1600.5 / 1050.5 = 1.5236 (1.5231 with the +1 level term). Every trial casts Outmaneuver 557325 at the dummy (one mark stack in both arms, so the aura 271 +30% and the class aura 887009 cancel) and then Decoy Strike; non-critical hits only. Decoy Strike is Nature (SchoolMask 8, though the tooltip says Physical): 823764 (beeg spellpen, Effect[0] aura 123 -9999 to the magic schools; its Effect[1] modifier is family 33 only) removes the dummy's partial Nature resists in both arms, a precondition fixture (tool19/prove-01 read 771 to 1120 per control hit without it). A coefficient of 0.50 would read 1.4826, none 1.0."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (Decoy Strike at 4 mark stacks against 1)",
+      "kind": "hit_ratio",
+      "variant": "stack_damage",
+      "label_suffix": "stack_damage",
+      "quote": "increased by $s3% for each stack on the target, and then teleports you back to your decoy.",
+      "expected": 1.6923,
+      "observe_spell": 557328,
+      "control": {
+        "casts": [
+          557325
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "casts": [
+          557325,
+          501732,
+          501732,
+          501732
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 45,
+      "parts": 2,
+      "dummy_distance": 10,
+      "weapon_set": "Polearm",
+      "expected_source": "Outmaneuver 557325 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER on the target (the mark), StackAmount 20 ($u), DurationIndex 31 (8000 ms); spell_proc 557325 ProcFlags 40 (TAKEN_MELEE_AUTO_ATTACK | TAKEN_SPELL_MELEE_DMG_CLASS), SpellTypeMask 1, HitMask 3, Chance 100, Cooldown 0 (data/sql/updates/pending_db_world/rev_1789379311228000700.sql); aura_ascension_outmaneuver_mark::Check accepts a damaging melee hit of the caster on the marked target other than Decoy Strike 557328 and Stack calls Aura::ModStackAmount(1), which caps at CalcMaxAuraStacks (SpellAuras.cpp). The cast applies the mark at 1 stack. Wild Strike 501732 (DmgClass MELEE, Effect[0] WEAPON_PERCENT_DAMAGE, Effect[2] NORMALIZED_WEAPON_DMG, StartRecoveryTime 1000) on the Polearm set: its off-hand component 560962 (SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON, SPELL_ATTR3_NOT_A_PROC, so it could proc) is refused without an off-hand weapon, one hit per cast. Ratings 10000 melee hit and expertise, the caster behind the dummy after the teleport (no parry or block): every Wild Strike lands. The teleport puts the caster at the dummy's back with the dummy's orientation (TARGET_DEST_TARGET_BACK keeps the target orientation, Spell.cpp:1782-1806), facing the dummy. Aura 271 BasePoints 29 + 1 = 30 per stack ($s3); AuraEffect::CalculateAmount multiplies the amount by the stack count (SpellAuraEffects.cpp:659), so the taken bonus is 30% x stacks. Control trials: Outmaneuver then Decoy Strike 557328 (1 stack, x1.30). Treatment trials: Outmaneuver, three landed Wild Strikes (the real stacking route proven by stack_per_hit_three), then Decoy Strike (4 stacks, x2.20), the strike 6400 ms into the 8000 ms window: 2.20 / 1.30 = 1.6923. Multiplicative stacks (1.3^4 / 1.3 = 2.197) or a non-stacking amount (1.0) fail. Non-critical hits only; the attack power, the class aura 887009 and the dummy are the same in both arms; 823764 removes the dummy's partial Nature resists (Decoy Strike is Nature, SchoolMask 8) in both arms. No void_on_cast_failure: each Polearm Wild Strike makes its off-hand 560962 refused (reason 27, no off-hand weapon); a refused Wild Strike lowers the treatment stacks, a lower ratio."
+    },
+    {
+      "spell": 557325,
+      "name": "Outmaneuver (Decoy Strike returns the caster to the decoy)",
+      "kind": "metric_delta",
+      "variant": "strike_return",
+      "label_suffix": "strike_return",
+      "quote": "increased by $s3% for each stack on the target, and then teleports you back to your decoy.",
+      "trigger_spell": 557325,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "metric": "nearest_creature_distance",
+      "fields": {
+        "entry": 36
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 557328,
+          "target": "dummy",
+          "delay_ms": 1000
+        }
+      ],
+      "before_expected": 2.8,
+      "expected": 0,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "void_on_cast_failure": true,
+      "observe_source": "spell_ascension_outmaneuver::Begin summons the decoy 50171 at target->GetPosition() (the dummy's own position, claim 99 decoy_beneath) and teleports the caster 2.8 yd behind the dummy; spell_ascension_decoy_strike::Record keeps the decoy's position before the strike and Return removes the window and NearTeleportTo that position after it (AscensionRangerOutmaneuver.cpp). Both phases cast Outmaneuver at the dummy 10 yd away; the treatment phase casts Decoy Strike 557328 1000 ms later. nearest_creature_distance reads the caster's 2D distance to the dummy (entry 36): about 2.8 yd after Outmaneuver alone, about 0 after the strike (tolerance 1 yd), which excludes staying behind the target (2.8) and a return to the starting point (10). The decoy despawns with the window, so the dummy, which the decoy stood beneath, is the read anchor."
     }
   ],
   "player_observations": [],
