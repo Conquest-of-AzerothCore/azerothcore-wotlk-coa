@@ -1,7 +1,7 @@
--- Alterac Mountains: creature next to Jailer Eston out of the wall
-UPDATE `creature` SET `position_x` = -488.869, `position_y` = -1469.069, `position_z` = 88.1965, `orientation` = 1.98249 WHERE `guid` = 16070 AND `id1` = 2244;
+-- Alterac Mountains: Syndicate Shadow MAge next to Jailer Eston out of the wall
+UPDATE `creature` SET `position_x` = -488.869, `position_y` = -1469.069, `position_z` = 88.1965, `orientation` = 1.98249 WHERE `guid` = 16070 AND `id` = 2244;
 
--- Worldforged pickups and The Pains of Healing Syndicate Supply Crates
+-- Quest pickups and The Pains of Healing Syndicate Supply Crates
 UPDATE `gameobject` SET
 `position_x` = CASE `guid`
     WHEN 6940280 THEN 2884.815
@@ -100,8 +100,12 @@ WHERE (`guid`, `id`) IN (
     (9001613, 10009)
 );
 
--- Ring of the Sunken Courier at half size
-UPDATE `gameobject_template` SET `size` = 0.5 WHERE `entry` = 95903;
+-- Ring of the Sunken Courier at half size; Rusty Shotgun becomes a Withered Crossbow
+UPDATE `gameobject_template` SET
+`size` = CASE `entry` WHEN 95903 THEN 0.5 ELSE `size` END,
+`displayId` = CASE `entry` WHEN 9900006 THEN 515022 ELSE `displayId` END,
+`name` = CASE `entry` WHEN 9900006 THEN 'Withered Crossbow' ELSE `name` END
+WHERE `entry` IN (95903, 9900006);
 
 -- Duplicate Dino Wacker (Ashenvale) removed; two Syndicate Supply Crates added for The Pains of Healing
 DELETE FROM `gameobject` WHERE `guid` IN (6941634, 12101066, 12101067);
