@@ -357,14 +357,18 @@
     "clause": "Duration increased by $/1000;804329s2 sec per stack of Advantage.",
     "labels": [
       "575836 effect_value 804329e1 #3",
-      "575836 behaviour_metric_delta stack_duration"
+      "575836 behaviour_metric_delta stack_duration",
+      "575836 behaviour_metric_delta stack_lasts_one",
+      "575836 behaviour_metric_delta stack_ends_one",
+      "575836 behaviour_metric_delta stack_lasts_five",
+      "575836 behaviour_metric_delta stack_ends_five"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "s6b/prove-01",
+    "source_prove": "s8/prove-01",
     "claim_index": 23,
-    "note": "stack_duration reads 7494-7497 ms left at one Advantage stack and 23491-23494 ms at five (500 ms after the cast): 4000 ms per stack, base 4000 ms."
+    "note": "Aura 575836 on the dummy: present 7800 ms and gone 8200 ms after a one-stack cast (4000 + 4000 = 8000 ms), present 23400 ms and gone 24600 ms after a five-stack cast (24000 ms), ok in both runs; effect_value 804329e1 #3 and the stack_duration readback kept."
   },
   {
     "spell": 572732,
@@ -2063,17 +2067,19 @@
     "clause": "Your War Falcons and Dragonhawks now have a $h% chance to deal additional Physical damage to $570749x nearby enemies.",
     "labels": [
       "570737 effect_value #1",
-      "570737 behaviour_metric_delta peck_rate"
+      "570737 behaviour_metric_delta peck_rate",
+      "570737 behaviour_metric_delta peck_chain"
     ],
     "kind": "claim",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-01",
+    "source_prove": "s8/prove-06",
     "claim_index": 141,
     "reason": "effect_value #0 is unmodelled for the $h token; the chance is proven by the flat_chance_rate over War Falcon melee hits.",
     "dropped_labels": [
       "570737 effect_value #0"
     ],
-    "note": "peck_rate ok in both runs: 6009/23705 (0.2535, between-part 99% interval [0.2468, 0.2602]) and 6025/23727 (0.2539, [0.2453, 0.2626]) inside the band 25% +/- 2 points, 24 parts, control 0 events in 220/222 hits. Evidence not granted here: effect_value #1 (the $570749x target count) is unreadable in the c0b data run, so the row is not closed by this proof."
+    "note": "Forced roll (ADR 0588 mutant on 570737): the War Falcon's Pecking 570749 strikes its target and the two nearest enemies, 4 to 5 hits each in the placed dummies at 10, 11.5 and 13 yd, and 0 on the fourth candidate at 14 yd inside the 10 yd jump radius (ok in both runs): chain count 3 = $570749x. 570737 effect_value #1 stays on the row; its value link to peck_chain goes to the class file value_links.",
+    "evidence": "behaviour"
   },
   {
     "spell": 572178,
@@ -2081,18 +2087,23 @@
     "labels": [
       "572178 effect_value e0 #0",
       "572178 aura_amount e0 #0",
-      "572178 behaviour_metric_delta stack_scaling"
+      "572178 behaviour_metric_delta stack_scaling",
+      "572178 behaviour_cast_applies_aura stack_duration",
+      "572178 behaviour_expiry stack_duration",
+      "572178 behaviour_metric_delta stack_lasts_five",
+      "572178 behaviour_metric_delta stack_ends_five",
+      "572178 behaviour_metric_delta armor_reduction"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "s6b/prove-01",
+    "source_prove": "s8/prove-01",
     "claim_index": 142,
     "reason": "Incorrect test: the value scenario casts with the one Advantage stack the spell needs (CasterAuraSpell 804329, values.py required_aura_steps) and Advantage Hidden 801700 adds 5000 ms per stack, so it reads 10000 ms (9988) against the bare $d of 5000 ms. $d is measured by stack_scaling: 10000 ms at one stack and 30000 ms at five give a 5000 ms base and 5000 ms per stack.",
     "dropped_labels": [
       "572178 aura_duration_ms #1"
     ],
-    "note": "stack_scaling reads 29490-29494 ms left at five Advantage stacks (500 ms after the cast) against 29500; the automatic one-stack fixture reads 9500 within 500. Base 5000 ms ($d) plus 5000 ms per stack (Advantage Hidden 801700 Effect[2])."
+    "note": "Armor of the dummy x0.75 after one cast (armor_reduction 0.75/0.75, tolerance 0.0025); aura 572178 on the dummy present 29250 ms and gone 30750 ms after a five-stack cast (5000 + 5 x 5000 = 30000 ms); the one-stack expiry pair (10000 ms) is the proved pair of claim 143; effect_value and aura_amount readbacks and stack_scaling kept."
   },
   {
     "spell": 572178,
@@ -2422,18 +2433,22 @@
     "spell": 680276,
     "clause": "For $d,",
     "labels": [
-      "680276 behaviour_metric_delta stack_scaling"
+      "680276 behaviour_metric_delta stack_scaling",
+      "680276 behaviour_cast_applies_aura stack_duration",
+      "680276 behaviour_expiry stack_duration",
+      "680276 behaviour_metric_delta stack_lasts_five",
+      "680276 behaviour_metric_delta stack_ends_five"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "s6b/prove-01",
+    "source_prove": "s8/prove-01",
     "claim_index": 165,
     "reason": "Incorrect test: the value scenario casts with the one Advantage stack the spell needs (CasterAuraSpell 804329) and 804329 adds 4000 ms per stack, so it reads 8000 ms (7991) against the bare $d of 4000 ms. $d is measured by stack_scaling: 8000 ms at one stack and 24000 ms at five give a 4000 ms base and 4000 ms per stack.",
     "dropped_labels": [
       "680276 aura_duration_ms #0"
     ],
-    "note": "stack_scaling reads 23494 ms left at five Advantage stacks and 7500 within 500 at one: base 4000 ms ($d) plus 4000 ms per stack."
+    "note": "Aura 680276 on the caster after one cast with five Advantage stacks: present 23400 ms after the cast and gone 24600 ms after it (4000 + 5 x 4000 = 24000 ms, +-2.5%), ok in both runs; the one-stack expiry pair (8000 ms) is the proved pair of claim 169; stack_scaling readback kept."
   },
   {
     "spell": 680276,
