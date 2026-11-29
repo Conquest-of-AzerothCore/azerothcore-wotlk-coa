@@ -1062,6 +1062,7 @@ class EvidenceTablesTest(unittest.TestCase):
     def test_cross_class_guard_a_metric_without_its_evidence_row_is_found(self):
         seeded = {metric: kind for metric, kind in metric_evidence().items() if metric != 'owned_creature_distance_2d'}
         self.assertEqual(self.unclassed_metrics(seeded), {'necromancer.json': ['owned_creature_distance_2d'],
+                                                          'ranger.json': ['owned_creature_distance_2d'],
                                                           'witch_doctor.json': ['owned_creature_distance_2d']})
 
     def test_cross_class_guard_the_sun_cleric_lockout_read_without_its_evidence_row_is_found(self):
