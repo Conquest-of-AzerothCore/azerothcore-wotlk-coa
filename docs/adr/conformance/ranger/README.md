@@ -63,16 +63,20 @@ evidence, the open owner questions, the tool gaps and what could not be verified
 
 ## Re-auditable verdict set
 
-The set is committed in [`verdict-set/`](verdict-set/) (guide 9.9). Its location follows the recommendation of the
-open owner question Q-r43-1; another answer moves the files and updates this section.
+The set (guide 9.9) is not in the repository: the owner answered Q-r43-1 with usb (2026-11-29). It lives in
+`conformance-archives/ranger/` on the owner's USB coa-resources drive (path relative to the drive root; the owner
+copies the folder himself and the mount path is his). The comfort copy on the workstation is
+`~/coa-resources/conformance-archives/ranger/`, with one `.sha256` file per archive. The blobs stay in this branch's
+history; a squash merge keeps them out of `main`.
 
 | File | Bytes | SHA-256 | Contents |
 |---|---|---|---|
 | `ranger-final01-verdict-set.tar.zst` | 658314 | `ac1839c72ba76a759dc2edf5465b665017e0993ef04ef91a8c15c25592abfcc9` | `archive/`: both `compare` outputs of the pair (`verdicts.json`, `report.md`, `alerts.tsv`, `questions.md`), both coverage audits, `final01-status.json` and `.md`, both verify_all `report.json`, the generation `manifest.json`, the ledger and class file at bd589ce4f7, `BUILD.txt` |
 | `ranger-final01-reruns.tar.zst` | 469280 | `4bd63236ba70e86195d679683454171ad6eeea97062beb847a06633ce333f656` | `reruns/`: `flips/` (the five rerun `compare` outputs, their verify_all `report.json`, logs, `selected.txt`, `manifest.json`), `claim21/` (the two runs, same layout), the ledgers at 21f9126e7e and b749006909, `BUILD.txt` |
 
-`BUILD.txt` and `BUILD-reruns.txt` are the uncompressed copies of each archive's `BUILD.txt`; the `.sha256` files hold
-the archive digests (`sha256sum -c`). Unpack both side by side with `zstd -dc <file> | tar -x`, then run from
+Each archive holds its own `BUILD.txt`; the `.sha256` files hold the archive digests (`sha256sum -c <file>.sha256`
+from the folder). A re-audit needs the server DBC set whose Spell.dbc sha256 starts `4e4ed9ba`
+(`profile.require_server_sha` refuses verdicts of another set). Unpack both side by side with `zstd -dc <file> | tar -x`, then run from
 `apps/coa-gameplay-test/conformance/`:
 
 ```

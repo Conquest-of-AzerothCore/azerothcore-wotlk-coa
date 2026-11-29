@@ -2,8 +2,8 @@
 
 Written 2026-11-29 from the working record in `.agents/plans/ranger-conformance` (P, gitignored, not in the
 repository), on the class branch `feat/ranger-conformance`. The class-end pair ran at `bd589ce4f7`; the focused reruns
-added the class-file commits `21f9126e7e`, `863ebbee53` and `b749006909`; the count of record, the snapshot digests and
-the verdict set are committed in `80b5fcac2b`. Sections follow guide 9.9 (the Templar list), plus the shared-engine
+added the class-file commits `21f9126e7e`, `863ebbee53` and `b749006909`; the count of record and the snapshot digests
+are committed in `80b5fcac2b` (the verdict set was committed there too and left the repository afterwards, section 9.1). Sections follow guide 9.9 (the Templar list), plus the shared-engine
 rerun that mentor decision M-r38 requires. Publication (push, PR) needs the owner's go.
 
 Source key (paths are relative to P unless they start with `docs/` or `src/`):
@@ -39,7 +39,7 @@ Source key (paths are relative to P unless they start with `docs/` or `src/`):
   four `docs/coa` files (`git diff --name-only c090eb19f7..bd589ce4f7`; the same counts at `b749006909`, whose three
   commits change only `classes/ranger.json` and `ranger_clauses.json`). The finalization commit `80b5fcac2b` adds
   `snapshots/ranger.json`, the `snapshots.py` and conformance `README.md` lines, `.gitattributes` and
-  `docs/adr/conformance/ranger/verdict-set/`.
+  `docs/adr/conformance/ranger/verdict-set/`; the last two were removed again on the answer to Q-r43-1.
 
 ## 2. Coverage by final status
 
@@ -88,8 +88,8 @@ table [M-r44 section 5]. The count of record is the tally of the pair plus that 
   the unmodelled, ambiguous, unreadable, tolerated, unmeasured and insufficient-trials rows). Eight alerts per run fall
   on ledger labels: the value labels of status 5 claims 18, 38, 309, 350 (two) and 376 (two), kept as evidence, plus
   the flip label of claim 216 in run 1 and of claim 5 in run 2. Every other alert is on a label no claim cites.
-- Verdict archive: `docs/adr/conformance/ranger/verdict-set/ranger-final01-verdict-set.tar.zst` and
-  `docs/adr/conformance/ranger/verdict-set/ranger-final01-reruns.tar.zst` (section 9).
+- Verdict archive: `ranger-final01-verdict-set.tar.zst` and `ranger-final01-reruns.tar.zst`, kept off the repository on
+  the owner's USB drive and in `~/coa-resources/conformance-archives/ranger/` (section 9.1).
 - Source stage on the integrated head, run alone with `TMPDIR` on disk: `VERIFY ALL: PASSED`, stamp `20261129-131226`,
   75 passed, 0 failed, `--base c090eb19f7` [DEC 14:14]. The cycle's own source step passed at `20261129-132853`; its
   relaunch skipped the gate, digest, generate and source steps already passed [DEC 14:31]. After the rerun fixes:
@@ -391,7 +391,7 @@ the count only through a new ruling or a fix and its rerun.
 | N-r1-1 | Refresh the server DBC set from the 2026-11-27 client (13 tables differ, 75 Spell.dbc text records, no Ranger spell among the first ten shown) | every client-render check, across classes; the lab render of claims 18 and 376 (status 5) | refresh between counted pairs |
 | Q-rg-20 | Skydiver reserved for Rangers who know Woodland Stalker 705034 (fix is live and gated); non-blocking | none; claim 316 is status 2 | keep the gate |
 | Q-rg-22 | Freedom: keep the 10-ally cap although the one live log shows 11, 16 and 10 holders; non-blocking | none; claim 60 is proven with the cap | keep the cap |
-| Q-r43-1 | Where the Ranger verdict set lives: committed under `docs/adr/conformance/ranger/verdict-set/`, a GitHub release asset, or the owner's USB copy only; non-blocking | no claim; the location of section 9.1 | commit it (done in `80b5fcac2b`; another answer moves the files before the PR) |
+| Q-r43-1 | Where the Ranger verdict set lives: committed under `docs/adr/conformance/ranger/verdict-set/`, a GitHub release asset, or the owner's USB copy only; non-blocking | no claim; the location of section 9.1 | commit it (done in `80b5fcac2b`). Answered 2026-11-29: usb, the files left the repository and the owner copies the folder to the drive himself (section 9.1) |
 
 Page maintenance notes: the page's `counts` line still reads 340 of 419 (status6, "13 questions ouvertes") and must be
 refreshed to the count of record at the next republish; the Q-rg-11 card's "(3 charges au maximum)" was corrected to the
@@ -603,24 +603,26 @@ Guide 9.9 requires an archive of the `compare` outputs of both runs of the final
 `report.md`, `alerts.tsv`, the manifests) with the build id passed to `compare --build`, and the two verify_all stamps,
 committed under the class's ADR folder when the size allows or kept at a stable path. The class ADR folder's `README.md`
 names the location. The cycle wrote it to `c2/archive` (PAIRCFG key `archive`), inside the gitignored P; mentor M-r43-3
-ordered it packed and committed if 5 MB or less.
+ordered it packed and committed if 5 MB or less. The owner then answered Q-r43-1 with usb (2026-11-29): the archives
+stay off the repository, and `git rm` removed the six files and the `.gitattributes` rule in a later commit (the blobs
+stay in this branch's history, so a squash merge is what keeps them out of `main`).
 
-- Archive: `docs/adr/conformance/ranger/verdict-set/ranger-final01-verdict-set.tar.zst` (658314 bytes, sha256
+- Archive: `ranger-final01-verdict-set.tar.zst` (658314 bytes, sha256
   `ac1839c72ba76a759dc2edf5465b665017e0993ef04ef91a8c15c25592abfcc9`), build
   `b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0`, stamps `20261129-134126` and `20261129-142334`,
   generation commit `bd589ce4f7`. It holds both compare outputs, both coverage audits, the status files, both verify_all
-  `report.json`, the manifest, the ledger and class file at `bd589ce4f7` and `BUILD.txt` (also committed uncompressed
-  beside it). Packed with `tar --sort=name --owner=0 --group=0 --numeric-owner` and `zstd -19`.
-- Reruns: `docs/adr/conformance/ranger/verdict-set/ranger-final01-reruns.tar.zst` (469280 bytes, sha256
+  `report.json`, the manifest, the ledger and class file at `bd589ce4f7` and `BUILD.txt`. Packed with `tar --sort=name --owner=0 --group=0 --numeric-owner` and `zstd -19`.
+- Reruns: `ranger-final01-reruns.tar.zst` (469280 bytes, sha256
   `4bd63236ba70e86195d679683454171ad6eeea97062beb847a06633ce333f656`, `zstd -19 --long=27`, read by plain `zstd -d`),
   the separate "reruns" folder M-r44 section 5 asks for: the five 57-scenario rerun compares and the two claim 21
   compares, their verify_all `report.json`, run and compare logs, selected scenario lists, both generation manifests,
-  the ledgers at `21f9126e7e` and `b749006909`, and `BUILD-reruns.txt` (also committed uncompressed).
-- The `.tar.zst` files are marked `-text -diff` in `.gitattributes`, as the world-data zip is, so the repository-wide
-  `* text eol=lf` rule cannot rewrite their bytes; the committed blobs match the sha256 files. A convenience copy of
-  both archives sits outside the checkout on the class owner's workstation, on the same disk; the committed files are
-  the record.
-- Location: Q-r43-1 asks the owner to choose (section 4.1); the commit follows its recommendation.
+  the ledgers at `21f9126e7e` and `b749006909`, and `BUILD-reruns.txt`.
+- Location (Q-r43-1, usb): the owner's USB coa-resources drive, folder `conformance-archives/ranger/` (path relative
+  to the drive root; the owner copies it himself and the mount path is his). The comfort copy is
+  `~/coa-resources/conformance-archives/ranger/` on the workstation: both archives and their `.sha256` files, checked
+  with `sha256sum -c` (both OK) and byte-identical to the files removed from the repository. The `.sha256` files hold
+  the archive digests. A re-audit needs the server DBC set whose Spell.dbc sha256 starts `4e4ed9ba`
+  (`profile.require_server_sha` refuses verdicts of another set).
 - Re-audit command for a later rule change (guide 9.9), from `apps/coa-gameplay-test/conformance/` after
   `zstd -dc <file> | tar -x` of both archives in one directory `<dir>`:
 
@@ -661,8 +663,8 @@ Effects: `conformance.py diff` against a count of record could not be run for an
 re-audit of finished classes with the new compare path was not possible; no shared engine change can be diffed against a
 record until the owner restores the sets. M-r38 used the ledgers of the finished classes as the only in-repo record.
 Asked of the owner: restore the archives, or declare the Ranger archive of 9.1 the first set the guide's rule can rely
-on. The Ranger set is committed (section 9.1), so it is the first set the 9.9 re-audit can rely on; the question about
-the lost sets stays open.
+on. The Ranger set is kept on the owner's USB drive and the workstation comfort copy (section 9.1), so it is the first
+set the 9.9 re-audit can rely on; the question about the lost sets stays open.
 
 ### 9.3 Checklist before publication
 
@@ -674,6 +676,8 @@ the lost sets stays open.
 - `VERIFY ALL` lines and the stages that ran: section 3 (pair and reruns `INCOMPLETE`, gameplay only, every scenario
   passed); source stages above. Only `PASSED` is a pass, and only for what ran.
 - M-r38 condition 2 re-checked if the head moved (section 3.3).
+- Verdict archives are not in the diff: the owner copies `~/coa-resources/conformance-archives/ranger/` to his USB drive
+  (Q-r43-1) and the PR body notes that the blobs stay in this branch's history (squash merge keeps them out of `main`).
 - PR carries the `sql-change-authorized` label request for the 13 SQL files; the PR description follows
   `.agents/skills/coa-development/references/pr-description.md`.
 - Publication (push, PR) needs the owner's go. A Ranger worktree left over, `ranger-tool`, is removed after the PR is
