@@ -252,7 +252,9 @@
   "unmodelled_effects": [],
   "literal_tokens": [],
   "effect_notes": [],
-  "passive_targets": [],
+  "passive_targets": [
+    {"spell": 680439, "effect": 0, "targets": [532562], "tooltip_words": "Earthshaping"}
+  ],
   "procs": [
     {
       "aura": 300742,
