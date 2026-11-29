@@ -5,7 +5,8 @@
     "Both live videos (youtube c7iqfz04PmI and 6ihbw1PKc2E) show each Loa Avatar standing in its priest's",
     "temple before the pull and again after a wipe. High Priest Venoxis (14507) drains the Avatar of Hethiss",
     "(666991, spawn 9999804) to death below half health; its spawn would stay dead for seven days, so his reset",
-    "after the wipe respawns it. The hero joins phase 1 to fight the instance's own Venoxis and avatar."
+    "after the wipe respawns it. The hero joins phase 1 to fight the instance's own Venoxis and avatar, and after",
+    "the wipe is revived at the instance start by the raid release lock and runs back to the temple."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -69,6 +70,11 @@
       "equals": 1
     },
     {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 14507
+    },
+    {
       "action": "attack_nearby",
       "label": "Pull Venoxis",
       "actor": "hero",
@@ -106,6 +112,31 @@
       "action": "die",
       "label": "The raid wipes",
       "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wipe revives the hero at the instance start",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "The hero runs back to the temple",
+      "actor": "hero",
+      "map": 309,
+      "x": -12018.0,
+      "y": -1700.0,
+      "z": 39.413,
+      "o": 3.71755,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
     },
     {
       "action": "assert",

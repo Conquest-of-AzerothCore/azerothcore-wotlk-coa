@@ -230,8 +230,7 @@ namespace
 
         void EnterEvadeMode(EvadeReason why) override
         {
-            if (why != EvadeReason::EVADE_REASON_NO_PATH)
-                me->DespawnOnEvade(5s);
+            coa_zg::ResetEncounter(me, why);
             _avatar.Release(me);
             BossAI::EnterEvadeMode(why);
         }

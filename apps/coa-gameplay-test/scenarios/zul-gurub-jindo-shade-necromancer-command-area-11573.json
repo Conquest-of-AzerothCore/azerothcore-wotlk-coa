@@ -8,8 +8,9 @@
     "Command: Undead (504868) reads 'Command your Undead minions to perform a unique attack on your target', so the",
     "commanded target is the one exception: spell_ascension_necromancer_command_area adds the Necromancer's",
     "Command focus to its minions' area and cone command attacks when that focus avoids area damage and stands",
-    "inside the effect's radius, arc and line of sight. A second shade beside it stays AoE-immune. Two Ghouls each",
-    "cast once, so a single Command: Ghouls miss cannot fail the hit assertion on its own."
+    "inside the effect's radius, arc and line of sight. A second shade beside it stays AoE-immune. Two Ghouls take",
+    "the order and the damage counts cover every Ghoul, so one Ghoul that does not cast cannot fail the hit",
+    "assertion on its own."
   ],
   "timeout_ms": 90000,
   "location": { "map": 0, "x": -8914, "y": -133, "z": 80.6, "o": 0 },
@@ -63,19 +64,19 @@
     },
     {
       "action": "assert", "label": "CONTROL: no Ghoul has hit the shade before the order", "actor": "n",
-      "metric": "spell_damage_count", "spell": 801514, "entry": 50073, "target": "shade", "equals": 0
+      "metric": "spell_damage_count", "spell": 801514, "caster_entry": 50073, "target": "shade", "equals": 0
     },
     { "action": "set_power", "actor": "n", "power": 6, "value": 1000 },
     { "action": "cast", "label": "Command: Undead on the shade", "actor": "n", "spell": 504868, "target": "shade" },
     {
       "action": "assert", "label": "Command: Ghouls damages the commanded shade", "actor": "n",
-      "metric": "spell_damage_count", "spell": 801514, "entry": 50073, "target": "shade", "min": 1,
+      "metric": "spell_damage_count", "spell": 801514, "caster_entry": 50073, "target": "shade", "min": 1,
       "within_ms": 3000
     },
     { "action": "wait", "label": "Allow every Ghoul's cast to land", "ms": 1500 },
     {
       "action": "assert", "label": "DISCRIMINATING: the shade that was not commanded keeps its area immunity",
-      "actor": "n", "metric": "spell_damage_count", "spell": 801514, "entry": 50073, "target": "bystander",
+      "actor": "n", "metric": "spell_damage_count", "spell": 801514, "caster_entry": 50073, "target": "bystander",
       "equals": 0
     }
   ]

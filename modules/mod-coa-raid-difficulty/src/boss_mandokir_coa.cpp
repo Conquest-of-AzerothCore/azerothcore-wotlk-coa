@@ -367,6 +367,14 @@ namespace
             me->CastSpell(target, SPELL_DECAPITATE, true);
         }
 
+        void EnterEvadeMode(EvadeReason why) override
+        {
+            if (ResetEncounter(me, why))
+                if (Creature* ohgan = ObjectAccessor::GetCreature(*me, _ohganGUID))
+                    ohgan->DespawnOrUnsummon();
+            BossAI::EnterEvadeMode(why);
+        }
+
         void JustDied(Unit* /*killer*/) override
         {
             std::list<Creature*> spirits;
