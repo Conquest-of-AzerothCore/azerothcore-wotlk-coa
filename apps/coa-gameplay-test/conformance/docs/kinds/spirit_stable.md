@@ -1,6 +1,6 @@
-# Spirit stable (`behaviour_metric_delta`, `kind: "spirit_stable"`, ADR 1330, provisional)
+# Spirit stable (`behaviour_metric_delta`, `kind: "spirit_stable"`, ADR 1342, provisional)
 
-ADR 1330 has a provisional number and is renumbered at merge (guide 14.4).
+ADR 1342 has a provisional number and is renumbered at merge (guide 14.4).
 
 Proves a remote-stable aura spell (`SPELL_AURA_OPEN_STABLE`, aura `292`) end to end using the existing C++ harness
 stable actions and metrics (`client_packet` opcodes `626`, `624`, `629`, `stable_result`, `stabled_pet_count`,

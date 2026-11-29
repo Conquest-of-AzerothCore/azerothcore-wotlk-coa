@@ -1,4 +1,4 @@
-# ADR 1331 — Additive pure-Python conformance tool extensions (`A1..A7`, `A9`, `H3`)
+# ADR 1343 — Additive pure-Python conformance tool extensions (`A1..A7`, `A9`, `H3`)
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-11-28
@@ -8,7 +8,7 @@
 Primalist conformance triage identified nine pure-Python tool gaps (`A1..A9`) and one `effectiveness_delta` metric gap
 (`H3`) blocking 27 Primalist claim parts even though the underlying C++ gameplay harness already supports the needed
 actions and metrics (25-player `schema: 2`, `forced_forward`, `attack`, `client_packet`, `pet_entry`, `attack_time_ms`).
-ADR 1330 covers `A8` (`spirit_stable`); this ADR records the remaining strictly additive pure-Python extensions.
+ADR 1342 covers `A8` (`spirit_stable`); this ADR records the remaining strictly additive pure-Python extensions.
 
 ## Decision
 
@@ -59,4 +59,4 @@ byte-identical:
 ## Consequences
 
 - Zero C++ edits, zero SQL edits, zero `classes/*.json` edits, and zero digest changes on all 7 finished classes.
-- Unlocks 26 claim parts (27 total together with ADR 1330) plus `effectiveness_attack_time_ms` for melee haste scaling.
+- Unlocks 26 claim parts (27 total together with ADR 1342) plus `effectiveness_attack_time_ms` for melee haste scaling.

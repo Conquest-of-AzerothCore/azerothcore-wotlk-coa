@@ -128,7 +128,7 @@ existing single-duration `feed` entries regenerate byte-identical.
 Cultist: Teachings of Mythrax `561035` (`nzoth_duration`: Presence of N'Zoth `803037` `500707` `8000 -> 10000 ms` on
 caster; `yshaarj_duration`: Presence of Y'Shaarj `803035` `805180` `12000 -> 15000 ms` on dummy).
 
-## Melee swings and active self-buff gate (opt-in, ADR 1331, provisional)
+## Melee swings and active self-buff gate (opt-in, ADR 1343, provisional)
 
 - `attack_swings`: positive integer (no `trigger_spell`, `repeat`, or `feed`). Runs `attack` -> `stop_attack` for
   `attack_swings` melee swings against `dummy` in each arm, polling `aura` from before `attack` across the expiry

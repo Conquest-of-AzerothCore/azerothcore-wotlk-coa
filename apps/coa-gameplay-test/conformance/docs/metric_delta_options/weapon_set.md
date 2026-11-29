@@ -1,6 +1,6 @@
-# Weapon set override (`metric_delta` `weapon_set`, ADR 1331, provisional)
+# Weapon set override (`metric_delta` `weapon_set`, ADR 1343, provisional)
 
-ADR 1331 has a provisional number and is renumbered at merge (guide 14.4).
+ADR 1343 has a provisional number and is renumbered at merge (guide 14.4).
 
 `weapon_set: "<name>"` overrides the class file's default weapon (and any `spell_weapon_sets` mapping) for a single
 `metric_delta` or `effectiveness_delta` entry using a named entry from `class_file["weapon_sets"]`. When omitted (or

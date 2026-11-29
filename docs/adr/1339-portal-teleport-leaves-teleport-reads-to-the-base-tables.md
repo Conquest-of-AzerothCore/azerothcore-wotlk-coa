@@ -2,11 +2,11 @@
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-29
-- Amends: ADR 1329 (portal teleport kind), for the `map_id` and `position_y` rows only
+- Amends: ADR 1341 (portal teleport kind), for the `map_id` and `position_y` rows only
 
 ## Context
 
-ADR 1329 registered `map_id` (`state`, promised by `teleport\w*|return\w*`) and `position_y` (`state`, no promise
+ADR 1341 registered `map_id` (`state`, promised by `teleport\w*|return\w*`) and `position_y` (`state`, no promise
 words) on `kinds/portal_teleport.py`, at a time when `coverage.py` had no row for either metric. ADR 1332 (#14102,
 Felsworn) then added base rows: `map_id` as `readback` with no promise words, and `position_y` as `state` promised by
 `teleport\w*` (ADR 1332's text lists `map_id` as `state`; its code and test hold `readback`, which this decision

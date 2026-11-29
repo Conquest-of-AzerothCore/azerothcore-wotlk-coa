@@ -1,6 +1,6 @@
-# Portal teleport (`behaviour_metric_delta`, `kind: "portal_teleport"`, ADR 1329, provisional)
+# Portal teleport (`behaviour_metric_delta`, `kind: "portal_teleport"`, ADR 1341, provisional)
 
-ADR 1329 has a provisional number and is renumbered at merge (guide 14.4).
+ADR 1341 has a provisional number and is renumbered at merge (guide 14.4).
 
 Proves a portal-creation spell end to end: casting `spell` (with DBC reagents automatically granted) places a portal
 gameobject (`portal_entry`), checks its remaining lifetime (`gameobject_remaining_ms`), verifies that an ungrouped

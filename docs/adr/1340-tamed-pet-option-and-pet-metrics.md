@@ -1,4 +1,4 @@
-# 1328. `tamed_pet` option and `pet_*` metric evidence prove tamed-pet spells
+# 1340. `tamed_pet` option and `pet_*` metric evidence prove tamed-pet spells
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-27

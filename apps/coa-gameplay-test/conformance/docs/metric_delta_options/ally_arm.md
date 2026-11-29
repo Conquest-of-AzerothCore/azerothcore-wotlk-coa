@@ -1,4 +1,4 @@
-# Ally arm (`metric_delta` `ally_arm`, ADR 1186, ADR 1199, ADR 1214, ADR 1215, ADR 1244, ADR 1281, ADR 1331 provisional)
+# Ally arm (`metric_delta` `ally_arm`, ADR 1186, ADR 1199, ADR 1214, ADR 1215, ADR 1244, ADR 1281, ADR 1343 provisional)
 
 `ally_arm` is an object of these keys, at least one:
 
@@ -10,7 +10,7 @@
   reading only), where a party-scoped spell (`TARGET_CHECK_PARTY`, `IsInPartyWith`, `GetPartyMembers`) reads 0.
   Up to seven allies and the caster keep scenario schema 1 (cap 8 players, `run.py` `MAX_PLAYERS`); eight to sixteen
   allies switch the scenario to schema 2 (cap 25, `CoAGameplayTest.cpp` `MaximumPlayers`) and the contract says so
-  (ADR 1281, ADR 1331 provisional), so an entry of seven allies or fewer generates as before. With schema 1, a scenario
+  (ADR 1281, ADR 1343 provisional), so an entry of seven allies or fewer generates as before. With schema 1, a scenario
   that adds another player to seven allies, such as an enemy player, is refused at validation.
 - `ally_class` (ADR 1209): a CoA class, 12 to 32, needing at least one ally. The allies are created with that class
   instead of the class under test (the scenario schema's per-player `class`, created by the existing character
@@ -23,18 +23,18 @@
   by `IsInRaidWith`, or a DBC implicit target checked by `TARGET_CHECK_ALLY`), never a run's reading. The contract
   states it. On each use, the reviewer opens the cited lines and checks that the spell's whole target selection (DBC
   implicit targets and every script filter) reaches the raid, not only the party (mentor D-56).
-- `sum_all_players` (ADR 1331, provisional): `true`, needing at least one ally and `measure_actor: "caster"`. Reads the
+- `sum_all_players` (ADR 1343, provisional): `true`, needing at least one ally and `measure_actor: "caster"`. Reads the
   main judged metric on `caster` and every grouped ally (`ally..allyN`) at each moment and judges their total sum
   (enforcing `reach_source` when `allies >= 5`). Useful for raid-wide target-cap proofs (for example `12` of `14`
   players receiving Sacred Grove `800186`).
-- `ally_swings` (ADR 1331, provisional): `{"ms": 100..30000, "delay_ms"?: >=0, "source": text}` (needing `allies >= 1`
+- `ally_swings` (ADR 1343, provisional): `{"ms": 100..30000, "delay_ms"?: >=0, "source": text}` (needing `allies >= 1`
   and `dummy` in the scenario). Has `ally` execute `attack` -> `wait(ms)` -> `stop_attack` against `dummy` in both
   phases (after the trigger in treatment), proving pacify / unable-to-attack clauses when `ally` and `dummy` remain in
   the same phase (`CoAGameplayTest.cpp` `action == "attack"` requires `IsValidAttackTarget`). Control-phase
   `melee_attack_count` `start`/`end` witnesses void the trial as `unmeasured` if fewer than `1` swing lands in control.
   For phase-shifting auras like Dreamslip `805867` (`SPELL_AURA_PHASE` 2), prove unable-to-attack via `can_attack`
   (`1 -> 0`) on `ally` targeting `dummy`.
-- `ally_refusable_casts` (ADR 1331, provisional): `{"spells": [...], "power": >=0, "delay_ms": >=0, "settle_ms"?: >=0,
+- `ally_refusable_casts` (ADR 1343, provisional): `{"spells": [...], "power": >=0, "delay_ms": >=0, "settle_ms"?: >=0,
   "target"?: "ally"|"caster"|"dummy", "power_type"?: 0..6, "source": text}` (needing `allies >= 1`). `ally` learns each
   spell and attempts to cast it in both phases (without asserting success on the treatment cast); control-phase
   `cast_failure == 0` and `spell_go_count >= 1` witnesses void the trial as `unmeasured` if the control cast fails.

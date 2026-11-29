@@ -2,11 +2,11 @@
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-29
-- Amends: ADR 1328 (tamed pet option), for the `pet_entry` and `pet_health` rows only
+- Amends: ADR 1340 (tamed pet option), for the `pet_entry` and `pet_health` rows only
 
 ## Context
 
-ADR 1328 registered the tamed pet metrics on the option module and promised not to override a base `coverage.py` row.
+ADR 1340 registered the tamed pet metrics on the option module and promised not to override a base `coverage.py` row.
 It classed `pet_entry` and `pet_health` as `event` evidence, which proves any claim whatever its words. ADR 1335
 (#14114, Witch Hunter) later added both metrics to the base tables as `state` evidence with promise words
 (`pet_entry`: hound, pet, summon, dismiss, bring back; `pet_health`: dead, resurrect, revive, bring back, health).

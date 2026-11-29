@@ -1,6 +1,6 @@
-# Tamed pet (`metric_delta` `tamed_pet`, ADR 1328, provisional)
+# Tamed pet (`metric_delta` `tamed_pet`, ADR 1340, provisional)
 
-ADR 1328 has a provisional number and is renumbered at merge (guide 14.4).
+ADR 1340 has a provisional number and is renumbered at merge (guide 14.4).
 
 `tamed_pet` spawns a tameable beast fixture (`spirit`, default entry `1188`, level `19`, health `100000`, distance
 `5 yd`), optionally switches specialization (default `59`, Wildwalker), tames the beast via `tame_spell` (default

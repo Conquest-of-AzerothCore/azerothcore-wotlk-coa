@@ -1,4 +1,4 @@
-# 1329. `portal_teleport` kind and portal metrics prove party-gated portal spells
+# 1341. `portal_teleport` kind and portal metrics prove party-gated portal spells
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-27

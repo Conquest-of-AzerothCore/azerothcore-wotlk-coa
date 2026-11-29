@@ -1,4 +1,4 @@
-# ADR 1330 — Spirit stable kind (`spirit_stable`) and stable metrics
+# ADR 1342 — Spirit stable kind (`spirit_stable`) and stable metrics
 
 - **Status:** proposed (provisional number, renumbered at merge)
 - **Date:** 2026-11-28
