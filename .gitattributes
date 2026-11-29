@@ -32,6 +32,9 @@ data/sql/*    linguist-documentation
 # Compressed world data must retain its exact bytes under the repository-wide text rule.
 data/coa-world/*.zip -text -diff
 
+# Committed conformance verdict sets are compressed archives; keep their exact bytes.
+docs/adr/conformance/*/verdict-set/*.tar.zst -text -diff
+
 # Preserve the exact bytes of this already-applied local migration on future checkouts.
 data/sql/updates/pending_db_world/rev_1787754600000000000.sql -text
 

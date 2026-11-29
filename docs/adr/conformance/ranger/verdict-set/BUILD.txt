@@ -1,0 +1,11 @@
+Class 21 re-auditable verdict set, final01 merged pair.
+Runs: 20261129-134126 and 20261129-142334.
+compare --build b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0.
+Generation commit bd589ce4f778384db9e372dc02727c9f3ec1a5f8 (worktree ranger-tool).
+Re-audit: conformance.py audit --class 21 --clauses ledger/ranger_clauses.json --results <final01-cmp-STAMP> --manifest manifest.json --out <file>
+Ledger used: ledger/ranger_clauses.json, equal to bd589ce4f778384db9e372dc02727c9f3ec1a5f8:apps/coa-gameplay-test/conformance/classes/ranger_clauses.json.
+Class file ledger/ranger.json from bd589ce4f778384db9e372dc02727c9f3ec1a5f8:apps/coa-gameplay-test/conformance/classes/ranger.json.
+No ranger_consumption.json at bd589ce4f778384db9e372dc02727c9f3ec1a5f8.
+ac5a04faf4f930da9b5379c4162753883b13fb5a91f67f5a017875cd60f181c2  ledger/ranger.json
+50f8c39b7a03a5b730841d848cd1909ab22c471dd56783ab7d7b96de03eb8e1a  ledger/ranger_clauses.json
+9ae10e50cb667f0fe94d5365305efd06f95f8b9464217b2f7ea39342694f56e6  manifest.json

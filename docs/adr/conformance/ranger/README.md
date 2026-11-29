@@ -44,3 +44,46 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0038](0038-dust-toss-forces-the-attackers-white-swings-to-miss.md) | Dust Toss forces the dusted attacker's white swings to miss | accepted |
 | [0039](0039-barbed-quills-proc-row-follows-its-later-file.md) | Barbed Quills procs on Wild Strike, Flank and Quills: its spell_proc row follows the later file | accepted |
 | [0040](0040-falconstrike-is-ready-after-the-fifth-quick-shot.md) | Falconstrike is ready after the fifth Quick Shot, not the fourth | accepted |
+
+## Count of record
+
+419 claims: status 1 = 389, 2 = 14, 3 = 0, 4 = 1, 5 = 15, none left without a final status (guide 9.9, ADR 0590).
+The record is the class-end pair final01 plus the focused reruns that the mentor named after it, all judged with
+`compare --build b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0`:
+
+| Part | Runs | Generated at | Claims it settles |
+|---|---|---|---|
+| Pair final01 | 20261129-134126, 20261129-142334 (2097 scenarios each) | bd589ce4f7 | 384 at status 1, plus the 30 rulings |
+| Focused rerun x5 | 20261129-150934, -151110, -151232, -151353, -151515 (57 scenarios each) | 21f9126e7e | 5, 97, 145, 216 |
+| Focused rerun x2 | 20261129-152904, -152948 (10 scenarios each) | b749006909 | 21 |
+
+The class is in `FINISHED_CLASSES` of `apps/coa-gameplay-test/conformance/snapshots.py`, with its digests in
+`snapshots/ranger.json`.
+
+## Re-auditable verdict set
+
+The set is committed in [`verdict-set/`](verdict-set/) (guide 9.9). Its location follows the recommendation of the
+open owner question Q-r43-1; another answer moves the files and updates this section.
+
+| File | Bytes | SHA-256 | Contents |
+|---|---|---|---|
+| `ranger-final01-verdict-set.tar.zst` | 658314 | `ac1839c72ba76a759dc2edf5465b665017e0993ef04ef91a8c15c25592abfcc9` | `archive/`: both `compare` outputs of the pair (`verdicts.json`, `report.md`, `alerts.tsv`, `questions.md`), both coverage audits, `final01-status.json` and `.md`, both verify_all `report.json`, the generation `manifest.json`, the ledger and class file at bd589ce4f7, `BUILD.txt` |
+| `ranger-final01-reruns.tar.zst` | 469280 | `4bd63236ba70e86195d679683454171ad6eeea97062beb847a06633ce333f656` | `reruns/`: `flips/` (the five rerun `compare` outputs, their verify_all `report.json`, logs, `selected.txt`, `manifest.json`), `claim21/` (the two runs, same layout), the ledgers at 21f9126e7e and b749006909, `BUILD.txt` |
+
+`BUILD.txt` and `BUILD-reruns.txt` are the uncompressed copies of each archive's `BUILD.txt`; the `.sha256` files hold
+the archive digests (`sha256sum -c`). Unpack both side by side with `zstd -dc <file> | tar -x`, then run from
+`apps/coa-gameplay-test/conformance/`:
+
+```
+python -B conformance.py audit --class 21 --clauses <dir>/archive/ledger/ranger_clauses.json \
+    --results <dir>/archive/final01-cmp-<stamp> --manifest <dir>/archive/manifest.json \
+    --build b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0 --out <file>
+python -B conformance.py audit --class 21 --clauses <dir>/reruns/ledger-b749006909/ranger_clauses.json \
+    --base-results <dir>/archive/final01-cmp-<stamp> \
+    --results <dir>/reruns/flips/cmp-<stamp> <dir>/reruns/claim21/cmp-<stamp> \
+    --manifest <dir>/reruns/claim21/manifest.json \
+    --build b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0 --out <file>
+```
+
+The first command re-audits one run of the pair; the second re-audits the whole record (the pair run below, the reruns
+on top).
