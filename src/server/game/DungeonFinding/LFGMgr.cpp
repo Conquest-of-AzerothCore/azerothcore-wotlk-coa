@@ -2256,6 +2256,49 @@ namespace lfg
         BootsStore.erase(itBoot);
     }
 
+    // A finished dungeon's group that is down to one member leaves the dungeon with that member as well:
+    // a group of one keeps no party frame, so the client offers no way to teleport out. An open loot roll
+    // waits for its vote or timeout first, since leaving the map disbands the group and drops the roll.
+    // A reward reserved on a corpse delays the exit until it is claimed or the corpse loot expires.
+    void LFGMgr::TeleportLastMemberOutOfFinishedDungeon(Group* group)
+    {
+        if (!group || !group->isLFGGroup() || group->GetMembersCount() != 1 || group->isRollLootActive())
+            return;
+
+        ObjectGuid const gguid = group->GetGUID();
+        if (GetState(gguid) != LFG_STATE_FINISHED_DUNGEON)
+            return;
+
+        GroupReference* last = group->GetFirstMember();
+        Player* player = last ? last->GetSource() : nullptr;
+        if (!player || !player->IsInWorld() || player->IsBeingTeleportedFar() || !player->GetMap()->IsDungeon() ||
+            player->GetMapId() != GetDungeonMapId(gguid))
+            return;
+
+        constexpr uint8 lootExitEventGroup = 1;
+        player->m_Events.CancelEventGroup(lootExitEventGroup);
+        if (group->HasUnclaimedCreatureRollLoot(*player))
+        {
+            player->m_Events.AddEventAtOffset(
+                [guid = player->GetGUID(), gguid, instanceId = player->GetInstanceId()]
+                {
+                    Player* stayer = ObjectAccessor::FindPlayer(guid);
+                    if (stayer && stayer->GetInstanceId() == instanceId)
+                        if (Group* currentGroup = stayer->GetGroup(); currentGroup && currentGroup->GetGUID() == gguid)
+                            sLFGMgr->TeleportLastMemberOutOfFinishedDungeon(currentGroup);
+                }, 1s, lootExitEventGroup);
+            return;
+        }
+
+        if (!player->IsAlive())
+        {
+            player->ResurrectPlayer(0.5f);
+            player->SpawnCorpseBones();
+        }
+
+        player->TeleportToEntryPoint();
+    }
+
     /**
        Teleports the player in or out the dungeon
 
