@@ -368,6 +368,12 @@ SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns'
                      'battleground-rank-catch-up-sun-cleric-off',
                      'battleground-rank-catch-up-sun-cleric-raise',
                      'battleground-rank-catch-up-sun-cleric-lower',
+                     'battleground-rank-catch-up-illumination-off',
+                     'battleground-rank-catch-up-illumination-raise',
+                     'battleground-rank-catch-up-illumination-lower',
+                     'battleground-rank-catch-up-npc-off',
+                     'battleground-rank-catch-up-npc-raise',
+                     'battleground-rank-catch-up-npc-lower',
                      'crows-cache-mercenary-wall-12720', 'crows-cache-carrier-cannot-hide-12720',
                      'crows-cache-carrier-drops-12720'}
 UTC_EVENING = datetime(2026, 9, 24, 22, 40, tzinfo=timezone.utc)
