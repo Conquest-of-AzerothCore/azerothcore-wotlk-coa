@@ -53,19 +53,25 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 
 ## Count of record
 
-419 claims: status 1 = 389, 2 = 14, 3 = 0, 4 = 1, 5 = 15, none left without a final status (guide 9.9, ADR 0590).
-The record is the class-end pair final01 plus the focused reruns that the mentor named after it, all judged with
-`compare --build b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0`:
+419 claims: status 1 = 397, 2 = 21, 3 = 0, 4 = 1, 5 = 0, none left without a final status (guide 9.9, ADR 0590).
+The record is the class-end pair final01, re-tallied with the decisions of the owner-answer round (2026-11-29), plus
+the focused reruns that the mentor named after it (decisions M-r44 and M-r49). Each part is judged with `compare
+--build` on the build it ran on:
 
-| Part | Runs | Generated at | Claims it settles |
-|---|---|---|---|
-| Pair final01 | 20261129-134126, 20261129-142334 (2097 scenarios each) | bd589ce4f7 | 384 at status 1, plus the 30 rulings |
-| Focused rerun x5 | 20261129-150934, -151110, -151232, -151353, -151515 (57 scenarios each) | 21f9126e7e | 5, 97, 145, 216 |
-| Focused rerun x2 | 20261129-152904, -152948 (10 scenarios each) | b749006909 | 21 |
+| Part | Build | Runs | Generated at | Claims it settles |
+|---|---|---|---|---|
+| Pair final01 | b1a13351 | 20261129-134126, 20261129-142334 (2097 scenarios each) | bd589ce4f7 | 384 at status 1 (re-tally), plus the 22 rulings (21 at status 2, 1 at status 4) |
+| Focused rerun x5 | b1a13351 | 20261129-150934, -151110, -151232, -151353, -151515 (57 scenarios each) | 21f9126e7e | 5, 97, 145, 216 |
+| Focused rerun x2 | b1a13351 | 20261129-152904, -152948 (10 scenarios each) | b749006909 | 21 |
+| Focused rerun x5 | B2 bd38d6ef | 20261129-201550, -203010, -204426, -205849, -211252 (548 scenarios each) | e10d8ef1a9 | 128, 164, 206, 207, 292, 293, 349 |
+| Focused rerun x2 | B2 bd38d6ef | 20261129-214419, -214609 (12 scenarios each) | bec881f94a | 262 (with the five B2 runs) |
+
+Builds: b1a13351 = worldserver sha256 `b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0`; B2 =
+`bd38d6ef143539545c9b4a3c0958a645583485e0719afc1ff7a7fd4be678847d`. Spell.dbc `4e4ed9ba` for every part.
 
 The class is in `FINISHED_CLASSES` of `apps/coa-gameplay-test/conformance/snapshots.py`, with its digests in
 `snapshots/ranger.json`. The [class report](report.md) gives the coverage by status, the server fixes with their
-evidence, the open owner questions, the tool gaps and what could not be verified.
+evidence, the owner questions and their answers, the tool gaps and what could not be verified.
 
 ## Re-auditable verdict set
 
@@ -79,11 +85,12 @@ history; a squash merge keeps them out of `main`.
 |---|---|---|---|
 | `ranger-final01-verdict-set.tar.zst` | 658314 | `ac1839c72ba76a759dc2edf5465b665017e0993ef04ef91a8c15c25592abfcc9` | `archive/`: both `compare` outputs of the pair (`verdicts.json`, `report.md`, `alerts.tsv`, `questions.md`), both coverage audits, `final01-status.json` and `.md`, both verify_all `report.json`, the generation `manifest.json`, the ledger and class file at bd589ce4f7, `BUILD.txt` |
 | `ranger-final01-reruns.tar.zst` | 469280 | `4bd63236ba70e86195d679683454171ad6eeea97062beb847a06633ce333f656` | `reruns/`: `flips/` (the five rerun `compare` outputs, their verify_all `report.json`, logs, `selected.txt`, `manifest.json`), `claim21/` (the two runs, same layout), the ledgers at 21f9126e7e and b749006909, `BUILD.txt` |
+| `ranger-final01-reruns2.tar.zst` | 990950 | `d7da6eb7e8ca81e8dac7e390198133d38a003a7b0f6c139816fac5f1da458a39` | `reruns2/`: `b2/` (the five B2 rerun `compare` outputs, their verify_all `report.json`, logs, `selected.txt`, `manifest.json`), `runs262/` (the two claim 262 runs, same layout), the ledgers at e10d8ef1a9 and bec881f94a, `retally2/` (re-tally status and `decisions.json`), `record-b2.md`, `BUILD.txt` |
 
 Each archive holds its own `BUILD.txt`; the `.sha256` files hold the archive digests (`sha256sum -c <file>.sha256`
 from the folder). A re-audit needs the server DBC set whose Spell.dbc sha256 starts `4e4ed9ba`
-(`profile.require_server_sha` refuses verdicts of another set). Unpack both side by side with `zstd -dc <file> | tar -x`, then run from
-`apps/coa-gameplay-test/conformance/`:
+(`profile.require_server_sha` refuses verdicts of another set). Unpack the archives side by side with
+`zstd -dc <file> | tar -x`, then run from `apps/coa-gameplay-test/conformance/`:
 
 ```
 python -B conformance.py audit --class 21 --clauses <dir>/archive/ledger/ranger_clauses.json \
@@ -98,3 +105,10 @@ python -B conformance.py audit --class 21 --clauses <dir>/reruns/ledger-b7490069
 
 The first command re-audits one run of the pair; the second re-audits the whole record (the pair run below, the reruns
 on top).
+A B2 run or a claim 262 run alone re-audits with its own ledger, manifest and build (from `reruns2/BUILD.txt`):
+
+```
+python -B conformance.py audit --class 21 --clauses <dir>/reruns2/ledger-bec881f94a/ranger_clauses.json \
+    --results <dir>/reruns2/runs262/cmp-<stamp> --manifest <dir>/reruns2/runs262/manifest.json \
+    --build bd38d6ef143539545c9b4a3c0958a645583485e0719afc1ff7a7fd4be678847d --out <file>
+```

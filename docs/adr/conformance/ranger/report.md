@@ -2,9 +2,13 @@
 
 Written 2026-11-29 from the working record in `.agents/plans/ranger-conformance` (P, gitignored, not in the
 repository), on the class branch `feat/ranger-conformance`. The class-end pair ran at `bd589ce4f7`; the focused reruns
-added the class-file commits `21f9126e7e`, `863ebbee53` and `b749006909`; the count of record and the snapshot digests
-are committed in `80b5fcac2b` (the verdict set was committed there too and left the repository afterwards, section 9.1). Sections follow guide 9.9 (the Templar list), plus the shared-engine
-rerun that mentor decision M-r38 requires. Publication (push, PR) needs the owner's go.
+added the class-file commits `21f9126e7e`, `863ebbee53` and `b749006909`; the first count of record and the snapshot
+digests were committed in `80b5fcac2b` (the verdict set was committed there too and left the repository afterwards,
+section 9.1). The owner then answered the 13 open cards and Q-r47-1 (2026-11-29). Their lanes were merged as
+`baec175315` (texts), `6f8848eb69` (class file) and `77f431a2cd` (fixes), reconciled by `e10d8ef1a9`, and run five
+times on one build B2; the Barbed Quills value link is `bec881f94a`. The count of record of this round (397 / 21 / 0 /
+1 / 0) and the refreshed digests are committed in `af4e06eb5b`. Sections follow guide 9.9 (the Templar list), plus the
+shared-engine rerun that mentor decision M-r38 requires. Publication (push, PR) needs the owner's go.
 
 Source key (paths are relative to P unless they start with `docs/` or `src/`):
 
@@ -19,7 +23,11 @@ Source key (paths are relative to P unless they start with `docs/` or `src/`):
 | M-r38 | `endgame/rerun/mentor-decision.md`; RR = `endgame/rerun/report.md` |
 | M-r39 | `status7/mentor-decision.md`; M-r40 = `c2/pair/mentor-decision.md`; M-r41 = `flow/s8/mentor-decision.md`; M-r42 = `flow/s9/mentor-decision.md` |
 | MD-n | `flow/fix/mentor-decision-n.md` |
-| OP | `questions/owner-page.html` (the `open` array of its data block, updated 2026-11-29 14:16) |
+| M-r45 to M-r49 | `answers/mentor-decision-45.md` to `-49.md` (the owner-answer round; M-r49 section 3.3 is its record table) |
+| B2 | `answers/b2/report.md` (merges, build B2, the five focused reruns); B2-262 = `answers/b2/runs262/` |
+| TALLY2 | `c2/retally2/out/final01-status.md` and `checkpoint.md` (the archived pair re-tallied with this round's decisions) |
+| REC2 | `answers/record-b2.md` (the M-r49 record table as run, with the two claim 262 stamps) |
+| OP | `questions/owner-page.html` (data block; source updated 2026-11-29 22:58, not republished) |
 | ADR n | `docs/adr/conformance/ranger/n-*.md` (Ranger) or `docs/adr/n-*.md` (shared, numbers 1327 and up) |
 
 ## 1. Scope
@@ -39,7 +47,11 @@ Source key (paths are relative to P unless they start with `docs/` or `src/`):
   four `docs/coa` files (`git diff --name-only c090eb19f7..bd589ce4f7`; the same counts at `b749006909`, whose three
   commits change only `classes/ranger.json` and `ranger_clauses.json`). The finalization commit `80b5fcac2b` adds
   `snapshots/ranger.json`, the `snapshots.py` and conformance `README.md` lines, `.gitattributes` and
-  `docs/adr/conformance/ranger/verdict-set/`; the last two were removed again on the answer to Q-r43-1.
+  `docs/adr/conformance/ranger/verdict-set/`; the last two were removed again on the answer to Q-r43-1. The
+  owner-answer round adds four pending SQL files (`rev_20261129_02` to `_05`), one more engine file (`Spell.h`, one
+  setter line, section 3.3) and edits to `AscensionRangerAssault.cpp`, `AscensionRangerScaling.cpp` and
+  `AscensionRangerSecondary.cpp`: at `af4e06eb5b` the branch changes 17 pending SQL files and 13 C++ files under
+  `src/` (11 under `src/server/coa/`, plus `SpellMgr.cpp` and `Spell.h`) against `c090eb19f7`.
 
 ## 2. Coverage by final status
 
@@ -49,20 +61,50 @@ First pair of the class, so there is no earlier count of record: the record hand
 (accepted by mentor M-r40 section 1). Consequences: no flips against a record, nothing can be lost, previous count 0.
 Status 1 is given only to the 388 claims listed as candidates in `decisions.json`, and only on behaviour evidence in
 both runs with every label ok, tolerated or closed (`tally.py` `classify`) [M-r40 section 1; PAIRDEC]. `tally.py`
-cannot ingest a run made after the pair, so the five claims settled by focused reruns enter by the mentor's named record
-table [M-r44 section 5]. The count of record is the tally of the pair plus that table.
+cannot ingest a run made after the pair, so claims settled by focused reruns enter by the mentor's named record tables
+[M-r44 section 5; M-r49 section 3.3]. The count of record is the tally of the pair plus those tables.
 
-| Status | Meaning (guide section 2) | Claims | Of which: pair tally [TALLY] / named reruns [M-r44 section 5] |
+Count of record after the owner-answer round [TALLY2; REC2; M-r49 sections 3.5-3.6]:
+
+| Status | Meaning (guide section 2) | Claims | Pair tally [TALLY2] / named reruns |
 |---|---|---|---|
-| 1 | Behaviour proven | 389 | 384 / 5 (claims 5, 97, 145, 216 and 21) |
-| 2 | Conformant by a recorded rule or owner ruling | 14 | 14 / 0 |
+| 1 | Behaviour proven | 397 | 384 / 13 (M-r44: 5, 97, 145, 216, 21; M-r49: 128, 164, 206, 207, 262, 292, 293, 349) |
+| 2 | Conformant by a recorded rule or owner ruling | 21 | 21 / 0 (the 14 below plus 18, 38, 109, 152, 309, 350, 376) |
 | 3 | Data conformant, no behaviour route | 0 | 0 / 0 (claim 137 refused status 3 and then proven, see 2.3) |
 | 4 | Not observable on the server | 1 | 1 / 0 (claim 315) |
-| 5 | Awaiting owner | 15 | 15 / 0 (the 14 of M-r40 and claim 152, ruled by M-r44 section 6) |
-| Not final | | 0 | the tally leaves 5 not final (5, 21, 97, 145, 216); the named reruns settle all five |
-| Total | | 419 | 419 = 389 + 14 + 0 + 1 + 15 |
+| 5 | Awaiting owner | 0 | 0 / 0 (all 15 settled by the owner answers of 2026-11-29) |
+| Not final | | 0 | the tally leaves 13 not final; the two record tables settle all of them |
+| Total | | 419 | 419 = 397 + 21 + 0 + 1 + 0 |
 
-- Count of record: build `b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0` (worldserver sha256, built
+The first count of record (`80b5fcac2b`, M-r44) read 389 / 14 / 0 / 1 / 15 [TALLY]. The 15 status 5 claims moved:
+101 to status 1 as a candidate of the pair (Q-t19-1 settled its school), 128, 164, 206, 207, 262, 292 and 349 to status
+1 by M-r49 record rows, and 18, 38, 109, 152, 309, 350, 376 to status 2 by the Q-r1-2 and Q-r22-1 rulings. Claim 293
+stays status 1 but moves from the pair tally to a record row: the 800260 text renamed its label, which the archived pair
+does not hold.
+
+- Owner-answer round, build B2: worldserver sha256 `bd38d6ef143539545c9b4a3c0958a645583485e0719afc1ff7a7fd4be678847d`,
+  built from `e10d8ef1a9` by `coa-verify --stages build` (PASSED, `20261129-195820`) [B2 section 4]. Five focused
+  reruns of 543 generated files and the five Ranger regressions of this round, stamps `20261129-201550`, `-203010`,
+  `-204426`, `-205849`, `-211252`: `VERIFY ALL: PASSED` and 548 passed in each, 543 with a result and 0 refused as
+  another build in each compare, no flip [B2 section 5]. Every label of the touched claims read ok (or closed) in all
+  five, except `800077 effect_value #4`.
+- Claim 262 value: `800077 effect_value #4` (`${$801472o1+$RAP*0.045*4}`) is unreadable. `bec881f94a` adds the
+  class-file entry `800077 bleed_total_plus_1000_rap` (QA Test +1000 RaP 300114, expected 308, band 300 to 316) and
+  closes the label by a value link to `bleed_total`, that entry and `spell_duration 801472 #0` (ADR 1375 safeguards,
+  M-r49 section 1.2). Regeneration against B2: one new file, one manifest-only rule string, nothing else. The 12
+  generated 800077 files ran twice on B2, stamps `20261129-214419` and `-214609`: 12 with a result and 0 refused in
+  each; `effect_value #4` closed in both, `bleed_total_plus_1000_rap` 308 and 304, `bleed_total` 168 and 164, every
+  other 800077 label as in the five B2 compares [REC2; B2-262]. These gameplay stages end `VERIFY ALL: INCOMPLETE`
+  (exploratory files only, 12 passed, 0 failed), as the M-r44 reruns did.
+- The 93 status-1 claims of the re-tally whose labels B2 read (every read label ok, closed or tolerated in all five
+  runs) hold on B2: no status changes [REC2].
+- Re-tally of the archived pair with this round's `decisions.json` (re-audit form, no server): 384 / 21 / 0 / 1 / 0
+  with 13 not final (5, 21, 97, 128, 145, 164, 206, 207, 216, 262, 292, 293, 349), as M-r49 section 3.5 expected
+  [TALLY2]. Spell.dbc was still `4e4ed9ba` for the re-tally and every compare.
+
+The first record's evidence, still part of the count:
+
+- Pair of record: build `b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0` (worldserver sha256, built
   by `coa-verify --stages build` PASSED 20261129-131440), head `bd589ce4f7` at launch [PAIRCFG; DEC 14:15], runs
   `20261129-134126` and `20261129-142334`, 2097 scenarios per run, 2097 passed and 0 failed in each [DEC 15:57; archived
   `verify-all-*/report.json`].
@@ -86,10 +128,12 @@ table [M-r44 section 5]. The count of record is the tally of the pair plus that 
   new 575836 files and the 57 rerun files [M-r44 section 4; RR21].
 - Alert rows in the two compare outputs: 73 `alert` verdicts in each (434 and 435 rows in `alerts.tsv`, which also lists
   the unmodelled, ambiguous, unreadable, tolerated, unmeasured and insufficient-trials rows). Eight alerts per run fall
-  on ledger labels: the value labels of status 5 claims 18, 38, 309, 350 (two) and 376 (two), kept as evidence, plus
-  the flip label of claim 216 in run 1 and of claim 5 in run 2. Every other alert is on a label no claim cites.
-- Verdict archive: `ranger-final01-verdict-set.tar.zst` and `ranger-final01-reruns.tar.zst`, kept off the repository on
-  the owner's USB drive and in `~/coa-resources/conformance-archives/ranger/` (section 9.1).
+  on ledger labels: the value labels of claims 18, 38, 309, 350 (two) and 376 (two), now status 2 by Q-r1-2 and kept
+  as evidence, plus the flip label of claim 216 in run 1 and of claim 5 in run 2. Every other alert is on a label no
+  claim cites.
+- Verdict archive: `ranger-final01-verdict-set.tar.zst`, `ranger-final01-reruns.tar.zst` and
+  `ranger-final01-reruns2.tar.zst` (this round), kept off the repository on the owner's USB drive and in
+  `~/coa-resources/conformance-archives/ranger/` (section 9.1).
 - Source stage on the integrated head, run alone with `TMPDIR` on disk: `VERIFY ALL: PASSED`, stamp `20261129-131226`,
   75 passed, 0 failed, `--base c090eb19f7` [DEC 14:14]. The cycle's own source step passed at `20261129-132853`; its
   relaunch skipped the gate, digest, generate and source steps already passed [DEC 14:31]. After the rerun fixes:
@@ -122,7 +166,7 @@ Rulings are written in `c2/pair/decisions.json` and must be repeated in every la
 Status 3 to 5 need a recorded reason; status 2 needs an owner ruling or a recorded rule named on a card [M-r39
 section 6].
 
-Status 2 (14 claims):
+Status 2 (21 claims):
 
 | Claim | Ruling and its source | Note |
 |---|---|---|
@@ -133,9 +177,15 @@ Status 2 (14 claims):
 | 177 | Q-rg-11 `ticks_only`, Headshots Only stacks only from periodic damage; ADR 0010 | weak: the Toxic Dart tick source is covered by the ruling and the `spell_proc` masks, not measured [M-r40 2a] |
 | 259 | Q-r1-4 `out_of_scope`, Weapon Craft coatings; ADR 0001 | |
 | 275, 390 | Q-rg-10 `existing_groups`, "does not stack with similar effects" for Horn of War and Horn of Alacrity; ADR 0014, shared engine hook approved M-r12-1 | |
-| 316 | Mentor M-r19-3 under G-16: Skydiver stacks, damage, consumption and reset proven (ADRs 0024 to 0026); the instant part is conformant by mentor ruling | partial claim; owner card Q-rg-20 is non-blocking (keep the Woodland Stalker gate) |
+| 316 | Mentor M-r19-3 under G-16: Skydiver stacks, damage, consumption and reset proven (ADRs 0024 to 0026); the instant part is conformant by mentor ruling; owner Q-rg-20 `keep_gate` confirms the 705034 gate (ADR 0044) | partial claim; 11 of its 15 labels read in B2, all ok [M-r49] |
 | 331 | Q-rg-8 `no_object`, claim 331 without an object (Bully 705060) | ledger row 331 carries the reason |
 | 410 | Q-rg-15 settled as option (a) by mentor M-r11 (ranged haste divides period and duration), shown to the owner as settled and open to override; ADR 0006 | |
+| 18 | Q-r1-2 `always`: the server keeps the per-level term (ADR 0044) | `500071 effect_value e0 #0` stays an alert (58); the RAP term is behaviour, `behaviour_hit_ratio rap` ok in the five B2 runs [M-r47, M-r49] |
+| 38, 309 | Q-r1-2 `always` (ADR 0044) | value alerts kept as evidence (573246 e0 #1 173 against 162; 800359 e0 #0 148 against 40) [M-r45 1.5] |
+| 152 | Q-r1-2 `always`, named on the card since owner page v19 (ADR 0044) | `803505e0 #1` -74 against 74.9998 (int32 truncation, "reduce by" sign); `gut_rate` ok in both pair runs [M-r45 1.5] |
+| 350 | Q-r1-2 `always` (ADR 0044) | dagger x1.75 read by behaviour (`assault_daggers`, ok x5 on B2); e2 #1 dropped (readback before the launch script); `e0 #2` alert kept [M-r47, M-r49] |
+| 376 | Q-r1-2 `always` (ADR 0044) | dagger x2 read by behaviour (`rap_daggers` 45.30 to 46.05, ok x5 on B2); e1 #1 dropped; `e0 #2` alert kept [M-r47, M-r49] |
+| 109 | Q-r22-1 `keep_equal`: equal damage on every enemy struck, as live (ADR 0044) | the target count is behaviour, `560344 targets_three` ok x5 on B2 [M-r47 section 3, M-r49] |
 
 Status 4 (1 claim):
 
@@ -151,20 +201,10 @@ Status 4 (1 claim):
 Status 3: none. Claim 137 Befriend Beast was refused status 3 after two failed designs and then proven with two Timber
 Wolves [DEC 2026-11-28 lx, m24; MD-24 M-r24].
 
-Status 5 (15 claims in `decisions.json`, each tied to a written card on the owner page):
-
-| Claim | Card | What is already proven or still missing |
-|---|---|---|
-| 18, 38, 309 | Q-r1-2 (hidden per-level term on weapon spells) | value label only; N-r1-1 gates any conclusive client render [REM7 (a)] |
-| 350, 376 | Q-r1-2, "in part" | after the answer, claim 350 still has an unexplained dagger x1.75 readback (100 against 175: author work); claim 376 value needs the render [PAIRDEC] |
-| 101 | Q-t19-1 (Decoy Strike school) | behaviour halves ok/ok (window, damage with 0.55 AP, +30% per stack); only the school word is open [DEC 11:59; M-r37] |
-| 109 | Q-r22-1 (Wild Man reduction) | equal damage measured on 3 targets, equal in live logs too |
-| 128, 164 | Q-r22-2, Q-r22-3 (Sharpshooter) | the page also names claim 126 as conditioned; no ruling is recorded for 126, it counts by its labels [REM7 line 161] |
-| 206, 207 | Q-t11a-1 (Ambuscade x1.55 or x1.62) | measured 1.6165 to 1.627 with a polearm; no live evidence |
-| 262 | Q-t18-1 (bleed school) | proc half proven (ADR 0039); the school word and the `$801472o1` value label stay open (group B) [DEC 11:35] |
-| 292 | Q-rg-21 (Poison Quiver per tick) | server reads stock per-level 35 per tick (x0.8); a displayed-6 fix was written and reverted before publication (mentor M-r25-1) |
-| 349 | Q-r29-1 (Viper's Bite engine hook) | the strikes stay Physical; the control proves Skirmisher sees the poisoned target |
-| 152 | Q-r1-2, named on the card since owner page v19 | Gutpiercer 573059 value `803505e0 #1` (-74 in the tooltip against 74.9998 in the data) waits on the per-level answer; `573059 behaviour_metric_delta gut_rate` ok in both pair runs, kept as evidence [M-r44 section 6] |
+Status 5: none. The 15 claims of the first record were settled by the owner answers of 2026-11-29: 101 (Q-t19-1),
+128 and 164 (Q-r22-2, Q-r22-3), 206 and 207 (Q-t11a-1), 262 (Q-t18-1, Q-r47-1), 292 (Q-rg-21) and 349 (Q-r29-1) reach
+status 1; 18, 38, 152, 309, 350, 376 (Q-r1-2) and 109 (Q-r22-1) reach status 2 (section 2.1). The rulings and their
+whys are in `c2/pair/decisions.json`, written by `c2/pair/build_decisions.py` (M-r49 section 3.4).
 
 Rulings are not balancing decisions: conformance verifies the server against the tooltip and live data; balance is a
 later pass.
@@ -177,15 +217,18 @@ None. The two claims held before the pair are settled:
   evidence was data only (`575836 aura_amount e0 #0` tolerated at 159 against 156.8, `effect_value e0 #0` linked and
   dropped, M-r35 item 3); the tick damage at two RAP values (G-21) is now read by behaviour. Its verdict does not depend
   on the Q-r1-2 answer [OP Q-r1-2; M-r44 section 4].
-- Claim 152 (Gutpiercer 573059): status 5 on Q-r1-2 (section 2.3) [M-r44 section 6].
+- Claim 152 (Gutpiercer 573059): status 2 on Q-r1-2 `always` (section 2.3) [M-r45 section 1.5].
+- The 13 claims the re-tally leaves not final (section 2.1) are status 1 by the two record tables [M-r44 section 5;
+  REC2].
 
 ## 3. Server fixes and their evidence
 
-33 server fixes are recorded as Ranger ADRs (0003 to 0006, 0008, 0009, 0011 to 0029, 0031, 0034 to 0040). Two more ADRs
-record regressions without a server change (0007, 0010) and two record data (0001, 0002)
-[`docs/adr/conformance/ranger/README.md`]. Numbers 0030, 0032 and 0033 are not used: 0030 was the Poison Quiver fix
-(commit `e3f45b3698`), reverted before publication by `4e3f858cc5` on mentor M-r25-1 [DEC 03:50]; 0032 and 0033 were
-reserved for lanes s6a and s6b and have no file [DEC 04:05, 05:18].
+37 server fixes are recorded as Ranger ADRs (0003 to 0006, 0008, 0009, 0011 to 0029, 0031, 0034 to 0043, 0046; the
+owner-answer round added 0041 to 0043 and 0046). Two more ADRs record regressions without a server change (0007, 0010),
+two record data (0001, 0002), ADR 0044 records the owner rulings of 2026-11-29 that keep the server and ADR 0045 the
+client texts (section 4.3) [`docs/adr/conformance/ranger/README.md`]. Numbers 0030, 0032 and 0033 are not used:
+0030 was the first Poison Quiver fix (commit `e3f45b3698`), reverted before publication by `4e3f858cc5` on mentor
+M-r25-1 [DEC 03:50]; 0032 and 0033 were reserved for lanes s6a and s6b and have no file [DEC 04:05, 05:18].
 
 Claim numbers are the ledger's. A dagger (+) marks a claim derived from the ledger by spell id and clause text because
 neither the ADR nor `decisions.md` names it. "Stamp" is the verification run id recorded in the ADR or `decisions.md`; a
@@ -232,6 +275,10 @@ ran; they passed natively, without combined verification". The focused reruns re
 | 0038 | Dust Toss 807820 | 416 | "Reduce their chance to hit by 100%" read 57.1% and 63.7% (stock 60% clamp) | `UnitScript` `ranger_dust_toss_miss`, no SQL | class-file entry `807820 attacker_miss` | counted pair 100% of 207 / 206 swings missed [DEC 11:12]; no VERIFY ALL stamp recorded |
 | 0039 | Barbed Quills 800077 | 262 | Wild Strike and Flank applied no bleed: the later file `rev_20260921_40` overrides the `spell_proc` row of `rev_1790862132324374664` | New pending file copying the intended row, `rev_20261129_01` | `ranger-barbed-quills-wild-strike-and-flank-apply-the-bleed`, entries `bleed_wild_strike`, `bleed_flank`, `bleed_duration` | prove-01 9/9 ok both runs; scenarios PASSED via `coa-verify --ram` [DEC 11:35] |
 | 0040 | Falconstrike 573060 | 154, 156 | Readied after the 4th Quick Shot; live readies after the 5th (865 of 868 runs) | Test in `AscensionRangerFalconstrike.cpp:93` reads the stack after this cast's dose, no SQL | `ranger-falconstrike-ready-after-five-quick-shots` | n156 prove-02 9 ok / 0 alert both runs; VERIFY ALL PASSED (stamp not recorded) [DEC 13:53] |
+| 0041 | Viper's Bite 803104 (strike 803105) | 349 | Strikes stayed Physical on a poisoned target: -0.25% and -0.53% against +100.5% behind 5528 armor | `Spell::SetSpellSchoolMask` setter (section 3.3) and `spell_ascension_ranger_vipers_bite_strike` in `BeforeCast`, `rev_20261129_02` | `ranger-vipers-bite-poisoned-strikes-nature`, entry `803104 poisoned_nature` | B2 x5 PASSED `20261129-201550` to `-211252`: poisoned_nature 96.64 to 98.42 [B2] |
+| 0042 | Sharpshooter 582855 | 164, 128 | Added 25 points to every Advantage effect: Precision Shot +65% per stack, Quills +26 targets (owner Q-r22-2, Q-r22-3) | Contract turns the flat modifier into a dummy; `UnitScript` scales the percent effects by 25%, durations +25 ms, Quills unchanged; no SQL | `ranger-sharpshooter-adds-a-quarter-of-each-advantage-bonus`, entries `precision_relative`, `incendiary_relative`, `quills_advantage_sharpshooter`, `targets_3_stack_sharpshooter` | B2 x5 PASSED (same five stamps) [B2] |
+| 0043 | Poison Quiver 800260 (poison 500104) | 292 | No power term: 35 per tick per stack at level 60 (28 after tuning) against live 97 to 176 (owner Q-rg-21) | `spell_bonus_data` 500104 `ap_dot_bonus` 0.03 and the ranged attack power flag, `rev_20261129_03` | `ranger-poison-quiver-scales-with-ranged-attack-power`, entries `tick_one_stack_reference_rap`, `tick_one_stack_plus_1000_rap` | B2 x5 PASSED: 33 and 57 per tick [B2] |
+| 0046 | Barbed Quills 800077 (bleed 801472) | 262 | No power term: 32 to 34 per tick per stack against a live median of 194 (owner Q-r47-1) | `spell_bonus_data` 801472 `ap_dot_bonus` 0.045 and the ranged attack power flag, `rev_20261129_05` | `ranger-barbed-quills-scales-with-ranged-attack-power`, entries `bleed_total`, `bleed_total_plus_1000_rap` | B2 x5 PASSED: bleed_total 160 to 168; B2-262 x2: 308 and 304 [REC2] |
 
 Notes:
 
@@ -241,14 +288,22 @@ Notes:
 - ADR 0038: the scenario geometry of ADR 0036 changed beyond mentor decision 25 (control dummies at dy -16) [DEC 10:58].
 - ADR 0039 observes the same file-order override for Reaper 301193 and does not touch it (section 8).
 - The mock harness stage was UNAVAILABLE when N156 merged, so `cases.cpp` was checked by codestyle only [DEC 13:53].
+- ADRs 0043 and 0046 put the calibration uncertainty in the ADR, never in the band: the regressions and entries prove
+  the implemented coefficients (0.03, 0.045), not the live match. The live servers are closed, so the bounds stay as
+  the ADRs state them.
+- The B2 stamps are `VERIFY ALL: PASSED` lines: those five runs held the five regular Ranger scenarios of this round
+  beside the generated files, so the combined verification ran. The two B2-262 runs held generated files only and read
+  `INCOMPLETE` (section 2.1).
 
 ### 3.2 SQL files
 
-All 13 files are new (`A`) in `data/sql/updates/pending_db_world/` against `c090eb19f7`; none edits an existing file.
+All 17 files are new (`A`) in `data/sql/updates/pending_db_world/` against `c090eb19f7`; none edits an existing file.
 The PR needs the maintainer's `sql-change-authorized` label (guide and `AGENTS.md`; the label does not replace the
 task's SQL authorization). Authorization recorded: owner Q-r1-1 (coefficient fixes), owner Q-sql-1 `yes_all` (20
 binding, proc and link rows) and the owner goal of 2026-11-27 "SQL allowed for mentor-approved Ranger fixes" [DEC
-2026-11-27].
+2026-11-27]. The four files of the owner-answer round rest on the answers their ADRs name: Q-r29-1 `engine_hook` (a
+Ranger script on 803105), Q-rg-21 and Q-r47-1 `live_calib` (coefficient rows, Q-r1-1), Q-t18-1 and Q-t19-1
+`nature_fix_text` (client texts).
 
 | File | ADR |
 |---|---|
@@ -265,24 +320,54 @@ binding, proc and link rows) and the owner goal of 2026-11-27 "SQL allowed for m
 | `rev_20261128_03_ranger_corrosive_shot_poisoned.sql` | 0034 |
 | `rev_20261128_04_ranger_marked_for_death_dagger_gate.sql` | 0037 |
 | `rev_20261129_01_ranger_barbed_quills_proc_row.sql` | 0039 |
+| `rev_20261129_02_ranger_vipers_bite_nature_strike.sql` (`spell_script_names` 803105) | 0041 |
+| `rev_20261129_03_ranger_poison_quiver_coefficient.sql` (`spell_bonus_data` 500104, 0.03) | 0043 |
+| `rev_20261129_04_ranger_client_texts.sql` (`coa_client_spell_description` 800077, 800260, 557325, 557328) | 0045 |
+| `rev_20261129_05_ranger_barbed_quills_coefficient.sql` (`spell_bonus_data` 801472, 0.045) | 0046 |
 
 There is no `rev_20261127_11`. The Bloodmage files `rev_20261127_01` to `_04` in the same folder are not part of this
-branch's diff. No client-text SQL is in this branch; the client text items are in section 4.3.
+branch's diff. `rev_20261129_04` is the branch's only client-text SQL; the client text items are in section 4.3.
 
 ### 3.3 Shared engine change and the rerun of the finished classes
 
-One engine file is touched outside `src/server/coa/`: `src/server/game/Spells/SpellMgr.cpp`, three commits since
-`c090eb19f7` [M-r38 Inputs; `git diff` re-read 2026-11-29: 17 lines]:
+Two engine files are touched outside `src/server/coa/`: `src/server/game/Spells/SpellMgr.cpp`, three commits since
+`c090eb19f7` [M-r38 Inputs; `git diff` re-read 2026-11-29: 17 lines], and `src/server/game/Spells/Spell.h`, one line in
+the owner-answer round (`5a206f2b0c`, ADR 0041):
 
 | Commit | ADR | Change |
 |---|---|---|
 | `92c13242c3` | Ranger 0014 (Horns) | `IsEffectInSameEffectStackGroup`: for groups 2000180 to 2000184, an `SPELL_EFFECT_APPLY_AURA` effect on `TARGET_UNIT_CASTER_AREA_RAID` or `TARGET_UNIT_CASTER_AREA_PARTY` counts as raid-wide |
 | `e2d12609ba` | Ranger 0029 (Blackjack) | `GetDiminishingReturnsLimitDuration`: family 27 id 520568 returns 8 s |
 | `377fcc877a` | Ranger 0035 (Whipvine) | same function: family 27 id 806342 returns 8 s |
+| `5a206f2b0c` | Ranger 0041 (Viper's Bite), Spell.h setter | `Spell.h:677`: `void SetSpellSchoolMask(SpellSchoolMask mask) { m_spellSchoolMask = mask; }`, public, beside the getter |
 
 Mentor M-r12-1 found the Horns change meets the owner's no-global-risk rule (86 group members, higher ranks and Reborn
 twins checked). Guide 14.5 requires the finished classes to be rerun; M-r38 reviewed what was run and replaced the rest
 by a static reach proof.
+
+#### Spell.h setter: static proof (owner Q-r29-1 `engine_hook`; M-r45 section 4, M-r46 1.2, M-r48 section 6)
+
+`Spell.h` is in `ENGINE_FILES` (`tools/check_source.py`), so the source stage lists the finished classes for a rerun.
+The owner's chosen option names a source check as the proof ("vérification source qu'aucun autre appelant ne
+l'utilise"); M-r45 section 4 and M-r46 replace the finished-class gameplay rerun by this five-point proof:
+
+1. Diff: one added inline member function after the getter, in the public section; no data member, no virtual, no
+   existing line changed, so `sizeof(Spell)`, member offsets and the vtable are unchanged.
+2. Callers: `grep -rn SetSpellSchoolMask src/ modules/ apps/` (re-run at `af4e06eb5b`) prints the definition
+   `src/server/game/Spells/Spell.h:677` and one call, `src/server/coa/AscensionRangerAssault.cpp:155`
+   (`GetSpell()->SetSpellSchoolMask(SPELL_SCHOOL_MASK_NATURE);`).
+3. Binding: one `spell_script_names` row (803105, `rev_20261129_02`); `Validate` accepts only 803105 (family 27,
+   Physical, weapon-percent Effect[0]), `Load` only a Ranger caster, and `BeforeCast` acts only for strikes triggered
+   by 803104 on a target with `AURA_STATE_ASCENSION_POISONED` (Hydra's Bite stays Physical).
+4. Reach: 803104, 803105 and 803106 appear as ids only in `classes/ranger.json` and `ranger_clauses.json` (word grep of
+   every class file at `af4e06eb5b`), in no other class's snapshot and in no shared class file spell.
+5. `Spell.h` is unchanged on `origin/main` (`fd0fe7e57a`) since the merge base `c090eb19f7`. The source stage with the
+   eight snapshot checks is still owed on the final head (section 9.3); `snapshots.py check` passed for the eight
+   finished classes at `af4e06eb5b`.
+
+The other C++ of the round is id- and class-gated: the Sharpshooter `UnitScript` returns first on the three Advantage
+spell ids and then on a Ranger caster holding 582855 (ADR 0042); the ranged attack power flag is added for 500104 and
+801472 by id in `ranger_secondary_contracts` (ADRs 0043, 0046).
 
 #### Rerun results (worktree `ranger-fix`, commit `601362f216`, worldserver sha256 `b0f18e3dba45...`)
 
@@ -363,40 +448,37 @@ M-r38 conditions that still bind:
    `AscensionRangerAssault.cpp`, `AscensionRangerFalconstrike.cpp` and `AscensionRangerSecondary.cpp`; the two SQL files
    added since (`rev_20261128_04`, `rev_20261129_01`) touch only `spell_script_names` for 806973 and `spell_proc` for
    800077. The reduction still holds at `bd589ce4f7`. Re-checked at `b749006909`:
-           `git diff --name-only bd589ce4f7..b749006909 -- src data` is empty (the three commits change only the Ranger
-           class file and ledger), so it still holds. Re-run this check if the head moves before the PR.
+   `git diff --name-only bd589ce4f7..b749006909 -- src data` is empty (the three commits change only the Ranger
+   class file and ledger), so it still holds. Re-checked at `af4e06eb5b`: `git diff --name-only b749006909..af4e06eb5b
+   -- src data` lists the engine file `Spell.h`, answered by its own static proof above, three Ranger C++ files and the
+   four SQL files of section 3.2; none of them adds a `spell_group` row, and the four SpellMgr ids (520568, 806342,
+   800086, 806360) still appear only in the two Ranger class files. Re-run this check if the head moves before the PR.
 
-## 4. Open owner questions
+## 4. Owner questions
 
-### 4.1 Cards on the owner page
+### 4.1 Cards answered on 2026-11-29
 
-13 questions are unanswered on the owner page (v20, updated 2026-11-29 16:34): the 12 below that bear on claims or
-class data, and the non-blocking tooling question Q-r43-1 [OP; DEC 16:34]. 25 answers were in the page database before
-the last publication and none was new. "Blocks" lists what each card holds; "Recommendation" is the mentor's, as shown
-on the page. The claims a card blocks already have their final status: status 5 where the card rules the claim
-(section 2.3), or status 1 or 2 where the card is non-blocking or covers only a part already proven. An answer changes
-the count only through a new ruling or a fix and its rerun.
+No question is open. The owner answered the 13 cards of owner page v20 and, in the conversation, the card Q-r47-1
+(Barbed Quills bleed amount, written by mentor M-r47 section 6, never published); every answer is in the page
+database (`questions/owner-answers-2026-11-29.txt`; DEC 20:24 for Q-r47-1) [M-r45 section 0; M-r47]. The page source
+moves the 14 cards to `settled` with the answer and one consequence line each; it is not republished (section 9.3).
 
-| Id | Question | Blocks | Recommendation |
+| Id | Question | Answer (option text) | Consequence |
 |---|---|---|---|
-| Q-t11a-1 | Ambuscade 705053 with a polearm: x1.55 additive or x1.62 multiplicative (measured 1.6165 to 1.627) | claims 206, 207 (status 5) | accept x1.62 |
-| Q-r22-1 | Wild Man 560344: should Wild Strike lose 10% per enemy struck (server and live: equal damage) | claim 109 (status 5) | keep equal damage |
-| Q-r22-2 | Sharpshooter 582855: +25 points or +25% of each Advantage bonus (65% against 50% per stack) | claim 164 (status 5); conditions 128 (status 5) and 126 (status 1 by its labels) | keep +25 points |
-| Q-r22-3 | Sharpshooter on Quills: +1 target per stack, or +26 (all enemies in range; live never above 8) | claim 128 (status 5; 126 conditioned) | keep +1 per stack |
-| Q-rg-21 | Poison Quiver 800260 poison 500104: tooltip 6 per tick, server 35 at level 60 (28 after tuning), live 97 to 176 at BRD, UBRS, MC | claim 292 (status 5) | keep stock now; live calibration study on request |
-| Q-r1-2 | Hidden per-level term on Cutthroat, Neurotoxin Arrow, Deadshot, Assault, Flank, Serrated Shot: always, never or by weapon | value part of claims 18, 38, 309, part of 350 and 376, and claim 152 (all six status 5); claim 21 does not wait (status 1) | never |
-| Q-r29-1 | Viper's Bite 803104: add a small shared engine hook so strikes become Nature on a Poisoned target | claim 349 (status 5) | add the hook; it is the only open item that would touch the shared engine |
-| Q-t18-1 | Barbed Quills bleed school: Physical (talent text) or Nature (data, bleed text, live); non-blocking | school part of claim 262 (status 5) | Nature, fix the talent text |
-| Q-t19-1 | Decoy Strike school: Physical (both texts) or Nature (server and client data; no live event); non-blocking | school part of claim 101 (status 5) | Nature, fix both texts |
-| N-r1-1 | Refresh the server DBC set from the 2026-11-27 client (13 tables differ, 75 Spell.dbc text records, no Ranger spell among the first ten shown) | every client-render check, across classes; the lab render of claims 18 and 376 (status 5) | refresh between counted pairs |
-| Q-rg-20 | Skydiver reserved for Rangers who know Woodland Stalker 705034 (fix is live and gated); non-blocking | none; claim 316 is status 2 | keep the gate |
-| Q-rg-22 | Freedom: keep the 10-ally cap although the one live log shows 11, 16 and 10 holders; non-blocking | none; claim 60 is proven with the cap | keep the cap |
-| Q-r43-1 | Where the Ranger verdict set lives: committed under `docs/adr/conformance/ranger/verdict-set/`, a GitHub release asset, or the owner's USB copy only; non-blocking | no claim; the location of section 9.1 | commit it (done in `80b5fcac2b`). Answered 2026-11-29: usb, the files left the repository and the owner copies the folder to the drive himself (section 9.1) |
-
-Page maintenance notes: the page's `counts` line still reads 340 of 419 (status6, "13 questions ouvertes") and must be
-refreshed to the count of record at the next republish; the Q-rg-11 card's "(3 charges au maximum)" was corrected to the
-DBC cap of 10 in v19 [DEC 14:16; M-r40]. Before any republish, write the database answers first (a republish loses
-answers kept only in page memory).
+| Q-t11a-1 | Ambuscade 705053 with a polearm: x1.55 additive or x1.62 multiplicative | `accept_multiplicative`, "Accepter x1,62 : les deux bonus se multiplient" | no server change (ADR 0044); 206, 207 status 1 by record rows |
+| Q-rg-20 | Skydiver only for Rangers who know Woodland Stalker 705034 | `keep_gate`, "Garder la condition" | no change (ADR 0044); 316 stays status 2, why extended |
+| Q-r22-2 | Sharpshooter: +25 points or +25% of each Advantage bonus | `pct_relative`, "+25 % de chaque bonus (40 % à 50 %, 20 % à 25 %)", against the recommendation | fix ADR 0042; 164 status 1 |
+| Q-r22-3 | Sharpshooter on Quills: +1 target per stack or +26 | `quills_one`, "garder +1 cible par charge" | fix ADR 0042 (same change); 128 status 1 |
+| Q-r22-1 | Wild Man 560344: 10% less per enemy struck, or equal damage | `keep_equal`, "dégâts égaux ... comme en live" | no change (ADR 0044); 109 status 2 |
+| Q-rg-21 | Poison Quiver per tick: stock 35, live calibration, or the displayed 6 | `live_calib`, against the recommendation, with the comment "vu que ce sont des degats de nature, je verrais plutot le spell power ou les degats nature affecter ce sort ?"; confirmed as ranged attack power (Rangers have no spell power, Nature bonuses apply) | fix ADR 0043, client text ADR 0045; 292 status 1 |
+| N-r1-1 | Refresh the server DBC set from the 2026-11-27 client | `refresh_between`, with its own fallback clause | no claim; the refresh follows the Ranger record (M-r45 section 7) |
+| Q-r1-2 | Hidden per-level term on weapon spells: always, never or by weapon | `always`, "Toujours (serveur actuel) ... Claims conformes par décision", against the recommendation | no change (ADR 0044); 18, 38, 152, 309, 350, 376 status 2; 21 stays 1 |
+| Q-rg-22 | Freedom: keep the 10-ally cap | `keep_cap`, "Garder le plafond de 10" | no change (ADR 0044); 60 stays status 1 |
+| Q-r29-1 | Viper's Bite: shared engine hook so strikes become Nature on a Poisoned target | `engine_hook`, "Ajouter le hook moteur (setter additif) et un script Ranger sur 803105" | fix ADR 0041 with the `Spell.h` setter (section 3.3); 349 status 1 |
+| Q-t18-1 | Barbed Quills bleed school | `nature_fix_text`, "corriger « Physical » en « Nature » dans le texte du talent" | client text ADR 0045; school part of 262 settled |
+| Q-t19-1 | Decoy Strike school | `nature_fix_text`, "corriger ... dans les deux textes" | client texts ADR 0045; 101 status 1 (candidate of the pair) |
+| Q-r43-1 | Where the Ranger verdict set lives | `usb`, "La garder uniquement sur ta clé USB" | archives off the repository (section 9.1) |
+| Q-r47-1 | Barbed Quills bleed amount: server, live calibration or display | `live_calib` (recommended) | fix ADR 0046, client text ADR 0045, value link `bec881f94a`; 262 status 1 |
 
 ### 4.2 Answered questions that shaped the count
 
@@ -407,13 +489,22 @@ intended, Q-rg-17 at_entry, Q-rg-18 intended; confirmed Q-r1-1, Q-r1-3, Q-r1-4, 
 Q-rg-19 `all_abilities` and Q-inv9-1 `all_schools`, both against the mentor's recommendation [DEC 2026-11-27 OWNER
 ANSWERS 1 and 2].
 
-### 4.3 Client text items waiting on rulings
+### 4.3 Client texts
 
-Client text items still to change after the rulings: Snatch 4 s, Dust Toss 4 s, Pilfering +10%, Woodland Arrow 2 s,
-Falconstrike rank 1 [DEC 2026-11-27]. Pending texts from the open cards: Barbed Quills "Physical" (Q-t18-1) and the two
-Decoy Strike texts (Q-t19-1), if Nature is chosen. Whether the client text pass was done: not done. No entry of
-`decisions.md` records it, and the branch adds no client text (no `coa_client_spell_description` change, no commit
-for it since `c090eb19f7`).
+Done in `rev_20261129_04_ranger_client_texts.sql` (ADR 0045), each Description the Spell.dbc string with only the named
+change:
+
+| Spell | Change | Basis |
+|---|---|---|
+| 800077 Barbed Quills | "Physical" to "Nature"; `$801472o1` to `${$801472o1+$RAP*0.045*4}` | Q-t18-1, Q-r47-1 (ADR 0046) |
+| 800260 Poison Quiver | `$500104o1` to `${$500104o1+$RAP*0.03*5}` | Q-rg-21 (ADR 0043) |
+| 557325 Outmaneuver | "Physical" to "Nature" | Q-t19-1 |
+| 557328 Decoy Strike! | "Physical" to "Nature" | Q-t19-1 |
+
+Not rendered in the lab client: the client probably still under-displays the `$801472o1` and `$500104o1` parts (their
+per-level term), as accepted for 292 and the Q-r1-2 spells [M-r49 section 1.2 (c)]. Still not done, because no recorded
+owner ruling authorizes the text change: Snatch 4 s, Dust Toss 4 s, Pilfering +10%, Woodland Arrow 2 s, Falconstrike
+rank 1 [DEC 2026-11-27; M-r45 section 11].
 
 ## 5. Tool gaps and shared tool changes
 
@@ -487,14 +578,16 @@ Closed since the draft: the tool17 to tool19 lanes (ADRs 1371 to 1376), s7b (cla
 Not measured. No `conformance.py cost` file, transcript total or agent-duration record exists in the Ranger plan folder,
 and `cycle.json` has no `cost` key (optional, [PAIR "Before launch" 6]). Only the size of each run is recorded:
 671, 811, 941, 1188 and 1793 scenarios for status2 to status6 [DEC]; 2082 generated scenarios at status7 [REM7].
-Elapsed span: first decision entry 2026-11-27, pair launch 2026-11-29 14:15, last rerun 2026-11-29 16:33 [DEC].
+Elapsed span: first decision entry 2026-11-27, pair launch 2026-11-29 14:15, last M-r44 rerun 2026-11-29 16:33
+[DEC]; the owner-answer round ran its B2 reruns from 20:15 and the last claim 262 rerun at 21:46 (stamps).
 Cost file: not recorded. Compare guide section 10 for the Templar figures; none is carried over to the Ranger.
 
 ## 7. What could not be verified
 
 - Claim 315 Backstep displacement and "up to 10 yds": client-simulated knockback, status 4 (section 2.3). A lab-client
   check would read the position before and about 1.5 s after a cast on flat ground [M-r39 section 5].
-- Client renders (claims 18, 376 value, 38, 309): the lab render of 2026-11-28 is formally inconclusive because
+- Client renders (claims 18, 376 value, 38, 309; status 2 by Q-r1-2 `always`, so the count no longer waits on them):
+  the lab render of 2026-11-28 is formally inconclusive because
   `coa-client-lab preflight 2` is red; the client updated on 2026-11-27 differs from the server set on 13 tables, 75 of
   them Spell.dbc text records, none on the spells read [`flow/lab/report.md`; OP N-r1-1]. Diagnostic only: bow and
   dagger display the base value, crossbow and fist the per-level term (Cutthroat 40 and 148, Neurotoxin 112 and 145,
@@ -504,7 +597,9 @@ Cost file: not recorded. Compare guide section 10 for the Templar figures; none 
     fix caps at 10 in all, the tooltip says 10. The log does not block under G-11 but is contrary [MD-19].
   - Poison Quiver, Q-rg-21: 6545 live ticks in 18 logs; each tick is stacks times a per-stack amount that follows ranged
     power (97 to 176 at BRD, UBRS, MC, about 5 to 8 at low level). The logs carry no attack power, so the coefficient is
-    not derivable [MD-17; DEC 03:40].
+    not derivable from Poison Quiver alone [MD-17; DEC 03:40]; ADR 0043 derives it from the same players' Toxic Dart
+    ticks (0.03, 95% interval of the mean 0.027 to 0.036). The Barbed Quills bleed (ADR 0046) rests mostly on one
+    player (98.6% of the ticks; 0.045).
   - Cutthroat and Deadshot per-level term (Q-r1-2): the live estimate is inconclusive (30 Cutthroat hits, 393 Deadshot
     hits) [DEC 03:56; `flow/fix/cutthroat-live/report.md`].
   - Quills: never more than 8 targets in 5462 live volleys, bears on Q-r22-3 [OP].
@@ -514,7 +609,7 @@ Cost file: not recorded. Compare guide section 10 for the Templar figures; none 
     fan data lowest in the trust order, the installed DBC reads 30% [MD for tool19, section 2.3].
 - Verdant Quiver 803747: the reported defect was not fixed because the spell is not acquirable on the full grant-path
   table (Hunting Quiver as positive control); reopen only on a grant path or a live sighting [MD-5].
-- Poison Quiver no-fix: claim 292 stays on its owner question [DEC 03:40].
+- Poison Quiver: the earlier no-fix (DEC 03:40) is superseded by ADR 0043 after owner Q-rg-21 `live_calib`.
 - Indications only, not passes: the c315 author's scoped source stage ran while three gameplay runs were active
   [DEC 04:36]; the harness check `ranger_passives` was unverified on 2026-11-27 because `Test-WitchDoctorCompletion.py`
   was missing [DEC 2026-11-27]; the finished-class reruns are `INCOMPLETE` (section 3.3).
@@ -611,16 +706,27 @@ stay in this branch's history, so a squash merge is what keeps them out of `main
   `ac1839c72ba76a759dc2edf5465b665017e0993ef04ef91a8c15c25592abfcc9`), build
   `b1a13351cd1bffee157efc4eb83c500ba404e9fb8ec17890ddb318e8060b19f0`, stamps `20261129-134126` and `20261129-142334`,
   generation commit `bd589ce4f7`. It holds both compare outputs, both coverage audits, the status files, both verify_all
-  `report.json`, the manifest, the ledger and class file at `bd589ce4f7` and `BUILD.txt`. Packed with `tar --sort=name --owner=0 --group=0 --numeric-owner` and `zstd -19`.
+  `report.json`, the manifest, the ledger and class file at `bd589ce4f7` and `BUILD.txt`. Packed with
+  `tar --sort=name --owner=0 --group=0 --numeric-owner` and `zstd -19`.
 - Reruns: `ranger-final01-reruns.tar.zst` (469280 bytes, sha256
   `4bd63236ba70e86195d679683454171ad6eeea97062beb847a06633ce333f656`, `zstd -19 --long=27`, read by plain `zstd -d`),
   the separate "reruns" folder M-r44 section 5 asks for: the five 57-scenario rerun compares and the two claim 21
   compares, their verify_all `report.json`, run and compare logs, selected scenario lists, both generation manifests,
   the ledgers at `21f9126e7e` and `b749006909`, and `BUILD-reruns.txt`.
+- Owner-answer round: `ranger-final01-reruns2.tar.zst` (990950 bytes, sha256
+  `d7da6eb7e8ca81e8dac7e390198133d38a003a7b0f6c139816fac5f1da458a39`; `tar --sort=name --mtime='2026-11-29 00:00:00Z'
+  --owner=0 --group=0 --numeric-owner | zstd -19`). Folder `reruns2/`: `b2/` (the five B2 compares, their verify_all
+  `report.json`, run and compare logs, `selected.txt`, `selection.json`, the generation manifest at `e10d8ef1a9`, the
+  per-label judge table and the B2 report), `runs262/` (the two claim 262 compares, same layout, manifest at
+  `bec881f94a`), the ledgers and class files at `e10d8ef1a9` and `bec881f94a`, `retally2/` (status files, checkpoint,
+  `cycle.json`, `decisions.json`), `record-b2.md` and `BUILD.txt` with build B2
+  `bd38d6ef143539545c9b4a3c0958a645583485e0719afc1ff7a7fd4be678847d`. The raw gameplay results stay out (503 MB per
+  run); the single-run re-audit command in `BUILD.txt` was run on one B2 and one claim 262 compare, exit 0.
 - Location (Q-r43-1, usb): the owner's USB coa-resources drive, folder `conformance-archives/ranger/` (path relative
   to the drive root; the owner copies it himself and the mount path is his). The comfort copy is
-  `~/coa-resources/conformance-archives/ranger/` on the workstation: both archives and their `.sha256` files, checked
-  with `sha256sum -c` (both OK) and byte-identical to the files removed from the repository. The `.sha256` files hold
+  `~/coa-resources/conformance-archives/ranger/` on the workstation: the three archives and their `.sha256` files (the
+  first two checked with `sha256sum -c`, both OK, and byte-identical to the files removed from the repository; the
+  third written there directly). The `.sha256` files hold
   the archive digests. A re-audit needs the server DBC set whose Spell.dbc sha256 starts `4e4ed9ba`
   (`profile.require_server_sha` refuses verdicts of another set).
 - Re-audit command for a later rule change (guide 9.9), from `apps/coa-gameplay-test/conformance/` after
@@ -642,8 +748,9 @@ stay in this branch's history, so a squash merge is what keeps them out of `main
   (`cmp-20261129-150934`, `cmp-20261129-152904`) read 392 behaviour, 11 data, 16 unproven, 0 labels disagreeing. Those
   are audit evidence counts, not statuses; the statuses come from the tally and the rulings.
 - Class 21 is in `FINISHED_CLASSES` and `GENERATIONS` (`all`) of `CONF/snapshots.py`, and its digest file
-  `snapshots/ranger.json` (2137 generated files) is committed with the count of record (ADR 0590): `80b5fcac2b`.
-  `snapshots.py check` passed for classes 13, 14, 15, 19, 21, 23, 25 and 27 on that tree.
+  `snapshots/ranger.json` is committed with the count of record (ADR 0590): `80b5fcac2b` (2137 files), refreshed in
+  `af4e06eb5b` (2241 files: 2240 scenario files and the manifest). `snapshots.py check` passed for classes 13, 14, 15,
+  19, 21, 23, 25 and 27 on both trees.
 
 ### 9.2 Lost verdict archives of the finished classes (notice to the owner, non-blocking)
 
@@ -668,17 +775,26 @@ set the 9.9 re-audit can rely on; the question about the lost sets stays open.
 
 ### 9.3 Checklist before publication
 
-- Class-end pair finished, flips settled by focused reruns, count of record 389 / 14 / 0 / 1 / 15 (statuses 1 to 5).
-- Source stage alone with `TMPDIR` on disk on the final head: `VERIFY ALL: PASSED` on 7ae7e494dd,
-  `--stages source --base c090eb19f7`, 76 passed, 0 failed (verify-all 20261129-154846; last before finalization:
-  `20261129-153039` PASSED). `codestyle-cpp.py` and `codestyle-sql.py --files` on the 13 changed C++ files and the
-  13 changed SQL files since c090eb19f7 both report "Everything looks good" (7ae7e494dd).
-- `VERIFY ALL` lines and the stages that ran: section 3 (pair and reruns `INCOMPLETE`, gameplay only, every scenario
-  passed); source stages above. Only `PASSED` is a pass, and only for what ran.
-- M-r38 condition 2 re-checked if the head moved (section 3.3).
-- Verdict archives are not in the diff: the owner copies `~/coa-resources/conformance-archives/ranger/` to his USB drive
-  (Q-r43-1) and the PR body notes that the blobs stay in this branch's history (squash merge keeps them out of `main`).
-- PR carries the `sql-change-authorized` label request for the 13 SQL files; the PR description follows
-  `.agents/skills/coa-development/references/pr-description.md`.
-- Publication (push, PR) needs the owner's go. A Ranger worktree left over, `ranger-tool`, is removed after the PR is
-  pushed and clean (`git-safety.md`).
+- Class-end pair finished, flips settled by focused reruns, owner answers applied and rerun five times on build B2:
+  count of record 397 / 21 / 0 / 1 / 0 (statuses 1 to 5), 419 of 419, no claim without a final status (section 2.1).
+- Source stage: last `VERIFY ALL: PASSED` on 7ae7e494dd, `--stages source --base c090eb19f7`, 76 passed, 0 failed
+  (verify-all 20261129-154846). **Owed on the final head**, alone with `TMPDIR` on disk: `--stages source --base
+  origin/main`, with the eight snapshot checks and the `Spell.h` `conformance_reruns` lines answered by section 3.3.
+- Codestyle owed: `codestyle-cpp.py` on `Spell.h` and the three Ranger C++ files of the round
+  (`AscensionRangerAssault.cpp`, `AscensionRangerScaling.cpp`, `AscensionRangerSecondary.cpp`), `codestyle-sql.py
+  --files` on `rev_20261129_02` to `_05`. At 7ae7e494dd both reported "Everything looks good" on the 13 C++ and 13 SQL
+  files changed since c090eb19f7.
+- `VERIFY ALL` lines and the stages that ran: section 3 (pair and M-r44 reruns `INCOMPLETE`, gameplay only, every
+  scenario passed; the five B2 reruns `PASSED`; the two claim 262 reruns `INCOMPLETE`, 12 passed). Only `PASSED` is a
+  pass, and only for what ran.
+- M-r38 condition 2 re-checked at `af4e06eb5b` (section 3.3); re-check if the head moves.
+- Verdict archives are not in the diff: the owner copies `~/coa-resources/conformance-archives/ranger/` (now three
+  archives) to his USB drive (Q-r43-1); the PR body notes that the blobs added by `80b5fcac2b` stay in this branch's
+  history (squash merge keeps them out of `main`).
+- PR carries the `sql-change-authorized` label request for the 17 SQL files; the PR description follows
+  `.agents/skills/coa-development/references/pr-description.md` and quotes the `Spell.h` diff and the
+  `SetSpellSchoolMask` grep (section 3.3).
+- Owner page: the source moves the 14 answered cards to `settled` and shows the count of record; republish only after
+  asking the owner and checking the database answer count (a republish loses answers kept only in page memory).
+- After the Ranger record: the N-r1-1 DBC refresh (M-r45 section 7).
+- Publication (push, PR) needs the owner's go.
