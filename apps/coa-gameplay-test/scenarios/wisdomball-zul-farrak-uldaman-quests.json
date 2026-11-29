@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "The Wondrous Wisdomball offers Zul'Farrak's and Uldaman's zone-tagged quests inside those dungeons",
-  "contract": "AscensionWisdomball.cpp's AreasOfMap(mapId) finds a dungeon's quest_template rows through AreaTable.dbc rows whose own mapid is the dungeon's map. Zul'Farrak (map 209) has one such row, 1176, but its quests use QuestSortID 978, the 'Zul'Farrak' row whose mapid is 1 (Kalimdor); Uldaman (map 70) likewise tags its quests 1517, the 'Uldaman' row on map 0. With no starter creature inside either dungeon, Zul'Farrak offered nothing at all and Uldaman only its in-dungeon starters. Both maps now add their overworld area, as Razorfen Kraul (1717) and Gnomeregan (133) already do. Quests with objectives are offered (Zul'Farrak 2770 Gahz'rilla, 2768 Divino-matic Rod, Horde 2936 The Spider God; Uldaman 2418 Power Stones, 709 Solution to Doom, Horde 2339 Find the Gems and Power Source), a taken one is carried for turn-in, and talk-to steps without a player objective (2864 Tran'rek, 2398 The Lost Dwarves) stay withheld.",
+  "contract": "AscensionWisdomball.cpp's AreasOfMap(mapId) finds a dungeon's quest_template rows through AreaTable.dbc rows whose own mapid is the dungeon's map. Zul'Farrak (map 209) has one such row, 1176, but its quests use QuestSortID 978, the 'Zul'Farrak' row whose mapid is 1 (Kalimdor); Uldaman (map 70) likewise tags its quests 1517, the 'Uldaman' row on map 0. With no starter creature inside either dungeon, Zul'Farrak offered nothing at all and Uldaman only its in-dungeon starters. Both maps now add their overworld area, as Razorfen Kraul (1717) and Gnomeregan (133) already do. Quests with objectives are offered (Zul'Farrak 2770 Gahz'rilla, 2768 Divino-matic Rod, Horde 2936 The Spider God; Uldaman 2418 Power Stones, Horde 2339 Find the Gems and Power Source), a taken one is carried for turn-in, and talk-to steps without a player objective (2864 Tran'rek, 2398 The Lost Dwarves) stay withheld. 709 Solution to Doom is not offered: its Tablet of Ryun'eh lies outside the dungeon (#14274).",
   "timeout_ms": 180000,
   "players": [
     {
@@ -172,11 +172,11 @@
     },
     {
       "action": "assert",
-      "label": "Solution to Doom (neutral, QuestSortID 1517 only) is offered",
+      "label": "Solution to Doom (QuestSortID 1517, Tablet of Ryun'eh found outside the dungeon) is not offered",
       "actor": "seeker",
       "metric": "ball_offers_quest",
       "quest": 709,
-      "equals": 1
+      "equals": 0
     },
     {
       "action": "assert",
