@@ -287,9 +287,11 @@
     "spell": 500071,
     "clause": "Shoot at an enemy's throat with a toxin-laced arrow, dealing ${$m1+0+$RAP*0.360687} Nature damage",
     "labels": [
-      "500071 effect_value e0 #0"
+      "500071 effect_value e0 #0",
+      "500071 behaviour_hit_ratio rap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "note": "Owner ruling Q-r1-2 always (2026-11-29): the server keeps the hidden per-level term (+33 at level 60), so effect_value e0 #0 reads 58 against the displayed 25 + the RAP term. The damage read measures the whole formula: with +1000 ranged attack power the hit mean grows by 1000 x 0.360687 x 0.8 x 1.3 = 375 over a control of (58 + 86) x 1.04 = 149.8, ratio 3.52 against 3.495; without the per-level term it would read 4.23."
   },
   {
     "spell": 500071,
@@ -1609,8 +1611,15 @@
   {
     "spell": 560344,
     "clause": "Your Wild Strike now strikes 2 additional nearby enemies, but deals reduced damage with each enemy struck.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560344 behaviour_metric_delta targets_three"
+    ],
+    "kind": "claim",
+    "note": "Owner ruling Q-r22-1 keep_equal (2026-11-29): the enemies struck after the first take the same damage as the first, as live (317 live volleys, second/first 0.980, third/first 0.998); the count of struck enemies (1 without the talent, 3 with it) is measured.",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "answers/l3/prove-02",
+    "claim_index": 109
   },
   {
     "spell": 560495,
@@ -3016,17 +3025,31 @@
     "spell": 705053,
     "clause": "Increases the base damage of Skullpiercer and Flank by $s1%,",
     "labels": [
-      "705053 effect_value e0 #0"
+      "705053 effect_value e0 #0",
+      "705053 behaviour_hit_ratio skullpiercer_daggers",
+      "705053 behaviour_hit_ratio flank_daggers"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "note": "Owner ruling Q-t11a-1 accept_multiplicative (2026-11-29): the +20% of 705053 is measured on both spells named, Skullpiercer and Flank, on the Daggers set (no polearm, so Ambuscade 707887 does not apply).",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "answers/l3/prove-02",
+    "claim_index": 206
   },
   {
     "spell": 705053,
     "clause": "plus an additional $707887s1% if you have a polearm equipped.",
     "labels": [
-      "705053 effect_value 707887e0 #1"
+      "705053 effect_value 707887e0 #1",
+      "705053 behaviour_hit_ratio skullpiercer_polearm",
+      "705053 behaviour_hit_ratio flank_polearm"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "note": "Owner ruling Q-t11a-1 accept_multiplicative (2026-11-29): with a polearm the two modifiers multiply, x1.20 x 1.35 = x1.62, measured on Skullpiercer and on Flank.",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "answers/l3/prove-02",
+    "claim_index": 207
   },
   {
     "spell": 705054,
@@ -3803,7 +3826,8 @@
       "800077 behaviour_metric_delta bleed_wild_strike",
       "800077 behaviour_metric_delta bleed_flank",
       "800077 behaviour_metric_delta bleed_quills",
-      "800077 behaviour_metric_delta bleed_duration"
+      "800077 behaviour_metric_delta bleed_duration",
+      "800077 behaviour_metric_delta bleed_total"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -5029,10 +5053,16 @@
     "clause": "Assault a low health enemy, dealing $s3% Weapon Damage (${$m3*1.75}% with a dagger equipped) plus an additional ${$m1+0+$AP*1} Physical damage.",
     "labels": [
       "503103 effect_value e2 #0",
-      "503103 effect_value e2 #1",
-      "503103 effect_value e0 #2"
+      "503103 effect_value e0 #2",
+      "503103 behaviour_hit_ratio assault_daggers",
+      "503103 behaviour_hit_ratio assault_daggers mean_ratio",
+      "503103 behaviour_hit_ratio assault_polearm"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "503103 effect_value e2 #1"
+    ],
+    "reason": "e2 #1 reads Effect[2] after CalcValue (100) and cannot see the Ranger script, which raises it to 175 at launch when a dagger is in either hand (Ranger ADR 0004); the damage read mean_ratio judges the dagger factor: the Daggers control arm per-hit mean over the Polearm control arm is 0.924 with the 1.75 and 0.842 without it."
   },
   {
     "spell": 503103,
@@ -5399,7 +5429,6 @@
     "clause": "Flank an enemy from behind, taking them by surprise and dealing $s2% Weapon Damage (${$m2*2}% if a dagger is equipped) plus ${$m1+0} Physical damage.",
     "labels": [
       "582530 effect_value e1 #0",
-      "582530 effect_value e1 #1",
       "582530 effect_value e0 #2",
       "582530 behaviour_hit_ratio rap_daggers",
       "582530 behaviour_hit_ratio rap_daggers mean_ratio",
@@ -5409,7 +5438,11 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-02",
-    "claim_index": 376
+    "claim_index": 376,
+    "dropped_labels": [
+      "582530 effect_value e1 #1"
+    ],
+    "reason": "e1 #1 reads Effect[1] after CalcValue (150) and cannot see the Ranger script, which doubles it at launch when a dagger is in either hand (Ranger ADR 0004); mean_ratio (rap_daggers control arm over the rap_polearm control arm, 1.4486 with the doubling, 0.7243 without) judges the dagger factor."
   },
   {
     "spell": 805888,
