@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Battleground rank catch-up raises below-top ranked damage spells to the bracket top rank for Sun Cleric",
-  "contract": "2 Alliance Human Sun Clerics (s15 level 15, s29 level 29) enter a Warsong Gulch of the 10-29 bracket against 2 level 29 Orc Warriors (enemy, filler1) and cast their ranked direct damage spells at enemy. Only CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop is on (battleground_rank_catch_up raise_below_top true): a factor K above 1 is applied and a factor below 1 is not. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): for a lifted player the base points of a registered rank-chain SCHOOL_DAMAGE effect, after the per-level points and the die roll, are multiplied by K = mean(top rank at 29) / (mean(own rank) x R) and rounded; R is the output ratio, the mean of a rank is its base points plus int(effective level x points per level) plus (die sides + 1) / 2, and the own rank is the higher of the player's best rank at its level and the cast rank. s15 (level 15) casts Horusath Blast 500154 (DBC: bp 72, die 12, 1.06 per level, levels 10/10/15): R = 1.7343 (bare health 581 at level 29 over 335 at level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 78-89, K = 1.9507 (above 1); in this state K is applied, so effect 0 is 152-174 and each non-critical hit is round(trunc(value x 0.9) x R), 236-271; scaled_output of 1000 is 1734 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 78-89. s15 (level 15) casts Dawnsear 500146 (DBC: bp 87, die 12, 1.32 per level, levels 11/11/16): R = 1.7343 (bare health 581 at level 29 over 335 at level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 93-104, K = 1.1268 (above 1); in this state K is applied, so effect 0 is 105-117 and each non-critical hit is round(trunc(value x 0.9) x R), 163-182; scaled_output of 1000 is 1734 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 93-104. s29 (level 29, the bracket top, not lifted, ratio 1) casts Horusath Blast 502382 (DBC: bp 255, die 48, 3.788 per level, levels 28/28/33): effect 0 is 259-306 in every state and each non-critical hit is the value times the damage done factor 0.9, truncated, so its average lies in 233-275; as the bounds hold no other factor, the control also shows that the victim adds none. s29 (level 29, the bracket top, not lifted, ratio 1) casts Dawnsear 502367 (DBC: bp 157, die 26, 4.44 per level, levels 24/24/30): effect 0 is 180-205 in every state and each non-critical hit is the value times the damage done factor 0.9, truncated, so its average lies in 161-184; as the bounds hold no other factor, the control also shows that the victim adds none. Damage done factor: the class tuning aura 887115 (CoA Aura - Sun Cleric Class, effect 0 base points -11 with die 1, a damage done modifier of -10 percent) is read on every caster with aura_amount equal to -10, so the damage a caster deals is trunc(value x 0.9) before the output ratio, and the output ratio then scales the damage that was dealt (ModifySpellDamageTaken, rounded); the per-hit bounds are the minimum and maximum of that chain over every possible value, with the truncation lowered by 1 when value x 0.9 is an integer, which a float multiplier may land just below. No probabilistic assertion: the die roll is covered by the per-roll minimum and maximum (every single read and every average lies within them, never a mean); crits are removed by the critical false filter and the average is asserted only when at least one non-critical hit landed, the sole failure being all ten casts critting, which has probability at most (crit chance / 100)^10 with the crit chance asserted at most 20 percent, so at most 1.0e-07; misses are excluded by 10000 spell hit rating on the casters; the Orc Warrior victim has no resistance and both units are level 29 for each other under ClassicPlus.CombatRules, so the partial resist chance is 0 (the resisted false filter keeps the count and the total on the same hits); spell power is asserted 0 before the match; health of enemy is set to 100000 before every burst and regeneration is off; mana is refilled and the cooldown reset before every cast.",
+  "contract": "2 Alliance Human Sun Clerics (s15 level 15, s29 level 29) enter a Warsong Gulch of the 10-29 bracket against 2 level 29 Undead Necromancers (enemy, filler1) and cast their ranked direct damage spells at enemy. Only CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop is on (battleground_rank_catch_up raise_below_top true): a factor K above 1 is applied and a factor below 1 is not. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): for a lifted player the base points of a registered rank-chain SCHOOL_DAMAGE effect, after the per-level points and the die roll, are multiplied by K = mean(top rank at 29) / (mean(own rank) x R) and rounded; R is the output ratio, the mean of a rank is its base points plus int(effective level x points per level) plus (die sides + 1) / 2, and the own rank is the higher of the player's best rank at its level and the cast rank. s15 (level 15) casts Horusath Blast 500154 (DBC: bp 72, die 12, 1.06 per level, levels 10/10/15): R = 1.7343 (bare health 581 at level 29 over 335 at level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 78-89, K = 1.9507 (above 1); in this state K is applied, so effect 0 is 152-174 and each non-critical hit is trunc(round(trunc(trunc(value x 0.9) x 1.10) x R) x 0.5), 129-148; scaled_output of 1000 is 1734 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 78-89. s15 (level 15) casts Dawnsear 500146 (DBC: bp 87, die 12, 1.32 per level, levels 11/11/16): R = 1.7343 (bare health 581 at level 29 over 335 at level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 93-104, K = 1.1268 (above 1); in this state K is applied, so effect 0 is 105-117 and each non-critical hit is trunc(round(trunc(trunc(value x 0.9) x 1.10) x R) x 0.5), 89-99; scaled_output of 1000 is 1734 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 93-104. s29 (level 29, the bracket top, not lifted, ratio 1) casts Horusath Blast 502382 (DBC: bp 255, die 48, 3.788 per level, levels 28/28/33): effect 0 is 259-306 in every state and each non-critical hit is trunc(trunc(trunc(value x 0.9) x 1.10) x 0.5), so its average lies in 128-151; as the bounds hold no other factor, the control also shows that the victim adds none. s29 (level 29, the bracket top, not lifted, ratio 1) casts Dawnsear 502367 (DBC: bp 157, die 26, 4.44 per level, levels 24/24/30): effect 0 is 180-205 in every state and each non-critical hit is trunc(trunc(trunc(value x 0.9) x 1.10) x 0.5), so its average lies in 88-101; as the bounds hold no other factor, the control also shows that the victim adds none. Damage done factor: the class tuning aura 887115 (CoA Aura - Sun Cleric Class, effect 0 base points -11 with die 1, a damage done modifier of -10 percent) is read on every caster with aura_amount equal to -10, so the damage a caster deals is trunc(value x 0.9) (SpellDamageBonusDone); the Necromancer victim carries the same family's class tuning aura 887111 whose effect 1 (aura 87, damage taken from players, base points 9 with die 1) is read on enemy with aura_amount equal to 10, so SpellDamageBonusTaken truncates that damage times 1.10; the output ratio then scales the damage that was dealt (ModifySpellDamageTaken, rounded), and Resilient Constitution 552011, read on enemy with aura equal to 1, keeps trunc(damage x (10000 - 50 x 100) / 10000), that is half (compiled default ResilientConstitution::DefaultDamageReductionPct 50; CoA.ResilientConstitution.DamageReductionPct is absent from the harness coa.conf, so the default holds, and the unlifted top control would leave its window if it did not). The per-hit bounds are the minimum and maximum of that chain over every possible value, with each truncation lowered by 1 when its product is an integer, which a float multiplier may land just below. No probabilistic assertion: the die roll is covered by the per-roll minimum and maximum (every single read and every average lies within them, never a mean); crits are removed by the critical false filter and the average is asserted only when at least one non-critical hit landed, the sole failure being all ten casts critting, which has probability at most (crit chance / 100)^10 with the crit chance asserted at most 20 percent, so at most 1.0e-07; misses are excluded by 10000 spell hit rating on the casters; the Necromancer victim and the caster are both level 29 for each other under ClassicPlus.CombatRules and spell_resist_chance of the spell's school at enemy is asserted equal to 0, so the partial resist chance is 0 (the resisted false filter keeps the count and the total on the same hits); spell power is asserted 0 before the match; health of enemy is set to 100000 before every burst and regeneration is off; mana is refilled and the cooldown reset before every cast.",
   "timeout_ms": 300000,
   "location": {
     "map": 0,
@@ -32,15 +32,15 @@
     },
     {
       "id": "enemy",
-      "race": 2,
-      "class": 1,
+      "race": 5,
+      "class": 23,
       "level": 29,
       "allow_regeneration": false
     },
     {
       "id": "filler1",
-      "race": 2,
-      "class": 1,
+      "race": 5,
+      "class": 23,
       "level": 29,
       "allow_regeneration": false
     }
@@ -574,6 +574,23 @@
     },
     {
       "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Necromancer class tuning aura 887111 effect 1 (damage taken from players) is 10 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887111,
+      "effect": 1,
+      "equals": 10
+    },
+    {
+      "action": "assert",
       "label": "s15 class tuning aura 887115 effect 0 (damage done) is -10 percent",
       "actor": "s15",
       "metric": "aura_amount",
@@ -650,6 +667,15 @@
     },
     {
       "action": "assert",
+      "label": "s15 Horusath Blast Holy resist chance on the enemy is 0",
+      "actor": "s15",
+      "metric": "spell_resist_chance",
+      "school": 1,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
       "label": "s15 scaled_output of 1000 from Horusath Blast 500154 at the enemy is 1734",
       "actor": "s15",
       "metric": "scaled_output",
@@ -708,6 +734,15 @@
       "effect": 0,
       "min": 105,
       "max": 117
+    },
+    {
+      "action": "assert",
+      "label": "s15 Dawnsear Fire resist chance on the enemy is 0",
+      "actor": "s15",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "enemy",
+      "equals": 0
     },
     {
       "action": "assert",
@@ -779,6 +814,15 @@
     },
     {
       "action": "assert",
+      "label": "s29 Horusath Blast Holy resist chance on the enemy is 0",
+      "actor": "s29",
+      "metric": "spell_resist_chance",
+      "school": 1,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
       "label": "s29 scaled_output of 1000 from Horusath Blast 502382 at the enemy is 1000",
       "actor": "s29",
       "metric": "scaled_output",
@@ -837,6 +881,15 @@
       "effect": 0,
       "min": 180,
       "max": 205
+    },
+    {
+      "action": "assert",
+      "label": "s29 Dawnsear Fire resist chance on the enemy is 0",
+      "actor": "s29",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "enemy",
+      "equals": 0
     },
     {
       "action": "assert",
@@ -1129,12 +1182,12 @@
     },
     {
       "action": "assert",
-      "label": "Each non-critical s15 Horusath Blast 500154 hit averages 236-271",
+      "label": "Each non-critical s15 Horusath Blast 500154 hit averages 129-148",
       "actor": "s15",
       "metric": "spell_damage_total",
       "ratio_to": "s15_500154_hits",
-      "min": 236,
-      "max": 271,
+      "min": 129,
+      "max": 148,
       "spell": 500154,
       "target": "enemy",
       "critical": false,
@@ -1400,12 +1453,12 @@
     },
     {
       "action": "assert",
-      "label": "Each non-critical s15 Dawnsear 500146 hit averages 163-182",
+      "label": "Each non-critical s15 Dawnsear 500146 hit averages 89-99",
       "actor": "s15",
       "metric": "spell_damage_total",
       "ratio_to": "s15_500146_hits",
-      "min": 163,
-      "max": 182,
+      "min": 89,
+      "max": 99,
       "spell": 500146,
       "target": "enemy",
       "critical": false,
@@ -1671,12 +1724,12 @@
     },
     {
       "action": "assert",
-      "label": "Each non-critical s29 Horusath Blast 502382 hit averages 233-275",
+      "label": "Each non-critical s29 Horusath Blast 502382 hit averages 128-151",
       "actor": "s29",
       "metric": "spell_damage_total",
       "ratio_to": "s29_502382_hits",
-      "min": 233,
-      "max": 275,
+      "min": 128,
+      "max": 151,
       "spell": 502382,
       "target": "enemy",
       "critical": false,
@@ -1942,12 +1995,12 @@
     },
     {
       "action": "assert",
-      "label": "Each non-critical s29 Dawnsear 502367 hit averages 161-184",
+      "label": "Each non-critical s29 Dawnsear 502367 hit averages 88-101",
       "actor": "s29",
       "metric": "spell_damage_total",
       "ratio_to": "s29_502367_hits",
-      "min": 161,
-      "max": 184,
+      "min": 88,
+      "max": 101,
       "spell": 502367,
       "target": "enemy",
       "critical": false,
