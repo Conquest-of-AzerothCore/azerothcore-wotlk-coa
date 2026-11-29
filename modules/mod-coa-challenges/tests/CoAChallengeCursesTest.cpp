@@ -644,3 +644,15 @@ TEST(CoACurses, LaneClock_ReturnWindowFollowsALateReannouncement)
     EXPECT_FALSE(Has(clock.Step(5000, true, 31000), Event::Remind));
     EXPECT_TRUE(Has(clock.Step(2000, true, 33000), Event::Remind));
 }
+
+TEST(CoACurses, Presence_DisconnectedClientIsAbsentAtOnce)
+{
+    PresenceInput in;
+    in.inWorld = true;
+    in.loginReady = true;
+    EXPECT_TRUE(CountdownRuns(in));
+    EXPECT_FALSE(DamageSuppressed(in));
+    in.disconnected = true;
+    EXPECT_FALSE(CountdownRuns(in));
+    EXPECT_TRUE(DamageSuppressed(in));
+}

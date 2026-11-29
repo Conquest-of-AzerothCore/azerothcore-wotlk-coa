@@ -180,6 +180,12 @@ namespace CoAChallenges
             return CoACurses::PickCurse(*tier, otherDamage, urand(0, 0xFFFF));
         }
 
+        bool Disconnected(Player const* player)
+        {
+            WorldSession const* session = player->GetSession();
+            return session && session->GetOfflineTime() != 0;
+        }
+
         bool AbsentForDamageNow(Player const* player, CursedState const& state)
         {
             if (state.presence == PresenceOverride::Present)
@@ -188,6 +194,7 @@ namespace CoAChallenges
                 return true;
             CoACurses::PresenceInput in;
             in.farTeleport = player->IsBeingTeleportedFar();
+            in.disconnected = Disconnected(player);
             in.oldestUnansweredMs = state.probes.OldestUnansweredMs(NowMs());
             return CoACurses::DamageSuppressed(in);
         }
@@ -200,6 +207,7 @@ namespace CoAChallenges
             in.taxi = player->IsInFlight();
             in.vehicle = player->GetVehicle() != nullptr;
             in.loginReady = state.loginReady;
+            in.disconnected = Disconnected(player);
             in.oldestUnansweredMs = state.probes.OldestUnansweredMs(NowMs());
             if (state.presence == PresenceOverride::Present)
             {

@@ -460,18 +460,19 @@ namespace CoACurses
         bool taxi = false;
         bool vehicle = false;
         bool loginReady = false;
+        bool disconnected = false;
         uint32_t oldestUnansweredMs = 0;
     };
 
     inline bool CountdownRuns(PresenceInput const& in)
     {
-        return in.inWorld && !in.farTeleport && !in.taxi && !in.vehicle && in.loginReady
+        return in.inWorld && !in.farTeleport && !in.taxi && !in.vehicle && in.loginReady && !in.disconnected
             && in.oldestUnansweredMs < SILENCE_MS;
     }
 
     inline bool DamageSuppressed(PresenceInput const& in)
     {
-        return in.farTeleport || in.oldestUnansweredMs >= SILENCE_MS;
+        return in.farTeleport || in.disconnected || in.oldestUnansweredMs >= SILENCE_MS;
     }
 }
 
