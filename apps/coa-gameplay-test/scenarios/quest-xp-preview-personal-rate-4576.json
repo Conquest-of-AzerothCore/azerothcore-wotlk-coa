@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "name": "Quest log XP preview includes the personal .xp rate (#4576)",
+  "contract": "For an ordinary level-20 player who picks .xp 3 after accepting the scaled Kobold Camp Cleanup quest, the Ascension quest-log reward XP must be re-sent and equal the XP actually awarded at turn-in. Choosing the rate after the quest is in the log proves the re-send; a preview without the personal rate shows a third of the award. Requires the module defaults (Dynamic.XP.Preset.PlayerChoice 1, Allowed includes 3); quest progress is fixture setup.",
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 20
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".xp 1"
+    },
+    {
+      "action": "level_scaling_packet",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "hero",
+      "quest": 7
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".xp 3"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "quest_log_sent_xp",
+      "quest": 7,
+      "min": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "quest_log_sent_xp",
+      "quest": 7,
+      "save_as": "shown_xp"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "xp",
+      "save_as": "xp_before"
+    },
+    {
+      "action": "reward_quest",
+      "actor": "hero",
+      "quest": 7
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "quest_rewarded",
+      "quest": 7,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "level",
+      "equals": 20
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "xp",
+      "relative_to": "xp_before",
+      "ratio_to": "shown_xp",
+      "equals": 1,
+      "label": "Actual quest XP at .xp 3 equals the re-sent quest-log preview"
+    }
+  ]
+}
