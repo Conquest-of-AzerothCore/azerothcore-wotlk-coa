@@ -433,6 +433,29 @@ CoA.Battleground.WideBrackets.GearCatchUp.Enable = 1
 
 CoA.Battleground.WideBrackets.GearCatchUp.Scale = 1.0
 
+#    CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop
+#        Description: A player lifted to the bracket top casts ranked spells (spells with higher ranks
+#                     learned at later levels). When one of their direct damage or direct heal spells
+#                     lands below what a player of the same class at the bracket top does with the rank
+#                     learned by then, it is raised to that value. Only the spell's own base amount
+#                     moves; spell power, attack power and other bonuses keep the usual lift. Damage
+#                     and heals over time, absorbs and pets are not changed. Applies on startup and
+#                     .reload config.
+#        Default:     0 - (Disabled, the usual lift only)
+#                     1 - (Enabled)
+
+CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop = 0
+
+#    CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop
+#        Description: The other direction of RaiseSpellsBelowTop: when a lifted player's ranked direct
+#                     damage or direct heal spell lands above what a player of the same class at the
+#                     bracket top does with the rank learned by then, it is lowered to that value. The
+#                     same spells and limits apply. Applies on startup and .reload config.
+#        Default:     0 - (Disabled, the usual lift only)
+#                     1 - (Enabled)
+
+CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop = 0
+
 ###################################################################################################
 # BATTLEGROUND CLASS TUNING
 #

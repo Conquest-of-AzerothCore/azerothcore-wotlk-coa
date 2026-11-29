@@ -406,6 +406,28 @@ static void BuildsChainsFromRankData()
     CHECK(horusathBlast && (*horusathBlast)[0].requiredLevel == 0 && (*horusathBlast)[2].spellId == 502381);
 }
 
+static bool IsChainMember(std::vector<std::vector<RankStep>> const& chains, std::uint32_t spellId)
+{
+    for (std::vector<RankStep> const& chain : chains)
+        for (RankStep const& step : chain)
+            if (step.spellId == spellId)
+                return true;
+    return false;
+}
+
+static void ExcludesTemplarPerLevelCancellation()
+{
+    auto const chains = ChainsFromRankData();
+    std::size_t members = 0;
+    for (std::uint32_t spellId : { 501589u, 501590u, 501591u, 501592u, 501593u, 573324u, 801446u, 572739u, 572740u,
+             572741u, 748505u, 748506u, 748507u, 805421u })
+        members += IsChainMember(chains, spellId) ? 1 : 0;
+    CHECK(members == 14);
+    CHECK(!IsChainMember(chains, 804150));
+    CHECK(!IsChainMember(chains, 803844));
+    CHECK(!IsChainMember(chains, 807035));
+}
+
 int main()
 {
     ParsesDefaultRanges();
@@ -428,5 +450,6 @@ int main()
     ComputesRankCatchUpFactor();
     RebasesWithExistingScaleAmount();
     BuildsChainsFromRankData();
+    ExcludesTemplarPerLevelCancellation();
     std::cout << "Battleground wide bracket policy checks passed\n";
 }

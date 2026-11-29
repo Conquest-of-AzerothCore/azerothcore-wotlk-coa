@@ -38,12 +38,7 @@ float StockEffectRealPointsPerLevelAmount(Unit const* caster, SpellInfo const* i
 
 void CancelStockEffectRealPointsPerLevel(Unit const* caster, SpellInfo const* info, uint8 index, float& value)
 {
-    if (!caster || !info)
-        return;
-    if (std::find(TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.begin(), TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.end(),
-                  info->Id) == TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.end() &&
-        std::find(TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.begin(), TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.end(),
-                  std::make_pair(info->Id, index)) == TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.end())
+    if (!caster || !info || !AscensionTemplar::CancelsStockPointsPerLevel(info->Id, index))
         return;
     value -= float(int32(StockEffectRealPointsPerLevelAmount(caster, info, index)));
 }
@@ -51,6 +46,14 @@ void CancelStockEffectRealPointsPerLevel(Unit const* caster, SpellInfo const* in
 
 namespace AscensionTemplar
 {
+bool CancelsStockPointsPerLevel(uint32 spellId, uint8 effIndex)
+{
+    return std::find(TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.begin(), TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.end(),
+               spellId) != TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_SPELLS.end() ||
+           std::find(TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.begin(), TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.end(),
+               std::make_pair(spellId, effIndex)) != TEMPLAR_TOOLTIP_UNSCALED_BY_LEVEL_EFFECTS.end();
+}
+
 void ApplyContracts(SpellInfo* info)
 {
     if (!info || info->SpellFamilyName != 25)

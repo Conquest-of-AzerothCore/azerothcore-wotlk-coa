@@ -3,7 +3,10 @@
 #ifndef ASCENSION_BATTLEGROUND_COMBAT_H
 #define ASCENSION_BATTLEGROUND_COMBAT_H
 
+#include "AscensionBattlegroundBracketsPolicy.h"
 #include "Define.h"
+#include <utility>
+#include <vector>
 
 class SpellInfo;
 class Unit;
@@ -18,6 +21,11 @@ namespace AscensionBattlegroundCombat
     float UnscaledFactor(Unit const* source, Unit const* target, SpellInfo const* spell, bool healing,
         bool absorb = false);
     float UnitUnscaledFactor(Unit const* unit);
+    AscensionBattlegroundBracketsPolicy::RankCatchUpDirections SetRankCatchUpDirections(
+        AscensionBattlegroundBracketsPolicy::RankCatchUpDirections directions);
+    void SetRankChains(std::vector<std::vector<AscensionBattlegroundBracketsPolicy::RankStep>> chains,
+        std::vector<std::pair<uint32, uint8>> const& excludedEffects);
+    int32 RankCatchUpBasePoints(Unit const* caster, SpellInfo const* spell, uint8 effIndex, int32 basePoints);
 }
 
 #endif

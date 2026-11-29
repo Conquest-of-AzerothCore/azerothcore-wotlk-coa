@@ -4,12 +4,17 @@
 #include "AscensionBattlegroundBracketsPolicy.h"
 #include "AscensionBattlegroundCatchUp.h"
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionCustomClassData.h"
 #include "AscensionItemLadder.h"
 #include "AscensionNativeItemScaling.h"
+#include "AscensionScalingBaseData.h"
+#include "AscensionSpellProgressionData.h"
+#include "AscensionTemplar.h"
 #include "Battleground.h"
 #include "Config.h"
 #include "DataMap.h"
 #include "Item.h"
+#include "Log.h"
 #include "Map.h"
 #include "ObjectMgr.h"
 #include "Pet.h"
@@ -21,6 +26,7 @@
 #include <algorithm>
 #include <atomic>
 #include <limits>
+#include <unordered_set>
 
 namespace
 {
@@ -690,6 +696,44 @@ public:
     }
 };
 
+std::vector<std::vector<Policy::RankStep>> RankChainsFromProgression()
+{
+    std::vector<Policy::RankRow> rows;
+    rows.reserve(AscensionProgression::Ranks.size());
+    for (AscensionProgression::Rank const& rank : AscensionProgression::Ranks)
+        rows.push_back({ rank.ClassId, rank.FirstSpellId, rank.SpellId, rank.RequiredLevel });
+
+    std::vector<Policy::FirstRankLevel> firstLevels;
+    firstLevels.reserve(AscensionCompatData::ClassSpells.size());
+    for (AscensionCompatData::ClassSpell const& spell : AscensionCompatData::ClassSpells)
+        firstLevels.push_back({ spell.ClassId, spell.SpellId, spell.RequiredLevel });
+
+    return Policy::BuildRankChains(rows, firstLevels);
+}
+
+std::vector<std::pair<uint32, uint8>> LevelDependentBaseValueEffects(
+    std::vector<std::vector<Policy::RankStep>> const& chains)
+{
+    std::unordered_set<uint32> members;
+    for (std::vector<Policy::RankStep> const& chain : chains)
+        for (Policy::RankStep const& step : chain)
+            members.insert(step.spellId);
+
+    std::vector<std::pair<uint32, uint8>> excluded;
+    for (uint32 spellId : members)
+        for (uint8 effIndex = 0; effIndex < MAX_SPELL_EFFECTS; ++effIndex)
+            if (AscensionTemplar::CancelsStockPointsPerLevel(spellId, effIndex))
+                excluded.emplace_back(spellId, effIndex);
+
+    for (AscensionCompatData::ScalingBaseEntry const& entry : AscensionCompatData::ScalingBaseSpells)
+        if (members.count(entry.Spell))
+            for (uint8 effIndex = 0; effIndex < MAX_SPELL_EFFECTS; ++effIndex)
+                if (entry.EffectMask & (1 << effIndex))
+                    excluded.emplace_back(entry.Spell, effIndex);
+
+    return excluded;
+}
+
 class ascension_battleground_wide_brackets_config : public WorldScript
 {
 public:
@@ -707,9 +751,18 @@ public:
         TemplarAbsorbScale.store(
             Policy::ClampOutputScale(sConfigMgr->GetOption<float>("CoA.Battleground.Templar.AbsorbScale", 0.50f)),
             std::memory_order_relaxed);
+        AscensionBattlegroundCombat::SetRankCatchUpDirections(Policy::RankCatchUpDirections{
+            sConfigMgr->GetOption<bool>("CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop", false),
+            sConfigMgr->GetOption<bool>("CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop", false) });
 
         if (reload)
             return;
+
+        std::vector<std::vector<Policy::RankStep>> chains = RankChainsFromProgression();
+        std::vector<std::pair<uint32, uint8>> const excluded = LevelDependentBaseValueEffects(chains);
+        LOG_INFO("server.loading", ">> Loaded {} battleground spell parity rank chains ({} excluded effects)",
+            chains.size(), excluded.size());
+        AscensionBattlegroundCombat::SetRankChains(std::move(chains), excluded);
 
         AscensionBattlegroundBrackets::Configure(
             sConfigMgr->GetOption<bool>("CoA.Battleground.WideBrackets.Enable", true),
