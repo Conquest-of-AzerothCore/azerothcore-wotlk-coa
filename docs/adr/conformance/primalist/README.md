@@ -18,3 +18,14 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0009](0009-owner-ruling-od-13-heavy-handed-total-armor.md) | Owner ruling OD-13: Heavy Handed total armor | accepted |
 | [0010](0010-owner-ruling-od-15-volcanic-blast-rank-2-chance.md) | Owner ruling OD-15: Volcanic Blast rank 2 at 100% | accepted |
 | [0011](0011-owner-ruling-od-17-seismic-tremor-ramp.md) | Owner ruling OD-17: Seismic Tremor ramp | accepted |
+| [0012](0012-eternally-chosen-spirits-target-the-nearest-real-ally.md) | Eternally Chosen spirits target the nearest real ally | accepted |
+| [0013](0013-primal-rush-moves-the-pet-with-spirit-beast-master.md) | Primal Rush moves the pet with Spirit Beast Master | accepted |
+| [0014](0014-natures-call-redirects-up-to-three-attackers-of-the-ally.md) | Nature's Call redirects up to three attackers of the ally | accepted |
+| [0015](0015-boon-of-the-lion-dispels-one-effect-per-mechanic.md) | Boon of the Lion dispels one effect per mechanic | accepted |
+| [0016](0016-rylaks-bite-and-bring-me-their-bones-follow-the-spellbook-base.md) | Rylak's Bite and Bring Me Their Bones follow the spellbook base | accepted |
+| [0017](0017-spirit-beast-communion-passive-cleaned-and-beastmasters-recall-consumed.md) | Spirit Beast Communion passive cleaned and Beastmaster's Recall consumed | accepted |
+| [0018](0018-bearskin-shortens-root-stun-and-incapacitate-effects.md) | Bearskin shortens root, stun and incapacitate effects | accepted |
+| [0019](0019-primalist-client-text-corrections.md) | Primalist client text corrections (OD-10, OD-18, OD-19, OD-20) | accepted |
+| [0020](0020-primalist-ledger-alignment-for-corrected-texts.md) | Primalist ledger alignment for the corrected client texts | accepted |
+| [0021](0021-owner-ruling-od-16-earthmaker-keeps-its-four-spell-subset.md) | Owner ruling OD-16: Earthmaker keeps its four-spell subset | accepted |
+| [0022](0022-primalist-fix-wave-ledger-completion.md) | Primalist fix-wave ledger completion | accepted |

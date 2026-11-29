@@ -9410,9 +9410,9 @@
       "player_spell_power": 20000,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
+          "caster",
           "caster"
         ],
         [
@@ -9423,6 +9423,11 @@
         ]
       ],
       "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
         [
           673,
           0,
@@ -9442,7 +9447,7 @@
       "wait_ms": 3200,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$S2 = 10% per stack (Spell.dbc 560170 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 0 SPELLMOD_DAMAGE BasePoints 9 + DieSides 1 = +10% per stack on EffectSpellClassMask 8 Terrasurge 574162). Seismic Tremor 681114 completes 8 ticks during after_trigger_casts delay_ms 24500 -> 0 stacks in control vs 8 real stacks (+80%) in treatment (phase_power [1, 1000, 1000], disable_regeneration true). Terrasurge 574162 (2400..2649 base + 1.3 * 20000 SP via rev_1789922390770829400.sql = 28400..28649 times Primalist class tuning 887019 -15% PvE damage done per AscensionClassTuning.h:40 -> ~24140..24351, floor 24000, non-crit via 33143 on dummy, unmitigated Physical via 673 -528 zero dummy armor, phase_since true): expected ratio 1.80 (tol 0.02 -> 1.78..1.82, strictly excludes 1.00, 1.70, 1.90, and 2.60). Reference search 2026-11-27: see duration."
+      "observe_source": "$S2 = 10% per stack (Spell.dbc 560170 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 0 SPELLMOD_DAMAGE BasePoints 9 + DieSides 1 = +10% per stack on EffectSpellClassMask 8 Terrasurge 574162). Seismic Tremor 681114 completes 8 ticks during after_trigger_casts delay_ms 24500 -> 0 stacks in control vs 8 real stacks (+80%) in treatment (phase_power [1, 1000, 1000], disable_regeneration true). Terrasurge 574162 (2400..2649 base + 1.3 * 20000 SP via rev_1789922390770829400.sql = 28400..28649 times Primalist class tuning 887019 -15% PvE damage done per AscensionClassTuning.h:40 -> ~24140..24351, floor 24000, non-crit via 16255 at -100% crit on the caster, unmitigated Physical via 673 -528 zero dummy armor, phase_since true): expected ratio 1.80 (tol 0.02 -> 1.78..1.82, strictly excludes 1.00, 1.70, 1.90, and 2.60). Reference search 2026-11-27: see duration. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 560169,
@@ -10668,9 +10673,9 @@
       "forced_roll": 800185,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
+          "caster",
           "caster"
         ],
         [
@@ -10681,6 +10686,11 @@
         ]
       ],
       "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
         [
           673,
           0,
@@ -10698,7 +10708,7 @@
       "wait_ms": 2800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "${$m1*$<scalingbp>+$SP*0.349+$AP*.085} = 181.54..182.52 before class tuning at reference stats SP 0, AP 126.0 (Spell.dbc 804002 Effect[0] 2 SCHOOL_DAMAGE BasePoints 172 + DieSides 2 = 173..174, SchoolMask 1 Physical, DmgClass 1, Speed 30 yd/s; AscensionScalingBaseData.h:204 {804002, 1} scalingbp(60) = 0.9874309669 -> 170.83..171.81 + 126*0.085 = 181.54..182.52; rev_1789898501007536500.sql spell_bonus_data 804002 direct_bonus 0.349, ap_bonus 0.085; rev_1789904501542635600.sql spell_proc 800185 ProcFlags 69972, Chance 10 + aura_ascension_primalist_direct_damage). Multiplied by Primalist class tuning 887019 -15% PvE damage done (AscensionClassTuning.h:40 -> 0.85x): 153..155 unmitigated Physical (zero dummy armor 673 -528, non-crit 33143). Casts Stoneshard 681536 (2000 ms cast, wait_ms 2800) with forced_roll 800185: 0 before learn (control), 154 +- 3 after real learn (excludes 0, +-10%, and double 308). Paired with geode_sp_damage and geode_ap_damage. Reference search 2026-11-27: coa-history 800185 0 events, 804002 6030 SPELL_DAMAGE events across 13 logs (mean 1198.0), 804099 40278 SPELL_ENERGIZE events; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "${$m1*$<scalingbp>+$SP*0.349+$AP*.085} = 181.54..182.52 before class tuning at reference stats SP 0, AP 126.0 (Spell.dbc 804002 Effect[0] 2 SCHOOL_DAMAGE BasePoints 172 + DieSides 2 = 173..174, SchoolMask 1 Physical, DmgClass 1, Speed 30 yd/s; AscensionScalingBaseData.h:204 {804002, 1} scalingbp(60) = 0.9874309669 -> 170.83..171.81 + 126*0.085 = 181.54..182.52; rev_1789898501007536500.sql spell_bonus_data 804002 direct_bonus 0.349, ap_bonus 0.085; rev_1789904501542635600.sql spell_proc 800185 ProcFlags 69972, Chance 10 + aura_ascension_primalist_direct_damage). Multiplied by Primalist class tuning 887019 -15% PvE damage done (AscensionClassTuning.h:40 -> 0.85x): 153..155 unmitigated Physical (zero dummy armor 673 -528, non-crit 16255 at -100% crit on the caster). Casts Stoneshard 681536 (2000 ms cast, wait_ms 2800) with forced_roll 800185: 0 before learn (control), 154 +- 3 after real learn (excludes 0, +-10%, and double 308). Paired with geode_sp_damage and geode_ap_damage. Reference search 2026-11-27: coa-history 800185 0 events, 804002 6030 SPELL_DAMAGE events across 13 logs (mean 1198.0), 804099 40278 SPELL_ENERGIZE events; bindmysoul and coabuildhub match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 800185,
@@ -10716,9 +10726,9 @@
       "forced_roll": 800185,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
+          "caster",
           "caster"
         ],
         [
@@ -10729,6 +10739,11 @@
         ]
       ],
       "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
         [
           673,
           0,
@@ -10746,7 +10761,7 @@
       "wait_ms": 2800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "SP scaling check for Geode 804002 (direct_bonus 0.349 in rev_1789898501007536500.sql). At player_spell_power 2000 and reference AP 126: (173..174*0.987431 + 2000*0.349 + 126*0.085) * 0.85 class tuning 887019 (AscensionClassTuning.h:40) = 879.54..880.52 * 0.85 = 747.6..748.4 unmitigated Physical (zero dummy armor 673 -528, non-crit 33143): expected 748 +- 4 (excludes 0 SP = 154 and 2x SP = 1341). Reference search 2026-11-27: see geode_base_damage."
+      "observe_source": "SP scaling check for Geode 804002 (direct_bonus 0.349 in rev_1789898501007536500.sql). At player_spell_power 2000 and reference AP 126: (173..174*0.987431 + 2000*0.349 + 126*0.085) * 0.85 class tuning 887019 (AscensionClassTuning.h:40) = 879.54..880.52 * 0.85 = 747.6..748.4 unmitigated Physical (zero dummy armor 673 -528, non-crit 16255 at -100% crit on the caster): expected 748 +- 4 (excludes 0 SP = 154 and 2x SP = 1341). Reference search 2026-11-27: see geode_base_damage. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 800185,
@@ -10764,9 +10779,9 @@
       "forced_roll": 800185,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
+          "caster",
           "caster"
         ],
         [
@@ -10777,6 +10792,11 @@
         ]
       ],
       "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
         [
           673,
           0,
@@ -10794,7 +10814,7 @@
       "wait_ms": 2800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "AP scaling check for Geode 804002 (ap_bonus 0.085 in rev_1789898501007536500.sql). With player_attack_power 2000 added to reference AP 126 (total AP 2126) and SP 0: (173..174*0.987431 + 2126*0.085) * 0.85 class tuning 887019 (AscensionClassTuning.h:40) = 351.54..352.52 * 0.85 = 297..299 unmitigated Physical (zero dummy armor 673 -528, non-crit 33143): expected 298 +- 4 (excludes 0 AP = 145 and 2x AP = 452). Reference search 2026-11-27: see geode_base_damage."
+      "observe_source": "AP scaling check for Geode 804002 (ap_bonus 0.085 in rev_1789898501007536500.sql). With player_attack_power 2000 added to reference AP 126 (total AP 2126) and SP 0: (173..174*0.987431 + 2126*0.085) * 0.85 class tuning 887019 (AscensionClassTuning.h:40) = 351.54..352.52 * 0.85 = 297..299 unmitigated Physical (zero dummy armor 673 -528, non-crit 16255 at -100% crit on the caster): expected 298 +- 4 (excludes 0 AP = 145 and 2x AP = 452). Reference search 2026-11-27: see geode_base_damage. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 800185,
@@ -16992,10 +17012,17 @@
       "disable_regeneration": true,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
-          "dummy"
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "ally_arm": {
@@ -17029,7 +17056,7 @@
       "wait_ms": 3800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 302590 e0 Physical damage bp=396, ds=1, ppl=2.8, lvl 33 (max 0) -> at lvl 60: 396 + 1 + floor(27*2.8) = 472. Multiplied by 0.85 (class tuning 887019, AscensionClassTuning.h:40) and dummy 36 armor 528..562 kept factor [0.90729, 0.91241] -> [364.0, 366.1], band [360, 370]. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Spell.dbc 302590 e0 Physical damage bp=396, ds=1, ppl=2.8, lvl 33 (max 0) -> at lvl 60: 396 + 1 + floor(27*2.8) = 472. Multiplied by 0.85 (class tuning 887019, AscensionClassTuning.h:40) and dummy 36 armor 528..562 kept factor [0.90729, 0.91241] -> [364.0, 366.1], band [360, 370]. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 560510,
@@ -17047,10 +17074,17 @@
       "player_spell_power": 20000,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
-          "dummy"
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "ally_arm": {
@@ -17084,7 +17118,7 @@
       "wait_ms": 3800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "rev_1789943659113414300.sql:22 sets spell_bonus_data 302590 direct_bonus=1.0; Unit.cpp:9916 routes 302590 Physical damage to Nature SP. At +20000 SP: (472 + 20000) * 0.85 (887019) * [0.90729, 0.91241] (dummy 36 armor) = [15788, 15877], band [15770, 15900] (excludes 0x and 2x). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "rev_1789943659113414300.sql:22 sets spell_bonus_data 302590 direct_bonus=1.0; Unit.cpp:9916 routes 302590 Physical damage to Nature SP. At +20000 SP: (472 + 20000) * 0.85 (887019) * [0.90729, 0.91241] (dummy 36 armor) = [15788, 15877], band [15770, 15900] (excludes 0x and 2x). Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 560510,
@@ -17503,16 +17537,23 @@
       "disable_regeneration": true,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
-          "dummy"
+          "caster",
+          "caster"
         ],
         [
           823764,
           1,
           "caster",
           "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "ally_arm": {
@@ -17545,7 +17586,7 @@
       "wait_ms": 2800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Non-crit negative control for 680451 Volcanic Blast (rev_1789379311228000700.sql:121 HitMask=2 CRIT): with Blessed Resilience 33143 preventing crits on dummy, Stoneshard 681536 lands in both arms and 681353 stays 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Non-crit negative control for 680451 Volcanic Blast (rev_1789379311228000700.sql:121 HitMask=2 CRIT): with Thundering Strikes 16255 at -100% crit on the caster, Stoneshard 681536 lands in both arms and 681353 stays 0. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 680862,
@@ -17838,7 +17879,7 @@
     },
     {
       "spell": 681114,
-      "name": "Seismic Tremor (DoT ramp: tick 1 starts slowly below flat mean ~267)",
+      "name": "Seismic Tremor (DoT ramp: tick 1 at 0.30x of the flat tick, OD-17 A)",
       "kind": "metric_delta",
       "variant": "dot_ramp",
       "label_suffix": "dot_ramp",
@@ -17884,13 +17925,76 @@
         "periodic": true
       },
       "before_expected": 0,
-      "expected": 134,
-      "after_at_least": 1,
-      "after_at_most": 240,
+      "expected": 80,
+      "after_at_least": 76,
+      "after_at_most": 84,
       "wait_ms": 4000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Literal tooltip states 'Damage is dealt slowly at first, and builds up over time.' Over 8 ticks summing to ~2138 (flat mean 267/tick), a ramping DoT must deal strictly less than flat mean on tick 1 (<= 240, at least 10% below 267). Server has no tick-number ramp script on 681114 (unlike spell_warl_curse_of_agony), so flat ~267 on tick 1 reproduces the server defect cleanly as an alert. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for this spell (Primalist positive controls: 520745 Earthquake 16,964 periodic ticks / 3,277 casts across 17 logs, 520412 441 ticks across 4 logs); ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json, ascension-data/extracted/advancement.tsv) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Owner ruling OD-17 A and controller ruling OQ-6 (Primalist ADR 0011): tick i of N (0-based) deals 0.30 + 1.40 * i / (N - 1) of the flat tick, 8 ticks here (Spell.dbc 681114 duration 24000 ms, amplitude 3000 ms), so tick 1 is 0.30x. Flat tick: e1 bp=343, ds=1, ppl=1.45 at level 60 = 346 raw, times 0.85 (887019) = 294.1, lround(0.30 x 294.1) = 88 (aura_ascension_seismic_tremor_ramp, AscensionPrimalistTremor.cpp), times the dummy 36 armor [0.90729, 0.91241] = [79.8, 80.3], expected 80. Band [76, 84] (+-5%) excludes the flat tick 267, 0.25x (67) and 0.35x (93). Exactly 1 periodic tick lands by the 4000 ms read (ally_arm). Paired with dot_ramp_first_four and periodic_total (total preserved). Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681114,
+      "name": "Seismic Tremor (DoT ramp: ticks 1-4 at 0.30x, 0.50x, 0.70x and 0.90x, OD-17 A)",
+      "kind": "metric_delta",
+      "variant": "dot_ramp_first_four",
+      "label_suffix": "dot_ramp_first_four",
+      "quote": "Damage is dealt slowly at first, and builds up over time.",
+      "trigger_spell": 681114,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 681114,
+              "target": "dummy",
+              "periodic": true
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "Confirms exactly ticks 1-4 of 681114 periodic damage have landed at wait_ms 13500 (tick 5 is due at 15000 ms)."
+          }
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681114,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 642,
+      "after_at_least": 623,
+      "after_at_most": 661,
+      "wait_ms": 13500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Owner ruling OD-17 A and controller ruling OQ-6 (Primalist ADR 0011): ticks 1-4 of 8 deal 0.30x, 0.50x, 0.70x and 0.90x of the flat tick 294.1 (346 raw x 0.85 887019): lround = 88 + 147 + 206 + 265 = 706, times the dummy 36 armor [0.90729, 0.91241] = [640.5, 644.2], expected 642, band [623, 661] (+-3%). It excludes the flat curve (4 x 267 = 1070), the reversed ramp (1.70x..1.10x, about 1498) and a ramp that does not build up past tick 1 (4 x 80 = 320). Exactly 4 periodic ticks land by the 13500 ms read (ally_arm). Ticks cannot crit without an ABILITY_PERIODIC_CRIT aura; the 16255 -100% caster crit fixture holds the whole 13.5 s anyway (33143 lasts 6 s). Paired with dot_ramp and periodic_total. Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 681114,
@@ -22535,10 +22639,17 @@
       "setup_wait_ms": 1500,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
-          "dummy"
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "ally_arm": {
@@ -22572,7 +22683,7 @@
       "wait_ms": 2600,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip formula ${$520468m1+0+$SP*0.325+$AP*0.278} borrows $520468m1 without a ppl term (owner ruling O-37: displayed value 100 governs, confirmed by packet 135.028 and coabuildhub '100 + 32.5% SP + 27.8% AP'). At ref stats (SP 0, AP 126): per-hammer tooltip = 100 + int(126*0.278) = 135; with 887019 (-15%) and dummy 36 armor (0.9073..0.9124) = 104.1..104.7 per hammer -> 3 hammers = [312, 315] -> [305, 322]. Note: Spell.dbc 520468 carries BaseLevel 1, MaxLevel 0, EffectRealPointsPerLevel[0] 5.0 (+295 at lvl 60 -> 395 base, ~332/hammer, ~996 total), so this check expects an O-37 ALERT. Fixture 33143 prevents crits. Reference search 2026-11-27: see proc_rate."
+      "observe_source": "Tooltip formula ${$520468m1+0+$SP*0.325+$AP*0.278} borrows $520468m1 without a ppl term (owner ruling O-37: displayed value 100 governs, confirmed by packet 135.028 and coabuildhub '100 + 32.5% SP + 27.8% AP'). At ref stats (SP 0, AP 126): per-hammer tooltip = 100 + int(126*0.278) = 135; with 887019 (-15%) and dummy 36 armor (0.9073..0.9124) = 104.1..104.7 per hammer -> 3 hammers = [312, 315] -> [305, 322]. Note: Spell.dbc 520468 carries BaseLevel 1, MaxLevel 0, EffectRealPointsPerLevel[0] 5.0 (+295 at lvl 60 -> 395 base, ~332/hammer, ~996 total), so this check expects an O-37 ALERT. Fixture 16255 at -100% crit on the caster prevents crits. Reference search 2026-11-27: see proc_rate. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 520466,
@@ -22633,10 +22744,17 @@
       "setup_wait_ms": 1500,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
-          "dummy"
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "phase_since": true,
@@ -22671,7 +22789,7 @@
       "wait_ms": 2600,
       "expire_ms": 1000,
       "void_on_cast_failure": true,
-      "observe_source": "AscensionPrimalistJudgement.cpp:70-71 applies player->ApplySpellMod(MountainHammer=681130, SPELLMOD_DAMAGE, hit.damage) on Judgement Damage 520468 (SpellFamilyFlags [0,0,0], DieSides 1 zero variance). Everythings A Nail 680405 (Effect[0] aura 108 SPELLMOD_DAMAGE +50% on Mountain Hammer mask 0x100000; Spell.dbc) is absent in control and learned by real learn between phases; forced_roll 520466 triggers 3 non-crit hammers per phase (fixture 33143 on dummy; phase_since isolates each phase's 3-hammer sum): expected_ratio 1.50 +- 0.01 (excludes 1.00 unmodified, 1.25, and 2.00 doubled). Reference search 2026-11-27: see proc_rate."
+      "observe_source": "AscensionPrimalistJudgement.cpp:70-71 applies player->ApplySpellMod(MountainHammer=681130, SPELLMOD_DAMAGE, hit.damage) on Judgement Damage 520468 (SpellFamilyFlags [0,0,0], DieSides 1 zero variance). Everythings A Nail 680405 (Effect[0] aura 108 SPELLMOD_DAMAGE +50% on Mountain Hammer mask 0x100000; Spell.dbc) is absent in control and learned by real learn between phases; forced_roll 520466 triggers 3 non-crit hammers per phase (fixture 16255 at -100% crit on the caster; phase_since isolates each phase's 3-hammer sum): expected_ratio 1.50 +- 0.01 (excludes 1.00 unmodified, 1.25, and 2.00 doubled). Reference search 2026-11-27: see proc_rate. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 520469,
@@ -22925,10 +23043,17 @@
       "setup_wait_ms": 2200,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
-          "dummy"
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "phase_since": true,
@@ -22977,7 +23102,7 @@
       "wait_ms": 500,
       "expire_ms": 11500,
       "void_on_cast_failure": true,
-      "observe_source": "520729 Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (+1% damage done per stack; Spell.dbc). Setup casts 520466 + 4x Seismic Spike 582532 (with forced_roll 520466 -> 12 hammers -> 0 stacks without 520469, 10 real stacks with 520469, confirmed by companion arm), then casts a single deterministic Mountain Hammer 681424 (DieSides 1, fixture 33143 prevents crits, phase_since isolates the single trigger hit): before ~547 (>= 540), after at 10 stacks = 1.10x (expected_ratio 1.10 +- 0.015; excludes 1.00 unmodified, 1.05 half, and 1.20 doubled). Reference search 2026-11-27: see crit_chance_melee.",
+      "observe_source": "520729 Effect[1] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (+1% damage done per stack; Spell.dbc). Setup casts 520466 + 4x Seismic Spike 582532 (with forced_roll 520466 -> 12 hammers -> 0 stacks without 520469, 10 real stacks with 520469, confirmed by companion arm), then casts a single deterministic Mountain Hammer 681424 (DieSides 1, fixture 16255 at -100% crit on the caster prevents crits, phase_since isolates the single trigger hit): before ~547 (>= 540), after at 10 stacks = 1.10x (expected_ratio 1.10 +- 0.015; excludes 1.00 unmodified, 1.05 half, and 1.20 doubled). Reference search 2026-11-27: see crit_chance_melee. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases.",
       "phase_power": [
         0,
         2400,
@@ -23727,10 +23852,17 @@
       "trigger_reset_after_setup": true,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
-          "dummy"
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "ally_arm": {
@@ -23764,7 +23896,7 @@
       "wait_ms": 4500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "806185 Mountain Fury -> 807724 -> 806186 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE (BasePoints 891, DieSides 15, SchoolMask 1 Physical, DmgClass 2 Melee; Spell.dbc) + spell_bonus_data 806186 (rev_1789895379868557400.sql:5 direct_bonus 0.65, ap_bonus 0.17) + AscensionPrimalistMountainFury.cpp:55 (+1.25*Stamina). Tooltip borrows $806186m2 without ppl (O-37 displayed base 892..906, mean 899): at ref stats (SP 0, AP 126, STA 75), per-hit tooltip mean = (899 + 21 + 93) * 0.85 (887019) * dummy 36 armor (0.9073..0.9124) = 781.2..785.6 (sd 3.35). Over 12 casts x 3 pulses = 36 non-crit hits (fixture 33143), tooltip 36-hit 6-sigma band across armor is [28000, 28410] (midpoint 28205; P(false alert) < 1e-8). Server Spell.dbc 806186 carries BaseLevel 58, MaxLevel 60, ppl 5.2 (+10 at lvl 60 -> 902..916 -> 36-hit mean ~28526..28562 +- 20.1, > +5.7 sigma above 28410), so this check deterministically ALERTS on O-37 with < 1e-8 flip risk. Paired with damage_sp, damage_ap, damage_sta. Reference search 2026-11-27: coa-history 806185/806186/807434: 0 events in 186 logs (see 300693/505157 positive controls); coabuildhub spells_master_index.json 806185 matches coefficients; installed Spell.dbc governs."
+      "observe_source": "806185 Mountain Fury -> 807724 -> 806186 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE (BasePoints 891, DieSides 15, SchoolMask 1 Physical, DmgClass 2 Melee; Spell.dbc) + spell_bonus_data 806186 (rev_1789895379868557400.sql:5 direct_bonus 0.65, ap_bonus 0.17) + AscensionPrimalistMountainFury.cpp:55 (+1.25*Stamina). Tooltip borrows $806186m2 without ppl (O-37 displayed base 892..906, mean 899): at ref stats (SP 0, AP 126, STA 75), per-hit tooltip mean = (899 + 21 + 93) * 0.85 (887019) * dummy 36 armor (0.9073..0.9124) = 781.2..785.6 (sd 3.35). Over 12 casts x 3 pulses = 36 non-crit hits (fixture 16255 at -100% crit on the caster), tooltip 36-hit 6-sigma band across armor is [28000, 28410] (midpoint 28205; P(false alert) < 1e-8). Server Spell.dbc 806186 carries BaseLevel 58, MaxLevel 60, ppl 5.2 (+10 at lvl 60 -> 902..916 -> 36-hit mean ~28526..28562 +- 20.1, > +5.7 sigma above 28410), so this check deterministically ALERTS on O-37 with < 1e-8 flip risk. Paired with damage_sp, damage_ap, damage_sta. Reference search 2026-11-27: coa-history 806185/806186/807434: 0 events in 186 logs (see 300693/505157 positive controls); coabuildhub spells_master_index.json 806185 matches coefficients; installed Spell.dbc governs. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 806185,
@@ -24121,6 +24253,50 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Radius edge for Mountain Fury 807724 (10 yd radius + 1.275 yd dummy 36 combat reach + 2.66 yd player leeway at Spell.cpp:1305 = 13.935 yd effective edge). area_dummies.placed brackets 13.935 yd strictly inside +-10%: area1 at (12.6, 0) (9.58% inside) is struck once while area2 at (15.3, 0) (9.80% beyond) takes 0 hits. Paired with cone_edge. Reference search 2026-11-27: see damage_base."
+    },
+    {
+      "spell": 806185,
+      "name": "Mountain Fury (one pulse strikes 12 of 15 enemies in the 10 yd cone: $806186i)",
+      "kind": "metric_delta",
+      "variant": "target_cap",
+      "label_suffix": "target_cap",
+      "quote": "to up to $806186i enemies",
+      "trigger_spell": 806185,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        2.0,
+        2.5,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0,
+        6.5,
+        7.0,
+        7.5,
+        8.0,
+        8.5,
+        9.0
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806186,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "after_at_least": 12,
+      "after_at_most": 12,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$806186i = 12 (Spell.dbc 806186 MaxAffectedTargets 12; the cone spell 807724 also has MaxAffectedTargets 12, TARGET_UNIT_CONE_ENEMY_54, trigger 806186). The dummy at 3 yd and 14 area dummies at 2.0 to 9.0 yd stand on the caster's facing line, all inside the 10 yd cone (radius_edge: struck up to 13.9 yd), so 15 enemies are candidates for the first pulse. area_sum adds the 806186 hit count over the 15 creatures: 0 in the uncast control and exactly 12 after one cast at the 500 ms read (the first pulse only; the next pulse is 2000 ms later, pulse_period). 15 creatures fit the harness cap of 16 (shared ADR 1337, G-39 B1). Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 806185,
@@ -25577,16 +25753,23 @@
       "disable_regeneration": true,
       "phase_auras": [
         [
-          823764,
+          16255,
           1,
           "caster",
           "caster"
         ],
         [
-          33143,
+          823764,
           1,
-          "dummy",
+          "caster",
           "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "ally_arm": {
@@ -25678,7 +25861,7 @@
       "wait_ms": 4200,
       "expire_ms": 1000,
       "void_on_cast_failure": true,
-      "observe_source": "$s3 = 10 (Spell.dbc 707560 Effect[2] aura 354 BasePoints 9 + DieSides 1 = 10%, TriggerSpell 712433 Mountain's Reverence; rev_1789946748544727900.sql:7 spell_proc Mask0 4096 = 803138; AscensionPrimalistDruidTraining.cpp:32-40 casts 712433 with floor(damage * 10 / 100)). Casts Geode Barrage 502776 (2500 ms cast + 1000 ms channel = 3 bolts of 803138, wait_ms 4200, +10000 SP fixture so integer truncation < 0.0005, 823764 no resist, 33143 no crit): 0 heal before learning 707560; after real learn, both grouped ally and ally2 receive 3 heals of 712433 each equaling 0.10 +- 0.005 of 803138 damage (strictly excluding 0, 0.09, 0.11, and 0.20). Reference search 2026-11-27: coa-history 707560 0 events (passive), 712433 131620 SPELL_HEAL events across 16 logs; bindmysoul 31-84-6-7 and coabuildhub 707560 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "$s3 = 10 (Spell.dbc 707560 Effect[2] aura 354 BasePoints 9 + DieSides 1 = 10%, TriggerSpell 712433 Mountain's Reverence; rev_1789946748544727900.sql:7 spell_proc Mask0 4096 = 803138; AscensionPrimalistDruidTraining.cpp:32-40 casts 712433 with floor(damage * 10 / 100)). Casts Geode Barrage 502776 (2500 ms cast + 1000 ms channel = 3 bolts of 803138, wait_ms 4200, +10000 SP fixture so integer truncation < 0.0005, 823764 no resist, 16255 at -100% caster crit): 0 heal before learning 707560; after real learn, both grouped ally and ally2 receive 3 heals of 712433 each equaling 0.10 +- 0.005 of 803138 damage (strictly excluding 0, 0.09, 0.11, and 0.20). Reference search 2026-11-27: coa-history 707560 0 events (passive), 712433 131620 SPELL_HEAL events across 16 logs; bindmysoul 31-84-6-7 and coabuildhub 707560 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 707560,
@@ -28469,6 +28652,53 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Conditional '$?s92148[You and your pet r][R]ush forward' on Primal Rush 502724 with Spirit Beast Master 92148 learned (tamed_pet default spec 59 Wildwalker teaches 92148 and tames beast entry 1188). Uses pet_stance 2 (aggressive, engaging dummy at 1.5 yd in combat) because an out-of-combat passive pet in FollowMovementGenerator::GetVelocity (TargetedMovementGenerator.cpp:461-485) artificially matches caster MoveCharge velocity without any spell script. Before cast, pet fights dummy beside caster (pet_distance <= 5 yd, expected 2.0 +- 3.0); after casting 502724 (precondition ally_arm confirms caster completes the full 20.0 yd rush forward from 1.5 yd before dummy to 18.5 yd past dummy within wait_ms 1000, tol 0.5), if pet rushed with caster pet_distance would stay <= 5 yd, whereas with no pet-rush handler pet remains on dummy ~18-20 yd behind (honest alert). Reference search 2026-11-27: SpellEffects.cpp:6056-6079 EffectChargeDest moves m_caster only and src/server/ has no pet-rush script on 500696/502724 (unlike Rylak's Bite AscensionPrimalistRylaksBite.cpp:27-30); coa-history 806547 Primal Rush has 167 player SPELL_DAMAGE events (PowerType 3); see rush_displacement."
+    },
+    {
+      "spell": 502724,
+      "name": "Primal Rush (pet stays without Spirit Beast Master 92148: only the caster rushes)",
+      "kind": "metric_delta",
+      "variant": "pet_rush_without_spirit_beast_master",
+      "label_suffix": "pet_rush_without_spirit_beast_master",
+      "quote": "$?s92148[You and your pet r][R]ush forward $a2 yd through enemies in a line,",
+      "trigger_spell": 502724,
+      "target": "dummy",
+      "dummy_distance": 1.5,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "tamed_pet": {
+        "pet_stance": 2,
+        "unlearn_after_tame": [
+          92148
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 1.5,
+            "expected": 18.5,
+            "tolerance": 0.5,
+            "precondition": true,
+            "source": "Confirms caster starts 1.5 yd from dummy at spawn and completes the full 20.0 yd Primal Rush charge forward along +x to 18.5 yd past dummy within wait_ms 1000."
+          }
+        ]
+      },
+      "metric": "pet_distance",
+      "fields": {},
+      "before_expected": 2.0,
+      "expected": 17.5,
+      "tolerance": 4.0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Negative branch of '$?s92148[You and your pet r][R]ush forward' (ADR 0013): the same setup as pet_rush, with Spirit Beast Master 92148 unlearned after the tame (unlearn_after_tame). spell_ascension_primal_rush_pet moves the pet only when the Primalist knows 92148. Before the cast the aggressive pet fights the dummy beside the caster (2.0 +- 3.0); the precondition arm confirms the caster rushes 20 yd to 18.5 yd past the dummy; the pet keeps attacking the dummy, so pet_distance reads about 18.5 yd minus the pet's offset at the dummy: expected 17.5 +- 4.0 ([13.5, 21.5]), excluding the pet_rush window [-1, 5]."
     },
     {
       "spell": 502724,
@@ -32134,6 +32364,41 @@
       "wait_ms": 500,
       "expire_ms": 1500,
       "observe_source": "Healing arm (lower bound) for Earth's Guidance 706138: at setup_wait_ms 6920 (> 6900 ms = 8000 - 1100, excluding +10% of 1000 ms cut and double-proc 6000 ms), retry is still refused with NOT_READY 67 in both phases while ally heal count increments 1 -> 2, bracketing the healing CDR strictly inside [920, 1080] ms. Reference search 2026-11-27: see cdr_damage_spike."
+    },
+    {
+      "spell": 706138,
+      "name": "Earth's Guidance (20% chance per Seismic Crash tick to cut the Seismic cooldowns, read as SMSG_MODIFY_COOLDOWN for 503264)",
+      "kind": "flat_chance_rate",
+      "variant": "cdr_rate",
+      "label_suffix": "cdr_rate",
+      "quote": "Damage and healing done by Seismic spells now has a $h% chance",
+      "chance_pct": 20,
+      "talents": [
+        706138
+      ],
+      "trigger_spell": 503264,
+      "trigger_target": "dummy",
+      "cast_power": 2000,
+      "cast_wait_ms": 1600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 503264,
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cooldown_modify_count",
+        "spell": 503264
+      },
+      "cycles": 50,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 5,
+      "parts": 8,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Seismic Crash 503264 is single-target periodic damage (Effect[0] aura 3, TARGET_UNIT_TARGET_ENEMY) cast at each stream's own dummy; Earth's Guidance 706138 casts nothing (AscensionPrimalistEarthsGuidance.cpp PreventDefaultAction) and changes only the owner's own cooldowns."
+      },
+      "source": "$h = 20% (Spell.dbc 706138 ProcChance 20; rev_1789946742301254700.sql spell_proc 706138 family 37 mask (80, 4194560, 263168), ProcFlags 349456 with DONE_PERIODIC, SpellTypeMask 3, Chance 20). The proc is prevented and, for every family-37 Seismic spell on cooldown, calls Player::ModifySpellCooldown (SMSG_MODIFY_COOLDOWN) or RemoveSpellCooldown when the 1000 ms cut covers the rest (AscensionPrimalistEarthsGuidance.cpp). A cycle resets and casts Seismic Crash 503264 (RecoveryTime 8000; Duration 1000 ms, amplitude 250 ms, about 5 ticks): every tick is a trial, and 503264 itself stays on its own cooldown above 1000 ms for the whole cycle (8000 ms minus at most 1600 ms and 5 cuts = 1400 ms or more), so each proc sends exactly one SMSG_MODIFY_COOLDOWN for 503264 (spell_cooldown_modify_count, shared ADR 1338, G-39 B2). Only Seismic Crash deals damage in a stream: one dummy per stream, 100/7 yd apart. 8 parts x 8 streams x 50 cycles x 5 ticks = 16000 trials (>= 15851, the flip-proof minimum for 20% at 8 parts, stack_chance_rate.arm_trials_needed); the control has 4 unlearned cycles per stream (no 706138, no packet). Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 707514,
@@ -37118,7 +37383,7 @@
     },
     {
       "spell": 800094,
-      "name": "Bearskin (root 29991 duration -30% \u2014 literal tooltip vs DBC MECHANIC_FEAR defect, DR-clean)",
+      "name": "Bearskin (reduces 10000 ms root 29991 duration by 30% -> gone by 7200 ms, DR-clean)",
       "kind": "metric_delta",
       "variant": "root_duration_gone",
       "label_suffix": "root_duration_gone",
@@ -37172,11 +37437,11 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Literal tooltip of Bearskin 800094 claims '-30% duration of root, stun, and incapacitate effects'. Server Spell.dbc 800094 Effect[1] has MiscValue 5 (MECHANIC_FEAR) and Effect[2] has MiscValue 12 (MECHANIC_STUN), with NO MECHANIC_ROOT (7) effect and no C++ script adding one. With passive striker (reaction 0) and expire_ms 22000 (19.2 s post-root > 15 s DR reset), both phases receive 0-DR 10000 ms Root 29991 (Mechanic 7) and read at 7200 ms post-root: expecting literal tooltip 0 honestly reproduces this DBC defect as an alert (measures 1 -> 1). Reference search 2026-11-27: see damage_taken_physical."
+      "observe_source": "Bearskin 800094 $s2 = 30% on roots: Spell.dbc Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD BasePoints -31 + DieSides 1, MiscValue 5 remapped to MECHANIC_ROOT 7 by primalist_ursoc_metadata (owner decision OD-14 A, Primalist ADR 0018). A passive striker (reaction 0) roots the caster with Chains of Ice 29991 (Mechanic 7, DurationIndex 1 = 10000 ms) in both phases (0 DR: expire_ms 22000, 19.2 s after the root > 15 s DR reset); read at 7200 ms after the root, the uncast control still holds it (1) and the treatment after the real cast of 800094 has it expired (0, 7000 ms). Paired with root_duration_held (held at 6800 ms). Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 800094,
-      "name": "Bearskin (incapacitate 2094 duration -30% \u2014 literal tooltip vs DBC defect, DR-clean)",
+      "name": "Bearskin (reduces 10000 ms Blind 2094 duration by 30% -> gone by 7200 ms, DR-clean)",
       "kind": "metric_delta",
       "variant": "incapacitate_duration_gone",
       "label_suffix": "incapacitate_duration_gone",
@@ -37240,7 +37505,264 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Literal tooltip of Bearskin 800094 claims '-30% duration of root, stun, and incapacitate effects'. Server Spell.dbc 800094 has only MiscValue 5 (MECHANIC_FEAR) and MiscValue 12 (MECHANIC_STUN), with NO incapacitate/disorient/knockout mechanic effect and no C++ script adding one. With passive striker (reaction 0 so striker never auto-attacks and breaks Blind on damage) and expire_ms 22000 (19.2 s post-blind > 15 s DR reset), both phases receive 0-DR 10000 ms Blind 2094 (Mechanic 2 MECHANIC_DISORIENTED, aura 5 MOD_CONFUSE) and read at 7200 ms post-blind: expecting literal tooltip 0 honestly reproduces this DBC defect as an alert (measures 1 -> 1). Reference search 2026-11-27: see damage_taken_physical."
+      "observe_source": "Bearskin 800094 $s2 = 30% on incapacitate effects: primalist_bearskin_incapacitate_duration (Primalist ADR 0018) adds Bearskin's -30 to the five incapacitate mechanics of owner answer OQ-1 (MECHANIC_KNOCKOUT 14, SAPPED 30, POLYMORPH 17, SLEEP 10, DISORIENTED 2). A passive striker (reaction 0, so it never breaks the Blind, with the 803393 hit aura; caster dodge/parry 0) blinds the caster with Blind 2094 (Mechanic 2, DurationIndex 1 = 10000 ms) in both phases (0 DR: expire_ms 22000); read at 7200 ms after the Blind, the uncast control still holds it (1) and the treatment after the real cast of 800094 has it expired (0, 7000 ms). Paired with incapacitate_duration_held, polymorph_duration_gone and polymorph_duration_held. Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (reduces 10000 ms root 29991 duration by 30% -> held at 6800 ms, gone by 7200 ms, DR-clean)",
+      "kind": "metric_delta",
+      "variant": "root_duration_held",
+      "label_suffix": "root_duration_held",
+      "quote": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
+      "trigger_spell": 800094,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          29991,
+          0,
+          "caster",
+          "striker"
+        ],
+        [
+          800094,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 29991,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 29991
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 6600,
+      "expiry_wait_ms": 400,
+      "expire_ms": 27000,
+      "game_time": {
+        "after": [
+          6920,
+          7150
+        ],
+        "expired": [
+          7300,
+          7480
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper/lower duration bracket for Bearskin 800094 -30% root duration (10000 -> 7000 ms, excluding +-10% of the 3000 ms cut at 6700 ms and 7300 ms). $s2 = 30% (Spell.dbc 800094 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD BasePoints -31 + DieSides 1; MiscValue 5 remapped to MECHANIC_ROOT 7 by primalist_ursoc_metadata, OD-14 A, ADR 0018). Chains of Ice 29991 (Mechanic 7, DurationIndex 1 = 10000 ms) from a passive striker (reaction 0); same timeline as stun_duration_held: reads 1 at game_time [6920, 7150] ms (6720..6950 ms post-root > 6700) and 0 at [7300, 7480] ms (7100..7280 ms post-root < 7300), so an over-shortening (x0.49 = 4900 ms) fails the held read. Uncast control holds the root (1). expire_ms 27000 = 10 s root + 17 s (> 15 s DR reset, Unit.cpp). Paired with root_duration_gone."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (reduces 10000 ms Blind 2094 duration by 30% -> held at 6800 ms, gone by 7200 ms, DR-clean)",
+      "kind": "metric_delta",
+      "variant": "incapacitate_duration_held",
+      "label_suffix": "incapacitate_duration_held",
+      "quote": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
+      "trigger_spell": 800094,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          2094,
+          0,
+          "caster",
+          "striker"
+        ],
+        [
+          800094,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 2094,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 2094
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 6600,
+      "expiry_wait_ms": 400,
+      "expire_ms": 27000,
+      "game_time": {
+        "after": [
+          6920,
+          7150
+        ],
+        "expired": [
+          7300,
+          7480
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper/lower duration bracket for Bearskin 800094 -30% incapacitate duration on Blind 2094 (Mechanic 2 MECHANIC_DISORIENTED, in the OQ-1 set; DurationIndex 1 = 10000 ms -> 7000 ms, excluding +-10% of the 3000 ms cut at 6700 ms and 7300 ms). primalist_bearskin_incapacitate_duration (ADR 0018) adds Bearskin's $s2 (-30) to the five incapacitate mechanics. Striker setup as incapacitate_duration_gone (passive reaction 0, 803393 hit aura on the striker, caster dodge/parry 0); timeline as stun_duration_held: reads 1 at game_time [6920, 7150] ms (6720..6950 ms post-blind > 6700) and 0 at [7300, 7480] ms (< 7300 ms post-blind), so an over-shortening (x0.49) fails the held read. expire_ms 27000 = 10 s + 17 s DR reset. Paired with incapacitate_duration_gone.",
+      "caster_avoidance": {
+        "dodge": 0,
+        "parry": 0
+      }
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (reduces 20000 ms Polymorph 118 duration by 30% -> gone by 14400 ms, DR-clean)",
+      "kind": "metric_delta",
+      "variant": "polymorph_duration_gone",
+      "label_suffix": "polymorph_duration_gone",
+      "quote": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
+      "setup_only_after": true,
+      "setup_casts": [
+        800094
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 200,
+      "trigger_spell": 60235,
+      "gate_spell": 800094,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          118,
+          0,
+          "caster",
+          "striker"
+        ],
+        [
+          800094,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 118,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 118
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 14200,
+      "expire_ms": 25000,
+      "game_time": {
+        "after": [
+          14450,
+          14680
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "$s2 = 30% on MECHANIC_POLYMORPH 17, one of the owner's five incapacitate mechanics (OQ-1, ADR 0018). Polymorph 118 (Spell.dbc Mechanic 17, Effect[0] aura 5 MOD_CONFUSE, Effect[1] aura 56 TRANSFORM, DurationIndex 18 = 20000 ms) from a passive striker (reaction 0, never damages the sheep) with the 803393 hit aura; a creature caster gets no 10 s PvP limit (Unit::ApplyDiminishingToDuration needs a player source). Both phases receive a 0-DR Polymorph at t = 200 ms and read at game_time [14450, 14680] ms (14250..14480 ms post-polymorph): above the 14000 ms Bearskin duration and below 14600 ms (-10% of the 6000 ms cut). Control without Bearskin holds it (1); treatment after the real cast of 800094 has it expired (0). expire_ms 25000 leaves 19.4 s after the control's removal (> 15 s DR reset). Paired with polymorph_duration_held."
+    },
+    {
+      "spell": 800094,
+      "name": "Bearskin (reduces 20000 ms Polymorph 118 duration by 30% -> held at 13600 ms, gone by 14400 ms, DR-clean)",
+      "kind": "metric_delta",
+      "variant": "polymorph_duration_held",
+      "label_suffix": "polymorph_duration_held",
+      "quote": "and reduces the duration of root, stun, and incapacitate effects on you by $s2% for $d.",
+      "trigger_spell": 800094,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          118,
+          0,
+          "caster",
+          "striker"
+        ],
+        [
+          800094,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 118,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 200,
+        "after_trigger_ms": 200,
+        "reaction": 0
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 118
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 13300,
+      "expiry_wait_ms": 700,
+      "expire_ms": 37000,
+      "game_time": {
+        "after": [
+          13620,
+          13850
+        ],
+        "expired": [
+          14300,
+          14480
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Upper/lower duration bracket for Bearskin 800094 -30% on Polymorph 118 (Mechanic 17; 20000 -> 14000 ms, excluding +-10% of the 6000 ms cut at 13400 ms and 14600 ms). Striker as polymorph_duration_gone. After the real cast of 800094 and a 0-DR Polymorph at t = 200 ms, it reads 1 at game_time [13620, 13850] ms (13420..13650 ms post-polymorph > 13400) and 0 at [14300, 14480] ms (14100..14280 ms < 14600), so the cut is 30%, not 0% or 51%. Uncast control holds the Polymorph (1); expire_ms 37000 = 20 s + 17 s (> 15 s DR reset)."
     },
     {
       "spell": 802782,
@@ -41387,6 +41909,33 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "800145 AuraInterruptFlags = 2 (AURA_INTERRUPT_FLAG_TAKE_DAMAGE; Spell.dbc). Both phases cast Stone Grip 800145 at dummy (setup_wait_ms 2000 = 1500 ms cast + 500 ms settle, ~39.5 s left on 40 s duration). Control (uncast): aura 800145 reads 1 (spell_damage_count 0). Treatment: Seismic Spike 582532 hits dummy once (spell_damage_count 1) and breaks Stone Grip 800145 (aura 0 at wait_ms 500). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 805919 Gaze of Theradras 257 casts, 800145 Stone Grip 261 casts): 800145 has 61 SPELL_AURA_BROKEN and 40 SPELL_AURA_BROKEN_SPELL in 3 logs; bindmysoul and coabuildhub match verbatim."
+    },
+    {
+      "spell": 800146,
+      "name": "Nature's Call (up to 3 enemies attacking the ally attack the Primalist for 3 s)",
+      "kind": "aggro_redirect",
+      "variant": "ally_attackers",
+      "label_suffix": "ally_attackers",
+      "quote": "leading up to 3 enemies attacking the ally target to attack the Primalist instead for $680430d.",
+      "target": "ally",
+      "rooted": true,
+      "max_redirected": 3,
+      "taunt_aura": 680430,
+      "targets": [
+        {
+          "distance": 3.0
+        },
+        {
+          "distance": 6.0
+        },
+        {
+          "distance": 9.0
+        },
+        {
+          "distance": 12.0
+        }
+      ],
+      "observe_source": "Nature's Call 800146 (Spell.dbc: Effect[0] SPELL_EFFECT_DUMMY on the ally target; taunt aura 680430 DurationIndex 27 = 3000 ms = $680430d) through spell_ascension_natures_call (Primalist ADR 0014, controller ruling OQ-4): the targeted ally's current attackers that are hostile and alive, nearest to the ally first, at most 3. Four rooted REACT_DEFENSIVE dummies at 3, 6, 9 and 12 yd each attack the grouped ally first (before reading victim = ally); after the cast at the ally exactly 3 switch to the caster and 1 stays on the ally (cap), and the 680430 aura on the redirected dummies is read at 3000 ms minus and plus the margin against game_time stamps (duration). One expectation, 800146 aggro_redirect ally_attackers cap, judges both claims of the clause. Proved in fix wave P3 (dev entry, fix-wave/P3/dev-entry-800146.json) and again in P5. Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 805919,
@@ -46711,6 +47260,134 @@
     },
     {
       "spell": 681480,
+      "name": "Volcanic Blast (Physical crit deals +40% as Fire damage 681353)",
+      "kind": "metric_delta",
+      "variant": "physical_crit_ratio",
+      "label_suffix": "physical_crit_ratio",
+      "quote": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
+      "gate_spell": 681480,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681353,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 530,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 681536,
+          "target": "dummy"
+        },
+        "ratio": 0.4,
+        "tolerance": 0.01,
+        "least": 500,
+        "source": "Spell.dbc 681480 e0 aura 354 bp=39+ds=1 = 40% ($s1); AscensionPrimalistSecondary.cpp aura_ascension_volcanic_blast casts 681353 with bp0 = damage * 40 / 100 (AscensionInheritsResolvedAmount)."
+      },
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Volcanic Blast rank 2 681480 (Spell.dbc e0 aura 354 bp=39+ds=1 = 40% = $s1; spell_proc Chance 100 since owner ruling OD-15 A, Primalist ADR 0010, rev_20261129_20_primalist_earth_procs_and_coefficients.sql). Forced-crit Stoneshard 681536 (Physical) -> same_arm_ratio 681353 / 681536 = 0.40 +- 0.01 (excludes rank 1's 0.20, 0x and 2x). Rank 1 680451 physical_crit_ratio is the same design at 0.20. Fix-wave gate of the pr-re2c-e3-e4 review (I2): authored once the chance is 100%. Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681480,
+      "name": "Volcanic Blast (Nature crit deals +40% as Fire damage 681353)",
+      "kind": "metric_delta",
+      "variant": "nature_crit_ratio",
+      "label_suffix": "nature_crit_ratio",
+      "quote": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
+      "learn": [
+        560156
+      ],
+      "gate_spell": 681480,
+      "trigger_spell": 520745,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681353,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 752,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 520745,
+          "target": "dummy"
+        },
+        "ratio": 0.4,
+        "tolerance": 0.01,
+        "least": 500,
+        "source": "Spell.dbc 681480 e0 aura 354 bp=39+ds=1 = 40% ($s1); AscensionPrimalistSecondary.cpp aura_ascension_volcanic_blast casts 681353 with bp0 = damage * 40 / 100 (AscensionInheritsResolvedAmount)."
+      },
+      "wait_ms": 11800,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Nature school half of Volcanic Blast rank 2 681480: Earthquake 520745 (Nature school, periodic crits enabled by the 560156 precondition, forced crit) triggers 681353 at same_arm_ratio 0.40 +- 0.01 of the Nature crit damage (rev_1789379311228000700.sql:122 SchoolMask 9 = Physical|Nature, HitMask 2 CRIT; Chance 100 since OD-15 A, Primalist ADR 0010). Paired with rank 1 680451 nature_crit_ratio. Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681480,
+      "name": "Volcanic Blast (splashes Fire damage 681353 to nearby enemy)",
+      "kind": "metric_delta",
+      "variant": "nearby_splash",
+      "label_suffix": "nearby_splash",
+      "quote": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
+      "gate_spell": 681480,
+      "trigger_spell": 681536,
+      "target": "dummy",
+      "force_crit": "spell",
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "area_dummies": [
+        4.5
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 681353,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 681353 EffectRadiusIndex 8 (5 yd around the victim): a forced-crit Stoneshard 681536 on the dummy (3.0 yd) splashes 681353 onto area1 (4.5 yd, 1.5 yd from the dummy): 0 hits before 681480 is learned, 1 after (Chance 100 since OD-15 A, Primalist ADR 0010). Paired with rank 1 680451 nearby_splash. Reference search 2026-11-29: coa-history (186 indexed logs) and ~/CoaServer/reference/snapshots/ hold no event that sets this value (see the paired entries); installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+    },
+    {
+      "spell": 681480,
       "name": "Volcanic Blast (control: non-crit Physical hit does not trigger 681353)",
       "kind": "metric_delta",
       "variant": "non_crit_control",
@@ -46723,16 +47400,23 @@
       "disable_regeneration": true,
       "phase_auras": [
         [
-          33143,
+          16255,
           1,
-          "dummy",
-          "dummy"
+          "caster",
+          "caster"
         ],
         [
           823764,
           1,
           "caster",
           "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "ally_arm": {
@@ -46765,7 +47449,7 @@
       "wait_ms": 2800,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Non-crit negative control for 681480 Volcanic Blast Rank 2 (rev_1789379311228000700.sql:122 HitMask=2 CRIT, matching Rank 1 680451 non_crit_control): with Blessed Resilience 33143 preventing crits on dummy and 823764 on caster, Stoneshard 681536 (Rank 9, Physical school) lands in both arms (spell_damage_count 1 before -> 2 after) while 681353 stays 0 (100% deterministic even with Spell.dbc ProcChance=90). Fix-wave gate: if ProcChance=90 is patched to 100 (pending owner ruling per G-37 criterion 3), physical_crit_ratio (0.40), nature_crit_ratio (0.40), and nearby_splash MUST be added to primalist.json and primalist_clauses.json before closing clause 314. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 681480/680451/681353 (Primalist positive controls: 520745 Earthquake 16,964 ticks / 3,277 casts across 17 logs); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 6155, mind_of_ascension_talent.csv) list 680451/681480 as Volcanic Blast ranks 1-2; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "observe_source": "Non-crit negative control for 681480 Volcanic Blast Rank 2 (rev_1789379311228000700.sql:122 HitMask=2 CRIT, matching Rank 1 680451 non_crit_control): with Thundering Strikes 16255 at -100% crit and 823764 on the caster, Stoneshard 681536 (Rank 9, Physical school) lands in both arms (spell_damage_count 1 before -> 2 after) while 681353 stays 0 (100% deterministic even with Spell.dbc ProcChance=90). OD-15 A (Primalist ADR 0010) set the chance to 100%; physical_crit_ratio, nature_crit_ratio and nearby_splash now prove the 40%, the Nature half and the splash. Reference search 2026-11-27: coa-history (186 indexed logs) has 0 events for 681480/680451/681353 (Primalist positive controls: 520745 Earthquake 16,964 ticks / 3,277 casts across 17 logs); ~/CoaServer/reference/snapshots/ (advancement.tsv ID 6155, mind_of_ascension_talent.csv) list 680451/681480 as Volcanic Blast ranks 1-2; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern. Anti-crit fixture (fix wave P5, P2 blind review concern A): Blessed Resilience 33143 lasts 6000 ms (DurationIndex 32) and set_aura does not refresh an aura already present, so its window ended before this entry's measured hit; Thundering Strikes 16255 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, DurationIndex 0, held 60 s by set_aura) set to -100 on the caster covers every measured hit of both phases."
     },
     {
       "spell": 504226,
@@ -53830,7 +54514,9 @@
   "player_tooltip_readings": [],
   "hit_notes": [],
   "conditional_spells": [],
-  "weapon_percent_before_flat": [],
+  "weapon_percent_before_flat": [
+    706494
+  ],
   "self_stack_bonus": [],
   "dual_target_effects": [],
   "target_aura_gates": [],

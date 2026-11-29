@@ -893,7 +893,8 @@
       {
         "claim": "$?s92148[You and your pet r][R]ush forward",
         "labels": [
-          "502724 behaviour_metric_delta pet_rush"
+          "502724 behaviour_metric_delta pet_rush",
+          "502724 behaviour_metric_delta pet_rush_without_spirit_beast_master"
         ]
       }
     ]
@@ -3803,7 +3804,8 @@
     "spell": 681114,
     "clause": "Damage is dealt slowly at first, and builds up over time.",
     "labels": [
-      "681114 behaviour_metric_delta dot_ramp"
+      "681114 behaviour_metric_delta dot_ramp",
+      "681114 behaviour_metric_delta dot_ramp_first_four"
     ],
     "kind": "claim"
   },
@@ -4324,7 +4326,10 @@
     "clause": "Your Physical or Nature damaging critical strikes now deal an additional $s1% of the damage dealt as Fire damage to the target and enemies nearby.",
     "labels": [
       "681480 trigger_count",
-      "681480 behaviour_metric_delta non_crit_control"
+      "681480 behaviour_metric_delta non_crit_control",
+      "681480 behaviour_metric_delta physical_crit_ratio",
+      "681480 behaviour_metric_delta nature_crit_ratio",
+      "681480 behaviour_metric_delta nearby_splash"
     ],
     "kind": "claim"
   },
@@ -4436,7 +4441,7 @@
       {
         "claim": "Damage and healing done by Seismic spells now has a $h% chance",
         "labels": [
-          "706138 effect_value #0"
+          "706138 behaviour_metric_delta cdr_rate"
         ]
       },
       {
@@ -5397,7 +5402,8 @@
       {
         "claim": "reduces the duration of root effects on you by $s2%",
         "labels": [
-          "800094 behaviour_metric_delta root_duration_gone"
+          "800094 behaviour_metric_delta root_duration_gone",
+          "800094 behaviour_metric_delta root_duration_held"
         ]
       },
       {
@@ -5416,7 +5422,10 @@
       {
         "claim": "reduces the duration of incapacitate effects on you by $s2%",
         "labels": [
-          "800094 behaviour_metric_delta incapacitate_duration_gone"
+          "800094 behaviour_metric_delta incapacitate_duration_gone",
+          "800094 behaviour_metric_delta incapacitate_duration_held",
+          "800094 behaviour_metric_delta polymorph_duration_gone",
+          "800094 behaviour_metric_delta polymorph_duration_held"
         ]
       }
     ]
@@ -5580,7 +5589,8 @@
     "spell": 800145,
     "clause": "players).",
     "labels": [],
-    "kind": "claim"
+    "kind": "no_claim",
+    "reason": "Split artifact of the sentence cut on \"vs.\": the fragment \"players).\" ends the parenthesis \"(8 sec vs. players)\" of the previous row, whose claim \"(8 sec vs. players)\" (800145 pvp_lasts) proves the PvP duration; the fragment carries no mechanic of its own (fix wave plan, ledger-only item; review pr-re1c)."
   },
   {
     "spell": 800145,
@@ -5597,11 +5607,15 @@
     "claims": [
       {
         "claim": "for $680430d",
-        "labels": []
+        "labels": [
+          "800146 aggro_redirect ally_attackers cap"
+        ]
       },
       {
         "claim": "leading up to 3 enemies attacking the ally target to attack the Primalist instead",
-        "labels": []
+        "labels": [
+          "800146 aggro_redirect ally_attackers cap"
+        ]
       }
     ]
   },
@@ -7086,7 +7100,8 @@
           "806143 behaviour_metric_delta no_attack"
         ]
       }
-    ]
+    ],
+    "reason": "'but making you unable to move' (review pr-re1c, fix wave P5): status 4, not observable on the server (ruling in the class-end decisions.json; Felsworn 806109 'move', mentor D-78, and Bloodmage 562723 / 680828 are the precedents). 806143 Effect[0] is SPELL_AURA_MOD_STUN (12): AuraEffect::HandleAuraModStun -> Unit::SetControlled (UNIT_STATE_STUNNED) -> Unit::SetStunned -> Unit::SetRooted(true, true) -> Unit::SendMoveRoot, which for a client-controlled player only sends SMSG_FORCE_MOVE_ROOT and leaves MOVEMENTFLAG_ROOT to the client's acknowledgement; Unit::IsRooted reads that flag for the movement handler's refusal, and the harness session never acknowledges, so move_under_aura expect: blocked (ADR 1264) moves by construction and a rooted or stunned state read is the route ADR 1264 rejects. A client-side check would need a real client that acknowledges the root and tries to move under the aura. The cast and attack parts of 'or act.' are measured (no_cast, no_attack)."
   },
   {
     "spell": 806143,
@@ -7135,7 +7150,7 @@
       {
         "claim": "to up to $806186i enemies",
         "labels": [
-          "806185 effect_value #1"
+          "806185 behaviour_metric_delta target_cap"
         ]
       },
       {
