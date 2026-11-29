@@ -190,6 +190,9 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[0].BasePoints = -1;
         info->Effects[0].RealPointsPerLevel = 0;
     }
+    // Players are immune to taunt; without partial immunity Betray's Inner Demon blast (804349) still lands on them
+    if (id == 804220)
+        info->AttributesEx4 &= ~SPELL_ATTR4_NO_PARTIAL_IMMUNITY;
     if (id == 804336)
         info->AttributesEx3 |= SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON;
     if (id == 800598)
