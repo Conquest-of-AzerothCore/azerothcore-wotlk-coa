@@ -824,9 +824,16 @@
     "clause": "Increases your critical strike chance and critical damage by $s1% for $d,",
     "labels": [
       "520621 effect_value 520622e0 #0",
-      "520621 spell_duration 520622 #1"
+      "520621 spell_duration 520622 #1",
+      "520621 behaviour_metric_delta crit_one",
+      "520621 behaviour_metric_delta crit_ten"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s7b/prove-02",
+    "claim_index": 58,
+    "note": "crit_one/crit_ten read the refreshed melee crit chance 4.32 -> 5.32 and 4.32 -> 14.32 with 1 and 10 stacks of 520622 set on the caster (both runs): 1% per stack. The critical damage half (aura 163) has no state read; its value stays the effect_value data label."
   },
   {
     "spell": 520621,
@@ -1411,9 +1418,16 @@
     "spell": 534605,
     "clause": "The current party or raid member targeted will receive the threat caused by your next damaging attack and all actions taken for $535214d afterwards.",
     "labels": [
-      "534605 spell_duration 535214 #0"
+      "534605 spell_duration 535214 #0",
+      "534605 behaviour_metric_delta redirect_window",
+      "534605 behaviour_metric_delta redirect_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s7b/prove-01",
+    "claim_index": 98,
+    "note": "redirect_window: dummy threat on the ally 0 -> 747/752 after two Wild Strikes inside the 4 s window, on the caster 0 -> 0 (all redirected); redirect_ends: caster threat 0 -> 369/375 after a strike 4600 ms after the first one."
   },
   {
     "spell": 557325,
@@ -1880,9 +1894,20 @@
     "spell": 561315,
     "clause": "Stab an enemy with a rusty shiv, accumulating 20% of all damage you deal to them over the next $d and dealing damage at the end of the duration for the total amount.",
     "labels": [
-      "561315 aura_duration_ms #0"
+      "561315 behaviour_metric_delta shiv_share",
+      "561315 behaviour_metric_delta shiv_held",
+      "561315 behaviour_metric_delta shiv_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s7b/prove-01",
+    "claim_index": 132,
+    "note": "shiv_share: payout 681459 hits once by 10500 ms (game time window [10100, 11300]), 71/355 = 0.2 and 129/646 = 0.19969 of the Wild Strike damage (Battered Armor 1003260 fixture removes the dummy armor); shiv_held: no payout at 8900 ms with the aura on; shiv_duration: 9500/9494 ms left 500 ms after the cast. The value label aura_duration_ms #0 is dropped (cast fails ONLY_SHAPESHIFT 94 in the value scenario, no form); shiv_duration measures $d (link).",
+    "reason": "value scenario cast fails SPELL_FAILED_ONLY_SHAPESHIFT (94): it sets no form 30; 561315 behaviour_metric_delta shiv_duration measures $d = 10000 ms (9500/9494 ms left 500 ms after the cast, s7b prove-01)",
+    "dropped_labels": [
+      "561315 aura_duration_ms #0"
+    ]
   },
   {
     "spell": 561320,
@@ -2281,9 +2306,19 @@
     "spell": 573060,
     "clause": "@ext:Redirects all active summons to attack your target.:ext@",
     "labels": [
+      "573060 behaviour_metric_delta summon_redirect",
+      "573060 behaviour_metric_delta summon_redirect_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n160/prove-01",
+    "claim_index": 160,
+    "note": "ok/ok in both runs of fix/n160/prove-01 (counted pair, behaviour 573060 with falcon_lasts ok, one build, server commit 70a4dc72c0f7, Spell.dbc 4e4ed9ba). summon_redirect: the Falcon's Call War Falcon 50264 sat 12.95/12.82 yd from the dummy on area1, then 2.77/2.76 yd from the dummy 3000 ms after Falconstrike 806443 (band 0 to 5), where it read 12.96/14.25 yd before the fix (s7b prove-03). summon_redirect_control (Quick Shot 572732): 12.96/12.79 yd, band 7 to 19. Fix: AfterCast hook RedirectSummons of spell_ascension_ranger_falconstrike, Ranger ADR 0036, mentor decision 25 (M-r34). Regression scenario ranger-falconstrike-redirects-summons passed (verify run 20261129-095303).",
+    "dropped_labels": [
       "573060 effect_value #4"
     ],
-    "kind": "claim"
+    "reason": "generic client extension note placeholder, never a number and never judged (docs/tooltip-reading.md:102-104); the clause has no $ token; the claim's measuring labels are summon_redirect and summon_redirect_control, which measure the whole sentence; drop approved by mentor decision 25 (M-r34), effective with the filing of this row"
   },
   {
     "spell": 573069,
@@ -5796,9 +5831,18 @@
     "spell": 807668,
     "clause": "Increases the damage and duration of Toxic Dart and Ravage by $s1%.",
     "labels": [
-      "807668 effect_value e0 #0"
+      "807668 effect_value e0 #0",
+      "807668 behaviour_metric_delta toxic_dart_duration",
+      "807668 behaviour_metric_delta ravage_duration",
+      "807668 behaviour_hit_ratio toxic_dart_damage",
+      "807668 behaviour_hit_ratio ravage_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a414/prove-02",
+    "claim_index": 414,
+    "note": "toxic_dart_duration (aura_duration_ms ratio 1.2529, expected 1.25 +-0.02: 23706 -> 29701 ms), ravage_duration (11488 -> 14494 ms, +-100), toxic_dart_damage (+26.09% against +25%, band 23 to 27) and ravage_damage (+25.26%) ok/ok in a414/prove-02 (exit 0, 2 runs). 807668 e0 SPELLMOD_DOT +25 on masks w0 32768 / w1 4096, e1 SPELLMOD_DURATION +25. Elude 801345 set as fixture for Toxic Dart (Q-rg-1). Entries flow/a414/entries.json."
   },
   {
     "spell": 807820,

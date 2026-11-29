@@ -39,4 +39,5 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0031](0031-freedom-frees-ten-in-all.md) | Freedom frees ten in all: the caster and its nine nearest allies | accepted |
 | [0034](0034-corrosive-shot-doubled-against-poisoned-targets.md) | Corrosive Shot deals double damage to Poisoned targets | accepted |
 | [0035](0035-whipvine-arrow-roots-players-for-eight-seconds.md) | Whipvine Arrow roots players for 8 seconds | accepted |
+| [0036](0036-falconstrike-redirects-active-summons.md) | Falconstrike redirects the active summons to its target | accepted |
 | [0037](0037-marked-for-death-needs-a-dagger.md) | Marked for Death needs a dagger in either hand | accepted |
