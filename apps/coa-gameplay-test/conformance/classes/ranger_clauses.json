@@ -321,10 +321,18 @@
     "spell": 575836,
     "clause": "Fire a serrated arrow at an enemy, causing them to bleed for ${$m1+0+$RAP*.25} Physical damage,",
     "labels": [
-      "575836 effect_value e0 #0",
       "575836 aura_amount e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n416/value-21",
+    "claim_index": 21,
+    "reason": "The label 575836 effect_value e0 #0 reads not_measured (the amount is a spell_bonus_data row on an aura effect outside the modelled direct damage path). It states the same token, ${$m1+0+$RAP*.25}, that 575836 aura_amount e0 #0 reads on the applied aura (mentor link, M-r35).",
+    "dropped_labels": [
+      "575836 effect_value e0 #0"
+    ],
+    "note": "Provisional count from two value-scenario runs (not a prove: prove has no value selection), verify runs 20261129-101010 / 20261129-101043, build e2932a3d3f74+, worldserver e5079266: aura_amount e0 #0 tolerated in both, 159 against 156.8 = (136 + 0.25 x RAP) x 0.8, +1.4% (the server adds the per-level +3, owner Q-r1-2 open; the verdict holds under every Q-r1-2 option). Judged with the done-damage fold of ADR 1373. Count of record: the class-end full pair."
   },
   {
     "spell": 575836,
@@ -3619,13 +3627,16 @@
     "spell": 707744,
     "clause": "or for your next 2 attacks.",
     "labels": [
-      "707744 behaviour_metric_delta two_attacks"
+      "707744 behaviour_metric_delta two_attacks",
+      "707744 behaviour_metric_delta one_attack_left",
+      "707744 behaviour_metric_delta two_attacks_spent"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06",
-    "claim_index": 253
+    "source_prove": "tool17/prove-06",
+    "claim_index": 253,
+    "note": "after_trigger_casts relocate_dx and set_power in both phases, void_on_cast_failure except 560962/27 (ADR 1372), Polearm set: one front forced-crit Wild Strike leaves 704545 on the caster (one_attack_left 1), two remove it about 3.7 s after the grant, inside its 5000 ms (two_attacks_spent 0); control without the talent 0; two_attacks reads 2 charges after the grant (entries flow/tool17/entries-highwayman-two-attacks.json). With the Daggers set one Wild Strike spends both charges: it also strikes with the off-hand (560962), tool17 prove-03."
   },
   {
     "spell": 707848,
@@ -3732,34 +3743,63 @@
     "clause": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed for $801472o1 Physical damage over $801472d,",
     "labels": [
       "800077 spell_duration 801472 #0",
-      "800077 effect_value #4"
+      "800077 effect_value #4",
+      "800077 behaviour_metric_delta bleed_wild_strike",
+      "800077 behaviour_metric_delta bleed_flank",
+      "800077 behaviour_metric_delta bleed_quills",
+      "800077 behaviour_metric_delta bleed_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n262/prove-01",
+    "claim_index": 262,
+    "note": "Behaviour halves proven: bleed_wild_strike, bleed_flank, bleed_quills ok/ok (the caster's 801472 on the dummy 0 before 800077, 1 after) and bleed_duration ok/ok (present 8659 ms, gone 9418 ms after the Wild Strike cast; windows 8500..8950 and 9050..9500, 801472 DurationIndex 105 = 9000 ms) on the fix build 6450292c68 (rev_20261129_01_ranger_barbed_quills_proc_row.sql, Ranger ADR 0039); before the fix all of them alerted (flow/tool18/fix-note-barbed-quills-proc-row.md). The claim stays open: effect_value #4 ($801472o1, unreadable, stock per-level term, triage group B awaiting the lab render, mentor decision M-r36 section 5) and the school word (owner question Q-t18-1, Physical against the data's Nature). Do not count as proven until both are settled."
   },
   {
     "spell": 800077,
     "clause": "stacking $801472u times.",
     "labels": [
-      "800077 max_stacks 801472 #1"
+      "800077 max_stacks 801472 #1",
+      "800077 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n262/prove-01",
+    "claim_index": 263,
+    "note": "stack_cap ok/ok in both runs: the caster's 801472 on the dummy 0 before 800077 and 4 after five Quills 561186 hits, still exactly 4 after the proc row fix (AttributesMask 2 lets triggered damage proc). max_stacks 801472 #1 ok in c0b (801472 StackAmount 4)."
   },
   {
     "spell": 800077,
     "clause": "Damage dealt by Quills now spreads your periodic effects to $560965i enemies within $560965a yds",
     "labels": [
       "800077 effect_value #2",
-      "800077 effect_value #5"
+      "800077 effect_value #5",
+      "800077 behaviour_metric_delta spread_cap",
+      "800077 behaviour_metric_delta spread_radius"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n262/prove-01",
+    "claim_index": 264,
+    "note": "spread_cap ok/ok (area1-5 at 6.0-8.0 yd 0->1, area6 at 9.0 yd and area7 at 14 yd 0->0) and spread_radius ok/ok, now with a placed dummy 11.3 yd from the primary (10% inside the 12.55 yd effective edge, 16.8 yd from the caster): copied at 9.5 yd (x2) and 11.3 yd, not at 13.5 yd (x2), both runs. effect_value #2 (unmodelled) and #5 (unreadable $560965a) close through the value links of classes/ranger.json (#5 needs ADR 1375 and its safeguard (a)-(c): the arithmetic names 560965 EffectRadiusIndex 13 = 10.0 yd, the arms bracket the edge within 10%, no group B label) at the class-end pair, where the value scenario runs with the entries."
   },
   {
     "spell": 800077,
     "clause": "and extends their duration by $/1000;561161s1 sec.",
     "labels": [
-      "800077 effect_value 561161e0 #3"
+      "800077 effect_value 561161e0 #3",
+      "800077 behaviour_metric_delta extend_ravage",
+      "800077 behaviour_metric_delta extend_ravage_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n262/prove-01",
+    "claim_index": 265,
+    "note": "extend_ravage and extend_ravage_control ok/ok in both runs of the fix build (game_time_anchor, ADR 1374); effect_value 561161e0 #3 ok in c0b (2000)."
   },
   {
     "spell": 501732,
@@ -5859,8 +5899,15 @@
   {
     "spell": 807820,
     "clause": "Throw dust in an enemy's eyes, reducing their chance to hit by 100%",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807820 behaviour_metric_delta attacker_miss"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "fix/n416/prove-01",
+    "claim_index": 416,
+    "note": "Dust Toss ADR 0038: a Ranger OnBeforeRollMeleeOutcomeAgainst hook forces the miss of an attacker carrying 807820 (the stock 60% clamp of Unit::MeleeSpellMissChance kept 40% of the swings landing, 57.1% and 63.7% missed before). attacker_miss reads ok in both runs (verify runs 20261129-100734 / 20261129-100914, build e2932a3d3f74+, worldserver e5079266): 100.0% of 207 and 206 treatment swings missed against expected 100 (band 5), control 4.4%. The other 8 Dust Toss labels ok in both runs."
   },
   {
     "spell": 807820,
