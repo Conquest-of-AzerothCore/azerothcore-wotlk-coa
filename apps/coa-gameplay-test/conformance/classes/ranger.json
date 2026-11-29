@@ -4474,6 +4474,62 @@
       "expected_source": "573202 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 9 + 1 = +10% per stack ($573202s1), StackAmount 10 ($573202u). The aura is set at 3 stacks on the caster in the treatment arm only: the damage of Precision Shot 572113 (SpellFamilyFlags matching is the aura's own SpellClassMask; the aura is the one the passive's ticks apply) goes up by 3 x 10% = +30%: expected mean ratio 1.30 (band 2 points). Non-critical hits at the dummy 15 yd away (outside the minimum range), as the New-Age Archery 704312 precision_shot entry."
     },
     {
+      "spell": 680931,
+      "name": "Headshots Only (the stacks stop at 10 after 12 or more ticks)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $573202u times.",
+      "trigger_spell": 807330,
+      "gate_spell": 680931,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 100,
+      "after_auras": [
+        [
+          804329,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 575836,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true
+        }
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 573202
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 23300,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "observe_source": "573202 Headshots Only StackAmount 10 ($573202u; Spell.dbc 4e4ed9ba, read with coa-dbc-viewer on /srv/coa/server-data/dbc), DurationIndex 31 = 8000 ms; each tick of Serrated Shot 575836 or Toxic Dart 807330 adds one stack and refreshes it while 680931 is known (Ranger ADR 0010; prove-02 read Toxic Dart alone 6 stacks at 16 s and Serrated Shot alone 7 at 18.7 s). Toxic Dart (24000 ms, ticks every 3000 ms from the apply, 9 ticks) is the trigger on the dummy 15 yd away and Serrated Shot (ticks every 3000 ms from the apply, 3 ticks at the one Advantage stack the cast fixture gives, up to 9 at five) follows 1700 ms later (the global cooldown); Serrated Shot is the second cast because it needs no form, whereas Toxic Dart (Stances 536870912, form 30) is refused with SPELL_FAILED_ONLY_SHAPESHIFT once Elude is broken by the first cast (prove-03). The read comes 25 s after the Toxic Dart cast, after its 9 ticks (the last at about 24.3 s) and Serrated Shot's: at least 12 qualifying ticks against a cap of 10, so an uncapped aura reads 12 or more and a cap of 9 or less reads less. Both phases cast both spells; the before phase (680931 not learned) reads 0. Elude 801345 (form 30) and 823764 (no Nature resist) are the Toxic Dart fixtures; five Advantage stacks are set in the after phase only; expire_ms ends the first phase's bleeds.",
+      "learn": [
+        575836
+      ]
+    },
+    {
       "spell": 706281,
       "name": "Archery Master (a critical Quick Shot generates an additional Advantage)",
       "kind": "metric_delta",
@@ -18027,6 +18083,102 @@
       "observe_source": "807330 Effect[1] TRIGGER_SPELL is rebound to 807821 (AscensionClassMechanics.cpp:819); 807821 Barbed Toxin Effect[0] aura 27 SPELL_AURA_MOD_SILENCE, DurationIndex 66 = 2500 ms ($807821d), Speed 40, instant. Toxic Dart is instant with Speed 40 and RangeIndex 54 (5 to 30 yd), so the silence lands on the dummy 10 yd away a few hundred ms after the cast and the expiry arm times its pair from the poll that first sees 807821 (ADR 0880, 10% shift, D-200). Elude 801345 (form 30, Stances 536870912) is the caster form fixture as for Dust Toss; 823764 is the spell-penetration fixture."
     },
     {
+      "spell": 807330,
+      "name": "Toxic Dart (the dart deals 828 Nature damage over 24 s)",
+      "kind": "metric_delta",
+      "variant": "periodic_total",
+      "label_suffix": "periodic_total",
+      "quote": "Toss a poison-coated dart at an enemy, dealing $o1 Nature damage over $d,",
+      "trigger_spell": 807330,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807330,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 828,
+      "after_at_least": 819,
+      "after_at_most": 837,
+      "wait_ms": 25500,
+      "expire_ms": 500,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectBasePoints 91 + DieSides 1 = 92 ($o1 reads abs(91 + 1) = 92 per tick), EffectAmplitude 3000 ms, DurationIndex 106 = 24000 ms, AttributesEx5 512 (SPELL_ATTR5_EXTRA_INITIAL_PERIOD: a tick at the apply, so 24000 / 3000 + 1 = 9 ticks; the tooltip reader's $o1 adds one period: 92 x 27000 / 3000 = 828). The tooltip total is the expectation: 9 x 92 = 828, read within 9 (one unit per tick: 819 to 837), which excludes 8 ticks (736) and a tick of 73 (657). Observation (not judged here): the caster carries the Ranger tuning aura 887009 (known_aura 1 in the base steps; Effect[0] aura 341, -20% against creatures), yet the ticks read the untuned 92; the class tuning is not part of the tooltip's $o1. The level term 0.31 x (60 - BaseLevel 58) truncates to 0; EffectBonusMultiplier 0, no spell_bonus_data row. Ranged haste factor 1 (the reference character has no haste), so duration and period are not scaled (aura_ascension_ranger_toxic_dart). RangeIndex 54 (5 to 30 yd): the dummy stands 10 yd away. Stances 536870912 (form 30): Elude 801345 is the caster form fixture; 823764 (MOD_TARGET_RESISTANCE -9999) keeps the Nature dart from being resisted (a diagnostic run without it read 738 and 720). The read comes 25500 ms after the cast: the aura starts about 300 ms after the cast (Speed 40) and ends 24000 ms later."
+    },
+    {
+      "spell": 807330,
+      "name": "Toxic Dart (the dart ticks 9 times over 24 s)",
+      "kind": "metric_delta",
+      "variant": "periodic_ticks",
+      "label_suffix": "periodic_ticks",
+      "quote": "Toss a poison-coated dart at an enemy, dealing $o1 Nature damage over $d,",
+      "trigger_spell": 807330,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807330,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "wait_ms": 25500,
+      "expire_ms": 500,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Toxic Dart 807330 EffectAmplitude[0] 3000 ms, DurationIndex 106 = 24000 ms, AttributesEx5 512 (a tick at the apply): 24000 / 3000 + 1 = 9 damage events over one full application (AuraEffect::GetTotalTicks), counted with the periodic_total entry (the total over those events). Elude 801345 (form 30) and 823764 are the caster fixtures; the dummy stands 10 yd away (RangeIndex 54); the read comes 25500 ms after the cast, 1200 ms after the aura ends."
+    },
+    {
+      "spell": 807330,
+      "name": "Toxic Dart (the dart lasts 24 s)",
+      "kind": "cast_applies_aura",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Toss a poison-coated dart at an enemy, dealing $o1 Nature damage over $d,",
+      "expected_ms": 24000,
+      "applied_aura": 807330,
+      "target": "dummy",
+      "cast_spell": 807330,
+      "cast_target": "dummy",
+      "caster_auras": [
+        801345,
+        823764
+      ],
+      "dummy_distance": 10,
+      "read_after_ms": 400,
+      "observe_source": "807330 DurationIndex 106 = 24000 ms ($d; Spell.dbc 4e4ed9ba, read with coa-dbc-viewer on /srv/coa/server-data/dbc). The dart's own aura 807330 on the dummy is read present before and absent after 24000 ms. Ranged haste factor 1 on the reference character, so the Ranger duration scaling (spell_ascension_ranger_toxic_dart::HasteDuration) leaves it at 24000 ms. Speed 40 and RangeIndex 54 (5 to 30 yd): the dummy stands 10 yd away and the pair is timed from the poll that first sees the aura (ADR 0880). Elude 801345 (form 30) and 823764 are the caster fixtures."
+    },
+    {
       "spell": 706399,
       "name": "Battle Screech (does not stack with Flourishing Growth 807334: ranged damage read)",
       "kind": "hit_ratio",
@@ -21034,6 +21186,14 @@
         "800077 behaviour_metric_delta spread_radius"
       ],
       "arithmetic": "$560965a = 560965 Effect[0] EffectRadiusIndex 13 = SpellRadius 13, 10.0 yd (server DBC set), the radius the script searches around the struck enemy (spread->Effects[EFFECT_0].CalcRadius, AnyUnitInObjectRangeCheck adds both combat reaches); spread_cap and spread_radius measure it within the effective edge 10 + 2 x 1.275 = 12.55 yd: copies at 6.0 to 11.3 yd from the struck enemy (11.3 yd is 10% inside the edge), none at 13.5 or 14 yd (beyond it)"
+    },
+    {
+      "label": "807330 effect_value #0",
+      "checked_by": [
+        "807330 behaviour_metric_delta periodic_total",
+        "807330 behaviour_metric_delta periodic_ticks"
+      ],
+      "arithmetic": "$o1 = abs(EffectBasePoints 91 + 1) = 92 per tick x (DurationIndex 106 = 24000 ms + 3000 ms; AttributesEx5 512 adds the tick at the apply) / EffectAmplitude 3000 ms = 9 ticks = 828 (server DBC set, the tooltip reader's reading); the tool's period probe reads it as mixed because doubling $d does not double a total with the extra period (17 ticks against 18), so no periodic_total scenario is generated; periodic_total measures the Nature damage of one full application (828 in 819 to 837) and periodic_ticks the 9 damage events"
     }
   ]
 }
