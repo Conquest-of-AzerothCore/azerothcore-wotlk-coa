@@ -1,6 +1,6 @@
 # 1376. A metric delta can set an aura stack count after a setup cast
 
-- Status: proposed (number provisional, assigned at merge)
+- Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-29
 - Decided by: Ranger tool lane 19, under mentor decision M-r35 item 5 (gap 4); shared tool change pending the O-12
   review
