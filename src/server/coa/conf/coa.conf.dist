@@ -464,6 +464,26 @@ CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop = 0
 
 CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop = 0
 
+#    CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel
+#        Description: Every class and specialization has passive tuning auras ("CoA Aura - ...") whose
+#                     values change with the character's level. A player lifted to a higher level in a
+#                     battleground keeps the values of their own level, so a low-level player can deal more
+#                     damage to players, take less damage from players or heal more than a player of the
+#                     same class and specialization at the level they are lifted to (a few specializations
+#                     get less). When enabled, while lifted, these damage done to players, damage taken and
+#                     healing done values are those of the level they are lifted to, up or down, and return
+#                     to their own level when they leave the battleground. Pets deal damage to players with
+#                     their owner's values. Damage done to creatures keeps the own-level value. The level
+#                     they are lifted to is the bracket top, or at most MaxLiftLevels above their own level
+#                     when that key is set. The Templar's tuning already follows the lift whatever this key
+#                     says. Applies on startup and .reload config. After a reload, a player who is already
+#                     inside a battleground keeps the previous setting until their next battleground entry,
+#                     map change or level change; players who enter afterwards get the new setting at once.
+#        Default:     0 - (Disabled, lifted players keep their own-level tuning)
+#                     1 - (Enabled)
+
+CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel = 0
+
 ###################################################################################################
 # BATTLEGROUND CLASS TUNING
 #

@@ -3,6 +3,7 @@
 #ifndef ASCENSION_CLASS_TUNING_H
 #define ASCENSION_CLASS_TUNING_H
 
+#include "AscensionBattlegroundBracketsPolicy.h"
 #include "AscensionClassTuningData.h"
 #include "Player.h"
 #include "SpellAuras.h"
@@ -13,6 +14,25 @@ namespace AscensionClassTuning
 inline bool IsPvpTuningSpell(uint32 spellId)
 {
     return spellId >= Entries.front().SpellId + PvpSpellOffset && spellId <= Entries.back().SpellId + PvpSpellOffset;
+}
+
+inline AscensionBattlegroundBracketsPolicy::TuningEffectScope ScopeOf(SpellEffectInfo const& effect)
+{
+    using Scope = AscensionBattlegroundBracketsPolicy::TuningEffectScope;
+    if (!effect.IsAura())
+        return Scope::Other;
+
+    switch (effect.ApplyAuraName)
+    {
+        case SPELL_AURA_ASCENSION_MOD_PVP_DAMAGE_DONE_PCT:
+            return Scope::DamageToPlayers;
+        case SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN:
+            return effect.MiscValueB != 2 ? Scope::DamageTaken : Scope::Other;
+        case SPELL_AURA_MOD_HEALING_DONE_PERCENT:
+            return Scope::HealingDone;
+        default:
+            return Scope::Other;
+    }
 }
 
 inline void DisablePvpHealingTuning(SpellInfo* info)

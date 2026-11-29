@@ -4,6 +4,7 @@
 #include "AscensionBattlegroundBracketsPolicy.h"
 #include "AscensionBattlegroundCatchUp.h"
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionClassTuning.h"
 #include "AscensionCustomClassData.h"
 #include "AscensionItemLadder.h"
 #include "AscensionNativeItemScaling.h"
@@ -23,6 +24,7 @@
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellInfo.h"
+#include "SpellMgr.h"
 #include <algorithm>
 #include <atomic>
 #include <limits>
@@ -281,6 +283,91 @@ void AdjustTemplarTuningBaseValue(Unit const* caster, SpellInfo const* info, uin
         info->SpellLevel, info->MaxLevel, info->Effects[index].RealPointsPerLevel));
 }
 
+constexpr char ClassTuningLiftKey[] = "AscensionBattlegroundCatchUp.ClassTuningLift";
+
+struct ClassTuningLift final : DataMap::Base
+{
+};
+
+bool IsClassTuningSpell(uint32 spellId)
+{
+    return (spellId >= AscensionClassTuning::Entries.front().SpellId &&
+        spellId <= AscensionClassTuning::Entries.back().SpellId) || AscensionClassTuning::IsPvpTuningSpell(spellId);
+}
+
+bool FollowsLiftLevel(uint8 playerClass, SpellInfo const* info, uint8 index)
+{
+    if (playerClass == CLASS_MONK || index >= MAX_SPELL_EFFECTS)
+        return false;
+
+    AscensionClassTuning::Entry const* entry = AscensionClassTuning::FindEntry(info->Id);
+    if (!entry || entry->ClassId != playerClass)
+        return false;
+
+    SpellEffectInfo const& effect = info->Effects[index];
+    return Policy::TuningEffectFollowsLift(AscensionClassTuning::ScopeOf(effect), effect.RealPointsPerLevel);
+}
+
+void AdjustClassTuningBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value)
+{
+    if (!caster || !info || !IsClassTuningSpell(info->Id))
+        return;
+
+    uint8 const liftLevel = caster->GetBattlegroundLiftLevel();
+    if (liftLevel <= caster->GetLevel())
+        return;
+
+    Player const* player = caster->ToPlayer();
+    if (!player || !player->CustomData.Get<ClassTuningLift>(ClassTuningLiftKey) ||
+        !FollowsLiftLevel(player->getClass(), info, index))
+        return;
+
+    value += float(Policy::LevelScaledPointsDelta(player->GetLevel(), liftLevel, info->BaseLevel, info->SpellLevel,
+        info->MaxLevel, info->Effects[index].RealPointsPerLevel));
+}
+
+void RefreshClassTuningAuras(Player* player)
+{
+    if (!player)
+        return;
+
+    bool const followed = player->CustomData.Get<ClassTuningLift>(ClassTuningLiftKey) != nullptr;
+    bool const follows = ClassTuningFollowsLiftLevel.load(std::memory_order_relaxed) &&
+        player->getClass() != CLASS_MONK && player->GetBattlegroundLiftLevel() > player->GetLevel();
+    if (!followed && !follows)
+        return;
+
+    if (follows)
+        player->CustomData.GetDefault<ClassTuningLift>(ClassTuningLiftKey);
+    else
+        player->CustomData.Erase(ClassTuningLiftKey);
+
+    uint8 const playerClass = player->getClass();
+    for (AscensionClassTuning::Entry const& entry : AscensionClassTuning::Entries)
+    {
+        if (entry.ClassId != playerClass)
+            continue;
+
+        for (uint32 spellId : { entry.SpellId, entry.SpellId + AscensionClassTuning::PvpSpellOffset })
+            if (Aura* aura = player->GetAura(spellId))
+                for (uint8 index = 0; index < MAX_SPELL_EFFECTS; ++index)
+                    if (FollowsLiftLevel(playerClass, aura->GetSpellInfo(), index))
+                        if (AuraEffect* effect = aura->GetEffect(index))
+                            effect->RecalculateAmount(player);
+    }
+}
+
+uint32 ClassTuningLiftEffectCount()
+{
+    uint32 count = 0;
+    for (AscensionClassTuning::Entry const& entry : AscensionClassTuning::Entries)
+        for (uint32 spellId : { entry.SpellId, entry.SpellId + AscensionClassTuning::PvpSpellOffset })
+            if (SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId))
+                for (uint8 index = 0; index < MAX_SPELL_EFFECTS; ++index)
+                    count += FollowsLiftLevel(entry.ClassId, info, index);
+    return count;
+}
+
 bool IsTemplarBattlegroundCombat(Unit const* source, Unit const* target, bool healing)
 {
     if (!source || !target || !source->IsControlledByPlayer() || !target->IsControlledByPlayer())
@@ -410,6 +497,7 @@ void RefreshOwnerLifts(Player* player)
     if (Pet* pet = player->GetPet())
         RefreshPetLift(pet);
     RefreshTemplarTuningAuras(player);
+    RefreshClassTuningAuras(player);
 }
 
 void RemoveOwnerLifts(Player* player)
@@ -418,6 +506,7 @@ void RemoveOwnerLifts(Player* player)
     if (Pet* pet = player->GetPet())
         RemoveLift(pet);
     RefreshTemplarTuningAuras(player);
+    RefreshClassTuningAuras(player);
 }
 
 uint8 BattlegroundCatchUpSkipForSpell(uint32 spellId)
@@ -739,7 +828,14 @@ class ascension_battleground_wide_brackets_config : public WorldScript
 {
 public:
     ascension_battleground_wide_brackets_config()
-        : WorldScript("ascension_battleground_wide_brackets_config", {WORLDHOOK_ON_AFTER_CONFIG_LOAD}) { }
+        : WorldScript("ascension_battleground_wide_brackets_config",
+            {WORLDHOOK_ON_AFTER_CONFIG_LOAD, WORLDHOOK_ON_STARTUP}) { }
+
+    void OnStartup() override
+    {
+        LOG_INFO("server.loading", ">> Found {} battleground class tuning effects that can follow the lift level",
+            ClassTuningLiftEffectCount());
+    }
 
     void OnAfterConfigLoad(bool reload) override
     {
@@ -755,6 +851,9 @@ public:
         AscensionBattlegroundCombat::SetRankCatchUpDirections(Policy::RankCatchUpDirections{
             sConfigMgr->GetOption<bool>("CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop", false),
             sConfigMgr->GetOption<bool>("CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop", false) });
+        ClassTuningFollowsLiftLevel.store(
+            sConfigMgr->GetOption<bool>("CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel", false),
+            std::memory_order_relaxed);
 
         if (reload)
             return;
@@ -812,6 +911,7 @@ public:
             RefreshPlayerLift(player);
             RefreshTemplarTuningAuras(player);
         }
+        RefreshClassTuningAuras(player);
     }
 
     void OnPlayerMapChanged(Player* player) override
@@ -889,6 +989,7 @@ public:
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
         AdjustTemplarTuningBaseValue(caster, info, index, value);
+        AdjustClassTuningBaseValue(caster, info, index, value);
     }
 
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& amount, SpellInfo const* spell) override
