@@ -47,6 +47,7 @@ struct Unit
     float armorTotalPct = 1.0f;
     float bgOutputRatio = 1.0f;
     float bgArmorLift = 0.0f;
+    uint8 bgLiftLevel = 0;
     uint32 minObservedHealth = 100;
     uint32 healthChanges = 0;
     std::array<uint32, MAX_POWERS> powers{100, 30, 40, 50, 60, 0, 70};
@@ -55,6 +56,8 @@ struct Unit
     bool IsPet() const { return pet; }
     float GetBattlegroundOutputRatio() const { return bgOutputRatio; }
     void SetBattlegroundOutputRatio(float ratio) { bgOutputRatio = ratio; }
+    uint8 GetBattlegroundLiftLevel() const { return bgLiftLevel; }
+    void SetBattlegroundLiftLevel(uint8 level) { bgLiftLevel = level; }
     float GetBattlegroundArmorLift() const { return bgArmorLift; }
     void SetBattlegroundArmorLift(float value) { bgArmorLift = value; }
     void ResetObservedHealth()
@@ -157,6 +160,7 @@ int main()
         CHECK(unit.armor == 60 && unit.GetBattlegroundArmorLift() == 50.0f);
         CHECK(unit.CustomData.Get<AppliedLift>(LiftKey)->ratio == 2.0f);
         CHECK(unit.GetBattlegroundOutputRatio() == 2.0f);
+        CHECK(unit.GetBattlegroundLiftLevel() == 0);
         CHECK(unit.stats[STAT_STAMINA] == 0.0f);
         CHECK(unit.powers == powers && unit.maxima[POWER_MANA] == 100);
         RemoveLift(&unit);
@@ -164,6 +168,17 @@ int main()
         CHECK(unit.armor == 10 && unit.GetBattlegroundArmorLift() == 0.0f);
         CHECK(unit.GetBattlegroundOutputRatio() == 1.0f);
         CHECK(!unit.CustomData.Get<AppliedLift>(LiftKey));
+
+        ApplyLift(&unit, large, 2.0f, true, 29);
+        CHECK(unit.GetBattlegroundLiftLevel() == 29);
+        ApplyLift(&unit, large, 2.0f, true, 25);
+        CHECK(unit.GetBattlegroundLiftLevel() == 25);
+        RemoveLift(&unit);
+        CHECK(unit.GetBattlegroundLiftLevel() == 0 && unit.GetBattlegroundOutputRatio() == 1.0f);
+        ApplyLift(&unit, large, 2.0f, true, 29);
+        ApplyLift(&unit, {}, 1.0f, false);
+        CHECK(unit.GetBattlegroundLiftLevel() == 0 && !unit.CustomData.Get<AppliedLift>(LiftKey));
+        CHECK(unit.maxHealth == 100 && unit.health == 100);
 
         unit.SetHealth(50);
         ApplyLift(&unit, large, 2.0f);
@@ -226,6 +241,7 @@ int main()
     CHECK(player.armor == 10 + clothGapTwelve && player.GetBattlegroundArmorLift() == float(clothGapTwelve));
     CHECK(player.stats[STAT_STAMINA] == 0.0f);
     CHECK(player.CustomData.Get<AppliedLift>(LiftKey)->targetLevel == 29u);
+    CHECK(player.GetBattlegroundLiftLevel() == 29);
     float const ratio = player.CustomData.Get<AppliedLift>(LiftKey)->ratio;
     CHECK(ratio > 2.307f && ratio < 2.308f);
     CHECK(player.GetBattlegroundOutputRatio() == ratio);
@@ -256,6 +272,7 @@ int main()
     CHECK(player.stats[STAT_STAMINA] == 0.0f);
     CHECK(player.GetBattlegroundOutputRatio() > 2.142f && player.GetBattlegroundOutputRatio() < 2.143f);
     CHECK(player.CustomData.Get<AppliedLift>(LiftKey)->targetLevel == 29u);
+    CHECK(player.GetBattlegroundLiftLevel() == 29);
     RefreshPlayerLift(&player);
     CHECK(player.health == uint32(std::lround(400.0 * 798.0 / 827.0)));
     player.level = 29;
@@ -264,6 +281,7 @@ int main()
     CHECK(player.GetBattlegroundArmorLift() == 0.0f);
     CHECK(player.stats[STAT_STAMINA] == 0.0f);
     CHECK(player.GetBattlegroundOutputRatio() == 1.0f);
+    CHECK(player.GetBattlegroundLiftLevel() == 0);
     CHECK(!player.CustomData.Get<AppliedLift>(LiftKey));
 
     Player swapper;

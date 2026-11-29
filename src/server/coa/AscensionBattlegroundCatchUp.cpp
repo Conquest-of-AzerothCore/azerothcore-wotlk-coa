@@ -61,6 +61,7 @@ void DropLift(Unit* unit)
     Policy::Lift const lift = applied->lift;
     unit->CustomData.Erase(LiftKey);
     unit->SetBattlegroundOutputRatio(1.0f);
+    unit->SetBattlegroundLiftLevel(0);
     ApplyModifierDelta(unit, UNIT_MOD_HEALTH, -lift.health);
     ApplyArmorLiftDelta(unit, lift.armor, 0.0f);
 }
@@ -113,6 +114,7 @@ void ApplyLift(Unit* unit, Policy::Lift const& lift, float ratio, bool preserveH
     existing->ratio = ratio;
     existing->targetLevel = targetLevel;
     unit->SetBattlegroundOutputRatio(ratio);
+    unit->SetBattlegroundLiftLevel(uint8(std::min<uint32>(targetLevel, std::numeric_limits<uint8>::max())));
     ApplyModifierDelta(unit, UNIT_MOD_HEALTH, lift.health - oldLift.health);
     ApplyArmorLiftDelta(unit, oldLift.armor, lift.armor);
 
@@ -797,6 +799,7 @@ public:
 
         pet->CustomData.Erase(LiftKey);
         pet->SetBattlegroundOutputRatio(1.0f);
+        pet->SetBattlegroundLiftLevel(0);
         pet->SetBattlegroundArmorLift(0.0f);
         if (pet->IsInWorld())
             RefreshPetLift(pet);

@@ -2112,6 +2112,8 @@ public:
 
     [[nodiscard]] float GetBattlegroundOutputRatio() const { return m_ascensionBgOutputRatio; }
     void SetBattlegroundOutputRatio(float ratio) { m_ascensionBgOutputRatio = ratio; }
+    [[nodiscard]] uint8 GetBattlegroundLiftLevel() const { return m_ascensionBgLiftLevel; }
+    void SetBattlegroundLiftLevel(uint8 level) { m_ascensionBgLiftLevel = level; }
     [[nodiscard]] float GetBattlegroundArmorLift() const { return m_ascensionBgArmorLift; }
     void SetBattlegroundArmorLift(float armor) { m_ascensionBgArmorLift = armor; }
     [[nodiscard]] uint32 GetArmorWithoutBattlegroundLift() const
@@ -2326,6 +2328,7 @@ private:
     ValuesUpdateCache _valuesUpdateCache;
 
     float m_ascensionBgOutputRatio = 1.0f;
+    uint8 m_ascensionBgLiftLevel = 0;
     float m_ascensionBgArmorLift = 0.0f;
 };
 
