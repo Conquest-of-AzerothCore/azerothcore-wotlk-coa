@@ -307,7 +307,9 @@ reading, on every creature of that entry (otherwise the verdict is `unmeasured`,
 before the treatment phase's trigger cast and right before the after reading, and `"expired": [low, high]` (with
 `expiry_wait_ms`) also before the expiry reading. Each reading's game time after the cast must lie in its window (the
 G-19 band around the stated duration or cast time, so a held / ends pair brackets the end inside the band on both sides
-in game time); a reading outside its window alerts, a missing stamp is `unmeasured`.
+in game time); a reading outside its window alerts, a missing stamp is `unmeasured`. The
+[`game_time_anchor`](metric_delta_options/game_time_anchor.md) option (ADR 1374) also stamps a setup cast and judges the
+readings in windows from it, for an aura that setup cast applies and the trigger lengthens.
 `expected_ratio` with a `tolerance` (ADR 0380) judges the after reading over the before reading instead, with
 `before_expected` its least before reading: Pierced 570216 leaves 0.9 of the dummy's armor. `setup_target` sends the
 setup casts to their own unit: Greater Skeletal Warrior 504901's raise goes to the caster and its Command to the dummy.
@@ -2602,3 +2604,5 @@ Options with a module:
 - [`uncritical_casts`](metric_delta_options/uncritical_casts.md): the treatment cast repeated, each cast whose
   recorded damage event is critical dropped, the rest judged one by one, below a stated minimum unmeasured (ADR 1288,
   provisional)
+- [`game_time_anchor`](metric_delta_options/game_time_anchor.md): the game time also read before the treatment's last
+  cast of a named setup spell, the after and expired readings judged in windows from that cast (ADR 1374, provisional)
