@@ -6153,8 +6153,9 @@
       "variant": "cap",
       "label_suffix": "cap",
       "quote": "allows it to strike $s3 additional targets,",
-      "expected": 9,
-      "headroom": 2,
+      "expected": 10,
+      "headroom": 1,
+      "count_primary": true,
       "far_dummy": false,
       "primary_distance_reads": true,
       "radius": 10.0,
@@ -6167,7 +6168,7 @@
       "cast_target": "dummy",
       "repeats": 1,
       "settle_ms": 2500,
-      "radius_reason": "804715 Effect[0] triggers 800252 (Effect[1] aura 33 SPELL_AURA_MOD_DECREASE_SPEED) at TARGET_UNIT_DEST_AREA_ENEMY with EffectRadiusIndex 13 (10 yd), MaxAffectedTargets 8; 705068 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 34 (SPELLMOD_MAX_AFFECTED_TARGETS), BasePoints 1 + 1 = 2 ($s3). Twelve dummies, the primary and eleven more within 10 yd: with the passive the slow 800252 lands on the primary and 9 others (10 in all)"
+      "radius_reason": "804715 Effect[0] triggers 800252 (Effect[1] aura 33 SPELL_AURA_MOD_DECREASE_SPEED) at TARGET_UNIT_DEST_AREA_ENEMY with EffectRadiusIndex 13 (10 yd), MaxAffectedTargets 8; 705068 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 34 (SPELLMOD_MAX_AFFECTED_TARGETS), BasePoints 1 + 1 = 2 ($s3). Twelve dummies, the primary and eleven more within 10 yd. Falcon's Call targets an area (804715 tooltip: 'slowing up to $?s705068[10][$i] enemies within the area'), so the engine picks the 10 at random among the 12 candidates, the primary included: final01 run 20261129-134126 slowed 10 others and not the primary, run 20261129-142334 the primary and 9 others, 10 in both. Every dummy is counted (count_primary): with the passive the slow 800252 lands on exactly 10 of the 12"
     },
     {
       "spell": 705068,
@@ -6176,8 +6177,9 @@
       "variant": "cap_control",
       "label_suffix": "cap_control",
       "quote": "allows it to strike $s3 additional targets,",
-      "expected": 7,
-      "headroom": 2,
+      "expected": 8,
+      "headroom": 1,
+      "count_primary": true,
       "far_dummy": false,
       "primary_distance_reads": true,
       "radius": 10.0,
@@ -6187,7 +6189,7 @@
       "cast_target": "dummy",
       "repeats": 1,
       "settle_ms": 2500,
-      "radius_reason": "The control of the cap entry: 705068 not learned, 804715 MaxAffectedTargets 8, so the slow 800252 lands on the primary and 7 others of twelve dummies within 10 yd"
+      "radius_reason": "The control of the cap entry: 705068 not learned, 804715 MaxAffectedTargets 8, so the slow 800252 lands on exactly 8 of ten dummies within 10 yd, picked at random with the primary among the candidates and counted (count_primary); final01 read the primary and 7 others in both runs"
     },
     {
       "spell": 524831,
@@ -8535,16 +8537,16 @@
         12,
         13
       ],
-      "metric": "owned_creature_count",
+      "metric": "spell_cast_count",
       "fields": {
-        "entry": 454239
+        "spell": 561005
       },
       "before_expected": 0,
       "expected": 1,
       "wait_ms": 3000,
       "expire_ms": 1700,
       "void_on_cast_failure": true,
-      "observe_source": "92117 spell_proc row Cooldown 1000 ms (rev_20260914_10_ranger_green_flowers.sql:30; the tooltip's 'once per sec'). Incendiary Shot 524870 (SCHOOL_DAMAGE at the target and up to 5 enemies within 6 yd, EffectRadiusIndex 193) strikes four dummies (the primary at 10 yd and three within 3 yd of it) in one cast; every hit is a forced critical strike, so four proc checks fall inside the same millisecond and only the first passes the 1000 ms cooldown: one owned Dream Flower, not four."
+      "observe_source": "92117 spell_proc row Cooldown 1000 ms (rev_20260914_10_ranger_green_flowers.sql:30; the tooltip's 'once per sec'). Incendiary Shot 524870 (SCHOOL_DAMAGE at the target and up to 5 enemies within 6 yd, EffectRadiusIndex 193) strikes four dummies (the primary at 10 yd and three within 3 yd of it) in one cast; every hit is a forced critical strike, so four proc checks fall inside the same millisecond and only the first passes the 1000 ms cooldown: one Dream Flower cast 561005, not four. The read counts the caster's casts of 561005 (the proc's summon spell, triggered casts included), not the live flowers: 561005 places the flower at TARGET_DEST_CASTER_RANDOM within 15 yd (EffectRadiusIndex 18, distance drawn uniformly from the caster's combat reach to 15 yd, Spell.cpp TARGET_DEST_CASTER_RANDOM) and the flower's 300 ms periodic 561006 casts 561008, which consumes it on the nearest ally within 2 yd (EffectRadiusIndex 7), the caster included (spell_ascension_ranger_flower_pickup, Unit::IsInRaidWith is true for the unit itself): a flower placed within 2 yd can be picked up before the 3000 ms read (the earlier owned creature count read 0 flowers in final01 run 20261129-142334 and 1 in run 20261129-134126)."
     },
     {
       "spell": 520585,
@@ -15205,8 +15207,11 @@
       },
       "critical": false,
       "trials": 18,
-      "parts": 12,
-      "expected_source": "Guidance 532261 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 9 (Physical and Nature), whose amount aura_ascension_ranger_guidance sets to the number of the owner's live War Falcons and Dragonhawks (AscensionRangerTalents.cpp, amount read by the one_dragonhawk entry): one Dragonhawk, +1% ($632512s1). Dragonhawk Tamer 573056 makes Horn of War 800086 summon one Dragonhawk 52393 (15000 ms). Every trial of both arms casts a real Horn of War at the caster (the cooldown is reset first) and then one non-critical Quick Shot 572732 at the dummy 10 yd away; 11000 ms are waited after each Quick Shot (tool13 focused run: the previous Dragonhawk is gone about 0.95 s before the next Quick Shot) and exactly one is active at every Quick Shot. The control arm has no Guidance, the treatment arm learns it for real and unlearns it at the arm end. The mean non-critical Quick Shot hit must be 1% larger (band 2 points, half-width at most 1 point), pooled over 12 parts of 18 trials (216 trials per arm; the pilot sizes the parts it needs). The first design (warmup Horn, 9 Quick Shots per arm, prove-07/08/09) read +0.04%, -0.06% and +0.20% over 990 to 6600 trials per arm while a spell_damage_done probe read x1.01 after the Horn: not accepted as a measurement. treatment_amounts (ADR 1357) reads Guidance 532261 effect 0 = 1 before every treatment Quick Shot; the verdict is unmeasured if any read differs.",
+      "parts": 48,
+      "control_excluded": {
+        "residual": 0.005
+      },
+      "expected_source": "Guidance 532261 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 9 (Physical and Nature), whose amount aura_ascension_ranger_guidance sets to the number of the owner's live War Falcons and Dragonhawks (AscensionRangerTalents.cpp, amount read by the one_dragonhawk entry): one Dragonhawk, +1% ($632512s1). Dragonhawk Tamer 573056 makes Horn of War 800086 summon one Dragonhawk 52393 (15000 ms). Every trial of both arms casts a real Horn of War at the caster (the cooldown is reset first) and then one non-critical Quick Shot 572732 at the dummy 10 yd away; 11000 ms are waited after each Quick Shot (tool13 focused run: the previous Dragonhawk is gone about 0.95 s before the next Quick Shot) and exactly one is active at every Quick Shot. The control arm has no Guidance, the treatment arm learns it for real and unlearns it at the arm end. The mean non-critical Quick Shot hit must be 1% larger (band 2 points, half-width at most 1 point), pooled over 48 parts of 18 trials (864 trials per arm). Judged with control_excluded (D-178, residual 0.005): the band of +1% holds 0, so the one-sided 0.995 lower bound must exclude 0 and the standard error must be at most 1 / (2 t) = 0.194 points (t 2.58). At 216 trials per arm the standard error was 0.30 points (t13a prove-01/02 and final01: 99% intervals +0.30..+1.87, +0.61..+2.19, +0.43..+2.02, -0.08..+1.46, the last not judged); 864 trials per arm give about 0.15, and a server at the stated +1% then misses the bound with probability about 2e-5. The first design (warmup Horn, 9 Quick Shots per arm, prove-07/08/09) read +0.04%, -0.06% and +0.20% over 990 to 6600 trials per arm while a spell_damage_done probe read x1.01 after the Horn: not accepted as a measurement. treatment_amounts (ADR 1357) reads Guidance 532261 effect 0 = 1 before every treatment Quick Shot; the verdict is unmeasured if any read differs.",
       "treatment_amounts": [
         [
           532261,
@@ -16192,7 +16197,7 @@
       ],
       "void_on_cast_failure": true,
       "critical": false,
-      "trials": 20,
+      "trials": 166,
       "parts": 6,
       "control": {
         "auras": [
@@ -16217,7 +16222,7 @@
           ]
         ]
       },
-      "expected_source": "Corrosive Shot 572372 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20007 (ASCENSION_CLASSMASK_AURASTATE_DAMAGE) MiscValueB 32 (AURA_STATE_ASCENSION_POISONED), BasePoints 99 + 1 = +100% on class mask word 2 131072 = SpellFamilyFlags[2] of the extra shot 572419 (Effect[0] 31 weapon percent damage 100%, SchoolMask 8 Nature). 572372 is learned in both arms; the extra shot 572419 is cast directly at the dummy 10 yd away (the observed spell, learned by the scenario). Control: no poison. Treatment: Quel'dorei Poison 586212 (Dispel 4, a real Ranger poison, owner ruling Q-rg-7 real_poison) held on the dummy at 1 damage per tick, so the dummy is Poisoned. 823764 removes the Nature resists in both arms. Expected mean ratio 2.0 (doubled). Non-critical hits of 572419."
+      "expected_source": "Corrosive Shot 572372 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20007 (ASCENSION_CLASSMASK_AURASTATE_DAMAGE) MiscValueB 32 (AURA_STATE_ASCENSION_POISONED), BasePoints 99 + 1 = +100% on class mask word 2 131072 = SpellFamilyFlags[2] of the extra shot 572419 (Effect[0] 31 weapon percent damage 100%, SchoolMask 8 Nature). 572372 is learned in both arms; the extra shot 572419 is cast directly at the dummy 10 yd away (the observed spell, learned by the scenario). Control: no poison. Treatment: Quel'dorei Poison 586212 (Dispel 4, a real Ranger poison, owner ruling Q-rg-7 real_poison) held on the dummy at 1 damage per tick, so the dummy is Poisoned. 823764 removes the Nature resists in both arms. Expected mean ratio 2.0 (doubled). Non-critical hits of 572419. 6 parts of 166 trials (996 per arm, the size fix/n145/prove-02 sized and proved: 99% intervals +98.16..+102.0 and +97.61..+101.4); 20 trials per part gave 120 per arm and a 99% half-width of 5.6 and 5.7 points in final01, above 2.5, half the band, so not judged."
     },
     {
       "spell": 707744,
