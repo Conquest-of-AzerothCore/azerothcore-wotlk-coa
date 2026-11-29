@@ -2608,9 +2608,15 @@
     "spell": 680931,
     "clause": "stacking $573202u times.",
     "labels": [
-      "680931 max_stacks 573202 #2"
+      "680931 max_stacks 573202 #2",
+      "680931 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s9/prove-04",
+    "claim_index": 178,
+    "note": "stack_cap ok/ok in both runs (one build 2f1ffdc293de): the caster's 573202 reads 0 before 680931 is learned (control, both bleeds cast) and 10 after, 25 s after a Toxic Dart cast with a Serrated Shot 1700 ms later. The ticks that stack number at least 12 (Toxic Dart 9 events, periodic_ticks ok; Serrated Shot at least 3), so an uncapped aura reads 12 or more; a cap below 10 reads less. Cap 10 = Spell.dbc 573202 StackAmount 10 (max_stacks 573202 #2 ok, measured 10). First design failures kept in progress.md: prove-01 read 7 because the second cast (Toxic Dart after Serrated Shot) was refused (807330 not learned), prove-03 void because Elude is broken by Serrated Shot (ONLY_SHAPESHIFT): the order was reversed."
   },
   {
     "spell": 681292,
@@ -5846,9 +5852,21 @@
     "clause": "Toss a poison-coated dart at an enemy, dealing $o1 Nature damage over $d,",
     "labels": [
       "807330 effect_value #0",
+      "807330 behaviour_metric_delta periodic_total",
+      "807330 behaviour_metric_delta periodic_ticks",
+      "807330 behaviour_cast_applies_aura lasts",
+      "807330 behaviour_expiry lasts"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s9/prove-04",
+    "claim_index": 408,
+    "dropped_labels": [
       "807330 aura_duration_ms #1"
     ],
-    "kind": "claim"
+    "reason": "aura_duration_ms #1 ($d = 24000 ms) is an incorrect test: the value scenario casts Toxic Dart without the Elude form (Stances 536870912) and reads unmeasured (SPELL_FAILED_ONLY_SHAPESHIFT 94), outside the value-link statuses. $d is measured by lasts: the aura reads present 23375 ms and absent by 24750 ms after the effect began, stated 24000 ms (behaviour_expiry ok/ok, cast_applies_aura read 23810 / 23802 ms).",
+    "note": "periodic_total ok/ok (spell_damage_total of 807330 on the dummy 0 before, 828 after, expected 828 = 9 x 92 in 819..837), periodic_ticks ok/ok (9 damage events), lasts ok/ok, one build 2f1ffdc293de. effect_value #0 ($o1, unmodelled: the tool's period probe reads a total with AttributesEx5 512 as mixed) closes through the new value link of classes/ranger.json at the class-end pair, where the value scenario runs with the entries. 887009 applies (x0.8) and cancels the RAP 240 term of ap_dot_bonus 0.1: int((92 + 24) x 0.8) = 92 (M-r42)."
   },
   {
     "spell": 807330,
