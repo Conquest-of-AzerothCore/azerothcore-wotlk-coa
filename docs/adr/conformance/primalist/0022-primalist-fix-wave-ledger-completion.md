@@ -30,20 +30,54 @@ For the fixture:
 - Give `set_aura` a refresh or a 60 s duration for every fixture: a harness change that regenerates every class's
   scenarios. Rejected here (C++ is final in this wave).
 - Move the affected entries to the fixture other Primalist entries already use: Thundering Strikes 16255 (Effect[0]
-  aura 290 `SPELL_AURA_MOD_CRIT_PCT`, DurationIndex 0, so `set_aura` holds it 60 s) on the caster with
-  `phase_aura_amounts` -100. Chosen.
+  aura 290 `SPELL_AURA_MOD_CRIT_PCT`, DurationIndex 0 and `SPELL_ATTR0_PASSIVE`, so the aura is permanent and `set_aura`
+  never takes its 60 s branch) on the caster with
+  `phase_aura_amounts` -100. Chosen for the entries that cast.
+- For the `attack_swings` entries, which the 16255 fixture does not cover: Reg's Test Aura 984954 on the caster.
+  Chosen. The tooling's `attack_swings` phase emits only the `phase_auras` steps and the `attack_phase_steps`
+  options. It never emits the `phase_aura_amounts` step and does not refuse it, so 16255 keeps its DBC amount of +1%
+  (BasePoints 0 + DieSides 1). The 706220 Geode scenarios had no `amount` step, and a Geode crit at 1.5x in 2 of 5
+  runs. 984954 Effect[1] is aura 57 `SPELL_AURA_MOD_SPELL_CRIT_CHANCE`, BasePoints -1001 (-1000). Its DurationIndex
+  42 lasts 3600000 ms, so `set_aura` without an amount holds it through both phases. The class file already uses it
+  for the 503630 `geode_*` entries.
+- Make the `attack_swings` phase emit `phase_aura_amounts`: a shared tooling change that also changes Cultist
+  92131 `damage_melee` (the only other `attack_swings` entry with `phase_aura_amounts`). Not taken in this packet.
 
 ## Decision
 
 In `apps/coa-gameplay-test/conformance/classes/primalist.json` and `primalist_clauses.json`:
 
+- **Fixture by crit type.** Aura 290 (16255) reaches both of the caster's crit rolls:
+  - the weapon crit fields (`Player::UpdateAllWeaponDependentCritAuras`, clamped at 0 by
+    `Player::UpdateCritPercentage`), read by DmgClass 2 melee spells and auto attacks;
+  - every non-Physical spell crit field (`Player::UpdateSpellCritChance`, `HandleAuraModCritPct` calls
+    `UpdateAllSpellCritChances`). That field is read by DmgClass 1 spells, and also by the Primalist's
+    Physical-school DmgClass 1 spells, which `primalist_physical_spell_crit` rolls against the Nature field.
+
+  So the crit type does not choose the spell. The entry's path does: a cast entry gets the `amount` step and uses
+  16255, and an `attack_swings` entry (no `amount` step) uses 984954, whose DBC amount already removes spell crit.
+  984954 also has Effect[0], aura 52 `SPELL_AURA_MOD_WEAPON_CRIT_PERCENT` +101, which can make auto attacks crit.
+  That is harmless there, because the `attack_swings` entries read only the spell-crit Geode, and a witness arm
+  checks the Geode count.
 - **Fixture.** Thirteen entries whose measured direct hit lands after the 33143 window, or within 1 s of its end, use
   `[16255, 1, "caster", "caster"]` with `[16255, 0, -100]`: 520469 `damage_done`; 560510 `crag_damage_base`,
-  `crag_damage_sp`; 520466 `hammer_damage_base`, `mountain_hammer_mod`; 560169 `terrasurge_damage`; 806185
-  `damage_base` (12 casts over 55 s); 707560 `heal_share`; 680451 and 681480 `non_crit_control`; 800185
-  `geode_base_damage`, `geode_ap_damage`, `geode_sp_damage`. The entries whose late reads are periodic ticks keep
-  33143: a tick crits only under an `SPELL_AURA_ABILITY_PERIODIC_CRIT` aura (`AuraEffect::CalcPeriodicCritChance`),
-  and Primal Shred's bleed snapshots its crit chance when it is applied, inside the window.
+  `crag_damage_sp`; 520466 `hammer_damage_base`, `mountain_hammer_mod` (520468, DmgClass 2, weapon crit); 560169
+  `terrasurge_damage`; 806185 `damage_base` (806186, DmgClass 2, weapon crit; 12 casts over 55 s); 707560
+  `heal_share`; 680451 and 681480 `non_crit_control`; 800185 `geode_base_damage`, `geode_ap_damage`,
+  `geode_sp_damage` (all others DmgClass 1, spell crit). Their generated scenarios carry the `amount` -100 step in
+  both phases. The four 706220 `attack_swings` entries `geode_base_damage`, `geode_ap_damage`, `geode_sp_damage` and
+  `geode_sp_magic_aura` use `[984954, 1, "caster", "caster"]`. Their third off-hand Geode lands at least 6000 ms
+  after the attack starts, after 33143's window. The P5 blind review found this. The other entries that still use
+  33143 do not read a direct hit after its window (blind review timeline scan of every remaining 33143 scenario):
+  - periodic ticks, which crit only under an `SPELL_AURA_ABILITY_PERIODIC_CRIT` aura
+    (`AuraEffect::CalcPeriodicCritChance`): 502732 bleed (Primal Shred's bleed snapshots its crit chance when it is
+    applied, inside the window), 504732, 520745, 560286, 560510 `earthquake_amp`, 681114 `periodic_total` and 706622
+    (681089);
+  - 805867 `regen_health`, which reads a heal under 984954;
+  - the `taken_hit` kinds, whose strikes are creature spells (`SpellDoneCritChance` returns -100 for a creature
+    without a spell mod owner);
+  - 300691, which sets a fresh 33143 500 ms before its hit;
+  - every other 33143 entry, whose measured hit lands inside the window.
 - **806185 `target_cap`** ([523.1]): fifteen dummies on the cone's line inside 9 yd; one cast's first pulse strikes
   exactly 12 (area_sum of the 806186 hit counts), 0 in the uncast control.
 - **706138 `cdr_rate`** ([334.0]): `flat_chance_rate`, Seismic Crash 503264 ticks as trials and
