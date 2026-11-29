@@ -293,7 +293,6 @@ public:
                 info->SpellFamilyFlags |= blast->SpellFamilyFlags;
             if (info->Id == RunicObliteration.Blast)
                 info->CasterAuraSpell = RunicObliteration.Aura;
-            // The damage is triggered by the 805794 periodic aura; let it proc Weapon Engravings like Primordial Blast
             else
                 info->AttributesEx3 |= SPELL_ATTR3_NOT_A_PROC;
         }

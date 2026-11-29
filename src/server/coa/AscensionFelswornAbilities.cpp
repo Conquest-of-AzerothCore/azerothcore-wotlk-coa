@@ -267,7 +267,6 @@ class felsworn_casts : public AllSpellScript
             State(player).spenderCrit = uint32(previous - 1);
         if (uint32 refund = spell->GetScriptValue(800355))
             player->EnergizeBySpell(player, 800355, refund, POWER_ENERGY);
-        // Inner Demon "Consumes Felfury" too, but stays out of Spender() to keep Archimonde's Wrath's crit state
         if (Spender(info) || info->Id == 804216)
             talent(807431, 521234);
         if (Spender(info))

@@ -164,7 +164,6 @@ class necromancer_casts : public AllSpellScript
         if (Command(info) && (player->HasAura(500983) ||
             (!Named(info, 504868) && Minions(player).empty())))
             result = SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
-        // Order() skips minions that cannot reach the target; fail Hook instead of spending its cooldown on nothing
         if ((id == 504316 || id == 504865) && result == SPELL_CAST_OK && target && player->IsValidAttackTarget(target))
         {
             bool abomination = false;
