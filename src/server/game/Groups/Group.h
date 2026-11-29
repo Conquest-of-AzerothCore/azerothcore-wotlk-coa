@@ -300,7 +300,6 @@ public:
     /*********************************************************/
 
     bool isRollLootActive() const;
-    bool HasUnclaimedCreatureRollLoot(Player const& player);
     void SendLootStartRoll(uint32 CountDown, uint32 mapid, Roll const& r);
     void SendLootStartRollToPlayer(uint32 countDown, uint32 mapId, Player* p, bool canNeed, Roll const& r);
     void SendPendingRollsToPlayer(Player* player, Map* map);
@@ -373,7 +372,6 @@ protected:
     ObjectGuid          m_looterGuid;
     ObjectGuid          m_masterLooterGuid;
     Rolls               RollId;
-    GuidSet _creaturesWithUnclaimedRollLoot;
     uint8*              m_subGroupsCounts;
     ObjectGuid          m_guid;
     uint32              m_counter;                      // used only in SMSG_GROUP_LIST
