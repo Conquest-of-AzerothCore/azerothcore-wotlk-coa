@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Neptulon Wrath caster AP and direct-damage procs",
-  "contract": "Allied players receive fifteen seconds of direct-hit and white-hit Froststorm damage based on thirty-five percent of the caster attack power, even when recipients have different AP. Periodic Seismic damage does not trigger it. The sixty-second Exhaustion excludes both recasting and receipt from another caster. Specialization 58 (Life) grants Douse (807558) automatically at level 40, and each Seismic Crash tick then triggers a direct Douse hit, which Neptulon's Wrath answers as direct damage; the scenario removes Douse so only the periodic Seismic damage is measured.",
+  "contract": "Allied players receive fifteen seconds of direct-hit and white-hit Froststorm damage based on thirty-five percent of the caster attack power, even when recipients have different AP. Periodic Seismic damage does not trigger it. The sixty-second Exhaustion excludes both recasting and receipt from another caster. Specialization 58 (Life) grants Douse (807558) automatically at level 40, and each Seismic Crash tick then triggers a direct Douse hit, which Neptulon's Wrath answers as direct damage; the scenario removes Douse so only the periodic Seismic damage is measured. The level-80 dummy's linear monster magic resistance (CoA.MonsterResistance) partially resists the Froststorm hit in tenths, so it is read with spell_damage_with_resist_total, the amount before that resist.",
   "players": [
     {
       "id": "primalist",
@@ -323,7 +323,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 537252,
       "save_as": "primalist_hit"
     },
@@ -345,7 +345,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 537252,
       "save_as": "before_ally_hit"
     },
@@ -366,7 +366,7 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 537252,
       "save_as": "ally_hit",
       "relative_to": "before_ally_hit"
