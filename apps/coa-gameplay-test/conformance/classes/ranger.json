@@ -19773,6 +19773,141 @@
           }
         ]
       }
+    },
+    {
+      "spell": 807668,
+      "name": "Jagged Cuts (Toxic Dart lasts 25% longer)",
+      "kind": "metric_delta",
+      "variant": "toxic_dart_duration",
+      "label_suffix": "toxic_dart_duration",
+      "quote": "Increases the damage and duration of Toxic Dart and Ravage by $s1%.",
+      "trigger_spell": 807330,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          801345,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 807330,
+        "caster": "caster"
+      },
+      "before_expected": 23500,
+      "expected": 29375,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 25000,
+      "void_on_cast_failure": true,
+      "observe_source": "807668 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 1 (SPELLMOD_DURATION), EffectBasePoints[1] 24 + 1 = +25% ($s1 = 25), EffectSpellClassMask word 0 = 32768 = SpellFamilyFlags[0] of Toxic Dart 807330 (Spell.dbc 4e4ed9ba, read with coa-dbc-viewer on /srv/coa/server-data/dbc). Toxic Dart 807330 DurationIndex 106 = 24000 ms: 24000 x 1.25 = 30000 ms. Each phase casts Toxic Dart at the dummy 10 yd away (RangeIndex 54, 5 to 30 yd) and reads the remaining duration of 807330 on the dummy 500 ms later: about 23700 without 807668 (the before phase, the control: 807668 not learned; the read comes about 294 ms after the aura starts, not 500 ms: the apply delay is not traced, prove-01 read 23706) and about 29700 with it learned between the phases (prove-01 read 29700 and 29701), judged as the after reading over the before reading, 1.25 within 0.02 (29700 over 23706 = 1.253; a +20% duration would read 1.20), so the apply delay cancels. Stances 536870912 (form 30): Elude 801345 is set on the caster in both phases as the precondition fixture (owner Q-rg-1, Elude kept for Toxic Dart), with 823764 against Nature resist. expire_ms 25000 ends the 24000 ms aura before the second cast.",
+      "expected_ratio": 1.25
+    },
+    {
+      "spell": 807668,
+      "name": "Jagged Cuts (Ravage lasts 25% longer)",
+      "kind": "metric_delta",
+      "variant": "ravage_duration",
+      "label_suffix": "ravage_duration",
+      "quote": "Increases the damage and duration of Toxic Dart and Ravage by $s1%.",
+      "trigger_spell": 803864,
+      "target": "dummy",
+      "cast_power": 100,
+      "measure_actor": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803864,
+        "caster": "caster"
+      },
+      "before_expected": 11500,
+      "expected": 14500,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "807668 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 1 (SPELLMOD_DURATION), EffectBasePoints[1] 24 + 1 = +25% ($s1 = 25), EffectSpellClassMask word 1 = 4096 = SpellFamilyFlags[1] of Ravage 803864 (Spell.dbc 4e4ed9ba). Ravage 803864 DurationIndex 29 = 12000 ms: 12000 x 1.25 = 15000 ms. Each phase casts Ravage at the dummy (melee range, no Stances) and reads the remaining duration of 803864 on the dummy 500 ms later: 11500 without 807668 (the before phase, the control) and 14500 with it learned between the phases, within 100 ms. expire_ms 13000 ends the 12000 ms aura before the second cast."
+    },
+    {
+      "spell": 807668,
+      "name": "Jagged Cuts (Toxic Dart tick damage +25%)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "toxic_dart_damage",
+      "label_suffix": "toxic_dart_damage",
+      "quote": "Increases the damage and duration of Toxic Dart and Ravage by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 807330,
+      "cast_wait_ms": 6500,
+      "cast_power": 100,
+      "dummy_distance": 10,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            801345,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            801345,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          807668
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "807668 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 (SPELLMOD_DOT), EffectBasePoints[0] 24 + 1 = +25% ($s1 = 25), EffectSpellClassMask word 0 = 32768 = SpellFamilyFlags[0] of Toxic Dart 807330 (Spell.dbc 4e4ed9ba). The non-critical ticks of Toxic Dart read at the dummy 10 yd away (RangeIndex 54) without 807668 (control) and with it learned: expected mean tick ratio 1.25 (stated +25%, band 2 points). Elude 801345 (Stances form 30, owner Q-rg-1) and 823764 (no Nature resist) are set in both arms; each trial waits 6500 ms after the cast and the dart is recast for every trial."
+    },
+    {
+      "spell": 807668,
+      "name": "Jagged Cuts (Ravage tick damage +25%)",
+      "kind": "hit_ratio",
+      "effect": 0,
+      "variant": "ravage_damage",
+      "label_suffix": "ravage_damage",
+      "quote": "Increases the damage and duration of Toxic Dart and Ravage by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 803864,
+      "cast_wait_ms": 6500,
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [],
+        "learn": [
+          807668
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "807668 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 (SPELLMOD_DOT), EffectBasePoints[0] 24 + 1 = +25% ($s1 = 25), EffectSpellClassMask word 1 = 4096 = SpellFamilyFlags[1] of Ravage 803864 (Spell.dbc 4e4ed9ba). The non-critical ticks of Ravage (EffectAmplitude 3000, 12000 ms) read at the dummy without 807668 (control) and with it learned: expected mean tick ratio 1.25 (stated +25%, band 2 points). Each trial waits 6500 ms after the cast and Ravage is recast for every trial."
     }
   ],
   "player_observations": [],
