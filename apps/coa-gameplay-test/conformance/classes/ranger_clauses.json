@@ -5831,9 +5831,18 @@
     "spell": 807668,
     "clause": "Increases the damage and duration of Toxic Dart and Ravage by $s1%.",
     "labels": [
-      "807668 effect_value e0 #0"
+      "807668 effect_value e0 #0",
+      "807668 behaviour_metric_delta toxic_dart_duration",
+      "807668 behaviour_metric_delta ravage_duration",
+      "807668 behaviour_hit_ratio toxic_dart_damage",
+      "807668 behaviour_hit_ratio ravage_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a414/prove-02",
+    "claim_index": 414,
+    "note": "toxic_dart_duration (aura_duration_ms ratio 1.2529, expected 1.25 +-0.02: 23706 -> 29701 ms), ravage_duration (11488 -> 14494 ms, +-100), toxic_dart_damage (+26.09% against +25%, band 23 to 27) and ravage_damage (+25.26%) ok/ok in a414/prove-02 (exit 0, 2 runs). 807668 e0 SPELLMOD_DOT +25 on masks w0 32768 / w1 4096, e1 SPELLMOD_DURATION +25. Elude 801345 set as fixture for Toxic Dart (Q-rg-1). Entries flow/a414/entries.json."
   },
   {
     "spell": 807820,

@@ -42,3 +42,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0036](0036-falconstrike-redirects-active-summons.md) | Falconstrike redirects the active summons to its target | accepted |
 | [0037](0037-marked-for-death-needs-a-dagger.md) | Marked for Death needs a dagger in either hand | accepted |
 | [0038](0038-dust-toss-forces-the-attackers-white-swings-to-miss.md) | Dust Toss forces the dusted attacker's white swings to miss | accepted |
+| [0039](0039-barbed-quills-proc-row-follows-its-later-file.md) | Barbed Quills procs on Wild Strike, Flank and Quills: its spell_proc row follows the later file | accepted |
