@@ -30,7 +30,7 @@ Evidence, from the installed `/srv/coa/server-data/dbc` and the owner cards:
 - Every Primal Shred bleed (504669-504676, 504684) has `AttributesEx5` 0x8200, which includes 0x200
   `SPELL_ATTR5_EXTRA_INITIAL_PERIOD`: 21 s / 3 s gives 7 periodic ticks plus the initial one. Live logs show 8
   ticks (648/648 immediate ticks), as in Witch Hunter D-143. The new formula is the extra-tick form Seismic Crash
-  503264 already uses. Rank 9 (502733, BaseLevel 68, bleed 504669, `$AP*0.08`) is included (controller ruling
+  503264 already uses. Rank 10 (502733, BaseLevel 68, bleed 504669, `$AP*0.08`) is included (controller ruling
   OQ-3a). Rank 502728 also read `$5046731` instead of `$504673t1`, which is a broken token. It is corrected in the
   same row as a text-only fix found while editing (OQ-3c).
 - Mountain Thane rank 2 681479 e1 is `SPELLMOD_MAX_STACKS` +2 (BasePoints 1, DieSides 1). Rank 1 680404 (+1) says
