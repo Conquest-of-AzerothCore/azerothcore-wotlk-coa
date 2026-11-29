@@ -321,18 +321,21 @@
     "spell": 575836,
     "clause": "Fire a serrated arrow at an enemy, causing them to bleed for ${$m1+0+$RAP*.25} Physical damage,",
     "labels": [
-      "575836 aura_amount e0 #0"
+      "575836 aura_amount e0 #0",
+      "575836 behaviour_metric_delta tick_amount_reference_rap",
+      "575836 behaviour_metric_delta tick_amount_high_rap",
+      "575836 behaviour_metric_delta tick_count"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fix/n416/value-21",
+    "source_prove": "s10/prove-01 (behaviour labels), fix/n416/value-21 (aura_amount)",
     "claim_index": 21,
     "reason": "The label 575836 effect_value e0 #0 reads not_measured (the amount is a spell_bonus_data row on an aura effect outside the modelled direct damage path). It states the same token, ${$m1+0+$RAP*.25}, that 575836 aura_amount e0 #0 reads on the applied aura (mentor link, M-r35).",
     "dropped_labels": [
       "575836 effect_value e0 #0"
     ],
-    "note": "Provisional count from two value-scenario runs (not a prove: prove has no value selection), verify runs 20261129-101010 / 20261129-101043, build e2932a3d3f74+, worldserver e5079266: aura_amount e0 #0 tolerated in both, 159 against 156.8 = (136 + 0.25 x RAP) x 0.8, +1.4% (the server adds the per-level +3, owner Q-r1-2 open; the verdict holds under every Q-r1-2 option). Judged with the done-damage fold of ADR 1373. Count of record: the class-end full pair."
+    "note": "Applied tick damage of 575836 on the dummy 15 yd away, one Advantage stack (3 ticks), prove-01 counted pair ok/ok (verify runs in prove-01/run1 and run2, build bd589ce4f7, exit 0, no flip): tick_amount_reference_rap 477 = 3 x 159 at the reference ranged attack power 240 (expected 470.4 = 3 x (136 + 0.25 x 240) x 0.8, band 461-479.8); tick_amount_high_rap 12477 = 3 x 4159 at 240 + 20000 (expected 12470.4 = 3 x (136 + 0.25 x 20240) x 0.8, band 12221-12719.8); tick_count 3. Slope (12477 - 477) / (3 x 20000) = 0.2 = 0.25 x 0.8 per ranged attack power per tick; base 159 - 0.2 x 240 = 111 = 139 x 0.8 (136 + 3 per level, owner Q-r1-2 open: both readings sit inside the 2% band under every Q-r1-2 answer). aura_amount e0 #0 tolerated in two value runs (fix/n416/value-21, ADR 1373 fold). Provisional count, count of record from the class-end full pair."
   },
   {
     "spell": 575836,
