@@ -3,8 +3,8 @@
   "name": "Primalist Volcanic Blast: resolved critical damage, rank percentages and nearby targets",
   "contract": [
     "Rank one repeats 20% of completed Physical or Nature critical damage as a single noncritical Fire hit",
-    "on the target and nearby enemies. Rank two copies 40% with its original DBC 90% proc chance, sampled",
-    "over 160 funded ordinary critical casts. Baseline, Fire critical hits, normal hits, removal and distant",
+    "on the target and nearby enemies. Rank two copies 40% on every one of 160 funded ordinary critical casts",
+    "(100% like rank one, owner ruling OD-15). Baseline, Fire critical hits, normal hits, removal and distant",
     "targets do not trigger it. Each normal-hit control explicitly disables the native physical-spell crit",
     "hook."
   ],
