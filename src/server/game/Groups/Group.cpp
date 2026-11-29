@@ -1705,6 +1705,9 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                         {
                             item->is_blocked = false;
                             item->rollWinnerGUID = player->GetGUID();
+                            ObjectGuid const source = roll->getLoot()->sourceWorldObjectGUID;
+                            if (isLFGGroup() && source.IsCreatureOrVehicle())
+                                _creaturesWithUnclaimedRollLoot.insert(source);
                             player->SendEquipError(msg, nullptr, nullptr, roll->itemid);
                         }
                     }
@@ -1789,6 +1792,9 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                             {
                                 item->is_blocked = false;
                                 item->rollWinnerGUID = player->GetGUID();
+                                ObjectGuid const source = roll->getLoot()->sourceWorldObjectGUID;
+                                if (isLFGGroup() && source.IsCreatureOrVehicle())
+                                    _creaturesWithUnclaimedRollLoot.insert(source);
                                 player->SendEquipError(msg, nullptr, nullptr, roll->itemid);
                             }
                         }
@@ -2706,6 +2712,22 @@ Difficulty Group::GetDungeonDifficulty() const
 Difficulty Group::GetRaidDifficulty() const
 {
     return m_raidDifficulty;
+}
+
+bool Group::HasUnclaimedCreatureRollLoot(Player const& player)
+{
+    auto const isReservedForPlayer = [&player](LootItem const& item)
+    {
+        return !item.is_looted && item.rollWinnerGUID == player.GetGUID();
+    };
+
+    std::erase_if(_creaturesWithUnclaimedRollLoot, [&](ObjectGuid const& guid)
+    {
+        Creature const* creature = player.GetMap()->GetCreature(guid);
+        return !creature || (!std::ranges::any_of(creature->loot.items, isReservedForPlayer) &&
+            !std::ranges::any_of(creature->loot.quest_items, isReservedForPlayer));
+    });
+    return !_creaturesWithUnclaimedRollLoot.empty();
 }
 
 bool Group::isRollLootActive() const
