@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Hillsbrad: Juliette Livingston stands in her river shack (#14104)",
-  "contract": "#14104 reported Juliette Livingston (entry 991521, guid 9951029) missing from her shack by the river, across the road from Romeno's. Her estimated hilltop spot from #12738 (-233, -1218, 123.08) is replaced by the shack's alchemy table at (-445.7, -938.0, 38.26).",
+  "contract": "#14104 reported Juliette Livingston (entry 991521, guid 9951029) missing from her shack by the river, across the road from Romeno's. Her estimated hilltop spot from #12738 (-233, -1218, 123.08) is replaced by a spot beside the shack's alchemy table at (-448.176, -940.342, 37.434).",
   "timeout_ms": 60000,
   "location": {
     "map": 0,
-    "x": -445.7,
-    "y": -938.0,
-    "z": 39.26,
+    "x": -448.176,
+    "y": -940.342,
+    "z": 38.434,
     "o": 0
   },
   "players": [
@@ -35,9 +35,9 @@
       "spawn_type": "creature",
       "label": "DISCRIMINATING: Juliette Livingston stands in the river shack (was on the hilltop 300 yd away)",
       "metric": "spawn_distance",
-      "x": -445.7,
-      "y": -938.0,
-      "z": 38.26,
+      "x": -448.176,
+      "y": -940.342,
+      "z": 37.434,
       "max": 0.3
     },
     {
@@ -74,9 +74,9 @@
       "actor": "p",
       "guid": 9951029,
       "spawn_type": "creature",
-      "label": "Juliette Livingston stands at her alchemy table without clipping into it (0.59 yd)",
+      "label": "Juliette Livingston is clear of walls, pillars and props",
       "metric": "spawn_clearance",
-      "min": 0.5
+      "min": 1
     }
   ]
 }
