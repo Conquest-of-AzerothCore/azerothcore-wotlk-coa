@@ -662,6 +662,11 @@ namespace CoAChallenges
                 target.GetName(), spell);
             return false;
         }
+        if (!CoACurses::TierWeight(player->GetLevel(), curse->tier))
+        {
+            handler->SendErrorMessage("Cursed: {} cannot roll at level {}.", spell, player->GetLevel());
+            return false;
+        }
         size_t const index = LaneIndex(CoACurses::LaneOf(curse->tier));
         bool found = false;
         {
