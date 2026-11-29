@@ -1643,7 +1643,7 @@ void Creature::SaveToDB(uint32 mapid, uint8 spawnMask, uint32 phaseMask)
     sScriptMgr->OnCreatureSaveToDB(this);
 }
 
-void Creature::SelectLevel(bool changelevel)
+void Creature::SelectLevel(bool changelevel, bool resetPlayerDamageReq)
 {
     CreatureTemplate const* cInfo = GetCreatureTemplate();
 
@@ -1691,7 +1691,8 @@ void Creature::SelectLevel(bool changelevel)
     SetCreateHealth(health);
     SetMaxHealth(health);
     SetHealth(health);
-    ResetPlayerDamageReq();
+    if (resetPlayerDamageReq)
+        ResetPlayerDamageReq();
 
     // mana
     uint32 mana = stats->GenerateMana(cInfo);
@@ -4215,6 +4216,13 @@ void Creature::ResetPlayerDamageReq()
     _damagedByPlayer = false;
     _highestPlayerAttackerLevel = 0;
     _directPlayerAttackers.clear();
+}
+
+void Creature::RescalePlayerDamageReq(uint32 previousMaxHealth)
+{
+    if (previousMaxHealth)
+        _playerDamageReq = uint32(std::min<uint64>(uint64(_playerDamageReq) * GetMaxHealth() / previousMaxHealth,
+            std::numeric_limits<uint32>::max()));
 }
 
 uint32 Creature::GetPlayerDamageReq() const

@@ -2,14 +2,9 @@
   "schema": 1,
   "name": "Manastorm Blackrock Depths Magmus: a Flame Keeper rescaled during combat still drops a Shadowforge Torch",
   "contract": [
-    "A Shadowforge Flame Keeper (9956) gets no loot owner unless players deal the core's player damage requirement,",
-    "half of its health when it was last reset. Manastorm scales the keeper far below its native health but reset",
-    "the requirement only out of combat, so a keeper that was scaled or rescaled (a level change runs SelectLevel",
-    "and the scaling again) while fighting kept the native requirement. One kill of its scaled health then could",
-    "not meet it: the corpse had no loot owner and no torch, and the Magmus stage could not be finished.",
-    "In combat the scaling now resizes the requirement in proportion to the new maximum health, as the core does",
-    "when a creature's level is reselected. The case fights a keeper, rescales it through a player level change",
-    "and kills it in one blow of its scaled health: the corpse must hold the torch."
+    "Players must deal half of a Shadowforge Flame Keeper's health to earn loot credit.",
+    "Deal that damage before a player level change makes Manastorm rebuild the keeper's stats.",
+    "The finishing blow deals less than half of its rescaled health. The corpse must still hold the torch."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -86,6 +81,14 @@
       "within_ms": 3000
     },
     {
+      "action": "assert",
+      "label": "CONTROL: the keeper starts at the run's level",
+      "actor": "keeper",
+      "metric": "level",
+      "equals": 60,
+      "within_ms": 3000
+    },
+    {
       "action": "attack_nearby",
       "label": "The player starts fighting the keeper",
       "actor": "n",
@@ -101,6 +104,17 @@
       "within_ms": 3000
     },
     {
+      "action": "stop_attack",
+      "actor": "n"
+    },
+    {
+      "action": "set_health_pct",
+      "label": "The player earns loot credit before the rescale",
+      "actor": "n",
+      "target": "keeper",
+      "pct": 25
+    },
+    {
       "action": "set_level",
       "label": "A level change rescales the keeper while it is in combat",
       "actor": "n",
@@ -108,8 +122,8 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the player is level 59",
-      "actor": "n",
+      "label": "CONTROL: the keeper was rescaled to level 59",
+      "actor": "keeper",
       "metric": "level",
       "equals": 59,
       "within_ms": 2000
@@ -117,6 +131,13 @@
     {
       "action": "wait",
       "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the finishing blow alone cannot earn loot credit",
+      "actor": "keeper",
+      "metric": "health_pct",
+      "max": 30
     },
     {
       "action": "attack_nearby",

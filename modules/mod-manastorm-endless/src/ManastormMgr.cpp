@@ -6950,7 +6950,10 @@ void ManastormMgr::OnPlayerLevelChanged(
         //
         // Explicitly change the creature's runtime level.
         //
-        creature->SelectLevel(false);
+        uint32 const playerDamageReqMaxHealth =
+            creature->HasTakenPlayerDamage() ? oldMaxHealth : 0;
+
+        creature->SelectLevel(false, playerDamageReqMaxHealth == 0);
 
         // Creature::SelectLevel() rebuilds the level-dependent HP, mana,
         // AP and base weapon damage, but normal Creature::UpdateEntry()
@@ -6983,7 +6986,8 @@ void ManastormMgr::OnPlayerLevelChanged(
         ApplyCreatureHealthScaling(
             creature,
             *run,
-            healthPct);
+            healthPct,
+            playerDamageReqMaxHealth);
 
         uint32 const newMaxMana =
             creature->GetMaxPower(
@@ -7274,7 +7278,8 @@ void ManastormMgr::OnCreatureSelectLevel(
 void ManastormMgr::ApplyCreatureHealthScaling(
     Creature* creature,
     ManastormRun& run,
-    double healthPct)
+    double healthPct,
+    uint32 playerDamageReqMaxHealth)
 {
     if (!creature)
         return;
@@ -7404,24 +7409,12 @@ void ManastormMgr::ApplyCreatureHealthScaling(
     // creature scaled below half of it could never be credited to a player,
     // so its corpse got no loot owner.
     //
-    if (!creature->IsInCombat())
-    {
+    if (playerDamageReqMaxHealth)
+        creature->RescalePlayerDamageReq(playerDamageReqMaxHealth);
+    else if (!creature->IsInCombat())
         creature->ResetPlayerDamageReq();
-    }
     else if (finalMaxHealth < previousMaxHealth)
-    {
-        uint32 const playerDamageReq =
-            creature->GetPlayerDamageReq();
-
-        uint32 const scaledPlayerDamageReq =
-            uint32(uint64(playerDamageReq) *
-                finalMaxHealth /
-                previousMaxHealth);
-
-        creature->LowerPlayerDamageReq(
-            playerDamageReq - scaledPlayerDamageReq,
-            false);
-    }
+        creature->RescalePlayerDamageReq(previousMaxHealth);
 }
 
 void ManastormMgr::ApplyChaoticLinkBossHealth(

@@ -30,7 +30,7 @@
     { "action": "assert", "label": "The cast is not refused", "actor": "hero", "metric": "cast_failure",
       "spell": 27201, "equals": 0 },
     { "action": "assert", "label": "DISCRIMINATING: the Brazier of Beckoning appears", "actor": "hero",
-      "metric": "nearby_gameobject_count", "entry": 181045, "min": 1, "within_ms": 3000 },
+      "metric": "nearby_gameobject_count", "entry": 181045, "equals": 1, "within_ms": 3000 },
     { "action": "assert", "label": "DISCRIMINATING: Kormok is summoned", "actor": "hero",
       "metric": "nearby_creature_count", "entry": 16118, "equals": 1, "within_ms": 8000 }
   ]
