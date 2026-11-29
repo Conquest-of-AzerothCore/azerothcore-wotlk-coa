@@ -824,9 +824,16 @@
     "clause": "Increases your critical strike chance and critical damage by $s1% for $d,",
     "labels": [
       "520621 effect_value 520622e0 #0",
-      "520621 spell_duration 520622 #1"
+      "520621 spell_duration 520622 #1",
+      "520621 behaviour_metric_delta crit_one",
+      "520621 behaviour_metric_delta crit_ten"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s7b/prove-02",
+    "claim_index": 58,
+    "note": "crit_one/crit_ten read the refreshed melee crit chance 4.32 -> 5.32 and 4.32 -> 14.32 with 1 and 10 stacks of 520622 set on the caster (both runs): 1% per stack. The critical damage half (aura 163) has no state read; its value stays the effect_value data label."
   },
   {
     "spell": 520621,
@@ -1411,9 +1418,16 @@
     "spell": 534605,
     "clause": "The current party or raid member targeted will receive the threat caused by your next damaging attack and all actions taken for $535214d afterwards.",
     "labels": [
-      "534605 spell_duration 535214 #0"
+      "534605 spell_duration 535214 #0",
+      "534605 behaviour_metric_delta redirect_window",
+      "534605 behaviour_metric_delta redirect_ends"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s7b/prove-01",
+    "claim_index": 98,
+    "note": "redirect_window: dummy threat on the ally 0 -> 747/752 after two Wild Strikes inside the 4 s window, on the caster 0 -> 0 (all redirected); redirect_ends: caster threat 0 -> 369/375 after a strike 4600 ms after the first one."
   },
   {
     "spell": 557325,
@@ -1880,9 +1894,20 @@
     "spell": 561315,
     "clause": "Stab an enemy with a rusty shiv, accumulating 20% of all damage you deal to them over the next $d and dealing damage at the end of the duration for the total amount.",
     "labels": [
-      "561315 aura_duration_ms #0"
+      "561315 behaviour_metric_delta shiv_share",
+      "561315 behaviour_metric_delta shiv_held",
+      "561315 behaviour_metric_delta shiv_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s7b/prove-01",
+    "claim_index": 132,
+    "note": "shiv_share: payout 681459 hits once by 10500 ms (game time window [10100, 11300]), 71/355 = 0.2 and 129/646 = 0.19969 of the Wild Strike damage (Battered Armor 1003260 fixture removes the dummy armor); shiv_held: no payout at 8900 ms with the aura on; shiv_duration: 9500/9494 ms left 500 ms after the cast. The value label aura_duration_ms #0 is dropped (cast fails ONLY_SHAPESHIFT 94 in the value scenario, no form); shiv_duration measures $d (link).",
+    "reason": "value scenario cast fails SPELL_FAILED_ONLY_SHAPESHIFT (94): it sets no form 30; 561315 behaviour_metric_delta shiv_duration measures $d = 10000 ms (9500/9494 ms left 500 ms after the cast, s7b prove-01)",
+    "dropped_labels": [
+      "561315 aura_duration_ms #0"
+    ]
   },
   {
     "spell": 561320,
