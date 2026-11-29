@@ -22001,6 +22001,15 @@
         "807330 behaviour_metric_delta periodic_ticks"
       ],
       "arithmetic": "$o1 = abs(EffectBasePoints 91 + 1) = 92 per tick x (DurationIndex 106 = 24000 ms + 3000 ms; AttributesEx5 512 adds the tick at the apply) / EffectAmplitude 3000 ms = 9 ticks = 828 (server DBC set, the tooltip reader's reading). Server engine path (mentor decision M-r42): the Ranger tuning aura 887009 (-20%, MiscValue 127 covers Nature) applies and ap_dot_bonus 0.1 of spell_bonus_data 807237 (first-rank fallback to 807330) adds int(0.1 x reference RAP 240) = 24, so a tick is int((92 + 24) x 0.8) = int(92.8) = 92 and the measured total equals $o1 at the reference RAP; the tool's period probe reads it as mixed because doubling $d does not double a total with the extra period (17 ticks against 18), so no periodic_total scenario is generated; periodic_total measures the Nature damage of one full application (828 in 819 to 837) and periodic_ticks the 9 damage events"
+    },
+    {
+      "label": "800260 effect_value #0",
+      "checked_by": [
+        "800260 behaviour_metric_delta tick_one_stack_reference_rap",
+        "800260 behaviour_metric_delta tick_one_stack_plus_1000_rap",
+        "800260 spell_duration 500104 #1"
+      ],
+      "arithmetic": "$500104o1 = the flat token of 500104 (Effect[0] aura 3, BasePoints 5 + DieSides 1, RealPointsPerLevel 0.636364 from level 14; DurationIndex 8 = SpellDuration 15000 ms over EffectAmplitude[0] 3000 ms = 5 ticks, server DBC set 4e4ed9ba, StackAmount 3). The value the server delivers per stack over the duration is 5 ticks x (35 + int(0.03 x RAP)) at level 60 before the creature tuning (Ranger ADR 0043: spell_bonus_data 500104 ap_dot_bonus 0.03 and UseRangedAttackPowerForDamage, basis owner Q-rg-21); one measured tick carries the tuning 887009 x 0.8 and the floor: floor((35 + int(0.03 x RAP)) x 0.8). tick_one_stack_reference_rap reads 33 within 32 to 34 at the reference RAP 240 and tick_one_stack_plus_1000_rap reads 57 within 56 to 58 at 1240, against 28 without the RAP term and 34 without the ranged flag, so the coefficient and the flag are separated; spell_duration 500104 #1 fixes the 5 ticks"
     }
   ]
 }
