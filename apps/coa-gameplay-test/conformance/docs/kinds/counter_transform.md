@@ -24,9 +24,9 @@ first counted cast, and the contract names it as a precondition (ADR 1348). `dum
 
 Any other reading alerts. The evidence metric is `counter_transform_casts` (`METRIC_EVIDENCE` event).
 
-Ranger Falconstrike 573060 (Quick Shot 572732, replacement Falconstrike 806443, dummy at 10 yd beyond Quick Shot's
-5 yd minimum range) and Dirty Fighter 806978 (Skullpiercer 802036 with forced ranged crits, Assault 803108 replaced by
-Sucker Punch 681235; its Assault arm counts Assault 803108 itself with forced melee crits).
+Ranger Dirty Fighter 806978 (Skullpiercer 802036 with forced ranged crits, Assault 803108 replaced by Sucker Punch
+681235; its Assault arm counts Assault 803108 itself with forced melee crits). Ranger Falconstrike 573060 is a
+`metric_delta` entry (`variant` `counter_transform`), not this kind.
 
 Fields: `spell`, `name`, `quote`, `counted_spell`, `replaced_spell`, `replacement`, `transforms`, optional
 `force_crit`, `dummy_distance`, `label_suffix` (`counter_transform`).
