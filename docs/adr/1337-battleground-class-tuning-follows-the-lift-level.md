@@ -54,7 +54,8 @@ change, leaving, logout and level change. The key is read only there, never insi
 
 ## Consequences
 
-- With the key off nothing changes: the marker is never set and the hook adds nothing.
+- With the key off since startup nothing changes: the marker is never set and the hook adds nothing. Turning the key
+  off by a reload does not remove amounts already applied; they stay until the player's next refresh point.
 - The Templar code and its three auras are unchanged in both key states.
 - Effects against creatures (aura 341, and aura 87 with `MiscValueB` 2) keep the own-level amount, also against
   battleground NPCs. The spell parity lever (ADR 1336) also changes amounts against battleground NPCs, so the two
