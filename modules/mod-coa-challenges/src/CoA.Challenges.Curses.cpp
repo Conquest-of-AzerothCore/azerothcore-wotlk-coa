@@ -427,6 +427,8 @@ namespace CoAChallenges
 
     void CursesUpdate(Player* player, uint32 diff)
     {
+        if (!ChallengesEnabled())
+            return;
         uint32 const guid = player->GetGUID().GetCounter();
         if (!IsCursedRun(player))
         {
