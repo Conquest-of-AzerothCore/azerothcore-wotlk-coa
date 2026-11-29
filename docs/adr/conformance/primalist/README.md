@@ -29,3 +29,16 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0020](0020-primalist-ledger-alignment-for-corrected-texts.md) | Primalist ledger alignment for the corrected client texts | accepted |
 | [0021](0021-owner-ruling-od-16-earthmaker-keeps-its-four-spell-subset.md) | Owner ruling OD-16: Earthmaker keeps its four-spell subset | accepted |
 | [0022](0022-primalist-fix-wave-ledger-completion.md) | Primalist fix-wave ledger completion | accepted |
+
+## Count of record
+
+Pair `final02` (runs `20261129-181149` and `20261129-183427`): 795 of 799 claims final. Status 1: 794, status 4: 1
+(806143 Earth's Embrace, not observable on the server, ADR 1264), not final: 4 (the pair has 2 flips; see
+`final02-status.md` in the set), lost: 0.
+
+The re-auditable verdict set is `final02-verdict-set.tar.zst` in this folder (953 KB compressed, 51 MB unpacked; unpack
+with `zstd -dc final02-verdict-set.tar.zst | tar -x`). It holds both `compare` outputs (`verdicts.json`, `report.md`,
+`alerts.tsv`, `questions.md`), `manifest.json`, the coverage files, `final02-status.json` and `.md`, the class file and
+clause ledger used, the two verify_all `report.json` stamps and `BUILD.txt`, which names the `compare --build` id
+(`1acfd9a9431d9ed1d799fed11e5072471147fee0134d212394429ebd8a82e5fa`), the generation commit (`210dd1b499`) and the
+re-audit command.
