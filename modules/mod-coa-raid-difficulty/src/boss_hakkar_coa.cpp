@@ -234,6 +234,12 @@ namespace
             _clock.Reset();
         }
 
+        void JustRespawned() override
+        {
+            if (!me->IsEngaged())
+                Reset();
+        }
+
         void JustEngagedWith(Unit* /*who*/) override
         {
             _JustEngagedWith();
