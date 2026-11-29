@@ -7279,6 +7279,9 @@ void ManastormMgr::ApplyCreatureHealthScaling(
     if (!creature)
         return;
 
+    uint32 const previousMaxHealth =
+        creature->GetMaxHealth();
+
     uint32 normalizedMaxHealth =
         creature->GetMaxHealth();
 
@@ -7404,6 +7407,20 @@ void ManastormMgr::ApplyCreatureHealthScaling(
     if (!creature->IsInCombat())
     {
         creature->ResetPlayerDamageReq();
+    }
+    else if (finalMaxHealth < previousMaxHealth)
+    {
+        uint32 const playerDamageReq =
+            creature->GetPlayerDamageReq();
+
+        uint32 const scaledPlayerDamageReq =
+            uint32(uint64(playerDamageReq) *
+                finalMaxHealth /
+                previousMaxHealth);
+
+        creature->LowerPlayerDamageReq(
+            playerDamageReq - scaledPlayerDamageReq,
+            false);
     }
 }
 
