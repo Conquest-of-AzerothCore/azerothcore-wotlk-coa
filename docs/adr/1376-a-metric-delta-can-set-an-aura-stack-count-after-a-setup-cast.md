@@ -2,8 +2,8 @@
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-29
-- Decided by: Ranger tool lane 19, under mentor decision M-r35 item 5 (gap 4); shared tool change pending the O-12
-  review
+- Decided by: Ranger tool lane 19, under mentor decision M-r35 item 5 (gap 4); shared tool change approved under O-12
+  by mentor decision M-r37
 
 ## Context
 
