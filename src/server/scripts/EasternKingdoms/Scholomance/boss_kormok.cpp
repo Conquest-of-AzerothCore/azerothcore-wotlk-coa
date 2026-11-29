@@ -16,6 +16,7 @@
  */
 
 #include "CreatureScript.h"
+#include "ObjectMgr.h"
 #include "ScriptedCreature.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
@@ -40,6 +41,11 @@ enum Spells
     SPELL_SUMMON_BONE_MINION4           = 27693,
 
     SPELL_SUMMON_BONE_MINIONS           = 27687
+};
+
+enum BrazierOfBeckoning
+{
+    GO_BRAZIER_OF_BECKONING             = 181045
 };
 
 enum Events
@@ -207,9 +213,39 @@ class spell_kormok_summon_bone_minions : public SpellScript
     }
 };
 
+// 27201 - Summon Kormok DND
+// The CoA client DBC keeps only the dummy effect of this spell; the stock summon of the
+// Brazier of Beckoning, whose spawn script calls Kormok, is restored here.
+class spell_kormok_brazier_of_beckoning : public SpellScript
+{
+    PrepareSpellScript(spell_kormok_brazier_of_beckoning);
+
+    bool Validate(SpellInfo const* /*spell*/) override
+    {
+        return sObjectMgr->GetGameObjectTemplate(GO_BRAZIER_OF_BECKONING) != nullptr;
+    }
+
+    void HandleDummy(SpellEffIndex /*effIndex*/)
+    {
+        Unit* caster = GetCaster();
+        float x, y, z;
+        caster->GetClosePoint(x, y, z, DEFAULT_WORLD_OBJECT_SIZE);
+
+        int32 duration = GetSpellInfo()->GetDuration();
+        caster->SummonGameObject(GO_BRAZIER_OF_BECKONING, x, y, z, caster->GetOrientation(), 0.0f, 0.0f, 0.0f, 0.0f,
+            duration > 0 ? duration / IN_MILLISECONDS : 0, false, GO_SUMMON_TIMED_DESPAWN);
+    }
+
+    void Register() override
+    {
+        OnEffectHit += SpellEffectFn(spell_kormok_brazier_of_beckoning::HandleDummy, EFFECT_0, SPELL_EFFECT_DUMMY);
+    }
+};
+
 void AddSC_boss_kormok()
 {
     RegisterScholomanceCreatureAI(boss_kormok);
     RegisterSpellScript(spell_kormok_summon_bone_mages);
     RegisterSpellScript(spell_kormok_summon_bone_minions);
+    RegisterSpellScript(spell_kormok_brazier_of_beckoning);
 }
