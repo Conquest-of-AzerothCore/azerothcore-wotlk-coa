@@ -8140,15 +8140,44 @@
     },
     {
       "spell": 573060,
-      "kind": "counter_transform",
-      "name": "Falconstrike counter",
+      "name": "Falconstrike counter (four Quick Shots do not transform Quick Shot, the fifth does)",
+      "kind": "metric_delta",
+      "variant": "counter_transform",
+      "label_suffix": "counter_transform",
       "quote": "Every 5th Quick Shot within $573248d transforms into Falconstrike.",
-      "counted_spell": 572732,
-      "replaced_spell": 572732,
-      "replacement": 806443,
-      "transforms": "itself",
+      "trigger_spell": 572732,
+      "learn": [
+        573060
+      ],
+      "setup_casts": [
+        572732,
+        572732,
+        572732,
+        572732
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 2
+      },
+      "trigger_reset_after_setup": true,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "target": "dummy",
       "dummy_distance": 10,
-      "variant": "falconstrike"
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 572732
+      },
+      "before_expected": 572732,
+      "expected": 806443,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 15000,
+      "void_on_cast_failure": true,
+      "observe_source": "Ranger ADR 0040 (mentor decision M-r39): the talent 573060 is known in both phases. Four setup Quick Shots 572732 at the dummy 10 yd away (1700 ms apart, Focus refilled after each, cooldown cleared) leave the counter 573248 at four doses, so the temporary replacement of Quick Shot reads Quick Shot itself (before_expected 572732). After 15000 ms the counter has expired (DurationIndex 8 = 15000 ms) and the phase repeats the four setup Quick Shots and casts the fifth as the timed cast: the fifth Quick Shot removes the counter and applies the ready aura 573338, so the replacement reads Falconstrike 806443 (the level 60 rank). The live logs read exactly this: the counter takes doses 1 to 4 on Quick Shots 1 to 4 and the fifth is still cast as Quick Shot 572732 before Falconstrike 806345 is ready (865 of 868 runs, mentor decision M-r39 appendix A). Before ADR 0040 the server readied Falconstrike after the fourth Quick Shot and this entry would read 806443 in the first phase. The earlier counter_transform entry with transforms itself measured that defect."
     },
     {
       "spell": 806978,
@@ -8318,7 +8347,7 @@
       "dummy_distance": 10,
       "cast_spell": 572732,
       "cast_target": "dummy",
-      "observe_source": "573060 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers the counter 573248 (Effect[0] aura 4 DUMMY, StackAmount 5, DurationIndex 8 = 15000 ms, $573248d) on a Quick Shot 572732 (AscensionRangerFalconstrike.cpp SPELL_FALCONSTRIKE_COUNTER). The talent is learned, one real Quick Shot is cast at the dummy 10 yd away and the counter aura 573248 on the caster ends 15000 ms after the cast (the expiry pair: present just before, absent just after). The counter_transform entry holds the 4-cast swap; this is the window half of claim 154 only."
+      "observe_source": "573060 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers the counter 573248 (Effect[0] aura 4 DUMMY, StackAmount 5, DurationIndex 8 = 15000 ms, $573248d) on a Quick Shot 572732 (AscensionRangerFalconstrike.cpp SPELL_FALCONSTRIKE_COUNTER). The talent is learned, one real Quick Shot is cast at the dummy 10 yd away and the counter aura 573248 on the caster ends 15000 ms after the cast (the expiry pair: present just before, absent just after). The counter_transform entry holds the 5-cast swap; this is the window half of claim 154 only."
     },
     {
       "spell": 806978,
@@ -21034,6 +21063,14 @@
         "800077 behaviour_metric_delta spread_radius"
       ],
       "arithmetic": "$560965a = 560965 Effect[0] EffectRadiusIndex 13 = SpellRadius 13, 10.0 yd (server DBC set), the radius the script searches around the struck enemy (spread->Effects[EFFECT_0].CalcRadius, AnyUnitInObjectRangeCheck adds both combat reaches); spread_cap and spread_radius measure it within the effective edge 10 + 2 x 1.275 = 12.55 yd: copies at 6.0 to 11.3 yd from the struck enemy (11.3 yd is 10% inside the edge), none at 13.5 or 14 yd (beyond it)"
+    },
+    {
+      "label": "520628 effect_value #0",
+      "checked_by": [
+        "520628 behaviour_metric_delta freedom_cap",
+        "520628 behaviour_metric_delta freedom_all"
+      ],
+      "arithmetic": "$i = 520628 MaxAffectedTargets 10 (server DBC set 4e4ed9ba), the cap aura_ascension_ranger_freedom_recipients enforces on the area aura (rev_20261128_02, Ranger ADR 0031: the caster and its 9 nearest grouped units, the caster counted, mentor decision 19 M-r27); freedom_cap measures it: 10 holders of 12 candidates (the caster and eleven grouped allies), and the control freedom_all: 6 of 6 below the cap, which rules out 9 and 11"
     }
   ]
 }

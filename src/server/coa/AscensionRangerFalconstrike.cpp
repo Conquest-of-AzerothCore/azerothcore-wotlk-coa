@@ -90,7 +90,7 @@ public:
         {
             player->CastSpell(player, SPELL_FALCONSTRIKE_COUNTER, true);
             Aura const* counter = player->GetAura(SPELL_FALCONSTRIKE_COUNTER, player->GetGUID());
-            if (counter && uint32(counter->GetStackAmount()) + 1 >= counter->GetSpellInfo()->CalcMaxAuraStacks(player))
+            if (counter && uint32(counter->GetStackAmount()) >= counter->GetSpellInfo()->CalcMaxAuraStacks(player))
             {
                 int32 remaining = counter->GetDuration();
                 player->CastSpell(player, SPELL_FALCONSTRIKE_READY, true);
