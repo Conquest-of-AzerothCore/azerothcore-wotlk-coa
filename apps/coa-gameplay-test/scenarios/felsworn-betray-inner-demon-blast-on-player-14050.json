@@ -186,14 +186,18 @@
       "equals": 0
     },
     {
+      "action": "wait",
+      "label": "Let every blast land",
+      "ms": 1500
+    },
+    {
       "action": "assert",
       "label": "Betray during Inner Demon blasts the dueling player once",
       "actor": "f",
       "metric": "spell_damage_count",
       "spell": 804349,
       "target": "w",
-      "equals": 1,
-      "within_ms": 1500
+      "equals": 1
     }
   ]
 }
