@@ -2,8 +2,9 @@ import unittest
 
 from behaviours import BEHAVIOUR_METRIC_DELTA, LEARNED_CONTRAST, behaviour_scenario
 from compare import Verdict, judge_behaviour
-from coverage import (BEHAVIOUR, DATA, EVENT, METRIC_EVIDENCE, STATE, STATE_PROMISES, clause_coverage,
+from coverage import (BEHAVIOUR, DATA, EVENT, METRIC_EVIDENCE, READBACK, STATE, STATE_PROMISES, clause_coverage,
                       metric_evidence, state_promises)
+from kinds import portal_teleport
 from kinds.portal_teleport import DEFAULT_LOCATION, portal_teleport_spec
 from profile import CASTER, DBC_DIR
 import run
@@ -172,40 +173,35 @@ class PortalTeleportTests(unittest.TestCase):
         self.assertEqual(judge_behaviour(base_verdict(expectation),
                                          FakeRun(seeded_values(expectation.model)), expectation).status, 'ok')
 
-    def test_evidence_rows_classify_portal_metrics_and_do_not_override_base_tables(self):
+    def test_evidence_rows_classify_portal_metrics_and_leave_teleport_reads_to_the_base_tables(self):
+        self.assertEqual(portal_teleport.METRIC_EVIDENCE, {'nearby_gameobject_count': EVENT})
+        self.assertFalse(hasattr(portal_teleport, 'STATE_PROMISES'))
         self.assertNotIn('nearby_gameobject_count', METRIC_EVIDENCE)
-        self.assertNotIn('map_id', METRIC_EVIDENCE)
-        self.assertNotIn('position_y', METRIC_EVIDENCE)
-        self.assertNotIn('map_id', STATE_PROMISES)
-        self.assertNotIn('position_y', STATE_PROMISES)
+        self.assertEqual(METRIC_EVIDENCE['map_id'], READBACK)
+        self.assertEqual(METRIC_EVIDENCE['position_y'], STATE)
         self.assertEqual(metric_evidence()['nearby_gameobject_count'], EVENT)
-        self.assertEqual(metric_evidence()['map_id'], STATE)
+        self.assertEqual(metric_evidence()['map_id'], READBACK)
         self.assertEqual(metric_evidence()['position_y'], STATE)
-        self.assertIn('map_id', state_promises())
-        self.assertNotIn('position_y', state_promises())
+        self.assertNotIn('map_id', state_promises())
+        self.assertEqual(state_promises()['position_y'], STATE_PROMISES['position_y'])
         build = 'c' * 64
         label = '809935 behaviour_metric_delta portal_teleport'
         ok = Verdict(label, 'ok', 1.0, 1.0, 1.0, 1.0, '', 's', DREAM_BOUGH, DREAM_BOUGH,
                      BEHAVIOUR_METRIC_DELTA, build=build, detail={'metric': 'nearby_gameobject_count'})
         clauses = [{'spell': DREAM_BOUGH, 'clause': ENTRY['quote'], 'kind': 'claim', 'labels': [label]}]
         self.assertEqual(clause_coverage(clauses, [ok], build).evidence[0][1], BEHAVIOUR)
-        map_ok = Verdict('804743 behaviour_metric_delta dest', 'ok', 1.0, 1.0, 1.0, 1.0, '', 's', 804743, 804743,
-                         BEHAVIOUR_METRIC_DELTA, build=build,
-                         detail={'metric': 'map_id', 'contrast': LEARNED_CONTRAST})
-        tp_clause = [{'spell': 804743, 'clause': 'Teleports you to Dream Bough.', 'kind': 'claim',
-                      'labels': ['804743 behaviour_metric_delta dest']}]
-        self.assertEqual(clause_coverage(tp_clause, [map_ok], build).evidence[0][1], BEHAVIOUR)
-        for non_tp_text in ('Increases Armor by 10%.', 'Reduces the cooldown of Dreamway by 50%.',
-                            'Creates a portal.'):
-            non_tp = [{'spell': 804743, 'clause': non_tp_text, 'kind': 'claim',
-                       'labels': ['804743 behaviour_metric_delta dest']}]
-            self.assertEqual(clause_coverage(non_tp, [map_ok], build).evidence[0][1], DATA)
-        pos_y_ok = Verdict('804743 behaviour_metric_delta y', 'ok', 1.0, 1.0, 1.0, 1.0, '', 's', 804743, 804743,
-                           BEHAVIOUR_METRIC_DELTA, build=build,
-                           detail={'metric': 'position_y', 'contrast': LEARNED_CONTRAST})
-        pos_clause = [{'spell': 804743, 'clause': 'Teleports you to Dream Bough.', 'kind': 'claim',
-                       'labels': ['804743 behaviour_metric_delta y']}]
-        self.assertEqual(clause_coverage(pos_clause, [pos_y_ok], build).evidence[0][1], DATA)
+        for metric, teleport_evidence in (('map_id', DATA), ('position_y', BEHAVIOUR)):
+            read_label = f'804743 behaviour_metric_delta {metric}'
+            read_ok = Verdict(read_label, 'ok', 1.0, 1.0, 1.0, 1.0, '', 's', 804743, 804743,
+                              BEHAVIOUR_METRIC_DELTA, build=build,
+                              detail={'metric': metric, 'contrast': LEARNED_CONTRAST})
+            for text, expected in (('Teleports you to Dream Bough.', teleport_evidence),
+                                   ('Increases Armor by 10%.', DATA),
+                                   ('Reduces the cooldown of Dreamway by 50%.', DATA),
+                                   ('Creates a portal.', DATA)):
+                with self.subTest(metric=metric, text=text):
+                    clause = [{'spell': 804743, 'clause': text, 'kind': 'claim', 'labels': [read_label]}]
+                    self.assertEqual(clause_coverage(clause, [read_ok], build).evidence[0][1], expected)
 
     def test_invalid_spec_fields_are_refused(self):
         for bad in (

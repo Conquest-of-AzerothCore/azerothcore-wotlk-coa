@@ -35,9 +35,10 @@ harness changes.
   after portal spawn and verifies `owned_gameobject_count == 0` and `nearby_gameobject_count == 0`.
 - **Chronological milestone judging:** Creation is judged before requiring downstream click measurements, so a failed
   portal spawn alerts instead of becoming `unmeasured` when `use_nearby_gameobject` aborts.
-- **Validation & evidence rows:** `label_suffix` must be a non-empty trimmed string. Registers `nearby_gameobject_count`
-  (`event`), `map_id` (`state`, `STATE_PROMISES: r'teleport\w*|return\w*'`), and `position_y` (`state`, no
-  `STATE_PROMISES`, parallel to `position_x` in `displacement.py`) on the module (`owned_gameobject_count`,
-  `gameobject_remaining_ms`, and `position_x` come from existing option modules).
+- **Validation & evidence rows:** `label_suffix` must be a non-empty trimmed string. Registers
+  `nearby_gameobject_count` (`event`) on the module, the metric of every verdict the kind writes. `map_id`
+  (`readback`) and `position_y` (`state`, promised by `teleport`) are base `coverage.py` rows (ADR 1332), which the
+  module does not override (ADR 1339); `owned_gameobject_count`, `gameobject_remaining_ms`, and `position_x` come from
+  existing option modules.
 
 Primalist: Dreamway portals `809935` (`376296`), `809936` (`376297`), `809937` (`376298`), `809938` (`376299`).

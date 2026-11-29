@@ -12,8 +12,7 @@ from values import Expectation, dataset, facts_of, required_aura_steps
 KIND = 'portal_teleport'
 ORDER = 65
 METRIC = 'nearby_gameobject_count'
-METRIC_EVIDENCE = {METRIC: 'event', 'map_id': 'state', 'position_y': 'state'}
-STATE_PROMISES = {'map_id': r'teleport\w*|return\w*'}
+METRIC_EVIDENCE = {METRIC: 'event'}
 MEMBER, OUTSIDER = 'member', 'outsider'
 DEFAULT_LOCATION = {'map': 0, 'x': -9458.0, 'y': 42.0, 'z': 55.5}
 DEFAULT_DESTINATION_TOLERANCE_YD = 10.0
