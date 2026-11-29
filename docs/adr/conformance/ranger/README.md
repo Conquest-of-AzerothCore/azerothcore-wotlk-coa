@@ -44,6 +44,8 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0038](0038-dust-toss-forces-the-attackers-white-swings-to-miss.md) | Dust Toss forces the dusted attacker's white swings to miss | accepted |
 | [0039](0039-barbed-quills-proc-row-follows-its-later-file.md) | Barbed Quills procs on Wild Strike, Flank and Quills: its spell_proc row follows the later file | accepted |
 | [0040](0040-falconstrike-is-ready-after-the-fifth-quick-shot.md) | Falconstrike is ready after the fifth Quick Shot, not the fourth | accepted |
+| [0044](0044-owner-rulings-of-2026-11-29-that-keep-the-server.md) | Owner rulings of 2026-11-29 that keep the server as it is | accepted; no server change |
+| [0045](0045-ranger-client-texts-say-nature.md) | Ranger client texts say Nature where the spell deals Nature damage | accepted; client text only |
 
 ## Count of record
 
