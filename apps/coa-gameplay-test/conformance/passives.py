@@ -84,6 +84,8 @@ BEHAVIOUR_LABELS = {
     'hit_ratio': lambda entry: [f"{entry['spell']} behaviour_hit_ratio"
                                 + (f" {entry['label_suffix']}" if entry.get('label_suffix') else '')],
     'cast_stat_ratio': lambda entry: [f"{entry['spell']} behaviour_ratio"],
+    'cast_leech_ratio': lambda entry: [f"{entry['spell']} {entry['heal_spell']} behaviour_ratio"
+                                       + (f" {entry['label_suffix']}" if entry.get('label_suffix') else '')],
     'duration_refresh': lambda entry: [f"{entry['spell']} behaviour_duration_refresh"],
     'amount_delta': lambda entry: [f"{entry['spell']} behaviour_amount_delta"],
     'duration': lambda entry: [f"{entry['spell']} behaviour_duration"],
