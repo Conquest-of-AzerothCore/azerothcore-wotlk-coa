@@ -133,7 +133,7 @@ Second round, keeping scaled values out of stored state:
   open an active entry with no stat read: their `HEAL` effect has no coefficient row, a DBC bonus multiplier of 0 and no
   `spell_bonus_data` row; Blood Feast has no family flags and no `SpellAffect.dbc` row, so no spell modifier reaches its
   coefficient, and Soul Gorge has damage class none, so the native heal bonus returns before any coefficient. Their
-  amounts are unchanged.
+  amounts are unchanged, so they are accepted as they are, without a list of excluded ids.
 
 Inherited lines added: `Spell.cpp` (the include and the scope line in `HandleEffects`, above the inherited comment of
 `CalculateSpellDamage`), `Unit.cpp`
@@ -190,32 +190,58 @@ checked on, and their accuracy for other classes and specializations is unknown.
   its own frame while the outer frame is open.
 - An amount a script derives inside the frame from the factored amount carries F: it lands at the top's term where R
   also scales its channel, and at `G / R` of it where R does not (a resource, an absorb). The converted hooks read
-  another coefficient-row spell's value (`Amount`) inside a frame only for Templar Divine Charge 527269 (527270 effect
-  2) and Chakra of Light 803160 (803159 or 803844 effect 0); a different spell never matches, so these values keep
-  own-level terms (Chakra of Light is skipped by R anyway).
+  another coefficient-row spell's value (`Amount`) inside a frame for Divine Trample 527269, the damage of the Templar's
+  Divine Charge (527270 effect 2), and for Chakra of Light 803160 (803159 or 803844 effect 0). For Divine Trample the
+  Templar hook keys the reader of the 527270 row on the 527269 frame while that amount is computed (a `thread_local`
+  in `AscensionTemplarContracts.cpp`), so its terms get the factors of the tick. Chakra of Light keeps own-level terms,
+  as a different spell never matches; it is on the explicit skip list, so its frame is inactive anyway. The Starcaller's
+  Starfire Shot reads Starfire Shot 801977 effect 0, which has no coefficient row.
 - Reach at this revision: the spell power, healing power and attack power bonuses of the server's damage and heal
   bonus calculation (`SpellDamageBonusDone`, `SpellHealingBonusDone`, the flat spell power of `MeleeDamageBonusDone`),
-  and the stat reads of the `ModifySpellEffectBaseValue` hooks of the eight finished classes: the coefficient tables
-  of the Necromancer, Witch Hunter, Templar, Witch Doctor, Sun Cleric, Cultist and Felsworn (with the Felsworn
-  `Shadowflame` helper), the Sun Cleric Horusath Blast attack power talent term, Justice fire spell power difference
-  and Devotion bonus (`AscensionSunClericDevotion.cpp`), the Felsworn Ruin spell power and Agility talent terms, and
-  the Primalist Seismic Smash, Mountain Fury and Lesser Spirit Charge terms. The weapon damage of weapon strikes with
-  its attack power part, and the flat points of ranked weapon effects.
-  Other class bonuses (the unfinished classes), the Witch Hunter bonuses computed outside its table (Heartseeking
-  bounty, Shadow Rage, the tonic heal), stat terms computed by individual spell handlers or scripts (`spell_bonus`
-  terms of stock family handlers in `EffectWeaponDmg`, the weapon-based amount of the Ascension health percent damage
-  effect with misc value 1), a flat value passed as custom base points and spells cast on behalf of another unit keep
-  the own-level terms.
+  and the stat reads of the `ModifySpellEffectBaseValue` hooks of every CoA class with such a read, where the player
+  casts the spell. Finished classes: the coefficient tables of the Necromancer, Witch Hunter, Templar (with Divine
+  Trample), Witch Doctor, Sun Cleric, Cultist and Felsworn (with the Felsworn `Shadowflame` helper), the Sun Cleric
+  Horusath Blast attack power talent term, Justice fire spell power difference and Devotion bonus
+  (`AscensionSunClericDevotion.cpp`), the Felsworn Ruin spell power and Agility talent terms, and the Primalist Seismic
+  Smash and Mountain Fury terms. Other classes: the coefficient tables of the Pyromancer, Starcaller, Tinker,
+  Venomancer (with an ally's Envenomed Jet, read through `StatTermSpellPower` and `StatTermAttackPower` on the ally) and
+  Knight of Xoroth, the Barbarian Throw Weapon Agility, Ancestral Strike and Crush Strength and Shattered Spear ranged
+  attack power terms, the Bloodmage Spirit, Stamina and Agility terms of its `HEAL` and Shadow Strength effects, the
+  Chronomancer Singularity Core spell power and ranged attack power terms, the Guardian Spiked Reinforcement Stamina
+  term and the Ranger Quick-Witted attack power term. The weapon damage of weapon strikes with its attack power part,
+  and the flat points of ranked weapon effects.
+  Spells cast by a summoned unit or device never open an active frame (the caster is not a player, or the original
+  caster differs), so their terms keep own-level values even where the read is converted: the Primalist's Lesser
+  Spirit Charge 572830 (cast only by the spirit, `AscensionPrimalistLifeSpirit.cpp`; its two reads are converted but
+  inert), the Runemaster's Rift Explosion 707466 (triggered on the rift clone by the 707465 aura, left unconverted), the
+  Tinker's Overcharge: Restorative Beacon 560710 (cast by the beacon) and the Tinker, Venomancer and Knight of Xoroth
+  table rows cast by a summon. Also kept at own-level terms: the Witch Hunter bonuses computed outside its table
+  (Heartseeking bounty, Shadow Rage, the tonic heal), stat terms computed by individual spell handlers or scripts
+  (`spell_bonus` terms of stock family handlers in `EffectWeaponDmg`, the weapon-based amount of the Ascension health
+  percent damage effect with misc value 1), a flat value passed as custom base points and spells cast on behalf of
+  another unit.
   The target may be a player or a unit a player controls (pet, guardian, totem) of the same battleground, as for R.
+- Intended configuration (owner decision of 2026-11-30): the key is meant to be enabled with
+  `CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel` on. Measured on the production geared protocol (lift to
+  59, own levels 10 / 15 / 20 / 29 / 45, lever 1 on), a lifted Sun Cleric's Solar Prayer heals 0.995 / 1.003 / 1.002 /
+  1.005 / 0.998 of the top player's heal with both keys on, and 1.229 / 1.208 / 1.186 / 1.153 / 1.059 with this key on
+  and `FollowLiftLevel` off.
 - The Witch Hunter hook's Stamina reads for Noctis Protection 681099 and Gaze of the Black Knight 802138 effect 2 feed
   absorb auras and stay live; Noctis Blade's parry rating term stays live (combat ratings are out of scope).
-- Reads left unconverted in the finished-class hooks, each with its reason: values that are not one of the four stat
-  terms (Sun Cleric Dawnbreak block value, Felsworn Hateforged Barrier maximum health, an absorb, Templar Mending
-  Ward parry rating); reads that only feed effects that never open an active frame (Felsworn Manaburn 805248 power
-  burn, Spellbreak 804809 power drain, Fel Scales 500531 resistance aura; Primalist Rock Barrier 503630 armor aura,
-  Neptulon's Wrath 807467 trigger value); the owner's attack power read for a pet's bleed (Primalist Rexxar's Might,
-  Primal Shred). A coefficient-table read whose row is an aura effect (periodic damage, absorb) is converted with its
-  table but never matches, as an aura effect index never opens an active frame.
+- Reads left unconverted in the class hooks, each with its reason: values that are not one of the four stat terms
+  (Sun Cleric Dawnbreak, Guardian Ram and Knight of Xoroth Shieldgore block value, Felsworn Hateforged Barrier maximum
+  health, Starcaller maximum mana, Templar Mending Ward parry rating, Guardian and Knight of Xoroth defense and block
+  ratings, Bloodmage Bloodmoon Strength dodge rating); reads that only feed effects that never open an active frame
+  (Felsworn Manaburn 805248 power burn, Spellbreak 804809 power drain, Fel Scales 500531 resistance aura; Primalist Rock
+  Barrier 503630 armor aura, Neptulon's Wrath 807467 and Stormbringer Surge of Might 520083 trigger values; Barbarian
+  Born in Blood 560521 periodic heal, Puncture Wound 804143 periodic damage, Mak'gora 801753 / 803908 heal absorb;
+  Bloodmage Heartbreak, Darkfallen Lament 630874 and Enraging Wound 560589 health leech; Guardian Resilient
+  Constitution 707140 maximum health aura and Reverberations 520651 proc aura; Starcaller Pulverizing 805436 spell
+  modifier; Knight of Xoroth Black Shield 805680 absorb; Reaper Spectral Warden absorb and Soul Splinter periodic
+  damage; Runemaster Riftblade mana and Fracture power burn); the owner's attack power read for a pet's bleed
+  (Primalist Rexxar's Might, Primal Shred) and for a summon's cast (Runemaster Rift Explosion). A coefficient-table
+  read whose row is an aura effect (periodic damage, absorb) is converted with its table but never matches, as an aura
+  effect index never opens an active frame.
 - The int32 rounding of a scaled spell power read moves a term by at most half a point of spell power.
 - With factors, a physical strike that is neither normalized nor item-masked computes its weapon damage live instead of
   reading the stored fields; both are the same computation with current stats.
@@ -252,9 +278,20 @@ checked on, and their accuracy for other classes and specializations is unknown.
   term from the minion's percent part, both with `F = G`; Witch Hunter Desecrate, scaled by R at runtime, with
   `G / R`; windows that exclude a missing, inverted or doubled factor, `G / R` where `G` is due and `G` where `G / R`
   is due; reads equal before and after the casts).
+  `battleground-stat-term-parity-terms-{off,on}` adds Divine Trample (its window excludes a missing attack power or
+  spell power factor) and, with item stat auras raising Spirit, Stamina and Fire spell power, separate windows for the
+  Witch Doctor Spirit factor, the Primalist Stamina factor and the school choice of Hexfire (Fire over Nature) and of
+  the Felsworn `Shadowflame` helper (Fire over Shadow), each excluding the window of a missing factor or the other
+  school. `battleground-stat-term-parity-unfinished-classes-{a,b}-{off,on}` cover one converted read per other class
+  that a player-cast spell reaches (Barbarian Shattered Spear ranged attack power, Bloodmage Vitality for Later Spirit,
+  Ranger Quick-Witted attack power, Pyromancer Flare Bolt, Tinker Bomb Toss spell power and ranged attack power,
+  Starcaller Starcall, Knight of Xoroth Chainwhip spell power and attack power, Venomancer Venom Bolt), and a hook
+  `HealingPower` read (Sun Cleric Illumination on itself), with the same window rules.
   Purifier's Edge 803357 has Spell.dbc school mask Physical + Fire, which the
   stock load rule of `SpellMgr::LoadSpellInfoCustomAttributes` reduces to Fire (a Physical bit mixed with a magic
-  school is removed): its hits take no armor and read Fire spell power, both asserted. Primary stat reads
-  (`StatTermReader::Stat`) are driven by the Witch Doctor Spirit and Primalist Stamina terms of the classes pair. Not
-  driven by a scenario: a form-replaced or disarmed weapon damage, the Starcaller arcane term, and the weapon factor
-  `F_w` apart from the fixed-damage sword of Smite Evil (the other windows cover the weapon roll).
+  school is removed): its hits take no armor and read Fire spell power, both asserted. Not driven by a scenario: a
+  form-replaced or disarmed weapon damage, the Starcaller arcane term of weapon damage, the weapon factor `F_w` apart
+  from the fixed-damage sword of Smite Evil (the other windows cover the weapon roll), the Chronomancer Singularity Core
+  terms (a proc-triggered normalized weapon strike whose window would need a ranged weapon model), and the Guardian
+  Spiked Reinforcement Stamina term (its hits carry a dynamic Guardian modifier that the chain does not model: off 555
+  against 549 derived, while the on/off ratio 0.846 matches the factor's 0.848).
