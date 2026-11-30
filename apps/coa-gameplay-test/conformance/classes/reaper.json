@@ -1124,7 +1124,7 @@
     },
     {
       "spell": 300553,
-      "name": "Soul Protector (shadow resistance +21)",
+      "name": "Soul Protector (shadow resistance +22)",
       "kind": "metric_delta",
       "variant": "resistance_shadow",
       "label_suffix": "resistance_shadow",
@@ -1137,16 +1137,16 @@
         "school": 5
       },
       "before_expected": 0,
-      "expected": 21,
-      "expected_gain": 21,
-      "tolerance": 1.05,
+      "expected": 22,
+      "expected_gain": 22,
+      "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "300553 Effect[1] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 127, BasePoints 0, RealPointsPerLevel 0.35: 0.35 x 60 = 21 at level 60 (the tooltip's ${$ppl2} = 21). Shadow resistance gain over a Soul Tap 807397 self cast, learned contrast. Tolerance 1.05 = the owner's standing 5% on stated numbers (G-19); prove-03 read 22 in both runs (the c0 effect_value e1 read was tolerated as well), the stock CalcValue adds the effect's DieSides point to the per-level points."
+      "observe_source": "300553 Effect[1] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 127 (every school), BasePoints 0, DieSides 1, RealPointsPerLevel 0.35 (float 0.3499999940): SpellEffectInfo::CalcValue (SpellInfo.cpp:479-516) adds int32(60 x 0.35f) = 21 (the float product rounds to 21.0) and the DieSides 1 roll of 1: 22 at level 60, no SPELLMOD on it. Owner rule 2026-11-30 (brief-common.md: live logs, then DBC, then tooltip): no live log carries a resistance value, so the DBC value 22 is expected, not the tooltip's rendered ${$ppl2} = 21 (text-align). Judged exactly. Shadow resistance read on the caster: 0 before (talent unknown), 22 after learning 300553; trigger 807397 is the harmless cast of both phases."
     },
     {
       "spell": 300553,
-      "name": "Soul Protector (fire resistance +21)",
+      "name": "Soul Protector (fire resistance +22)",
       "kind": "metric_delta",
       "variant": "resistance_fire",
       "label_suffix": "resistance_fire",
@@ -1159,12 +1159,12 @@
         "school": 2
       },
       "before_expected": 0,
-      "expected": 21,
-      "expected_gain": 21,
-      "tolerance": 1.05,
+      "expected": 22,
+      "expected_gain": 22,
+      "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "300553 Effect[1] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 127 (every school), 0.35 per level = 21 at level 60. Fire resistance gain over a Soul Tap 807397 self cast, learned contrast. Tolerance 1.05 = the owner's standing 5% on stated numbers (G-19); prove-03 read 22 in both runs (the c0 effect_value e1 read was tolerated as well), the stock CalcValue adds the effect's DieSides point to the per-level points."
+      "observe_source": "300553 Effect[1] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 127 (every school), BasePoints 0, DieSides 1, RealPointsPerLevel 0.35 (float 0.3499999940): SpellEffectInfo::CalcValue (SpellInfo.cpp:479-516) adds int32(60 x 0.35f) = 21 (the float product rounds to 21.0) and the DieSides 1 roll of 1: 22 at level 60, no SPELLMOD on it. Owner rule 2026-11-30 (brief-common.md: live logs, then DBC, then tooltip): no live log carries a resistance value, so the DBC value 22 is expected, not the tooltip's rendered ${$ppl2} = 21 (text-align). Judged exactly. Fire resistance read on the caster: 0 before (talent unknown), 22 after learning 300553; trigger 807397 is the harmless cast of both phases."
     },
     {
       "spell": 573071,
