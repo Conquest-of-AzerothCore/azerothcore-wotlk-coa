@@ -73,6 +73,7 @@ ECONOMY_EVENTS = {
 SPELL_DAMAGE_METRICS = {'spell_damage_count', 'spell_damage_total', 'spell_damage_min', 'spell_damage_max'}
 SPELL_HEAL_METRICS = {'spell_heal_count', 'spell_heal_total', 'spell_heal_min', 'spell_heal_max',
                       'spell_effective_heal_total'}
+SPELL_EXTREMUM_METRICS = {'spell_damage_min', 'spell_damage_max', 'spell_heal_min', 'spell_heal_max'}
 METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
     'spell_power_cost', 'position_o', 'avoidance_samples', 'spell_effect_kind', 'spell_effect_misc', 'movie_exists',
     'item_random_property', 'item_suffix_factor', 'item_enchantment', 'item_guid', 'item_soulbound', 'item_duration',
@@ -1529,7 +1530,8 @@ def validate(scenario, clock=REAL_CLOCK):
                     'spell_immune', 'spell_effect_immune',
                     'spell_log_count', 'spell_absorb_total', 'spell_resist_total', 'spell_damage_with_resist_total',
                     'spell_uses_armor', 'pet_aura_amount', 'pet_aura_amplitude_ms', 'spell_heal_absorb_total',
-                    'spell_energize_count', 'spell_energize_total', 'spell_proc_count', 'spell_proc_chance', 'spell_proc_cooldown_ms',
+                    'spell_energize_count', 'spell_energize_total', 'spell_proc_count', 'spell_proc_chance',
+                    'spell_proc_cooldown_ms',
                     'aura_proc_rate',
                     'temporary_spell_replacement',
                     'cast_failure',
@@ -1954,6 +1956,8 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(snapshots.get(step['relative_to']) == shape, f'{where}: missing or incompatible snapshot')
             if 'ratio_to' in step:
                 require(step['ratio_to'] in snapshots, f'{where}: missing ratio snapshot')
+            require(metric not in SPELL_EXTREMUM_METRICS or not {'relative_to', 'ratio_to'} & step.keys(),
+                    f'{where}: a spell extremum is not compared to a snapshot')
             if action == 'snapshot':
                 name = step['save_as']
                 require(isinstance(name, str) and ACTOR_ID.fullmatch(name), f'{where}: invalid snapshot name')

@@ -1890,6 +1890,14 @@ class RunnerTests(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, 'resisted only filters spell damage events'):
                             run.validate(scenario)
                     assertion.pop('resisted')
+                    for key in ('relative_to', 'ratio_to'):
+                        snapshot = {'action': 'snapshot', 'actor': 'caster', 'target': 'target',
+                                    'metric': f'spell_{kind}_{bound}', 'spell': 116, 'save_as': 'before'}
+                        compared = copy.deepcopy(scenario)
+                        compared['steps'].insert(len(compared['steps']) - 1, snapshot)
+                        compared['steps'][-1][key] = 'before'
+                        with self.assertRaisesRegex(ValueError, 'a spell extremum is not compared to a snapshot'):
+                            run.validate(compared)
                     assertion.pop('spell')
                     with self.assertRaisesRegex(ValueError, 'metric needs spell'):
                         run.validate(scenario)

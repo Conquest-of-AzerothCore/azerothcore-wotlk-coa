@@ -855,6 +855,7 @@ with the log's resisted amount; periodic damage always reads unresisted. `period
 ticks (true) or only the direct hits (false) of the spell. Values accumulate
 throughout the scenario; use snapshots and `relative_to` around a cast.
 `spell_damage_min` and `spell_damage_max` read the smallest and largest hit in the same filtered sample.
+The four spell damage and healing extrema take no `relative_to` or `ratio_to`.
 A named `target` filters by its recorded GUID, so the hit can still be counted after the target despawns.
 `caster_entry` (in place of `entry`, `pet` and `caster`) counts every caster of that creature entry from the recorded
 events, as the `owned_creature_*` metrics resolve it, without a live creature (a creature another unit summoned, alive
