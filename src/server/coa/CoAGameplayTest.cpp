@@ -5095,6 +5095,16 @@ private:
             GameObject* object = player->FindNearestGameObject(step.get<uint32>("entry"), 20.0f);
             return object && player->HaveAtClient(object) ? 1.0 : 0.0;
         }
+        if (metric == "nearby_gameobject_client_activate")
+        {
+            GameObject* object = player->FindNearestGameObject(step.get<uint32>("entry"), 20.0f);
+            Require(object != nullptr, "Client activate metric needs a nearby gameobject");
+            Actor const& actor = _actors.at(step.get<std::string>("actor"));
+            auto itr = actor.unitValues.find(object->GetGUID().GetRawValue());
+            if (itr == actor.unitValues.end() || !itr->second.count(GAMEOBJECT_DYNAMIC))
+                return -1;
+            return (itr->second.at(GAMEOBJECT_DYNAMIC) & GO_DYNFLAG_LO_ACTIVATE) ? 1 : 0;
+        }
         if (metric == "loot_bloodforged")
         {
             Loot* window = nullptr;

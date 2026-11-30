@@ -1401,6 +1401,9 @@ gameobject within 20 yards (0 when none); it does not verify client rendering.
 height under it (negative when buried); it requires a gameobject to exist within 20 yards.
 `nearby_gameobject_at_client` takes `entry` and is 1 while the nearest such gameobject within 20 yards is in
 the player's client-visible set. Owners always see their own objects, so per-player visibility needs a world spawn.
+`nearby_gameobject_client_activate` takes `entry` and `actor` and is 1 while the last values update the actor's client
+received for the nearest such gameobject within 20 yards set its quest-activate flag, 0 when it cleared it, and -1
+when no values update for it arrived (create blocks are not read).
 `voidportal_group` returns the active Void Portal spawn group id, or 0 while the manager has no portal up.
 ### Encounter timelines
 
