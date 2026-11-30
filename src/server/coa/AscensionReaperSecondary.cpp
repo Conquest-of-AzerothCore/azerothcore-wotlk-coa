@@ -39,7 +39,9 @@ enum ReaperSecondarySpells : uint32
     SPELL_GHOSTLY_WEAPON_FROST = 804474,
     SPELL_LAMENTING = 705397,
     SPELL_LAMENTING_HEAL = 807420,
-    SPELL_SHADE = 573038
+    SPELL_SHADE = 573038,
+    SPELL_DEATHSTALKER = 804054,
+    SPELL_ANXIETY = 807776
 };
 
 void HealFromDamage(Player* player, uint32 reference, uint32 helper, uint32 damage)
@@ -297,6 +299,30 @@ class aura_ascension_ghostly_weapon : public AuraScript
     }
 };
 
+class spell_ascension_reaper_deathstalker : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_reaper_deathstalker);
+
+    bool Validate(SpellInfo const* info) override
+    {
+        return info->Id == SPELL_DEATHSTALKER && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_TRIGGER_SPELL &&
+            info->Effects[EFFECT_1].TriggerSpell == SPELL_ANXIETY && ValidateSpellInfo({SPELL_ANXIETY});
+    }
+
+    void AnxietyOnlyOnHumanoids(SpellEffIndex effIndex)
+    {
+        Unit* target = GetHitUnit();
+        if (target && !target->IsPlayer() && target->GetCreatureType() != CREATURE_TYPE_HUMANOID)
+            PreventHitDefaultEffect(effIndex);
+    }
+
+    void Register() override
+    {
+        OnEffectLaunchTarget += SpellEffectFn(spell_ascension_reaper_deathstalker::AnxietyOnlyOnHumanoids, EFFECT_1,
+            SPELL_EFFECT_TRIGGER_SPELL);
+    }
+};
+
 class reaper_secondary_metadata : public GlobalScript
 {
 public:
@@ -335,4 +361,5 @@ void AddSC_AscensionReaperSecondary()
     RegisterSpellScript(aura_ascension_crimson_thirst);
     RegisterSpellScript(aura_ascension_reaper_shade);
     RegisterSpellScript(aura_ascension_ghostly_weapon);
+    RegisterSpellScript(spell_ascension_reaper_deathstalker);
 }
