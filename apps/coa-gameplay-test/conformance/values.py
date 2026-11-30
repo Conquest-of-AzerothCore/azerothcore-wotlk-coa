@@ -8,9 +8,11 @@ from typing import Mapping, Sequence
 from block_value import block_value_steps
 from classes import PASSIVE_ATTRIBUTE, ClassSpell, DataSet, dataset
 from profile import (CASTER, DBC_DIR, EQUIP_FIELDS, WEAPON_REQUIREMENT_FIELDS, armed, base_steps, character_of,
-                     known_aura_label, measurement, player_fixture, server_requirement, skill_target)
-from tooltip import (MIXED_PERIOD, OVER_TICKS, PERMANENT_DURATION_MS, TICKING_AURAS, CasterStats, Displayed,
-                     ForcedPoints, Records, Tooltip, Unreadable, mixed_period_reason, period_reading, read_tooltip)
+                     healing_power_steps, known_aura_label, measurement, player_fixture, server_requirement,
+                     skill_target, token_reads)
+from tooltip import (BONUS_HEALING, FIRST_EFFECT_DIGIT, MIXED_PERIOD, OVER_TICKS, PERMANENT_DURATION_MS, TICKING_AURAS,
+                     CasterStats, Displayed, ForcedPoints, Records, Tooltip, Unreadable, mixed_period_reason,
+                     period_reading, read_tooltip)
 
 CHECKS = ('effect_value', 'aura_amount', 'aura_duration_ms', 'max_stacks', 'spell_duration', 'power_cost',
           'cooldown_ms', 'known_aura', 'effect_radius', 'aura_amplitude_ms')
@@ -70,7 +72,7 @@ EXT_NOTE = re.compile(r'@ext:.*:ext@', re.DOTALL)
 OWN_DURATION = re.compile(r'\$(\d*)[dD]')
 EFFECT_KINDS = ('flat', 'percent', 'duration_ms')
 EFFECT_TOKEN = re.compile(r'\$(?:/\d+;)?(?P<spell>\d*)[sSmM](?P<digit>[1-3])')
-RADIUS_TOKEN = re.compile(r'\$(?:/\d+;)?(?P<spell>\d*)[aA](?P<digit>[1-3])')
+RADIUS_TOKEN = re.compile(r'\$(?:/\d+;)?(?P<spell>\d*)[aA](?P<digit>[1-3]?)')
 STACKS_TOKEN = re.compile(r'\$(?P<spell>\d*)[uU]')
 LEVEL_PLACEHOLDER_STAT = 1.0
 Z_99 = 2.576
@@ -227,6 +229,7 @@ def structure_stats(class_file: dict, known_spells: frozenset[int] = frozenset()
         sp_by_school={school: LEVEL_PLACEHOLDER_STAT for school in range(1, 7)},
         stats={stat: LEVEL_PLACEHOLDER_STAT for stat in range(5)},
         known_spells=known_spells,
+        bonus_healing=LEVEL_PLACEHOLDER_STAT if BONUS_HEALING in token_reads(class_file) else None,
         **character_of(class_file, skills))
 
 
@@ -596,7 +599,7 @@ def foreign_radius(records: Records, rank_id: int, shown: Displayed,
                   if token_spell(match.group('spell'), rank_id, shown) == shown.spell_id), None)
     if token is None:
         return None, f'{shown.kind} token of spell {shown.spell_id} without a readable effect'
-    effect = int(token.group('digit')) - 1
+    effect = int(token.group('digit') or FIRST_EFFECT_DIGIT) - 1
     if (shown.spell_id, effect) in disabled:
         return None, f'effect {effect} of spell {shown.spell_id} is disabled by a server correction'
     if not records.field('Spell', shown.spell_id, f'Effect[{effect}]'):
@@ -1111,7 +1114,7 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
     for aura in class_file.get('known_auras', []):
         expectations.append(Expectation(
             known_aura_label(aura), 'known_aura', aura, aura, None, str(aura), 'reference profile aura'))
-    learn = (base_steps(class_file) + block_value_steps(class_file, spell.spell_id)
+    learn = (base_steps(class_file) + healing_power_steps(class_file) + block_value_steps(class_file, spell.spell_id)
             + [{'action': 'learn', 'actor': CASTER, 'spell': rank_id}]
             + [{'action': 'learn', 'actor': CASTER, 'spell': gating} for gating in sorted(known_spells)]
             + [{'action': 'learn', 'actor': CASTER, 'spell': setup} for setup in ally_cast or ()])
