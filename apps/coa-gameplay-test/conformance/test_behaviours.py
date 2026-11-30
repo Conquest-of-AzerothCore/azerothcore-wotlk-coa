@@ -14560,6 +14560,48 @@ class CostGateRootedDummyTests(unittest.TestCase):
                 behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(**changes))
 
 
+FORTITUDE = 1243
+ARCANE_INTELLECT = 1459
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CostGateTargetAurasTests(unittest.TestCase):
+    AURAS = [[FORTITUDE, 1], [ARCANE_INTELLECT, 1]]
+
+    def fixtures(self) -> list[dict]:
+        return [{'action': 'set_aura', 'actor': CASTER, 'target': TARGET, 'spell': aura, 'stacks': stacks}
+                for aura, stacks in self.AURAS]
+
+    def test_the_dummy_sets_its_auras_on_itself_right_before_every_gated_cast(self):
+        entry = rooted_titanstrike_entry(target_auras=self.AURAS)
+        scenario, _ = behaviour_scenario(load_fixture_class_file(19), entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        casts = [index for index, step in enumerate(steps)
+                 if step['action'] == 'cast' and step['spell'] == entry['gated_spell']]
+        self.assertGreaterEqual(len(casts), 2)
+        for cast in casts:
+            before = [step for step in steps[:cast] if step['action'] in ('set_aura', 'cast')]
+            self.assertEqual(before[-len(self.AURAS):], self.fixtures())
+        self.assertEqual(sum(step in self.fixtures() for step in steps), len(casts) * len(self.AURAS))
+        self.assertIn(f'the dummy sets the auras {self.AURAS}', scenario['contract'])
+
+    def test_without_the_option_the_steps_and_readings_match(self):
+        plain, plain_expectations = behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry())
+        fixed, fixed_expectations = behaviour_scenario(load_fixture_class_file(19),
+                                                       rooted_titanstrike_entry(target_auras=self.AURAS))
+        self.assertNotIn('the dummy sets the auras', plain['contract'])
+        self.assertEqual(plain_expectations, fixed_expectations)
+        self.assertEqual([step for step in fixed['steps'] if step not in self.fixtures()], plain['steps'])
+
+    def test_target_auras_are_positive_pairs_on_a_dummy_target(self):
+        for changes in ({'target_auras': [[FORTITUDE]]}, {'target_auras': [[FORTITUDE, 0]]},
+                        {'target_auras': [['1243', 1]]}, {'target_auras': [[FORTITUDE, True]]},
+                        {'target_auras': FORTITUDE}, {'target_auras': self.AURAS, 'target': CASTER}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(**changes))
+
+
 DEFENSE_OF_THE_ANCIENTS = 705094
 BLOOD_CURSED_ARMOR = 685028
 

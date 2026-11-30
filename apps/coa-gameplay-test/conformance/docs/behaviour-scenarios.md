@@ -1186,6 +1186,13 @@ dash. Reachwalker 705135 (Chaos Rush before Felhoof Charge) uses it.
 rooted target, so a gated spell that knocks the dummy back leaves it in range for the next attempt. Ranger Snapseed
 804027 (Effect[2] triggers the knockback 807167) uses it (ADR 1347).
 
+`target_auras` (`[[aura, stacks], ...]`, positive whole numbers, dummy target only, ADR 1395) has the dummy set those
+auras on itself (`set_aura` with the dummy as target and no `caster`, as `absorb_pierce_ratio`'s `target_auras`) right
+before every cast of the gated spell, the priming casts and the judged attempts, so a gated dispel finds something to
+remove each time instead of being refused with `SPELL_FAILED_NOTHING_TO_DISPEL` (86) in every arm. The arms, their
+readings and the judge are unchanged. Reaper Reaver 807419 (Soul Shear 520862, Effect[0] 38 dispel magic at an enemy)
+sets Power Word: Fortitude 1243 and Arcane Intellect 1459 (both Dispel 1).
+
 `forced_roll` (a talent id, ADR 0545) adds the forcing fixture of mentor ruling N-a1 to a cost gate whose opening
 needs a proc: a SPELLMOD_CHANCE_OF_SUCCESS +1000% spell modifier mutant on that talent right after the learns, so its
 roll lands on every setup or after cast, removed at the end and read gone (the `released` label, 0). It is for effect

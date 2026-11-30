@@ -4450,6 +4450,7 @@ class CostGateSpec:
     priming_arm_states: tuple[tuple[int, str, int], ...] = ()
     relocate_before_attempt: float | None = None
     rooted_dummy: bool = False
+    target_auras: tuple[tuple[int, int], ...] = ()
 
 
 COST_GATE_DUMMY_ROOT = 42716
@@ -4497,6 +4498,11 @@ def cost_gate_label(spec: CostGateSpec, arm: str) -> str:
 def cost_gate_aura_steps(spec: CostGateSpec, spell: int) -> list[dict]:
     return [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': item.get('stacks', 1)}
             for item in spec.cast_auras if item['spell'] == spell for aura in item['auras']]
+
+
+def cost_gate_target_aura_steps(spec: CostGateSpec) -> list[dict]:
+    return [{'action': 'set_aura', 'actor': CASTER, 'target': TARGET, 'spell': aura, 'stacks': stacks}
+            for aura, stacks in spec.target_auras]
 
 
 def cost_gate_base(spec: CostGateSpec, facts) -> float:
@@ -4678,6 +4684,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
 
     def attempt(label: str, power: list[dict]) -> list[dict]:
         return (approach + power + required_aura_steps(facts) + cost_gate_aura_steps(spec, spec.gated_spell)
+                + cost_gate_target_aura_steps(spec)
                 + ([] if spec.relocate_before_attempt is None
                    else [{'action': 'relocate', 'actor': CASTER, 'dx': spec.relocate_before_attempt}])
                 + [{'action': 'cast', 'actor': CASTER, 'spell': spec.gated_spell, 'target': spec.target},
@@ -4784,6 +4791,7 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                                                 'value': int(arm.level)}])
         else:
             steps += (opening + full_power + required_aura_steps(facts) + cost_gate_aura_steps(spec, spec.gated_spell)
+                      + cost_gate_target_aura_steps(spec)
                       + [measurement(f'{label} priming {aura}', CASTER, 'aura', spell=aura)
                          for aura, _ in spec.priming_reads]
                       + [{'action': 'cast', 'actor': CASTER, 'spell': spec.gated_spell, 'target': spec.target}]
@@ -4913,6 +4921,10 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
     if spec.target_entry is not None:
         scenario['creatures'][0]['entry'] = spec.target_entry
         scenario['contract'] += f' The dummy is creature entry {spec.target_entry}.'
+    if spec.target_auras:
+        scenario['contract'] += (f' Before every cast of {spec.gated_spell}, the dummy sets the auras '
+                                 f'{[list(aura) for aura in spec.target_auras]} (spell, stacks) on itself, so a '
+                                 f'cast that needs something on its target to remove is not refused for its absence.')
     if spec.area_dummies:
         from metric_delta_options import area_dummies
         area_dummies.fixtures(class_file, spec, spec.area_dummies, scenario)
@@ -4945,7 +4957,21 @@ def cost_gate_spec(entry: dict) -> CostGateSpec:
                         entry.get('caster_health_pct'), bool(entry.get('refused_with', False)),
                         cost_gate_extra_reads(entry), entry.get('only_arm'), cost_gate_priming_reads(entry),
                         cost_gate_area_dummies(entry), cost_gate_priming_arm_states(entry),
-                        cost_gate_relocate_before_attempt(entry), cost_gate_rooted_dummy(entry))
+                        cost_gate_relocate_before_attempt(entry), cost_gate_rooted_dummy(entry),
+                        cost_gate_target_auras(entry))
+
+
+def cost_gate_target_auras(entry: dict) -> tuple[tuple[int, int], ...]:
+    raw = entry.get('target_auras', ())
+    if raw and entry.get('target', TARGET) != TARGET:
+        raise ValueError(f'{entry["spell"]} cost_gate target_auras are set on the dummy, so they need the dummy as the '
+                         f'target, not {entry.get("target")!r}')
+    if (not isinstance(raw, (list, tuple))
+            or any(not isinstance(item, (list, tuple)) or len(item) != 2
+                   or any(type(value) is not int or value < 1 for value in item) for item in raw)):
+        raise ValueError(f'{entry["spell"]} cost_gate target_auras are [aura, stacks] pairs of positive whole numbers, '
+                         f'not {raw!r}')
+    return tuple((aura, stacks) for aura, stacks in raw)
 
 
 def cost_gate_rooted_dummy(entry: dict) -> bool:
