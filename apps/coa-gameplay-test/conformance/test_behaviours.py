@@ -13609,6 +13609,33 @@ class OwnedCreatureStrikeTests(unittest.TestCase):
         self.assertNotIn('The striker is creature', default['contract'])
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_strike_attack_after_starts_the_striker_melee_after_each_strike(self):
+        entry = cycle_one_entry(681460, 'stun')
+        default, _ = behaviour_scenario(load_fixture_class_file(23), entry)
+        attacking, _ = behaviour_scenario(load_fixture_class_file(23),
+                                          {**entry, 'strike': {**entry['strike'], 'attack_after': True}})
+        steps = run.validate(attacking)['steps']
+        strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['actor'] == 'striker']
+        attacks = [index for index, step in enumerate(steps) if step['action'] == 'creature_attack']
+        self.assertEqual(len(attacks), len(strikes))
+        self.assertTrue(all(steps[index]['actor'] == 'striker' and steps[index]['target'] == 'caster'
+                            for index in attacks))
+        self.assertTrue(all(attack == strike + 2 for strike, attack in zip(strikes, attacks)))
+        self.assertEqual([step for step in steps if step['action'] != 'creature_attack'],
+                         run.validate(default)['steps'])
+        self.assertIn('melees the caster (creature_attack)', attacking['contract'])
+        self.assertFalse(any(step['action'] == 'creature_attack' for step in default['steps']))
+
+    def test_a_strike_attack_after_is_a_boolean_on_a_caster_strike_by_a_non_aggressive_striker(self):
+        base = {'spell': 41394, 'health': 300000, 'max_health': 1000000}
+        self.assertTrue(metric_delta_strike({**base, 'attack_after': True}).attack_after)
+        self.assertFalse(metric_delta_strike(base).attack_after)
+        for changes in ({'attack_after': 1}, {'attack_after': 'yes'}, {'attack_after': True, 'reaction': 2},
+                        {'attack_after': True, 'owned_entry': 50068}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                metric_delta_strike({**base, **changes})
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_unbroken_gains_follow_the_striker_type_and_a_swapped_rate_alerts(self):
         gains = {'demon_rate': (418, 325), 'undead_rate': (3, 150), 'other_rate': (36, 75)}
         for suffix, (striker_entry, gain) in gains.items():
