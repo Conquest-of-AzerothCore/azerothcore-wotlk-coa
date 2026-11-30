@@ -282,7 +282,7 @@ void ApplyContracts(SpellInfo* info)
             if (effect.Effect)
                 effect.Effect = SPELL_EFFECT_DUMMY;
     if (id == 680639)
-        info->Effects[2].SpellClassMask = flag96(67108864, 0, 8388608);
+        info->Effects[2].SpellClassMask = flag96(67108864, 0, 0);
     if (id == Bless)
     {
         info->AttributesEx5 &= ~SPELL_ATTR5_LIMIT_N;
