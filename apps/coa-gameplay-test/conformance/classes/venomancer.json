@@ -729,52 +729,6 @@
       "internal_cooldown_ms": 0
     },
     {
-      "aura": 574354,
-      "name": "Vulnerability",
-      "tooltip": "|cFF66DDFFLevel 40 Passive|r\r\nWhile |cffffffffBlight Venom|r is active, your auto attacks now have a $h% chance to apply it.\r\n\r\nIn addition, your offensive critical strikes now increase the target's spell damage taken by $572056s1% for $572056d.",
-      "chance_token": "$h",
-      "band": true,
-      "baseline": true,
-      "trigger": {
-        "action": "attack"
-      },
-      "trigger_text": "your auto attacks",
-      "event_metric": "spell_cast_count",
-      "proc_spell": 805896,
-      "events_per_proc": 1,
-      "attempt_auras": [
-        {
-          "spell": 805776,
-          "stacks": 1,
-          "source": "precondition fixture, not the subject: Blight Venom 805776 is active (\"While Blight Venom is active\"), set before every swing interval; the subject is the chance of an auto attack to apply it"
-        }
-      ],
-      "residual_target": 0.001,
-      "min_detectable": 5,
-      "min_parts": 10,
-      "proc_spell_source": "574354 Effect proc and the script casts Blight Venom helper 805896 on the target of an auto attack while 805776 is on the owner (AscensionVenomancerEvents.cpp:192-194, Cast(player,target,805896)); Spell.dbc.",
-      "handler": "rev_20260910_14_venomancer_completion.sql:24 (574354: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 set by rev_20261003_10_coa_script_rolled_proc_chance.sql so the script roll is the only one, and aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:83: Check case 574354 passes a damage event of a main-hand auto attack of the owner while 805776 is on it and rolls Chance(player, 574354), roll_chance_i of the DBC ProcChance 10). Trigger: auto attacks at the dummy; each landed main-hand hit is one trial. Reference search 2026-11-30 (coa-history spell, 186 logs): 574354: 0 events (passive); 572056: 3 SPELL_AURA_REFRESH in 2 logs; 805896: 193196 periodic damage events in 88 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Vulnerability 29-77-10-6 \"While Blight Venom is active, your auto attacks now have a 10% chance to apply it\"; installed /srv/coa/server-data/dbc Spell.dbc governs.",
-      "dbc": {
-        "574354": {
-          "ProcChance": 10,
-          "ProcFlags": 0,
-          "ProcCharges": 0
-        }
-      },
-      "spell_proc": {
-        "574354": {
-          "ProcFlags": 1048575,
-          "SpellTypeMask": 7,
-          "SpellPhaseMask": 2,
-          "HitMask": 32767,
-          "AttributesMask": 2,
-          "Chance": 100,
-          "Cooldown": 0
-        }
-      },
-      "internal_cooldown_ms": 0
-    },
-    {
       "aura": 500230,
       "name": "Bile Eruption",
       "tooltip": "Triggering a |cffffffffVenom|r now has a $h% chance to generate you 5 Energy.",

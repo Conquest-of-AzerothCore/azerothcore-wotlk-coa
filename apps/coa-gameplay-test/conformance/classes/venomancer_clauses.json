@@ -1701,10 +1701,9 @@
   {
     "spell": 574354,
     "clause": "While Blight Venom is active, your auto attacks now have a $h% chance to apply it.",
-    "labels": [
-      "574354 effect_value #0"
-    ],
-    "kind": "claim"
+    "labels": [],
+    "kind": "claim",
+    "reason": "needs new kind: attempt_auras refused on an attack proc"
   },
   {
     "spell": 574354,
