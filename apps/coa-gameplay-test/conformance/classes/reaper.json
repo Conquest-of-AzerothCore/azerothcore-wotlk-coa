@@ -2236,6 +2236,208 @@
       "trigger_power": 1000
     },
     {
+      "spell": 504537,
+      "kind": "metric_delta",
+      "trigger_spell": 504537,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 300,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Damage dealt harvests a Soul Fragment, up to a maximum of 3.",
+      "name": "Crow's Harvest (one target: one Soul Fragment)",
+      "variant": "fragment_one",
+      "label_suffix": "fragment_one",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Crow's Harvest 504537 Effect[2] 64 TRIGGER_SPELL 504660 per target struck (TARGET_UNIT_CONE_ENEMY_54); 504660 Effect[1] triggers Soul Fragment 805077 on the caster. Three Fragments convert to one Reaped Soul 500363 at once (AscensionCompat.cpp:4081-4091, REAPER_SOUL_FRAGMENT_COST 3). Starting at 0 Fragments (M-r1-5). One dummy struck: 0 Fragments uncast, 1 after one real cast."
+    },
+    {
+      "spell": 805708,
+      "name": "Shudder Scythe (Murder becomes Shudder Scythe)",
+      "kind": "metric_delta",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Your Murder is transformed into Shudder Scythe",
+      "specialization": 56,
+      "unlearn_after_specialization": [
+        805708
+      ],
+      "learn": [
+        504622
+      ],
+      "gate_spell": 805708,
+      "gate_timing": "between",
+      "trigger_spell": 60234,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 504622
+      },
+      "before_expected": 504622,
+      "expected": 572382,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "AscensionTalentReplacementData.h:68 { 30, 56, 805708, 500376, {572382} }: in specialization 56 Murder is replaced by Shudder Scythe 572382 while 805708 is learned. The row names Murder rank 1 500376; the level-60 caster knows Murder 504622 (rank 8), so this reads the replacement of 504622: itself before the learn, 572382 after it (Bloodmage 504728 shape)."
+    },
+    {
+      "spell": 805708,
+      "kind": "metric_delta",
+      "trigger_spell": 572382,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 400,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "@s:572382:0@",
+      "name": "Shudder Scythe (strikes 5 times)",
+      "variant": "five_strikes",
+      "label_suffix": "five_strikes",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801322,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "learn": [
+        805708
+      ],
+      "observe_source": "Shudder Scythe 572382 (embedded @s:572382:0@; 400 Runic Power) Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 100 ms of 801322 (Effect[0] WEAPON_PERCENT_DAMAGE $801322m1 = 40%, Effect[1] triggers Soul Fragment 805077). 801322 hits on the dummy: 0 uncast, 5 1500 ms after one real cast."
+    },
+    {
+      "spell": 805708,
+      "kind": "metric_delta",
+      "trigger_spell": 572382,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 400,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "@s:572382:0@",
+      "name": "Shudder Scythe (a Soul Fragment per strike: 5 = 1 Reaped Soul + 2)",
+      "variant": "fragments",
+      "label_suffix": "fragments",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "learn": [
+        805708
+      ],
+      "observe_source": "Shudder Scythe 572382 (embedded @s:572382:0@; 400 Runic Power) Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 100 ms of 801322 (Effect[0] WEAPON_PERCENT_DAMAGE $801322m1 = 40%, Effect[1] triggers Soul Fragment 805077). Five Fragments from 0: three convert to a Reaped Soul (AscensionCompat.cpp:4081-4091), two remain (0 uncast, 2 after)."
+    },
+    {
+      "spell": 805708,
+      "kind": "metric_delta",
+      "trigger_spell": 572382,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 400,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "@s:572382:0@",
+      "name": "Shudder Scythe (five Fragments make one Reaped Soul)",
+      "variant": "fragments_soul",
+      "label_suffix": "fragments_soul",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "learn": [
+        805708
+      ],
+      "observe_source": "Shudder Scythe 572382 (embedded @s:572382:0@; 400 Runic Power) Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 100 ms of 801322 (Effect[0] WEAPON_PERCENT_DAMAGE $801322m1 = 40%, Effect[1] triggers Soul Fragment 805077). Same cast: Reaped Soul 500363 reads 0 uncast and 1 after the five Fragments."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (Harvest Time with a target at 18 yd)",
+      "kind": "metric_delta",
+      "variant": "in_range",
+      "label_suffix": "in_range",
+      "quote": "Casting Harvest Time with an enemy targeted within 20 yds of you now unleashes a Blood Frenzy.",
+      "trigger_spell": 803995,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "select_dummy": true,
+      "dummy_distance": 18,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803039
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 8000,
+      "observe_source": "Blood Frenzy 707899 (aura 42 on 803039; aura_ascension_reaper_blood_frenzy, AscensionReaperTalents.cpp:412-443) casts Blood Frenzy 803039 at the selected unit (HostileTargetInRange, :85-96) when Harvest Time 803995 is cast and that unit lies within 803039's max range (RangeIndex 3 = 20 yd, IsWithinDistInMap, edge widened by the object sizes, G-29). The dummy is selected; 823764 prevents the binary resist of 803039. Dummy at 18 yd: 803039 absent without the talent, present 1000 ms after Harvest Time with it."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (Harvest Time with a target at 26 yd)",
+      "kind": "metric_delta",
+      "variant": "out_of_range",
+      "label_suffix": "out_of_range",
+      "quote": "Casting Harvest Time with an enemy targeted within 20 yds of you now unleashes a Blood Frenzy.",
+      "trigger_spell": 803995,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "select_dummy": true,
+      "dummy_distance": 26,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803039
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 8000,
+      "observe_source": "Blood Frenzy 707899 (aura 42 on 803039; aura_ascension_reaper_blood_frenzy, AscensionReaperTalents.cpp:412-443) casts Blood Frenzy 803039 at the selected unit (HostileTargetInRange, :85-96) when Harvest Time 803995 is cast and that unit lies within 803039's max range (RangeIndex 3 = 20 yd, IsWithinDistInMap, edge widened by the object sizes, G-29). The dummy is selected; 823764 prevents the binary resist of 803039. Dummy at 26 yd, past the 20 yd range and the object sizes: absent in both phases (control of the range)."
+    },
+    {
       "spell": 801335,
       "name": "Hungering Scythe (Deathwind's damage-taken effect +15)",
       "kind": "metric_delta",
@@ -2265,6 +2467,51 @@
       "wait_ms": 1500,
       "expire_ms": 11000,
       "observe_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 on mask word 1 0x20000000 = Deathwind 502994, whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (BasePoints -1, no die: 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000). One Deathwind at the dummy: the Effect[2] amount on the dummy reads 0 without the talent and 15 with it. The hit-ratio design was dropped: casting Deathwind before every trial overlapped several clouds, and Crow's Harvest read +50.7% / +50.4% (prove-06), about 1.15^3: each overlapping cloud's aura stacks (observation in progress.md)."
+    },
+    {
+      "spell": 567532,
+      "name": "Doomrend (heal absorb shield 430)",
+      "kind": "metric_delta",
+      "variant": "heal_absorb",
+      "label_suffix": "heal_absorb",
+      "quote": "causing you to apply a dark shield to them that absorbs the next ${$m3} healing done to them for $560361d,",
+      "trigger_spell": 567532,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 560361,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 430,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Doomrend 567532 Effect[2] 142 SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE 560361 with $m3 = 430 (EffectBasePoints[2] 429 + 1); 560361 Effect[0] aura 301 SPELL_AURA_SCHOOL_HEAL_ABSORB (MiscValue 127, DurationIndex 28 = 5000 ms) on the target. Soul Infusion, 3 Reaped Souls and 823764 set at each phase start. The absorb amount on the dummy reads 0 uncast and 430 1000 ms after a real Doomrend."
     }
   ],
   "player_observations": [],
