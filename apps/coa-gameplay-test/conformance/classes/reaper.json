@@ -2882,7 +2882,7 @@
       "tolerance": 1,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "300553 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 (armor) +25% ($s1), applied by Player::UpdateArmor (StatSystem.cpp:376-393) to item armor only; Effect[1] aura 22 MOD_RESISTANCE MiscValue 127 (includes SPELL_SCHOOL_MASK_NORMAL, so armor too) 1 + int(0.35 x 60) = 22 on the server. Reference armor 274 = agility 126 x 2 + 22 (assumed starting-gear item armor; M-r3-15 tests whether the 22 is item armor). M-r3-15 diagnostic read: learned contrast without a chest item; predicted gain 0.25 x 22 + 22 = 27.5 if the effect 1 resistance includes armor, 5.5 if not. Soul Tap 807397 is the harmless self cast."
+      "observe_source": "300553 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 (armor) +25% ($s1), no item-subclass mask (SpellInfo.cpp:367): BASE_PCT +25% on UNIT_MOD_ARMOR BASE_VALUE, the worn armor items' armor (Player.cpp:7354-7393, StatSystem.cpp:372-407); Effect[1] aura 22 MOD_RESISTANCE MiscValue 127 (includes armor) 1 + int(0.35 x 60) = 22. Reaper live starter kit (AscensionCompat.cpp:1436 InitializeLiveStarterKit, rows AscensionCustomClassData.h:1760-1762): Phantom Hauberk 2000071 (chest, mail, armor 8), Phantom Legplates 2000069 (mail, 8), Phantom Boots 2000070 (mail, 6), item_template armor with no ItemAddon.dbc row (so WornArmor keeps the template armor): 22 mail item armor, read 22 in item_armor_by_subclass 3 (prove-16 both runs). Reference armor 274 = agility 126 x 2 + 22; gain 0.25 x 22 + 22 = 27.5 (within 1). Soul Tap 807397 is the harmless self cast."
     },
     {
       "spell": 300553,
@@ -2902,13 +2902,13 @@
       },
       "metric": "armor",
       "fields": {},
-      "before_expected": 342,
-      "expected": 386.5,
-      "expected_gain": 44.5,
+      "before_expected": 334,
+      "expected": 376.5,
+      "expected_gain": 42.5,
       "tolerance": 1,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "300553 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 (armor) +25% ($s1), applied by Player::UpdateArmor (StatSystem.cpp:376-393) to item armor only; Effect[1] aura 22 MOD_RESISTANCE MiscValue 127 (includes SPELL_SCHOOL_MASK_NORMAL, so armor too) 1 + int(0.35 x 60) = 22 on the server. Reference armor 274 = agility 126 x 2 + 22 (assumed starting-gear item armor; M-r3-15 tests whether the 22 is item armor). Cured Leather Armor 236 (68 armor at level 60 per the Bloodmage 504296 item_armor entry: ItemAddon RebornArmorField 43 via AscensionNativeItemScaling::WornArmor) worn in both phases: gain 0.25 x (22 + 68) + 22 = 44.5; with armor_no_chest the difference 17 = 0.25 x 68 isolates claim 3."
+      "observe_source": "300553 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT MiscValue 1 (armor) +25% ($s1), no item-subclass mask (SpellInfo.cpp:367), so HandleAuraModBaseResistancePCT applies BASE_PCT +25% to UNIT_MOD_ARMOR, whose BASE_VALUE holds the armor of the worn armor items (Player.cpp:7354-7393; Player::UpdateArmor, StatSystem.cpp:372-407); Effect[1] aura 22 MOD_RESISTANCE MiscValue 127 (includes armor) 1 + int(0.35 x 60) = 22. Reaper live starter kit (AscensionCompat.cpp:1436 InitializeLiveStarterKit, rows AscensionCustomClassData.h:1760-1762): Phantom Hauberk 2000071 (chest, mail, armor 8), Phantom Legplates 2000069 (mail, 8), Phantom Boots 2000070 (mail, 6), item_template armor with no ItemAddon.dbc row (so WornArmor keeps the template armor): 22 mail item armor, read 22 in item_armor_by_subclass 3 (prove-16 both runs). Cured Leather Armor 236 (ItemAddon.dbc rec 236 field 43 RebornArmor 68, read 68 in item_armor_by_subclass 2) equipped in the chest slot replaces Phantom Hauberk (8): item armor 14 + 68 = 82. Before: agility 126 x 2 + 82 = 334; gain 0.25 x 82 + 22 = 42.5 (expected 376.5, within 1). The session 2-3 premise (+68 on top of 22, gain 44.5) missed the replaced starter chest; with armor_no_chest (0.25 x 22 + 22 = 27.5) the difference 15 = 0.25 x (82 - 22) is the share of the chest swap."
     },
     {
       "spell": 560419,
@@ -4521,6 +4521,57 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Control for ghost_taken: Underwalk 800797 (AuraInterruptFlags 0x1023807, TAKE_DAMAGE bit 0x2; Unit.cpp:1250-1257 removes such auras on damage taken) cast for real out of combat (Soul weapon set: EquippedItemSubClassMask 41105 has daggers), then the same Darkrend bleed 704256 set on the caster by the dummy right after the cast; its tick at 2000 ms ends Underwalk: 0 at 2500 ms. A refused Underwalk cast voids the trial. The uncast before phase reads 0. Veilwalk stealth_kept (claim 294) shows a real Underwalk cast stays without damage."
+    },
+    {
+      "spell": 300553,
+      "kind": "metric_delta",
+      "quote": "Increases Armor contribution from items by $s1%",
+      "trigger_spell": 807397,
+      "gate_spell": 300553,
+      "target": "caster",
+      "measure_actor": "caster",
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Soul Protector diagnostic (item armor of subclass 3, no chest)",
+      "variant": "item_armor_sub3",
+      "label_suffix": "item_armor_sub3",
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 3
+      },
+      "before_expected": 22,
+      "expected": 22,
+      "observe_source": "Claim 3 diagnostic, not a claim label. Reaper live starter kit (AscensionCompat.cpp:1436 InitializeLiveStarterKit, rows AscensionCustomClassData.h:1760-1762): Phantom Hauberk 2000071 (chest, mail, armor 8), Phantom Legplates 2000069 (mail, 8), Phantom Boots 2000070 (mail, 6), item_template armor with no ItemAddon.dbc row (so WornArmor keeps the template armor): 22 mail item armor. Expected 22 in both phases (prove-16 premise 0 was wrong: the starter kit was not in the lead)."
+    },
+    {
+      "spell": 300553,
+      "kind": "metric_delta",
+      "quote": "Increases Armor contribution from items by $s1%",
+      "trigger_spell": 807397,
+      "gate_spell": 300553,
+      "target": "caster",
+      "measure_actor": "caster",
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Soul Protector diagnostic (mail item armor with chest 236 worn)",
+      "variant": "item_armor_sub3_chest",
+      "label_suffix": "item_armor_sub3_chest",
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 3
+      },
+      "before_expected": 14,
+      "expected": 14,
+      "observe_source": "Claim 3 diagnostic, not a claim label. Chest 236 equipped in slot 4 replaces Phantom Hauberk 2000071 (mail, 8): mail item armor 22 - 8 = 14 in both phases (Legplates 8 + Boots 6).",
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      }
     }
   ],
   "player_observations": [],
