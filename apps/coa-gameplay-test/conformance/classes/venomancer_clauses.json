@@ -9,25 +9,61 @@
   {
     "spell": 92142,
     "clause": "Direct damage dealt now has a $h% chance to reset the cooldown of Serpent's Fang and grant you Rot Lich and allies Replenishment.",
-    "labels": [
-      "92142 effect_value #0"
+    "claims": [
+      {
+        "claim": "Direct damage dealt now has a $h% chance to reset the cooldown of Serpent's Fang",
+        "labels": [
+          "92142 effect_value #0"
+        ]
+      },
+      {
+        "claim": "and grant you Rot Lich",
+        "labels": []
+      },
+      {
+        "claim": "and allies Replenishment.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 92142,
     "clause": "Your next Serpent's Fang within $706032d is free of cost.",
-    "labels": [
-      "92142 spell_duration 706032 #1"
+    "claims": [
+      {
+        "claim": "within $706032d",
+        "labels": [
+          "92142 spell_duration 706032 #1"
+        ]
+      },
+      {
+        "claim": "Your next Serpent's Fang is free of cost.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 92142,
     "clause": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
-    "labels": [
-      "92142 effect_value 1257670e0 #2",
-      "92142 spell_duration 1257669 #3"
+    "claims": [
+      {
+        "claim": "Replenishes $s1% of maximum mana",
+        "labels": [
+          "92142 effect_value 1257670e0 #2"
+        ]
+      },
+      {
+        "claim": "for $1257669d",
+        "labels": [
+          "92142 spell_duration 1257669 #3"
+        ]
+      },
+      {
+        "claim": "per 5 sec",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -41,8 +77,17 @@
   {
     "spell": 92143,
     "clause": "Your Venom Fang now applies a Brood Mark, stacking $804972u times.",
-    "labels": [
-      "92143 max_stacks 804972 #0"
+    "claims": [
+      {
+        "claim": "stacking $804972u times.",
+        "labels": [
+          "92143 max_stacks 804972 #0"
+        ]
+      },
+      {
+        "claim": "Your Venom Fang now applies a Brood Mark",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -78,9 +123,19 @@
   {
     "spell": 92144,
     "clause": "and increases your Physical Damage taken $s1% for $d,",
-    "labels": [
-      "92144 effect_value 805095e0 #2",
-      "92144 spell_duration 805095 #3"
+    "claims": [
+      {
+        "claim": "and increases your Physical Damage taken $s1%",
+        "labels": [
+          "92144 effect_value 805095e0 #2"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "92144 spell_duration 805095 #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -95,16 +150,38 @@
   {
     "spell": 300664,
     "clause": "Increases your Intellect and Agility by $s1%.",
-    "labels": [
-      "300664 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your Intellect by $s1%",
+        "labels": [
+          "300664 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your Agility by $s1%",
+        "labels": [
+          "300664 e2 stat 1"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 300665,
     "clause": "Increases your Intellect and Agility by $s1%.",
-    "labels": [
-      "300665 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your Intellect by $s1%",
+        "labels": [
+          "300665 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your Agility by $s1%",
+        "labels": [
+          "300665 e2 stat 1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -254,17 +331,40 @@
   {
     "spell": 500219,
     "clause": "Your Venom Bolt is now castable while moving and casts $800861s1% faster for $800861d.",
-    "labels": [
-      "500219 effect_value 800861e0 #1",
-      "500219 spell_duration 800861 #2"
+    "claims": [
+      {
+        "claim": "casts $800861s1% faster",
+        "labels": [
+          "500219 effect_value 800861e0 #1"
+        ]
+      },
+      {
+        "claim": "for $800861d",
+        "labels": [
+          "500219 spell_duration 800861 #2"
+        ]
+      },
+      {
+        "claim": "Your Venom Bolt is now castable while moving",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 500230,
     "clause": "Triggering a Venom now has a $h% chance to generate you 5 Energy.",
-    "labels": [
-      "500230 effect_value #0"
+    "claims": [
+      {
+        "claim": "Triggering a Venom now has a $h% chance",
+        "labels": [
+          "500230 effect_value #0"
+        ]
+      },
+      {
+        "claim": "to generate you 5 Energy.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -279,17 +379,40 @@
   {
     "spell": 503812,
     "clause": "Dealing damage with Barbed Stinger now increases the target's Nature damage taken by $570153s1% for $570153d.",
-    "labels": [
-      "503812 effect_value 570153e0 #0",
-      "503812 spell_duration 570153 #1"
+    "claims": [
+      {
+        "claim": "Dealing damage with Barbed Stinger now increases the target's Nature damage taken by $570153s1%",
+        "labels": [
+          "503812 effect_value 570153e0 #0"
+        ]
+      },
+      {
+        "claim": "for $570153d",
+        "labels": [
+          "503812 spell_duration 570153 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 503850,
     "clause": "Increases your damage and healing against targets below 35% health by $s1%.",
-    "labels": [
-      "503850 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your damage by $s1%",
+        "labels": [
+          "503850 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and healing by $s1%",
+        "labels": []
+      },
+      {
+        "claim": "against targets below 35% health",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -304,11 +427,31 @@
   {
     "spell": 503851,
     "clause": "all periodic damage dealt now has a $h% chance to burst dealing ${$503857m1*$<scalingbp>+$sps*0.2} Shadow damage to $503857i enemies within $503857a yds.",
-    "labels": [
-      "503851 effect_value #1",
-      "503851 effect_value 503857e0 #2",
-      "503851 effect_value #3",
-      "503851 effect_value #4"
+    "claims": [
+      {
+        "claim": "all periodic damage dealt now has a $h% chance to burst",
+        "labels": [
+          "503851 effect_value #1"
+        ]
+      },
+      {
+        "claim": "dealing ${$503857m1*$<scalingbp>+$sps*0.2} Shadow damage",
+        "labels": [
+          "503851 effect_value 503857e0 #2"
+        ]
+      },
+      {
+        "claim": "to $503857i enemies",
+        "labels": [
+          "503851 effect_value #3"
+        ]
+      },
+      {
+        "claim": "within $503857a yds.",
+        "labels": [
+          "503851 effect_value #4"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -331,26 +474,55 @@
   {
     "spell": 503854,
     "clause": "and causes it to increase the target's chance to be critically struck by spells by $572055s1% for $572055d.",
-    "labels": [
-      "503854 effect_value 572055e0 #1",
-      "503854 spell_duration 572055 #2"
+    "claims": [
+      {
+        "claim": "and causes it to increase the target's chance to be critically struck by spells by $572055s1%",
+        "labels": [
+          "503854 effect_value 572055e0 #1"
+        ]
+      },
+      {
+        "claim": "for $572055d",
+        "labels": [
+          "503854 spell_duration 572055 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 503856,
     "clause": "Damage and healing done now has a $h% chance to apply Curse of Shadra for $504377d.",
-    "labels": [
-      "503856 effect_value #0",
-      "503856 spell_duration 504377 #1"
+    "claims": [
+      {
+        "claim": "Damage and healing done now has a $h% chance to apply Curse of Shadra",
+        "labels": [
+          "503856 effect_value #0"
+        ]
+      },
+      {
+        "claim": "for $504377d",
+        "labels": [
+          "503856 spell_duration 504377 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 503856,
     "clause": "Dealing damage or healing with Serpent's Fang, Claw Strike, or Venom Fang on an enemy that is cursed will deal damage or heal them for an additional $504792s1% of the value",
-    "labels": [
-      "503856 effect_value 504792e0 #2"
+    "claims": [
+      {
+        "claim": "Dealing damage with Serpent's Fang, Claw Strike, or Venom Fang on an enemy that is cursed will deal damage for an additional $504792s1% of the value",
+        "labels": [
+          "503856 effect_value 504792e0 #2"
+        ]
+      },
+      {
+        "claim": "Dealing healing with Serpent's Fang, Claw Strike, or Venom Fang on an enemy that is cursed will heal them for an additional $504792s1% of the value",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -365,7 +537,16 @@
   {
     "spell": 503907,
     "clause": "Shapeshifting frees you from root and snare effects.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Shapeshifting frees you from root effects",
+        "labels": []
+      },
+      {
+        "claim": "Shapeshifting frees you from snare effects",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -387,9 +568,19 @@
   {
     "spell": 503919,
     "clause": "and it now increases the chance to hit the target with spells by $572059s1% for $572059d.",
-    "labels": [
-      "503919 effect_value 572059e0 #1",
-      "503919 spell_duration 572059 #2"
+    "claims": [
+      {
+        "claim": "and it now increases the chance to hit the target with spells by $572059s1%",
+        "labels": [
+          "503919 effect_value 572059e0 #1"
+        ]
+      },
+      {
+        "claim": "for $572059d",
+        "labels": [
+          "503919 spell_duration 572059 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -404,8 +595,21 @@
   {
     "spell": 503923,
     "clause": "and causing your Mycosis to trigger no cooldown and be free of cost for $d.",
-    "labels": [
-      "503923 aura_duration_ms #1"
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "503923 aura_duration_ms #1"
+        ]
+      },
+      {
+        "claim": "and causing your Mycosis to trigger no cooldown",
+        "labels": []
+      },
+      {
+        "claim": "and be free of cost",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -420,9 +624,19 @@
   {
     "spell": 503960,
     "clause": "Direct damage taken now has a $h% chance to generate $/10;503953s1 Rage",
-    "labels": [
-      "503960 effect_value #0",
-      "503960 effect_value 503953e0 #1"
+    "claims": [
+      {
+        "claim": "Direct damage taken now has a $h% chance",
+        "labels": [
+          "503960 effect_value #0"
+        ]
+      },
+      {
+        "claim": "to generate $/10;503953s1 Rage",
+        "labels": [
+          "503960 effect_value 503953e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -451,9 +665,19 @@
   {
     "spell": 503976,
     "clause": "Critical strikes with Venom Bolt, Hivebreak, or Venom Fang now increase your movement speed by $503977s1% for $503977d.",
-    "labels": [
-      "503976 effect_value 503977e0 #0",
-      "503976 spell_duration 503977 #1"
+    "claims": [
+      {
+        "claim": "Critical strikes with Venom Bolt, Hivebreak, or Venom Fang now increase your movement speed by $503977s1%",
+        "labels": [
+          "503976 effect_value 503977e0 #0"
+        ]
+      },
+      {
+        "claim": "for $503977d",
+        "labels": [
+          "503976 spell_duration 503977 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -489,8 +713,17 @@
   {
     "spell": 504335,
     "clause": "Wrap your target in a cocoon, stunning them for $d.",
-    "labels": [
-      "504335 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "504335 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Wrap your target in a cocoon, stunning them",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -540,8 +773,21 @@
   {
     "spell": 504344,
     "clause": "Summon a Fungarian to attack an enemy, dealing ${$503929m1*$<scalingbp>+$SP*0.65} Nature damage, and instantly apply Debilitating Venom to your target.",
-    "labels": [
-      "504344 effect_value 503929e0 #0"
+    "claims": [
+      {
+        "claim": "dealing ${$503929m1*$<scalingbp>+$SP*0.65} Nature damage",
+        "labels": [
+          "504344 effect_value 503929e0 #0"
+        ]
+      },
+      {
+        "claim": "Summon a Fungarian to attack an enemy",
+        "labels": []
+      },
+      {
+        "claim": "and instantly apply Debilitating Venom to your target.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -556,9 +802,19 @@
   {
     "spell": 504344,
     "clause": "Movement speed slowed by $s1% for $d.",
-    "labels": [
-      "504344 effect_value 805895e0 #2",
-      "504344 spell_duration 805895 #3"
+    "claims": [
+      {
+        "claim": "Movement speed slowed by $s1%",
+        "labels": [
+          "504344 effect_value 805895e0 #2"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "504344 spell_duration 805895 #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -571,17 +827,44 @@
   {
     "spell": 504347,
     "clause": "Embrace Shadra's blessing, granting you immunity to all silence and interrupt effects and allowing you to cast your spells while moving for $504346d.",
-    "labels": [
-      "504347 spell_duration 504346 #0"
+    "claims": [
+      {
+        "claim": "for $504346d",
+        "labels": [
+          "504347 spell_duration 504346 #0"
+        ]
+      },
+      {
+        "claim": "granting you immunity to all silence effects",
+        "labels": []
+      },
+      {
+        "claim": "granting you immunity to all interrupt effects",
+        "labels": []
+      },
+      {
+        "claim": "and allowing you to cast your spells while moving",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 504348,
     "clause": "Allies within $a1 yds receive $s1% more healing.",
-    "labels": [
-      "504348 effect_radius e0 #0",
-      "504348 effect_value e0 #1"
+    "claims": [
+      {
+        "claim": "Allies within $a1 yds",
+        "labels": [
+          "504348 effect_radius e0 #0"
+        ]
+      },
+      {
+        "claim": "receive $s1% more healing.",
+        "labels": [
+          "504348 effect_value e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -611,9 +894,19 @@
   {
     "spell": 504352,
     "clause": "and causing direct damage taken to restore $504351s1% maximum health for $d.",
-    "labels": [
-      "504352 effect_value 504351e0 #1",
-      "504352 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "and causing direct damage taken to restore $504351s1% maximum health",
+        "labels": [
+          "504352 effect_value 504351e0 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "504352 aura_duration_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -658,9 +951,19 @@
   {
     "spell": 504375,
     "clause": "Damage dealt in this way has a $h% chance to extend the duration of Rotfang by $/1000;504795s1 sec.",
-    "labels": [
-      "504375 effect_value #1",
-      "504375 effect_value 504795e0 #2"
+    "claims": [
+      {
+        "claim": "Damage dealt in this way has a $h% chance",
+        "labels": [
+          "504375 effect_value #1"
+        ]
+      },
+      {
+        "claim": "to extend the duration of Rotfang by $/1000;504795s1 sec.",
+        "labels": [
+          "504375 effect_value 504795e0 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -689,19 +992,44 @@
   {
     "spell": 504402,
     "clause": "Deals ${$m1*$<scalingbp>+$sps*0.0566667+$AP*0.032} Shadow Damage every $t1 sec for $d.",
-    "labels": [
-      "504402 effect_value 705985e0 #0",
-      "504402 aura_amplitude_ms #1",
-      "504402 spell_duration 705985 #2"
+    "claims": [
+      {
+        "claim": "Deals ${$m1*$<scalingbp>+$sps*0.0566667+$AP*0.032} Shadow Damage",
+        "labels": [
+          "504402 effect_value 705985e0 #0"
+        ]
+      },
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "504402 aura_amplitude_ms #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "504402 spell_duration 705985 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 504406,
     "clause": "Taking direct damage has a $h% chance to retaliate for $s1% of the damage taken.",
-    "labels": [
-      "504406 effect_value #0",
-      "504406 effect_value e0 #1"
+    "claims": [
+      {
+        "claim": "Taking direct damage has a $h% chance",
+        "labels": [
+          "504406 effect_value #0"
+        ]
+      },
+      {
+        "claim": "to retaliate for $s1% of the damage taken.",
+        "labels": [
+          "504406 effect_value e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -724,8 +1052,17 @@
   {
     "spell": 504736,
     "clause": "Your Serpent's Fang now increases the healing of your next 2 Alkahests by $504737s2%.",
-    "labels": [
-      "504736 effect_value 504737e1 #0"
+    "claims": [
+      {
+        "claim": "Your Serpent's Fang now increases the healing of Alkahest by $504737s2%",
+        "labels": [
+          "504736 effect_value 504737e1 #0"
+        ]
+      },
+      {
+        "claim": "your next 2 Alkahests",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -745,23 +1082,55 @@
   {
     "spell": 504798,
     "clause": "Shapeshift into Vizier Form, allowing you to cast Shadra's Prayer while moving and causing your periodic healing to have a $560281h% chance to grant allies Replenishment.",
-    "labels": [
-      "504798 effect_value #0"
+    "claims": [
+      {
+        "claim": "causing your periodic healing to have a $560281h% chance to grant allies Replenishment.",
+        "labels": [
+          "504798 effect_value #0"
+        ]
+      },
+      {
+        "claim": "Shapeshift into Vizier Form, allowing you to cast Shadra's Prayer while moving",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 504798,
     "clause": "Allows your heal over time effects to critically strike and makes you immune to polymorph effects.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Allows your heal over time effects to critically strike",
+        "labels": []
+      },
+      {
+        "claim": "and makes you immune to polymorph effects.",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
     "spell": 504798,
     "clause": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
-    "labels": [
-      "504798 effect_value 1257670e0 #1",
-      "504798 spell_duration 1257669 #2"
+    "claims": [
+      {
+        "claim": "Replenishes $s1% of maximum mana",
+        "labels": [
+          "504798 effect_value 1257670e0 #1"
+        ]
+      },
+      {
+        "claim": "for $1257669d",
+        "labels": [
+          "504798 spell_duration 1257669 #2"
+        ]
+      },
+      {
+        "claim": "per 5 sec",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -804,7 +1173,16 @@
   {
     "spell": 504855,
     "clause": "Drop a Mushroom near the target that explodes after 2 sec,",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Drop a Mushroom near the target",
+        "labels": []
+      },
+      {
+        "claim": "that explodes after 2 sec",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -818,15 +1196,33 @@
   {
     "spell": 504867,
     "clause": "Create pustules that swell and then burst, disorienting a target enemy for $d.",
-    "labels": [
-      "504867 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "504867 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Create pustules that swell and then burst, disorienting a target enemy",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 504867,
     "clause": "All of your Venomancer poison effects are purged from the target, dealing damage equal to their remaining duration at the end of the duration.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "All of your Venomancer poison effects are purged from the target",
+        "labels": []
+      },
+      {
+        "claim": "dealing damage equal to their remaining duration at the end of the duration.",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -864,9 +1260,26 @@
   {
     "spell": 520307,
     "clause": "Shapeshift into a Venom Spitter, increasing your movement speed by $s2%, allowing you to hover, and slowing your falling speed.",
-    "labels": [
-      "520307 effect_value e1 #0",
-      "520307 aura_amount e1 #0"
+    "claims": [
+      {
+        "claim": "increasing your movement speed by $s2%",
+        "labels": [
+          "520307 effect_value e1 #0",
+          "520307 aura_amount e1 #0"
+        ]
+      },
+      {
+        "claim": "Shapeshift into a Venom Spitter",
+        "labels": []
+      },
+      {
+        "claim": "allowing you to hover",
+        "labels": []
+      },
+      {
+        "claim": "and slowing your falling speed.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -915,61 +1328,145 @@
   {
     "spell": 560194,
     "clause": "Increases the damage of Serpent's Fang and its spell power scaling by $s1%.",
-    "labels": [
-      "560194 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases the damage of Serpent's Fang by $s1%",
+        "labels": [
+          "560194 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and its spell power scaling by $s1%",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 560195,
     "clause": "Increases the healing of Serpent's Fang by $s1% and Serpent's Fang can no longer miss.",
-    "labels": [
-      "560195 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases the healing of Serpent's Fang by $s1%",
+        "labels": [
+          "560195 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and Serpent's Fang can no longer miss.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 560200,
     "clause": "Effective periodic healing with Shadra's Balm now has a $h% chance to make your next Alkahest within $560201d instant and cost no mana.",
-    "labels": [
-      "560200 effect_value #0",
-      "560200 spell_duration 560201 #1"
+    "claims": [
+      {
+        "claim": "Effective periodic healing with Shadra's Balm now has a $h% chance",
+        "labels": [
+          "560200 effect_value #0"
+        ]
+      },
+      {
+        "claim": "within $560201d",
+        "labels": [
+          "560200 spell_duration 560201 #1"
+        ]
+      },
+      {
+        "claim": "to make your next Alkahest instant",
+        "labels": []
+      },
+      {
+        "claim": "and cost no mana.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 560247,
     "clause": "Leeches ${$704271m1+$704271ppl1+$SP*.1+$AP*0.03} health from nearby enemies every $t1 sec for $d.",
-    "labels": [
-      "560247 effect_value 704271e0 #0",
-      "560247 aura_amplitude_ms #1",
-      "560247 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "Leeches ${$704271m1+$704271ppl1+$SP*.1+$AP*0.03} health from nearby enemies",
+        "labels": [
+          "560247 effect_value 704271e0 #0"
+        ]
+      },
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "560247 aura_amplitude_ms #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "560247 aura_duration_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 560248,
     "clause": "Fire spikes through the floor impaling all enemies in a $a1 yd line for ${$m1+0+$sps*0.510714} Shadow damage",
-    "labels": [
-      "560248 effect_radius e0 #0",
-      "560248 effect_value e0 #1"
+    "claims": [
+      {
+        "claim": "impaling all enemies in a $a1 yd line",
+        "labels": [
+          "560248 effect_radius e0 #0"
+        ]
+      },
+      {
+        "claim": "Fire spikes through the floor impaling all enemies for ${$m1+0+$sps*0.510714} Shadow damage",
+        "labels": [
+          "560248 effect_value e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 560248,
     "clause": "and stunning them for $520663d.",
-    "labels": [
-      "560248 spell_duration 520663 #2"
+    "claims": [
+      {
+        "claim": "for $520663d",
+        "labels": [
+          "560248 spell_duration 520663 #2"
+        ]
+      },
+      {
+        "claim": "and stunning them",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 560264,
     "clause": "Dealing periodic damage now has a $h% chance to make your next Hivebreak within $560265d free of cost",
-    "labels": [
-      "560264 effect_value #0",
-      "560264 spell_duration 560265 #1"
+    "claims": [
+      {
+        "claim": "Dealing periodic damage now has a $h% chance",
+        "labels": [
+          "560264 effect_value #0"
+        ]
+      },
+      {
+        "claim": "within $560265d",
+        "labels": [
+          "560264 spell_duration 560265 #1"
+        ]
+      },
+      {
+        "claim": "to make your next Hivebreak free of cost",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1000,16 +1497,34 @@
   {
     "spell": 561349,
     "clause": "Increases the damage of Serpent's Fang and its spell power scaling by $s1%.",
-    "labels": [
-      "561349 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases the damage of Serpent's Fang by $s1%",
+        "labels": [
+          "561349 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and its spell power scaling by $s1%",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 570123,
     "clause": "Grant an ally magical wings, slows their falling speed for $d.",
-    "labels": [
-      "570123 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "570123 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Grant an ally magical wings, slows their falling speed",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1047,9 +1562,19 @@
   {
     "spell": 572304,
     "clause": "repeating every $t2 sec for $d.",
-    "labels": [
-      "572304 aura_amplitude_ms #1",
-      "572304 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "repeating every $t2 sec",
+        "labels": [
+          "572304 aura_amplitude_ms #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "572304 aura_duration_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1070,26 +1595,55 @@
   {
     "spell": 573307,
     "clause": "and increases their Nature Damage taken from you by $s3% for $d.",
-    "labels": [
-      "573307 effect_value 804979e2 #1",
-      "573307 spell_duration 804979 #2"
+    "claims": [
+      {
+        "claim": "and increases their Nature Damage taken from you by $s3%",
+        "labels": [
+          "573307 effect_value 804979e2 #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "573307 spell_duration 804979 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 573307,
     "clause": "Dispelling this effect increases the dispeller's resource costs by $801013s1% for $801013d.",
-    "labels": [
-      "573307 effect_value 801013e0 #3",
-      "573307 spell_duration 801013 #4"
+    "claims": [
+      {
+        "claim": "Dispelling this effect increases the dispeller's resource costs by $801013s1%",
+        "labels": [
+          "573307 effect_value 801013e0 #3"
+        ]
+      },
+      {
+        "claim": "for $801013d",
+        "labels": [
+          "573307 spell_duration 801013 #4"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 574353,
     "clause": "Increases the periodic damage dealt by your Facemelter and Rotfang by $s1% while the enemy is above 75% health.",
-    "labels": [
-      "574353 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases the periodic damage dealt by your Facemelter and Rotfang by $s1%",
+        "labels": [
+          "574353 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "while the enemy is above 75% health.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1111,17 +1665,36 @@
   {
     "spell": 574354,
     "clause": "In addition, your offensive critical strikes now increase the target's spell damage taken by $572056s1% for $572056d.",
-    "labels": [
-      "574354 effect_value 572056e0 #1",
-      "574354 spell_duration 572056 #2"
+    "claims": [
+      {
+        "claim": "In addition, your offensive critical strikes now increase the target's spell damage taken by $572056s1%",
+        "labels": [
+          "574354 effect_value 572056e0 #1"
+        ]
+      },
+      {
+        "claim": "for $572056d",
+        "labels": [
+          "574354 spell_duration 572056 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 578320,
     "clause": "Increases your Energy and mana regeneration rate by $s1%.",
-    "labels": [
-      "578320 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your Energy regeneration rate by $s1%",
+        "labels": [
+          "578320 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and mana regeneration rate by $s1%",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1136,11 +1709,31 @@
   {
     "spell": 630868,
     "clause": "giving your casts a $h% chance to heal a random ally within $630869a1 yds of your target for ${$630869m1*$<scalingbp>+$bh*0.092} over $630869d.",
-    "labels": [
-      "630868 effect_value #1",
-      "630868 effect_radius 630869e0 #2",
-      "630868 spell_duration 630869 #3",
-      "630868 effect_value #4"
+    "claims": [
+      {
+        "claim": "giving your casts a $h% chance to heal a random ally",
+        "labels": [
+          "630868 effect_value #1"
+        ]
+      },
+      {
+        "claim": "within $630869a1 yds of your target",
+        "labels": [
+          "630868 effect_radius 630869e0 #2"
+        ]
+      },
+      {
+        "claim": "over $630869d",
+        "labels": [
+          "630868 spell_duration 630869 #3"
+        ]
+      },
+      {
+        "claim": "for ${$630869m1*$<scalingbp>+$bh*0.092}",
+        "labels": [
+          "630868 effect_value #4"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1179,7 +1772,16 @@
   {
     "spell": 630932,
     "clause": "a 25 sec cooldown, and deals increased damage.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "a 25 sec cooldown",
+        "labels": []
+      },
+      {
+        "claim": "and deals increased damage.",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -1197,8 +1799,17 @@
   {
     "spell": 630932,
     "clause": "Emit webs at all enemies behind you, rooting them for $d",
-    "labels": [
-      "630932 spell_duration 504706 #0"
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "630932 spell_duration 504706 #0"
+        ]
+      },
+      {
+        "claim": "Emit webs at all enemies behind you, rooting them",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1213,9 +1824,19 @@
   {
     "spell": 630934,
     "clause": "After using Facemelter, your next Widowmaker within $631226d now deals $631226s1% increased damage",
-    "labels": [
-      "630934 spell_duration 631226 #0",
-      "630934 effect_value 631226e0 #1"
+    "claims": [
+      {
+        "claim": "within $631226d",
+        "labels": [
+          "630934 spell_duration 631226 #0"
+        ]
+      },
+      {
+        "claim": "After using Facemelter, your next Widowmaker now deals $631226s1% increased damage",
+        "labels": [
+          "630934 effect_value 631226e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1251,7 +1872,16 @@
   {
     "spell": 680763,
     "clause": "Casting Serpent's Fang now spawns a Mushroom below the target that will explode after 2 sec,",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Casting Serpent's Fang now spawns a Mushroom below the target",
+        "labels": []
+      },
+      {
+        "claim": "that will explode after 2 sec",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -1265,9 +1895,19 @@
   {
     "spell": 680767,
     "clause": "Extend the duration of Shadra's Balm and Mending Mist by $/1000;s1 sec on all allies within $a1 yds.",
-    "labels": [
-      "680767 effect_value e0 #0",
-      "680767 effect_radius e0 #1"
+    "claims": [
+      {
+        "claim": "Extend the duration of Shadra's Balm and Mending Mist by $/1000;s1 sec",
+        "labels": [
+          "680767 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "on all allies within $a1 yds.",
+        "labels": [
+          "680767 effect_radius e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1307,8 +1947,17 @@
   {
     "spell": 680800,
     "clause": "The next 5 instances of periodic healing by you on this target will heal them for an additional $s1% of the value.",
-    "labels": [
-      "680800 effect_value 505203e0 #0"
+    "claims": [
+      {
+        "claim": "will heal them for an additional $s1% of the value.",
+        "labels": [
+          "680800 effect_value 505203e0 #0"
+        ]
+      },
+      {
+        "claim": "The next 5 instances of periodic healing by you on this target",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1402,8 +2051,19 @@
   {
     "spell": 681057,
     "clause": "Reduces the cast time and increases the mana cost of Decay by $s2%.",
-    "labels": [
-      "681057 effect_value e1 #0"
+    "claims": [
+      {
+        "claim": "increases the mana cost of Decay by $s2%.",
+        "labels": [
+          "681057 effect_value e1 #0"
+        ]
+      },
+      {
+        "claim": "Reduces the cast time of Decay by $s2%",
+        "labels": [
+          "681057 e0 spell_cast_time_ms 800910"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1432,8 +2092,21 @@
   {
     "spell": 681320,
     "clause": "Casting Green Salve now resets the cooldown of Serpent's Fang and removes the cost of your next Serpent's Fang for $681321d.",
-    "labels": [
-      "681320 spell_duration 681321 #0"
+    "claims": [
+      {
+        "claim": "for $681321d",
+        "labels": [
+          "681320 spell_duration 681321 #0"
+        ]
+      },
+      {
+        "claim": "Casting Green Salve now resets the cooldown of Serpent's Fang",
+        "labels": []
+      },
+      {
+        "claim": "and removes the cost of your next Serpent's Fang",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1470,16 +2143,34 @@
   {
     "spell": 704235,
     "clause": "Disarm an enemy's melee weapons with your claws for $d",
-    "labels": [
-      "704235 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "704235 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Disarm an enemy's melee weapons with your claws",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 704235,
     "clause": "and apply Weakening Venom to them for $/1000;s3 sec.",
-    "labels": [
-      "704235 effect_value e2 #1"
+    "claims": [
+      {
+        "claim": "for $/1000;s3 sec.",
+        "labels": [
+          "704235 effect_value e2 #1"
+        ]
+      },
+      {
+        "claim": "and apply Weakening Venom to them",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1502,16 +2193,34 @@
   {
     "spell": 704264,
     "clause": "Augments Beetle Form into a Spider Lord, reducing damage taken by $805139s3%,",
-    "labels": [
-      "704264 effect_value 805139e2 #0"
+    "claims": [
+      {
+        "claim": "reducing damage taken by $805139s3%,",
+        "labels": [
+          "704264 effect_value 805139e2 #0"
+        ]
+      },
+      {
+        "claim": "Augments Beetle Form into a Spider Lord",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 704264,
     "clause": "and while Locust Swarm is active your summons now gain $s1% increased haste and damage.",
-    "labels": [
-      "704264 effect_value e0 #1"
+    "claims": [
+      {
+        "claim": "and while Locust Swarm is active your summons now gain $s1% increased haste",
+        "labels": [
+          "704264 effect_value e0 #1"
+        ]
+      },
+      {
+        "claim": "and while Locust Swarm is active your summons now gain $s1% increased damage",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1534,8 +2243,17 @@
   {
     "spell": 704264,
     "clause": "to summon 1 Scarab to aid you in combat for $560989d.",
-    "labels": [
-      "704264 spell_duration 560989 #4"
+    "claims": [
+      {
+        "claim": "for $560989d.",
+        "labels": [
+          "704264 spell_duration 560989 #4"
+        ]
+      },
+      {
+        "claim": "to summon 1 Scarab to aid you in combat",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -1556,7 +2274,20 @@
   {
     "spell": 705957,
     "clause": "Doubles the duration, cooldown, and healing of Green Salve.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Doubles the duration of Green Salve.",
+        "labels": []
+      },
+      {
+        "claim": "Doubles the cooldown of Green Salve.",
+        "labels": []
+      },
+      {
+        "claim": "Doubles the healing of Green Salve.",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -1576,19 +2307,44 @@
   {
     "spell": 705959,
     "clause": "dealing ${$803202m1} Nature damage to $803202i enemies within $803202a1 yds.",
-    "labels": [
-      "705959 effect_value 803202e0 #1",
-      "705959 effect_value #2",
-      "705959 effect_radius 803202e0 #3"
+    "claims": [
+      {
+        "claim": "dealing ${$803202m1} Nature damage",
+        "labels": [
+          "705959 effect_value 803202e0 #1"
+        ]
+      },
+      {
+        "claim": "to $803202i enemies",
+        "labels": [
+          "705959 effect_value #2"
+        ]
+      },
+      {
+        "claim": "within $803202a1 yds.",
+        "labels": [
+          "705959 effect_radius 803202e0 #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 705961,
     "clause": "Whenever you take Magic damage, reduce damage taken by that magic school by $503989s1% for $503989d.",
-    "labels": [
-      "705961 effect_value 503989e0 #0",
-      "705961 spell_duration 503989 #1"
+    "claims": [
+      {
+        "claim": "Whenever you take Magic damage, reduce damage taken by that magic school by $503989s1%",
+        "labels": [
+          "705961 effect_value 503989e0 #0"
+        ]
+      },
+      {
+        "claim": "for $503989d.",
+        "labels": [
+          "705961 spell_duration 503989 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1617,7 +2373,16 @@
   {
     "spell": 705966,
     "clause": "In addition, while Spider or Beetle form is active your attacks are unable to be parried or dodged.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "In addition, while Spider or Beetle form is active your attacks are unable to be parried",
+        "labels": []
+      },
+      {
+        "claim": "In addition, while Spider or Beetle form is active your attacks are unable to be dodged.",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -1686,9 +2451,19 @@
   {
     "spell": 705980,
     "clause": "Damage dealt by Chitin Rush now increases your dodge chance by $561230s1% for $561230d,",
-    "labels": [
-      "705980 effect_value 561230e0 #0",
-      "705980 spell_duration 561230 #1"
+    "claims": [
+      {
+        "claim": "Damage dealt by Chitin Rush now increases your dodge chance by $561230s1%",
+        "labels": [
+          "705980 effect_value 561230e0 #0"
+        ]
+      },
+      {
+        "claim": "for $561230d,",
+        "labels": [
+          "705980 spell_duration 561230 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1709,10 +2484,25 @@
   {
     "spell": 705982,
     "clause": "Deals ${$m1*$<scalingbp>+$sps*0.0566667+$AP*0.032} Shadow Damage every $t1 sec for $d.",
-    "labels": [
-      "705982 effect_value 705985e0 #0",
-      "705982 aura_amplitude_ms #1",
-      "705982 spell_duration 705985 #2"
+    "claims": [
+      {
+        "claim": "Deals ${$m1*$<scalingbp>+$sps*0.0566667+$AP*0.032} Shadow Damage",
+        "labels": [
+          "705982 effect_value 705985e0 #0"
+        ]
+      },
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "705982 aura_amplitude_ms #1"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "705982 spell_duration 705985 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1735,9 +2525,19 @@
   {
     "spell": 705993,
     "clause": "Damage and effective healing done now has an $h% chance to grant Tome of Ahn'kahet for $504341d.",
-    "labels": [
-      "705993 effect_value #0",
-      "705993 spell_duration 504341 #1"
+    "claims": [
+      {
+        "claim": "Damage and effective healing done now has an $h% chance to grant Tome of Ahn'kahet",
+        "labels": [
+          "705993 effect_value #0"
+        ]
+      },
+      {
+        "claim": "for $504341d.",
+        "labels": [
+          "705993 spell_duration 504341 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1776,12 +2576,37 @@
   {
     "spell": 705998,
     "clause": "Deals ${$m1+0} Nature Damage to up to $i enemies within $a1 yds every $t1 sec for $d.",
-    "labels": [
-      "705998 effect_value 704347e0 #1",
-      "705998 effect_value #2",
-      "705998 effect_radius 704347e0 #3",
-      "705998 aura_amplitude_ms #4",
-      "705998 spell_duration 704347 #5"
+    "claims": [
+      {
+        "claim": "Deals ${$m1+0} Nature Damage",
+        "labels": [
+          "705998 effect_value 704347e0 #1"
+        ]
+      },
+      {
+        "claim": "to up to $i enemies",
+        "labels": [
+          "705998 effect_value #2"
+        ]
+      },
+      {
+        "claim": "within $a1 yds",
+        "labels": [
+          "705998 effect_radius 704347e0 #3"
+        ]
+      },
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "705998 aura_amplitude_ms #4"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "705998 spell_duration 704347 #5"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1808,20 +2633,56 @@
   {
     "spell": 706001,
     "clause": "Deals ${$m1+0} Nature Damage to up to $i enemies within $a1 yds every $t1 sec for $d.",
-    "labels": [
-      "706001 effect_value 704347e0 #0",
-      "706001 effect_value #1",
-      "706001 effect_radius 704347e0 #2",
-      "706001 aura_amplitude_ms #3",
-      "706001 spell_duration 704347 #4"
+    "claims": [
+      {
+        "claim": "Deals ${$m1+0} Nature Damage",
+        "labels": [
+          "706001 effect_value 704347e0 #0"
+        ]
+      },
+      {
+        "claim": "to up to $i enemies",
+        "labels": [
+          "706001 effect_value #1"
+        ]
+      },
+      {
+        "claim": "within $a1 yds",
+        "labels": [
+          "706001 effect_radius 704347e0 #2"
+        ]
+      },
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "706001 aura_amplitude_ms #3"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "706001 spell_duration 704347 #4"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706002,
     "clause": "Increases your maximum health and your dodge chance by $s1%.",
-    "labels": [
-      "706002 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your maximum health by $s1%",
+        "labels": [
+          "706002 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and your dodge chance by $s1%",
+        "labels": [
+          "706002 e1 dodge_chance"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1844,9 +2705,19 @@
   {
     "spell": 706007,
     "clause": "Serpent's Fang now increases the damage of subsequent Serpent's Fangs by $572767s1% for $572767d,",
-    "labels": [
-      "706007 effect_value 572767e0 #0",
-      "706007 spell_duration 572767 #1"
+    "claims": [
+      {
+        "claim": "Serpent's Fang now increases the damage of subsequent Serpent's Fangs by $572767s1%",
+        "labels": [
+          "706007 effect_value 572767e0 #0"
+        ]
+      },
+      {
+        "claim": "for $572767d,",
+        "labels": [
+          "706007 spell_duration 572767 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -1891,47 +2762,116 @@
   {
     "spell": 706015,
     "clause": "Increases your healing done by $s1% on allies below 35% health or if they are Poisoned.",
-    "labels": [
-      "706015 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your healing done by $s1%",
+        "labels": [
+          "706015 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "on allies below 35% health",
+        "labels": []
+      },
+      {
+        "claim": "or if they are Poisoned.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706016,
     "clause": "Allows all critical heals to increase periodic healing the target receives from you by $706017s1% for $706017d.",
-    "labels": [
-      "706016 effect_value 706017e0 #0",
-      "706016 spell_duration 706017 #1"
+    "claims": [
+      {
+        "claim": "Allows all critical heals to increase periodic healing the target receives from you by $706017s1%",
+        "labels": [
+          "706016 effect_value 706017e0 #0"
+        ]
+      },
+      {
+        "claim": "for $706017d.",
+        "labels": [
+          "706016 spell_duration 706017 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706018,
     "clause": "Direct healing done now has a $h% chance to grant you 5 sec of Serpent Lord's Amulet. @ext: If Serpent Lord's Amulet is already active, triggering this will instead extend its duration by 5 seconds. This cannot extend it past its maximum duration.:ext@",
-    "labels": [
-      "706018 effect_value #0",
-      "706018 effect_value 800914e0 #1",
-      "706018 effect_value 800914e1 #2",
-      "706018 spell_duration 800914 #3",
-      "706018 effect_value #4"
+    "claims": [
+      {
+        "claim": "Direct healing done now has a $h% chance",
+        "labels": [
+          "706018 effect_value #0"
+        ]
+      },
+      {
+        "claim": "to grant you Serpent Lord's Amulet",
+        "labels": [
+          "706018 effect_value 800914e0 #1",
+          "706018 effect_value 800914e1 #2",
+          "706018 spell_duration 800914 #3"
+        ]
+      },
+      {
+        "claim": "@ext: If Serpent Lord's Amulet is already active, triggering this will instead extend its duration by 5 seconds.",
+        "labels": [
+          "706018 effect_value #4"
+        ]
+      },
+      {
+        "claim": "to grant you 5 sec of Serpent Lord's Amulet.",
+        "labels": []
+      },
+      {
+        "claim": "This cannot extend it past its maximum duration.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706021,
     "clause": "Increases your critical strike chance and critical healing done by $s1% for $d",
-    "labels": [
-      "706021 effect_value e0 #0",
-      "706021 aura_amount e0 #0",
-      "706021 aura_duration_ms #1"
+    "claims": [
+      {
+        "claim": "Increases your critical healing done by $s1%",
+        "labels": [
+          "706021 effect_value e0 #0",
+          "706021 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "706021 aura_duration_ms #1"
+        ]
+      },
+      {
+        "claim": "Increases your critical strike chance by $s1%",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706021,
     "clause": "and instantly restore $706022s1% of your maximum mana, but consumes all stacks of Mycelial Healing on all nearby allies.",
-    "labels": [
-      "706021 effect_value 706022e0 #2"
+    "claims": [
+      {
+        "claim": "and instantly restore $706022s1% of your maximum mana",
+        "labels": [
+          "706021 effect_value 706022e0 #2"
+        ]
+      },
+      {
+        "claim": "but consumes all stacks of Mycelial Healing on all nearby allies.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2000,8 +2940,17 @@
   {
     "spell": 706026,
     "clause": "While in Skulk, and for 4 seconds after leaving it, you deal $707358s1% increased damage.",
-    "labels": [
-      "706026 effect_value 707358e0 #0"
+    "claims": [
+      {
+        "claim": "While in Skulk, you deal $707358s1% increased damage.",
+        "labels": [
+          "706026 effect_value 707358e0 #0"
+        ]
+      },
+      {
+        "claim": "and for 4 seconds after leaving it",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2038,17 +2987,36 @@
   {
     "spell": 706035,
     "clause": "Critical strikes now have a $h% chance to increase the healing of your next Shadra's Prayer by $504211s1%",
-    "labels": [
-      "706035 effect_value #0",
-      "706035 effect_value 504211e0 #1"
+    "claims": [
+      {
+        "claim": "Critical strikes now have a $h% chance",
+        "labels": [
+          "706035 effect_value #0"
+        ]
+      },
+      {
+        "claim": "to increase the healing of your next Shadra's Prayer by $504211s1%",
+        "labels": [
+          "706035 effect_value 504211e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706035,
     "clause": "and make it instant cast for $504211d.",
-    "labels": [
-      "706035 spell_duration 504211 #2"
+    "claims": [
+      {
+        "claim": "for $504211d.",
+        "labels": [
+          "706035 spell_duration 504211 #2"
+        ]
+      },
+      {
+        "claim": "and make it instant cast",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2092,25 +3060,55 @@
   {
     "spell": 706211,
     "clause": "Increases your spell critical strike rating and your healing power by $s2% of your Intellect.",
-    "labels": [
-      "706211 effect_value e1 #0"
+    "claims": [
+      {
+        "claim": "and your healing power by $s2% of your Intellect.",
+        "labels": [
+          "706211 effect_value e1 #0"
+        ]
+      },
+      {
+        "claim": "Increases your spell critical strike rating by $s2% of your Intellect",
+        "labels": [
+          "706211 e0 combat_rating 10"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706270,
     "clause": "Casting spells that consume Brood Marks now refunds $572584s1 Energy when used with at least 5 Brood Marks on your target.",
-    "labels": [
-      "706270 effect_value 572584e0 #0"
+    "claims": [
+      {
+        "claim": "Casting spells that consume Brood Marks now refunds $572584s1 Energy",
+        "labels": [
+          "706270 effect_value 572584e0 #0"
+        ]
+      },
+      {
+        "claim": "when used with at least 5 Brood Marks on your target.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706271,
     "clause": "Periodic damage dealt now has a $h% chance to remove the Energy cost from your next Venom Fang or Widow's Kiss within $706272d",
-    "labels": [
-      "706271 effect_value #0",
-      "706271 spell_duration 706272 #1"
+    "claims": [
+      {
+        "claim": "Periodic damage dealt now has a $h% chance to remove the Energy cost from your next Venom Fang or Widow's Kiss",
+        "labels": [
+          "706271 effect_value #0"
+        ]
+      },
+      {
+        "claim": "within $706272d",
+        "labels": [
+          "706271 spell_duration 706272 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2139,8 +3137,21 @@
   {
     "spell": 706455,
     "clause": "You now apply Fungic to enemies affected by Lethargy, dealing an additional 20% of the damage dealt by your Venom Bolt or Serpent's Fang as Nature damage over $706456d,",
-    "labels": [
-      "706455 spell_duration 706456 #0"
+    "claims": [
+      {
+        "claim": "over $706456d,",
+        "labels": [
+          "706455 spell_duration 706456 #0"
+        ]
+      },
+      {
+        "claim": "You now apply Fungic to enemies affected by Lethargy",
+        "labels": []
+      },
+      {
+        "claim": "dealing an additional 20% of the damage dealt by your Venom Bolt or Serpent's Fang as Nature damage",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2155,8 +3166,17 @@
   {
     "spell": 706477,
     "clause": "Your Serpent's Fang now heals up to $s1 additional nearby allies and Alkahest now heals an additional nearby target.",
-    "labels": [
-      "706477 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Your Serpent's Fang now heals up to $s1 additional nearby allies",
+        "labels": [
+          "706477 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and Alkahest now heals an additional nearby target.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2198,24 +3218,52 @@
   {
     "spell": 706940,
     "clause": "Shapeshift into Weaver Form, reducing spell pushback suffered from damaging attacks by $804981s2%,",
-    "labels": [
-      "706940 effect_value 804981e1 #0"
+    "claims": [
+      {
+        "claim": "reducing spell pushback suffered from damaging attacks by $804981s2%,",
+        "labels": [
+          "706940 effect_value 804981e1 #0"
+        ]
+      },
+      {
+        "claim": "Shapeshift into Weaver Form",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706940,
     "clause": "and giving periodic damage dealt a $804981h% chance to restore $681289s1% of your base mana.",
-    "labels": [
-      "706940 effect_value #1",
-      "706940 effect_value 681289e0 #2"
+    "claims": [
+      {
+        "claim": "and giving periodic damage dealt a $804981h% chance",
+        "labels": [
+          "706940 effect_value #1"
+        ]
+      },
+      {
+        "claim": "to restore $681289s1% of your base mana.",
+        "labels": [
+          "706940 effect_value 681289e0 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 706940,
     "clause": "Allows your periodic effects to benefit from spell haste and makes you immune to polymorph effects.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Allows your periodic effects to benefit from spell haste",
+        "labels": []
+      },
+      {
+        "claim": "and makes you immune to polymorph effects.",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -2265,11 +3313,26 @@
   {
     "spell": 707090,
     "clause": "Inject an enemy with a devastating venom, dealing ${$m1+0+$spn*0.2} Nature damage every $t1 sec for $d.",
-    "labels": [
-      "707090 effect_value e0 #0",
-      "707090 aura_amount e0 #0",
-      "707090 aura_amplitude_ms #1",
-      "707090 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "Inject an enemy with a devastating venom, dealing ${$m1+0+$spn*0.2} Nature damage",
+        "labels": [
+          "707090 effect_value e0 #0",
+          "707090 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "707090 aura_amplitude_ms #1"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "707090 aura_duration_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2282,17 +3345,40 @@
   {
     "spell": 707224,
     "clause": "Your Mycosis now enrages your Fungarians for $805431d,",
-    "labels": [
-      "707224 spell_duration 805431 #0"
+    "claims": [
+      {
+        "claim": "for $805431d,",
+        "labels": [
+          "707224 spell_duration 805431 #0"
+        ]
+      },
+      {
+        "claim": "Your Mycosis now enrages your Fungarians",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 707224,
     "clause": "increasing its damage and attack speed by $805431s1% for $805431d.",
-    "labels": [
-      "707224 effect_value 805431e0 #1",
-      "707224 spell_duration 805431 #2"
+    "claims": [
+      {
+        "claim": "increasing its damage by $805431s1%",
+        "labels": [
+          "707224 effect_value 805431e0 #1"
+        ]
+      },
+      {
+        "claim": "for $805431d.",
+        "labels": [
+          "707224 spell_duration 805431 #2"
+        ]
+      },
+      {
+        "claim": "and attack speed by $805431s1%",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2307,10 +3393,25 @@
   {
     "spell": 707233,
     "clause": "Launch a beam of webbing at an enemy, inflicting ${$m2*$<scalingbp>+$spn*0.12} Nature damage every $t2 sec for $d.",
-    "labels": [
-      "707233 effect_value 707234e1 #1",
-      "707233 spell_duration 707234 #2",
-      "707233 effect_value #6"
+    "claims": [
+      {
+        "claim": "inflicting ${$m2*$<scalingbp>+$spn*0.12} Nature damage",
+        "labels": [
+          "707233 effect_value 707234e1 #1"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "707233 spell_duration 707234 #2"
+        ]
+      },
+      {
+        "claim": "every $t2 sec",
+        "labels": [
+          "707233 effect_value #6"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2325,15 +3426,34 @@
   {
     "spell": 707233,
     "clause": "if Spore is active on the target, drop a Mushroom below them that will explode after 2 sec,",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "if Spore is active on the target, drop a Mushroom below them",
+        "labels": []
+      },
+      {
+        "claim": "that will explode after 2 sec,",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
     "spell": 707233,
     "clause": "dealing ${$504543m1+$504543ppl1+$spn*.125} Nature damage to all enemies within $504543a1 yds.",
-    "labels": [
-      "707233 effect_value 504543e0 #4",
-      "707233 effect_radius 504543e0 #5"
+    "claims": [
+      {
+        "claim": "dealing ${$504543m1+$504543ppl1+$spn*.125} Nature damage",
+        "labels": [
+          "707233 effect_value 504543e0 #4"
+        ]
+      },
+      {
+        "claim": "to all enemies within $504543a1 yds.",
+        "labels": [
+          "707233 effect_radius 504543e0 #5"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2347,8 +3467,17 @@
   {
     "spell": 707320,
     "clause": "Increases your spell damage by $s1% of your attack power and allows periodic damage dealt by Expulsion to critically strike.",
-    "labels": [
-      "707320 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your spell damage by $s1% of your attack power",
+        "labels": [
+          "707320 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and allows periodic damage dealt by Expulsion to critically strike.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2400,17 +3529,36 @@
   {
     "spell": 707620,
     "clause": "Critical strikes dealt with direct damage now apply Protogenesis to you, stacking $504404u times.",
-    "labels": [
-      "707620 max_stacks 504404 #0"
+    "claims": [
+      {
+        "claim": "stacking $504404u times.",
+        "labels": [
+          "707620 max_stacks 504404 #0"
+        ]
+      },
+      {
+        "claim": "Critical strikes dealt with direct damage now apply Protogenesis to you",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 707620,
     "clause": "Heals for $o1 over $d.",
-    "labels": [
-      "707620 effect_value #1",
-      "707620 spell_duration 504404 #2"
+    "claims": [
+      {
+        "claim": "Heals for $o1",
+        "labels": [
+          "707620 effect_value #1"
+        ]
+      },
+      {
+        "claim": "over $d.",
+        "labels": [
+          "707620 spell_duration 504404 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2425,16 +3573,34 @@
   {
     "spell": 707620,
     "clause": "all stacks are consumed and the cooldown of Expulsion is reduced by $/1000;504403s1 sec.",
-    "labels": [
-      "707620 effect_value 504403e0 #4"
+    "claims": [
+      {
+        "claim": "and the cooldown of Expulsion is reduced by $/1000;504403s1 sec.",
+        "labels": [
+          "707620 effect_value 504403e0 #4"
+        ]
+      },
+      {
+        "claim": "all stacks are consumed",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 707668,
     "clause": "Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target, sticking to them for $712455d.",
-    "labels": [
-      "707668 spell_duration 712455 #0"
+    "claims": [
+      {
+        "claim": "sticking to them for $712455d.",
+        "labels": [
+          "707668 spell_duration 712455 #0"
+        ]
+      },
+      {
+        "claim": "Augments Spider Form into a Brood Lord, causing your Brood Mark spenders to launch webs at the target",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2449,9 +3615,19 @@
   {
     "spell": 707668,
     "clause": "Critically striking an enemy who is webbed summons $807702s1 Spiderlings to aid you in combat for $807702d.",
-    "labels": [
-      "707668 spell_duration 807702 #2",
-      "707668 effect_value #3"
+    "claims": [
+      {
+        "claim": "for $807702d.",
+        "labels": [
+          "707668 spell_duration 807702 #2"
+        ]
+      },
+      {
+        "claim": "Critically striking an enemy who is webbed summons $807702s1 Spiderlings to aid you in combat",
+        "labels": [
+          "707668 effect_value #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2531,8 +3707,19 @@
   {
     "spell": 707873,
     "clause": "Increases your maximum health and your dodge chance by $s1%",
-    "labels": [
-      "707873 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your maximum health by $s1%",
+        "labels": [
+          "707873 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and your dodge chance by $s1%",
+        "labels": [
+          "707873 e1 dodge_chance"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2580,9 +3767,22 @@
   {
     "spell": 800841,
     "clause": "Shapeshift into Spider Form, allowing the use of abilities that require this form, increasing your movement speed by $s1%, and making you immune to polymorph effects.",
-    "labels": [
-      "800841 effect_value e0 #0",
-      "800841 aura_amount e0 #0"
+    "claims": [
+      {
+        "claim": "increasing your movement speed by $s1%",
+        "labels": [
+          "800841 effect_value e0 #0",
+          "800841 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "Shapeshift into Spider Form, allowing the use of abilities that require this form",
+        "labels": []
+      },
+      {
+        "claim": "and making you immune to polymorph effects.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2601,8 +3801,21 @@
   {
     "spell": 800843,
     "clause": "While Skulking, your next Venom Fang$?s807600[ or Widow's Kiss][] has no cost and deals ${$800906m1+$800906ppl1}% increased damage, scaling with your level.",
-    "labels": [
-      "800843 effect_value 800906e0 #0"
+    "claims": [
+      {
+        "claim": "While Skulking, your next Venom Fang deals ${$800906m1+$800906ppl1}% increased damage, scaling with your level.",
+        "labels": [
+          "800843 effect_value 800906e0 #0"
+        ]
+      },
+      {
+        "claim": "While Skulking, your next Venom Fang has no cost",
+        "labels": []
+      },
+      {
+        "claim": "$?s807600[ or Widow's Kiss][]",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2615,8 +3828,17 @@
   {
     "spell": 800848,
     "clause": "Can be used 3 times within $d before triggering a cooldown.",
-    "labels": [
-      "800848 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "within $d",
+        "labels": [
+          "800848 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Can be used 3 times before triggering a cooldown.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2629,8 +3851,17 @@
   {
     "spell": 573334,
     "clause": "Spew poison on an enemy, dealing ${$m1+0+$spn*.814} Nature damage$?s560282[ and reducing healing received by $800868s1% for $800868d, stacking $800868u times][].",
-    "labels": [
-      "573334 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Spew poison on an enemy, dealing ${$m1+0+$spn*.814} Nature damage",
+        "labels": [
+          "573334 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "$?s560282[ and reducing healing received by $800868s1% for $800868d, stacking $800868u times][]",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2645,10 +3876,25 @@
   {
     "spell": 502947,
     "clause": "plus ${$m1+0+$bh*0.131086} every $804088t1 sec for $d.",
-    "labels": [
-      "502947 aura_amplitude_ms #0",
-      "502947 aura_duration_ms #1",
-      "502947 effect_value #3"
+    "claims": [
+      {
+        "claim": "every $804088t1 sec",
+        "labels": [
+          "502947 aura_amplitude_ms #0"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "502947 aura_duration_ms #1"
+        ]
+      },
+      {
+        "claim": "plus ${$m1+0+$bh*0.131086}",
+        "labels": [
+          "502947 effect_value #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2669,8 +3915,17 @@
   {
     "spell": 572901,
     "clause": "Spray poison upon an enemy and nearby enemies, dealing Nature damage over $d.",
-    "labels": [
-      "572901 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "over $d.",
+        "labels": [
+          "572901 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Spray poison upon an enemy and nearby enemies, dealing Nature damage",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2723,17 +3978,36 @@
   {
     "spell": 800878,
     "clause": "While Skulk is active every $T2 sec you reduce the cooldown of Burrow by $/1000;802825S1 sec.",
-    "labels": [
-      "800878 aura_amplitude_ms #0",
-      "800878 effect_value 802825e0 #1"
+    "claims": [
+      {
+        "claim": "every $T2 sec",
+        "labels": [
+          "800878 aura_amplitude_ms #0"
+        ]
+      },
+      {
+        "claim": "While Skulk is active you reduce the cooldown of Burrow by $/1000;802825S1 sec.",
+        "labels": [
+          "800878 effect_value 802825e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 502903,
     "clause": "$?s807600[Applies 1 Brood Mark\r\n][]Bite an enemy for ${$m1+0+$spn*.4} Nature damage.",
-    "labels": [
-      "502903 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Bite an enemy for ${$m1+0+$spn*.4} Nature damage.",
+        "labels": [
+          "502903 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "$?s807600[Applies 1 Brood Mark][]",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2754,9 +4028,19 @@
   {
     "spell": 502911,
     "clause": "and an additional ${($d*1000/$T1)*($m1+0+$sps*.1)} over $d,",
-    "labels": [
-      "502911 effect_value #1",
-      "502911 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "and an additional ${($d*1000/$T1)*($m1+0+$sps*.1)}",
+        "labels": [
+          "502911 effect_value #1"
+        ]
+      },
+      {
+        "claim": "over $d,",
+        "labels": [
+          "502911 aura_duration_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2771,8 +4055,17 @@
   {
     "spell": 502895,
     "clause": "Emit webs at all enemies behind you, rooting them for $d",
-    "labels": [
-      "502895 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d",
+        "labels": [
+          "502895 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Emit webs at all enemies behind you, rooting them",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -2821,29 +4114,71 @@
   {
     "spell": 800894,
     "clause": "Increases your maximum mana, Energy, and Rage by $s1%.",
-    "labels": [
-      "800894 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your maximum mana by $s1%",
+        "labels": [
+          "800894 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "Increases your maximum Energy by $s1%",
+        "labels": [
+          "800894 e2 max_power 3"
+        ]
+      },
+      {
+        "claim": "Increases your maximum Rage by $s1%",
+        "labels": [
+          "800894 e1 max_power 1"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 800895,
     "clause": "Generates $/10;803640s1 Rage plus $/10;s1 every $t1 sec",
-    "labels": [
-      "800895 effect_value 803640e0 #0",
-      "800895 effect_value e0 #1",
-      "800895 aura_amount e0 #1",
-      "800895 aura_amplitude_ms #2"
+    "claims": [
+      {
+        "claim": "Generates $/10;803640s1 Rage",
+        "labels": [
+          "800895 effect_value 803640e0 #0"
+        ]
+      },
+      {
+        "claim": "plus $/10;s1",
+        "labels": [
+          "800895 effect_value e0 #1",
+          "800895 aura_amount e0 #1"
+        ]
+      },
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "800895 aura_amplitude_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 800895,
     "clause": "and reduces the cost of all of your spells and abilities by $s2% for $d.",
-    "labels": [
-      "800895 effect_value e1 #3",
-      "800895 aura_amount e1 #3",
-      "800895 aura_duration_ms #4"
+    "claims": [
+      {
+        "claim": "and reduces the cost of all of your spells and abilities by $s2%",
+        "labels": [
+          "800895 effect_value e1 #3",
+          "800895 aura_amount e1 #3"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "800895 aura_duration_ms #4"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2856,19 +4191,44 @@
   {
     "spell": 502957,
     "clause": "Spread a precarious mist to up to $i allies within $a1 yds,",
-    "labels": [
-      "502957 effect_value #0",
-      "502957 effect_radius e0 #1"
+    "claims": [
+      {
+        "claim": "Spread a precarious mist to up to $i allies",
+        "labels": [
+          "502957 effect_value #0"
+        ]
+      },
+      {
+        "claim": "within $a1 yds,",
+        "labels": [
+          "502957 effect_radius e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 502957,
     "clause": "healing them for ${$m1+0+$bh*0.15} every $t1 sec for $d.",
-    "labels": [
-      "502957 aura_amplitude_ms #2",
-      "502957 aura_duration_ms #3",
-      "502957 effect_value #7"
+    "claims": [
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "502957 aura_amplitude_ms #2"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "502957 aura_duration_ms #3"
+        ]
+      },
+      {
+        "claim": "healing them for ${$m1+0+$bh*0.15}",
+        "labels": [
+          "502957 effect_value #7"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2883,29 +4243,69 @@
   {
     "spell": 502957,
     "clause": "up to $803545i allies within $803545a1 yds are healed for an additional ${$803545m1+$803545ppl1+$BH*.33}.",
-    "labels": [
-      "502957 effect_value #5",
-      "502957 effect_radius 803545e0 #6",
-      "502957 effect_value #8"
+    "claims": [
+      {
+        "claim": "up to $803545i allies",
+        "labels": [
+          "502957 effect_value #5"
+        ]
+      },
+      {
+        "claim": "within $803545a1 yds",
+        "labels": [
+          "502957 effect_radius 803545e0 #6"
+        ]
+      },
+      {
+        "claim": "are healed for an additional ${$803545m1+$803545ppl1+$BH*.33}.",
+        "labels": [
+          "502957 effect_value #8"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 502973,
     "clause": "Envelop an ally with a restorative balm, healing them for ${$m1+0+$BH*0.251685} every $t1 sec for $d.",
-    "labels": [
-      "502973 aura_amplitude_ms #0",
-      "502973 aura_duration_ms #1",
-      "502973 effect_value #2"
+    "claims": [
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "502973 aura_amplitude_ms #0"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "502973 aura_duration_ms #1"
+        ]
+      },
+      {
+        "claim": "Envelop an ally with a restorative balm, healing them for ${$m1+0+$BH*0.251685}",
+        "labels": [
+          "502973 effect_value #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 502981,
     "clause": "Rapidly heal an ally for $o1 over $d.",
-    "labels": [
-      "502981 aura_duration_ms #0",
-      "502981 effect_value #1"
+    "claims": [
+      {
+        "claim": "over $d.",
+        "labels": [
+          "502981 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Rapidly heal an ally for $o1",
+        "labels": [
+          "502981 effect_value #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2934,24 +4334,56 @@
   {
     "spell": 800905,
     "clause": "repeating every $t1 seconds for $d.",
-    "labels": [
-      "800905 aura_amplitude_ms #1",
-      "800905 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "repeating every $t1 seconds",
+        "labels": [
+          "800905 aura_amplitude_ms #1"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "800905 aura_duration_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 800910,
     "clause": "Apply Wilt and Spore to up to $i enemies at target location",
-    "labels": [
-      "800910 effect_value #0"
+    "claims": [
+      {
+        "claim": "to up to $i enemies at target location",
+        "labels": [
+          "800910 effect_value #0"
+        ]
+      },
+      {
+        "claim": "Apply Wilt",
+        "labels": []
+      },
+      {
+        "claim": "and Spore",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 800910,
     "clause": "and drop a Mushroom that will explode after 2 sec,",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "and drop a Mushroom",
+        "labels": []
+      },
+      {
+        "claim": "that will explode after 2 sec,",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -2974,10 +4406,20 @@
   {
     "spell": 800914,
     "clause": "and reduces your mana costs by $s2% for $d.",
-    "labels": [
-      "800914 effect_value e1 #1",
-      "800914 aura_amount e1 #1",
-      "800914 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "and reduces your mana costs by $s2%",
+        "labels": [
+          "800914 effect_value e1 #1",
+          "800914 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "800914 aura_duration_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -2992,8 +4434,29 @@
   {
     "spell": 800921,
     "clause": "Embed yourself into an enemy or ally player for $d, becoming immune to all damage, but unable to attack or cast spells.",
-    "labels": [
-      "800921 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d,",
+        "labels": [
+          "800921 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Embed yourself into an enemy or ally player",
+        "labels": []
+      },
+      {
+        "claim": "becoming immune to all damage",
+        "labels": []
+      },
+      {
+        "claim": "but unable to attack",
+        "labels": []
+      },
+      {
+        "claim": "or cast spells.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3079,9 +4542,19 @@
   {
     "spell": 552783,
     "clause": "and healing up to $?s706477[${$560202i+$706477m1}][$560202i] allies near them for ${$560202m1+$560202ppl1+$bh*0.42}.",
-    "labels": [
-      "552783 effect_value #1",
-      "552783 effect_value #2"
+    "claims": [
+      {
+        "claim": "and healing up to $?s706477[${$560202i+$706477m1}][$560202i] allies near them",
+        "labels": [
+          "552783 effect_value #1"
+        ]
+      },
+      {
+        "claim": "for ${$560202m1+$560202ppl1+$bh*0.42}.",
+        "labels": [
+          "552783 effect_value #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3105,8 +4578,17 @@
   {
     "spell": 803183,
     "clause": "Shapeshift into Beetle Form, allowing the use of abilities that require this form and increasing your armor contribution by $803216s3%",
-    "labels": [
-      "803183 effect_value 803216e2 #0"
+    "claims": [
+      {
+        "claim": "increasing your armor contribution by $803216s3%",
+        "labels": [
+          "803183 effect_value 803216e2 #0"
+        ]
+      },
+      {
+        "claim": "Shapeshift into Beetle Form, allowing the use of abilities that require this form",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3121,8 +4603,17 @@
   {
     "spell": 803183,
     "clause": "While active, you are immune to polymorph effects, your damage taken is reduced by $807726s1%,",
-    "labels": [
-      "803183 effect_value 807726e0 #1"
+    "claims": [
+      {
+        "claim": "your damage taken is reduced by $807726s1%,",
+        "labels": [
+          "803183 effect_value 807726e0 #1"
+        ]
+      },
+      {
+        "claim": "While active, you are immune to polymorph effects",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3167,17 +4658,40 @@
   {
     "spell": 503160,
     "clause": "and reducing their attack speed by $572058s1% for $572058d.",
-    "labels": [
-      "503160 effect_value 572058e0 #1",
-      "503160 spell_duration 572058 #2"
+    "claims": [
+      {
+        "claim": "and reducing their attack speed by $572058s1%",
+        "labels": [
+          "503160 effect_value 572058e0 #1"
+        ]
+      },
+      {
+        "claim": "for $572058d.",
+        "labels": [
+          "503160 spell_duration 572058 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 803196,
     "clause": "Clears Exposed Flesh stacks and flings a Barbed Stinger into an enemy for $803206d,",
-    "labels": [
-      "803196 spell_duration 803206 #0"
+    "claims": [
+      {
+        "claim": "for $803206d,",
+        "labels": [
+          "803196 spell_duration 803206 #0"
+        ]
+      },
+      {
+        "claim": "Clears Exposed Flesh stacks",
+        "labels": []
+      },
+      {
+        "claim": "and flings a Barbed Stinger into an enemy",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3192,16 +4706,39 @@
   {
     "spell": 803196,
     "clause": "Recasting this ability on the same target will rip the stinger out, pulling them to you and dealing Nature damage, scaling based on how long the stinger was left in them.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Recasting this ability on the same target will rip the stinger out, pulling them to you",
+        "labels": []
+      },
+      {
+        "claim": "and dealing Nature damage, scaling based on how long the stinger was left in them.",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
     "spell": 803197,
     "clause": "Clears Exposed Flesh stacks to reduce your damage taken by $s1% for $d",
-    "labels": [
-      "803197 effect_value e0 #0",
-      "803197 aura_amount e0 #0",
-      "803197 aura_duration_ms #1"
+    "claims": [
+      {
+        "claim": "to reduce your damage taken by $s1%",
+        "labels": [
+          "803197 effect_value e0 #0",
+          "803197 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "803197 aura_duration_ms #1"
+        ]
+      },
+      {
+        "claim": "Clears Exposed Flesh stacks",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3240,9 +4777,19 @@
   {
     "spell": 573063,
     "clause": "Slam your body against the ground dealing ${$m1+0+$AP*0.140625+$spn*.2} Nature damage to enemies within $a1 yds.",
-    "labels": [
-      "573063 effect_value e0 #0",
-      "573063 effect_radius e0 #1"
+    "claims": [
+      {
+        "claim": "Slam your body against the ground dealing ${$m1+0+$AP*0.140625+$spn*.2} Nature damage",
+        "labels": [
+          "573063 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "to enemies within $a1 yds.",
+        "labels": [
+          "573063 effect_radius e0 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3265,26 +4812,62 @@
   {
     "spell": 803210,
     "clause": "When your exoskeleton shatters you regenerate $803211o2% of your maximum health over $803211d, after this duration your exoskeleton regenerates.",
-    "labels": [
-      "803210 effect_value #2",
-      "803210 spell_duration 803211 #3"
+    "claims": [
+      {
+        "claim": "When your exoskeleton shatters you regenerate $803211o2% of your maximum health",
+        "labels": [
+          "803210 effect_value #2"
+        ]
+      },
+      {
+        "claim": "over $803211d,",
+        "labels": [
+          "803210 spell_duration 803211 #3"
+        ]
+      },
+      {
+        "claim": "after this duration your exoskeleton regenerates.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 803212,
     "clause": "Shapeshift into Sea Serpent form, increasing swim speed by $s1% and allowing the Venomancer to breathe underwater.",
-    "labels": [
-      "803212 effect_value e0 #0",
-      "803212 aura_amount e0 #0"
+    "claims": [
+      {
+        "claim": "increasing swim speed by $s1%",
+        "labels": [
+          "803212 effect_value e0 #0",
+          "803212 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "Shapeshift into Sea Serpent form",
+        "labels": []
+      },
+      {
+        "claim": "and allowing the Venomancer to breathe underwater.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 803525,
     "clause": "Lay a clutch of eggs in front of you for $d,",
-    "labels": [
-      "803525 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d,",
+        "labels": [
+          "803525 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Lay a clutch of eggs in front of you",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3299,8 +4882,21 @@
   {
     "spell": 803525,
     "clause": "and are rooted for $803724d (6 sec vs players), and then attacked by Spiderlings.",
-    "labels": [
-      "803525 spell_duration 803724 #2"
+    "claims": [
+      {
+        "claim": "and are rooted for $803724d",
+        "labels": [
+          "803525 spell_duration 803724 #2"
+        ]
+      },
+      {
+        "claim": "(6 sec vs players)",
+        "labels": []
+      },
+      {
+        "claim": "and then attacked by Spiderlings.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3355,10 +4951,36 @@
   {
     "spell": 803655,
     "clause": "and all primary stats by $s2 for $d.",
-    "labels": [
-      "803655 effect_value e1 #1",
-      "803655 aura_amount e1 #1",
-      "803655 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "and all primary stats by $s2: Strength",
+        "labels": [
+          "803655 effect_value e1 #1",
+          "803655 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "803655 aura_duration_ms #2"
+        ]
+      },
+      {
+        "claim": "and all primary stats by $s2: Agility",
+        "labels": []
+      },
+      {
+        "claim": "and all primary stats by $s2: Stamina",
+        "labels": []
+      },
+      {
+        "claim": "and all primary stats by $s2: Intellect",
+        "labels": []
+      },
+      {
+        "claim": "and all primary stats by $s2: Spirit",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3382,10 +5004,36 @@
   {
     "spell": 803657,
     "clause": "and all primary stats by $s2 for $d.",
-    "labels": [
-      "803657 effect_value e1 #1",
-      "803657 aura_amount e1 #1",
-      "803657 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "and all primary stats by $s2: Strength",
+        "labels": [
+          "803657 effect_value e1 #1",
+          "803657 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "803657 aura_duration_ms #2"
+        ]
+      },
+      {
+        "claim": "and all primary stats by $s2: Agility",
+        "labels": []
+      },
+      {
+        "claim": "and all primary stats by $s2: Stamina",
+        "labels": []
+      },
+      {
+        "claim": "and all primary stats by $s2: Intellect",
+        "labels": []
+      },
+      {
+        "claim": "and all primary stats by $s2: Spirit",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3455,8 +5103,21 @@
   {
     "spell": 573342,
     "clause": "Inject shadow venom into an enemy, dealing Shadow damage and reducing their healing received by 50% for $800884d.",
-    "labels": [
-      "573342 spell_duration 800884 #0"
+    "claims": [
+      {
+        "claim": "for $800884d.",
+        "labels": [
+          "573342 spell_duration 800884 #0"
+        ]
+      },
+      {
+        "claim": "Inject shadow venom into an enemy, dealing Shadow damage",
+        "labels": []
+      },
+      {
+        "claim": "and reducing their healing received by 50%",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3503,10 +5164,20 @@
   {
     "spell": 804962,
     "clause": "Increases your movement speed by $s1% for $d.",
-    "labels": [
-      "804962 effect_value e0 #0",
-      "804962 aura_amount e0 #0",
-      "804962 aura_duration_ms #1"
+    "claims": [
+      {
+        "claim": "Increases your movement speed by $s1%",
+        "labels": [
+          "804962 effect_value e0 #0",
+          "804962 aura_amount e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "804962 aura_duration_ms #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3525,9 +5196,22 @@
   {
     "spell": 804963,
     "clause": "Embrace Shadra's lifeblood, reducing your damage taken and pushback from casting spells by $s2% and causing all damage taken to cast Rejuvenating Venom.",
-    "labels": [
-      "804963 effect_value e1 #0",
-      "804963 aura_amount e1 #0"
+    "claims": [
+      {
+        "claim": "Embrace Shadra's lifeblood, reducing your damage taken by $s2%",
+        "labels": [
+          "804963 effect_value e1 #0",
+          "804963 aura_amount e1 #0"
+        ]
+      },
+      {
+        "claim": "and pushback from casting spells by $s2%",
+        "labels": []
+      },
+      {
+        "claim": "and causing all damage taken to cast Rejuvenating Venom.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3542,10 +5226,25 @@
   {
     "spell": 804963,
     "clause": "Heal a random ally within $630869a1 yds of your target for ${$630869m1*$<scalingbp>+$bh*0.092} over $630869d.",
-    "labels": [
-      "804963 effect_radius 630869e0 #2",
-      "804963 spell_duration 630869 #3",
-      "804963 effect_value #4"
+    "claims": [
+      {
+        "claim": "within $630869a1 yds of your target",
+        "labels": [
+          "804963 effect_radius 630869e0 #2"
+        ]
+      },
+      {
+        "claim": "over $630869d.",
+        "labels": [
+          "804963 spell_duration 630869 #3"
+        ]
+      },
+      {
+        "claim": "Heal a random ally for ${$630869m1*$<scalingbp>+$bh*0.092}",
+        "labels": [
+          "804963 effect_value #4"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3578,18 +5277,37 @@
   {
     "spell": 804964,
     "clause": "and increasing your damage dealt by $s2% for $d.",
-    "labels": [
-      "804964 effect_value e1 #3",
-      "804964 aura_amount e1 #3",
-      "804964 aura_duration_ms #4"
+    "claims": [
+      {
+        "claim": "and increasing your damage dealt by $s2%",
+        "labels": [
+          "804964 effect_value e1 #3",
+          "804964 aura_amount e1 #3"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "804964 aura_duration_ms #4"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 804968,
     "clause": "The swarm stirs within you, preparing you for battle, instantly generating $s1 Rage or Energy.",
-    "labels": [
-      "804968 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "The swarm stirs within you, preparing you for battle, instantly generating $s1 Rage",
+        "labels": [
+          "804968 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "or Energy.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3618,16 +5336,34 @@
   {
     "spell": 804970,
     "clause": "Emerge from the shadows and horrify all nearby enemies for $d.",
-    "labels": [
-      "804970 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d.",
+        "labels": [
+          "804970 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Emerge from the shadows and horrify all nearby enemies",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 804975,
     "clause": "Increases your Shadow damage dealt and your critical strike chance with Shadow spells by $s1%.",
-    "labels": [
-      "804975 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your Shadow damage dealt by $s1%.",
+        "labels": [
+          "804975 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and your critical strike chance with Shadow spells by $s1%.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3648,8 +5384,17 @@
   {
     "spell": 807605,
     "clause": "Inject venom into an enemy that rots them from the inside out, dealing Plague damage over $d.",
-    "labels": [
-      "807605 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "over $d.",
+        "labels": [
+          "807605 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Inject venom into an enemy that rots them from the inside out, dealing Plague damage",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3702,26 +5447,54 @@
   {
     "spell": 804978,
     "clause": "Designate the area around you as your Lair for $d.",
-    "labels": [
-      "804978 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d.",
+        "labels": [
+          "804978 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Designate the area around you as your Lair",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 804978,
     "clause": "Enemies are unable to target into or out of the Lair and their movement speed is slowed by $s1%.",
-    "labels": [
-      "804978 effect_value e0 #1",
-      "804978 aura_amount e0 #1"
+    "claims": [
+      {
+        "claim": "and their movement speed is slowed by $s1%.",
+        "labels": [
+          "804978 effect_value e0 #1",
+          "804978 aura_amount e0 #1"
+        ]
+      },
+      {
+        "claim": "Enemies are unable to target into or out of the Lair",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 620072,
     "clause": "Wilt the life of an enemy with vile poison, dealing $o1 Nature damage over $d.",
-    "labels": [
-      "620072 aura_duration_ms #0",
-      "620072 effect_value #1"
+    "claims": [
+      {
+        "claim": "over $d.",
+        "labels": [
+          "620072 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Wilt the life of an enemy with vile poison, dealing $o1 Nature damage",
+        "labels": [
+          "620072 effect_value #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3736,9 +5509,19 @@
   {
     "spell": 572869,
     "clause": "plus an additional $o1 over $d.",
-    "labels": [
-      "572869 aura_duration_ms #1",
-      "572869 effect_value #4"
+    "claims": [
+      {
+        "claim": "over $d.",
+        "labels": [
+          "572869 aura_duration_ms #1"
+        ]
+      },
+      {
+        "claim": "plus an additional $o1",
+        "labels": [
+          "572869 effect_value #4"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3753,7 +5536,16 @@
   {
     "spell": 572869,
     "clause": "drop a Mushroom below the target that explodes after 2 sec,",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "drop a Mushroom below the target",
+        "labels": []
+      },
+      {
+        "claim": "that explodes after 2 sec,",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -3767,8 +5559,17 @@
   {
     "spell": 804984,
     "clause": "Increases the damage of your poison effects by $s1% against enemies above 50% health.",
-    "labels": [
-      "804984 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases the damage of your poison effects by $s1%",
+        "labels": [
+          "804984 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "against enemies above 50% health.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3783,10 +5584,20 @@
   {
     "spell": 572156,
     "clause": "and applying a shield that absorbs the next ${$m2+0+$SP*2} healing done to them for $d.",
-    "labels": [
-      "572156 effect_value e1 #1",
-      "572156 aura_amount e1 #1",
-      "572156 aura_duration_ms #2"
+    "claims": [
+      {
+        "claim": "and applying a shield that absorbs the next ${$m2+0+$SP*2} healing done to them",
+        "labels": [
+          "572156 effect_value e1 #1",
+          "572156 aura_amount e1 #1"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "572156 aura_duration_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3801,10 +5612,25 @@
   {
     "spell": 804987,
     "clause": "Shadow and Nature damage dealt now has a $h% chance to increase periodic damage you deal to the target by $804971s1% for $804971d,",
-    "labels": [
-      "804987 effect_value #0",
-      "804987 effect_value 804971e0 #1",
-      "804987 spell_duration 804971 #2"
+    "claims": [
+      {
+        "claim": "Shadow and Nature damage dealt now has a $h% chance",
+        "labels": [
+          "804987 effect_value #0"
+        ]
+      },
+      {
+        "claim": "to increase periodic damage you deal to the target by $804971s1%",
+        "labels": [
+          "804987 effect_value 804971e0 #1"
+        ]
+      },
+      {
+        "claim": "for $804971d,",
+        "labels": [
+          "804987 spell_duration 804971 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3825,7 +5651,16 @@
   {
     "spell": 804989,
     "clause": "Drop a Mushroom near the target that explodes after 2 sec,",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Drop a Mushroom near the target",
+        "labels": []
+      },
+      {
+        "claim": "that explodes after 2 sec,",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -3839,8 +5674,17 @@
   {
     "spell": 804993,
     "clause": "Removes the Rage cost of Chitin Rush and increases its range by $s2 yds.",
-    "labels": [
-      "804993 effect_value e1 #0"
+    "claims": [
+      {
+        "claim": "and increases its range by $s2 yds.",
+        "labels": [
+          "804993 effect_value e1 #0"
+        ]
+      },
+      {
+        "claim": "Removes the Rage cost of Chitin Rush",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3863,8 +5707,21 @@
   {
     "spell": 807598,
     "clause": "Clears Exposed Flesh stacks to poison nearby enemies for $d,",
-    "labels": [
-      "807598 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d,",
+        "labels": [
+          "807598 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Clears Exposed Flesh stacks",
+        "labels": []
+      },
+      {
+        "claim": "to poison nearby enemies",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3879,26 +5736,54 @@
   {
     "spell": 807598,
     "clause": "dealing ${$m1+0+$spn*0.1+$AP*0.05} Nature damage every $t1 sec.",
-    "labels": [
-      "807598 effect_value e0 #2",
-      "807598 aura_amount e0 #2",
-      "807598 aura_amplitude_ms #3"
+    "claims": [
+      {
+        "claim": "dealing ${$m1+0+$spn*0.1+$AP*0.05} Nature damage",
+        "labels": [
+          "807598 effect_value e0 #2",
+          "807598 aura_amount e0 #2"
+        ]
+      },
+      {
+        "claim": "every $t1 sec.",
+        "labels": [
+          "807598 aura_amplitude_ms #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 805096,
     "clause": "Inject an enemy with nullifying toxin, interrupting them and preventing any spell from that school from being cast for $d.",
-    "labels": [
-      "805096 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "preventing any spell from that school from being cast for $d.",
+        "labels": [
+          "805096 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Inject an enemy with nullifying toxin, interrupting them",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 805097,
     "clause": "Taunts an enemy target to attack you for $d.",
-    "labels": [
-      "805097 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d.",
+        "labels": [
+          "805097 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Taunts an enemy target to attack you",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -3917,10 +5802,20 @@
   {
     "spell": 805102,
     "clause": "and increasing your movement speed by $s3% for $d.",
-    "labels": [
-      "805102 effect_value e2 #0",
-      "805102 aura_amount e2 #0",
-      "805102 aura_duration_ms #1"
+    "claims": [
+      {
+        "claim": "and increasing your movement speed by $s3%",
+        "labels": [
+          "805102 effect_value e2 #0",
+          "805102 aura_amount e2 #0"
+        ]
+      },
+      {
+        "claim": "for $d.",
+        "labels": [
+          "805102 aura_duration_ms #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3954,9 +5849,19 @@
   {
     "spell": 805104,
     "clause": "Damage is increased when attacking an enemy past $b yds by $s1%",
-    "labels": [
-      "805104 effect_value e0 #1",
-      "805104 effect_value #7"
+    "claims": [
+      {
+        "claim": "Damage is increased by $s1%",
+        "labels": [
+          "805104 effect_value e0 #1"
+        ]
+      },
+      {
+        "claim": "when attacking an enemy past $b yds",
+        "labels": [
+          "805104 effect_value #7"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -3971,27 +5876,65 @@
   {
     "spell": 805104,
     "clause": "Increases the damage of Withering Venom by $s3% and causes it to create a Miasma.",
-    "labels": [
-      "805104 effect_value e2 #3"
+    "claims": [
+      {
+        "claim": "Increases the damage of Withering Venom by $s3%",
+        "labels": [
+          "805104 effect_value e2 #3"
+        ]
+      },
+      {
+        "claim": "and causes it to create a Miasma.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 805104,
     "clause": "Create an $a yd cloud of poison at a location for $d,",
-    "labels": [
-      "805104 spell_duration 570208 #4",
-      "805104 effect_value #8"
+    "claims": [
+      {
+        "claim": "for $d,",
+        "labels": [
+          "805104 spell_duration 570208 #4"
+        ]
+      },
+      {
+        "claim": "Create an $a yd cloud of poison at a location",
+        "labels": [
+          "805104 effect_value #8"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 805104,
     "clause": "causing ${$m1*$<scalingbp>+$spn*0.125} Nature Damage to $i enemies within it every $t1 sec$?s573307[ and applying Lethargy to them][].",
-    "labels": [
-      "805104 effect_value #5",
-      "805104 aura_amplitude_ms #6",
-      "805104 effect_value #9"
+    "claims": [
+      {
+        "claim": "to $i enemies within it",
+        "labels": [
+          "805104 effect_value #5"
+        ]
+      },
+      {
+        "claim": "every $t1 sec",
+        "labels": [
+          "805104 aura_amplitude_ms #6"
+        ]
+      },
+      {
+        "claim": "causing ${$m1*$<scalingbp>+$spn*0.125} Nature Damage",
+        "labels": [
+          "805104 effect_value #9"
+        ]
+      },
+      {
+        "claim": "$?s573307[ and applying Lethargy to them][]",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -4014,32 +5957,78 @@
   {
     "spell": 805141,
     "clause": "Shapeshift into Wasp Form, increasing movement speed by $805142s2% and allowing you to fly.",
-    "labels": [
-      "805141 effect_value 805142e1 #0"
+    "claims": [
+      {
+        "claim": "increasing movement speed by $805142s2%",
+        "labels": [
+          "805141 effect_value 805142e1 #0"
+        ]
+      },
+      {
+        "claim": "Shapeshift into Wasp Form",
+        "labels": []
+      },
+      {
+        "claim": "and allowing you to fly.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 805141,
     "clause": "Can only shapeshift into Wasp Form in Outland or Northrend, and cannot be used in Combat.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Can only shapeshift into Wasp Form in Outland or Northrend",
+        "labels": []
+      },
+      {
+        "claim": "and cannot be used in Combat.",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
     "spell": 805238,
     "clause": "Increases the damage of your Mushrooms by $s1% and teaches you Mycelial Ring.",
-    "labels": [
-      "805238 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases the damage of your Mushrooms by $s1%",
+        "labels": [
+          "805238 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and teaches you Mycelial Ring.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 805238,
     "clause": "Create a ring beneath you for $681291d that deals ${$681291m1+$681291ppl2} Nature damage every $681291t1 sec to enemies inside",
-    "labels": [
-      "805238 spell_duration 681291 #1",
-      "805238 effect_value 681291e0 #2",
-      "805238 aura_amplitude_ms #3"
+    "claims": [
+      {
+        "claim": "for $681291d",
+        "labels": [
+          "805238 spell_duration 681291 #1"
+        ]
+      },
+      {
+        "claim": "that deals ${$681291m1+$681291ppl2} Nature damage to enemies inside",
+        "labels": [
+          "805238 effect_value 681291e0 #2"
+        ]
+      },
+      {
+        "claim": "every $681291t1 sec",
+        "labels": [
+          "805238 aura_amplitude_ms #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4052,9 +6041,19 @@
   {
     "spell": 805238,
     "clause": "At the end of the duration, up to $681301i allies inside are healed for ${$681301m1+$681301ppl1+$spn*0.65}.",
-    "labels": [
-      "805238 effect_value #4",
-      "805238 effect_value 681301e0 #5"
+    "claims": [
+      {
+        "claim": "up to $681301i allies inside",
+        "labels": [
+          "805238 effect_value #4"
+        ]
+      },
+      {
+        "claim": "At the end of the duration, allies inside are healed for ${$681301m1+$681301ppl1+$spn*0.65}.",
+        "labels": [
+          "805238 effect_value 681301e0 #5"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4119,9 +6118,19 @@
   {
     "spell": 805731,
     "clause": "and enemies around them with a crippling venom that slows their movement speed by $805895s1% for $805895d.",
-    "labels": [
-      "805731 effect_value 805895e0 #2",
-      "805731 spell_duration 805895 #3"
+    "claims": [
+      {
+        "claim": "and enemies around them with a crippling venom that slows their movement speed by $805895s1%",
+        "labels": [
+          "805731 effect_value 805895e0 #2"
+        ]
+      },
+      {
+        "claim": "for $805895d.",
+        "labels": [
+          "805731 spell_duration 805895 #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4142,10 +6151,25 @@
   {
     "spell": 805775,
     "clause": "giving your casts a $h% chance to increase your haste by $805894s1% for $805894d,",
-    "labels": [
-      "805775 effect_value #1",
-      "805775 effect_value 805894e0 #2",
-      "805775 spell_duration 805894 #3"
+    "claims": [
+      {
+        "claim": "giving your casts a $h% chance",
+        "labels": [
+          "805775 effect_value #1"
+        ]
+      },
+      {
+        "claim": "to increase your haste by $805894s1%",
+        "labels": [
+          "805775 effect_value 805894e0 #2"
+        ]
+      },
+      {
+        "claim": "for $805894d,",
+        "labels": [
+          "805775 spell_duration 805894 #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4174,10 +6198,25 @@
   {
     "spell": 805776,
     "clause": "giving your harmful spells and abilities a $h% chance to poison an enemy dealing ${($805896d*1000/$805896T1)*($805896m1*$<scalingbp>+$SP*.18)} Shadow Damage over $805896d.",
-    "labels": [
-      "805776 effect_value #1",
-      "805776 effect_value 805896e0 #2",
-      "805776 spell_duration 805896 #3"
+    "claims": [
+      {
+        "claim": "giving your harmful spells and abilities a $h% chance to poison an enemy",
+        "labels": [
+          "805776 effect_value #1"
+        ]
+      },
+      {
+        "claim": "dealing ${($805896d*1000/$805896T1)*($805896m1*$<scalingbp>+$SP*.18)} Shadow Damage",
+        "labels": [
+          "805776 effect_value 805896e0 #2"
+        ]
+      },
+      {
+        "claim": "over $805896d.",
+        "labels": [
+          "805776 spell_duration 805896 #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4198,10 +6237,25 @@
   {
     "spell": 805777,
     "clause": "giving your casts a $h% chance to reduce an enemy's casting speed by $805897s1% for $805897d.",
-    "labels": [
-      "805777 effect_value #1",
-      "805777 effect_value 805897e0 #2",
-      "805777 spell_duration 805897 #3"
+    "claims": [
+      {
+        "claim": "giving your casts a $h% chance",
+        "labels": [
+          "805777 effect_value #1"
+        ]
+      },
+      {
+        "claim": "to reduce an enemy's casting speed by $805897s1%",
+        "labels": [
+          "805777 effect_value 805897e0 #2"
+        ]
+      },
+      {
+        "claim": "for $805897d.",
+        "labels": [
+          "805777 spell_duration 805897 #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4222,18 +6276,38 @@
   {
     "spell": 805778,
     "clause": "giving your casts a $h% chance to deal ${$706000m2+$706000ppl2+$SP*.125} Shadow damage",
-    "labels": [
-      "805778 effect_value #1",
-      "805778 effect_value 706000e1 #2"
+    "claims": [
+      {
+        "claim": "giving your casts a $h% chance",
+        "labels": [
+          "805778 effect_value #1"
+        ]
+      },
+      {
+        "claim": "to deal ${$706000m2+$706000ppl2+$SP*.125} Shadow damage",
+        "labels": [
+          "805778 effect_value 706000e1 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 805778,
     "clause": "and reduce an enemy's attack power by ${-($706000ppl1+$706000m1)} for $706000d.",
-    "labels": [
-      "805778 effect_value 706000e0 #3",
-      "805778 spell_duration 706000 #4"
+    "claims": [
+      {
+        "claim": "and reduce an enemy's attack power by ${-($706000ppl1+$706000m1)}",
+        "labels": [
+          "805778 effect_value 706000e0 #3"
+        ]
+      },
+      {
+        "claim": "for $706000d.",
+        "labels": [
+          "805778 spell_duration 706000 #4"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4254,8 +6328,21 @@
   {
     "spell": 805884,
     "clause": "your Intellect and Spirit are doubled and all critical periodic healing done by you restores $681289s1% of your missing mana.",
-    "labels": [
-      "805884 effect_value 681289e0 #1"
+    "claims": [
+      {
+        "claim": "all critical periodic healing done by you restores $681289s1% of your missing mana.",
+        "labels": [
+          "805884 effect_value 681289e0 #1"
+        ]
+      },
+      {
+        "claim": "your Intellect and Spirit are doubled: Intellect",
+        "labels": []
+      },
+      {
+        "claim": "your Intellect and Spirit are doubled: Spirit",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -4291,9 +6378,19 @@
   {
     "spell": 805931,
     "clause": "and restoring $802325s1% maximum health every $t2 sec,",
-    "labels": [
-      "805931 effect_value 802325e0 #1",
-      "805931 aura_amplitude_ms #2"
+    "claims": [
+      {
+        "claim": "and restoring $802325s1% maximum health",
+        "labels": [
+          "805931 effect_value 802325e0 #1"
+        ]
+      },
+      {
+        "claim": "every $t2 sec,",
+        "labels": [
+          "805931 aura_amplitude_ms #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4317,24 +6414,67 @@
   {
     "spell": 805933,
     "clause": "Damage dealt to enemies below 35% health now reduces the cooldown of Noxious Empowerment by $/1000;805934s1 sec.",
-    "labels": [
-      "805933 effect_value 805934e0 #0"
+    "claims": [
+      {
+        "claim": "now reduces the cooldown of Noxious Empowerment by $/1000;805934s1 sec.",
+        "labels": [
+          "805933 effect_value 805934e0 #0"
+        ]
+      },
+      {
+        "claim": "Damage dealt to enemies below 35% health",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 805933,
     "clause": "In addition, your Widowmaker now deals $s2% increased damage to enemies below 35% health.",
-    "labels": [
-      "805933 effect_value e1 #1"
+    "claims": [
+      {
+        "claim": "In addition, your Widowmaker now deals $s2% increased damage",
+        "labels": [
+          "805933 effect_value e1 #1"
+        ]
+      },
+      {
+        "claim": "to enemies below 35% health.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 806154,
     "clause": "Burrow beneath the ground for $d, becoming immune to all physical attacks and spells, but unable to move or act for the duration.",
-    "labels": [
-      "806154 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d,",
+        "labels": [
+          "806154 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Burrow beneath the ground",
+        "labels": []
+      },
+      {
+        "claim": "becoming immune to all physical attacks",
+        "labels": []
+      },
+      {
+        "claim": "and spells",
+        "labels": []
+      },
+      {
+        "claim": "but unable to move",
+        "labels": []
+      },
+      {
+        "claim": "or act for the duration.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -4347,9 +6487,19 @@
   {
     "spell": 806449,
     "clause": "All effective healing done now increases your periodic healing done to an ally by $806454s1% for $806454d,",
-    "labels": [
-      "806449 effect_value 806454e0 #0",
-      "806449 spell_duration 806454 #1"
+    "claims": [
+      {
+        "claim": "All effective healing done now increases your periodic healing done to an ally by $806454s1%",
+        "labels": [
+          "806449 effect_value 806454e0 #0"
+        ]
+      },
+      {
+        "claim": "for $806454d,",
+        "labels": [
+          "806449 spell_duration 806454 #1"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4387,9 +6537,19 @@
   {
     "spell": 806603,
     "clause": "The next Rotfang, Withering Venom, or Facemelter within $d has $s1% reduced duration",
-    "labels": [
-      "806603 spell_duration 806602 #2",
-      "806603 effect_value 806602e0 #3"
+    "claims": [
+      {
+        "claim": "within $d",
+        "labels": [
+          "806603 spell_duration 806602 #2"
+        ]
+      },
+      {
+        "claim": "The next Rotfang, Withering Venom, or Facemelter has $s1% reduced duration",
+        "labels": [
+          "806603 effect_value 806602e0 #3"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4420,7 +6580,20 @@
   {
     "spell": 807600,
     "clause": "Every 3rd Venom Fang becomes Widow's Kiss, dealing increased damage and granting you increased haste.",
-    "labels": [],
+    "claims": [
+      {
+        "claim": "Every 3rd Venom Fang becomes Widow's Kiss",
+        "labels": []
+      },
+      {
+        "claim": "dealing increased damage",
+        "labels": []
+      },
+      {
+        "claim": "and granting you increased haste.",
+        "labels": []
+      }
+    ],
     "kind": "claim"
   },
   {
@@ -4440,9 +6613,19 @@
   {
     "spell": 807600,
     "clause": "increasing your haste by $804118s2% for $804118d.",
-    "labels": [
-      "807600 effect_value 804118e1 #1",
-      "807600 spell_duration 804118 #2"
+    "claims": [
+      {
+        "claim": "increasing your haste by $804118s2%",
+        "labels": [
+          "807600 effect_value 804118e1 #1"
+        ]
+      },
+      {
+        "claim": "for $804118d.",
+        "labels": [
+          "807600 spell_duration 804118 #2"
+        ]
+      }
     ],
     "kind": "claim"
   },
@@ -4455,8 +6638,17 @@
   {
     "spell": 807601,
     "clause": "Increases the tick rate of Rotfang by $s1% and allows its periodic damage dealt to critically strike.",
-    "labels": [
-      "807601 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases the tick rate of Rotfang by $s1%",
+        "labels": [
+          "807601 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and allows its periodic damage dealt to critically strike.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -4471,8 +6663,17 @@
   {
     "spell": 807759,
     "clause": "Lure an enemy, attracting their attention for $d and forcing players to move.",
-    "labels": [
-      "807759 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "Lure an enemy, attracting their attention for $d",
+        "labels": [
+          "807759 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "and forcing players to move.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
@@ -4485,16 +6686,34 @@
   {
     "spell": 807920,
     "clause": "Increases your Shadow damage dealt and your critical strike chance with Shadow spells by $s1%.",
-    "labels": [
-      "807920 effect_value e0 #0"
+    "claims": [
+      {
+        "claim": "Increases your Shadow damage dealt by $s1%.",
+        "labels": [
+          "807920 effect_value e0 #0"
+        ]
+      },
+      {
+        "claim": "and your critical strike chance with Shadow spells by $s1%.",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
   {
     "spell": 808082,
     "clause": "Encases a friendly target in a venomous chrysalis for $d,",
-    "labels": [
-      "808082 aura_duration_ms #0"
+    "claims": [
+      {
+        "claim": "for $d,",
+        "labels": [
+          "808082 aura_duration_ms #0"
+        ]
+      },
+      {
+        "claim": "Encases a friendly target in a venomous chrysalis",
+        "labels": []
+      }
     ],
     "kind": "claim"
   },
