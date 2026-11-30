@@ -1120,6 +1120,8 @@ class ReportTests(WorkspaceTest):
         for pid, name in (('101', 'worldserver'), ('102', 'mysqld'), ('103', 'worldserver')):
             write(proc / pid / 'comm', name + '\n')
         write(proc / 'self' / 'comm', 'worldserver\n')
+        (proc / '104').mkdir()
+        (proc / '104' / 'comm').write_bytes(b'\xff\xfe\n')
         self.assertEqual(verify_all.worldserver_count(proc), 2)
         self.assertIsNone(verify_all.worldserver_count(proc / 'missing'))
 

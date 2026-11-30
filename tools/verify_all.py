@@ -1183,7 +1183,7 @@ def worldserver_count(proc=Path('/proc')):
         if not entry.name.isdigit():
             continue
         try:
-            if (entry / 'comm').read_text(encoding='utf-8').strip() == 'worldserver':
+            if (entry / 'comm').read_text(encoding='utf-8', errors='replace').strip() == 'worldserver':
                 count += 1
         except OSError:
             continue
