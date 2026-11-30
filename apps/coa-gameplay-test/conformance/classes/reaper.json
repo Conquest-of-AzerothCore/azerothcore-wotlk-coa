@@ -19390,6 +19390,33 @@
       "source": "$h = 10 (Spell.dbc 680995 ProcChance 10). HandleAscensionReaperResource (AscensionReaperTalents.cpp:646-663) calls ApplyHarvestedSoulTalents on every Reaped Soul gain; ApplyPainbringer (:110-136) rolls RollTalent roll_chance_i(10) and casts 570097 when it is absent. Soul Strike 500646 generates 1 Reaped Soul on a landed hit (claim 48). Trials are landed Soul Strike hits, events 570097 casts. 6 parts x 8 streams x 190 = 9120 trials >= 8917 flip-proof minimum at 10% (Primalist 680444 shape)."
     },
     {
+      "spell": 680995,
+      "kind": "block_extension_trials",
+      "name": "Painbringer (a Reaped Soul gain extends an active Masochistic Rage by 3 sec)",
+      "variant": "rage_extension",
+      "label_suffix": "rage_extension",
+      "quote": "If Masochistic Rage is already active, it will instead extend the duration by $/1000;520877s1 sec.",
+      "aura": 570097,
+      "extension_spell": 520877,
+      "extension_effect": 0,
+      "cast_power": 0,
+      "trials": 90,
+      "void_on_cast_failure": true,
+      "cast_trigger": {
+        "spell": 500646,
+        "power": 1000,
+        "auras": [
+          [
+            500363,
+            0
+          ]
+        ],
+        "source": "Soul Strike 500646 gains 1 Reaped Soul 500363 on its first successful hostile target (AscensionCustomResourceData.h:346-347); Reaped Soul is cleared first so the hit raises the stacks, and HandleAscensionReaperResource (AscensionReaperTalents.cpp:686-704) then calls ApplyHarvestedSoulTalents -> ApplyPainbringer once (:113-136): one RollTalent roll_chance_i(680995 ProcChance 10) per landed hit."
+      },
+      "observe_source": "Expected before the run (DBC set 4e4ed9): Masochistic Rage 570097 DurationIndex 8 = 15000 ms, plain band 13500..16500 ms; Painbringer extension 520877 Effect[0] 177 BasePoints 2999 + 1 = 3000 ms, extended 15000 + 3000 = 18000 ms, band 17700..18300 ms (base + extension x 0.9..1.1, bands() of the kind). ApplyPainbringer (AscensionReaperTalents.cpp:113-136): when RollTalent passes and 570097 is on, SetMaxDuration and SetDuration each grow by 520877 Effect[0]; RollTalent is a raw roll_chance_i(ProcChance 10) (:101-105) with no spell modifier, so the extension is random and the extended share (about 10%) is reported, not judged (ADR 1216, ADR 1430). 90 trials: no extended trial in a run has probability 0.9^90 = 7.6e-5 (1.5e-4 per pair; with 8% void trials 0.908^90 = 1.7e-4 per run), under the 0.001 pair residual. Third design for claim 174 (mentor M-r11-2). Fourth run of the third design: caster_health_pct 100 (ADR 1431) resets the caster to the 10000 health fixture before every trial; prove-19 voided trials 5-89 with SPELL_FAILED_CASTER_DEAD (23) after the 570097 Effect[0] self damage.",
+      "caster_health_pct": 100
+    },
+    {
       "spell": 300553,
       "name": "Soul Protector (armor with and without, no chest item)",
       "kind": "metric_delta",
