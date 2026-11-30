@@ -803,6 +803,7 @@ constexpr uint32 EarthquakeRadiusIndex = 40;
 constexpr uint32 EarthquakeGroundRadiusIndex = 13;
 constexpr float EarthquakeReach = 9.0f;
 constexpr uint32 EarthquakeMarkerMs = 7000;
+constexpr uint32 EarthquakeGroundMs = EarthquakeMarkerMs - 1000;
 constexpr uint32 DarkandleEscapeMs = 3000;
 constexpr Milliseconds DarkandleTeleportDelay = 3800ms;
 constexpr Milliseconds DarkandleAfterTeleport = 1100ms;
@@ -945,7 +946,7 @@ struct boss_coa_vaults_darkandle : public ScriptedAI
                     Talk(SAY_QUAKE);
                     MarkEarthquake();
                     DoCastAOE(SPELL_EARTHQUAKE);
-                    _quakeEndMs = EarthquakeMarkerMs;
+                    _quakeEndMs = EarthquakeGroundMs;
                     _events.Repeat(20s);
                     break;
                 case EVENT_DARK_FIERCE_BLOW:
