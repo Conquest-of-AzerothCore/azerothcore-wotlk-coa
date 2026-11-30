@@ -2584,7 +2584,8 @@
       "critical": false,
       "trials": 60,
       "void_on_cast_failure": true,
-      "expected_source": "Bloodshatter 505326 (embedded through Thresh) '${$m1+0+$AP*.2} Shadow damage': Effect[0] SCHOOL_DAMAGE BasePoints 328 + DieSides 101 = 329..429 (mean 379) plus 0.2 x attack power. The reference attack power is 394 (class file reference_stats): control mean 379 + 78.8 = 457.8. The treatment arm adds Attack Power 980 35785 (aura 99 +980, a fixture: the subject is the AP term of 505326): 379 + 0.2 x 1374 = 653.8. Expected non-critical ratio 653.8 / 457.8 = 1.4281 (bonus +42.8%, band 2.14 points); a hit without the AP term reads 1.0. 525299 (CasterAuraSpell) and 823764 (no resist) are set before every trial in both arms. Group C AP-contrast of triage alert 94 (M-r1-16 c)."
+      "expected_source": "Bloodshatter 505326 (embedded through Thresh) '${$m1+0+$AP*.2} Shadow damage': Effect[0] SCHOOL_DAMAGE BasePoints 328 + DieSides 101 = 329..429 (mean 379) plus 0.2 x attack power. The reference attack power is 394 (class file reference_stats): control mean 379 + 78.8 = 457.8. The treatment arm adds Attack Power 980 35785 (aura 99 +980, a fixture: the subject is the AP term of 505326): 379 + 0.2 x 1374 = 653.8. Expected non-critical ratio 653.8 / 457.8 = 1.4281 (bonus +42.8%, band 2.14 points); a hit without the AP term reads 1.0. 525299 (CasterAuraSpell) and 823764 (no resist) are set before every trial in both arms. Group C AP-contrast of triage alert 94 (M-r1-16 c).",
+      "parts": 5
     },
     {
       "spell": 572879,
