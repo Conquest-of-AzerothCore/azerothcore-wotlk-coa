@@ -1,4 +1,4 @@
-# 0018. Deathstalker applies Anxiety to every creature type
+# 0020. Deathstalker applies Anxiety to every creature type
 
 - Status: accepted (owner ruling Q-r7-2 revert_gate, 2026-11-30)
 - Date: 2026-11-30

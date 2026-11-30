@@ -1,4 +1,4 @@
-# 0019. Decimate damage reaches its 8 yard cone
+# 0021. Decimate damage reaches its 8 yard cone
 
 - Status: accepted (owner ruling Q-r9-1 radius_8, 2026-11-30)
 - Date: 2026-11-30

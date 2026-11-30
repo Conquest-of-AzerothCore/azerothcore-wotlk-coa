@@ -2,7 +2,7 @@
 
 - Status: proposed (mentor batch M-r4-2, conditional GO, 2026-11-30)
 - Date: 2026-11-30
-- Superseded by: [0018](0018-deathstalker-applies-anxiety-to-every-creature-type.md) (owner ruling Q-r7-2)
+- Superseded by: [0020](0020-deathstalker-applies-anxiety-to-every-creature-type.md) (owner ruling Q-r7-2)
 
 ## Context
 

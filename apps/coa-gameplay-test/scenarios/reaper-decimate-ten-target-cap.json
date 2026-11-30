@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Decimate strikes at most 10 enemies across its 8 yd cone",
-  "contract": "Decimate 500523: '... in an $a1 yd frontal cone to $i enemies.' MaxAffectedTargets 10, Effect[0] EffectRadiusIndex 14 (8 yd); the Reaper contract gives Effect[1], the effect that deals the damage, the same radius (owner ruling Q-r9-1), so both effects share one target list (Spell::SelectEffectImplicitTargets merges effects of equal targets and radius) and Spell::SelectImplicitConeTargets resizes it to 10. The primary dummy at 3 yd and 11 dummies on the caster's facing line from 4 to 9 yd, all inside the 11.935 yd reach (8 + leeway 2.66 + combat reach 1.275) and the cone; their distance is checked first. Expected: 10 Decimate damage events in total. Reaper ADR 0019.",
+  "contract": "Decimate 500523: '... in an $a1 yd frontal cone to $i enemies.' MaxAffectedTargets 10, Effect[0] EffectRadiusIndex 14 (8 yd); the Reaper contract gives Effect[1], the effect that deals the damage, the same radius (owner ruling Q-r9-1), so both effects share one target list (Spell::SelectEffectImplicitTargets merges effects of equal targets and radius) and Spell::SelectImplicitConeTargets resizes it to 10. The primary dummy at 3 yd and 11 dummies on the caster's facing line from 4 to 9 yd, all inside the 11.935 yd reach (8 + leeway 2.66 + combat reach 1.275) and the cone; their distance is checked first. Expected: 10 Decimate damage events in total. Reaper ADR 0021.",
   "timeout_ms": 90000,
   "players": [
     {
