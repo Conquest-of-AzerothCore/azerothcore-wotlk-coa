@@ -3490,6 +3490,402 @@
       "critical": false,
       "trials": 20,
       "expected_source": "M-r1-16 (c) group C AP-contrast hit (triage C, claim 326): Deathchaser 573053 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 175, DieSides 22 (176..198, mean 187), plus $AP*.08 per tick. Attack power 394: 187 + 31.52 = 218.52; with QA Test +1000 Melee and Ranged AP 10031 (Effect[0] aura 99 +1000) in the treatment arm only: 187 + 111.52 = 298.52; ratio 1.366099. Soul Infusion 803031 and 3 Reaped Souls set before every trial (lot D Soulrend shape), 823764 removes resists, non-critical ticks at the dummy. A ratio near 1.00 is the missing AP term (prove-05 lead: ticks 186-216 with a 20000 AP fixture) and goes to the fix lane as a note, not a test change."
+    },
+    {
+      "spell": 707455,
+      "kind": "metric_delta",
+      "quote": "Deathchaser used against a target below 20% health will now reapply itself at the end of its duration until they die or until $807418d passes.",
+      "trigger_spell": 573053,
+      "gate_spell": 707455,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 573053,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "name": "Chasing Death (Deathchaser persists on a target below 20% health)",
+      "variant": "below_20",
+      "label_suffix": "below_20",
+      "target_health_pct": 15,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Dummy at 15% health: Deathchaser 3000 ms after the cast is gone without the talent (0) and still on the dummy with it (1). prove-12 cause: with the cast in both phases the dummy loses a little health to the first phase's ticks, so the after phase's set_health_pct to the same percent is a raise and the harness refuses it ('set_health_pct cannot raise health'); the before phase is now uncast (Deathchaser's own 1 s end is claim 327's duration entry).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 707455,
+      "kind": "metric_delta",
+      "quote": "Deathchaser used against a target below 20% health will now reapply itself at the end of its duration until they die or until $807418d passes.",
+      "trigger_spell": 573053,
+      "gate_spell": 707455,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 573053,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "name": "Chasing Death (no persistence above 20% health)",
+      "variant": "above_20",
+      "label_suffix": "above_20",
+      "target_health_pct": 50,
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3000,
+      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Control: dummy at 50% health: Deathchaser gone 3000 ms after the cast with and without the talent (0, 0). A 1 with the talent means the 20% condition is not applied (the spell_proc row carries none): defect lead, fix note. prove-12 cause: with the cast in both phases the dummy loses a little health to the first phase's ticks, so the after phase's set_health_pct to the same percent is a raise and the harness refuses it ('set_health_pct cannot raise health'); the before phase is now uncast (Deathchaser's own 1 s end is claim 327's duration entry).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 707455,
+      "kind": "metric_delta",
+      "quote": "Deathchaser used against a target below 20% health will now reapply itself at the end of its duration until they die or until $807418d passes.",
+      "trigger_spell": 573053,
+      "gate_spell": 707455,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 573053,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "name": "Chasing Death (persistence ends after 5 sec)",
+      "variant": "ends",
+      "label_suffix": "ends",
+      "target_health_pct": 15,
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4500,
+      "expiry_wait_ms": 2500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Talent known, dummy at 15%: Deathchaser still present 4500 ms after the cast (past 10% short of 5 s) and gone 2500 ms later (7000 ms: 807418 ends at 5000 ms, the last extension adds at most 1002 ms)."
+    },
+    {
+      "spell": 707455,
+      "kind": "metric_delta",
+      "quote": "Deathchaser used against a target below 20% health will now reapply itself at the end of its duration until they die or until $807418d passes.",
+      "trigger_spell": 573053,
+      "gate_spell": 707455,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807418,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "name": "Chasing Death (807418 lands on a target below 20% health)",
+      "variant": "applies",
+      "label_suffix": "applies",
+      "target_health_pct": 15,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Diagnostic read for the extension path: Chasing Death 807418 by the caster on the dummy (15% health) 3000 ms after Deathchaser: 0 uncast, 1 with the talent (within its 5000 ms). prove-12 cause: with the cast in both phases the dummy loses a little health to the first phase's ticks, so the after phase's set_health_pct to the same percent is a raise and the harness refuses it ('set_health_pct cannot raise health'); the before phase is now uncast (Deathchaser's own 1 s end is claim 327's duration entry).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 92146,
+      "kind": "hit_ratio",
+      "name": "Weakened Souls (Shadow damage taken from you +10% after Soulrend)",
+      "variant": "shadow_taken",
+      "label_suffix": "shadow_taken",
+      "quote": "Your Soulrend now also applies Weakened Soul, increasing the target's Shadow and Frost damage taken from you by $803433s1%.",
+      "expected": 1.1,
+      "observe_spell": 504622,
+      "cast_power": 1000,
+      "weapon_set": "Soul",
+      "dummy_distance": 4,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ],
+        "casts": [
+          572342
+        ]
+      },
+      "treatment": {
+        "learn": [
+          92146
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ],
+        "casts": [
+          572342
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Weakened Souls 92146 (AscensionReaperTalents.cpp:453-460): a Soulrend 572342 hit casts Weakened Soul 803433 on the target when 92146 is known. 803433 Effect[0] aura 271 (damage taken from the caster) MiscValue 48 (Frost 16 + Shadow 32), BasePoints 9 + 1 = +10% ($803433s1), DurationIndex 21 (no expiry). Both arms cast a real Soulrend before each Murder (Soul Infusion and 3 Reaped Souls set each trial; 823764 removes resists; AP fixture 20000 narrows Murder as in the Spectre's Call Murder arm); only the treatment knows 92146. Observed: non-critical Murder 504622 hits (SchoolMask 32 Shadow, DmgClass magic) at the dummy: ratio 1.1. The Frost half shares the same MiscValue 48 (not read separately). Reference search 2026-11-30: coa-history Weakened Soul: see refs-coa-history.txt."
+    },
+    {
+      "spell": 804054,
+      "kind": "metric_delta",
+      "quote": "Dealing damage will break the effect.",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        804054
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 807775
+      },
+      "before_expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Deathstalker (damage dealt breaks the speed)",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "expected": 0,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504622,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Murder 504622 hits the dummy once in the after phase (0 before)."
+          }
+        ]
+      },
+      "observe_source": "Deathstalker 804054 (Stances form 30: real Underwalk 800797 cast first, Soul set) Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 stealth detection 170, DurationIndex 8 = 15000 ms, AuraInterruptFlags 0) and Effect[1] 64 Anxiety 807776 on the target. No Reaper script, spell_script_names or spell_proc row names 804054, 807775 or 807776 (grep and SELECT 2026-11-30), so no damage-break path is visible in the code: the read decides. Setup in both phases: Underwalk on the caster, Deathstalker at the dummy; 823764 against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Before: 807775 on the caster after the setup (1). After: Murder 504622 at the dummy (Shadow damage), 807775 gone 500 ms later (0)."
+    },
+    {
+      "spell": 804054,
+      "kind": "metric_delta",
+      "quote": "Dealing damage will break the effect.",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        804054
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 807775
+      },
+      "before_expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Deathstalker (speed kept when Underwalk ends without damage)",
+      "variant": "stealth_loss_control",
+      "label_suffix": "stealth_loss_control",
+      "trigger_spell": 805718,
+      "target": "dummy",
+      "expected": 1,
+      "observe_source": "Deathstalker 804054 (Stances form 30: real Underwalk 800797 cast first, Soul set) Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 stealth detection 170, DurationIndex 8 = 15000 ms, AuraInterruptFlags 0) and Effect[1] 64 Anxiety 807776 on the target. No Reaper script, spell_script_names or spell_proc row names 804054, 807775 or 807776 (grep and SELECT 2026-11-30), so no damage-break path is visible in the code: the read decides. Setup in both phases: Underwalk on the caster, Deathstalker at the dummy; 823764 against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Control that tells a damage break from a stealth loss (Murder also ends Underwalk): Jailer's Bargain 805718 cast on the caster ends Underwalk without damage; 807775 is still on the caster 500 ms later (1). A 0 here means the speed follows Underwalk, not damage. Jailer's Bargain's effects target the caster (self aura), so it is sent with the dummy as explicit target only to keep the dummy fixture the Deathstalker setup needs."
+    },
+    {
+      "spell": 712484,
+      "kind": "metric_delta",
+      "name": "Soul Piercer (Soulslam refunds its 3 Reaped Souls)",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "quote": "Striking at least 1 enemy with Soulslam now refunds its Reaped Souls.",
+      "trigger_spell": 504014,
+      "gate_spell": 712484,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soul Piercer 712484 Effect[0] aura 42 PROC_TRIGGER_SPELL 575614; spell_proc 712484 (ProcFlags 69652, phase hit) with the proc filter AscensionReaperTalentProcs.h:46 {712484, {{504014, 504685}}} (Soulslam). 575614 Effect[0] and Effect[1] 183 ASCENSION_TRIGGER_SPELL_DELAYED (200 ms): Reaped Soul 500363 (+1) and +2 Reaped Souls 524732 (two Effect 64 triggers of 500363): 3 souls, the 3 that Soulslam consumes (its tooltip; CasterAuraSpell 803031). Soulslam 504014 Effect[1] 2 SCHOOL_DAMAGE hits the dummy (the horror of Effect[0] is resisted by dummy 36's immunity; the hit is the condition). Soul Infusion and 3 Reaped Souls set each phase (souls first), 823764 against resists. Reaped Soul stacks 1000 ms after the cast: 0 without the talent (consumed), 3 with it (refunded). Reference search 2026-11-30: coa-history Soul Piercer: see refs-coa-history.txt."
     }
   ],
   "player_observations": [],
