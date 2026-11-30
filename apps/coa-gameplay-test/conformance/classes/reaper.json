@@ -6370,34 +6370,6 @@
       "observe_source": "Second design (M-r7-9) after the edge form refused leeway for TargetA 24 (prove-24). 503531 EffectRadiusIndex 32 = 12 yd ($a1), TargetA 24 TARGET_UNIT_CONE_ENEMY_24. Spell::SelectImplicitConeTargets adds the player caster's GetLeewayBonusRadius (Spell.cpp:1303-1305; LEEWAY_BONUS_RANGE 2.66 whenever the run speed exceeds LEEWAY_MIN_MOVE_SPEED 4.97, Object.cpp:1787-1808, a standing player runs at 7) and the area search the target's combat reach (dummy 36: CombatReach 1.275): edge 15.935 yd. Placed on the facing line: 14.3 yd (10% inside) struck once, 17.5 yd (10% beyond) not; the primary at 4 yd struck once. text-align note: the 12 yd text omits the engine leeway and reach."
     },
     {
-      "spell": 503531,
-      "name": "Dreadwake (damage, +1000 attack power through the normalized weapon roll)",
-      "kind": "hit_ratio",
-      "variant": "ap",
-      "label_suffix": "ap",
-      "quote": "causing $s2% Weapon Damage plus $s1 Frost damage.",
-      "expected": 1.7353,
-      "observe_spell": 503531,
-      "learn": [
-        503531
-      ],
-      "void_on_cast_failure": true,
-      "control": {
-        "auras": []
-      },
-      "treatment": {
-        "auras": [
-          [
-            10031,
-            1
-          ]
-        ]
-      },
-      "critical": false,
-      "trials": 40,
-      "expected_source": "Dreadwake 503531 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 134 + 1 = 135 ($s1), Effect[1] 31 WEAPON_PERCENT_DAMAGE 79 + 1 = 80% ($s2), DBC order 121 then 31 (weapon_percent_before_flat not listed), so Spell::EffectWeaponDmg multiplies (roll + 135) by 0.80. Domination polearm 15811 (77.24-108.2, normalized speed 3.3) plus attack power / 14 x 3.3: reference 394 -> mean 185.59; QA Test +1000 attack power 10031 in the treatment arm only (1394) -> mean 421.31. (185.59 + 135) x 0.8 = 256.47 against (421.31 + 135) x 0.8 = 445.05: ratio 1.7353. The tooltip order (roll x 0.8 + 135) gives 1.6652 and no attack power in the roll 1.0. Frost: armor does not apply; percent modifiers cancel; reference spell power 0. Decimate 500523 ap precedent (prove-41/42). Non-critical hits only."
-    },
-    {
       "spell": 706788,
       "name": "Life Tap (the Warden heals the Reaper for 200% of its damage)",
       "kind": "metric_delta",
@@ -6536,6 +6508,35 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Decimate 500523 Effect[0] EffectRadiusIndex 14 = 8 yd ($a1, SpellRadius 14 RadiusMin/Max 8), TargetA 54. A dummy 6.5 yd ahead on the facing line (inside 8 + leeway 2.66 + reach 1.275) is expected struck once. Defect lead, alerts by design until the fix lane rules: the damage is computed only in Effect[1] (EffectRadiusIndex 0, reach 3.935 yd), see fix-notes/500523-decimate-damage-reach.md (prove-43)."
+    },
+    {
+      "spell": 503531,
+      "name": "Dreadwake (damage, +1000 attack power through the normalized weapon roll)",
+      "kind": "hit_ratio",
+      "variant": "ap",
+      "label_suffix": "ap",
+      "quote": "causing $s2% Weapon Damage plus $s1 Frost damage.",
+      "expected": 1.7353,
+      "observe_spell": 503531,
+      "learn": [
+        503531
+      ],
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "expected_source": "Dreadwake 503531 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 134 + 1 = 135 ($s1), Effect[1] 31 WEAPON_PERCENT_DAMAGE 79 + 1 = 80% ($s2), DBC order 121 then 31 (weapon_percent_before_flat not listed), so Spell::EffectWeaponDmg multiplies (roll + 135) by 0.80. Domination polearm 15811 (77.24-108.2, normalized speed 3.3) plus attack power / 14 x 3.3: reference 394 -> mean 185.59; QA Test +1000 attack power 10031 in the treatment arm only (1394) -> mean 421.31. (185.59 + 135) x 0.8 = 256.47 against (421.31 + 135) x 0.8 = 445.05: ratio 1.7353. The tooltip order (roll x 0.8 + 135) gives 1.6652 and no attack power in the roll 1.0. Frost: armor does not apply; percent modifiers cancel; reference spell power 0. Decimate 500523 ap precedent (prove-41/42). Non-critical hits only.",
+      "parts": 8
     }
   ],
   "player_observations": [],
