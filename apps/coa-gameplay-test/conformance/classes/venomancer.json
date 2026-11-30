@@ -9850,6 +9850,331 @@
       "radius": 10.0,
       "cast_spell": 503172,
       "radius_reason": "Claw Strike 503172 (level 60 rank) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE on TARGET_UNIT_TARGET_ENEMY with EffectChainTarget[0] 3 ($x, effect 1 by the ADR 1396 first_effect and chain_targets reads): Spell::SearchChainTargets counts the primary among the chain targets, so a cast strikes the target and 2 more; DmgClass 2 (melee) jumps 10 yd (Spell.cpp:2219-2221). CasterAuraSpell 803183 Beetle Form is set before each cast. Three candidates stand within 10 yd of the primary (headroom 1) and one beyond: exactly 2 of the 3 are hit, so a server that chains to 3 more ($x read as additional enemies) or to none is seen. Live evidence (raw combat logs of coa-history, 2026-11-30): distinct targets per Claw Strike timestamp and caster: 1 target 2320, 2 targets 915, 3 targets 826, never 4. ~/CoaServer/reference: skill_line_ability.csv row only."
+    },
+    {
+      "spell": 520307,
+      "name": "Venomwing Form (the server orders the slow fall)",
+      "kind": "metric_delta",
+      "variant": "feather_fall_order",
+      "label_suffix": "feather_fall_order",
+      "quote": "and slowing your falling speed.",
+      "trigger_spell": 520307,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 242
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "SMSG_MOVE_FEATHER_FALL is opcode 0x0F2 = 242 (Opcodes.h:272); Unit::SetFeatherFall sends it to the player's own session (Unit.cpp:18399-18431) when aura 105 FEATHER_FALL lands, here from helper 520330 cast by the 520307 shapeshift script (AscensionVenomancerWasp.cpp:34-39); the harness counts it per actor (ObserveExtensionPacket, CoAGameplayTest.cpp:1750-1774). Uncast control reads 0 packets; 1500 ms after a real cast of 520307 exactly 1 (one feather-fall order). Reference search 2026-11-30: coa-history spell (186 logs) 520307: 3 casts, 3 aura applications in 3 logs; skill_line_ability.csv and coabuildhub spells_master_index.json list it; installed Spell.dbc governs."
+    },
+    {
+      "spell": 570123,
+      "name": "Mantid Descent (the ally gets the slow-fall order)",
+      "kind": "metric_delta",
+      "variant": "ally_feather_fall_order",
+      "label_suffix": "ally_feather_fall_order",
+      "quote": "Grant an ally magical wings, slows their falling speed",
+      "trigger_spell": 570123,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "control_wait": true
+      },
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 242
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "570123 Effect[0] aura 105 SPELL_AURA_FEATHER_FALL, TARGET_UNIT_TARGET_ALLY, DurationIndex 9 (Spell.dbc). Unit::SetFeatherFall (Unit.cpp:18399-18431) sends SMSG_MOVE_FEATHER_FALL (0x0F2 = 242, Opcodes.h:272) to the ally's own session; the harness counts it per actor (CoAGameplayTest.cpp:1750-1774). Grouped ally: the uncast control reads 0 packets after the 1500 ms settle, and exactly 1 1500 ms after a real cast of 570123 on the ally. Reference search 2026-11-30: coa-history spell (186 logs) 570123: 82 casts, 74 aura applications in 14 logs; skill_line_ability.csv and coabuildhub spells_master_index.json list it; installed Spell.dbc governs."
+    },
+    {
+      "spell": 805141,
+      "name": "Wasp Form (the server allows flight in Outland)",
+      "kind": "metric_delta",
+      "variant": "fly",
+      "label_suffix": "fly",
+      "quote": "and allowing you to fly.",
+      "trigger_spell": 805141,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "teleport_site": {
+        "map": 530,
+        "x": -211.237,
+        "y": 4278.54,
+        "z": 86.5678,
+        "o": 4.59776,
+        "source": "game_tele 475 HellfirePeninsula (data/sql/base/db_world/game_tele.sql)"
+      },
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 835
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805141 carries SPELL_ATTR4_ONLY_FLYING_AREAS (Spell.dbc), refused outside a flyable area (SpellInfo.cpp:1872-1884; Outland needs no Cold Weather Flying, Player.cpp:14941-14948), so the caster is teleported to Hellfire Peninsula (map 530, game_tele 475). The shapeshift script aura_ascension_venomancer_wasp_form (rev_20260922_02_venomancer_wasp_form.sql, AscensionVenomancerWasp.cpp:34-39) casts 805142 whose Effect[2] is aura 201 SPELL_AURA_FLY; Unit::SetCanFly sends SMSG_MOVE_SET_CAN_FLY (0x343 = 835, Opcodes.h:865) to the player's session (Unit.cpp:18363-18397), counted per actor by the harness (CoAGameplayTest.cpp:1750-1774). Uncast control reads 0; 1500 ms after a real cast of 805141 exactly 1. Reference search 2026-11-30: coa-history spell (186 logs) 805141: 0 events; skill_line_ability.csv and coabuildhub spells_master_index.json list it; installed Spell.dbc governs."
+    },
+    {
+      "spell": 803196,
+      "name": "Barbed Stinger (the recast rips the stinger and pulls the target)",
+      "kind": "metric_delta",
+      "variant": "rip_pull",
+      "label_suffix": "rip_pull",
+      "quote": "Recasting this ability on the same target will rip the stinger out, pulling them to you",
+      "trigger_spell": 803196,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "setup_casts": [
+        803196
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "metric": "distance_2d",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 15,
+      "expected": 2,
+      "after_at_least": 0,
+      "after_at_most": 4.5,
+      "tolerance": 0.25,
+      "wait_ms": 1500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerAbilities.cpp:296-315: a Barbed Stinger cast on a target that holds the caster's stinger 803206 casts 803208 and removes the stinger; 803208 Effect[1] 145 SPELL_EFFECT_PULL_TOWARDS_DEST to TARGET_DEST_CASTER_FRONT, EffectRadiusIndex 7 = 2 yd, MiscValue 600 (Spell.dbc, SpellRadius.dbc). The dummy stands 15 yd away (inside SpellRange 5 = 40 yd). Control (before): one cast of 803196 (no stinger yet) leaves the dummy at 15 yd; the 11000 ms expire wait outlasts the 10000 ms stinger (803206 DurationIndex 1, no Exposed Flesh stack). Treatment: a setup cast of 803196 embeds the stinger, the recast rips it: the dummy is pulled to within [0, 4.5] yd. Reference search 2026-11-30: coa-history spell (186 logs) 803196: 4917 casts in 67 logs, 803208: 1962 hits in 64 logs; installed Spell.dbc governs.",
+      "trigger_reset_after_setup": true
+    },
+    {
+      "spell": 806154,
+      "name": "Burrow (unburrow at a chosen point 20 yd away)",
+      "kind": "metric_delta",
+      "variant": "unburrow",
+      "label_suffix": "unburrow",
+      "quote": "While burrowed, you can choose a new location within 30 yds to unburrow.",
+      "trigger_spell": 806154,
+      "target": "caster",
+      "measure_actor": "caster",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 806217,
+          "target": "caster",
+          "destination_unit": "dummy",
+          "delay_ms": 1000
+        }
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 20,
+      "expected": 0,
+      "after_at_least": 0,
+      "after_at_most": 1.5,
+      "tolerance": 1.5,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burrow 806154 teaches 806217 while it lasts (AscensionVenomancerAuras.cpp:76-80); 806217 is a destination cast checked to lie within 30 yd and in line of sight while 806154 is held (AscensionVenomancerAbilities.cpp:80-84), then removes 806154 and NearTeleports the caster to the destination (AscensionVenomancerAbilities.cpp:358-363). The dummy stands 20 yd away and its position is the destination (destination_unit). Control (uncast before phase): 20 yd. Treatment: a real cast of 806154 then 806217 at the dummy's point: the caster stands within 1.5 yd of it. Reference search: see stunned."
+    },
+    {
+      "spell": 806154,
+      "name": "Burrow (no unburrow beyond 30 yd)",
+      "kind": "metric_delta",
+      "variant": "unburrow_beyond",
+      "label_suffix": "unburrow_beyond",
+      "quote": "While burrowed, you can choose a new location within 30 yds to unburrow.",
+      "trigger_spell": 806154,
+      "target": "caster",
+      "measure_actor": "caster",
+      "dummy_distance": 34,
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 806217,
+          "target": "caster",
+          "destination_unit": "dummy",
+          "delay_ms": 1000
+        }
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 34,
+      "expected": 34,
+      "tolerance": 0.25,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Boundary arm of unburrow: the same casts with the dummy 34 yd away (more than 10% past the stated 30 yd); 806217 is refused beyond 30 yd (AscensionVenomancerAbilities.cpp:80-84, SpellRange 4 = 30 yd), so the caster stays 34 yd from the point in both phases. Reference search: see stunned."
+    },
+    {
+      "spell": 800921,
+      "name": "Parasite (the ally host carries the embedded Venomancer)",
+      "kind": "metric_delta",
+      "variant": "embed",
+      "label_suffix": "embed",
+      "quote": "Embed yourself into an enemy or ally player",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 804003
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Parasite 800921 needs Skulk 800843 (CasterAuraSpell set in AscensionVenomancerContracts.cpp:265-270, ONLY_STEALTHED in Spell.dbc), a player target and no combat (AscensionVenomancerAbilities.cpp:78-79). Its aura apply casts Parasite 804003 from the caster on the host and roots the caster (AscensionVenomancerAuras.cpp:57-67); the Venomancer update keeps the caster on the host (AscensionVenomancer.cpp:431-439). The ally stands 10 yd away (inside SpellRange 4 = 30 yd). Control (uncast before phase): the ally holds no 804003; treatment: a real Skulk cast, then a real cast of 800921 at the ally: the ally holds 804003. Reference search 2026-11-30: coa-history spell (186 logs) 800921: 11 failed casts in 4 logs, 804003: 0 events; skill_line_ability.csv lists 800921; installed Spell.dbc governs."
+    },
+    {
+      "spell": 800921,
+      "name": "Parasite (Unburrow puts the Venomancer at the host)",
+      "kind": "metric_delta",
+      "variant": "reappear",
+      "label_suffix": "reappear",
+      "quote": "At the end of the duration, or upon casting Parasite: Unburrow, you reappear at their location.",
+      "trigger_spell": 800921,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 800921
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "After Parasite: Unburrow the caster no longer holds 800921: it has left the host (ExitParasite, AscensionVenomancerSummons.cpp:96-111)."
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 803537,
+          "target": "caster",
+          "delay_ms": 5000
+        }
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "ally"
+      },
+      "before_expected": 10,
+      "expected": 0,
+      "after_at_least": 0,
+      "after_at_most": 1.5,
+      "tolerance": 1.5,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Parasite: Unburrow 803537 (learned on the embed, AscensionVenomancerAuras.cpp:63-64) removes 800921 (Effect[0] 164 REMOVE_AURA, Spell.dbc); the removal runs ExitParasite, which NearTeleports the caster to the host's position and removes the host's 804003 (AscensionVenomancerSummons.cpp:96-117). The ally stands 10 yd away. Control (uncast before phase): 10 yd. Treatment: real Skulk, 800921 at the ally, 803537 5000 ms later (803537 costs 25 Energy, PowerType 3 ManaCost 25 in Spell.dbc, and the Parasite cast spends the energy the fixture sets; 1500 ms was refused SPELL_FAILED_NO_POWER on the pilot): the caster stands within 1.5 yd of the ally and holds no 800921. Reference search: see embed."
+    },
+    {
+      "spell": 806154,
+      "name": "Burrow (stunned while burrowed)",
+      "kind": "metric_delta",
+      "variant": "stunned",
+      "label_suffix": "stunned",
+      "quote": "but unable to move",
+      "trigger_spell": 806154,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806154 Effect[0] aura 12 SPELL_AURA_MOD_STUN on the caster, DurationIndex 31 (Spell.dbc). Unit::SetRooted(apply, stun) adds UNIT_STATE_STUNNED and sends the move-root order (Unit.cpp:16191-16200); on a player the root movement flag waits for the client's acknowledgement (Unit::SendMoveRoot, Unit.cpp:16211-16245), so the server-side state of the burrowed player is UNIT_STATE_STUNNED, read by the harness metric stunned (CoAGameplayTest.cpp:4505). Uncast control reads 0; 1000 ms after a real cast of 806154 reads 1. Reference search 2026-11-30: coa-history spell (186 logs) 806154: 0 events; mind_of_ascension_talent.csv, skill_line_ability.csv and bindmysoul talents list it; installed Spell.dbc governs."
+    },
+    {
+      "spell": 807759,
+      "name": "Lure (an enemy player is forced to move forward)",
+      "kind": "metric_delta",
+      "variant": "forced_move",
+      "label_suffix": "forced_move",
+      "quote": "and forcing players to move.",
+      "trigger_spell": 807759,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "setup_casts": [
+        800843
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1500,
+      "cast_power": 100,
+      "metric": "forced_forward",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807759 Effect[1] aura 241 SPELL_AURA_FORCE_MOVE_FORWARD on TARGET_UNIT_TARGET_ENEMY, DurationIndex 27 = 3000 ms, SPELL_ATTR0_ONLY_STEALTHED (Spell.dbc); AuraEffect::HandleForceMoveForward sets UNIT_FLAG2_FORCE_MOVEMENT on the target (SpellAuraEffects.cpp:3738-3753), read by the harness metric forced_forward (CoAGameplayTest.cpp:4143; Primalist Boulder Dash 500692 precedent). An enemy Orc player stands beside the caster. Control (uncast before phase): 0. Treatment: a real Skulk 800843 cast (the stealth Lure needs), then a real cast of 807759 at the enemy player: 1 after 500 ms, inside the 3000 ms aura. Reference search 2026-11-30: coa-history spell (186 logs) 807759: 1 cast, 1 aura application in 1 log; installed Spell.dbc governs."
     }
   ],
   "player_observations": [],

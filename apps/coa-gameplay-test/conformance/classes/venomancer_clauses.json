@@ -1354,7 +1354,9 @@
       },
       {
         "claim": "and slowing your falling speed.",
-        "labels": []
+        "labels": [
+          "520307 behaviour_metric_delta feather_fall_order"
+        ]
       }
     ],
     "kind": "claim"
@@ -1621,7 +1623,9 @@
       },
       {
         "claim": "Grant an ally magical wings, slows their falling speed",
-        "labels": []
+        "labels": [
+          "570123 behaviour_metric_delta ally_feather_fall_order"
+        ]
       }
     ],
     "kind": "claim"
@@ -4774,7 +4778,9 @@
       },
       {
         "claim": "Embed yourself into an enemy or ally player",
-        "labels": []
+        "labels": [
+          "800921 behaviour_metric_delta embed"
+        ]
       },
       {
         "claim": "becoming immune to all damage",
@@ -4794,7 +4800,9 @@
   {
     "spell": 800921,
     "clause": "At the end of the duration, or upon casting Parasite: Unburrow, you reappear at their location.",
-    "labels": [],
+    "labels": [
+      "800921 behaviour_metric_delta reappear"
+    ],
     "kind": "claim"
   },
   {
@@ -5040,7 +5048,9 @@
     "claims": [
       {
         "claim": "Recasting this ability on the same target will rip the stinger out, pulling them to you",
-        "labels": []
+        "labels": [
+          "803196 behaviour_metric_delta rip_pull"
+        ]
       },
       {
         "claim": "and dealing Nature damage, scaling based on how long the stinger was left in them.",
@@ -6374,7 +6384,9 @@
       },
       {
         "claim": "and allowing you to fly.",
-        "labels": []
+        "labels": [
+          "805141 behaviour_metric_delta fly"
+        ]
       }
     ],
     "kind": "claim"
@@ -6922,7 +6934,9 @@
       },
       {
         "claim": "but unable to move",
-        "labels": []
+        "labels": [
+          "806154 behaviour_metric_delta stunned"
+        ]
       },
       {
         "claim": "or act for the duration.",
@@ -6934,7 +6948,10 @@
   {
     "spell": 806154,
     "clause": "While burrowed, you can choose a new location within 30 yds to unburrow.",
-    "labels": [],
+    "labels": [
+      "806154 behaviour_metric_delta unburrow",
+      "806154 behaviour_metric_delta unburrow_beyond"
+    ],
     "kind": "claim"
   },
   {
@@ -7152,7 +7169,9 @@
       },
       {
         "claim": "and forcing players to move.",
-        "labels": []
+        "labels": [
+          "807759 behaviour_metric_delta forced_move"
+        ]
       }
     ],
     "kind": "claim"
