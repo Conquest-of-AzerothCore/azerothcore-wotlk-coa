@@ -598,6 +598,89 @@ namespace AscensionBattlegroundBracketsPolicy
         return factors;
     }
 
+    inline float StatTermKindFactorOf(StatTermFactors const& factors, StatTermKind kind)
+    {
+        switch (kind)
+        {
+            case StatTermKind::AttackPower:
+                return factors.attackPower;
+            case StatTermKind::RangedAttackPower:
+                return factors.rangedAttackPower;
+            case StatTermKind::SpellPower:
+                return factors.spellPower;
+            case StatTermKind::HealingPower:
+                return factors.healingPower;
+            case StatTermKind::Weapon:
+                return factors.weapon;
+        }
+        return 1.0f;
+    }
+
+    inline float ApplyStatTerm(StatTermFactors const* factors, StatTermKind kind, float value)
+    {
+        return factors ? value * StatTermKindFactorOf(*factors, kind) : value;
+    }
+
+    inline std::int32_t ApplyStatTerm(StatTermFactors const* factors, StatTermKind kind, std::int32_t value)
+    {
+        return factors ? SaturatedScale(value, StatTermKindFactorOf(*factors, kind)) : value;
+    }
+
+    inline float ApplyPrimaryStatTerm(StatTermFactors const* factors, std::size_t stat, float value)
+    {
+        return factors && stat < factors->stats.size() ? value * factors->stats[stat] : value;
+    }
+
+    template <typename Caster, typename Spell>
+    class StatTermContextStack
+    {
+    public:
+        struct Entry
+        {
+            Caster const* caster = nullptr;
+            Spell const* spell = nullptr;
+            std::uint8_t effectMask = 0;
+            StatTermFactors factors;
+            bool active = false;
+        };
+
+        void Push(Entry const& entry)
+        {
+            _entries.push_back(entry);
+        }
+
+        void Pop()
+        {
+            if (!_entries.empty())
+                _entries.pop_back();
+        }
+
+        std::size_t Depth() const
+        {
+            return _entries.size();
+        }
+
+        StatTermFactors const* Match(Caster const* caster, Spell const* spell) const
+        {
+            if (_entries.empty())
+                return nullptr;
+            Entry const& top = _entries.back();
+            if (!top.active || top.caster != caster || top.spell != spell)
+                return nullptr;
+            return &top.factors;
+        }
+
+        StatTermFactors const* Match(Caster const* caster, Spell const* spell, std::uint8_t effIndex) const
+        {
+            StatTermFactors const* factors = Match(caster, spell);
+            if (!factors || effIndex >= 8 || (_entries.back().effectMask & (1u << effIndex)) == 0)
+                return nullptr;
+            return factors;
+        }
+
+    private:
+        std::vector<Entry> _entries;
+    };
 }
 
 #endif
