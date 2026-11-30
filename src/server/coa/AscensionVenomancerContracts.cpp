@@ -238,6 +238,7 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].BasePoints = 30;
         info->Effects[1].DieSides = 0;
         info->Effects[2].Effect = 0;
+        info->CasterAuraSpell = info->TargetAuraSpell = 0;
     }
     if (id == 706271)
         info->Effects[EFFECT_0].TriggerSpell = 706272;
