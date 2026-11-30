@@ -54,23 +54,24 @@ Second round, keeping scaled values out of stored state:
   on, the caster is a player and the spell's original caster (a spell cast on behalf of another unit stays inactive),
   the spell is not a ranged auto-attack (`SPELL_ATTR2_AUTO_REPEAT`, `SpellInfo::IsAutoRepeatRangedSpell`: Auto Shot,
   Wand), it is lifted (battleground lift level above its level, R above 1), the effect is `SCHOOL_DAMAGE`, `HEAL` or one
-  of the four weapon damage types, and R applies to that effect against that target (`ShouldScale`: same non-arena
-  battleground, hostility matching the channel, not skipped by `SpellSkipsCatchUp`, not
-  `AscensionInheritsResolvedAmount`). The mask holds the effect's bit, and for a weapon effect the bits of every weapon
-  effect of the spell.
+  of the four weapon damage types, the target is a player or a unit a player controls of the same non-arena battleground
+  with hostility matching the channel (`PairScales`, the pair part of `ShouldScale`), and the reason the output ratio
+  skips the effect, if any, is one the skipped-spell rule below covers. The mask holds the effect's bit, and for a
+  weapon effect the bits of every weapon effect of the spell.
 - An accessor applies the factors only when the top entry is active and its caster, spell and (where known) effect bit
   match; otherwise it returns its input unchanged. `MeleeDamageBonusDone` has no effect index, so its accessor uses
   `MatchWithoutEffectIndex`, which matches any effect of the frame's spell. Accessors: `StatTermReader` for the class
   hooks (attack power, spell power, healing power, primary stats), and `StatTermSpellPower`, `StatTermHealingPower`,
   `StatTermAttackPower`, `StatTermSpellPowerForSpell` for the native bonus sites of `Unit.cpp`.
-- Factor `F = G / R`. For a primary stat `G` is the ratio of the class and race level tables at the lift and own levels
-  (the tables R itself uses). For attack power, ranged attack power, spell power, healing power and weapon damage `G` is
-  the ratio of the shared tables of `StatTermBudget` (`AscensionBattlegroundBracketsPolicy.h`), anchors 10 / 15 / 20 /
-  29 / 45 / 59, linear between anchors. An int32 spell or healing power read is rounded and saturated. An applied ratio
-  below 1 is invalid and gives a factor of 1 (R is above 1 by the gate, and a later rule for skipped spells applies
-  exactly 1). Outside the measured levels (own level below 10 or lift level above 59) every factor is 1; neither occurs
-  today, as every `PvpDifficulty.dbc` row of the server set starts at level 10 or above and a widened range ends at 59
-  at most (`HighestWidenableLevel`).
+- Factor `F = G / R_applied`, where `R_applied` is the ratio the output path applies to the effect afterwards: R where R
+  scales the effect, 1 for a skipped effect the skipped-spell rule covers. For a primary stat `G` is the ratio of the
+  class and race level tables at the lift and own levels (the tables R itself uses). For attack power, ranged attack
+  power, spell power, healing power and weapon damage `G` is the ratio of the shared tables of `StatTermBudget`
+  (`AscensionBattlegroundBracketsPolicy.h`), anchors 10 / 15 / 20 / 29 / 45 / 59, linear between anchors. An int32 spell
+  or healing power read is rounded and saturated. An applied ratio below 1 is invalid and gives a factor of 1 (R is
+  above 1 by the gate, and the skipped-spell rule applies exactly 1). Outside the measured levels (own level below 10 or
+  lift level above 59) every factor is 1; neither occurs today, as every `PvpDifficulty.dbc` row of the server set
+  starts at level 10 or above and a widened range ends at 59 at most (`HighestWidenableLevel`).
 - Weapon strikes: `Spell::EffectWeaponDmg` passes the frame's factors (`ActiveStatTerms`, matched with the effect index
   of the last weapon effect, null when nothing matches) to `Unit::CalculateDamage`. With factors, `CalculateDamage`
   takes its live branch (the one normalized strikes already take) and, for a player, calls the non-virtual
@@ -100,11 +101,39 @@ Second round, keeping scaled values out of stored state:
   (`RankCatchUpEffectDirections`). As for lever 1 the rebase does not depend on the target. A flat value another spell
   passes as custom base points (Purifier's Edge's trigger effects) is never rebased, as for lever 1;
   `WEAPON_PERCENT_DAMAGE` is a percentage and is not rebased.
-- Spells that R does not scale keep their own-level terms (this revision applies the rule only where R applies). This
-  holds by construction, not by leaving hook reads unconverted: `StatTermEntry` opens an active entry only when
-  `ShouldScale` passes, and `ShouldScale` fails when `SpellSkipsCatchUp` is true, so a converted read of a skipped
-  spell (the seven Templar spells of the explicit list, Solar Prayer, Desecrate, Transfer Life) returns the live value
-  with the key on.
+- Skipped-spell rule (owner decisions of 2026-11-30): the gate classifies why the output ratio skips the effect
+  (`CatchUpSkipReasonOf`, `AscensionBattlegroundCombat.cpp`; `SpellSkipsCatchUp` is now `reason != None`, with the same
+  checks, the former percent-or-full-heal check split in two, so the output ratio and the lever-1 rank rebase skip
+  exactly the spells they skipped before) and `AscensionBattlegroundBracketsPolicy::StatTermAppliedRatio` maps the
+  reason to `R_applied`:
+  - `None` (not skipped): R.
+  - `PercentHealthHeal`, the heal channel of a spell with a `HEAL_PCT` effect and none of the reasons below: 1, so a
+    stat term of its `HEAL` effect gets `F = G` and lands at the lift-level value; the percent part (`HEAL_PCT` is not
+    a qualifying effect) and the flat points (lever 1 skips the spell, and the flat per-level points of skipped spells
+    are a later lever) are unchanged. The skip keeps R off the percent part, and with it off the whole spell, so
+    without this rule nothing brings the stat term of such a heal to the top.
+  - Neutral (inactive entry, own-level terms), each for its reason: `ExplicitChannel`, the explicit
+    `BattlegroundCatchUpSkipForSpell` list, which holds spells left out of R on purpose (the seven Templar spells of
+    #13884, Divine Fury, Templar Rituals, Norgannon's Wrath, Eternal Blessing, Chakra of Light, Libram of Grace and
+    Mending Ward, stay neutral by owner decision); `InheritedAmount` (`AscensionInheritsResolvedAmount`), whose amount
+    is a parent's resolved amount whose own terms were already factored; `Leech`, `PeriodicDamagePercent` and
+    `MaxHealthHeal` (`HEAL_MAX_HEALTH` or an `OBS_MOD_HEALTH` aura), which the owner decision (percent heals next to a
+    stat-scaled heal) does not name. A spell with several reasons takes the first one in that check order, so the rule
+    applies only when `HEAL_PCT` is the sole reason.
+  Spells the rule reaches, from the runtime effects: the server's Spell.dbc (sha256 `4e4ed9ba...cfa7`) has eight rows
+  with a `HEAL` effect whose only skip reason is a percent or full heal (no `spell_dbc` row of the world database has a
+  `HEAL` effect, and no load-time hook adds a `HEAL_PCT` effect next to a `HEAL` one); two are `HEAL_MAX_HEALTH` (Full
+  Heal 43978, 43979, creature spells). Of the six `HEAL_PCT` rows, Solar Prayer 806479 (Sun Cleric) and the Transfer
+  Life heal 801545 (Necromancer, cast by the Necromancer on each tick of the 801530 channel, its amount built in its own
+  frame) move with the key on. Desecrate 680519 (Witch Hunter) loses its `HEAL_PCT` effect at load
+  (`AscensionWitchHunterCompletion.cpp` clears effect 0), so it is not skipped at all: R scales it and its terms already
+  get `G / R`. Overcharge: Restorative Beacon 560710 (Tinker) is cast by the beacon device (`Cast(device, ally,
+  560710)`), a creature, so its frame is never active, before or after the Tinker hook is converted. Blood Feast 706608
+  (Bloodmage, "Restores $s1% health.") and Soul Gorge 1161373 (family 5, "Instantly restores ${$m1*$<scalingbp>} life.")
+  open an active entry with no stat read: their `HEAL` effect has no coefficient row, a DBC bonus multiplier of 0 and no
+  `spell_bonus_data` row; Blood Feast has no family flags and no `SpellAffect.dbc` row, so no spell modifier reaches its
+  coefficient, and Soul Gorge has damage class none, so the native heal bonus returns before any coefficient. Their
+  amounts are unchanged.
 
 Inherited lines added: `Spell.cpp` (the include and the scope line in `HandleEffects`, above the inherited comment of
 `CalculateSpellDamage`), `Unit.cpp`
@@ -191,8 +220,8 @@ checked on, and their accuracy for other classes and specializations is unknown.
 - With factors, a physical strike that is neither normalized nor item-masked computes its weapon damage live instead of
   reading the stored fields; both are the same computation with current stats.
 - Later levers: single-rank spells with per-level points (Burrow Bolt's base) and the flat per-level points of skipped
-  spells; auto-attacks, melee and ranged; spells that R skips (owner decision pending); weapon damage replaced by a
-  form, the disarmed base damage and ammunition damage.
+  spells (Solar Prayer's 100 + 1 per level above 10); auto-attacks, melee and ranged; weapon damage replaced by a form,
+  the disarmed base damage and ammunition damage.
 - Covered by `battleground-stat-term-parity-{spell-power,attack-power}-{off,on}` (class coefficient hooks: Necromancer
   Lichfrost spell power, raised, with a hit on a creature outside the battleground unchanged; Witch Hunter Burrow Bolt
   attack power, raised at level 10 and lowered at level 20, with the effect value read outside the battleground
@@ -216,9 +245,13 @@ checked on, and their accuracy for other classes and specializations is unknown.
   attack power and spell power, Witch Doctor Hexfire spell power and Spirit, Cultist Horrorbolt Shadow spell power,
   Felsworn Fel Fireball through `Shadowflame`, Sun Cleric Horusath Blast Holy spell power, Primalist Seismic Smash
   attack power and Stamina; windows that exclude a missing, inverted or doubled factor and stored stats equal before
-  and after the casts) and by `battleground-stat-term-parity-skipped-neutral-{off,on}` (Templar Divine Fury, on the
-  explicit damage skip list, and Sun Cleric Solar Prayer, skipped on the heal channel by its `HEAL_PCT` effect: each
-  hit or heal lands in the same window with the key off and on, outside the windows of `F = G / R` and `F = G`).
+  and after the casts) by `battleground-stat-term-parity-skipped-neutral-{off,on}` (Templar Divine Fury, on the
+  explicit damage skip list: each hit lands in the same window with the key off and on, outside the windows of
+  `F = G / R` and `F = G`), and by `battleground-stat-term-parity-skipped-{off,on}` (Sun Cleric Solar Prayer on itself
+  and the Transfer Life heal of two Necromancers on their minions, the difference of their totals isolating the stat
+  term from the minion's percent part, both with `F = G`; Witch Hunter Desecrate, scaled by R at runtime, with
+  `G / R`; windows that exclude a missing, inverted or doubled factor, `G / R` where `G` is due and `G` where `G / R`
+  is due; reads equal before and after the casts).
   Purifier's Edge 803357 has Spell.dbc school mask Physical + Fire, which the
   stock load rule of `SpellMgr::LoadSpellInfoCustomAttributes` reduces to Fire (a Physical bit mixed with a magic
   school is removed): its hits take no armor and read Fire spell power, both asserted. Primary stat reads

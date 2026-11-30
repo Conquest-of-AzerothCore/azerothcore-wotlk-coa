@@ -489,28 +489,33 @@ CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel = 0
 #                     power, healing power and stats of their own level, and the output ratio then
 #                     multiplies the part of a spell that comes from them, so that part can land above or
 #                     below what the same class deals at the level they are lifted to. When enabled, while
-#                     the amount of a lifted player's direct damage, direct heal or weapon strike effect
-#                     on a player, or a unit a player controls (pet, guardian, totem), of the same
+#                     the amount of a lifted player's direct damage, direct heal or weapon strike effect on
+#                     a player, or a unit a player controls (pet, guardian, totem), of the same
 #                     battleground is calculated, and only where the output ratio scales that effect, each
 #                     of these values counts as the class has it at the level they are lifted to, up or
-#                     down, from shared level tables. This covers the spell power, healing power and attack
-#                     power bonuses of the server's damage and heal bonus calculation, the weapon damage of
-#                     weapon strikes with its attack power part (and the Starcaller's arcane spell power
-#                     part), and the class bonuses of the eight finished classes: the coefficient tables of
-#                     the Necromancer, Witch Hunter, Templar, Witch Doctor, Sun Cleric, Cultist and
-#                     Felsworn, the Sun Cleric's Devotion and Justice bonuses, the Felsworn's Ruin and
-#                     Agility talent bonuses, and the Primalist's Seismic Smash, Mountain Fury and Lesser
-#                     Spirit Charge bonuses. The flat bonus of a ranked weapon strike also takes the value
-#                     of the rank the class has at that level, up or down, as RaiseSpellsBelowTop and
-#                     LowerSpellsAboveTop do for direct damage and heals, whatever those keys say; like
-#                     them, this does not depend on the target. The bonuses of the other classes, the
-#                     Witch Hunter bonuses computed outside its table, block value, maximum health and
-#                     combat rating bonuses, an amount one spell computes for another (such as the
-#                     Templar's Divine Charge), stat terms computed by individual spell handlers, a flat
-#                     bonus that another spell passes to a weapon strike, weapon damage that a shapeshift
-#                     form replaces with a level-based value, the base damage of a disarmed main hand, the
-#                     ammunition damage of classes that use ammunition, the spells the output ratio does not
-#                     scale and spells cast on behalf of another unit keep their own-level values. The
+#                     down, from shared level tables. A heal the output ratio does not scale only because
+#                     the spell also heals a percentage of maximum health (the Sun Cleric's Solar Prayer,
+#                     the Necromancer's Transfer Life) also counts these values at the level they are
+#                     lifted to; its percentage part and its flat points are not changed. This covers the
+#                     spell power, healing power and attack power bonuses of the server's damage and heal
+#                     bonus calculation, the weapon damage of weapon strikes with its attack power part
+#                     (and the Starcaller's arcane spell power part), and the class bonuses of the eight
+#                     finished classes: the coefficient tables of the Necromancer, Witch Hunter, Templar,
+#                     Witch Doctor, Sun Cleric, Cultist and Felsworn, the Sun Cleric's Devotion and Justice
+#                     bonuses, the Felsworn's Ruin and Agility talent bonuses, and the Primalist's Seismic
+#                     Smash, Mountain Fury and Lesser Spirit Charge bonuses. The flat bonus of a ranked
+#                     weapon strike also takes the value of the rank the class has at that level, up or
+#                     down, as RaiseSpellsBelowTop and LowerSpellsAboveTop do for direct damage and heals,
+#                     whatever those keys say; like them, this does not depend on the target. The bonuses
+#                     of the other classes, the Witch Hunter bonuses computed outside its table, block
+#                     value, maximum health and combat rating bonuses, an amount one spell computes for
+#                     another (such as the Templar's Divine Charge), stat terms computed by individual
+#                     spell handlers, a flat bonus that another spell passes to a weapon strike, weapon
+#                     damage that a shapeshift form replaces with a level-based value, the base damage of a
+#                     disarmed main hand, the ammunition damage of classes that use ammunition, the other
+#                     spells the output ratio does not scale (such as the Templar spells it leaves out on
+#                     purpose), heals cast by a summoned device (the Tinker's Overcharge: Restorative
+#                     Beacon) and spells cast on behalf of another unit keep their own-level values. The
 #                     player's stats, health, auto-attacks (melee swings and the ranged attacks that repeat
 #                     by themselves, such as Auto Shot and Wand), absorbs, periodic effects, the damage and
 #                     heals of pets, guardians and totems, tooltips and the character sheet are not
