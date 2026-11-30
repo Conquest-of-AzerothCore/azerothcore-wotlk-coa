@@ -100,7 +100,11 @@ Second round, keeping scaled values out of stored state:
   (`RankCatchUpEffectDirections`). As for lever 1 the rebase does not depend on the target. A flat value another spell
   passes as custom base points (Purifier's Edge's trigger effects) is never rebased, as for lever 1;
   `WEAPON_PERCENT_DAMAGE` is a percentage and is not rebased.
-- Spells that R does not scale keep their own-level terms (this revision applies the rule only where R applies).
+- Spells that R does not scale keep their own-level terms (this revision applies the rule only where R applies). This
+  holds by construction, not by leaving hook reads unconverted: `StatTermEntry` opens an active entry only when
+  `ShouldScale` passes, and `ShouldScale` fails when `SpellSkipsCatchUp` is true, so a converted read of a skipped
+  spell (the seven Templar spells of the explicit list, Solar Prayer, Desecrate, Transfer Life) returns the live value
+  with the key on.
 
 Inherited lines added: `Spell.cpp` (the include and the scope line in `HandleEffects`, above the inherited comment of
 `CalculateSpellDamage`), `Unit.cpp`
@@ -156,20 +160,33 @@ checked on, and their accuracy for other classes and specializations is unknown.
   coefficient with the key off. The same holds for any same-spell recursion that computes a qualifying effect outside
   its own frame while the outer frame is open.
 - An amount a script derives inside the frame from the factored amount carries F: it lands at the top's term where R
-  also scales its channel, and at `G / R` of it where R does not (a resource, an absorb). The Necromancer and Witch
-  Hunter scripts read a coefficient-row spell's value (`CalcValue`, `Amount`) only outside that spell's own frame.
+  also scales its channel, and at `G / R` of it where R does not (a resource, an absorb). The converted hooks read
+  another coefficient-row spell's value (`Amount`) inside a frame only for Templar Divine Charge 527269 (527270 effect
+  2) and Chakra of Light 803160 (803159 or 803844 effect 0); a different spell never matches, so these values keep
+  own-level terms (Chakra of Light is skipped by R anyway).
 - Reach at this revision: the spell power, healing power and attack power bonuses of the server's damage and heal
-  bonus calculation (`SpellDamageBonusDone`, `SpellHealingBonusDone`, the flat spell power of `MeleeDamageBonusDone`)
-  and the coefficient table bonuses of the Necromancer and the Witch Hunter (their `ModifySpellEffectBaseValue` rows).
-  The weapon damage of weapon strikes with its attack power part, and the flat points of ranked weapon effects.
-  Other class bonuses, including the Witch Hunter bonuses computed outside that table (Heartseeking bounty, Shadow
-  Rage, the tonic heal), stat terms computed by individual spell handlers or scripts (`spell_bonus` terms of stock
-  family handlers in `EffectWeaponDmg`, the weapon-based amount of the Ascension health percent damage effect with
-  misc value 1), a flat value passed as custom base points and spells cast on behalf of another unit keep the
-  own-level terms.
+  bonus calculation (`SpellDamageBonusDone`, `SpellHealingBonusDone`, the flat spell power of `MeleeDamageBonusDone`),
+  and the stat reads of the `ModifySpellEffectBaseValue` hooks of the eight finished classes: the coefficient tables
+  of the Necromancer, Witch Hunter, Templar, Witch Doctor, Sun Cleric, Cultist and Felsworn (with the Felsworn
+  `Shadowflame` helper), the Sun Cleric Horusath Blast attack power talent term, Justice fire spell power difference
+  and Devotion bonus (`AscensionSunClericDevotion.cpp`), the Felsworn Ruin spell power and Agility talent terms, and
+  the Primalist Seismic Smash, Mountain Fury and Lesser Spirit Charge terms. The weapon damage of weapon strikes with
+  its attack power part, and the flat points of ranked weapon effects.
+  Other class bonuses (the unfinished classes), the Witch Hunter bonuses computed outside its table (Heartseeking
+  bounty, Shadow Rage, the tonic heal), stat terms computed by individual spell handlers or scripts (`spell_bonus`
+  terms of stock family handlers in `EffectWeaponDmg`, the weapon-based amount of the Ascension health percent damage
+  effect with misc value 1), a flat value passed as custom base points and spells cast on behalf of another unit keep
+  the own-level terms.
   The target may be a player or a unit a player controls (pet, guardian, totem) of the same battleground, as for R.
 - The Witch Hunter hook's Stamina reads for Noctis Protection 681099 and Gaze of the Black Knight 802138 effect 2 feed
   absorb auras and stay live; Noctis Blade's parry rating term stays live (combat ratings are out of scope).
+- Reads left unconverted in the finished-class hooks, each with its reason: values that are not one of the four stat
+  terms (Sun Cleric Dawnbreak block value, Felsworn Hateforged Barrier maximum health, an absorb, Templar Mending
+  Ward parry rating); reads that only feed effects that never open an active frame (Felsworn Manaburn 805248 power
+  burn, Spellbreak 804809 power drain, Fel Scales 500531 resistance aura; Primalist Rock Barrier 503630 armor aura,
+  Neptulon's Wrath 807467 trigger value); the owner's attack power read for a pet's bleed (Primalist Rexxar's Might,
+  Primal Shred). A coefficient-table read whose row is an aura effect (periodic damage, absorb) is converted with its
+  table but never matches, as an aura effect index never opens an active frame.
 - The int32 rounding of a scaled spell power read moves a term by at most half a point of spell power.
 - With factors, a physical strike that is neither normalized nor item-masked computes its weapon damage live instead of
   reading the stored fields; both are the same computation with current stats.
@@ -194,9 +211,17 @@ checked on, and their accuracy for other classes and specializations is unknown.
   factors, and by `battleground-stat-term-parity-ranged-attacks-{off,on}` (lifted Witch Hunter Auto Shot and Witch
   Doctor Wand hits within the same per-hit window in both states, outside the window the factors would give; Witch
   Doctor Shoot, a non-normalized physical `WEAPON_DAMAGE` strike, factored through the live branch of
-  `CalculateDamage` with the key on). Purifier's Edge 803357 has Spell.dbc school mask Physical + Fire, which the
+  `CalculateDamage` with the key on), by `battleground-stat-term-parity-classes-{off,on}` (one converted hook per
+  finished class whose body this revision converts, lifted at level 20 against a level-29 player: Templar Vindication
+  attack power and spell power, Witch Doctor Hexfire spell power and Spirit, Cultist Horrorbolt Shadow spell power,
+  Felsworn Fel Fireball through `Shadowflame`, Sun Cleric Horusath Blast Holy spell power, Primalist Seismic Smash
+  attack power and Stamina; windows that exclude a missing, inverted or doubled factor and stored stats equal before
+  and after the casts) and by `battleground-stat-term-parity-skipped-neutral-{off,on}` (Templar Divine Fury, on the
+  explicit damage skip list, and Sun Cleric Solar Prayer, skipped on the heal channel by its `HEAL_PCT` effect: each
+  hit or heal lands in the same window with the key off and on, outside the windows of `F = G / R` and `F = G`).
+  Purifier's Edge 803357 has Spell.dbc school mask Physical + Fire, which the
   stock load rule of `SpellMgr::LoadSpellInfoCustomAttributes` reduces to Fire (a Physical bit mixed with a magic
   school is removed): its hits take no armor and read Fire spell power, both asserted. Primary stat reads
-  (`StatTermReader::Stat`) exist only in the Necromancer hook's Intellect rows; no scenario drives one. Not driven by a
-  scenario: a form-replaced or disarmed weapon damage, the Starcaller arcane term, and the weapon factor `F_w` apart
-  from the fixed-damage sword of Smite Evil (the other windows cover the weapon roll).
+  (`StatTermReader::Stat`) are driven by the Witch Doctor Spirit and Primalist Stamina terms of the classes pair. Not
+  driven by a scenario: a form-replaced or disarmed weapon damage, the Starcaller arcane term, and the weapon factor
+  `F_w` apart from the fixed-damage sword of Smite Evil (the other windows cover the weapon roll).
