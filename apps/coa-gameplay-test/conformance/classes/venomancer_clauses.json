@@ -204,7 +204,9 @@
   {
     "spell": 300680,
     "clause": "Casting Harden now clears Exposed Flesh.",
-    "labels": [],
+    "labels": [
+      "300680 behaviour_metric_delta harden_clears"
+    ],
     "kind": "claim"
   },
   {
@@ -289,7 +291,10 @@
   {
     "spell": 300974,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "300974 behaviour_hit_ratio no_stack",
+      "300974 behaviour_hit_ratio partner_alone"
+    ],
     "kind": "claim"
   },
   {
@@ -1466,7 +1471,9 @@
       },
       {
         "claim": "and stunning them",
-        "labels": []
+        "labels": [
+          "560248 behaviour_metric_delta stun_aura"
+        ]
       }
     ],
     "kind": "claim"
@@ -1869,7 +1876,7 @@
       {
         "claim": "After using Facemelter, your next Widowmaker now deals $631226s1% increased damage",
         "labels": [
-          "630934 effect_value 631226e0 #1"
+          "630934 behaviour_hit_ratio bite_damage"
         ]
       }
     ],
@@ -1878,7 +1885,9 @@
   {
     "spell": 630934,
     "clause": "and strikes 2 additional nearby enemies.",
-    "labels": [],
+    "labels": [
+      "630934 widowmaker_extra behaviour_fixed_count"
+    ],
     "kind": "claim"
   },
   {
@@ -2317,7 +2326,9 @@
   {
     "spell": 705876,
     "clause": "Allows Wicked Poison to stack an additional time.",
-    "labels": [],
+    "labels": [
+      "705876 behaviour_metric_delta wicked_stacks"
+    ],
     "kind": "claim"
   },
   {
@@ -3173,7 +3184,10 @@
       {
         "claim": "Periodic damage dealt now has a $h% chance to remove the Energy cost from your next Venom Fang or Widow's Kiss",
         "labels": [
-          "706271 effect_value #0"
+          "706271 behaviour_metric_delta spray_rate",
+          "706271 cost_gate 502903 spray_free without",
+          "706271 cost_gate 502903 spray_free with aura",
+          "706271 cost_gate 502903 spray_free with"
         ]
       },
       {
@@ -3189,7 +3203,7 @@
     "spell": 706271,
     "clause": "and increase its damage by $706272s2%.",
     "labels": [
-      "706271 effect_value 706272e1 #2"
+      "706271 behaviour_hit_ratio spray_damage"
     ],
     "kind": "claim"
   },
@@ -3549,7 +3563,9 @@
       },
       {
         "claim": "and allows periodic damage dealt by Expulsion to critically strike.",
-        "labels": []
+        "labels": [
+          "707320 behaviour_metric_delta periodic_crit"
+        ]
       }
     ],
     "kind": "claim"
@@ -3611,7 +3627,9 @@
       },
       {
         "claim": "Critical strikes dealt with direct damage now apply Protogenesis to you",
-        "labels": []
+        "labels": [
+          "707620 behaviour_metric_delta stack_apply"
+        ]
       }
     ],
     "kind": "claim"
@@ -3623,7 +3641,7 @@
       {
         "claim": "Heals for $o1",
         "labels": [
-          "707620 effect_value #1"
+          "707620 behaviour_metric_delta heal_total"
         ]
       },
       {
@@ -3655,7 +3673,11 @@
       },
       {
         "claim": "all stacks are consumed",
-        "labels": []
+        "labels": [
+          "707620 behaviour_metric_delta stacks_nine",
+          "707620 behaviour_metric_delta stacks_consumed",
+          "707620 behaviour_metric_delta applications_ten"
+        ]
       }
     ],
     "kind": "claim"
@@ -4306,7 +4328,10 @@
   {
     "spell": 800895,
     "clause": "Prevents out of combat Rage decay for its duration.",
-    "labels": [],
+    "labels": [
+      "800895 behaviour_metric_delta rage_hold",
+      "800895 behaviour_metric_delta rage_decay"
+    ],
     "kind": "claim"
   },
   {
@@ -5847,7 +5872,10 @@
       },
       {
         "claim": "Removes the Rage cost of Chitin Rush",
-        "labels": []
+        "labels": [
+          "804993 cost_gate 803570 free_rush without",
+          "804993 cost_gate 803570 free_rush with"
+        ]
       }
     ],
     "kind": "claim"
@@ -5973,7 +6001,9 @@
   {
     "spell": 805102,
     "clause": "Shatters your exoskeleton, instantly applying 15 stacks of Exposed Flesh",
-    "labels": [],
+    "labels": [
+      "805102 behaviour_metric_delta stacks_applied"
+    ],
     "kind": "claim"
   },
   {
@@ -6006,7 +6036,10 @@
   {
     "spell": 805103,
     "clause": "Clearing Exposed Flesh stacks inside Beetle Form now restores health based on stacks cleared.",
-    "labels": [],
+    "labels": [
+      "805103 behaviour_metric_delta heal_1",
+      "805103 behaviour_metric_delta heal_10"
+    ],
     "kind": "claim"
   },
   {
@@ -6119,7 +6152,7 @@
     "spell": 805140,
     "clause": "Augments your Spider Form, increasing your damage dealt by $800389s3%",
     "labels": [
-      "805140 effect_value 800389e2 #0"
+      "805140 behaviour_hit_ratio spider_damage"
     ],
     "kind": "claim"
   },
@@ -6127,7 +6160,7 @@
     "spell": 805140,
     "clause": "and causing it to allow your Nerubian Sting to stack $800389s2 additional time.",
     "labels": [
-      "805140 effect_value 800389e1 #1"
+      "805140 behaviour_metric_delta sting_stacks"
     ],
     "kind": "claim"
   },
@@ -6728,7 +6761,7 @@
     "spell": 806603,
     "clause": "Periodic damage dealt now has a $h% chance,",
     "labels": [
-      "806603 effect_value #0"
+      "806603 behaviour_metric_delta acid_rate"
     ],
     "kind": "claim"
   },
@@ -6736,7 +6769,7 @@
     "spell": 806603,
     "clause": "and critical strikes a $806604h% chance, to grant a stack of Acidfang.",
     "labels": [
-      "806603 effect_value #1"
+      "806603 behaviour_metric_delta crit_stacks"
     ],
     "kind": "claim"
   },
@@ -6753,7 +6786,9 @@
       {
         "claim": "The next Rotfang, Withering Venom, or Facemelter has $s1% reduced duration",
         "labels": [
-          "806603 effect_value 806602e0 #3"
+          "806603 behaviour_metric_delta duration_1",
+          "806603 behaviour_metric_delta duration_10",
+          "806603 behaviour_metric_delta stacks_consumed"
         ]
       }
     ],
@@ -6763,7 +6798,9 @@
     "spell": 806603,
     "clause": "and ticks $s2% faster,",
     "labels": [
-      "806603 effect_value 806602e1 #4"
+      "806603 behaviour_metric_delta ticks_control",
+      "806603 behaviour_metric_delta ticks_fast_high",
+      "806603 behaviour_metric_delta ticks_fast_low"
     ],
     "kind": "claim"
   },
