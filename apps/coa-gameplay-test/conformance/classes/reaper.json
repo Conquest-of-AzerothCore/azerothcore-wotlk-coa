@@ -1347,6 +1347,98 @@
       "observe_source": "Crimson Thirst 807415 Effect[0] aura 42 (ProcChance 100) triggers 807416 (StackAmount 5 = $807416u, DurationIndex 8 = 15000 ms) on Physical damage dealt. Six real Reap 573303 hits (Physical, no cost) 1600 ms apart: 807416 on the caster reads 0 without the talent and 5 with it (six procs capped at 5). The same read gives the count of 'At $u stacks' (807416 $u = 5)."
     },
     {
+      "spell": 803985,
+      "name": "Ghost Claw (slows the dummy by 40%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "Chill an enemy with a ghostly claw, slowing and stealing $s1% of their movement speed for $d.",
+      "trigger_spell": 803985,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.685716,
+      "tolerance": 0.0001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ghost Claw 803985 Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, EffectBasePoints[0] -41 + 1 = -40 ($s1 = 40), mechanic 11 (snare, not in the dummy's immunity mask -93 = FEAR|HORROR), DurationIndex 31 = 8000 ms. Dummy 36 speed_run 1.14286: uncast before 1.14286, 1000 ms after a real cast 1.14286 x 0.6 = 0.685716 (tolerance 0.0001). The c0 alert (triage J) read the aura amount and duration 0 on both runs; 823764 on the caster here removes the dummy's Shadow resistance (803985 has no damage effect, so it is a binary spell on the level-60 dummy), and the aura entry beside this one reads the slow aura itself."
+    },
+    {
+      "spell": 803985,
+      "name": "Ghost Claw (slow aura on the dummy)",
+      "kind": "metric_delta",
+      "variant": "slow_aura",
+      "label_suffix": "slow_aura",
+      "quote": "Chill an enemy with a ghostly claw, slowing and stealing $s1% of their movement speed for $d.",
+      "trigger_spell": 803985,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803985
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Aura-list read of triage J (M-r1-16 b): Ghost Claw 803985 on the dummy 1000 ms after a real cast (0 uncast)."
+    },
+    {
+      "spell": 803985,
+      "name": "Ghost Claw (steals 40% movement speed)",
+      "kind": "metric_delta",
+      "variant": "steal",
+      "label_suffix": "steal",
+      "quote": "Chill an enemy with a ghostly claw, slowing and stealing $s1% of their movement speed for $d.",
+      "trigger_spell": 803985,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.4,
+      "tolerance": 0.0001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ghost Claw 803985 Effect[1] 64 triggers 803986 on the caster (Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 39 + 1 = +40%, the stolen $s1%). Caster run_speed_rate 1.0 uncast, 1.4 1000 ms after a real cast (tolerance 0.0001)."
+    },
+    {
       "spell": 504269,
       "name": "The Grim Reaper (Wraith Claw slows the dummy by 40%)",
       "kind": "metric_delta",
@@ -1449,6 +1541,50 @@
         ]
       },
       "observe_source": "Wraith Claw 807234 DurationIndex 31 = 8000 ms ($d): the slow aura is on the dummy 7600 ms after a real cast and gone at the expiry read about 8200 ms (G-19 band 400 ms); 0 uncast."
+    },
+    {
+      "spell": 803985,
+      "name": "Ghost Claw (slow lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "slow_lasts",
+      "label_suffix": "slow_lasts",
+      "quote": "Chill an enemy with a ghostly claw, slowing and stealing $s1% of their movement speed for $d.",
+      "trigger_spell": 803985,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803985
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7850,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 650,
+      "game_time": {
+        "after": [
+          7850,
+          8250
+        ],
+        "expired": [
+          8250,
+          8650
+        ]
+      },
+      "observe_source": "Ghost Claw 803985 DurationIndex 31 = 8000 ms ($d), timed from the landing: the claw is a missile (Spell.dbc Speed 20 yd/s), so at the melee placement it lands about 250 ms after the cast (prove-05 diagnostic: 7732 and 7729 ms remaining 500 ms after the cast; Wraith Claw 807234 at Speed 40 lands about 120 ms after it and its bracket from the cast passed). Read present 7850 ms after the cast (about 7600 ms after landing) and gone at about 8500 ms (about 8250 ms after landing); the game-time windows are the G-19 band (400 ms) shifted by the 250 ms flight. 0 uncast."
     },
     {
       "spell": 807234,
@@ -1743,16 +1879,234 @@
       "observe_source": "Soulslam 504014 Effect[0] aura 12 SPELL_AURA_MOD_STUN with EffectMechanic[0] 24 (horror), DurationIndex 27 = 3000 ms ($d), TARGET_UNIT_SRC_AREA_ENEMY. The stock dummy 36 has CreatureImmunitiesId -93 (FEAR|HORROR, triage H), so the target is creature 299 (the Bloodmage Hemostasis 681304 horror target, M-r1-16 b). Soul Infusion, 3 Reaped Souls and 823764 set at each phase start. The aura is on the target 2860 ms after the cast and gone at the expiry read about 3090 ms (G-19 band 150 ms); 0 uncast."
     },
     {
-      "spell": 801335,
-      "name": "Hungering Scythe (Crow's Harvest +15% inside Deathwind)",
-      "kind": "hit_ratio",
-      "variant": "crows_harvest",
-      "label_suffix": "crows_harvest",
-      "quote": "and Crow's Harvest now deals $s2% additional damage to enemies inside.",
-      "expected": 1.15,
-      "observe_spell": 504537,
+      "spell": 92145,
+      "name": "Harvester (heals 15% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "heal_share",
+      "label_suffix": "heal_share",
+      "quote": "You now heal yourself equal to $500283s1% of all damage dealt.",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504565,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 573303,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.003,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "unlearn_before": [
+        92145
+      ],
+      "observe_source": "aura_ascension_harvester (AscensionReaperTalents.cpp:336-370) heals the owner through Blood Harvest 504565 (SPELL_EFFECT_HEAL, custom base point) for damage x CalcValue(500283 Effect[0]) / 100, 500283 EffectBasePoints[0] 14 + 1 = 15 ($500283s1). Reap 573303 hits the dummy (823764 on the caster); the caster is held at 1000 of 100000 health so the heal is effective; the reading is the Blood Harvest heal over the Reap damage of the same phase (ratio_to_metric, increments). Control: Harvester unlearned at the before phase start (unlearn_before), no Blood Harvest heal (0); learned, 0.15 within 0.003."
+    },
+    {
+      "spell": 500584,
+      "name": "This Is My Domain (Harvester heal +10)",
+      "kind": "metric_delta",
+      "variant": "harvester_bonus",
+      "label_suffix": "harvester_bonus",
+      "quote": "Increases the amount healed through the Harvest - Level 10 Passive by $s1%",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504565,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 573303,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0.15,
+      "expected": 0.25,
+      "tolerance": 0.003,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92145
+      ],
+      "observe_source": "aura_ascension_harvester (AscensionReaperTalents.cpp:336-370) heals the owner through Blood Harvest 504565 (SPELL_EFFECT_HEAL, custom base point) for damage x CalcValue(500283 Effect[0]) / 100, 500283 EffectBasePoints[0] 14 + 1 = 15 ($500283s1). Reap 573303 hits the dummy (823764 on the caster); the caster is held at 1000 of 100000 health so the heal is effective; the reading is the Blood Harvest heal over the Reap damage of the same phase (ratio_to_metric, increments). 500584 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 9 + 1 = +10 on mask word 0 0x8 = Harvester 500283 (SpellFamilyFlags[0] 8): the percent CalcValue reads 25 with the talent. Harvester 92145 learned in both phases. Reading of the DBC: +10 percentage points (0.15 -> 0.25); the relative reading (0.165) is excluded by the tolerance and is an owner question in progress.md."
+    },
+    {
+      "spell": 500584,
+      "name": "This Is My Domain (inside Harvesting Grounds +30 more)",
+      "kind": "metric_delta",
+      "variant": "grounds_bonus",
+      "label_suffix": "grounds_bonus",
+      "quote": "and causes being in your Harvesting Grounds to increase this effect by an additional $s2%.",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504565,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 573303,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0.15,
+      "expected": 0.55,
+      "tolerance": 0.003,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92145
+      ],
+      "setup_casts": [
+        705413
+      ],
+      "setup_wait_ms": 1600,
+      "observe_source": "aura_ascension_harvester (AscensionReaperTalents.cpp:336-370) heals the owner through Blood Harvest 504565 (SPELL_EFFECT_HEAL, custom base point) for damage x CalcValue(500283 Effect[0]) / 100, 500283 EffectBasePoints[0] 14 + 1 = 15 ($500283s1). Reap 573303 hits the dummy (823764 on the caster); the caster is held at 1000 of 100000 health so the heal is effective; the reading is the Blood Harvest heal over the Reap damage of the same phase (ratio_to_metric, increments). 500584 Effect[1] aura 107 SPELLMOD_EFFECT1, BasePoints 29 + 1 = +30 on mask word 1 0x1000 = Harvesting Grounds 707591 (SpellFamilyFlags[1] 4096), whose Effect[0] (aura 107 SPELLMOD_EFFECT1 on mask word 0 0x8, Harvester 500283; base 0) reaches allies inside the ground (TARGET_UNIT_DEST_AREA_ALLY). Harvester 92145 learned in both phases and Harvesting Grounds 705413 cast at the dummy before each Reap in both phases (it triggers 707591): without the talent 0.15, with it 15 + 10 + 30 = 0.55."
+    },
+    {
+      "spell": 805198,
+      "name": "Ruin (Murder damage applies Ruin)",
+      "kind": "metric_delta",
+      "variant": "applies",
+      "label_suffix": "applies",
+      "quote": "Damage dealt by $?s805708[Shudder Scythe][Murder] now applies Ruin to enemies for $805199d",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "measure_actor": "dummy",
       "cast_power": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805199
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "Ruin 805198 (spell_proc rev_20260927_36, Chance 100) with spell_ascension_reaper_ruin_mark (AscensionReaperRuin.cpp:9-27): a Murder hit casts Ruin 805199 on the target when the caster has 805198. Murder 504622 at the dummy (300 Runic Power, 823764 on the caster): 805199 absent 1000 ms after the cast without the talent, present with it."
+    },
+    {
+      "spell": 805198,
+      "name": "Ruin (lasts 10 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Damage dealt by $?s805708[Shudder Scythe][Murder] now applies Ruin to enemies for $805199d",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805199
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9600,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9500,
+          10000
+        ],
+        "expired": [
+          10000,
+          10500
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Ruin 805199 DurationIndex 1 = 10000 ms ($805199d): with 805198 known, a real Murder applies it; present 9600 ms after the cast and gone at the expiry read about 10300 ms (G-19 band 500 ms); 0 uncast."
+    },
+    {
+      "spell": 805198,
+      "name": "Ruin (Slaughter takes 25% more)",
+      "kind": "hit_ratio",
+      "variant": "slaughter",
+      "label_suffix": "slaughter",
+      "quote": "@s:805199:0@",
+      "expected": 1.25,
+      "observe_spell": 500434,
+      "cast_power": 200,
       "control": {
+        "target_health_pct": 20,
         "auras": [
           [
             823764,
@@ -1761,7 +2115,7 @@
         ],
         "casts": [
           {
-            "spell": 502994,
+            "spell": 504622,
             "target": "dummy",
             "power": 300
           }
@@ -1770,8 +2124,9 @@
       },
       "treatment": {
         "learn": [
-          801335
+          805198
         ],
+        "target_health_pct": 20,
         "auras": [
           [
             823764,
@@ -1780,7 +2135,7 @@
         ],
         "casts": [
           {
-            "spell": 502994,
+            "spell": 504622,
             "target": "dummy",
             "power": 300
           }
@@ -1790,7 +2145,73 @@
       "critical": false,
       "trials": 40,
       "void_on_cast_failure": true,
-      "expected_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 on mask word 1 0x20000000 = Deathwind 502994, whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (base 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000 = 504537 SpellFamilyFlags[0]). Each trial: a real Deathwind at the dummy, then Crow's Harvest 1600 ms later; the treatment arm has 801335 learned. Expected non-critical hit ratio 1.15 (a same-spell ratio, M-r1-10).",
+      "expected_source": "Ruin 805199 (embedded @s:805199:0@) Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, BasePoints 24 + 1 = +25% ($s1), EffectSpellClassMask[1] 0x02000000 (Slaughter) and [2] 0x00400000 (Doomrend). Each trial: a real Murder 504622 at the dummy, then 1600 ms later Slaughter 500434 at the dummy held at 20% health; the treatment arm has Ruin 805198 learned, so the Murder applies Ruin first. Expected non-critical hit ratio 1.25.",
+      "parts": 4
+    },
+    {
+      "spell": 805198,
+      "name": "Ruin (Doomrend takes 25% more)",
+      "kind": "hit_ratio",
+      "variant": "doomrend",
+      "label_suffix": "doomrend",
+      "quote": "@s:805199:0@",
+      "expected": 1.25,
+      "observe_spell": 567532,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 504622,
+            "target": "dummy",
+            "power": 300
+          }
+        ],
+        "casts_wait_ms": 1600
+      },
+      "treatment": {
+        "learn": [
+          805198
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 504622,
+            "target": "dummy",
+            "power": 300
+          }
+        ],
+        "casts_wait_ms": 1600
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "As the Slaughter entry for Doomrend 567532 (mask word 2 0x00400000), with Soul Infusion 803031 and 3 Reaped Souls set before every trial (precondition fixture). Expected non-critical hit ratio 1.25.",
       "parts": 4
     },
     {
@@ -1811,7 +2232,39 @@
         "every_ms": 1600
       },
       "no_refresh": true,
-      "observe_source": "Darkrend Scythe 805205 Effect[0] aura 42 (ProcChance 100) triggers the bleed 704256 (DurationIndex 1 = 10000 ms, StackAmount 5) on Crow's Harvest and Doomrend damage. Crow's Harvest 504537 cast 3 times 1600 ms apart at the dummy (Witch Hunter 560226 no_refresh shape): without the talent no application; with it exactly one application is counted while the stacks rise to 3, and the bleed ends about 10000 ms after the first application (G-19 band), not after the last."
+      "observe_source": "Darkrend Scythe 805205 Effect[0] aura 42 (ProcChance 100) triggers the bleed 704256 (DurationIndex 1 = 10000 ms, StackAmount 5) on Crow's Harvest and Doomrend damage. Crow's Harvest 504537 cast 3 times 1600 ms apart at the dummy (Witch Hunter 560226 no_refresh shape): without the talent no application; with it exactly one application is counted while the stacks rise to 3, and the bleed ends about 10000 ms after the first application (G-19 band), not after the last. trigger_power 1000 covers the three 300 Runic Power casts (prove-06 saw one application: stacks reached 1).",
+      "trigger_power": 1000
+    },
+    {
+      "spell": 801335,
+      "name": "Hungering Scythe (Deathwind's damage-taken effect +15)",
+      "kind": "metric_delta",
+      "variant": "deathwind_amount",
+      "label_suffix": "deathwind_amount",
+      "quote": "and Crow's Harvest now deals $s2% additional damage to enemies inside.",
+      "trigger_spell": 502994,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 502994,
+        "effect": 2
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 11000,
+      "observe_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 on mask word 1 0x20000000 = Deathwind 502994, whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (BasePoints -1, no die: 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000). One Deathwind at the dummy: the Effect[2] amount on the dummy reads 0 without the talent and 15 with it. The hit-ratio design was dropped: casting Deathwind before every trial overlapped several clouds, and Crow's Harvest read +50.7% / +50.4% (prove-06), about 1.15^3: each overlapping cloud's aura stacks (observation in progress.md)."
     }
   ],
   "player_observations": [],
