@@ -1258,6 +1258,13 @@ class ContrastProofTest(unittest.TestCase):
         with mock.patch.dict(METRIC_EVIDENCE, unclassed, clear=True), self.assertRaises(EvidenceError):
             self.evidence(hit, 'spell_hit_bonus_taken', contrast=LEARNED_CONTRAST)
 
+    def test_a_taken_hit_bonus_read_proves_a_reduced_chance_for_spells_to_hit_you(self):
+        hit = 'and reduces the chance for spells to hit you by $s2%.'
+        self.assertEqual(self.evidence(hit, 'spell_hit_bonus_taken', contrast=LEARNED_CONTRAST), [BEHAVIOUR])
+        self.assertEqual(self.evidence(hit, 'spell_hit_bonus_taken', contrast=CONDITION_CONTRAST), [DATA])
+        self.assertEqual(self.evidence('Reduces the chance for melee attacks to hit you by 3%.',
+                                       'spell_hit_bonus_taken', contrast=LEARNED_CONTRAST), [DATA])
+
     def test_a_taken_hit_bonus_read_does_not_prove_a_claim_that_does_not_promise_hit_chance(self):
         for text in ('Increases the damage of Horrorbolt by 3%.', 'Increases your critical strike chance by 3%.'):
             with self.subTest(text=text):
