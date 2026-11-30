@@ -187,7 +187,8 @@ class CastTriggerExtensionTests(unittest.TestCase):
         steps = run.validate(scenario)['steps']
         casts = [(step['spell'], step['target']) for step in steps if step['action'] == 'cast']
         self.assertEqual(casts, [(570097, 'caster'), (500646, 'dummy')] * 6)
-        self.assertFalse(any(step['action'] in ('set_combat_avoidance', 'equip') for step in steps))
+        self.assertFalse(any(step['action'] == 'set_combat_avoidance'
+                             or (step['action'] == 'learn' and step['spell'] == 107) for step in steps))
         self.assertEqual([creature['id'] for creature in scenario['creatures']], ['dummy'])
         clears = [step for step in steps if step['action'] == 'set_aura' and step['spell'] == 500363]
         self.assertEqual({step['stacks'] for step in clears}, {0})
