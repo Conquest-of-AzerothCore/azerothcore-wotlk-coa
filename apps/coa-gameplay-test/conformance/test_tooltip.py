@@ -600,9 +600,9 @@ class FixtureTooltipTest(unittest.TestCase):
 
     def test_unsupported_patterns_are_reported_verbatim(self):
         readout = read_tooltip(self.dbc, 12, FIXTURE_CASTER)
-        self.assertEqual(readout.values, [])
+        self.assertEqual(readout.values, [Displayed('${$ap*2}', 200.0 * 2, None, 'flat')])
         self.assertEqual(readout.unreadable, [
-            '$s1', '${$s1*2}', '${$AP^2}', '${$ap*2}', '${$BH*1}', '$t1 [EffectAmplitude[0] 0 of spell 12]',
+            '$s1', '${$s1*2}', '${$AP^2}', '${$BH*1}', '$t1 [EffectAmplitude[0] 0 of spell 12]',
             '$lpoint:points;',
             '|TInterface\\Icons\\X:0|t', '@ext:Scales with Spirit:ext@', '$<odd>', '$<missing>'])
 

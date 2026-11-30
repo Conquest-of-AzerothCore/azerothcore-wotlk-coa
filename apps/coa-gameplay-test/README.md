@@ -1635,7 +1635,9 @@ Invisible triggered spells may omit this packet. A cast count proves dispatch, s
 It does not test network delivery or
 client rendering.
 `spell_hit_bonus_taken` reads the victim aura contribution to the native spell hit calculation for `spell`.
-`rooted` reads the unit's native root state. `spell_healing_taken` queries incoming healing from `target`
+`rooted` reads the unit's native root state; `distracted` reads `UNIT_STATE_DISTRACTED`, which the distract
+movement generator holds while it runs (a `stationary` creature never gets it). `spell_healing_taken` queries
+incoming healing from `target`
 with a base amount of 1000 and requires `spell`; `periodic: true` selects the native HoT path.
 
 `stealth_detection` reads native general stealth detection. `can_detect` requires `target` and invokes

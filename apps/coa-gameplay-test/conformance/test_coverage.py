@@ -764,6 +764,14 @@ class EvidenceStatusTest(unittest.TestCase):
         self.assertEqual(evidence_of([claim('Root yourself for 8 sec', label)], [read])[0], [BEHAVIOUR])
         self.assertEqual(evidence_of([claim('Stuns the target for 8 sec', label)], [read])[0], [DATA])
 
+    def test_a_distracted_state_is_promised_by_a_distraction(self):
+        label = '1 behaviour_metric_delta distract'
+        read = judged(label, BEHAVIOUR_METRIC_DELTA, 'distracted', contrast=LEARNED_CONTRAST)
+        self.assertEqual(METRIC_EVIDENCE['distracted'], STATE)
+        self.assertEqual(evidence_of([claim('Distract enemies in target area with a faint whisper', label)],
+                                     [read])[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([claim('Stuns the target for 8 sec', label)], [read])[0], [DATA])
+
     def test_a_loot_count_is_a_state_read_where_the_clause_promises_a_pocket_or_loot(self):
         label = '1 behaviour_metric_delta pick_pocket'
         read = judged(label, BEHAVIOUR_METRIC_DELTA, 'loot_count', contrast=LEARNED_CONTRAST)

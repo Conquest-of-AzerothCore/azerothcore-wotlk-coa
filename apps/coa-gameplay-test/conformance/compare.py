@@ -57,6 +57,7 @@ from tooltip_readings import player_tooltip_readings, reading_band, reading_for
 from passives import PASSIVE_DELTA, VERSUS_AURA_STATE, cleaned_tooltip, family_spells, literal_token
 from proc_avoided import attack_imbalance
 from proc_critical import control_verdict as critical_control_verdict
+from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
 from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, DELTA_CHECK, DELTA_SANITY_FACTOR, PER_TRIGGER, PERCENT_KIND,
@@ -1704,7 +1705,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     totals = dict.fromkeys(wanted[1:], 0.0)
     events = 0.0
     counted, without_aura, unmeasured, reasons, ungranted, spoiled = [], [], [], [], [], []
-    imbalanced = []
+    imbalanced, stateless = [], []
     granted = 0
     per_part: list[tuple[dict[str, float], float]] = []
     baseline_trials = baseline_events = None
@@ -1736,6 +1737,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
                               f'so a capped gain was not read)')
         elif heal_guards and heal_spoiled(heal_guards, run):
             spoiled.append(f'{run.key} ({heal_spoiled(heal_guards, run)})')
+        elif target_state_missing(part.model, run.values):
+            stateless.append(f'{run.key} ({target_state_missing(part.model, run.values)})')
         elif balance and attack_imbalance(balance, run.values):
             imbalanced.append(f'{run.key} ({attack_imbalance(balance, run.values)})')
         elif values[0] <= 0:
@@ -1776,6 +1779,10 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
                        explanation=f'not every heal of the trigger was an effective heal on the ally in '
                                    f'{", ".join(spoiled)}: the trials would hold heals that never roll, so the proc '
                                    f'rate is not judged')
+    if stateless:
+        return replace(base, status='unmeasured', expected=0.0,
+                       explanation=f'the dummy did not hold the trigger\'s health state through the trials in '
+                                   f'{", ".join(stateless)}: refused or ungated casts, so the proc rate is not judged')
     if trigger_hits:
         return replace(base, status='alert', expected=0.0,
                        explanation=f'the trigger {trigger} landed hits of its own in {", ".join(trigger_hits)}, '
