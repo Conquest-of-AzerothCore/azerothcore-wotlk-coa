@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Battleground rank catch-up leaves an excluded Templar effect and an aura effect at their own-level values with both directions on",
-  "contract": "An Alliance Human Templar (t15, level 15) and an Alliance Human Necromancer (n15, level 15) enter a Warsong Gulch of the 10-29 bracket against two level 29 Undead Necromancers (enemy, filler1) with both CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop and ...LowerSpellsAboveTop on (battleground_rank_catch_up with both members true), so any rank-chain SCHOOL_DAMAGE or HEAL effect that the rebase reaches would move by a factor K other than 1. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): K = mean(top rank at 29) / (mean(own rank) x R). Control, n15 casts nothing and only reads: Lichfrost 501970 effect 0 (chain 801722, SCHOOL_DAMAGE, bp 65, die 5, 0.99 per level) is the own value 68-72 outside and after leaving and 95-101 inside (K = 1.3981, R = 1.8597), which shows that the rebase is active for this caster. Excluded effect: Vindication 801446 effect 0 (SCHOOL_DAMAGE, bp 39, die 5, 0.78 per level, chain member; CancelsStockPointsPerLevel is true for it) is skipped by the rebase, because AscensionTemplar::ModifySpellEffectBaseValue subtracts the caster's own level points from the value and a K computed on the leveled base would leave a wrong result. Its own value is the data value without the per-level points: bp 39 plus the die roll 1-5 = 40-44 plus the Templar coefficient terms 0.285 x attack power and 0.75 x spell power (AscensionTemplarData.h). Spell power of every school is asserted 0 and attack power 80-90 (the level 15 Templar's attack power is a stat-derived value, 86 in the first run, bounded here), so the effect read is 61-70 (the 40-44 own value plus 0.285 x 80 to 0.285 x 90, one unit of slack each side for the float truncation) outside, inside and after leaving. Had the exclusion failed, the rebased value would be at least 82 (K = 1.4760, R = 1.9196; round(43 x K) minus the 3 cancelled per-level points plus 0.285 x 80), above the window. Out-of-scope effect: Flesh to Worms 500338 effect 0 (chain 500338, an aura effect, SPELL_EFFECT_APPLY_AURA with SPELL_AURA_PERIODIC_DAMAGE, bp 14, die 1) is not SCHOOL_DAMAGE or HEAL, so it keeps its own value 15 inside; a rebase of it would give 18 (K = 1.2188). No probabilistic assertion: every read is a value computed from data, bounded per roll by the die; no cast happens.",
+  "contract": "An Alliance Human Templar (t15, level 15) and an Alliance Human Necromancer (n15, level 15) enter a Warsong Gulch of the 10-29 bracket against two level 29 Undead Necromancers (enemy, filler1) with both CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop and ...LowerSpellsAboveTop on (battleground_rank_catch_up with both members true), so any rank-chain SCHOOL_DAMAGE or HEAL effect that the rebase reaches would move by a factor K other than 1. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): K = mean(top rank at 29) / (mean(own rank) x R). Control, n15 casts nothing and only reads: Lichfrost 501970 effect 0 (chain 801722, SCHOOL_DAMAGE, bp 65, die 5, 0.99 per level) is the own value 68-72 outside and after leaving and 95-101 inside (K = 1.3981, R = 1.8597), which shows that the rebase is active for this caster. Excluded effect: Vindication 801446 effect 0 (SCHOOL_DAMAGE, bp 39, die 5, 0.78 per level, chain member; CancelsStockPointsPerLevel is true for it) is skipped by the rebase, because AscensionTemplar::ModifySpellEffectBaseValue subtracts the caster's own level points from the value and a K computed on the leveled base would leave a wrong result. Its own value is the data value without the per-level points: bp 39 plus the die roll 1-5 = 40-44 plus the Templar coefficient terms 0.285 x attack power and 0.75 x spell power (AscensionTemplarData.h). Spell power of every school is asserted 0 and attack power is asserted equal to 86: the Templar takes the Rogue branch of Player::UpdateAttackPowerAndDamage (GetLegacyClassForCustomClass), level x 2 + Strength + Agility - 20, with player_class_stats class 19 level 15 (Strength 32, Agility 44), player_race_stats race 1 (all 0) and CoA.ClassLevelSixtyStats.Enable off, so 30 + 32 + 44 - 20 = 86. The coefficient term is 0.285 x 86 = 24.51, so the effect read is 63-69 (the 40-44 own value plus 24.51, one unit of slack each side for the float truncation) outside, inside and after leaving. Had the exclusion failed, the rebased value would be at least 84 (K = 1.4760, R = 1.9196; round(43 x K) minus the 3 cancelled per-level points plus 24.51), above the window. Out-of-scope effect: Flesh to Worms 500338 effect 0 (chain 500338, an aura effect, SPELL_EFFECT_APPLY_AURA with SPELL_AURA_PERIODIC_DAMAGE, bp 14, die 1) is not SCHOOL_DAMAGE or HEAL, so it keeps its own value 15 inside; a rebase of it would give 18 (K = 1.2188). No probabilistic assertion: every read is a value computed from data, bounded per roll by the die; no cast happens.",
   "timeout_ms": 300000,
   "location": {
     "map": 0,
@@ -112,21 +112,20 @@
     },
     {
       "action": "assert",
-      "label": "t15 attack power is 80-90 outside the battleground",
+      "label": "t15 attack power is 86 outside the battleground",
       "actor": "t15",
       "metric": "attack_power",
-      "min": 80,
-      "max": 90
+      "equals": 86
     },
     {
       "action": "assert",
-      "label": "Outside the battleground t15 Vindication 801446 effect 0 is the own-level 61-70",
+      "label": "Outside the battleground t15 Vindication 801446 effect 0 is the own-level 63-69",
       "actor": "t15",
       "metric": "spell_effect_value",
       "spell": 801446,
       "effect": 0,
-      "min": 61,
-      "max": 70
+      "min": 63,
+      "max": 69
     },
     {
       "action": "assert",
@@ -570,11 +569,10 @@
     },
     {
       "action": "assert",
-      "label": "t15 attack power is 80-90 inside the battleground",
+      "label": "t15 attack power is 86 inside the battleground",
       "actor": "t15",
       "metric": "attack_power",
-      "min": 80,
-      "max": 90
+      "equals": 86
     },
     {
       "action": "assert",
@@ -626,13 +624,13 @@
     },
     {
       "action": "assert",
-      "label": "Inside, t15 Vindication 801446 effect 0 read 1 keeps the own-level 61-70",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 1 keeps the own-level 63-69",
       "actor": "t15",
       "metric": "spell_effect_value",
       "spell": 801446,
       "effect": 0,
-      "min": 61,
-      "max": 70
+      "min": 63,
+      "max": 69
     },
     {
       "action": "assert",
@@ -646,13 +644,13 @@
     },
     {
       "action": "assert",
-      "label": "Inside, t15 Vindication 801446 effect 0 read 2 keeps the own-level 61-70",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 2 keeps the own-level 63-69",
       "actor": "t15",
       "metric": "spell_effect_value",
       "spell": 801446,
       "effect": 0,
-      "min": 61,
-      "max": 70
+      "min": 63,
+      "max": 69
     },
     {
       "action": "assert",
@@ -666,13 +664,13 @@
     },
     {
       "action": "assert",
-      "label": "Inside, t15 Vindication 801446 effect 0 read 3 keeps the own-level 61-70",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 3 keeps the own-level 63-69",
       "actor": "t15",
       "metric": "spell_effect_value",
       "spell": 801446,
       "effect": 0,
-      "min": 61,
-      "max": 70
+      "min": 63,
+      "max": 69
     },
     {
       "action": "assert",
@@ -686,13 +684,13 @@
     },
     {
       "action": "assert",
-      "label": "Inside, t15 Vindication 801446 effect 0 read 4 keeps the own-level 61-70",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 4 keeps the own-level 63-69",
       "actor": "t15",
       "metric": "spell_effect_value",
       "spell": 801446,
       "effect": 0,
-      "min": 61,
-      "max": 70
+      "min": 63,
+      "max": 69
     },
     {
       "action": "assert",
@@ -706,13 +704,13 @@
     },
     {
       "action": "assert",
-      "label": "Inside, t15 Vindication 801446 effect 0 read 5 keeps the own-level 61-70",
+      "label": "Inside, t15 Vindication 801446 effect 0 read 5 keeps the own-level 63-69",
       "actor": "t15",
       "metric": "spell_effect_value",
       "spell": 801446,
       "effect": 0,
-      "min": 61,
-      "max": 70
+      "min": 63,
+      "max": 69
     },
     {
       "action": "assert",
@@ -828,13 +826,13 @@
     },
     {
       "action": "assert",
-      "label": "After leaving, t15 Vindication 801446 effect 0 is the own-level 61-70",
+      "label": "After leaving, t15 Vindication 801446 effect 0 is the own-level 63-69",
       "actor": "t15",
       "metric": "spell_effect_value",
       "spell": 801446,
       "effect": 0,
-      "min": 61,
-      "max": 70
+      "min": 63,
+      "max": 69
     },
     {
       "action": "assert",

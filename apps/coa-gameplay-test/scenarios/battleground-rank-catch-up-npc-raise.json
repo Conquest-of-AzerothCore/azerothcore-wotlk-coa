@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Battleground rank catch-up raises a below-top rank and leaves an above-top one alone for Necromancer damage against an NPC target",
-  "contract": "3 Alliance Human Necromancers (n15 level 15, n24 level 24, n29 level 29) enter a Warsong Gulch of the 10-29 bracket against 3 level 29 Undead Necromancers and each casts Lichfrost at a fresh hostile Mortar Team Advanced Target Dummy (creature 12385, not a player, summoned unowned) ten times. Only CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop is on (battleground_rank_catch_up raise_below_top true): a factor K above 1 is applied and a factor below 1 is not. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): for a lifted player the base points of a registered rank-chain SCHOOL_DAMAGE effect, after the per-level points and the die roll, are multiplied by K = mean(top rank at 29) / (mean(own rank) x R) and rounded; R is the output ratio, the mean of a rank is its base points plus int(effective level x points per level) plus (die sides + 1) / 2, and the own rank is the higher of the player's best rank at its level and the cast rank. The output ratio scales damage only against a hostile player (AscensionBattlegroundCombat::ScaledOutput), which is asserted with scaled_output of 1000 at the dummy equal to 1000, so against a creature no ratio follows and the base-point change is the whole difference: an accepted side effect of the rebase, which is target-free. n15 (level 15) casts Lichfrost 501970 (DBC: bp 65, die 5, 0.99 per level, levels 12/12/16): R = 1.8597, own effect 68-72, K = 1.3981 (above 1); in this state K is applied, so effect 0 is 95-101 and each non-critical hit before resist is that value (no ratio, no damage done factor: the damage done pipeline for a base of 1000 against the dummy is asserted 1000, so the player-only tuning aura 322 and the creature-only aura 341 at 0 change nothing). Outside the battleground, and after leaving it, effect 0 is the own value 68-72. n24 (level 24) casts Lichfrost 501972 (DBC: bp 168, die 9, 2.425 per level, levels 24/24/28): R = 1.2510, own effect 169-177, K = 0.8409 (below 1); in this state K is not applied, so effect 0 is 169-177 and each non-critical hit before resist is that value (no ratio, no damage done factor: the damage done pipeline for a base of 1000 against the dummy is asserted 1000, so the player-only tuning aura 322 and the creature-only aura 341 at 0 change nothing). Outside the battleground, and after leaving it, effect 0 is the own value 169-177. n29 (level 29, the bracket top, not lifted, ratio 1) casts Lichfrost 501972 (DBC: bp 168, die 9, 2.425 per level, levels 24/24/28): effect 0 is 178-186 in every state and each non-critical hit before resist is that value. No probabilistic assertion: the die roll is covered by the per-roll minimum and maximum (every single read and every average lies within them, never a mean); a creature victim uses monster resistance so a partial resist can occur, and spell_damage_with_resist_total sums each log's landed damage plus its resisted amount, so the average before resist does not depend on it; crits are removed by the critical false filter and the average is asserted only when at least one non-critical hit landed, the sole failure being all ten casts critting, which has probability at most (crit chance / 100)^10 with the Frost crit chance asserted at most 20 percent, so at most 1.0e-07; misses are excluded by 10000 spell hit rating on the casters; spell power is asserted 0 before the match; a fresh dummy is summoned for every cast because one hit can exceed its 120 health; mana is refilled and the cooldown reset before every cast.",
+  "contract": "3 Alliance Human Necromancers (n15 level 15, n24 level 24, n29 level 29) enter a Warsong Gulch of the 10-29 bracket against 3 level 29 Undead Necromancers and each casts Lichfrost at a fresh hostile Mortar Team Advanced Target Dummy (creature 12385, not a player, summoned unowned) ten times. Only CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop is on (battleground_rank_catch_up raise_below_top true): a factor K above 1 is applied and a factor below 1 is not. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): for a lifted player the base points of a registered rank-chain SCHOOL_DAMAGE effect, after the per-level points and the die roll, are multiplied by K = mean(top rank at 29) / (mean(own rank) x R) and rounded; R is the output ratio, the mean of a rank is its base points plus int(effective level x points per level) plus (die sides + 1) / 2, and the own rank is the higher of the player's best rank at its level and the cast rank. The output ratio scales damage only against a hostile player (AscensionBattlegroundCombat::ScaledOutput), which is asserted with scaled_output of 1000 at the dummy equal to 1000, so against a creature no ratio follows and the base-point change is the whole difference: an accepted side effect of the rebase, which is target-free. n15 (level 15) casts Lichfrost 501970 (DBC: bp 65, die 5, 0.99 per level, levels 12/12/16): R = 1.8597, own effect 68-72, K = 1.3981 (above 1); in this state K is applied, so effect 0 is 95-101 and each non-critical hit before resist is that value (no ratio, no damage done factor: the damage done pipeline for a base of 1000 against the dummy is asserted 1000, so the player-only tuning aura 322 and the creature-only aura 341 at 0 change nothing). Outside the battleground, and after leaving it, effect 0 is the own value 68-72. n24 (level 24) casts Lichfrost 501972 (DBC: bp 168, die 9, 2.425 per level, levels 24/24/28): R = 1.2510, own effect 169-177, K = 0.8409 (below 1); in this state K is not applied, so effect 0 is 169-177 and each non-critical hit before resist is that value (no ratio, no damage done factor: the damage done pipeline for a base of 1000 against the dummy is asserted 1000, so the player-only tuning aura 322 and the creature-only aura 341 at 0 change nothing). Outside the battleground, and after leaving it, effect 0 is the own value 169-177. n29 (level 29, the bracket top, not lifted, ratio 1) casts Lichfrost 501972 (DBC: bp 168, die 9, 2.425 per level, levels 24/24/28): effect 0 is 178-186 in every state and each non-critical hit before resist is that value. Each burst also asserts that all ten casts landed (the count of the spell without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged, as the last cast can still be in flight), so a rejected, missed or lost cast fails the scenario. No probabilistic assertion: the die roll is covered by the per-roll minimum and maximum (every single read and every average lies within them, never a mean); a creature victim uses monster resistance so a partial resist can occur, and spell_damage_with_resist_total sums each log's landed damage plus its resisted amount, so the average before resist does not depend on it; crits are removed by the critical false filter and the average is asserted only when at least one non-critical hit landed, the sole failure being all ten casts critting, which has probability at most (crit chance / 100)^10 with the Frost crit chance asserted at most 20 percent, so at most 1.0e-07; misses are excluded by 10000 spell hit rating on the casters; spell power is asserted 0 before the match; a fresh dummy is summoned for every cast because one hit can exceed its 120 health; mana is refilled and the cooldown reset before every cast.",
   "timeout_ms": 300000,
   "location": {
     "map": 0,
@@ -1343,6 +1343,15 @@
       "ms": 3000
     },
     {
+      "action": "assert",
+      "label": "All ten n15 casts of 501970 landed as hits, critical or not",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
       "action": "snapshot",
       "actor": "n15",
       "metric": "spell_damage_count",
@@ -1691,6 +1700,15 @@
       "ms": 3300
     },
     {
+      "action": "assert",
+      "label": "All ten n24 casts of 501972 landed as hits, critical or not",
+      "actor": "n24",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
       "action": "snapshot",
       "actor": "n24",
       "metric": "spell_damage_count",
@@ -2037,6 +2055,15 @@
     {
       "action": "wait",
       "ms": 3300
+    },
+    {
+      "action": "assert",
+      "label": "All ten n29 casts of 501972 landed as hits, critical or not",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "equals": 10,
+      "within_ms": 5000
     },
     {
       "action": "snapshot",
