@@ -2535,6 +2535,471 @@
       "expected": 12000,
       "tolerance": 1,
       "observe_source": "Corpse fixture (Necromancer Frozen Bodies 707562 shape, ADR 0493): a Kobold Vermin 6 at level 60, 100 health, 5 yd away, killed by a real Void Zone 92559 in the treatment phase only. Soul Capture 561289 (Effect[0]/[1] TARGET_CORPSE_SRC_AREA_ENEMY, RadiusIndex 13) needs an eligible enemy corpse (spell_ascension_soul_capture CheckCorpse, AscensionReaperTalents.cpp:291-306): without the corpse the control cast is refused (SPELL_FAILED_NO_EDIBLE_CORPSES 141). Effect[2] 136 SPELL_EFFECT_HEAL_PCT on the caster, BasePoints 9 + 1 = 10 ($s3): the caster at 10000 of 20000 health (regeneration off) reads 10000 without the corpse and 12000 after the capture."
+    },
+    {
+      "spell": 805181,
+      "name": "Eater of Souls (five 1% heals over 10 s)",
+      "kind": "metric_delta",
+      "variant": "heal_ticks",
+      "label_suffix": "heal_ticks",
+      "quote": "and you regain $805183s1% of your maximum health every $805182t1 sec for $805182d.",
+      "trigger_spell": 500646,
+      "gate_spell": 805181,
+      "target": "dummy",
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 805183,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 12000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "805182 (cast by ApplyEaterOfSouls at the third Reaped Soul, AscensionReaperTalents.cpp:164-169) Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 805183, EffectAmplitude 2000 ($805182t1 = 2 sec), DurationIndex 1 = 10000 ms ($805182d): 10000 / 2000 = 5 heals of 805183 on the caster. 2 Reaped Souls set (precondition fixture), Soul Strike 500646 gives the third: 0 heals without the talent, 5 with it, read 11000 ms after the Soul Strike."
+    },
+    {
+      "spell": 805181,
+      "name": "Eater of Souls (1% of maximum health per heal, 500 of 10000)",
+      "kind": "metric_delta",
+      "variant": "heal_total",
+      "label_suffix": "heal_total",
+      "quote": "and you regain $805183s1% of your maximum health every $805182t1 sec for $805182d.",
+      "trigger_spell": 500646,
+      "gate_spell": 805181,
+      "target": "dummy",
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 805183,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 500,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 12000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "805183 Effect[0] 136 SPELL_EFFECT_HEAL_PCT, BasePoints 0 + DieSides 1 = 1 ($805183s1 = 1% of maximum health), SPELL_ATTR3_IGNORE_CASTER_MODIFIERS. Caster at 5000 of 10000 health (regeneration off, no overheal): five heals of 100 = 500 with the talent, 0 without."
+    },
+    {
+      "spell": 805181,
+      "name": "Eater of Souls (Deathwind heal doubled)",
+      "kind": "metric_delta",
+      "variant": "deathwind_heal",
+      "label_suffix": "deathwind_heal",
+      "quote": "In addition, the healing done by Deathwind is doubled.",
+      "trigger_spell": 502994,
+      "gate_spell": 805181,
+      "target": "dummy",
+      "caster_health": [
+        3000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "phase_since": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502994,
+        "target": "caster"
+      },
+      "before_expected": 500,
+      "expected": 1000,
+      "expected_ratio": 2.0,
+      "tolerance": 0.1,
+      "wait_ms": 10500,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "805181 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 27 (SPELLMOD_VALUE_MULTIPLIER) +100 (BasePoints 99 + 1), class mask word 1 bit 29 = Deathwind's SpellFamilyFlags[1] 536870912. Deathwind 502994 (rank 7, level 59) Effect[0] persistent area aura 53 PERIODIC_LEECH every 2000 ms for 10000 ms, EffectValueMultiplier 0.25 ('healing you for ${$e1*100}% of the damage dealt' = 25%); the leech heal is the tick's damage times CalcValueMultiplier, which the modifier doubles (50%). Deathwind cast at the dummy in both phases, healing read from the start of each phase (phase_since), 823764 removes the dummy's resistance: Eater of Souls learned between the phases doubles the healing, ratio 2.0 within 0.1. Spell power 20000 (fixture) makes the 75-90 base roll a small part of each tick (prove-14 without it: 180 -> 355 and 185 -> 335, the roll alone spread the ratio from 1.81 to 1.97); 1.0 and 3.0 lie far outside.",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 560487,
+      "name": "Soul Knight (a parry gives a stack)",
+      "kind": "metric_delta",
+      "variant": "parry_stack",
+      "label_suffix": "parry_stack",
+      "quote": "Your successful parries and dodges increase all healing you receive by $560488s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 560487,
+      "target": "caster",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560488
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "observe_source": "560487 Effect[0] aura 42 PROC_TRIGGER_SPELL 560488; spell_proc 560487 ProcFlags 40 (taken melee auto attack and taken melee-class spell), SpellTypeMask 7, HitMask 48 (dodge and parry), Chance 100. A striker (creature 36) casts Speed Slash 2118233 (melee) once at the caster with parry set to 100%: 560488 0 stacks without the talent, 1 with it."
+    },
+    {
+      "spell": 560487,
+      "name": "Soul Knight (a dodge gives a stack)",
+      "kind": "metric_delta",
+      "variant": "dodge_stack",
+      "label_suffix": "dodge_stack",
+      "quote": "Your successful parries and dodges increase all healing you receive by $560488s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 560487,
+      "target": "caster",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "dodge": 100
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560488
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "observe_source": "As parry_stack with dodge set to 100% (spell_proc HitMask 48 includes PROC_HIT_DODGE 16): 0 stacks without the talent, 1 with it."
+    },
+    {
+      "spell": 560487,
+      "name": "Soul Knight (healing received +2% per stack)",
+      "kind": "metric_delta",
+      "variant": "healing_received",
+      "label_suffix": "healing_received",
+      "quote": "Your successful parries and dodges increase all healing you receive by $560488s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 560487,
+      "target": "caster",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 2050,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1020,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "observe_source": "560488 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT, BasePoints 1 + 1 = 2 ($560488s1), multiplied into Unit::SpellHealingBonusTaken (Unit.cpp:11069). The caster's SpellHealingBonusTaken of a 1000 Greater Heal 2050 from itself reads 1000 without the talent and 1020 after one parried strike with it."
+    },
+    {
+      "spell": 560487,
+      "name": "Soul Knight (Magic damage taken -2% per stack)",
+      "kind": "metric_delta",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "quote": "and reduce all Magic damage taken by $560488s2% for $560488d,",
+      "trigger_spell": 60235,
+      "gate_spell": 560487,
+      "target": "dummy",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "metric": "spell_damage_taken",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "before_expected": 1000,
+      "expected": 980,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "observe_source": "560488 Effect[1] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (magic schools), BasePoints -3 + 1 = -2 ($560488s2). The caster's SpellDamageBonusTaken of a 1000 Fireball 133 (Fire) from the dummy reads 1000 without the talent and 980 after one parried strike with it."
+    },
+    {
+      "spell": 560487,
+      "name": "Soul Knight (stack present at 9580 ms)",
+      "kind": "metric_delta",
+      "variant": "held",
+      "label_suffix": "held",
+      "quote": "and reduce all Magic damage taken by $560488s2% for $560488d,",
+      "trigger_spell": 60235,
+      "gate_spell": 560487,
+      "target": "caster",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560488
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9580,
+      "expire_ms": 11000,
+      "observe_source": "560488 DurationIndex 1 = 10000 ms ($560488d): the stack of one parried strike is on the caster 9580 ms after the trigger cast that follows it."
+    },
+    {
+      "spell": 560487,
+      "name": "Soul Knight (stack gone at 10400 ms)",
+      "kind": "metric_delta",
+      "variant": "gone",
+      "label_suffix": "gone",
+      "quote": "and reduce all Magic damage taken by $560488s2% for $560488d,",
+      "trigger_spell": 60235,
+      "gate_spell": 560487,
+      "target": "caster",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560488
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 10400,
+      "expire_ms": 11000,
+      "observe_source": "560488 gone 10400 ms after the trigger cast that follows the parried strike (present at 9580 ms): (9580, 10400] ms against 10000."
+    },
+    {
+      "spell": 560487,
+      "name": "Soul Knight (5 stacks after 6 parries)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking $560488u times.",
+      "trigger_spell": 60235,
+      "gate_spell": 560487,
+      "target": "caster",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 6,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560488
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "observe_source": "560488 StackAmount 5 ($560488u). Six parried strikes 300 ms apart: 0 stacks without the talent, 5, not 6, with it."
+    },
+    {
+      "spell": 706795,
+      "name": "Empyrean Fortitude (5 Runic Power per parry)",
+      "kind": "metric_delta",
+      "variant": "rp_on_parry",
+      "label_suffix": "rp_on_parry",
+      "quote": "and parrying an attack now generates $/10;359019s1 Runic Power.",
+      "trigger_spell": 60235,
+      "gate_spell": 706795,
+      "target": "caster",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 359019
+      },
+      "before_expected": 0,
+      "expected": 150,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706795 Effect[1] aura 42 PROC_TRIGGER_SPELL 359019; spell_proc 706795 ProcFlags 40, SpellTypeMask 7, HitMask 32 (parry), Chance 100. 359019 Effect[0] ENERGIZE MiscValue 6 (Runic Power) BasePoints 49 + 1 = 50 raw = 5 Runic Power ($/10;359019s1). Three parried Speed Slash 2118233 strikes: 0 energize without the talent, 3 x 50 = 150 with it."
+    },
+    {
+      "spell": 706795,
+      "name": "Empyrean Fortitude (one energize per parry)",
+      "kind": "metric_delta",
+      "variant": "rp_parry_count",
+      "label_suffix": "rp_parry_count",
+      "quote": "and parrying an attack now generates $/10;359019s1 Runic Power.",
+      "trigger_spell": 60235,
+      "gate_spell": 706795,
+      "target": "caster",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 359019
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "As rp_on_parry: three parried strikes give three 359019 energizes with the talent, none without."
+    },
+    {
+      "spell": 706795,
+      "name": "Empyrean Fortitude (no Runic Power on a dodge)",
+      "kind": "metric_delta",
+      "variant": "rp_dodge_control",
+      "label_suffix": "rp_dodge_control",
+      "quote": "and parrying an attack now generates $/10;359019s1 Runic Power.",
+      "trigger_spell": 60235,
+      "gate_spell": 706795,
+      "target": "caster",
+      "strike": {
+        "spell": 2118233,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 3,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "dodge": 100
+      },
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 359019
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Control of rp_on_parry: spell_proc 706795 HitMask 32 is parry only, so three dodged strikes give no 359019 energize with the talent."
+    },
+    {
+      "spell": 705404,
+      "name": "Spirit Realm (parry +10% inside Deathwind)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "Your Deathwind now also increases your healing taken and parry chance by $582526s1% while you stand within its radius.",
+      "trigger_spell": 502994,
+      "gate_spell": 705404,
+      "target": "caster",
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 15,
+      "expected_gain": 10,
+      "tolerance": 0.05,
+      "wait_ms": 1600,
+      "expire_ms": 10500,
+      "observe_source": "Deathwind 502994 Effect[1] persistent area aura 23 PERIODIC_TRIGGER_SPELL 582526 every 1000 ms on allies in the area (TARGET_UNIT_DEST_AREA_ALLY); 582526 TargetAuraSpell 705404 (only a unit with Spirit Realm takes it), Effect[1] aura 47 MOD_PARRY_PERCENT BasePoints 9 + 1 = 10 ($582526s1). Deathwind cast at the caster's own position in both phases: parry reads 5 (reference) without the talent and 15 with it, 1600 ms after the cast."
+    },
+    {
+      "spell": 705404,
+      "name": "Spirit Realm (healing taken +10% inside Deathwind)",
+      "kind": "metric_delta",
+      "variant": "healing_taken",
+      "label_suffix": "healing_taken",
+      "quote": "Your Deathwind now also increases your healing taken and parry chance by $582526s1% while you stand within its radius.",
+      "trigger_spell": 502994,
+      "gate_spell": 705404,
+      "target": "caster",
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 2050,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1100,
+      "tolerance": 0.5,
+      "wait_ms": 1600,
+      "expire_ms": 10500,
+      "observe_source": "582526 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 9 + 1 = 10 (Unit.cpp:11069). Deathwind at the caster's position: SpellHealingBonusTaken of a 1000 Greater Heal 2050 reads 1000 without the talent and 1100 with it."
     }
   ],
   "player_observations": [],
