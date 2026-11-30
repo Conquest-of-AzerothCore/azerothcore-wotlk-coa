@@ -1,6 +1,9 @@
 # 0014. Masochistic Rage self damage scales with attack power
 
 - Status: accepted (mentor M-r7-4, 2026-11-30); the landed amount waits for owner question Q-r7-1
+- Landed amount: settled by the owner answer to Q-r7-1 in
+  [ADR 1419](../../1419-resilience-does-not-reduce-self-inflicted-damage.md) (the self hit skips resilience; the
+  checker reads the landed hit again)
 - Date: 2026-11-30
 
 ## Context
