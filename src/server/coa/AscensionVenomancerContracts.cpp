@@ -238,7 +238,12 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].BasePoints = 30;
         info->Effects[1].DieSides = 0;
         info->Effects[2].Effect = 0;
+        info->CasterAuraSpell = info->TargetAuraSpell = 0;
     }
+    if (id == 706271)
+        info->Effects[EFFECT_0].TriggerSpell = 706272;
+    if (id == 803202)
+        info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
     if (id == 805932)
         info->Effects[1].Effect = 0;
     if (id == 680764)
@@ -375,12 +380,11 @@ public:
         }
         if (!player || !info || info->SpellFamilyName != 35 || Derived(info) || !std::isfinite(value))
             return;
-        for (uint32 curved : {503929,504543,503925,503857,705985,570208,707234,807342,807611})
-            if (info->Id == curved && (index == 0 || (info->Id == 707234 && index == 1)))
-            {
-                double level = player->GetLevel();
-                value *= float(.0267291844060354 + .0048541098014737 * level + .0001859597762293 * level * level);
-            }
+        if (info->Id == 807342 && index == EFFECT_0)
+        {
+            double level = player->GetLevel();
+            value *= float(.0267291844060354 + .0048541098014737 * level + .0001859597762293 * level * level);
+        }
         for (auto const& row : VenomancerCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
@@ -389,8 +393,12 @@ public:
                 if (Named(info,706962) && player->HasAura(706038))
                     sp *= 1 + Amount(706038) / 100.0f;
                 if (Named(info,800946))
-                    if (AuraEffect const* talent = player->GetAuraEffectOfRankedSpell(560194,EFFECT_1))
-                        sp *= 1 + talent->GetAmount() / 100.0f;
+                    for (uint32 rank : {561349u,560194u})
+                        if (AuraEffect const* talent = player->GetAuraEffect(rank,EFFECT_1))
+                        {
+                            sp *= 1 + talent->GetAmount() / 100.0f;
+                            break;
+                        }
                 if (info->Id == 504543)
                     sp = State(player).mushroomCoefficient;
                 if (info->Id == 560202 || Named(info,800899) || Named(info,800901))
