@@ -3966,6 +3966,29 @@
         "source": "Soulrend 572342 Effect[0] school damage and Effect[2] weapon damage on TARGET_UNIT_TARGET_ENEMY (no radius, no chain) at the stream's own dummy by id; 500363 and 680338 land on the caster (TARGET_UNIT_CASTER); Spell.dbc."
       },
       "observe_source": "$h = 40 (705403 ProcChance 40; spell_proc 705403 Chance 40, SpellTypeMask 1, SpellPhaseMask 2; AscensionReaperTalentProcs.h:38 Soulrend/Requiem ranks). Each proc triggers both 42 effects: 500363 and 680338 (the delayed 500363); events: 680338 casts, cast by nothing else. refund_forced shows one soul per proc. 20 parts x 8 streams x 163 cycles = 26080 trials (>= 25978 flip-proof trials for 40%, 20 parts). Unlearned arm: 0 casts of 680338."
+    },
+    {
+      "spell": 705406,
+      "name": "Harnessed Life (Tormented Soul proc chance 100 -> 75)",
+      "kind": "metric_delta",
+      "variant": "consume_chance",
+      "label_suffix": "consume_chance",
+      "quote": "Your Tormented Souls now has a $s1% chance to not consume a stack from damage taken.",
+      "trigger_spell": 60235,
+      "gate_spell": 705406,
+      "target": "caster",
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 500481,
+        "op": 18,
+        "base": 100
+      },
+      "before_expected": 100,
+      "expected": 75,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705406 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints -26 + 1 = -25 ($s1 25) on class mask word 2 0x800, which the Tormented Souls buff 500481 carries (SpellFamilyFlags[2] 2048). The buff consumes a stack in its proc (aura_ascension_reaper_tormented_souls::Consume, AscensionReaperTormentedSouls.cpp:86-94; spell_proc 500481 Chance 100, ProcFlags 139944 taken damage), whose chance the proc system passes through SPELLMOD_CHANCE_OF_SUCCESS: the caster's modifier on a base of 100 for 500481 reads 100 without the talent and 75 with it (a 25% chance that a hit taken neither consumes nor heals). Readback only (data): the per-hit rate needs a hit-taken consumer that aura_keep_rate does not have (tool gap)."
     }
   ],
   "player_observations": [],
