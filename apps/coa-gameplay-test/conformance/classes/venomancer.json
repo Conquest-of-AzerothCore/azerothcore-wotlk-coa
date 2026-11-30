@@ -53,6 +53,14 @@
   "off_hand_weapons": [],
   "known_auras": [],
   "probe_auras": [],
+  "token_reads": [
+    "misc_value",
+    "first_effect",
+    "chain_targets",
+    "proc_charges",
+    "numberless_conditionals",
+    "bonus_healing"
+  ],
   "extra_spells": [
     {
       "spell": 503907,
@@ -8707,6 +8715,58 @@
       "wait_ms": 4500,
       "expire_ms": 19000,
       "observe_source": "Venoxis Rage 707224 Effect[0] aura 42 (AscensionVenomancerEvents.cpp Check case 707224 passes a damage event of the owner from Mycosis 804986, Proc casts Venoxis Rage 805431 on every owned Fungarian 45896). 805431 Effect[1] is aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE; the Spell.dbc value is 49 + 1 = 50, but the tooltip of the learned spell 707224 states $805431s1 = 30 (805431 Effect[0] 29 + 1), the server sets 805431 Effect[1] to 30 (Contracts.cpp:236-241) and mentor ruling Q2 (guide G-1) takes the learned spell's tooltip: 30 percent. Fungarian 45896 is summoned by Fungal Assailant 504344 (cast at the dummy, 18000 ms) and has the default melee attack time of 2000 ms; its attack time reads 2000 before the learn (control) and 2000 / 1.30 = 1538.46 after a real Mycosis. expire_ms 19000 lets the first Fungarian despawn before the second phase. Reference search 2026-11-30 (coa-history spell, 186 logs): 707224: 0 events (passive); 805431: 8 applications in 3 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 520848,
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "name": "Prayer Beads (resurrects with 820 health and 1030 mana out of combat, refused in combat)",
+      "quote": "bring a dead ally back to life with $s1 health",
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "bring a dead ally back to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "observe_source": "Prayer Beads 520848 (level 60 rank of 520681): Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, EffectBasePoints[0] 819 + DieSides 1 = 820 health ($s1), EffectMiscValue[0] 1030 mana ($q1, read by the ADR 1396 misc_value token read and by Spell::EffectResurrectNew as the mana); Attributes 0x10040010 holds SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (0x10000000), so the cast is refused in combat with SPELL_FAILED_AFFECTING_COMBAT (1). Modelled on Witch Doctor Reclaim Soul 803624 and Primalist Return to Life 803610 (same 820/1030 data). coa-history 2026-11-30: 520848 SPELL_CAST_START 16, SPELL_RESURRECT 11 in 6 logs; ~/CoaServer/reference: skill_line_ability.csv row only, coa_obtainable: no acquisition row; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 807675,
+      "kind": "cast_combat",
+      "name": "Spawn (in combat)",
+      "quote": "Can be used in combat.",
+      "observe_source": "Spawn 807675 (level 60 rank of 805568) Attributes 0: no SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL, so the combat check of Spell::CheckCast never refuses it. Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW. The caster attacks the dummy (combat reads 1) and casts 807675 at the dead ally while fighting: cast_failure reads 0. Modelled on Necromancer Call of The Scourge 803605. coa-history 2026-11-30: 807675 SPELL_CAST_START 41, SPELL_RESURRECT 32 in 16 logs; ~/CoaServer/reference: skill_line_ability.csv row only, coa_obtainable: no acquisition row; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 807675,
+      "kind": "cast_combat",
+      "variant": "revive",
+      "label_suffix": "revive",
+      "name": "Spawn (revive with 820 health and 1030 mana)",
+      "quote": "Bring a dead ally back to life with $s1 health",
+      "cast_spell": 807675,
+      "resurrect": true,
+      "resurrect_amounts": true,
+      "observe_source": "807675 Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, EffectBasePoints[0] 819 + 1 = 820 health ($s1), EffectMiscValue[0] 1030 mana ($q1, ADR 1396 misc_value read). The dead ally first answers with no offer and stays dead; after the in-combat cast it accepts and reads alive, then its health and mana are read with regeneration off: 820 and 1030 (ADR 0537). coa-history 2026-11-30: see the in-combat entry; ~/CoaServer/reference: skill_line_ability.csv row only, coa_obtainable: no acquisition row; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 503172,
+      "kind": "fixed_count",
+      "name": "Claw Strike (chain targets)",
+      "quote": "Smash an enemy and up to $x enemies with your claw",
+      "expected": 2,
+      "radius": 10.0,
+      "cast_spell": 503172,
+      "radius_reason": "Claw Strike 503172 (level 60 rank) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE on TARGET_UNIT_TARGET_ENEMY with EffectChainTarget[0] 3 ($x, effect 1 by the ADR 1396 first_effect and chain_targets reads): Spell::SearchChainTargets counts the primary among the chain targets, so a cast strikes the target and 2 more; DmgClass 2 (melee) jumps 10 yd (Spell.cpp:2219-2221). CasterAuraSpell 803183 Beetle Form is set before each cast. Three candidates stand within 10 yd of the primary (headroom 1) and one beyond: exactly 2 of the 3 are hit, so a server that chains to 3 more ($x read as additional enemies) or to none is seen. Live evidence (raw combat logs of coa-history, 2026-11-30): distinct targets per Claw Strike timestamp and caster: 1 target 2320, 2 targets 915, 3 targets 826, never 4. ~/CoaServer/reference: skill_line_ability.csv row only."
     }
   ],
   "player_observations": [],
