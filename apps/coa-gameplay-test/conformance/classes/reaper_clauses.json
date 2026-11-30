@@ -4022,9 +4022,9 @@
       "803989 behaviour_metric_delta sap_lasts"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-27"
+    "source_prove": "postpair/20261130-203333+20261130-203512"
   },
   {
     "spell": 803989,
