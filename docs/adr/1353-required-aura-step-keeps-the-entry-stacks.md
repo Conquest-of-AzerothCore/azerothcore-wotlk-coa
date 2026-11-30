@@ -48,3 +48,6 @@ Advantage whatever the entry set, and the server behaved as the tooltip says (fi
   arm, against (1 + 2 x 0.3) / (1 + 0.3) = 1.2308 for +30% per stack, so +29.7% and +29.0% per stack. The entry's
   stated x1.6 compares two stacks with none, which the required-aura step cannot give (the control casts with one
   stack): the entry's expectation is for its author to restate (two stacks against one: x1.2308).
+- After the merge of origin/main fd0fe7e57a, Felsworn Inner Demon 804216 `consumes_felfury` (#14102) casts with the 3
+  Felfury stacks its `phase_auras` set. Replayed twice on build 20261130-055955 (runs 20261130-060233 and
+  20261130-060338), label ok 3 -> 0; digest 14 rewritten with owner approval 2026-11-30 (M-r50).
