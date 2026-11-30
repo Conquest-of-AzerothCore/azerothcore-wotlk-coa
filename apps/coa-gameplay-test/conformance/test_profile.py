@@ -325,9 +325,10 @@ class EntryWeaponSetTest(unittest.TestCase):
         chosen = self.generated({**entry, 'weapon_set': INQUISITION})
         self.assertEqual(equips(plain['steps']), [(ZWEIHANDER, 15)])
         self.assertEqual(equips(chosen['steps']), [(SCIMITAR, 15), (SCIMITAR, 16)])
-        self.assertNotIn('weapon_set field', plain['contract'])
-        self.assertTrue(chosen['contract'].endswith(f'The entry starts from the {INQUISITION} weapon set (its '
-                                                    f'weapon_set field), not its spell\'s set.'))
+        self.assertEqual(entry['kind'], 'metric_delta')
+        self.assertNotIn('weapon_set override', plain['contract'])
+        self.assertNotIn('weapon_set field', chosen['contract'])
+        self.assertIn(f' Per-entry weapon_set override equips {INQUISITION}.', chosen['contract'])
 
     def test_the_expiry_scenario_of_a_weapon_set_entry_says_so_too(self):
         entry = self.witch_hunter['behaviours'][self.BLACK_KNIGHT_AURA]
