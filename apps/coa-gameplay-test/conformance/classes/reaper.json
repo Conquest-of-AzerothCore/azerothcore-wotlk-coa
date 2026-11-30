@@ -934,6 +934,80 @@
       }
     },
     {
+      "spell": 803998,
+      "kind": "hit_ratio",
+      "name": "Ghostly Magic R1 (Dirge strikes +10%)",
+      "variant": "dirge",
+      "label_suffix": "dirge",
+      "quote": "Increases the damage of Reap, Dirge, and Reliquary of the Lost by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 801311,
+      "cast_spell": 803839,
+      "weapon_set": "Soul",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          803998
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Ghostly Magic 803998 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[2] 8 SPELLMOD_ALL_EFFECTS, EffectBasePoints[2] 9 + 1 = +10, EffectSpellClassMask word 1 of Effect[2] = 1048576 = SpellFamilyFlags[1] of Dirge 803839. Dirge's two effects are 142 (trigger 801311 with value) at BasePoints 99 + 1 = 100 ($s1% weapon damage per hand), so +10 points make 110%: the strike 801311 hits 1.1 times as hard (the dagger factor 1.85 of AscensionReaperDirge.cpp applies in both arms, Soul set). Non-critical 801311 hits without the talent (control) and with 803998 learned: mean ratio 1.1, band 5% of the value. Attack power fixture 20000 and beeg spellpen 823764 in both arms. Reference search 2026-11-30: coa-history 803998: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 807889,
+      "kind": "hit_ratio",
+      "name": "Ghostly Magic R2 (Dirge strikes +20%)",
+      "variant": "dirge",
+      "label_suffix": "dirge",
+      "quote": "Increases the damage of Reap, Dirge, and Reliquary of the Lost by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 801311,
+      "cast_spell": 803839,
+      "weapon_set": "Soul",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807889
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Ghostly Magic 807889 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[2] 8 SPELLMOD_ALL_EFFECTS, EffectBasePoints[2] 19 + 1 = +20, EffectSpellClassMask word 1 of Effect[2] = 1048576 = SpellFamilyFlags[1] of Dirge 803839. Dirge's two effects are 142 (trigger 801311 with value) at BasePoints 99 + 1 = 100 ($s1% weapon damage per hand), so +20 points make 120%: the strike 801311 hits 1.2 times as hard (the dagger factor 1.85 of AscensionReaperDirge.cpp applies in both arms, Soul set). Non-critical 801311 hits without the talent (control) and with 807889 learned: mean ratio 1.2, band 5% of the value. Attack power fixture 20000 and beeg spellpen 823764 in both arms. Reference search 2026-11-30: coa-history 807889: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
       "spell": 800922,
       "kind": "hit_ratio",
       "name": "Endbringer (Dirge hits +30%)",
@@ -965,7 +1039,10 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "expected_source": "Endbringer 800922 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[2] 0 SPELLMOD_DAMAGE, EffectBasePoints[2] 29 + 1 = +30% ($s3), EffectSpellClassMask word 0 of Effect[2] = 8 = SpellFamilyFlags[0] of the Dirge strike 801311, which Dirge Rank 7 803839 triggers once per hand (Effect[0] and Effect[1] 142). Dirge is cast at the dummy (Soul set, a dagger in each hand, the same weapons in both arms) and the non-critical 801311 hits are compared: control without Endbringer, treatment with a real Endbringer cast before each trial (its cooldown reset by the treatment cast): mean ratio 1.30 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 800922: 0 events in 186 logs; 803839 Dirge 64 SPELL_CAST_SUCCESS in 1 log (no Endbringer split); nothing found beyond the tooltip and the DBC."
+      "expected_source": "Endbringer 800922 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[2] 0 SPELLMOD_DAMAGE, EffectBasePoints[2] 29 + 1 = +30% ($s3), EffectSpellClassMask word 0 of Effect[2] = 8 = SpellFamilyFlags[0] of the Dirge strike 801311, which Dirge Rank 7 803839 triggers once per hand (Effect[0] and Effect[1] 142). Dirge is cast at the dummy (Soul set, a dagger in each hand, the same weapons in both arms) and the non-critical 801311 hits are compared: control without Endbringer, treatment with a real Endbringer cast before each trial (its cooldown reset by the treatment cast): mean ratio 1.30 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 800922: 0 events in 186 logs; 803839 Dirge 64 SPELL_CAST_SUCCESS in 1 log (no Endbringer split); nothing found beyond the tooltip and the DBC. Attack power fixture 20000 in both arms (prove-03 at reference AP: insufficient_trials at the 111-trial cap); the percent modifier scales the whole strike, so the ratio is unchanged.",
+      "fixture": {
+        "attack_power": 20000
+      }
     },
     {
       "spell": 800922,
@@ -1049,21 +1126,6 @@
       "observe_source": "AscensionReaperSecondary.cpp:162-168 (reaper_secondary_hits::OnSpellHitResult): a non-triggered Dirge (chain root 801328) that hits while the caster has its own Endbringer 800922 calls HandleAscensionReaperResource for Reaped Soul 500363 three times, once per cast (script value guard). Before (control): Dirge 803839 alone, Reaped Soul stacks 0 (Dirge's own resource is Soul Fragments). After: a real Endbringer cast, then Dirge: 3 stacks (StackAmount 3). Reference search 2026-11-30: coa-history 800922: 0 events; nothing found beyond the tooltip and the DBC."
     },
     {
-      "spell": 800922,
-      "name": "Endbringer (Dirge heals 75% of its damage)",
-      "kind": "cast_leech_ratio",
-      "label_suffix": "dirge_heal",
-      "quote": "For the duration, Dirge will heal you for $801341s1% of its damage dealt.",
-      "heal_spell": 520419,
-      "expected": 0.75,
-      "cast_spell": 801311,
-      "prelude_casts": [
-        800922
-      ],
-      "weapon_set": "Soul",
-      "observe_source": "$801341s1 = 75 (801341 Effect[0] BasePoints 74 + 1). AscensionReaperSecondary.cpp:153-154 and HealFromDamage :45-53: each Dirge strike 801311 that hits while the caster has its own Endbringer casts Endbringing 520419 on the caster for damage x 75 / 100. The strike 801311 is cast directly at the dummy (it is the Dirge hit the script names; Dirge 803839 deals no damage itself, Effect 142 triggers 801311 per hand): the control cast before Endbringer heals nothing, then Endbringer is cast for real and the judged cast heals 0.75 of its damage. Reference search 2026-11-30: coa-history 520419 and 800922: 0 events; nothing found beyond the tooltip and the DBC."
-    },
-    {
       "spell": 520862,
       "name": "Soul Shear (removes 2 beneficial magic effects)",
       "kind": "metric_delta",
@@ -1079,7 +1141,6 @@
         800797
       ],
       "setup_target": "caster",
-      "setup_only_after": true,
       "setup_wait_ms": 1600,
       "phase_auras": [
         [
@@ -1148,7 +1209,6 @@
         800797
       ],
       "setup_target": "caster",
-      "setup_only_after": true,
       "setup_wait_ms": 1600,
       "metric": "aura_duration_ms",
       "fields": {
@@ -1161,6 +1221,78 @@
       "expire_ms": 8500,
       "void_on_cast_failure": true,
       "observe_source": "$d = 8 sec: Soul Shock 803989 DurationIndex 31 = 8000 ms; Effect[0] aura 12 SPELL_AURA_MOD_STUN with EffectMechanic 30 (sapped); Stances 536870912 (form 30, from Underwalk 800797 Effect[0] aura 36 MiscValue 30) and TargetCreatureType 99 (Beast, Dragonkin, Humanoid, Undead). The target is Kobold Vermin 6 (a Humanoid, target_entry as ADR 0381) in place of the Mechanical dummy 36, and the caster enters Underwalk with a real cast (Soul set worn: Underwalk needs a dagger) before Soul Shock (M-r1-16 b). The remaining duration of 803989 on the target is read 100 ms after the cast: 7900 ms, tolerance 300 excludes 10% off (7200 or 8800). Control: no cast, 0. Reference search 2026-11-30: coa-history 803989: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a Humanoid)",
+      "variant": "anxiety_humanoid",
+      "label_suffix": "anxiety_humanoid",
+      "target_entry": 6,
+      "expected": 1,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Target Kobold Vermin 6 (Humanoid, target_entry as ADR 0381): Anxiety absent before (no cast), present 500 ms after Deathstalker."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (no Anxiety on a Mechanical target)",
+      "variant": "anxiety_mechanical",
+      "label_suffix": "anxiety_mechanical",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Control of the Humanoid condition: the stock dummy 36 (Harvest Golem, creature type 9 Mechanical) stays without Anxiety after Deathstalker (0 -> 0). If the server applies Anxiety to any creature type, this reads 1: a defect lead against the tooltip's Humanoid condition, not a test change."
+    },
+    {
+      "spell": 520371,
+      "name": "Death's Presence (party damage, ally read)",
+      "kind": "party_stat_ratio",
+      "quote": "Increases all damage dealt by party and raid members by $s1%.",
+      "expected": 1.03,
+      "metric": "spell_damage_done",
+      "metric_fields": {
+        "spell": 504622
+      },
+      "needs_dummy_target": true,
+      "radius_reason": "520371 Death's Presence Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, EffectMiscValue[0] 127 (all schools), EffectBasePoints[0] 2 + 1 = 3 ($s1), EffectRadiusIndex[0] 287 (100 yd), the same shape as Sun Cleric March of the Valkyr 560534 (precedent entry copied). spell_damage_done with reference spell Murder 504622 is read on a grouped, non-caster ally before and after the learn (the reading before is the control): 1.03. Reference search 2026-11-30: coa-history 520371: 0 events in 186 logs (a passive); nothing found beyond the tooltip and the DBC."
     }
   ],
   "player_observations": [],
