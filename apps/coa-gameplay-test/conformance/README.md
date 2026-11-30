@@ -41,6 +41,50 @@ passes); the gameplay line of the run gives the passed/failed counts. Keep the o
 (`.agents/plans/class-conformance/<class>/`). Past run sizes, timings and fix-round history:
 [Generate and compare § A full class run](docs/generate-and-compare.md#a-full-class-run).
 
+## Rerun of the finished classes
+
+One command reruns every finished class of `snapshots.py` (`FINISHED_CLASSES`, every generation of `GENERATIONS`)
+in one `verify_all.py` invocation and judges each generation against its count of record (ADR 1392):
+
+```sh
+python3 -B conformance.py rerun [--class N]... [--records FILE] [--out DIR] [--gameplay-jobs N] \
+  [--gameplay-db-workers N] [--settings FILE]
+```
+
+`--class` narrows the selection (an unfinished class is refused). `--out` must be new or empty; it defaults to
+`<worktree>/.cache/conformance/rerun/<UTC YYYYmmdd-HHMMSS>`. `--gameplay-jobs` defaults to 2; `--gameplay-db-workers`
+and `--settings` are passed to `verify_all.py`.
+
+The records map is a JSON object from `<class_name>/<generation>` to the compare output directory of its count of
+record, relative paths resolved against the map's folder:
+
+```json
+{"templar/all": "records/templar-all", "templar/stack": "records/templar-stack"}
+```
+
+Every key must name a finished generation and every directory must hold `verdicts.json`; otherwise the command
+refuses before generating anything.
+
+The command generates every selected generation, refuses two generations sharing a scenario key, runs
+`verify_all.py --stages build,gameplay` once on all their scenarios, then runs `compare` per generation with the
+run's worldserver sha256 and diffs it against the record (no intended spells). Output tree under `--out`:
+
+| Path | Content |
+|---|---|
+| `generated/<class_name>-<generation>/` | the manifest and scenarios |
+| `scenarios.txt` | the `@` list file given to `verify_all.py` |
+| `verify-all/` | the `verify_all.py` output (`report.json`, `gameplay/`) |
+| `compare/<class_name>-<generation>/` | the compare output and, with a record, `impact.md` |
+| `logs/` | `generate-<name>.log`, `verify.log`, `compare-<name>.log` |
+| `rerun.json` | wall time per phase, cases, minutes per 1,000 cases, gameplay settings, machine load, entries |
+
+Each generation ends in one state, the first that applies: `error` (compare failed, scenario drift, or a record the
+diff refuses), `incomplete` (failed or missing cases), `no_record` (no entry in the map), `review` (unintended listed
+changes against the record), `clean`. The run ends `failed` (exit 2) on a generate or verify stop, an `error`
+generation or an interrupt; `review` (exit 1) when a generation is not `clean`; else `clean` (exit 0). A
+`verify_all.py` run without a gameplay result stops before `compare`. `rerun.json` is written even on a stop or an
+interrupt; a refusal before generation (bad selection, records or `--out`) exits 2 without it.
+
 ## Method rule
 
 No server change whose only evidence is our own check: a server fix cites the tooltip text, the Ascension logs or an

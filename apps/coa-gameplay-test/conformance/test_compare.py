@@ -247,6 +247,21 @@ class CompareTest(unittest.TestCase):
         self.assertEqual((verdict.measured, verdict.expected), (568.0, 568.9))
         self.assertAlmostEqual(verdict.low, 568.9 - 0.005 * 568.9)
 
+    def test_results_holding_other_classes_cases_give_the_same_verdicts(self):
+        label = '1001 effect_value e0 #0'
+        reader = constant_reader(Displayed('$s1', 50.0, 0, 'flat'))
+        self.workspace.scenario(VALUE_KEY, 'value', [expectation(label, 'effect_value', '$s1', 'read flat', 0)],
+                                ['$s1'], [assert_step(label, '50')])
+        manifest, results = self.workspace.manifest()
+        alone = compare(manifest, results, tooltips=reader, hit_model=reference_hit)
+        stranger = results / 'gameplay' / 'exploratory' / 'conformance-necromancer-value-1001'
+        stranger.mkdir(parents=True)
+        (stranger / 'result.json').write_text(json.dumps({'status': 'failed', 'steps': []}), encoding='utf-8')
+        (stranger / 'summary.json').write_text(json.dumps({'scenario_sha256': '1' * 64, 'binary_sha256': 'f' * 64}),
+                                               encoding='utf-8')
+        self.assertIn(label, [verdict.label for verdict in alone])
+        self.assertEqual(compare(manifest, results, tooltips=reader, hit_model=reference_hit), alone)
+
     def test_deterministic_effect_outside_the_tolerance_is_an_alert(self):
         self.assertEqual(self.effect_verdict('600').status, 'alert')
 

@@ -1,0 +1,397 @@
+import contextlib
+import functools
+import hashlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+import conformance
+from compare import Verdict, write_verdicts
+from diff import IMPACT_FILE
+import rerun as rerun_module
+from rerun import (CLEAN, ERROR, INCOMPLETE, INTERRUPTED, NO_RECORD, PHASES, RERUN_EXITS, RERUN_FILE, REVIEW,
+                   SCENARIO_LIST, RerunOptions, load_records, rerun, rerun_entries)
+from snapshots import FINISHED_CLASSES
+
+REPOSITORY = Path(__file__).resolve().parents[3]
+BUILD = 'b' * 64
+LEVEL = 60
+LABEL = '1001 effect_value e0 #0'
+REPORT_SECONDS = 700.0
+BUILD_SECONDS = 50.0
+GAMEPLAY_SECONDS = 600.0
+MACHINE = {'start': {'load_average': [1.5, 2.0, 2.5], 'worldservers': 0, 'cpus': 32},
+           'end': {'load_average': [3.0, 2.5, 2.0], 'worldservers': 1, 'cpus': 32}}
+GAMEPLAY = {'jobs': 2, 'lanes': 2, 'clock': 'simulated', 'binary_sha256': BUILD,
+            'counts': {'passed': 6, 'failed': 0, 'not_run': 0}}
+SELECTED = ('templar-all', 'templar-stack', 'necromancer-all')
+ALL_NAMES = [entry.name for entry in rerun_entries()]
+RECORD_KEYS = {entry.name: entry.record_key for entry in rerun_entries()}
+
+
+def argument(command, flag):
+    return command[command.index(flag) + 1]
+
+
+def scenario_key(name, number=0, shared=False):
+    class_name = name.rsplit('-', 1)[0]
+    position = 0 if shared else ALL_NAMES.index(name)
+    return f'conformance-{class_name}-value-{1000 + 10 * position + number}'
+
+
+def verdict(key, status='ok'):
+    return Verdict(LABEL, status, 50.0, 50.0, 49.5, 50.5, 'read flat', scenario=key, spell_id=1001, rank_id=1001,
+                   check='effect_value')
+
+
+class FakeRunner:
+    def __init__(self, root: Path, gameplay_stage: dict | None = None, failing: str | None = None,
+                 verify_line: bool = True):
+        self.root, self.failing, self.verify_line = root, failing, verify_line
+        self.gameplay_stage = gameplay_stage or {'status': 'unavailable', 'seconds': GAMEPLAY_SECONDS,
+                                                 'summary': {'returncode': 3, 'failed_cases': []}}
+        self.verify, self.verify_exit = 'INCOMPLETE', 3
+        self.statuses = {}
+        self.missing = set()
+        self.shared_keys = False
+        self.interrupt = None
+        self.commands = []
+
+    def kind(self, command):
+        if '--stages' in command:
+            return 'verify'
+        return f'{Path(command[2]).name} {command[3]}'
+
+    def __call__(self, command, cwd, log):
+        command = [str(part) for part in command]
+        self.commands.append(command)
+        log.parent.mkdir(parents=True, exist_ok=True)
+        kind = self.kind(command)
+        if kind == self.interrupt:
+            raise KeyboardInterrupt
+        if kind == self.failing:
+            return 1
+        if kind == 'conformance.py generate':
+            self.generate(int(argument(command, '--class')), Path(argument(command, '--out')))
+        elif kind == 'verify':
+            return self.verify_run(command, log)
+        elif kind == 'conformance.py compare':
+            self.compare(command)
+        return 0
+
+    def generate(self, class_id: int, out: Path):
+        scenarios = []
+        (out / 'scenarios').mkdir(parents=True)
+        for number in (0, 1):
+            key = scenario_key(out.name, number, self.shared_keys)
+            path = out / 'scenarios' / f'{key}.json'
+            path.write_text(json.dumps({'name': key, 'generation': out.name}) + '\n', encoding='utf-8')
+            scenarios.append({'key': key, 'file': f'scenarios/{key}.json',
+                              'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
+        manifest = {'schema': 1, 'class_id': class_id, 'class_name': FINISHED_CLASSES[class_id], 'level': LEVEL,
+                    'scenarios': scenarios}
+        (out / 'manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
+
+    def verify_run(self, command, log):
+        output = Path(argument(command, '--output'))
+        listed = Path(command[-1][1:]).read_text(encoding='utf-8').splitlines()
+        for file in map(Path, listed[1:]):
+            if file.stem in self.missing:
+                continue
+            directory = output / 'gameplay' / 'exploratory' / file.stem
+            directory.mkdir(parents=True)
+            (directory / 'result.json').write_text(json.dumps({'status': 'passed', 'steps': []}), encoding='utf-8')
+            (directory / 'summary.json').write_text(
+                json.dumps({'scenario_sha256': hashlib.sha256(file.read_bytes()).hexdigest(),
+                            'binary_sha256': BUILD}), encoding='utf-8')
+        (output / 'gameplay').mkdir(parents=True, exist_ok=True)
+        (output / 'gameplay' / 'gameplay.json').write_text(json.dumps(GAMEPLAY), encoding='utf-8')
+        report = output / 'report.json'
+        report.write_text(json.dumps({'seconds': REPORT_SECONDS, 'machine': MACHINE,
+                                      'stages': {'build': {'status': 'passed', 'seconds': BUILD_SECONDS},
+                                                 'gameplay': self.gameplay_stage}}), encoding='utf-8')
+        if self.verify_line:
+            log.write_text(f'VERIFY ALL: {self.verify} {report}\n', encoding='utf-8')
+        return self.verify_exit
+
+    def compare(self, command):
+        manifest_path = Path(argument(command, '--manifest'))
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        out = Path(argument(command, '--out'))
+        out.mkdir(parents=True)
+        name = manifest_path.parent.name
+        verdicts = [verdict(manifest['scenarios'][0]['key'], self.statuses.get(name, 'ok'))]
+        write_verdicts(manifest, manifest_path, Path(argument(command, '--results')), verdicts, out)
+
+    def of_kind(self, kind):
+        return [command for command in self.commands if self.kind(command) == kind]
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 0.0
+
+    def __call__(self):
+        self.now += 10.0
+        return self.now
+
+
+class RerunCase(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.root = Path(self.directory.name)
+        self.out = self.root / 'out'
+        self.runner = FakeRunner(self.root)
+
+    def tearDown(self):
+        self.directory.cleanup()
+
+    def options(self, class_ids=(19, 23), **fields):
+        values = {'out': self.out, 'worktree': REPOSITORY, 'class_ids': tuple(class_ids)}
+        values.update(fields)
+        return RerunOptions(**values)
+
+    def run_rerun(self, class_ids=(19, 23), **fields):
+        return rerun(self.options(class_ids, **fields), runner=self.runner)
+
+    def record(self, name, status='ok', class_id=None):
+        class_id = class_id or next(entry.class_id for entry in rerun_entries() if entry.name == name)
+        directory = self.root / 'records' / name
+        directory.mkdir(parents=True, exist_ok=True)
+        manifest = {'class_id': class_id, 'class_name': FINISHED_CLASSES[class_id], 'level': LEVEL}
+        write_verdicts(manifest, self.root / 'record-manifest.json', self.root, [verdict(scenario_key(name), status)],
+                       directory)
+        return directory
+
+    def records(self, names=SELECTED):
+        return {RECORD_KEYS[name]: self.record(name) for name in names}
+
+    def records_file(self, names=SELECTED):
+        path = self.root / 'records.json'
+        mapping = {key: str(directory.relative_to(self.root)) for key, directory in self.records(names).items()}
+        path.write_text(json.dumps(mapping), encoding='utf-8')
+        return path
+
+    def command(self, *argv):
+        stream = io.StringIO()
+        with mock.patch.object(rerun_module, 'rerun', functools.partial(rerun, runner=self.runner)), \
+                contextlib.redirect_stdout(stream):
+            code = conformance.main(['rerun', *argv, '--out', str(self.out)])
+        return code, stream.getvalue()
+
+    def written(self, out=None):
+        return json.loads(((out or self.out) / RERUN_FILE).read_text(encoding='utf-8'))
+
+    def entries(self, document):
+        return {f"{entry['class_name']}-{entry['generation']}": entry for entry in document['entries']}
+
+
+class SelectionTest(RerunCase):
+    def test_one_verify_run_takes_every_generated_scenario_of_every_selected_class(self):
+        self.assertEqual([entry.name for entry in rerun_entries((19, 23))], list(SELECTED))
+        self.run_rerun()
+        verify = self.runner.of_kind('verify')
+        self.assertEqual(len(verify), 1)
+        command = verify[0]
+        self.assertEqual(argument(command, '--stages'), 'build,gameplay')
+        self.assertEqual(argument(command, '--gameplay-jobs'), '2')
+        self.assertEqual(command[-1], f'@{self.out / SCENARIO_LIST}')
+        expected = [str(self.out / 'generated' / name / 'scenarios' / f'{scenario_key(name, number)}.json')
+                    for name in SELECTED for number in (0, 1)]
+        self.assertEqual((self.out / SCENARIO_LIST).read_text(encoding='utf-8').splitlines(),
+                         ['--scenario', *expected])
+        self.assertTrue(all(Path(path).is_absolute() for path in expected))
+        compares = self.runner.of_kind('conformance.py compare')
+        self.assertEqual(len(compares), 3)
+        self.assertEqual([argument(command, '--build') for command in compares], [BUILD] * 3)
+
+    def test_unfinished_classes_are_refused_and_repeats_dropped(self):
+        with self.assertRaises(ValueError) as caught:
+            rerun_entries((29,))
+        self.assertIn(', '.join(map(str, sorted(FINISHED_CLASSES))), str(caught.exception))
+        self.assertEqual([entry.name for entry in rerun_entries((23, 23))], ['necromancer-all'])
+
+    def test_the_output_directory_must_be_new_or_empty(self):
+        self.out.mkdir()
+        (self.out / 'left.txt').write_text('x', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'not a new or empty directory'):
+            self.run_rerun()
+        self.assertEqual(self.runner.commands, [])
+        empty = self.root / 'empty'
+        empty.mkdir()
+        self.assertEqual(self.run_rerun(out=empty)['status'], REVIEW)
+        with self.assertRaisesRegex(ValueError, 'not a new or empty directory'):
+            self.run_rerun(out=self.out / 'left.txt')
+
+    def test_command_line_reaches_rerun(self):
+        records = self.root / 'records.json'
+        records.write_text('{}', encoding='utf-8')
+        document = {'status': CLEAN, 'reason': None, 'entries': [], 'seconds': 0.0, 'cases': 0,
+                    'minutes_per_1000_cases': None}
+        with mock.patch.object(rerun_module, 'rerun', return_value=document) as patched, \
+                contextlib.redirect_stdout(io.StringIO()):
+            code = conformance.main(['rerun', '--class', '23', '--records', str(records), '--gameplay-jobs', '4',
+                                     '--out', str(self.out)])
+        self.assertEqual(code, 0)
+        self.assertEqual(RERUN_EXITS, {'clean': 0, 'review': 1, 'failed': 2})
+        options = patched.call_args.args[0]
+        self.assertIsInstance(options, RerunOptions)
+        self.assertEqual((options.class_ids, options.gameplay_jobs, options.out), ((23,), 4, self.out))
+        self.assertEqual((options.worktree, dict(options.records)), (REPOSITORY, {}))
+
+
+class JudgementTest(RerunCase):
+    def test_unchanged_verdicts_against_the_record_are_clean(self):
+        code, printed = self.command('--class', '19', '--class', '23', '--records', str(self.records_file()))
+        self.assertEqual(code, 0)
+        document = self.written()
+        self.assertEqual(document['status'], CLEAN)
+        self.assertEqual({name: entry['state'] for name, entry in self.entries(document).items()},
+                         dict.fromkeys(SELECTED, CLEAN))
+        for name in SELECTED:
+            self.assertTrue((self.out / 'compare' / name / IMPACT_FILE).is_file())
+        self.assertIn('templar-all: clean (2 scenarios, 0 unintended, 0 missing)', printed)
+        self.assertIn(f'RERUN: CLEAN {self.out / RERUN_FILE}', printed)
+
+    def test_an_unintended_status_change_needs_review(self):
+        self.runner.statuses['necromancer-all'] = 'alert'
+        code, printed = self.command('--class', '19', '--class', '23', '--records', str(self.records_file()))
+        self.assertEqual(code, 1)
+        document = self.written()
+        self.assertEqual(document['status'], REVIEW)
+        entries = self.entries(document)
+        self.assertEqual(entries['necromancer-all']['state'], REVIEW)
+        self.assertEqual(entries['necromancer-all']['diff']['unintended'], 1)
+        self.assertEqual(entries['necromancer-all']['verdicts'], {'alert': 1})
+        self.assertEqual(entries['templar-all']['state'], CLEAN)
+        self.assertIn('necromancer-all: review (2 scenarios, 1 unintended, 0 missing)', printed)
+
+    def test_a_generation_without_a_record_ends_no_record(self):
+        document = self.run_rerun(records=self.records(('templar-all', 'templar-stack')))
+        entries = self.entries(document)
+        self.assertEqual(entries['necromancer-all']['state'], NO_RECORD)
+        self.assertIsNone(entries['necromancer-all']['record'])
+        self.assertIsNone(entries['necromancer-all']['diff'])
+        self.assertFalse((self.out / 'compare' / 'necromancer-all' / IMPACT_FILE).exists())
+        self.assertEqual(entries['templar-all']['state'], CLEAN)
+        self.assertEqual(document['status'], REVIEW)
+
+    def test_failed_or_missing_cases_make_the_generation_incomplete(self):
+        self.runner.gameplay_stage = {'status': 'failed', 'seconds': GAMEPLAY_SECONDS,
+                                      'summary': {'returncode': 1, 'failed_cases': [scenario_key('necromancer-all')]}}
+        self.runner.verify, self.runner.verify_exit = 'FAILED', 1
+        document = self.run_rerun(records=self.records())
+        self.assertEqual(len(self.runner.of_kind('conformance.py compare')), 3)
+        entries = self.entries(document)
+        self.assertEqual((entries['necromancer-all']['state'], entries['necromancer-all']['failed_cases']),
+                         (INCOMPLETE, 1))
+        self.assertEqual(entries['templar-all']['state'], CLEAN)
+        self.assertEqual(document['verify']['exit'], 1)
+        self.assertEqual(document['status'], REVIEW)
+        self.runner = FakeRunner(self.root)
+        self.runner.missing.add(scenario_key('templar-all', 1))
+        document = self.run_rerun(out=self.root / 'second', records=self.records())
+        entries = self.entries(document)
+        self.assertEqual((entries['templar-all']['state'], entries['templar-all']['missing']), (INCOMPLETE, 1))
+        self.assertEqual(entries['templar-stack']['state'], CLEAN)
+
+    def test_a_broken_record_is_an_error_for_that_generation_only(self):
+        records = self.records()
+        records['templar/all'] = self.record('templar-all', class_id=23)
+        document = self.run_rerun(records=records)
+        entries = self.entries(document)
+        self.assertEqual(entries['templar-all']['state'], ERROR)
+        self.assertEqual(entries['templar-all']['reason'], 'class 23 before, class 19 after')
+        self.assertEqual((entries['templar-stack']['state'], entries['necromancer-all']['state']), (CLEAN, CLEAN))
+        self.assertEqual(document['status'], 'failed')
+        self.assertEqual(self.written()['status'], 'failed')
+
+    def test_records_name_only_finished_generations_with_verdicts(self):
+        with self.assertRaisesRegex(ValueError, 'venomancer/all'):
+            self.run_rerun(records={'venomancer/all': self.record('templar-all')})
+        bare = self.root / 'bare'
+        bare.mkdir()
+        with self.assertRaisesRegex(ValueError, 'verdicts.json'):
+            self.run_rerun(records={'templar/all': bare})
+        self.assertEqual(self.runner.commands, [])
+        self.assertFalse(self.out.exists())
+        folder = self.root / 'maps'
+        folder.mkdir()
+        path = folder / 'records.json'
+        path.write_text(json.dumps({'templar/all': '../records/templar-all'}), encoding='utf-8')
+        loaded = load_records(path)
+        self.assertEqual(loaded['templar/all'].resolve(), self.record('templar-all').resolve())
+        document = self.run_rerun((19,), records=loaded)
+        self.assertEqual(self.entries(document)['templar-all']['state'], CLEAN)
+
+
+class StopTest(RerunCase):
+    def test_a_failed_generation_stops_before_any_verify_run(self):
+        self.runner.failing = 'conformance.py generate'
+        document = self.run_rerun()
+        self.assertEqual(self.runner.of_kind('verify'), [])
+        self.assertEqual(document['status'], 'failed')
+        self.assertIn('templar-all', document['reason'])
+        self.assertEqual(self.written()['status'], 'failed')
+
+    def test_a_verify_run_without_a_gameplay_result_stops_before_compare(self):
+        self.runner.verify_line = False
+        document = self.run_rerun()
+        self.assertEqual(self.runner.of_kind('conformance.py compare'), [])
+        self.assertEqual((document['status'], self.written()['status']), ('failed', 'failed'))
+        self.assertIn('VERIFY ALL', document['reason'])
+        self.runner = FakeRunner(self.root, gameplay_stage={'status': 'blocked', 'summary': {}})
+        second = self.root / 'second'
+        document = self.run_rerun(out=second)
+        self.assertEqual(self.runner.of_kind('conformance.py compare'), [])
+        self.assertEqual((document['status'], self.written(second)['status']), ('failed', 'failed'))
+        self.assertIn('blocked', document['reason'])
+
+    def test_duplicate_scenario_keys_stop_before_the_run(self):
+        self.runner.shared_keys = True
+        key = scenario_key('templar-all', 0, shared=True)
+        with self.assertRaisesRegex(ValueError, key):
+            self.run_rerun((19,))
+        self.assertEqual(self.runner.of_kind('verify'), [])
+        self.assertEqual(self.written()['status'], 'failed')
+        self.assertIn(key, self.written()['reason'])
+
+    def test_an_interrupt_still_writes_rerun_json(self):
+        self.runner.interrupt = 'verify'
+        with self.assertRaises(KeyboardInterrupt):
+            self.run_rerun()
+        self.assertEqual((self.written()['status'], self.written()['reason']), ('failed', INTERRUPTED))
+
+
+class RecordTest(RerunCase):
+    def test_rerun_json_records_wall_time_phases_and_machine_load(self):
+        document = rerun(self.options((19, 23), records=self.records()), runner=self.runner, clock=FakeClock())
+        self.assertEqual(document, self.written())
+        phases = document['phases']
+        self.assertEqual(tuple(phases), PHASES)
+        self.assertEqual(set(phases), {'generate', 'verify', 'build', 'gameplay', 'verify_overhead', 'compare',
+                                       'diff'})
+        self.assertEqual((phases['build'], phases['gameplay']), (BUILD_SECONDS, GAMEPLAY_SECONDS))
+        self.assertEqual(phases['verify_overhead'], round(phases['verify'] - REPORT_SECONDS, 3))
+        self.assertTrue(all(isinstance(value, float) for value in phases.values()))
+        self.assertEqual(document['cases'], 6)
+        self.assertEqual(document['minutes_per_1000_cases'], round(600 / 60 / 6 * 1000, 2))
+        self.assertEqual(document['machine'], MACHINE)
+        self.assertEqual(document['gameplay'], GAMEPLAY)
+        self.assertEqual(document['finished_classes'], len(FINISHED_CLASSES))
+        self.assertEqual(document['selected'], list(SELECTED))
+        self.assertIsInstance(document['head'], str)
+        self.assertGreater(document['seconds'], 0)
+        self.assertEqual(document['schema'], 1)
+        self.assertEqual(document['verify']['status'], 'INCOMPLETE')
+        for entry in document['entries']:
+            self.assertGreater(entry['compare_seconds'], 0)
+            self.assertEqual(entry['diff'], {'changes': 0, 'listed': 0, 'unintended': 0, 'significant': 0,
+                                             'added': 0, 'removed': 0})
+
+
+if __name__ == '__main__':
+    unittest.main()
