@@ -11,7 +11,11 @@ A percent cut of a running cooldown per tick of an aura and the tick period ("re
   times, every `series.step_ms` ms;
 - cancels the auras of `clear_auras`, so an aura of one arm never ticks into the next.
 
-The control arm runs before `talent` (default `spell`) is learned, the treatment after it. `pct_source` and
+The control arm runs before `talent` (default `spell`) is learned, the treatment after it. Optional `treatment_casts`
+(ADR 1343, provisional) is a non-empty list of `{spell, target, wait_ms}` casts learned before the treatment arm and
+cast only in treatment (after `casts`, omitting `gated_spell`, including `talent`) for active buffs such as Wildheart
+`803980`; `spell_cast_count` witnesses in both arms verify `0` casts in control (alert if non-zero) and at least the
+expected casts in treatment (`unmeasured` if missed). `pct_source` and
 `period_source` (`[spell, effect]`) tie `expected_pct` to the effect's points and `expected_period_ms` to its
 amplitude; generation refuses a mismatch.
 

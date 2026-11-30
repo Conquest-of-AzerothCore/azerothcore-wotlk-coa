@@ -24,7 +24,8 @@ TREATMENT = 'treatment'
 TRIGGER, SETUP, START, END, WAIT = 'trigger', 'setup', 'start', 'end', 'wait'
 TOKENS = (TRIGGER, SETUP, START, END, WAIT)
 TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', 'owned_creature_spell_cast_count')
-EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count')
+EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count',
+                 'spell_cooldown_modify_count')
 OWNED_METRICS = ('owned_creature_spell_cast_count',)
 TARGETS = (TARGET, CASTER)
 EDGES = ('start trials', 'start events', 'end trials', 'end events')

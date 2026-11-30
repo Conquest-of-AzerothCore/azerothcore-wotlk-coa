@@ -379,9 +379,9 @@ Optional `face_caster: true` orients the spawned fixture creature toward its `ow
 leaves the default spawn orientation unchanged.
 
 Start from [scenarios/frostbolt.json](scenarios/frostbolt.json). Schema version 1 accepts up to eight players,
-twelve creatures and 10,000 sequential steps (twelve since ADR 0221; eight before). Schema version 2 raises the
-limits for raid encounters to 25 players and a 20-minute `timeout_ms` maximum, with the same twelve creatures and
-10,000 steps. Optional `timeout_ms` bounds
+sixteen creatures and 10,000 sequential steps (sixteen since ADR 1337, twelve since ADR 0221, eight before). Schema
+version 2 raises the limits for raid encounters to 25 players and a 20-minute `timeout_ms` maximum, with the same
+sixteen creatures and 10,000 steps. Optional `timeout_ms` bounds
 setup plus execution (default 90s, maximum 10 minutes under schema 1); execution counts in game time, which the
 simulated clock advances past waits. An accelerated run admits up to one hour under either schema for a scenario file
 outside the catalog ([ADR 0139](../../docs/adr/0139-accelerated-scenarios-may-run-an-hour-of-game-time.md)). Optional
@@ -1109,6 +1109,10 @@ submits that spell again).
 `spell_cooldown_packet_ms` requires `spell` and reads the cooldown duration from the last native
 `SMSG_SPELL_COOLDOWN` the session was sent for it, or -1 if none was observed; unlike `cooldown_ms`,
 which reads the server-side cooldown map directly, this proves the client was actually notified.
+`spell_cooldown_modify_count` requires `spell` and counts the native `SMSG_MODIFY_COOLDOWN` packets the session was
+sent for that spell and its own player since the scenario started. `Player::ModifySpellCooldown` sends one per
+shortening that leaves the cooldown running; a longer cooldown is sent as `SMSG_SPELL_COOLDOWN` instead, and a
+shortening that ends the cooldown as `SMSG_CLEAR_COOLDOWN` (see `client_cooldown_clears`).
 `item_loot_releases` counts the `SMSG_LOOT_RELEASE_RESPONSE` packets the actor's session was sent for an item, which
 is how a custom item opening tells the client to leave the looting state it entered on `CMSG_OPEN_ITEM`.
 `sent_aura_amount` requires `spell` and accepts `effect` (0..2, default 0). It reads that effect's amount from the

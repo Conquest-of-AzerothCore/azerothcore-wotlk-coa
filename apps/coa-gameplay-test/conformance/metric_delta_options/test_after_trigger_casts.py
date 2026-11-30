@@ -85,6 +85,30 @@ class AfterTriggerCastsTests(unittest.TestCase):
             self.assertFalse(any(first < index < second for index in resets))
         self.assertIn('its cooldown left running', scenario['contract'])
 
+    def test_after_trigger_casts_works_after_attack_swings_with_post_swing_wait(self):
+        templar = load_fixture_class_file(19)
+        base = next(entry for entry in templar['behaviours'] if entry.get('spell') == 804912
+                    and entry.get('attack_swings'))
+        entry = {**base, 'label_suffix': 'post_swing_cast', 'learn': [527023], 'cast_power': 2000,
+                 'post_swing_wait_ms': 400,
+                 'after_trigger_casts': [{'spell': 527023, 'target': 'caster', 'delay_ms': 100}]}
+        scenario, [expectation] = behaviour_scenario(templar, entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        stops = [index for index, step in enumerate(steps) if step['action'] == 'stop_attack']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == 527023]
+        after_read = next(index for index, step in enumerate(steps)
+                          if step.get('label') == expectation.model['after_label'])
+        self.assertEqual(len(stops), 2)
+        self.assertEqual(len(casts), 1)
+        self.assertLess(stops[1], casts[0])
+        self.assertLess(casts[0], after_read)
+        between = steps[stops[1] + 1:casts[0]]
+        self.assertTrue(any(step['action'] == 'set_power' and step['value'] == 2000 for step in between))
+        waits = [step for step in steps[casts[0] + 1:after_read] if step['action'] == 'wait']
+        self.assertIn({'action': 'wait', 'label': 'after swings', 'ms': 400}, waits)
+        self.assertIn('after 10 auto-attack swing interval(s) the caster casts 527023', scenario['contract'])
+
 
 if __name__ == '__main__':
     unittest.main()

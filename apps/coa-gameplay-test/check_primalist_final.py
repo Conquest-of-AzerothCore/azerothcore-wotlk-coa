@@ -48,11 +48,11 @@ elif mode == 'wildheart':
     print('Wildheart: five percent of missing Mana after the ordinary cast cost')
 elif mode == 'ancient-war':
     for phase, percent in [('baseline', 20), ('active', 26), ('expired', 20)]:
-        hit = values[phase + 'hit']
-        assert hit > 0
-        expected = int(hit) * percent // 100
+        hit, offhand = values[phase + 'hit'], values[phase + 'offhand']
+        assert hit > 0 and values[phase + 'white'] == 0, (phase, values)
+        expected = int(hit) * percent // 100 + int(offhand) * percent // 100
         assert values[phase + 'heal'] == values[phase + 'copy'] == expected, (phase, values, expected)
-        print(phase, hit, 'damage;', expected, 'per Hammer recipient')
+        print(phase, hit, 'main-hand and', offhand, 'offhand damage;', expected, 'per Hammer recipient')
 elif mode == 'neptulon-wrath':
     assert values['crash_available_mana'] >= values['crash_mana_cost'] > 0
     expected = int(values['caster_ap'] * .35)

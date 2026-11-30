@@ -13,6 +13,6 @@ judged on a gain equal to its declared one, measured inside its band, with a hal
 non-zero gain;
 one of them has a non-zero gain; one has a zero gain unless the sentence is a plain "Reduces the cast time of <Name>
 by $s1%."; and the clause or row carries a promise word (cast time: `cast time|instant|casting time`; cost:
-`cost|mana|free`). Absent, the entry keeps its READBACK data evidence.
+`costs?|mana|free`, ADR 1343 provisional). Absent, the entry keeps its READBACK data evidence.
 
 Sun Cleric: Sunbeams 807874 `cast_time` (Radiant Cascade 2500 ms before the learn, 2125 ms after).

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist physical spell SP/AP coefficients",
-  "contract": "Stoneshard adds 100% Nature SP and 10% AP, Seismic Tremor direct damage adds 60% Nature SP, and Seismic Crash ticks add 20% generic item SP and 6% AP, Terrasurge 130% Nature SP and Lithic Lance 180% Nature SP. Keep native downranking and low-level spell penalties at the level-80 fixture, plus 85% PvE tuning and integer rounding. Verify first/highest rank lookup, Nature-only versus generic item SP, and successful native rank casts.",
+  "contract": "Stoneshard adds 100% Nature SP and 10% AP, Seismic Tremor direct damage adds 60% Nature SP, and Seismic Crash ticks add 20% Nature SP and 6% AP, Terrasurge 130% Nature SP and Lithic Lance 180% Nature SP. Mountain Hammer adds 35.5% Nature SP, Mountain Fury's damage effect 65%, Boulder Dash 100%, Geode 34.9%, Seismic Spike 126.75% and the unchained Seismic Crash rank 503265 20% per tick, all from Nature SP; Magma Fissure adds 100% of the higher of Fire and Nature SP, not their sum (Primalist ADR 0003). Keep native downranking and low-level spell penalties at the level-80 fixture, plus 85% PvE tuning and integer rounding. Verify first/highest rank lookup, Nature-only versus generic item SP, and successful native rank casts.",
   "timeout_ms": 180000,
   "players": [
     {
@@ -431,8 +431,8 @@
       "target": "target",
       "periodic": true,
       "relative_to": "s503264_base",
-      "min": 0,
-      "max": 0
+      "min": 8,
+      "max": 9
     },
     {
       "action": "set_aura",
@@ -681,6 +681,333 @@
       "actor": "primalist",
       "spell": 18787,
       "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 18787,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 26699,
+      "stacks": 0
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 680862,
+      "all_specs": true
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 681424,
+      "target": "target",
+      "periodic": false,
+      "save_as": "s681424_nature_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 681424,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "s681424_nature_base",
+      "min": 16,
+      "max": 17
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 681130,
+      "target": "target",
+      "periodic": false,
+      "save_as": "s681130_nature_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 681130,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "s681130_nature_base",
+      "min": 4,
+      "max": 5
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 806186,
+      "target": "target",
+      "periodic": false,
+      "effect": 1,
+      "save_as": "s806186_nature_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 806186,
+      "target": "target",
+      "periodic": false,
+      "effect": 1,
+      "relative_to": "s806186_nature_base",
+      "min": 28,
+      "max": 29
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 500693,
+      "target": "target",
+      "periodic": false,
+      "save_as": "s500693_nature_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 500693,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "s500693_nature_base",
+      "min": 56,
+      "max": 57
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 804002,
+      "target": "target",
+      "periodic": false,
+      "save_as": "s804002_nature_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 804002,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "s804002_nature_base",
+      "min": 19,
+      "max": 20
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 582532,
+      "target": "target",
+      "periodic": false,
+      "save_as": "s582532_nature_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 582532,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "s582532_nature_base",
+      "min": 54,
+      "max": 55
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 503265,
+      "target": "target",
+      "periodic": true,
+      "save_as": "s503265_nature_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 503265,
+      "target": "target",
+      "periodic": true,
+      "relative_to": "s503265_nature_base",
+      "min": 9,
+      "max": 10
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 803829,
+      "target": "target",
+      "periodic": false,
+      "save_as": "s803829_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 26699,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 803829,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "s803829_base",
+      "min": 44,
+      "max": 45
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 803829,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "s803829_base",
+      "min": 44,
+      "max": 45
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 26699,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 803829,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "s803829_base",
+      "min": 44,
+      "max": 45
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 38305,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 803829,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "s803829_base",
+      "min": 0,
+      "max": 0
     },
     {
       "action": "add_item",
