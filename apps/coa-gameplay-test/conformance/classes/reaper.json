@@ -2522,6 +2522,34 @@
       "observe_source": "570097 Effect[0] SCHOOL_DAMAGE on the caster, BasePoints 419 + 1 = 420, RealPointsPerLevel 8.0 from SpellLevel 30 (+240 at 60): 660 plus $AP*0.36. Masochistic Rage 803030 is cast in both phases (2000 ms read after the 1000 ms delay); the after phase adds 10 stacks of QA Test 10031 (+10000 AP). The read is the cumulative 570097 damage on the caster, so after / before = 1 + (660 + 3741.84) / (660 + 141.84) = 6.48968; any armor factor cancels. Tolerance 0.27 = 5% of the 5.49 per-hit ratio. expire_ms 16000 lets the first 570097 aura (DurationIndex 8) end."
     },
     {
+      "spell": 803030,
+      "name": "Masochistic Rage (self damage landed, attack power 394)",
+      "kind": "metric_delta",
+      "variant": "self_damage_landed",
+      "label_suffix": "self_damage_landed",
+      "quote": "you suffer ${$570097m1+$570097ppl1+$AP*0.36} damage,",
+      "trigger_spell": 803030,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 570097,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 687.41,
+      "tolerance": 7,
+      "wait_ms": 2000,
+      "expire_ms": 16000,
+      "observe_source": "Expected written before the run from the tooltip formula through the engine chain. 570097 Effect[0] SCHOOL_DAMAGE on the caster, BasePoints 419 + 1 = 420, RealPointsPerLevel 8.0 from SpellLevel 30 (+240 at 60): 660, plus $AP*0.36 = 141.84 at the reference attack power 394 (spell_bonus_data ap_bonus 0.36, Reaper ADR 0014): 801.84 done before tuning. Player victim: class tuning aura 887118 aura 322 -10% (Unit::GetAscensionPvpTuningDamageMultiplier): x0.9 = 721.66. Physical school, caster armor 274 at level 60: x 5500 / (5500 + 274) = 0.95255: 687.41. Resilient Constitution 552011 no longer halves a self-inflicted hit (ADR 1424). SpellAttr2 CANT_CRIT, DieSides 1: one deterministic hit. Before phase: no cast, 0. Tolerance 7 = 1% (integer truncation between the done, tuning and armor steps)."
+    },
+    {
       "spell": 500481,
       "name": "Tormented Souls (a direct hit removes 1 stack)",
       "kind": "metric_delta",
