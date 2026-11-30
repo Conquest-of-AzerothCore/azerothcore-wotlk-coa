@@ -86,7 +86,9 @@
       },
       {
         "claim": "Your Venom Fang now applies a Brood Mark",
-        "labels": []
+        "labels": [
+          "92143 behaviour_metric_delta applies_mark"
+        ]
       }
     ],
     "kind": "claim"
@@ -364,15 +366,18 @@
       {
         "claim": "Triggering a Venom now has a $h% chance",
         "labels": [
-          "500230 effect_value #0"
+          "500230 proc_rate"
         ]
       },
       {
         "claim": "to generate you 5 Energy.",
-        "labels": []
+        "labels": [
+          "500230 proc_energize_amount 3"
+        ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B5: 500230 effect_value #0 (a chance_pct token) has no no-combat metric; the proc_rate entry measures it on every cast of a Venom helper (Debilitating Venom 805895) and the energize amount of 525041 is read on every proc."
   },
   {
     "spell": 503799,
@@ -1672,12 +1677,16 @@
       {
         "claim": "Increases the periodic damage dealt by your Facemelter and Rotfang by $s1%",
         "labels": [
-          "574353 effect_value e0 #0"
+          "574353 effect_value e0 #0",
+          "574353 behaviour_hit_ratio above75"
         ]
       },
       {
         "claim": "while the enemy is above 75% health.",
-        "labels": []
+        "labels": [
+          "574353 behaviour_hit_ratio above75",
+          "574353 behaviour_hit_ratio below75"
+        ]
       }
     ],
     "kind": "claim"
@@ -1808,7 +1817,10 @@
   {
     "spell": 630932,
     "clause": "Your Spindlebind now has 2 charges,",
-    "labels": [],
+    "labels": [
+      "630932 behaviour_metric_delta replaces",
+      "504706 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
@@ -1817,11 +1829,15 @@
     "claims": [
       {
         "claim": "a 25 sec cooldown",
-        "labels": []
+        "labels": [
+          "504706 behaviour_charge_recharge"
+        ]
       },
       {
         "claim": "and deals increased damage.",
-        "labels": []
+        "labels": [
+          "504706 behaviour_metric_delta damage_over_base"
+        ]
       }
     ],
     "kind": "claim"
@@ -1829,13 +1845,17 @@
   {
     "spell": 630932,
     "clause": "2 Charges,",
-    "labels": [],
+    "labels": [
+      "504706 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
     "spell": 630932,
     "clause": "25 sec recharge",
-    "labels": [],
+    "labels": [
+      "504706 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
@@ -1850,7 +1870,10 @@
       },
       {
         "claim": "Emit webs at all enemies behind you, rooting them",
-        "labels": []
+        "labels": [
+          "504706 behaviour_metric_delta root_behind",
+          "504706 behaviour_metric_delta root_front"
+        ]
       }
     ],
     "kind": "claim"
@@ -3114,9 +3137,10 @@
     "spell": 706036,
     "clause": "Periodic damage dealt now has a $h% chance to generate a Brood Mark.",
     "labels": [
-      "706036 effect_value #0"
+      "706036 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B5: 706036 effect_value #0 (a chance_pct token) has no no-combat metric; the proc_rate entry counts the Brood Mark 804972 gained per damage tick of Wilt 804982."
   },
   {
     "spell": 706038,
@@ -3167,12 +3191,16 @@
       {
         "claim": "Casting spells that consume Brood Marks now refunds $572584s1 Energy",
         "labels": [
-          "706270 effect_value 572584e0 #0"
+          "706270 effect_value 572584e0 #0",
+          "706270 behaviour_metric_delta refund_five"
         ]
       },
       {
         "claim": "when used with at least 5 Brood Marks on your target.",
-        "labels": []
+        "labels": [
+          "706270 behaviour_metric_delta refund_five",
+          "706270 behaviour_metric_delta no_refund_four"
+        ]
       }
     ],
     "kind": "claim"
@@ -3394,7 +3422,9 @@
   {
     "spell": 707090,
     "clause": "Applies 1 Brood Mark",
-    "labels": [],
+    "labels": [
+      "707090 behaviour_metric_delta applies_mark"
+    ],
     "kind": "claim"
   },
   {
@@ -3404,8 +3434,8 @@
       {
         "claim": "Inject an enemy with a devastating venom, dealing ${$m1+0+$spn*0.2} Nature damage",
         "labels": [
-          "707090 effect_value e0 #0",
-          "707090 aura_amount e0 #0"
+          "707090 aura_amount e0 #0",
+          "707090 behaviour_metric_delta first_tick"
         ]
       },
       {
@@ -3421,12 +3451,15 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B5: 707090 effect_value e0 #0 is not_measured (a DoEffectCalcAmount hook sets the amount); the first tick of the applied aura is read after one real cast, beside the aura_amount e0 read."
   },
   {
     "spell": 707090,
     "clause": "Damage dealt increases over time.",
-    "labels": [],
+    "labels": [
+      "707090 behaviour_metric_delta grows"
+    ],
     "kind": "claim"
   },
   {
@@ -3573,7 +3606,10 @@
   {
     "spell": 707382,
     "clause": "Critical strikes with Widow's Kiss now apply 1 additional Brood Mark.",
-    "labels": [],
+    "labels": [
+      "707382 behaviour_metric_delta crit_mark",
+      "707382 behaviour_metric_delta control_no_crit"
+    ],
     "kind": "claim"
   },
   {
@@ -4143,7 +4179,9 @@
   {
     "spell": 502911,
     "clause": "Applies 1 Brood Mark",
-    "labels": [],
+    "labels": [
+      "502911 behaviour_metric_delta applies_mark"
+    ],
     "kind": "claim"
   },
   {
@@ -4161,7 +4199,7 @@
       {
         "claim": "and an additional ${($d*1000/$T1)*($m1+0+$sps*.1)}",
         "labels": [
-          "502911 effect_value #1"
+          "502911 behaviour_metric_delta dot_total"
         ]
       },
       {
@@ -4171,7 +4209,8 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B5: 502911 effect_value #1 had no scenario (effects of several hit models); the periodic damage of 502911 over its 15000 ms is read after one real cast."
   },
   {
     "spell": 502911,
@@ -6657,12 +6696,17 @@
       {
         "claim": "now reduces the cooldown of Noxious Empowerment by $/1000;805934s1 sec.",
         "labels": [
-          "805933 effect_value 805934e0 #0"
+          "805933 effect_value 805934e0 #0",
+          "805933 behaviour_metric_delta cooldown_cut_below35",
+          "805933 behaviour_metric_delta cooldown_below35"
         ]
       },
       {
         "claim": "Damage dealt to enemies below 35% health",
-        "labels": []
+        "labels": [
+          "805933 behaviour_metric_delta cooldown_cut_below35",
+          "805933 behaviour_metric_delta cooldown_cut_above35"
+        ]
       }
     ],
     "kind": "claim"
@@ -6674,12 +6718,16 @@
       {
         "claim": "In addition, your Widowmaker now deals $s2% increased damage",
         "labels": [
-          "805933 effect_value e1 #1"
+          "805933 effect_value e1 #1",
+          "805933 behaviour_hit_ratio damage_below35"
         ]
       },
       {
         "claim": "to enemies below 35% health.",
-        "labels": []
+        "labels": [
+          "805933 behaviour_hit_ratio damage_below35",
+          "805933 behaviour_hit_ratio damage_above35"
+        ]
       }
     ],
     "kind": "claim"
@@ -6826,15 +6874,23 @@
     "claims": [
       {
         "claim": "Every 3rd Venom Fang becomes Widow's Kiss",
-        "labels": []
+        "labels": [
+          "807600 behaviour_metric_delta third_becomes_kiss",
+          "807600 behaviour_metric_delta second_not_kiss",
+          "807600 behaviour_metric_delta fang_replaced"
+        ]
       },
       {
         "claim": "dealing increased damage",
-        "labels": []
+        "labels": [
+          "807600 behaviour_metric_delta damage_over_fang"
+        ]
       },
       {
         "claim": "and granting you increased haste.",
-        "labels": []
+        "labels": [
+          "807600 behaviour_metric_delta haste"
+        ]
       }
     ],
     "kind": "claim"
@@ -6842,7 +6898,9 @@
   {
     "spell": 807600,
     "clause": "Applies 1 Brood Mark",
-    "labels": [],
+    "labels": [
+      "504705 behaviour_metric_delta applies_mark"
+    ],
     "kind": "claim"
   },
   {
@@ -6875,7 +6933,9 @@
   {
     "spell": 807600,
     "clause": "Scales with modifiers to Venom Fang.",
-    "labels": [],
+    "labels": [
+      "807600 behaviour_hit_ratio scales"
+    ],
     "kind": "claim"
   },
   {
