@@ -1368,6 +1368,7 @@ class SpearsOfGloryScenarioTest(unittest.TestCase):
 
 from test_proc_avoided import (AvoidedProcJudgeTest, AvoidedProcLabelTest, AvoidedProcMissesTest,  # noqa: E402,F401
                                AvoidedProcPreconditionTest, AvoidedProcScenarioTest, AvoidedProcStackEventsTest)
+from test_proc_target_state import ProcTargetStateJudgeTests, ProcTargetStateScenarioTests  # noqa: E402,F401
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')

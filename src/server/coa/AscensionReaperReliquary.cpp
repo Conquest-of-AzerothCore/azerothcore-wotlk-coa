@@ -15,6 +15,7 @@ constexpr uint32 SPELL_VISUAL_BOLTS[] = {500621, 500622, 500623};
 constexpr uint32 SPELL_REAPED_SOUL = 500363;
 constexpr uint32 SPELL_BEYOND_DEATH = 301193;
 constexpr uint32 SPELL_SOUL_BOLT = 500627;
+constexpr uint32 SPELL_SHATTERED_BLOOD = 525304;
 constexpr uint32 BOLT_INTERVAL_MS = 2500;
 
 class ReliquaryBolts : public BasicEvent
@@ -65,10 +66,17 @@ class spell_reaper_reliquary_of_the_lost : public SpellScript
             caster->CastSpell(caster, SPELL_VISUAL_BOLTS[index], true);
     }
 
+    void ConsumeShatteredBlood()
+    {
+        Unit* caster = GetCaster();
+        caster->RemoveAurasDueToSpell(SPELL_SHATTERED_BLOOD, caster->GetGUID());
+    }
+
     void Register() override
     {
         BeforeCast += SpellCastFn(spell_reaper_reliquary_of_the_lost::RememberSouls);
         AfterCast += SpellCastFn(spell_reaper_reliquary_of_the_lost::Launch);
+        AfterCast += SpellCastFn(spell_reaper_reliquary_of_the_lost::ConsumeShatteredBlood);
     }
 };
 

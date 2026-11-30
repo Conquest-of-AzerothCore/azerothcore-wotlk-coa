@@ -48,6 +48,12 @@ A `procs` entry of the class file describes one proc aura:
 | | set wields a two-handed one: part 1 first swings that main hand with the aura learned, then re-equips the own |
 | | weapon; any event in the control hits alerts, fewer landed hits than the baseline attempts are not judged (ADR 0751) |
 | `dummy_distance` | yd, 0 < d <= 100: the dummy's placement, for a ranged trigger that the melee default refuses as too close (ADR 0700); absent, the default |
+| `target_state_before_trials` | `{"wait_ms": 1000-5000}` for a `cast` trigger at the dummy in one stream |
+| | whose rank has a health `TargetAuraState` (2 below 20%, 13 below 35%): each part sets the dummy once to |
+| | `values.TARGET_HEALTH_FIXTURES` (15% or 30%) before its first trigger cast, baseline included, waits |
+| | `wait_ms` for `Unit::Update` to set the state (Unit.cpp:843-844), and reads `has_aura_state` on the dummy |
+| | then and after the last attempt; absent or unread at either read, the rate is `unmeasured`. The chance is |
+| | not forced. Refused for another trigger, a stream count above 1 or another state (ADR 1415, provisional) |
 | `status`, `reason` | `ambiguous_tooltip` or `unmodelled` for an entry without a scenario, and why |
 | `attempt_auras` | `{"spell", "stacks", "source"}` set before every cast of a `cast` trigger, for a fixture that keeps another |
 | | roll out of the trials (Blade Sermon 572548: Oath Chain at its cap, so Vindication grants no Oath: Vindication) |
