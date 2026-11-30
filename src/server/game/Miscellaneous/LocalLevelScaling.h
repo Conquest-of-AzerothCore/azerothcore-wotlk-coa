@@ -37,6 +37,12 @@ inline bool PersonalInstanceScalingFor(Map const* map, Player const* viewer = nu
 
 using CreatureViewDamageResolver = double (*)(Player const*, Creature const*);
 inline std::atomic<CreatureViewDamageResolver> CreatureViewDamageOwner{nullptr};
+
+using PoolConversionObserver = void (*)(Unit const* attacker, Unit const* victim, std::uint32_t shown,
+    std::uint32_t pool);
+AC_GAME_API void SetPoolConversionObserver(PoolConversionObserver observer);
+AC_GAME_API void NotePoolConversion(Unit const* attacker, Unit const* victim, std::uint32_t shown,
+    std::uint32_t pool);
 AC_GAME_API uint32 PersonalDamageHealthFor(Unit const* source, Unit const* target);
 
 inline std::atomic<bool> QuestEnabled{false};

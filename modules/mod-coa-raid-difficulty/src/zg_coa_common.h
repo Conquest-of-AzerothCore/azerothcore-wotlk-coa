@@ -17,6 +17,8 @@
 #define COA_ZG_COMMON_H
 
 #include "Creature.h"
+#include "CreatureAI.h"
+#include "GameTime.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -27,6 +29,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <list>
 #include <vector>
 
 namespace coa_zg
@@ -135,6 +138,67 @@ namespace coa_zg
                 best = p;
         }
         return best;
+    }
+
+    // Jeklik's wipe respawn, which the round-12 tester called right for every boss.
+    constexpr Seconds ENCOUNTER_RESPAWN = 5s;
+
+    // The pack comes back one second after its boss: a pack spawn linked to the
+    // boss (linked_respawn) that is due while the boss is still despawned is
+    // pushed back by up to a minute.
+    constexpr Seconds COMPANION_RESPAWN = ENCOUNTER_RESPAWN + 1s;
+
+    using SpawnIds = std::vector<ObjectGuid::LowType>;
+
+    // The spawns of the boss's pack, living or dead, at the pull.
+    inline SpawnIds Companions(Creature* boss, uint32 entry, float range)
+    {
+        std::list<Creature*> found;
+        boss->GetCreatureListWithEntryInGrid(found, entry, range);
+        SpawnIds spawns;
+        for (Creature* creature : found)
+            if (creature->GetSpawnId())
+                spawns.push_back(creature->GetSpawnId());
+        return spawns;
+    }
+
+    // A wipe despawns the boss, its summons and its pack, and brings them back
+    // together after ENCOUNTER_RESPAWN. Only a boss still engaged in its fight
+    // is reset: an idle boss told to evade, or one already on its way home, stays.
+    // A boss that only lost its path stays too, and so does one a player
+    // summoned, which has no encounter spawn to return to.
+    // A pack member can already be gone by then (a formation respawns its dead
+    // when a living member evades first), so its queued respawn is moved too.
+    // Call it before the boss's own evade, which ends the engagement.
+    // Returns whether the encounter was reset.
+    inline bool ResetEncounter(Creature* boss, CreatureAI::EvadeReason why, SpawnIds const& companions = {})
+    {
+        if (!boss->IsAlive() || boss->IsInEvadeMode() || !boss->IsEngaged())
+            return false;
+        if (why == CreatureAI::EVADE_REASON_NO_PATH)
+            return false;
+        if (TempSummon* summon = boss->ToTempSummon())
+            if (summon->GetSummonerGUID().IsPlayer())
+                return false;
+
+        Map* map = boss->GetMap();
+        for (ObjectGuid::LowType spawnId : companions)
+        {
+            std::vector<Creature*> present;
+            auto bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+            for (auto itr = bounds.first; itr != bounds.second; ++itr)
+                present.push_back(itr->second);
+            for (Creature* companion : present)
+                companion->DespawnOrUnsummon(0ms, COMPANION_RESPAWN);
+
+            if (map->GetCreatureRespawnTime(spawnId))
+            {
+                time_t respawn = GameTime::GetGameTime().count() + COMPANION_RESPAWN.count();
+                map->SaveCreatureRespawnTime(spawnId, respawn);
+            }
+        }
+        boss->DespawnOnEvade(ENCOUNTER_RESPAWN);
+        return true;
     }
 
     // A Loa Avatar, the loa a High Priest (and later Hakkar) feeds on.

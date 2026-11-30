@@ -5,7 +5,7 @@ NAME = 'ally_arm'
 ORDER = 24
 METRIC_EVIDENCE = {'combat_reach': 'state', 'active_power': 'state'}
 PRECONDITION_ONLY_METRICS = frozenset(METRIC_EVIDENCE)
-ALLY_IDS = ('ally', 'ally2', 'ally3', 'ally4', 'ally5', 'ally6', 'ally7', 'ally8', 'ally9')
+ALLY_IDS = ('ally', *(f'ally{index}' for index in range(2, 17)))
 SCHEMA_ONE_PLAYERS = 8
 RAID_SCHEMA = 2
 RAID_SUBGROUP_TWO = ALLY_IDS[4:]
@@ -18,11 +18,18 @@ CASTER_SCOPED_METRICS = {'spell_heal_count', 'spell_heal_total', 'spell_effectiv
 CASTER_ENTRY_METRICS = {'spell_heal_count', 'spell_heal_total', 'spell_effective_heal_total'}
 CONTROL_LABEL = 'timed no-cast control'
 EXPIRE_LABEL = 'let the first effect fully expire'
-KEYS = {'allies', 'ally_health', 'ally_casts', 'control_wait', 'arms', 'ratios', 'reach_source', 'ally_attacks',
-        'ally_strikes', 'ally_class', 'ally_power', 'ally_auras'}
+KEYS = {'allies', 'ally_health', 'ally_casts', 'control_wait', 'arms', 'ratios', 'sorted_ratios', 'reach_source',
+        'ally_attacks', 'ally_strikes', 'ally_class', 'ally_power', 'ally_auras', 'sum_all_players', 'ally_swings',
+        'ally_refusable_casts'}
 MAX_POWERS = 7
 ALLY_ATTACK_KEYS = {'spell', 'power', 'source'}
 ALLY_ATTACK_SETTLE_MS = 2000
+ALLY_SWING_KEYS = {'ms', 'delay_ms', 'source'}
+MIN_ALLY_SWING_MS = 100
+MAX_ALLY_SWING_MS = 30000
+ALLY_REFUSABLE_KEYS = {'spells', 'power', 'delay_ms', 'settle_ms', 'target', 'power_type', 'source'}
+ALLY_REFUSABLE_TARGETS = ('ally', 'caster', 'dummy')
+SUM_MOMENTS = ('before', 'after', 'expired')
 COA_CLASSES = range(12, 33)
 ARM_KEYS = {'actors', 'metric', 'fields', 'before_expected', 'expected', 'tolerance', 'source', 'reach_source',
             'precondition'}
@@ -31,6 +38,7 @@ JUDGED_ARM_KEYS = ('before_expected', 'expected', 'tolerance')
 RATIO_ONLY_ARM_KEYS = ARM_KEYS - set(JUDGED_ARM_KEYS) - {'precondition'} | {'count_metric'}
 ALLY_CAST_KEYS = {'spell', 'spell_go_per_cast', 'source'}
 RATIO_KEYS = {'numerator', 'denominator', 'expected', 'tolerance', 'source'}
+SORTED_RATIO_KEYS = {'numerators', 'denominator', 'expected', 'tolerance', 'source'}
 FLOOR_COUNT_KEY = 'floor_count'
 DISCRIMINATED_DEVIATION = 0.10
 
@@ -64,6 +72,33 @@ class Ratio:
 
 
 @dataclass(frozen=True)
+class AllySwings:
+    ms: int
+    delay_ms: int
+    source: str
+
+
+@dataclass(frozen=True)
+class AllyRefusableCasts:
+    spells: tuple[int, ...]
+    power: int
+    delay_ms: int
+    settle_ms: int
+    target: str
+    power_type: int
+    source: str
+
+
+@dataclass(frozen=True)
+class SortedRatio:
+    numerators: tuple[int, ...]
+    denominator: int | tuple[int, ...]
+    expected: tuple[float, ...]
+    tolerance: float
+    source: str
+
+
+@dataclass(frozen=True)
 class AllyArm:
     allies: int
     ally_health: tuple[int, int] | None
@@ -80,6 +115,10 @@ class AllyArm:
     ally_power: tuple[tuple[int, int], ...] = ()
     ally_health_map: tuple[tuple[str, int, int], ...] = ()
     ally_auras: tuple[tuple[int, int, str, str], ...] = ()
+    sum_all_players: bool = False
+    ally_swings: AllySwings | None = None
+    ally_refusable_casts: AllyRefusableCasts | None = None
+    sorted_ratios: tuple[SortedRatio, ...] = ()
 
     @property
     def ally_ids(self) -> tuple[str, ...]:
@@ -191,6 +230,40 @@ def denominator_arms(denominator) -> tuple:
     return (denominator,)
 
 
+def parse_sorted_ratio(raw, arms: int) -> SortedRatio:
+    if not isinstance(raw, dict) or set(raw) != SORTED_RATIO_KEYS:
+        raise ValueError(f'an ally_arm sorted_ratio is {sorted(SORTED_RATIO_KEYS)}, not {raw!r}')
+    numerators = raw['numerators']
+    if (not isinstance(numerators, list) or len(numerators) < 2
+            or not all(type(index) is int and 0 <= index < arms for index in numerators)
+            or len(set(numerators)) != len(numerators)):
+        raise ValueError(f'ally_arm sorted_ratio numerators is two or more distinct arm indices below {arms}, '
+                         f'not {numerators!r}')
+    denom = raw['denominator']
+    if isinstance(denom, list):
+        if (len(denom) < 2 or not all(type(index) is int and 0 <= index < arms for index in denom)
+                or len(set(denom)) != len(denom)):
+            raise ValueError(f'ally_arm sorted_ratio denominator list is two or more distinct arm indices below '
+                             f'{arms}, not {denom!r}')
+        parsed_denom: int | tuple[int, ...] = tuple(denom)
+    elif type(denom) is int and 0 <= denom < arms:
+        parsed_denom = denom
+    else:
+        raise ValueError(f'ally_arm sorted_ratio denominator is an arm index or list below {arms}, not {denom!r}')
+    if set(numerators) & set(denominator_arms(parsed_denom)):
+        raise ValueError(f'ally_arm sorted_ratio numerators {numerators} overlap denominator {denom}')
+    expected = raw['expected']
+    if (not isinstance(expected, list) or len(expected) != len(numerators)
+            or not all(number(value) and value > 0 for value in expected)
+            or list(expected) != sorted(expected, reverse=True)):
+        raise ValueError(f'ally_arm sorted_ratio expected is {len(numerators)} descending positive numbers, '
+                         f'not {expected!r}')
+    if not number(raw['tolerance']) or raw['tolerance'] < 0 or not stated_text(raw['source']):
+        raise ValueError(f'ally_arm sorted_ratio needs tolerance >= 0 and non-empty source, not {raw!r}')
+    return SortedRatio(tuple(numerators), parsed_denom, tuple(float(value) for value in expected),
+                       float(raw['tolerance']), raw['source'])
+
+
 def parse_health_pair(raw) -> tuple[int, int]:
     if (not isinstance(raw, list) or len(raw) != 2
             or not all(type(value) is int for value in raw) or not 1 <= raw[0] <= raw[1]):
@@ -236,6 +309,43 @@ def parse_ally_auras(raw, ally_ids: tuple[str, ...]) -> tuple[tuple[int, int, st
     return tuple(parsed)
 
 
+def parse_ally_swings(raw) -> AllySwings | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or not {'ms', 'source'} <= set(raw) <= ALLY_SWING_KEYS:
+        raise ValueError(f'ally_arm ally_swings is {{"ms": {MIN_ALLY_SWING_MS}..{MAX_ALLY_SWING_MS}, '
+                         f'"delay_ms"?: >= 0, "source": text}}, not {raw!r}')
+    ms = raw['ms']
+    delay_ms = raw.get('delay_ms', 0)
+    if type(ms) is not int or not MIN_ALLY_SWING_MS <= ms <= MAX_ALLY_SWING_MS \
+            or type(delay_ms) is not int or delay_ms < 0 or not stated_text(raw['source']):
+        raise ValueError(f'ally_arm ally_swings needs ms in {MIN_ALLY_SWING_MS}..{MAX_ALLY_SWING_MS}, '
+                         f'delay_ms >= 0 and non-empty source, not {raw!r}')
+    return AllySwings(ms, delay_ms, raw['source'])
+
+
+def parse_ally_refusable_casts(raw) -> AllyRefusableCasts | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or not {'spells', 'power', 'delay_ms', 'source'} <= set(raw) <= ALLY_REFUSABLE_KEYS:
+        raise ValueError(f'ally_arm ally_refusable_casts is {{"spells": [distinct ids], "power": >= 0, '
+                         f'"delay_ms": >= 0, "settle_ms"?: >= 0, "target"?: {ALLY_REFUSABLE_TARGETS}, '
+                         f'"power_type"?: 0..{MAX_POWERS - 1}, "source": text}}, not {raw!r}')
+    spells = raw['spells']
+    power = raw['power']
+    delay_ms = raw['delay_ms']
+    settle_ms = raw.get('settle_ms', ALLY_ATTACK_SETTLE_MS)
+    target = raw.get('target', ALLY_IDS[0])
+    power_type = raw.get('power_type', 0)
+    if not isinstance(spells, list) or not spells or not all(type(spell) is int and spell > 0 for spell in spells) \
+            or len(set(spells)) != len(spells) or type(power) is not int or power < 0 \
+            or type(delay_ms) is not int or delay_ms < 0 or type(settle_ms) is not int or settle_ms < 0 \
+            or target not in ALLY_REFUSABLE_TARGETS or type(power_type) is not int \
+            or not 0 <= power_type < MAX_POWERS or not stated_text(raw['source']):
+        raise ValueError(f'ally_arm ally_refusable_casts has invalid values: {raw!r}')
+    return AllyRefusableCasts(tuple(spells), power, delay_ms, settle_ms, target, power_type, raw['source'])
+
+
 def parse(raw) -> AllyArm:
     if not isinstance(raw, dict) or not raw or not set(raw) <= KEYS:
         raise ValueError(f'ally_arm is a non-empty object of {sorted(KEYS)}, not {raw!r}')
@@ -244,6 +354,13 @@ def parse(raw) -> AllyArm:
     casts = raw.get('ally_casts', [])
     if type(allies) is not int or not 0 <= allies <= len(ALLY_IDS):
         raise ValueError(f'ally_arm allies is an integer from 0 to {len(ALLY_IDS)}, not {allies!r}')
+    sum_all_players = raw.get('sum_all_players', False)
+    if 'sum_all_players' in raw and sum_all_players is not True:
+        raise ValueError(f'ally_arm sum_all_players is true, not {sum_all_players!r}')
+    if sum_all_players and allies == 0:
+        raise ValueError('ally_arm sum_all_players needs at least one ally')
+    ally_swings = parse_ally_swings(raw.get('ally_swings'))
+    ally_refusable = parse_ally_refusable_casts(raw.get('ally_refusable_casts'))
     attacks = raw.get('ally_attacks', [])
     if not isinstance(attacks, list) or ('ally_attacks' in raw and not attacks):
         raise ValueError(f'ally_arm ally_attacks is a non-empty list, not {attacks!r}')
@@ -255,11 +372,12 @@ def parse(raw) -> AllyArm:
             raise ValueError(f'ally_arm ally_strikes is true or {{health: a positive integer}}, not {strikes!r}')
     elif strikes is not True:
         raise ValueError(f'ally_arm ally_strikes is true or {{health: N}}, not {strikes!r}')
-    if allies == 0 and (attacks or 'ally_strikes' in raw):
-        raise ValueError('ally_arm allies 0 has no ally to attack or to strike')
-    if (attacks or 'ally_strikes' in raw) and 'control_wait' in raw:
-        raise ValueError('ally_arm ally_attacks and ally_strikes add waits after the trigger, which control_wait '
-                         'does not time')
+    if allies == 0 and (attacks or 'ally_strikes' in raw or ally_swings is not None or ally_refusable is not None):
+        raise ValueError('ally_arm allies 0 has no ally to attack, swing, cast or strike')
+    if (attacks or 'ally_strikes' in raw or ally_swings is not None or ally_refusable is not None) \
+            and 'control_wait' in raw:
+        raise ValueError('ally_arm ally_attacks, ally_strikes, ally_swings and ally_refusable_casts add waits after '
+                         'the trigger, which control_wait does not time')
     if allies == 0 and (health is not None or casts or 'ally_auras' in raw or not raw.get('arms')):
         raise ValueError('ally_arm allies 0 reads caster-only arms: arms, no ally_health, ally_auras or ally_casts')
     ally_ids = ALLY_IDS[:allies]
@@ -295,10 +413,16 @@ def parse(raw) -> AllyArm:
     ratios = raw.get('ratios', [])
     if not isinstance(ratios, list) or ('ratios' in raw and not ratios):
         raise ValueError(f'ally_arm ratios is a non-empty list, not {ratios!r}')
+    sorted_ratios = raw.get('sorted_ratios', [])
+    if not isinstance(sorted_ratios, list) or ('sorted_ratios' in raw and not sorted_ratios):
+        raise ValueError(f'ally_arm sorted_ratios is a non-empty list, not {sorted_ratios!r}')
     parsed_arms = tuple(parse_arm(arm) for arm in arms)
     parsed_ratios = tuple(parse_ratio(ratio, len(arms)) for ratio in ratios)
-    named = {index for ratio in parsed_ratios
-             for index in (ratio.numerator, *denominator_arms(ratio.denominator), ratio.floor_count)}
+    parsed_sorted_ratios = tuple(parse_sorted_ratio(ratio, len(arms)) for ratio in sorted_ratios)
+    named = ({index for ratio in parsed_ratios
+              for index in (ratio.numerator, *denominator_arms(ratio.denominator), ratio.floor_count)}
+             | {index for ratio in parsed_sorted_ratios
+                for index in (*ratio.numerators, *denominator_arms(ratio.denominator))})
     if any(index is not None and parsed_arms[index].precondition for index in named):
         raise ValueError('an ally_arm ratio names behaviour arms only, never a precondition arm')
     unnamed = [index for index, arm in enumerate(parsed_arms) if arm.ratio_only and index not in named]
@@ -310,8 +434,10 @@ def parse(raw) -> AllyArm:
     if floors:
         raise ValueError(f'ally_arm ratio floor_count {floors} names a judged arm of its own ratio: name a third arm '
                          f'that counts the events, or a ratio-only arm, whose count_metric is then used')
-    uncounted = [index for ratio in parsed_ratios if isinstance(ratio.denominator, tuple)
-                 for index in ratio.denominator if not parsed_arms[index].ratio_only]
+    uncounted = ([index for ratio in parsed_ratios if isinstance(ratio.denominator, tuple)
+                  for index in ratio.denominator if not parsed_arms[index].ratio_only]
+                 + [index for ratio in parsed_sorted_ratios if isinstance(ratio.denominator, tuple)
+                    for index in ratio.denominator if not parsed_arms[index].ratio_only])
     if uncounted:
         raise ValueError(f'ally_arm ratio denominator lists name arms {uncounted} that read no count_metric, so they '
                          f'cannot show their events landed')
@@ -320,7 +446,8 @@ def parse(raw) -> AllyArm:
                    tuple(dict.fromkeys(cast for cast in stated if cast[1] > 1)),
                    parsed_ratios, raw.get('reach_source', ''),
                    tuple(parse_ally_attack(attack) for attack in attacks), 'ally_strikes' in raw, strike_health,
-                   ally_class, tuple(tuple(pair) for pair in power), health_map, ally_auras)
+                   ally_class, tuple(tuple(pair) for pair in power), health_map, ally_auras,
+                   bool(sum_all_players), ally_swings, ally_refusable, parsed_sorted_ratios)
 
 
 def check(spec, ally):
@@ -329,8 +456,10 @@ def check(spec, ally):
     from coverage import READBACK, STATE, metric_evidence
     from profile import CASTER
     from values import TARGET
+    from metric_delta_options.bystander import BYSTANDER_ID
     dummy = spec.select_dummy or TARGET in (spec.target, spec.measure_actor, spec.fields.get('target'))
-    units = {CASTER, *ally.ally_ids, *((TARGET,) if dummy else ())}
+    units = {CASTER, *ally.ally_ids, *((TARGET,) if dummy else ()),
+             *((BYSTANDER_ID,) if any(name == 'bystander' for name, _ in spec.options) else ())}
     reads = [(spec.measure_actor, spec.metric, spec.fields, 'its main reading')]
     for index, arm in enumerate(ally.arms):
         unknown = sorted(set(arm.actors) - units)
@@ -358,7 +487,22 @@ def check(spec, ally):
             raise ValueError(f'{spec.spell} ally_arm ally_auras sets {spell} on {on!r} by {by!r}, outside scenario '
                              f'units {sorted(units)}')
     reach_check(spec, ally)
-    attacked = {spell for spell, _, _ in ally.ally_attacks}
+    options = dict(spec.options)
+    if ally.sum_all_players:
+        if spec.measure_actor != CASTER:
+            raise ValueError(f'{spec.spell} ally_arm sum_all_players needs measure_actor {CASTER!r}, not '
+                             f'{spec.measure_actor!r}')
+        if options.get('area_sum') is not None or options.get('fields_sum') is not None:
+            raise ValueError(f'{spec.spell} ally_arm sum_all_players cannot combine with area_sum or fields_sum')
+        evidence = metric_evidence().get(spec.metric)
+        if evidence is None or evidence == READBACK:
+            raise ValueError(f'{spec.spell} ally_arm sum_all_players metric {spec.metric!r} needs a non-readback '
+                             f'METRIC_EVIDENCE row, found {evidence!r}')
+        if spec.metric in CASTER_SCOPED_METRICS \
+                and not (spec.metric in CASTER_ENTRY_METRICS and 'caster_entry' in spec.fields):
+            raise ValueError(f'{spec.spell} ally_arm sum_all_players cannot sum caster-scoped metric {spec.metric!r}')
+    attacked = {spell for spell, _, _ in ally.ally_attacks} | (
+        set(ally.ally_refusable_casts.spells) if ally.ally_refusable_casts else set())
     for actor, metric, fields, read in reads:
         if actor == ALLY_IDS[0] and metric in CASTER_SCOPED_METRICS and fields.get('spell') in attacked:
             continue
@@ -367,11 +511,17 @@ def check(spec, ally):
             raise ValueError(f'{spec.spell} ally_arm {read} reads {metric} on {actor}: the harness counts only the '
                              f'events {actor} itself (or its pet, or a caster_entry creature for a heal) cast, never '
                              f'the caster\'s; read it on the caster with fields.target {actor!r}')
-    if (ally.ally_attacks or ally.ally_strikes) and (spec.gate_timing != 'between' or spec.setup_only_after):
-        raise ValueError(f'{spec.spell} ally_arm ally_attacks and ally_strikes run in the default gate timing only, '
-                         f'with no setup_only_after')
-    if ally.ally_attacks and not dummy:
-        raise ValueError(f'{spec.spell} ally_arm ally_attacks cast at the dummy, which its scenario does not have: '
+    if (ally.ally_attacks or ally.ally_strikes or ally.ally_swings is not None
+            or ally.ally_refusable_casts is not None) \
+            and (spec.gate_timing != 'between' or spec.setup_only_after):
+        raise ValueError(f'{spec.spell} ally_arm ally_attacks, ally_strikes, ally_swings and ally_refusable_casts '
+                         f'run in the default gate timing only, with no setup_only_after')
+    if (ally.ally_swings is not None or ally.ally_refusable_casts is not None) and spec.attack_swings:
+        raise ValueError(f'{spec.spell} ally_arm ally_swings and ally_refusable_casts run in cast phases only, '
+                         f'not attack_swings')
+    if (ally.ally_attacks or ally.ally_swings is not None
+            or (ally.ally_refusable_casts is not None and ally.ally_refusable_casts.target == TARGET)) and not dummy:
+        raise ValueError(f'{spec.spell} ally_arm targets the dummy, which its scenario does not have: '
                          f'set select_dummy or read the dummy')
     if ally.ally_strikes and (spec.strike is None or spec.strike.after_trigger_ms is None
                               or spec.strike.owned_entry is not None or spec.strike.dx):
@@ -405,7 +555,8 @@ def subgroup_two_units(actors, fields: dict) -> list[str]:
 
 
 def reach_check(spec, ally: AllyArm):
-    reads = [(subgroup_two_units([spec.measure_actor, spec.target], spec.fields), ally.reach_source,
+    main_actors = [spec.measure_actor, spec.target, *(ally.ally_ids if ally.sum_all_players else ())]
+    reads = [(subgroup_two_units(main_actors, spec.fields), ally.reach_source,
               'its main reading or cast target')]
     reads += [(subgroup_two_units(arm.actors, arm.fields), arm.reach_source, f'arm {index}')
               for index, arm in enumerate(ally.arms)]
@@ -476,9 +627,51 @@ def ally_strike_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
     return steps
 
 
+def swing_witness_label(spec, edge: str) -> str:
+    from behaviours import metric_delta_label
+    return f'{metric_delta_label(spec, "before")} ally_swings {edge}'
+
+
+def ally_swing_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
+    from profile import measurement
+    from values import TARGET
+    swings = ally.ally_swings
+    if swings is None:
+        return []
+    steps = []
+    if swings.delay_ms and (after or not uncast_before(spec)):
+        steps.append({'action': 'wait', 'label': 'before ally swings', 'ms': swings.delay_ms})
+    if not after:
+        steps.append(measurement(swing_witness_label(spec, 'start'), ALLY_IDS[0], 'melee_attack_count'))
+    steps += [{'action': 'attack', 'actor': ALLY_IDS[0], 'target': TARGET},
+              {'action': 'wait', 'label': 'ally swings at the dummy', 'ms': swings.ms},
+              {'action': 'stop_attack', 'actor': ALLY_IDS[0]}]
+    if not after:
+        steps.append(measurement(swing_witness_label(spec, 'end'), ALLY_IDS[0], 'melee_attack_count'))
+    return steps
+
+
+def ally_refusable_cast_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
+    casts = ally.ally_refusable_casts
+    if casts is None:
+        return []
+    steps = []
+    if casts.delay_ms and (after or not uncast_before(spec)):
+        steps.append({'action': 'wait', 'label': 'before ally refusable casts', 'ms': casts.delay_ms})
+    for spell in casts.spells:
+        steps += [{'action': 'set_power', 'actor': ALLY_IDS[0], 'power': casts.power_type, 'value': casts.power},
+                  {'action': 'reset_cooldown', 'actor': ALLY_IDS[0], 'spell': spell},
+                  {'action': 'cast', 'actor': ALLY_IDS[0], 'spell': spell, 'target': casts.target}]
+        if casts.settle_ms:
+            steps.append({'action': 'wait', 'label': f'ally refusable cast {spell} settle', 'ms': casts.settle_ms})
+    return steps
+
+
 def after_trigger_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
-    return (ally_strike_steps(spec, ally, after) if ally.ally_strikes else []) + \
-        (ally_attack_steps(spec, ally, after) if ally.ally_attacks else [])
+    return ((ally_strike_steps(spec, ally, after) if ally.ally_strikes else [])
+            + (ally_attack_steps(spec, ally, after) if ally.ally_attacks else [])
+            + ally_swing_steps(spec, ally, after)
+            + ally_refusable_cast_steps(spec, ally, after))
 
 
 def ally_aura_step(aura: tuple[int, int, str, str]) -> dict:
@@ -578,8 +771,32 @@ def arm_reads(spec, ally: AllyArm, moment: str) -> list[dict]:
            if arm.ratio_only else []))]
 
 
-def fixtures(class_file: dict, spec, ally: AllyArm, scenario: dict):
+def sum_part_label(label: str, unit: str) -> str:
+    return f'{label} {unit}'
+
+
+def refusable_failure_label(spec, moment: str, spell: int) -> str:
     from behaviours import metric_delta_label
+    return f'{metric_delta_label(spec, moment)} ally_refusable {spell} cast_failure'
+
+
+def refusable_go_label(spec, moment: str, spell: int) -> str:
+    from behaviours import metric_delta_label
+    return f'{metric_delta_label(spec, moment)} ally_refusable {spell} go'
+
+
+def refusable_reads(spec, ally: AllyArm, moment: str) -> list[dict]:
+    if ally.ally_refusable_casts is None:
+        return []
+    from profile import measurement
+    return [step for spell in ally.ally_refusable_casts.spells for step in (
+        measurement(refusable_failure_label(spec, moment, spell), ALLY_IDS[0], 'cast_failure', spell=spell),
+        measurement(refusable_go_label(spec, moment, spell), ALLY_IDS[0], ALLY_CAST_PROOF_METRIC, spell=spell))]
+
+
+def fixtures(class_file: dict, spec, ally: AllyArm, scenario: dict):
+    from behaviours import METRIC_DELTA_UNTIMED_WAIT_MS, metric_delta_label
+    from hits import MAX_ACCELERATED_SCENARIO_MS, timed
     from profile import CASTER, base_steps, player_fixture
     players = scenario['players']
     for unit in ally.ally_ids:
@@ -590,15 +807,30 @@ def fixtures(class_file: dict, spec, ally: AllyArm, scenario: dict):
         scenario['schema'] = RAID_SCHEMA
     steps = scenario['steps']
     settled = len(base_steps(class_file))
+    ally_learned = dict.fromkeys((*(spell for spell, _, _ in ally.ally_attacks),
+                                  *(ally.ally_refusable_casts.spells if ally.ally_refusable_casts else ())))
     steps[settled:settled] = [{'action': 'group', 'actor': CASTER, 'target': unit} for unit in ally.ally_ids] + \
-        [{'action': 'learn', 'actor': ALLY_IDS[0], 'spell': spell}
-         for spell in dict.fromkeys(spell for spell, _, _ in ally.ally_attacks)]
+        [{'action': 'learn', 'actor': ALLY_IDS[0], 'spell': spell} for spell in ally_learned]
+    if ally.sum_all_players:
+        judged = {metric_delta_label(spec, moment) for moment in SUM_MOMENTS}
+        expanded = []
+        for step in steps:
+            expanded.append(step)
+            if step.get('action') == 'assert' and step.get('label') in judged:
+                expanded += [{**step, 'actor': unit, 'label': sum_part_label(step['label'], unit)}
+                             for unit in ally.ally_ids]
+        steps[:] = expanded
     for moment in ('after', 'before'):
         read = next(index for index, step in enumerate(steps) if step.get('label') == metric_delta_label(spec, moment))
-        steps[read + 1:read + 1] = arm_reads(spec, ally, moment)
+        extra = refusable_reads(spec, ally, moment) + arm_reads(spec, ally, moment)
+        steps[read + 1:read + 1] = extra
     steps[:] = prepared_ally_casts(class_file, ally, steps)
     if ally.control_wait:
         control_interval_check(spec, steps)
+    if ally.ally_swings is not None or ally.ally_refusable_casts is not None:
+        total_wait = sum(step.get('ms', 0) for step in steps if step['action'] == 'wait')
+        if 'timeout_ms' in scenario or total_wait > METRIC_DELTA_UNTIMED_WAIT_MS:
+            timed(scenario, total_wait, MAX_ACCELERATED_SCENARIO_MS)
     contract = (f' {ally.allies} grouped ally player(s) {list(ally.ally_ids)} stand with the caster'
                 + (', regeneration off' if spec.disable_regeneration else '')
                 + (f', of CoA class {ally.ally_class}' if ally.ally_class is not None else '') + '.')
@@ -663,24 +895,75 @@ def fixtures(class_file: dict, spec, ally: AllyArm, scenario: dict):
             contract += (f' Its low end widens by arm {ratio.floor_count}\'s delta over arm {ratio.denominator}\'s, '
                          f'one unit per counted event truncated to an integer, and the ratio is unmeasured when the '
                          f'widened band no longer excludes {DISCRIMINATED_DEVIATION:.0%} below expected.')
+    if ally.sum_all_players:
+        contract += (f' Each judged reading is the caster-inclusive sum of {spec.metric} {spec.fields} across '
+                     f'{[CASTER, *ally.ally_ids]} ({1 + ally.allies} players).')
+    if ally.ally_swings is not None:
+        contract += (f' {ALLY_IDS[0]} attacks the dummy for {ally.ally_swings.ms} ms'
+                     + (f' (after {ally.ally_swings.delay_ms} ms)' if ally.ally_swings.delay_ms else '')
+                     + f' and stops in both phases; control melee_attack_count must grow by at least 1 '
+                     + f'or the trial is void ({ally.ally_swings.source}).')
+    if ally.ally_refusable_casts is not None:
+        casts = ally.ally_refusable_casts
+        contract += (f' {ALLY_IDS[0]} learns {list(casts.spells)} and attempts each at {casts.target} with power '
+                     f'{casts.power_type}={casts.power} in both phases (delay {casts.delay_ms} ms, settle '
+                     f'{casts.settle_ms} ms); control must succeed (cast_failure == 0, {ALLY_CAST_PROOF_METRIC} >= 1) '
+                     f'or the trial is void ({casts.source}).')
+    for ratio in ally.sorted_ratios:
+        over = (f'arm {ratio.denominator}' if not isinstance(ratio.denominator, tuple)
+                else f'the sum of arms {list(ratio.denominator)}')
+        contract += (f' Sorted ratios: arms {list(ratio.numerators)} over {over}, sorted descending, expected '
+                     f'{[round(v, 4) for v in ratio.expected]} within {ratio.tolerance:g} ({ratio.source}).')
     scenario['contract'] += contract
 
 
 def model(spec, ally: AllyArm) -> dict:
+    from behaviours import metric_delta_label
     ratios = {'ratios': [{'numerator': ratio.numerator, 'denominator': ratio.denominator if not isinstance(
                               ratio.denominator, tuple) else list(ratio.denominator), 'expected': ratio.expected,
                           'tolerance': ratio.tolerance, 'source': ratio.source,
                           **({FLOOR_COUNT_KEY: ratio.floor_count} if ratio.floor_count is not None else {})}
                          for ratio in ally.ratios]}
+    sorted_ratios = {'sorted_ratios': [
+        {'numerators': list(ratio.numerators),
+         'denominator': ratio.denominator if not isinstance(ratio.denominator, tuple) else list(ratio.denominator),
+         'expected': list(ratio.expected), 'tolerance': ratio.tolerance, 'source': ratio.source}
+        for ratio in ally.sorted_ratios]}
     strikes = {'strike_reads': [[strike_label(spec, moment, unit, 'start'), strike_label(spec, moment, unit, 'end'),
                                  spec.strike.count] for moment in ('before', 'after') for unit in ally.ally_ids]
                } if ally.ally_strikes else {}
+    sum_parts = {'sum_parts': {metric_delta_label(spec, moment): [sum_part_label(metric_delta_label(spec, moment), unit)
+                                                                  for unit in ally.ally_ids]
+                               for moment in SUM_MOMENTS}} if ally.sum_all_players else {}
+    refusable = {'refusable_casts': [
+        {'spell': spell,
+         'before_failure': refusable_failure_label(spec, 'before', spell),
+         'after_failure': refusable_failure_label(spec, 'after', spell),
+         'before_go': refusable_go_label(spec, 'before', spell),
+         'after_go': refusable_go_label(spec, 'after', spell)}
+        for spell in ally.ally_refusable_casts.spells]} if ally.ally_refusable_casts is not None else {}
+    swing_witness = ({'swing_witness': [swing_witness_label(spec, 'start'), swing_witness_label(spec, 'end')]}
+                     if ally.ally_swings is not None else {})
     arms = [arm_model(spec, index, arm) for index, arm in enumerate(ally.arms)]
     return {NAME: {'allies': list(ally.ally_ids),
                    **({'ally_class': ally.ally_class} if ally.ally_class is not None else {}),
                    **({'ally_power': [list(pair) for pair in ally.ally_power]} if ally.ally_power else {}),
                    'arms': arms,
-                   **(ratios if ally.ratios else {}), **strikes}}
+                   **(ratios if ally.ratios else {}),
+                   **(sorted_ratios if ally.sorted_ratios else {}), **strikes, **sum_parts, **refusable,
+                   **swing_witness}}
+
+
+def run_values(values: dict, ally: dict) -> dict:
+    parts_map = ally.get('sum_parts')
+    if not parts_map:
+        return values
+    out = dict(values)
+    for label, parts in parts_map.items():
+        if label in out:
+            out[label] = (out[label] + sum(values[part] for part in parts)
+                          if all(part in values for part in parts) else None)
+    return {label: value for label, value in out.items() if value is not None}
 
 
 def arm_model(spec, index: int, arm: Arm) -> dict:
@@ -739,12 +1022,55 @@ def unlanded_strikes(run, ally: dict) -> list[str]:
     return texts
 
 
+def refusable_cast_check(run, ally: dict) -> tuple[str | None, list[str]]:
+    casts = ally.get('refusable_casts')
+    if not casts:
+        return None, []
+    notes = []
+    for item in casts:
+        labels = (item['before_failure'], item['after_failure'], item['before_go'], item['after_go'])
+        missing = next((label for label in labels if run.values.get(label) is None), None)
+        if missing is not None:
+            return f'ally refusable cast {item["spell"]}: {missing} was not read', notes
+        bf, af, bg, ag = (run.values[label] for label in labels)
+        if bf != 0 or bg < 1:
+            return (f'ally refusable cast {item["spell"]} control failed (cast_failure={bf:g}, '
+                    f'{ALLY_CAST_PROOF_METRIC}={bg:g})'), notes
+        notes.append(f'ally cast {item["spell"]}: control ok ({bg:g} go), treatment cast_failure={af:g} '
+                     f'({ag - bg:g} new go)')
+    return None, notes
+
+
+def swing_witness_check(run, ally: dict) -> str | None:
+    witness = ally.get('swing_witness')
+    if not witness:
+        return None
+    start_label, end_label = witness
+    start, end = run.values.get(start_label), run.values.get(end_label)
+    if start is None or end is None:
+        missing = start_label if start is None else end_label
+        return f'ally_swings control witness: {missing} was not read'
+    if end - start < 1:
+        return f'ally_swings control witness: melee_attack_count grew by {end - start:g} (need >= 1)'
+    return None
+
+
 def verdict(verdict, run, ally: dict):
     unlanded = unlanded_strikes(run, ally)
     if unlanded:
         return replace(verdict, status='unmeasured',
                        explanation='; '.join([verdict.explanation, *unlanded,
                                               'an ally strike did not land: the trial is void, not judged']))
+    swing_void = swing_witness_check(run, ally)
+    if swing_void is not None:
+        return replace(verdict, status='unmeasured',
+                       explanation=f'{verdict.explanation}; {swing_void}: the trial is void, not judged')
+    refusable_void, refusable_notes = refusable_cast_check(run, ally)
+    if refusable_void is not None:
+        return replace(verdict, status='unmeasured',
+                       explanation=f'{verdict.explanation}; {refusable_void}: the trial is void, not judged')
+    if refusable_notes:
+        verdict = replace(verdict, explanation='; '.join([verdict.explanation, *refusable_notes]))
     if not ally['arms'] or verdict.status == 'unmeasured':
         return verdict
     voided, texts = void_trial(verdict, run, ally['arms'])
@@ -812,6 +1138,30 @@ def verdict(verdict, run, ally: dict):
         texts.append(f'ally ratio arm {ratio["numerator"]} / arm {ratio["denominator"]}: {numerator:g} / '
                      f'{denominator:g} = {read} (expected {ratio["expected"]:g} {band}): '
                      f'{"ok" if held else "off"} ({ratio["source"]})')
+    for ratio in ally.get('sorted_ratios', []):
+        denominator = sum(deltas[index] for index in denominator_arms(ratio['denominator']))
+        arms = {*ratio['numerators'], *denominator_arms(ratio['denominator'])}
+        unlanded = sorted(index for index in arms & uncounted)
+        if unlanded or (not denominator and arms & {index for index, arm in enumerate(ally['arms'])
+                                                    if 'count_metric' in arm}):
+            undiscriminated = True
+            texts.append(f'ally sorted ratios arms {ratio["numerators"]} / arm {ratio["denominator"]}: unmeasured, '
+                         + (f'no event of ratio-only arm(s) {unlanded} landed' if unlanded
+                            else 'the denominator arm did not move'))
+            continue
+        if not denominator:
+            off = True
+            texts.append(f'ally sorted ratios arms {ratio["numerators"]} / arm {ratio["denominator"]}: '
+                         f'the denominator arm did not move: off ({ratio["source"]})')
+            continue
+        measured = sorted((deltas[index] / denominator for index in ratio['numerators']), reverse=True)
+        expected = ratio['expected']
+        tolerance = ratio['tolerance']
+        held = all(abs(actual - target) <= tolerance for actual, target in zip(measured, expected))
+        off = off or not held
+        texts.append(f'ally sorted ratios arms {ratio["numerators"]} / arm {ratio["denominator"]}: '
+                     f'{[round(v, 4) for v in measured]} (expected {[round(v, 4) for v in expected]} '
+                     f'within {tolerance:g}): {"ok" if held else "off"} ({ratio["source"]})')
     explanation = '; '.join([verdict.explanation, *texts])
     status = 'alert' if off else 'unmeasured' if undiscriminated else verdict.status
     return replace(verdict, status=status, explanation=explanation)

@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "name": "Cursed!: Starvation is never rolled while Hemophilia is active",
+  "contract": [
+    "Issue #10788. The damage cap keeps the two lanes' damage below 100% of max health. Hemophilia",
+    "901827 (12%) is active in the minor lane, so a forced Starvation 901871 (90%) is replaced by another",
+    "lethal curse, which lands in the major lane; Starvation itself never lands."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 1
+    }
+  ],
+  "steps": [
+    {
+      "action": "start_challenge",
+      "actor": "hero",
+      "challenge": 617,
+      "level": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "challenge_start_code",
+      "equals": 0,
+      "within_ms": 3000,
+      "label": "the Cursed! trial activates"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 943601,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "the trial applies Cursed! 943601"
+    },
+    {
+      "action": "set_level",
+      "actor": "hero",
+      "value": 20
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": "coa cursed presence Harnessa present"
+    },
+    {
+      "action": "console",
+      "command": "coa cursed force Harnessa 901827"
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "console",
+      "command": "coa cursed reply Harnessa minor"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901827,
+      "equals": 1,
+      "label": "Hemophilia lands",
+      "within_ms": 6000
+    },
+    {
+      "action": "console",
+      "command": "coa cursed force Harnessa 901871"
+    },
+    {
+      "action": "wait",
+      "ms": 16000
+    },
+    {
+      "action": "console",
+      "command": "coa cursed reply Harnessa major"
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "console",
+      "command": "coa cursed expect Harnessa major active lethal"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 901871,
+      "equals": 0,
+      "label": "Starvation was not rolled beside Hemophilia"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_cast_count",
+      "spell": 901871,
+      "equals": 0,
+      "label": "Starvation was never cast"
+    }
+  ]
+}

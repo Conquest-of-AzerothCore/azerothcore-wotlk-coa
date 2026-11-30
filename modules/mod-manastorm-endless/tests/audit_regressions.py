@@ -81,7 +81,7 @@ int main() {
     WorldPacket const packet;
     assert(!dispatch.CanPacketReceive(&session, packet));
     assert(ManastormClientBridge::Instance().calls == 1);
-    Player player{{93431, 293437}};
+    Player player{{93431, 293437, 93429}};
     Slots slots{93431, 0, 0, 0};
     auto expect = [&](uint32 slot, uint32 spell, char const* error) {
         char const* result = ValidateSlot(&player, slots, slot, spell);
@@ -96,6 +96,7 @@ int main() {
     expect(1, 0, "SET_MANASTORM_LOADOUT_BAD_SPELL");
     expect(1, 93433, "SET_MANASTORM_LOADOUT_NOT_KNOWN");
     expect(1, 93467, "SET_MANASTORM_LOADOUT_BAD_SPELL"); // Passive gadget.
+    expect(1, 93429, "SET_MANASTORM_LOADOUT_BAD_SPELL"); // Interrupt Rod needs no slot.
     ManastormMgr::Instance().active = true;
     expect(0, 293437, "SET_MANASTORM_LOADOUT_ACTIVE_MANASTORM");
     using namespace ManastormModuleConfig;

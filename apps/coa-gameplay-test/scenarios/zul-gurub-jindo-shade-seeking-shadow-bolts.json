@@ -7,7 +7,15 @@
     "4 s each player takes a Seeking Shadow Bolt (2118551 on Normal) until the shade dies. Two heroes summon a shade",
     "next to them; the test removes its invisibility (24307), which only the Delusions curse lets players see",
     "through, so a hero can kill it. Within 10 s both heroes take at least two bolts without a single swing from",
-    "the shade, and no bolt lands in the 9 s after it dies."
+    "the shade, and no bolt lands in the 9 s after it dies.",
+    "Round 12 (tester, 2026-11-27): the shade walked after its target and could be knocked back, and its Seeking",
+    "Shadow Bolts showed no missile. The bar (2118556, 4 s, InterruptFlags 15 with movement, client DBC",
+    "patch-ZG.MPQ, read 2026-11-28) carries visual 662318 and the bolt (2118551) has none, so the missile plays",
+    "only when a bar completes. The shade is now rooted where it appears, immune to knockback (checked with",
+    "Thunderstorm 51490, effect 2 SPELL_EFFECT_KNOCK_BACK in the server Spell.dbc), and attacks without moving:",
+    "at least two bars complete (SMSG_SPELL_GO) within 10 s. The raider, a mage, Counterspells (2139, 100 %",
+    "spell hit) a bar, as in zul-gurub-marli-drain-life-splash; afterwards the shade still stands within 1 yard",
+    "of where it appeared. Summoned 6 yards from the hero, the old chasing shade left that spot at once."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -26,14 +34,20 @@
     {
       "id": "raider",
       "race": 1,
-      "class": 1,
-      "level": 60
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 10000
     }
   ],
   "steps": [
     {
       "action": "wait",
       "ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "raider",
+      "spell": 2139
     },
     {
       "action": "set_health",
@@ -123,6 +137,33 @@
     },
     {
       "action": "assert",
+      "label": "DISCRIMINATING: the shade is rooted",
+      "actor": "shade",
+      "metric": "rooted",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the shade is immune to Thunderstorm's knockback",
+      "actor": "shade",
+      "metric": "spell_effect_immune",
+      "spell": 51490,
+      "effect": 2,
+      "target": "hero",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at least two Seeking Shadow Bolts bars complete",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "caster": "shade",
+      "spell": 2118556,
+      "min": 2,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
       "label": "DISCRIMINATING: Seeking Shadow Bolts hit the hero every 4 s",
       "actor": "hero",
       "metric": "spell_damage_count",
@@ -157,6 +198,53 @@
       "actor": "raider",
       "metric": "melee_attacks_taken",
       "target": "shade",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade has more than 1 s of casting left, plus polling slack",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 1250,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "label": "The raider Counterspells the bar",
+      "actor": "raider",
+      "spell": 2139,
+      "target": "shade"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the bar ends within 1 s of Counterspell",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Give the shade time to move",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade is still in view",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14986,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the shade stands within 1 yard of where it appeared",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14986,
+      "min_home_distance": 1,
       "equals": 0
     },
     {

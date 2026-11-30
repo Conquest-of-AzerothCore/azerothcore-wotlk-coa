@@ -4,10 +4,6 @@
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
-#include "World.h"
-
-#include <algorithm>
-#include <limits>
 
 namespace AscensionQuestLog
 {
@@ -28,8 +24,9 @@ uint32 RewardXPForDisplay(Player* player, Quest const* quest)
     uint32 xp = sScriptMgr->OnPlayerShouldBeRewardedWithMoneyInsteadOfExp(player)
         ? 0 : player->CalculateQuestRewardXP(quest);
     sScriptMgr->OnPlayerQuestComputeXP(player, quest, xp);
-    return static_cast<uint32>(std::min(double(xp) * sWorld->getRate(RATE_XP_GLOBAL),
-        double(std::numeric_limits<uint32>::max())));
+    // The award's own rate hooks (global rate, .xp, test zone, challenges), so the preview matches it.
+    sScriptMgr->OnPlayerGiveXP(player, xp, nullptr, XPSOURCE_QUEST);
+    return xp;
 }
 
 WorldPacket BuildRewardXP(ObjectGuid guid, uint16 slot, uint32 rewardXP)

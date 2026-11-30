@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "name": "Call Board: a turned-in Call to Arms: Battleground daily can be taken again while the week still holds completions (#5845)",
+  "contract": "#5845 reports that the PvP Call Board daily Call to Arms: Battleground (81260) does not come back after it is turned in. It is a Call Board contract (ascension_callboard_contract 81260 'CallToArms', 'PvP'), and contracts bank one completion per day of the week begun (CoA.CallboardContracts.DailyCompletions 1, #11076); #13453 lets a contract be taken again the same day while banked completions remain. A level-60 Human turns in 81260; with at least two days of the week begun it is takeable again the same day and a second turn-in pays its 1500 Runes of Ascension (quest_template 81260 RewardItem 375250 x1500). The weekly quest reset is Thursday 06:00, so on a Thursday only one completion is banked and this case does not apply, as in callboard-dungeon-diving-repeat-11083.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8822.9,
+    "y": 628.4,
+    "z": 93.8,
+    "o": 2.4
+  },
+  "steps": [
+    {
+      "action": "set_phase",
+      "label": "Join the world phase the board is spawned in",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "prepare_quest",
+      "label": "Call to Arms: Battleground is complete",
+      "actor": "hero",
+      "quest": 81260
+    },
+    {
+      "action": "reward_quest",
+      "label": "Turn in Call to Arms: Battleground",
+      "actor": "hero",
+      "quest": 81260
+    },
+    {
+      "action": "assert",
+      "label": "It is takeable again the same day",
+      "actor": "hero",
+      "metric": "quest_takeable",
+      "quest": 81260,
+      "equals": 1
+    },
+    {
+      "action": "prepare_quest",
+      "label": "Take and complete it a second time",
+      "actor": "hero",
+      "quest": 81260
+    },
+    {
+      "action": "assert",
+      "label": "It is in the quest log",
+      "actor": "hero",
+      "metric": "quest_log_slot",
+      "quest": 81260,
+      "min": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "save_as": "runes_before_second"
+    },
+    {
+      "action": "reward_quest",
+      "label": "Turn it in a second time",
+      "actor": "hero",
+      "quest": 81260
+    },
+    {
+      "action": "assert",
+      "label": "The second turn-in pays 1500 Runes of Ascension",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "relative_to": "runes_before_second",
+      "equals": 1500
+    }
+  ]
+}

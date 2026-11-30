@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Jin'do wipe respawns him at his spawn",
+  "contract": [
+    "Round 12 (user, 2026-11-27): on a wipe Jin'do the Hexxer (11380) despawns and respawns at his spawn 5 s",
+    "later instead of dancing and walking home; his shades go first. A Jin'do a player summoned keeps the",
+    "dance and the walk home (zul-gurub-jindo-resets-5800). The hero joins phase 1 on his spawn, pulls him",
+    "and dies; the raid release lock revives the hero at the instance start once the fight is over, and the",
+    "hero runs back. His own spawn event after the wipe tells a respawn from the old walk home; the respawned",
+    "Jin'do may engage the hero standing on his spawn, so the hero's combat is not asserted. A second pull",
+    "engages him."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 309,
+    "x": -11515.8,
+    "y": -1275.48,
+    "z": 79.6621,
+    "o": 3.15905,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Jin'do stands at his spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11380,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 11380,
+      "radius": 10
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Jin'do",
+      "actor": "hero",
+      "entry": 11380,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Jin'do",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "die",
+      "label": "The raid wipes",
+      "actor": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the wipe revives the hero at the instance start",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "The hero runs back to Jin'do's pit",
+      "actor": "hero",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jin'do despawned and came back as a new spawn",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 11380,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one Jin'do stands in view",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11380,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jin'do stands within 5 yards of his spawn",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11380,
+      "min_home_distance": 5,
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Pull Jin'do again",
+      "actor": "hero",
+      "entry": 11380,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero fights Jin'do",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    }
+  ]
+}

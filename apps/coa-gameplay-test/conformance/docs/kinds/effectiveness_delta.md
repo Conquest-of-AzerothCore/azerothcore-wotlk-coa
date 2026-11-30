@@ -4,7 +4,8 @@ A `metric_delta` entry (same fields) for a modifier that "increases the effectiv
 `trigger_spell`, the effect, is cast for real in both phases; `gate_spell`, the modifier, is learned between them
 (`gate_timing` `between`, `cast_in_before` true), and `expire_ms` lets the first effect end before the second cast.
 The read (`metric`: `spell_power`, `stat`, `dodge_chance` or `parry_chance`, ADR 0671, `run_speed_rate`, ADR
-1160, `resistance` with its `school` field, ADR 1275, or `attack_power`, ADR 1300) is judged by the `metric_delta`
+1160, `resistance` with its `school` field, ADR 1275, `attack_power`, ADR 1300, or `attack_time_ms`, ADR 1343
+provisional) is judged by the `metric_delta`
 judge. The verdict
 names the state metric `effectiveness_<metric>`, declared in the module with the promise word `effectiveness`,
 so a clause that names only the effectiveness counts the learned-contrast read as behaviour.

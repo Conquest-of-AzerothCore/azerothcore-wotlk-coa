@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "Venomancer: Worship's buff follows a critical Alkahest on injured and full-health allies (#13490)",
+  "contract": [
+    "Worship 706016 reads 'Allows critical heals to increase periodic healing the target receives from you by 10%",
+    "for 5 sec.' (buff 706017). The event check also required an effective heal, which is 0 when the heal lands on a",
+    "full-health target, so a critical overheal granted no buff. The crit is forced with spell critical strike rating",
+    "so neither case depends on a roll. Expected: a critical Alkahest 504342 puts the Venomancer's 706017 on an injured",
+    "grouped ally and on a full-health grouped ally."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "v", "race": 1, "class": 29, "level": 60, "spell_crit_rating": 100000},
+    {"id": "hurt", "race": 1, "class": 1, "level": 60},
+    {"id": "full", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn settle", "ms": 3000},
+    {"action": "group", "actor": "v", "target": "hurt"},
+    {"action": "group", "actor": "v", "target": "full"},
+    {"action": "learn", "actor": "v", "spell": 706016},
+    {"action": "learn", "actor": "v", "spell": 504342},
+    {"action": "assert", "label": "SETUP: Worship is active", "actor": "v", "metric": "aura", "spell": 706016,
+     "equals": 1, "within_ms": 2000},
+    {"action": "assert", "label": "SETUP: every spell of the Venomancer crits", "actor": "v",
+     "metric": "spell_crit_chance", "min": 100},
+    {"action": "set_health", "label": "Injure the first ally", "actor": "hurt", "value": 1000},
+    {"action": "cast", "label": "Critical Alkahest on the injured ally", "actor": "v", "spell": 504342,
+     "target": "hurt"},
+    {"action": "assert", "label": "SETUP: Alkahest heals the injured ally", "actor": "v",
+     "metric": "spell_heal_count", "spell": 504342, "target": "hurt", "min": 1, "within_ms": 5000},
+    {"action": "assert", "label": "A critical heal on an injured ally grants Worship's buff", "actor": "hurt",
+     "metric": "aura", "spell": 706017, "caster": "v", "equals": 1, "within_ms": 1000},
+    {"action": "wait", "label": "Let the global cooldown pass", "ms": 1600},
+    {"action": "assert", "label": "SETUP: the second ally is at full health", "actor": "full",
+     "metric": "health_pct", "equals": 100},
+    {"action": "assert", "label": "SETUP: the second ally has no Worship buff yet", "actor": "full",
+     "metric": "aura", "spell": 706017, "equals": 0},
+    {"action": "cast", "label": "Critical Alkahest on the full-health ally", "actor": "v", "spell": 504342,
+     "target": "full"},
+    {"action": "assert", "label": "SETUP: Alkahest heals the full-health ally", "actor": "v",
+     "metric": "spell_heal_count", "spell": 504342, "target": "full", "min": 1, "within_ms": 5000},
+    {"action": "assert", "label": "DISCRIMINATING: a critical overheal also grants Worship's buff", "actor": "full",
+     "metric": "aura", "spell": 706017, "caster": "v", "equals": 1, "within_ms": 1000}
+  ]
+}

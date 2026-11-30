@@ -1470,6 +1470,7 @@ namespace CoAChallenges
 
         void OnPlayerLogin(Player* player) override
         {
+            CursesOnLogin(player);
             if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_PVE_ONLY") &&
                 !AscensionRulesets::Has(player, AscensionRulesets::Ruleset::PvE))
                 AscensionRulesets::Apply(player, AscensionRulesets::Ruleset::PvE);
@@ -2472,6 +2473,7 @@ namespace CoAChallenges
             HungerUpdate(player, diff);
             FatigueUpdate(player, diff);
             SpellbindUpdate(player, diff);
+            CursesUpdate(player, diff);
             EnforceHighRisk(player);
             UpdateCosmeticElite(player, diff);
             UpdateAdventureHealthPreview(player, diff);
@@ -2592,6 +2594,7 @@ namespace CoAChallenges
 
         bool CanPacketSend(WorldSession* session, WorldPacket const& packet) override
         {
+            CursesOnPacketSent(session, packet);
             if (packet.GetOpcode() != SMSG_CREATURE_QUERY_RESPONSE)
                 return true;
             return !SendWithCosmeticEliteRank(session, packet);
@@ -2599,6 +2602,7 @@ namespace CoAChallenges
 
         bool CanPacketReceive(WorldSession* session, WorldPacket const& packet) override
         {
+            CursesOnPacketReceived(session, packet);
             uint16 opcode = packet.GetOpcode();
 
             // CANNOT_UNLEARN_PROFESSIONS: profession choices are permanent.
@@ -2970,6 +2974,13 @@ namespace CoAChallenges
                 { "credit", HandleCoACreditCommand, SEC_ADMINISTRATOR, Console::Yes },
                 { "restore", HandleCoARestoreCommand, SEC_ADMINISTRATOR, Console::Yes }
             };
+            static ChatCommandTable coaCursedTable =
+            {
+                { "force",    HandleCoACursedForceCommand,    SEC_ADMINISTRATOR, Console::Yes },
+                { "presence", HandleCoACursedPresenceCommand, SEC_ADMINISTRATOR, Console::Yes },
+                { "reply",    HandleCoACursedReplyCommand,    SEC_ADMINISTRATOR, Console::Yes },
+                { "expect",   HandleCoACursedExpectCommand,   SEC_ADMINISTRATOR, Console::Yes }
+            };
             static ChatCommandTable coaChallengesTable =
             {
                 { "reload", HandleCoAReloadCommand, SEC_ADMINISTRATOR, Console::Yes }
@@ -2980,6 +2991,7 @@ namespace CoAChallenges
                 { "trial",     coaActionsTable },
                 { "challenge", coaActionsTable },
                 { "challenges", coaChallengesTable },
+                { "cursed",    coaCursedTable },
                 { "e2e",       HandleCoAE2ECommand, SEC_ADMINISTRATOR, Console::Yes },
                 { "e2emiss",   HandleCoAE2EMissCommand, SEC_ADMINISTRATOR, Console::Yes },
                 { "ruletest",  HandleCoARuleTestCommand, SEC_ADMINISTRATOR, Console::Yes },
@@ -3898,7 +3910,13 @@ namespace CoAChallenges
     class CoAChallengesSpells : public AllSpellScript
     {
     public:
-        CoAChallengesSpells() : AllSpellScript("CoAChallengesSpells", { ALLSPELLHOOK_ON_SPELL_CHECK_CAST }) { }
+        CoAChallengesSpells() : AllSpellScript("CoAChallengesSpells",
+            { ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_CAST }) { }
+
+        void OnSpellCast(Spell* /*spell*/, Unit* caster, SpellInfo const* spellInfo, bool /*skipCheck*/) override
+        {
+            CursesOnSpellCast(caster, spellInfo);
+        }
 
         void OnSpellCheckCast(Spell* spell, bool /*strict*/, SpellCastResult& res) override
         {
@@ -4071,6 +4089,18 @@ namespace CoAChallenges
         }
     };
 
+    class CoAChallengesCurseSpells : public GlobalScript
+    {
+    public:
+        CoAChallengesCurseSpells()
+            : GlobalScript("CoAChallengesCurseSpells", { GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR }) { }
+
+        void OnLoadSpellCustomAttr(SpellInfo* spellInfo) override
+        {
+            CursesLoadSpellInfo(spellInfo);
+        }
+    };
+
     // Combat rules enforced through UnitScript (Unit::DealDamage / heal /
     // melee-outcome roll): NO_DAMAGE, NO_KILL_BEASTS/HUMANOIDS, NO_HEALING,
     // CANNOT_DODGE_BLOCK_OR_PARRY, CAN_BE_CRITTED_BY_ANY_ABILITY.
@@ -4144,7 +4174,26 @@ namespace CoAChallenges
         CoAChallengesUnit() : UnitScript("CoAChallengesUnit", true,
             { UNITHOOK_ON_DAMAGE, UNITHOOK_ON_HEAL, UNITHOOK_MODIFY_HEAL_RECEIVED, UNITHOOK_ON_BEFORE_ROLL_MELEE_OUTCOME_AGAINST, UNITHOOK_CAN_UNIT_ATTACK,
               UNITHOOK_ON_UNIT_EXIT_COMBAT, UNITHOOK_SHOULD_TRACK_VALUES_UPDATE_POS_BY_INDEX,
-              UNITHOOK_ON_PATCH_VALUES_UPDATE, UNITHOOK_ON_UNIT_DEATH }) { }
+              UNITHOOK_ON_PATCH_VALUES_UPDATE, UNITHOOK_ON_UNIT_DEATH, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
+              UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK }) { }
+
+        void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
+        {
+            CursesModifyDamageTaken(target, attacker, damage, spellInfo);
+        }
+
+        void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& damage,
+            SpellInfo const* spellInfo) override
+        {
+            CursesModifyPeriodicTick(target, attacker, damage, spellInfo);
+        }
+
+        uint32 DealDamage(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType damagetype,
+            std::optional<uint32>* /*scriptHealthLeechDamage*/) override
+        {
+            CursesOnDamageDealt(attacker, victim, damage, damagetype);
+            return damage;
+        }
 
         void OnUnitExitCombat(Unit* unit) override
         {
@@ -4262,6 +4311,12 @@ namespace CoAChallenges
 
         void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
         {
+            ApplyDamageRules(attacker, victim, damage);
+            CursesOnDamageApplied(attacker, victim, damage);
+        }
+
+        void ApplyDamageRules(Unit* attacker, Unit* victim, uint32& damage)
+        {
             if (!attacker || !victim || !damage)
                 return;
             // Resolve the controlling player: a pet/guardian must not be able to
@@ -4377,11 +4432,13 @@ void Addmod_coa_challengesScripts()
     HighRisk::RegisterLootGuard(&CoAChallenges::ChallengeAllowsHighRiskLoot);
     RegisterAscensionClientConfig(&CoAChallenges::AppendClientConfig);
     LocalLevelScaling::ChallengeBlocksOwner.store(&CoAChallenges::LevelScalingBlocks, std::memory_order_relaxed);
+    LocalLevelScaling::SetPoolConversionObserver(&CoAChallenges::CursesOnPoolConversion);
     new CoAChallenges::CoAChallengesPlayer();
     new CoAChallenges::CoAChallengesWorld();
     new CoAChallenges::CoAChallengesServer();
     new CoAChallenges::CoAChallengesUnit();
     new CoAChallenges::CoAChallengesLoot();
+    new CoAChallenges::CoAChallengesCurseSpells();
     new CoAChallenges::CoAChallengesCommand();
     new CoAChallenges::CoAChallengesMisc();
     new CoAChallenges::CoAChallengesGuild();

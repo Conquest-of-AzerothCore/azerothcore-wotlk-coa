@@ -16,6 +16,7 @@ ENTRY = {'spell': 560613, 'name': 'Improved Mandates (Grim Mandate spell power)'
 CLAUSE = 'Increases the effectiveness of your Mandates by 20%.'
 READ_METRICS_BEFORE_RESISTANCE = ('spell_power', 'stat', 'dodge_chance', 'parry_chance', 'run_speed_rate')
 READ_METRICS_BEFORE_ATTACK_POWER = (*READ_METRICS_BEFORE_RESISTANCE, 'resistance')
+READ_METRICS_BEFORE_ATTACK_TIME = (*READ_METRICS_BEFORE_ATTACK_POWER, 'attack_power')
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -173,6 +174,39 @@ class EffectivenessDeltaTests(unittest.TestCase):
         self.assertFalse(promised_state(judged(900.0, 843.0),
                                         'reducing the attack power of all enemies within 10 yds by 144'))
         with mock.patch('kinds.effectiveness_delta.READ_METRICS', READ_METRICS_BEFORE_ATTACK_POWER), \
+                self.assertRaises(ValueError):
+            behaviour_scenario(load_fixture_class_file(23), entry)
+
+    def test_an_attack_time_haste_buff_is_judged_as_its_effectiveness_state(self):
+        from coverage import STATE, metric_evidence, promised_state
+        entry = {**ENTRY, 'label_suffix': 'attack_time', 'metric': 'attack_time_ms', 'fields': {},
+                 'before_expected': 2000, 'expected': 1850, 'expected_gain': -150, 'tolerance': 1.0}
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        model = expectation.model
+        reads = [step for step in scenario['steps'] if step.get('label') in (model['before_label'],
+                                                                              model['after_label'])]
+        self.assertEqual([(step['metric'], step['actor']) for step in reads],
+                         [('attack_time_ms', 'caster'), ('attack_time_ms', 'caster')])
+        self.assertEqual(model['metric'], 'effectiveness_attack_time_ms')
+        self.assertEqual(metric_evidence()['effectiveness_attack_time_ms'], STATE)
+
+        def judged(before: float | None, after: float | None):
+            values = {}
+            if before is not None:
+                values[model['before_label']] = before
+            if after is not None:
+                values[model['after_label']] = after
+            return judge_behaviour(replace(base_verdict(expectation), status='unmeasured'), FakeRun(values),
+                                   expectation)
+
+        self.assertEqual(judged(2000.0, 1850.0).status, 'ok')
+        self.assertEqual(judged(2000.0, 2000.0).status, 'alert')
+        self.assertEqual(judged(2000.0, 1700.0).status, 'alert')
+        self.assertEqual(judged(2000.0, None).status, 'unmeasured')
+        self.assertTrue(promised_state(judged(2000.0, 1850.0), CLAUSE))
+        self.assertFalse(promised_state(judged(2000.0, 1850.0), 'Increases attack speed by 10%.'))
+        with mock.patch('kinds.effectiveness_delta.READ_METRICS', READ_METRICS_BEFORE_ATTACK_TIME), \
                 self.assertRaises(ValueError):
             behaviour_scenario(load_fixture_class_file(23), entry)
 

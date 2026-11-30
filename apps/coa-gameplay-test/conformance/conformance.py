@@ -210,7 +210,9 @@ def add_passive(writer: ManifestWriter, spell: ClassSpell):
 
 
 def add_behaviour(writer: ManifestWriter, entry: dict):
-    class_file = for_entry(writer.class_file, entry['spell'])
+    custom_weapon = (entry.get('kind') in ('metric_delta', 'effectiveness_delta')
+                     and entry.get('weapon_set') is not None)
+    class_file = writer.class_file if custom_weapon else for_entry(writer.class_file, entry['spell'])
     scenario, expectations = behaviour_scenario(class_file, entry)
     key = scenario_key(class_file['name'], 'behaviour', entry['spell'], entry.get('kind', ''),
                         entry.get('variant', ''))

@@ -82,7 +82,8 @@ class aura_ascension_venomancer_event : public AuraScript
             case 560281: return healing && periodic && Chance(player,id);
             case 574354: return (damage && automatic && player->HasAura(805776) && Chance(player,id)) ||
                 (damage && critical);
-            case 680768: return healing && !periodic && Named(info,504342);
+            case 680768: return event.GetHealInfo() && event.GetHealInfo()->GetHeal() && !periodic &&
+                !(event.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK) && Named(info,504342);
             case 680800: return healing && info && info->Id == 560202;
             case 704264: return damage && automatic && player->HasAura(Beetle) &&
                 roll_chance_i(sSpellMgr->GetSpellInfo(560988)->ProcChance);
@@ -91,7 +92,8 @@ class aura_ascension_venomancer_event : public AuraScript
             case 705982: return damage && critical && Any(info,{803570,803199,803193});
             case 705993: return (damage || healing) && Chance(player,id);
             case 706001: return damage && Any(info,{803193,803199});
-            case 706016: return healing && critical;
+            case 706016: return event.GetHealInfo() && event.GetHealInfo()->GetHeal() && critical &&
+                !(event.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK);
             case 706018: return healing && !periodic && Chance(player,id);
             case 706030: return damage && periodic && Chance(player,id);
             case 706035: return (damage || healing) && critical && Chance(player,id,5000);

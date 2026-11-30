@@ -44,6 +44,7 @@
 
 #include "CreatureScript.h"
 #include "ScriptedCreature.h"
+#include "SmartAI.h"
 #include "SpellAuraEffects.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
@@ -133,6 +134,8 @@ namespace
     constexpr float CORPSE_RANGE     = 80.0f;
     constexpr float VENOXIS_RANGE    = 200.0f;
     constexpr uint8 CORPSE_EXPLOSION_MIN_SPAWN_MODE = 2;
+    // His four arena cobras stand 6.6 to 15.8 yards from his spawn; no other cobra is this close.
+    constexpr float COBRA_POST_RANGE = 30.0f;
 
     struct boss_venoxis_coa : public BossAI
     {
@@ -156,6 +159,7 @@ namespace
         {
             BossAI::JustEngagedWith(who);
             _avatar.Restore(me);
+            _companions = Companions(me, NPC_RAZZASHI_COBRA, COBRA_POST_RANGE);
 
             events.SetPhase(PHASE_TROLL);
             events.ScheduleEvent(EVENT_THRASH, 8s);
@@ -173,6 +177,12 @@ namespace
             _avatar.Release(me);
             me->RemoveAllAuras();
             me->RemoveAllDynObjects();
+        }
+
+        void EnterEvadeMode(EvadeReason why) override
+        {
+            ResetEncounter(me, why, _companions);
+            BossAI::EnterEvadeMode(why);
         }
 
         void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
@@ -397,6 +407,64 @@ namespace
         LoaAvatar _avatar{ NPC_AVATAR_OF_HETHISS, SPELL_DRAIN_POWER };
         ObjectGuid _target;
         GuidSet _burst;
+        SpawnIds _companions;
+    };
+
+    // A cobra that cannot reach its target drops it for another one, or goes
+    // back to its post when no other target is left (tester, round 12). Its
+    // path to a player on the Coil stairs or wall ends below the ledge, out of
+    // melee range: the chase stops there without marking the target
+    // unreachable, and in a raid the core only regenerates a creature that is
+    // marked, so the cobra stood there for the rest of the fight. The cobra
+    // keeps its own timer for standing still out of reach, the core's 10 s; a
+    // rooted or stunned cobra is held, not stuck, and keeps its target.
+    struct npc_razzashi_cobra_coa : public SmartAI
+    {
+        npc_razzashi_cobra_coa(Creature* creature) : SmartAI(creature) { }
+
+        void UpdateAI(uint32 diff) override
+        {
+            SmartAI::UpdateAI(diff);
+
+            Unit* victim = me->GetVictim();
+            if (!victim || me->IsWithinMeleeRange(victim) || me->HasUnitState(UNIT_STATE_NOT_MOVE)
+                || me->GetExactDist(&_standingAt) > 1.0f)
+            {
+                _standingAt.Relocate(me);
+                _outOfReachFor = 0;
+                return;
+            }
+
+            _outOfReachFor += diff;
+            if (_outOfReachFor >= CombatManager::EVADE_TIMER_DURATION)
+            {
+                _outOfReachFor = 0;
+                GiveUp(victim);
+            }
+        }
+
+        void EvadeTimerExpired() override
+        {
+            GiveUp(ObjectAccessor::GetUnit(*me, me->GetCannotReachTarget()));
+        }
+
+    private:
+        void GiveUp(Unit* unreachable)
+        {
+            ThreatManager& threat = me->GetThreatMgr();
+            if (unreachable && threat.GetThreatListSize() > 1 && threat.IsThreatenedBy(unreachable))
+            {
+                _outOfReachFor = 0;
+                threat.ClearThreat(unreachable);
+                me->SetCannotReachTarget();
+                return;
+            }
+
+            EnterEvadeMode(EVADE_REASON_NO_PATH);
+        }
+
+        Position _standingAt;
+        uint32 _outOfReachFor = 0;
     };
 
     // Parasitic Poison: when it ends, run out or removed, three Parasitic
@@ -480,6 +548,7 @@ namespace
 void AddCoaVenoxisScripts()
 {
     RegisterZulGurubCreatureAI(boss_venoxis_coa);
+    RegisterZulGurubCreatureAI(npc_razzashi_cobra_coa);
     RegisterSpellScript(spell_venoxis_coa_parasitic_poison);
     RegisterSpellScript(spell_venoxis_coa_snake_fangs);
 }

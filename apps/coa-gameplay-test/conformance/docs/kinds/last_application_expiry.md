@@ -127,3 +127,16 @@ existing single-duration `feed` entries regenerate byte-identical.
 
 Cultist: Teachings of Mythrax `561035` (`nzoth_duration`: Presence of N'Zoth `803037` `500707` `8000 -> 10000 ms` on
 caster; `yshaarj_duration`: Presence of Y'Shaarj `803035` `805180` `12000 -> 15000 ms` on dummy).
+
+## Melee swings and active self-buff gate (opt-in, ADR 1343, provisional)
+
+- `attack_swings`: positive integer (no `trigger_spell`, `repeat`, or `feed`). Runs `attack` -> `stop_attack` for
+  `attack_swings` melee swings against `dummy` in each arm, polling `aura` from before `attack` across the expiry
+  window and asserting `melee_damage_count` increased in both arms (missing hits return `unmeasured`). Supports
+  `forced_roll` to raise proc chance to 100%.
+- `cast_self_buff: true` (optional `cast_self_buff_power`): casts a non-passive `gate_spell` on `caster` between the
+  control and treatment arms and verifies `aura(gate_spell) == 1` before the treatment swings (missing buff returns
+  `unmeasured`).
+
+Primalist: Bash `680964` (`stun_expiry`: melee proc stun `681377`, `1000 ms`, `attack_swings: 1`,
+`cast_self_buff: true`, `forced_roll: 680964`).

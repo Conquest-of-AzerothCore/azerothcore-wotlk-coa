@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "name": "Cultist: Twilight Guardian gives one shield per Twilight Shieldtoss, from the first hit, without stacking or refreshing",
+  "contract": "Owner ruling 2026-11-29 (Cultist ADR 0038), replacing the installed tooltip's 'Additional shields add to the remaining absorb amount and refresh its duration.': the first hit of a Twilight Shieldtoss shields the Cultist for $s1% (100) of that hit's damage for $850002d (8 s); bounces add nothing, and while a Twilight Guardian shield 850002 is active a new Shieldtoss neither adds to it nor refreshes it. Once the shield expires or is used up, the next Shieldtoss gives a new one. Part 1: a fixture shield of exactly 100000 absorb is set, 2500 ms run out, then one Twilight Shieldtoss rank 804208 (level 18-24, needs an equipped shield) hits a passive dummy; the amount stays 100000 and the remaining duration stays below the 5500 ms left before the hit. Part 2: after the fixture expires, a second Shieldtoss hits the primary dummy and bounces to a second dummy 2.8 yd away; the new shield equals the primary hit's damage (ratio 1.0), while counting the bounce would read about 1.8. No absorb bonus is learned, so the shield is the raw 100% copy. spell_hit_rating 10000 removes the hit roll.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 20,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "cultist",
+      "entry": 36,
+      "faction": 7,
+      "health": 1000000,
+      "distance": 8,
+      "stationary": true
+    },
+    {
+      "id": "bounce",
+      "owner": "cultist",
+      "entry": 36,
+      "faction": 7,
+      "health": 1000000,
+      "dx": 10,
+      "dy": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 9116
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 2362
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 2362,
+      "slot": 16
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 804208
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 704889
+    },
+    {
+      "action": "assert",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 704889,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 850002,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the fixture shield holds exactly 100000 absorb",
+      "actor": "cultist",
+      "metric": "aura_amount",
+      "spell": 850002,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "wait",
+      "label": "Let 2500 ms of the fixture shield's 8 s run out",
+      "ms": 2500
+    },
+    {
+      "action": "cast",
+      "label": "Twilight Shieldtoss while the shield is active",
+      "actor": "cultist",
+      "spell": 804208,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Shieldtoss hit the dummy",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804208,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let any shield change land",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The active shield does not stack",
+      "actor": "cultist",
+      "metric": "aura_amount",
+      "spell": 850002,
+      "effect": 0,
+      "equals": 100000
+    },
+    {
+      "action": "assert",
+      "label": "The active shield is not refreshed",
+      "actor": "cultist",
+      "metric": "aura_duration_ms",
+      "spell": 850002,
+      "min": 1,
+      "max": 5500
+    },
+    {
+      "action": "assert",
+      "label": "The fixture shield expires on its own timer",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 850002,
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_total",
+      "spell": 804208,
+      "target": "dummy",
+      "save_as": "first_primary"
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804208,
+      "target": "bounce",
+      "save_as": "bounces_before"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 804208
+    },
+    {
+      "action": "cast",
+      "label": "Twilight Shieldtoss once no shield is active",
+      "actor": "cultist",
+      "spell": 804208,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second Shieldtoss hit the primary dummy",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804208,
+      "target": "dummy",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second Shieldtoss bounced to the second dummy",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804208,
+      "target": "bounce",
+      "relative_to": "bounces_before",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_total",
+      "spell": 804208,
+      "target": "dummy",
+      "save_as": "primary_hit",
+      "relative_to": "first_primary"
+    },
+    {
+      "action": "assert",
+      "label": "The new shield equals the first hit's damage, bounce excluded",
+      "actor": "cultist",
+      "metric": "aura_amount",
+      "spell": 850002,
+      "effect": 0,
+      "ratio_to": "primary_hit",
+      "min": 0.99,
+      "max": 1.01,
+      "within_ms": 1000
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Necromancer: Life For Power shield is not rescaled by the widened battleground catch-up",
-  "contract": "A level 12 Undead Necromancer (nec) and a level 29 Orc Warrior (mate) of the Horde enter a Warsong Gulch of the 10-29 bracket against two level 29 Human Warriors (a1, a2). The widened bracket lifts nec's health (+333 bare + 207 gear health = +540) and multiplies its damage, healing and absorbs by the ratio of lifted to own bare health, where a player's bare health is basehealth + 20 + 10 per Stamina above 20. From player_class_stats (CoA.ClassLevelSixtyStats.Enable defaults to 0, so ascension_class_stats is not joined; the Undead race Stamina modifier is 0): Necromancer level 12 BaseHP 170 and Stamina 30 give 170 + 20 + 100 = 290; level 29 BaseHP 393 and Stamina 41 give 393 + 20 + 210 = 623. The ratio is 623 / 290 = 2.14828 and the maximum health gain is 223 base health + 11 Stamina x 10 + 207 gear health = 540. Life For Power (705746) converts 20% of each heal taken into the shield 707194, recast with the stored amount plus the new piece and capped at maximum health before the cast. The converted piece already carries the ratio through the heal it comes from, so the shield spell itself is never scaled again: scaled_output nec to nec with 1000 healing and spell 707194 gives 1000, while an ordinary self heal (Flash Heal 2061) gives round(1000 x 2.14828) = 2148. Greater Heal 25213 (coa-dbc-viewer record: EffectBasePoints 1247, EffectDieSides 218, BaseLevel 68, ManaCostPercentage 32) heals at least 1248 before the ratio for a caster below its base level and costs 32% of the level 12 base mana 218 = 70, so nec's mana is set to 200 before each cast. Warsong Gulch autocasts PvP - Battleground - Dampening 74411 (spell_area 3277), whose effects lower healing taken (aura 136) and absorb amounts (aura 317) by 20% (EffectBasePoints -21). One heal therefore heals at least 1248 x 0.8 x 2.148 = 2145 and converts at least 428, more than half of the lifted maximum health (830), so from the second heal on each recast carries stored + room = maximum health and Dampening leaves int(0.8 x maximum health): after twelve heals the shield holds between 0.799 and 0.8 of maximum health. With the shield scaled again on each recast, the first heal alone produced about 428 x 0.8 x 2.148 = 735, and subsequent hits above maximum health would breach the cap; the shield must never exceed it after any heal. No assertion depends on a critical heal or another random roll: a critical heal only converts more, and the cap bounds it.",
+  "contract": "A level 12 Undead Necromancer (nec) and a level 29 Orc Warrior (mate) of the Horde enter a Warsong Gulch of the 10-29 bracket against two level 29 Human Warriors (a1, a2). The widened bracket lifts nec's health (+333 bare + 207 gear health = +540) and multiplies its damage, healing and absorbs by the ratio of lifted to own bare health, where a player's bare health is basehealth + 20 + 10 per Stamina above 20. From player_class_stats (CoA.ClassLevelSixtyStats.Enable defaults to 0, so ascension_class_stats is not joined; the Undead race Stamina modifier is 0): Necromancer level 12 BaseHP 170 and Stamina 30 give 170 + 20 + 100 = 290; level 29 BaseHP 393 and Stamina 41 give 393 + 20 + 210 = 623. The ratio is 623 / 290 = 2.14828 and the maximum health gain is 223 base health + 11 Stamina x 10 + 207 gear health = 540. Life For Power (705746) converts 20% of each heal taken into the shield 707194, recast with the stored amount plus the new piece and capped at 10% of maximum health before the cast. The converted piece already carries the ratio through the heal it comes from, so the shield spell itself is never scaled again: scaled_output nec to nec with 1000 healing and spell 707194 gives 1000, while an ordinary self heal (Flash Heal 2061) gives round(1000 x 2.14828) = 2148. Greater Heal 25213 (coa-dbc-viewer record: EffectBasePoints 1247, EffectDieSides 218, BaseLevel 68, ManaCostPercentage 32) heals at least 1248 before the ratio for a caster below its base level and costs 32% of the level 12 base mana 218 = 70, so nec's mana is set to 200 before each cast. Warsong Gulch autocasts PvP - Battleground - Dampening 74411 (spell_area 3277), whose effects lower healing taken (aura 136) and absorb amounts (aura 317) by 20% (EffectBasePoints -21). One heal therefore heals at least 1248 x 0.8 x 2.148 = 2145 and converts at least 428, more than the whole cap (10% of the lifted maximum health 830 = 83), so every recast carries stored + room = int(0.1 x maximum health) and Dampening leaves int(0.8 x int(0.1 x maximum health)): after twelve heals the shield holds between 0.08 - 1.8 / maximum health (0.0778 at 830) and 0.08 of maximum health. With the shield scaled again on each recast, the first heal alone would produce about 83 x 0.8 x 2.148 = 142, above the cap; the shield must never exceed 10% of maximum health after any heal. No assertion depends on a critical heal or another random roll: a critical heal only converts more, and the cap bounds it.",
   "timeout_ms": 300000,
   "location": {
     "map": 0,
@@ -412,11 +412,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 1: the shield never exceeds lifted maximum health",
+      "label": "heal 1: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -436,11 +436,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 2: the shield never exceeds lifted maximum health",
+      "label": "heal 2: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -460,11 +460,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 3: the shield never exceeds lifted maximum health",
+      "label": "heal 3: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -484,11 +484,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 4: the shield never exceeds lifted maximum health",
+      "label": "heal 4: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -508,11 +508,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 5: the shield never exceeds lifted maximum health",
+      "label": "heal 5: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -532,11 +532,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 6: the shield never exceeds lifted maximum health",
+      "label": "heal 6: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -556,11 +556,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 7: the shield never exceeds lifted maximum health",
+      "label": "heal 7: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -580,11 +580,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 8: the shield never exceeds lifted maximum health",
+      "label": "heal 8: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -604,11 +604,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 9: the shield never exceeds lifted maximum health",
+      "label": "heal 9: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -628,11 +628,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 10: the shield never exceeds lifted maximum health",
+      "label": "heal 10: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -652,11 +652,11 @@
     },
     {
       "action": "assert",
-      "label": "heal 11: the shield never exceeds lifted maximum health",
+      "label": "heal 11: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
@@ -676,21 +676,21 @@
     },
     {
       "action": "assert",
-      "label": "heal 12: the shield never exceeds lifted maximum health",
+      "label": "heal 12: the shield never exceeds 10% of lifted maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "max": 1,
+      "max": 0.1,
       "actor": "nec"
     },
     {
       "action": "assert",
-      "label": "twelve heals fill the shield to the Dampening share of maximum health",
+      "label": "twelve heals fill the shield to the Dampening share of 10% of maximum health",
       "metric": "aura_amount",
       "spell": 707194,
       "ratio_to": "mh",
-      "min": 0.799,
-      "max": 0.8,
+      "min": 0.0778,
+      "max": 0.08,
       "actor": "nec"
     }
   ]

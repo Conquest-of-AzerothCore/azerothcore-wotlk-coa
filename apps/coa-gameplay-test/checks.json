@@ -614,6 +614,20 @@
         "wildcard-solar-strike-five-points-6806"
       ],
       "args": []
+    },
+    {
+      "script": "check_cursed_helper_picks.py",
+      "scenarios": [
+        "cursed-clumsiness-picks-helper"
+      ],
+      "args": []
+    },
+    {
+      "script": "check_cursed_helper_picks.py",
+      "scenarios": [
+        "cursed-sickness-picks-helper"
+      ],
+      "args": []
     }
   ]
 }

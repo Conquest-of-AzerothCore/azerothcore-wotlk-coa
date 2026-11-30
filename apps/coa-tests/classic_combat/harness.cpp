@@ -188,6 +188,7 @@ struct SpellInfo
     }
     bool IsAffectingArea() const { return false; }
     bool IsPositive() const { return false; }
+    SpellInfo const* GetFirstRankSpell() const { return this; }
 };
 struct AuraEffect
 {

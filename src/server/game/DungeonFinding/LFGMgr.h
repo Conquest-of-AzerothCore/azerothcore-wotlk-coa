@@ -535,6 +535,8 @@ namespace lfg
         LfgDungeonSet GetRandomAndSeasonalDungeons(uint8 level, uint8 expansion);
         /// Teleport a player to/from selected dungeon
         void TeleportPlayer(Player* player, bool out, WorldLocation const* teleportLocation = nullptr);
+        /// Teleport the last member of a finished dungeon's group out once no loot roll is open
+        void TeleportLastMemberOutOfFinishedDungeon(Group* group);
         /// Inits new proposal to boot a player
         void InitBoot(ObjectGuid gguid, ObjectGuid kicker, ObjectGuid victim, std::string const& reason);
         /// Updates player boot proposal with new player answer

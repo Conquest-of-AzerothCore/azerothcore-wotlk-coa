@@ -128,6 +128,7 @@ namespace
         NPC_SON_OF_HAKKAR   = 11357,
         NPC_BLOODSEEKER_BAT = 11368,
         NPC_ZULIAN_PROWLER  = 15101,
+        NPC_SPAWN_OF_MARLI  = 15041,
         NPC_WORLD_TRIGGER   = 12999,
         NPC_HEART_OF_HAKKAR = 92005,
         NPC_AVATAR_OF_BETHEKK    = 666988,
@@ -152,6 +153,7 @@ namespace
         EVENT_FIERCE_BLOW,
         EVENT_BLOODSEEKER_BATS,
         EVENT_ZULIAN_PROWLERS,
+        EVENT_MARLI_SPIDERS,
     };
 
     enum Actions
@@ -171,6 +173,7 @@ namespace
     constexpr int32 DRAIN_HEALTH_STEP    = 15;
     constexpr uint8 BAT_WAVE             = 6;
     constexpr uint8 PROWLER_WAVE         = 4;
+    constexpr uint8 SPIDER_WAVE          = 4;
     constexpr Milliseconds ADD_WAVE_INTERVAL = 45s;
     Position const ADD_PLATFORMS[] =
     {
@@ -232,6 +235,12 @@ namespace
             _siphoning = false;
             _pools.clear();
             _clock.Reset();
+        }
+
+        void JustRespawned() override
+        {
+            if (!me->IsEngaged())
+                Reset();
         }
 
         void JustEngagedWith(Unit* /*who*/) override
@@ -312,6 +321,8 @@ namespace
             }
             else if (loa.priest == DATA_JEKLIK)
                 _clock.ScheduleEvent(EVENT_BLOODSEEKER_BATS, 0ms);
+            else if (loa.priest == DATA_MARLI)
+                _clock.ScheduleEvent(EVENT_MARLI_SPIDERS, 0ms);
         }
 
         void SummonWave(uint32 entry, uint8 count)
@@ -343,6 +354,7 @@ namespace
                 loa.avatar.Despawn(me);
             ClearWill();
             me->RemoveAllDynObjects();
+            ResetEncounter(me, why);
             BossAI::EnterEvadeMode(why);
             CleanseCorruptedBlood();
             Talk(SAY_EVADE);
@@ -524,6 +536,10 @@ namespace
                     case EVENT_ZULIAN_PROWLERS:
                         SummonWave(NPC_ZULIAN_PROWLER, PROWLER_WAVE);
                         _clock.ScheduleEvent(EVENT_ZULIAN_PROWLERS, ADD_WAVE_INTERVAL);
+                        break;
+                    case EVENT_MARLI_SPIDERS:
+                        SummonWave(NPC_SPAWN_OF_MARLI, SPIDER_WAVE);
+                        _clock.ScheduleEvent(EVENT_MARLI_SPIDERS, ADD_WAVE_INTERVAL);
                         break;
                     default:
                         break;
