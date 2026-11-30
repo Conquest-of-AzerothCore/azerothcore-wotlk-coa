@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Heroic dungeon difficulty: the default 100% leaves Heroic creatures unchanged",
+  "contract": [
+    "With CoA.DungeonDifficulty.Heroic.* at their default 100 and no dungeon_difficulty key, a Heroic Stockade",
+    "instance (map 34, Ascension difficulty request 1 = DUNGEON_DIFFICULTY_HEROIC) keeps its calibrated values.",
+    "Bruegal Ironknuckle (1720) spawns with his coa_dungeon_health Heroic row, 377077. The module damage-taken hooks",
+    "return a fixed 1000 unchanged for his melee, for the physical spell Heroic Strike (78, SchoolMask 1) and for the",
+    "magic spell Fireball (133, SchoolMask 4): neither spell has a coa_dungeon_spell_damage row, 1720 has no",
+    "coa_dungeon_creature_damage row, he is in coa_dungeon_bosses and a summon, so the 460 trash cap is exempt, and",
+    "the Mythic+, Normal-tuning and Destiny Weaver hooks do not apply to a walked-in Heroic instance. Bruegal is summoned",
+    "through the map (unowned), because creatures summoned by players are never scaled."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "hero", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "hero", "value": 5000000, "maximum": 5000000 },
+    { "action": "ascension_dungeon_difficulty_packet", "actor": "hero", "value": 1 },
+    { "action": "wait", "ms": 250 },
+    { "action": "teleport", "actor": "hero", "map": 34, "x": 54.23, "y": 0.28, "z": -18.34 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "CONTROL: the hero is in the Stockade", "actor": "hero", "metric": "map_id",
+      "equals": 34 },
+    { "action": "assert", "label": "CONTROL: the instance is Heroic", "actor": "hero", "metric": "map_difficulty",
+      "equals": 1 },
+    { "action": "summon", "actor": "hero", "entry": 1720, "as": "bruegal", "distance": 30, "unowned": true },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "Heroic Bruegal keeps his coa_dungeon_health value", "actor": "bruegal",
+      "metric": "max_health", "equals": 377077 },
+    { "action": "assert", "label": "Heroic melee damage is unchanged", "actor": "hero",
+      "metric": "script_melee_damage_taken", "target": "bruegal", "equals": 1000 },
+    { "action": "assert", "label": "Heroic physical spell damage is unchanged", "actor": "hero",
+      "metric": "script_spell_damage_taken", "spell": 78, "target": "bruegal", "equals": 1000 },
+    { "action": "assert", "label": "Heroic magic spell damage is unchanged", "actor": "hero",
+      "metric": "script_spell_damage_taken", "spell": 133, "target": "bruegal", "equals": 1000 }
+  ]
+}

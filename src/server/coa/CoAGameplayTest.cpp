@@ -30,6 +30,7 @@
 #include "ClientDBC.h"
 #include "CoAChatLog.h"
 #include "CoACreatureScaling.h"
+#include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
 #include "CoAPtrCharacterCopy.h"
 #include "Config.h"
@@ -2498,6 +2499,26 @@ public:
         Require(_timeout > 0 && _timeout <= MaximumTimeoutMs(_schema, accelerated), "Invalid scenario timeout");
         if (_scenario.get<bool>("creature_scaling", false))
             _creatureScaling.emplace();
+        if (auto difficulty = _scenario.get_child_optional("dungeon_difficulty"))
+        {
+            DungeonTuning::HeroicPercentages heroic;
+            heroic.health = difficulty->get<float>("heroic.health", heroic.health);
+            heroic.physicalDamage = difficulty->get<float>("heroic.physical_damage", heroic.physicalDamage);
+            heroic.magicDamage = difficulty->get<float>("heroic.magic_damage", heroic.magicDamage);
+            std::map<uint32, DungeonTuning::HeroicMapPercentages> heroicMaps;
+            if (auto maps = difficulty->get_child_optional("heroic.maps"))
+                for (auto const& [mapKey, node] : *maps)
+                {
+                    DungeonTuning::HeroicMapPercentages& percentages = heroicMaps[uint32(std::stoul(mapKey))];
+                    if (auto value = node.get_optional<float>("health"))
+                        percentages.health = *value;
+                    if (auto value = node.get_optional<float>("physical_damage"))
+                        percentages.physicalDamage = *value;
+                    if (auto value = node.get_optional<float>("magic_damage"))
+                        percentages.magicDamage = *value;
+                }
+            _dungeonDifficulty.emplace(heroic, heroicMaps);
+        }
         if (_scenario.get<bool>("ptr_character_copy", false))
         {
             std::string const interruption = _scenario.get<std::string>("ptr_character_copy_interruption", "");
@@ -10261,6 +10282,7 @@ private:
     std::optional<Target> _encounterBoss;
     QueryCallbackProcessor _queries;
     std::optional<CreatureScaling::TestOverride> _creatureScaling;
+    std::optional<DungeonTuning::TestOverride> _dungeonDifficulty;
     std::optional<PtrCharacterCopy::TestOverride> _ptrCharacterCopy;
     std::optional<AscensionVanityOwnership::TestOverride> _vanityOwnership;
     std::optional<TwoSideConfig> _twoSide;
