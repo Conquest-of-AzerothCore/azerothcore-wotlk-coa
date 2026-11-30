@@ -1,0 +1,2127 @@
+{
+  "schema": 1,
+  "name": "Reaper Wraithblade spell power coefficient arms (806823)",
+  "contract": "Reaper ADR 0025 addendum regression (Wraithblade 806823, claim 348): the tooltip names ${$m2+0+$sp*0.625+$ap*0.18} Shadow damage. The spell power term is spell_bonus_data direct_bonus 0.625 on the first rank 805258, read by Unit::SpellDamageBonusDone for Effect[1]; the weapon part (Effects 0 and 2) does not read spell power. Two arms, each with its own level-60 dummy 36 in front: base and sp (player fixture spell_power 3000); both learn 806823 with Heavy Spear 15811 and cast it 20 times (cooldown reset, 1000 Runic Power). Samples are non-critical landed plus resisted 806823 hits per cast. check_reaper_power_coefficients.py --power spell_power judges the spell power slope inside the G-19 band (+-5%) around 0.625 x m (m = base spell_damage_done probe / (1000 + 0.18 x base attack power + 0.625 x base spell power)) with a 99% half-width at most 0.8 of half the band, and requires equal attack power in both arms. Without the term the slope is 0.",
+  "timeout_ms": 600000,
+  "players": [
+    {
+      "id": "base",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "sp",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 3000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_base",
+      "owner": "base",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": 0.75,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_sp",
+      "owner": "sp",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": -0.75,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "base",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "base",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "base equipped_item 15",
+      "actor": "base",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "base knows_spell 806823",
+      "actor": "base",
+      "metric": "knows_spell",
+      "spell": 806823,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "base attack_power",
+      "actor": "base",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base ranged_attack_power",
+      "actor": "base",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base spell_power",
+      "actor": "base",
+      "metric": "spell_power",
+      "school": 5,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base first_rank_spell 806823",
+      "actor": "base",
+      "metric": "first_rank_spell",
+      "spell": 806823,
+      "equals": 805258
+    },
+    {
+      "action": "assert",
+      "label": "base probe spell_damage_done 806823",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 806823,
+      "effect": 1,
+      "target": "dummy_base",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base probe melee_spell_damage_done 806823",
+      "actor": "base",
+      "metric": "melee_spell_damage_done",
+      "spell": 806823,
+      "target": "dummy_base",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "add_item",
+      "actor": "sp",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "sp",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "sp",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "sp",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "sp",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "sp",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "sp equipped_item 15",
+      "actor": "sp",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "sp knows_spell 806823",
+      "actor": "sp",
+      "metric": "knows_spell",
+      "spell": 806823,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "sp attack_power",
+      "actor": "sp",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp ranged_attack_power",
+      "actor": "sp",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp spell_power",
+      "actor": "sp",
+      "metric": "spell_power",
+      "school": 5,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp first_rank_spell 806823",
+      "actor": "sp",
+      "metric": "first_rank_spell",
+      "spell": 806823,
+      "equals": 805258
+    },
+    {
+      "action": "assert",
+      "label": "sp probe spell_damage_done 806823",
+      "actor": "sp",
+      "metric": "spell_damage_done",
+      "spell": 806823,
+      "effect": 1,
+      "target": "dummy_sp",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp probe melee_spell_damage_done 806823",
+      "actor": "sp",
+      "metric": "melee_spell_damage_done",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #0",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #0",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #0",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #0",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #1",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #1",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #1",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #1",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #2",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #2",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #2",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #2",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #3",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #3",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #3",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #3",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #4",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #4",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #4",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #4",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #5",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #5",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #5",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #5",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #6",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #6",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #6",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #6",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #7",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #7",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #7",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #7",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #8",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #8",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #8",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #8",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #9",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #9",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #9",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #9",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #10",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #10",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #10",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #10",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #11",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #11",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #11",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #11",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #12",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #12",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #12",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #12",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #13",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #13",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #13",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #13",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #14",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #14",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #14",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #14",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #15",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #15",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #15",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #15",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #16",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #16",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #16",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #16",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #17",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #17",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #17",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #17",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #18",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #18",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #18",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #18",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 806823,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 total #19",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 count #19",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sp",
+      "spell": 806823
+    },
+    {
+      "action": "set_power",
+      "actor": "sp",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sp",
+      "spell": 806823,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 total #19",
+      "actor": "sp",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 count #19",
+      "actor": "sp",
+      "metric": "spell_log_count",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "label": "drain",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 cast_count",
+      "actor": "base",
+      "metric": "spell_cast_count",
+      "spell": 806823,
+      "equals": 20
+    },
+    {
+      "action": "assert",
+      "label": "base attack_power end",
+      "actor": "base",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base ranged_attack_power end",
+      "actor": "base",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base spell_power end",
+      "actor": "base",
+      "metric": "spell_power",
+      "school": 5,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 absorb total",
+      "actor": "base",
+      "metric": "spell_absorb_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 806823 resist total",
+      "actor": "base",
+      "metric": "spell_resist_total",
+      "spell": 806823,
+      "target": "dummy_base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 cast_count",
+      "actor": "sp",
+      "metric": "spell_cast_count",
+      "spell": 806823,
+      "equals": 20
+    },
+    {
+      "action": "assert",
+      "label": "sp attack_power end",
+      "actor": "sp",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp ranged_attack_power end",
+      "actor": "sp",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp spell_power end",
+      "actor": "sp",
+      "metric": "spell_power",
+      "school": 5,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 absorb total",
+      "actor": "sp",
+      "metric": "spell_absorb_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "sp 806823 resist total",
+      "actor": "sp",
+      "metric": "spell_resist_total",
+      "spell": 806823,
+      "target": "dummy_sp",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    }
+  ]
+}

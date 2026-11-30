@@ -46,3 +46,16 @@ through `SpellMgr::GetSpellBonusData`. `direct_bonus` stays 0 (the `$sp*0.625` t
   slope would be 0.35357.
 - Observation, not changed: the hits record resisted damage (base 1129 / 1333, ap 8257 / 9254 over 20 hits per arm)
   although the tooltip says "ignoring resistances".
+
+## Addendum: the spell power term (mentor decision M-r11-5, 2026-11-30)
+
+- Read before the change (run `20261130-171334`, catalog scenario `reaper-wraithblade-spell-power-arms.json`, player
+  spell power fixture 3000 in the sp arm): base mean 633.90, sp mean 638.30, slope 0.00147 [-0.00320, 0.00613];
+  `spell_damage_done` probe 1070 in both arms. The `$sp*0.625` term was absent (`direct_bonus` 0).
+- `rev_20261130_121_reaper_wraithblade_spell_power.sql` replaces the row with `(805258, 0.625, 0, 0.18, 0)`;
+  `rev_20261130_120` is kept. Ranks inherit it as above; the weapon part does not read spell power.
+- Regression: `reaper-wraithblade-spell-power-arms.json`, judged by `check_reaper_power_coefficients.py 806823 --power
+  spell_power`: spell power slope inside the G-19 band around 0.625 x m (m = base probe / (1000 + 0.18 x attack power
+  + 0.625 x spell power)), equal attack power in both arms. Run `20261130-171534`: base mean 639.55, sp mean 2505.15,
+  probe 1070 / 2945, slope 0.62187 [0.61705, 0.62668] against 0.62446 (band 0.59324-0.65569); the attack power arms
+  in the same run read 0.53326 [0.53040, 0.53612] against 0.53342.
