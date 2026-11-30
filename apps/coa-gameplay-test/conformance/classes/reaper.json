@@ -3253,6 +3253,169 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "705418 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 9 + 1 = +10, mask word 1 0x400 = Soulrend debuff 573320 (SpellFamilyFlags[1] 1024). 573320 Effect[0] aura 338 SPELL_AURA_ASCENSION_MOD_IGNORE_ARMOR_PCT BasePoints 19 + 1 = 20 ('ignore $s1% Armor'). Soulrend 572342 (Soul Infusion, 3 Reaped Souls and 823764 set at each phase start, Haunter 705410 shape) applies 573320 to the dummy: amount 20 without the talent, 30 with it (flat points, as claim 54)."
+    },
+    {
+      "spell": 805205,
+      "kind": "metric_delta",
+      "name": "Darkrend Scythe (applications at 0, +2, +4 s end 10 s after the first)",
+      "variant": "first_expiry",
+      "label_suffix": "first_expiry",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 504537,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 300,
+      "setup_casts": [
+        504537,
+        504537
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704256
+      },
+      "before_expected": 3,
+      "expected": 3,
+      "after_expiry_expected": 0,
+      "wait_ms": 5400,
+      "expiry_wait_ms": 1200,
+      "tolerance": 0,
+      "expire_ms": 11000,
+      "observe_source": "M-r3-9. Darkrend Scythe 805205 Effect[0] aura 42 triggers the bleed 704256 (StackAmount 5, DurationIndex 1 = 10000 ms) from Crow's Harvest damage. Crow's Harvest 504537 at 0, +2000 and +4000 ms at the dummy: talent known from the start (Haunter _ends shape): uncast before phase 0 stacks; after the casts 3 stacks 5400 ms after the third cast (9400 ms after the first) and 0 at 10600 ms after the first: the bleed ends 10 s after the first application. A refresh would keep it until 14000 ms. Live (coa-history raw, logs 2026-08-16 and 2026-08-30): 527 bleeds with 2+ applications end about 10 s after the first application, 0-9 s after the last (scratch/darkrend-live.txt). Stock refreshing-aura control not built (no castable stock stacking aura found in the time box). The before phase also casts (gate_timing start): its read at 9400 ms is the presence read (3); the after phase repeats the casts and reads presence and the 10600 ms expiry.",
+      "gate_timing": "start",
+      "cast_in_before": false
+    },
+    {
+      "spell": 807415,
+      "kind": "metric_delta",
+      "name": "Crimson Thirst (Physical damage grants a stack)",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Your Physical damage dealt to enemies now grants Crimson Thirst for $805709d,",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807416
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "807415 Effect[0] aura 42; aura_ascension_crimson_thirst (AscensionReaperSecondary.cpp:198-216) casts 807416 on the owner when its Physical damage hits an enemy. One Reap 573303 (Physical) at the dummy: 0 stacks without 807415, 1 with it."
+    },
+    {
+      "spell": 807415,
+      "kind": "metric_delta",
+      "name": "Crimson Thirst (lasts $805709d = 20 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Your Physical damage dealt to enemies now grants Crimson Thirst for $805709d,",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 807416
+      },
+      "before_expected": 0,
+      "expected": 19500,
+      "tolerance": 500,
+      "wait_ms": 500,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip duration token $805709d: 805709 DurationIndex 18 = 20000 ms (SpellDuration.dbc). The granted stack 807416 has DurationIndex 8 = 15000 ms. Remaining duration of 807416 500 ms after one Reap: 0 without the talent, 19500 expected by the tooltip (14500 would follow 807416's own DBC duration)."
+    },
+    {
+      "spell": 807415,
+      "kind": "hit_ratio",
+      "name": "Crimson Thirst (next Murder +10% damage, one stack)",
+      "variant": "murder_bonus",
+      "label_suffix": "murder_bonus",
+      "quote": "@s:807416:0@",
+      "expected": 1.1,
+      "observe_spell": 504622,
+      "cast_power": 300,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            807416,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "void_on_cast_failure": true,
+      "expected_source": "807416 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE (MiscValue 0), BasePoints 9 + 1 = +10% ($s1), mask word 1 0x40 = Murder 504622 (SpellFamilyFlags[1] 64). One stack set before each trial (the Murder cast removes it, AscensionReaperSecondary.cpp:138-143). Shadow Murder with 823764 in both arms; non-critical hits; ratio 1.10.",
+      "parts": 3
+    },
+    {
+      "spell": 807415,
+      "kind": "metric_delta",
+      "name": "Crimson Thirst (5 stacks: Murder heals 50% of its damage)",
+      "variant": "heal_share",
+      "label_suffix": "heal_share",
+      "quote": "@s:807416:0@",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 300,
+      "caster_health": [
+        1000,
+        100000
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          807416,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807545,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 504622,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.01,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "reaper_secondary_hits (AscensionReaperSecondary.cpp:126-171): a Murder cast with 5+ Crimson Thirst 807416 stacks heals through 807545 for damage x 807417 Effect[0] (BasePoints 49 + 1 = 50, $807417s1). Murder 504622 at the dummy: with no stack no heal (0), with 5 stacks heal / damage 0.50. Caster held at 1000 of 100000 health. prove-12: after_auras run before phase_auras, so a 4-stack phase aura overwrote the 5 stacks (incorrect test)."
     }
   ],
   "player_observations": [],
