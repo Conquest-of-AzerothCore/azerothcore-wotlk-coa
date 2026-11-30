@@ -3633,6 +3633,94 @@
       "expire_ms": 11000,
       "void_on_cast_failure": true,
       "observe_source": "504309 Effect[0] aura 42 PROC_TRIGGER_SPELL 572768 on a Spectral Scythe cast (AscensionReaperTalentProcs.h:22: 500484, 500576, 561293); 572768 DurationIndex 1 = 10000 ms ($572768d), Effect[0] aura 354 BasePoints 4 + 1 = 5 ($572768s1); aura_ascension_reaper_siphon_anima (AscensionReaperTalentProcs.cpp:259-275) casts 504306 on the caster for damage x 5 / 100 of each damaging hit the caster deals. 504306 SPELL_ATTR2_CANT_CRIT, SPELL_ATTR3_IGNORE_CASTER_MODIFIERS; the reference character has no known auras. 572768 gone 10400 ms after the Scythe: (9580, 10400] ms against 10000."
+    },
+    {
+      "spell": 805716,
+      "name": "Spectral Warden (shield on 8 of 10 players)",
+      "kind": "metric_delta",
+      "variant": "shield_cap",
+      "label_suffix": "shield_cap",
+      "quote": "and apply an absorption shield to up to $i allies within $a2 yds,",
+      "trigger_spell": 805716,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 805716
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 9,
+        "sum_all_players": true,
+        "reach_source": "805716 Effect[1] TargetB 30 TARGET_UNIT_SRC_AREA_ALLY checks TARGET_CHECK_ALLY, _IsValidAssistTarget only (Spell.cpp:9400-9404), so raid subgroups 2..4 are reached"
+      },
+      "observe_source": "805716 Effect[1] aura 69 SCHOOL_ABSORB, TargetA 22 TARGET_SRC_CASTER, TargetB 30 TARGET_UNIT_SRC_AREA_ALLY (TARGET_CHECK_ALLY: any valid assist target, Spell.cpp:9400-9404, not only the party), EffectRadiusIndex 9 = SpellRadius 9 20 yd ($a2), MaxAffectedTargets 8 ($i, the area selection keeps at most that many, Spell.cpp:1414). Nine grouped allies at the caster's spawn (ally5 to ally9 in raid subgroup 2) and the caster: 10 candidates inside 20 yd; one real Spectral Warden cast: the shield aura summed over the caster and the nine allies reads 8. No cast in the before phase (0)."
+    },
+    {
+      "spell": 805716,
+      "name": "Spectral Warden (shield reaches an ally at 18 yd)",
+      "kind": "metric_delta",
+      "variant": "shield_radius_in",
+      "label_suffix": "shield_radius_in",
+      "quote": "and apply an absorption shield to up to $i allies within $a2 yds,",
+      "trigger_spell": 805716,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 805716
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2
+      },
+      "ally_offsets": {
+        "ally": 18,
+        "ally2": 22
+      },
+      "observe_source": "805716 Effect[1] aura 69 SCHOOL_ABSORB, TargetA 22 TARGET_SRC_CASTER, TargetB 30 TARGET_UNIT_SRC_AREA_ALLY (TARGET_CHECK_ALLY: any valid assist target, Spell.cpp:9400-9404, not only the party), EffectRadiusIndex 9 = SpellRadius 9 20 yd ($a2), MaxAffectedTargets 8 ($i, the area selection keeps at most that many, Spell.cpp:1414). Ally at 18 yd (10% inside 20 yd) holds the shield after one real cast; ally2 at 22 yd (shield_radius_out) does not."
+    },
+    {
+      "spell": 805716,
+      "name": "Spectral Warden (no shield on an ally at 22 yd)",
+      "kind": "metric_delta",
+      "variant": "shield_radius_out",
+      "label_suffix": "shield_radius_out",
+      "quote": "and apply an absorption shield to up to $i allies within $a2 yds,",
+      "trigger_spell": 805716,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "ally2",
+      "metric": "aura",
+      "fields": {
+        "spell": 805716
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2
+      },
+      "ally_offsets": {
+        "ally": 18,
+        "ally2": 22
+      },
+      "observe_source": "805716 Effect[1] aura 69 SCHOOL_ABSORB, TargetA 22 TARGET_SRC_CASTER, TargetB 30 TARGET_UNIT_SRC_AREA_ALLY (TARGET_CHECK_ALLY: any valid assist target, Spell.cpp:9400-9404, not only the party), EffectRadiusIndex 9 = SpellRadius 9 20 yd ($a2), MaxAffectedTargets 8 ($i, the area selection keeps at most that many, Spell.cpp:1414). Ally2 at 22 yd (10% beyond 20 yd, more than a player's object size past the edge) never holds the shield; the ally at 18 yd does (shield_radius_in)."
     }
   ],
   "player_observations": [],
