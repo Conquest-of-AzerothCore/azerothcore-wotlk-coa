@@ -4700,6 +4700,13 @@ def behaviour_threat_slope_verdict(base: Verdict, run: Run, model: dict) -> Verd
         return replace(base, explanation=missing_measurement(run, missing))
     cast, before, after, threat = (float(run.values[label]) for label in labels)
     expected = float(model['expected'])
+    for label in model.get('setup_aura_labels', ()):
+        if run.values.get(label) is None:
+            return replace(base, explanation=missing_measurement(run, label))
+        if float(run.values[label]) <= 0:
+            return replace(base, status='unmeasured', expected=expected,
+                           explanation=f'{label} {float(run.values[label]):g}: the setup cast left no aura on the '
+                                       f'caster, so the trial is void')
     for label in model.get('unlanded_labels', ()):
         if run.values.get(label) is None:
             return replace(base, explanation=missing_measurement(run, label))
