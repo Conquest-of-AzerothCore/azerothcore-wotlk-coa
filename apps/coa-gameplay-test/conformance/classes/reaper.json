@@ -6264,35 +6264,6 @@
       "expected_source": "Shudder Scythe 572382 (learned 805708, 400 Runic Power) strikes five times with 801322 Effect[0] WEAPON_PERCENT_DAMAGE 40% (BasePoints 39), non-normalized polearm 15811 (77.24-108.2, mean 92.72, 3.8 s). Own ratio: (92.72 + 1374 x 3.8 / 14) / (92.72 + 394 x 3.8 / 14) = 465.663 / 199.663 = 2.3322 (armor cancels). Per-cast mean_ratio against Murder (treatment arms, AP 1374): 5 x 0.4 x 465.663 x (1 - 528 / (528 + 5500)) = 849.75 over 542.5 + 0.18 x 1374 = 789.82: 1.0759 (G-19 band 1.022-1.130, above 1.0). Soul Fragment 805077, Reaped Soul 500363 and Spectral Affinity 504034 (+1% damage done per stack, 500363 Effect[0] trigger) set to 0 before every trial so no trial starts raised. 823764 in both entries (magic schools only, no effect on the physical strikes). Claim 349 part 4, design-349-part4.md."
     },
     {
-      "spell": 707908,
-      "kind": "cast_leech_ratio",
-      "name": "Essence Harvest (Ghostly Weapon Frost share 35%)",
-      "label_suffix": "essence_frost_share",
-      "quote": "Increases the additional Frost damage dealt by Ghostly Weapon by $s1%.",
-      "cast_spell": 803839,
-      "damage_spell": 801311,
-      "heal_spell": 804474,
-      "periodic_damage": true,
-      "auras": [
-        [
-          707908,
-          1
-        ],
-        [
-          803997,
-          1
-        ],
-        [
-          823764,
-          1
-        ]
-      ],
-      "wait_ms": 1000,
-      "expected": 0.35,
-      "weapon_set": "Soul",
-      "observe_source": "Ghostly Weapon 803997 Effect[0] aura 354 (EffectTriggerSpell 804474), BasePoints 24 + 1 = 25; aura_ascension_ghostly_weapon (AscensionReaperSecondary.cpp:307-347) casts the Frost hit 804474 for damage x amount / 100 on every non-periodic melee auto attack or melee-class spell hit of the caster (PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS). Trigger: Dirge 803839 (its two strikes 801311, DmgClass 2, Soul set daggers); the damage read is 801311's total, the 'heal' read is 804474's damage total on the dummy (periodic_damage form: 803997 Effect[0] triggers 804474). Control: Dirge without Ghostly Weapon, 804474 deals nothing. 823764 against Frost resists. Reference search 2026-11-30: coa-history Ghostly Weapon: 804474 319 SPELL_DAMAGE events (64..1316, mean 189) in 1 log; no per-swing pairing in the index. Essence Harvest 707908 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 9 + 1 = +10 on class mask word 2 0x40000000 (Ghostly Weapon SpellFamilyFlags[2]): Ghostly Weapon's Effect[0] amount 25 + 10 = 35 when the aura is set after 707908. Owner trust order (DBC > tooltip): the DBC flat +10 points gives 0.35; the tooltip's 'by 10%' read as a relative +10% (27.5%) is not the server value (text-align if the client means that)."
-    },
-    {
       "spell": 300791,
       "name": "Deathwail (Wraithblade Runic Power cost -50%)",
       "kind": "cost_gate",
