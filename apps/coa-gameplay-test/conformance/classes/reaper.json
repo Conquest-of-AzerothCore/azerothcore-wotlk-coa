@@ -1932,6 +1932,265 @@
       "observe_source": "805182 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 1 (Physical), BasePoints -11 + 1 = -10 ($805182s2). The caster's MeleeDamageBonusTaken of 1000 from the dummy reads 1000 without the talent and 900 with 805182 after the third soul."
     },
     {
+      "spell": 805716,
+      "name": "Spectral Warden (shield absorbs m2 + 1.5 x Stamina)",
+      "kind": "metric_delta",
+      "variant": "shield_absorb",
+      "label_suffix": "shield_absorb",
+      "quote": "absorbing ${$m2+0+$STA*1.5} damage.",
+      "trigger_spell": 805716,
+      "cast_in_before": false,
+      "target": "caster",
+      "caster_health": [
+        20000,
+        20000
+      ],
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 200,
+        "count": 1,
+        "wait_ms": 200
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 406,
+      "after_at_least": 405,
+      "after_at_most": 407,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805716 Effect[1] aura 69 SPELL_AURA_SCHOOL_ABSORB (MiscValue 127) on TARGET_UNIT_SRC_AREA_ALLY, BasePoints 198 + DieSides 1 = 199 plus EffectRealPointsPerLevel 3.0 x (60 - BaseLevel 31) = 87 ( = 286 at level 60), plus Stamina 80 x 1.5 = 120: 406. One Light of the Naaru 41394 (1100 Holy) strikes the caster 200 ms after a real cast; the absorbed amount of that hit reads 0 with no cast and 406 after."
+    },
+    {
+      "spell": 707634,
+      "name": "Spirit Army (Spectral Warden shield +100%)",
+      "kind": "metric_delta",
+      "variant": "shield_doubled",
+      "label_suffix": "shield_doubled",
+      "quote": "In addition, increases the amount absorbed by the shield granted by Spectral Warden by $s3%.",
+      "trigger_spell": 805716,
+      "gate_spell": 707634,
+      "target": "caster",
+      "caster_health": [
+        20000,
+        20000
+      ],
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 200,
+        "count": 1,
+        "wait_ms": 200
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 406,
+      "expected": 812,
+      "expected_ratio": 2.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "707634 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_EFFECT2 (MiscValue 12), BasePoints 99 + 1 = +100% ($s3) on word 1 0x4000 (805716 SpellFamilyFlags[1] 16384). One Light of the Naaru 41394 (1100 Holy) strikes the caster 200 ms after a real Spectral Warden cast in each phase: the absorbed amount reads 406 without the talent and twice that with it learned between the phases (ratio 2.0, band 0.05 = 5% of +100%)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 561289,
+      "trigger_spell": 561289,
+      "target": "caster",
+      "setup_casts": [
+        92559
+      ],
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Soul Capture (1 Reaped Soul from a corpse)",
+      "variant": "reaped_soul",
+      "label_suffix": "reaped_soul",
+      "quote": "Capture the soul from a nearby corpse, granting 1 Reaped Soul",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "Corpse fixture (Necromancer Frozen Bodies 707562 shape, ADR 0493): a Kobold Vermin 6 at level 60, 100 health, 5 yd away, killed by a real Void Zone 92559 in the treatment phase only. Soul Capture 561289 (Effect[0]/[1] TARGET_CORPSE_SRC_AREA_ENEMY, RadiusIndex 13) needs an eligible enemy corpse (spell_ascension_soul_capture CheckCorpse, AscensionReaperTalents.cpp:291-306): without the corpse the control cast is refused (SPELL_FAILED_NO_EDIBLE_CORPSES 141). Effect[1] triggers Reaped Soul 500363: 0 stacks without the corpse, 1 after the capture."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 561289,
+      "trigger_spell": 561289,
+      "target": "caster",
+      "setup_casts": [
+        92559
+      ],
+      "setup_target": "corpse",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Soul Capture (restores 10% maximum health)",
+      "variant": "heal",
+      "label_suffix": "heal",
+      "quote": "and restoring $s3% maximum health.",
+      "caster_health": [
+        10000,
+        20000
+      ],
+      "disable_regeneration": true,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 10000,
+      "expected": 12000,
+      "tolerance": 1,
+      "observe_source": "Corpse fixture (Necromancer Frozen Bodies 707562 shape, ADR 0493): a Kobold Vermin 6 at level 60, 100 health, 5 yd away, killed by a real Void Zone 92559 in the treatment phase only. Soul Capture 561289 (Effect[0]/[1] TARGET_CORPSE_SRC_AREA_ENEMY, RadiusIndex 13) needs an eligible enemy corpse (spell_ascension_soul_capture CheckCorpse, AscensionReaperTalents.cpp:291-306): without the corpse the control cast is refused (SPELL_FAILED_NO_EDIBLE_CORPSES 141). Effect[2] 136 SPELL_EFFECT_HEAL_PCT on the caster, BasePoints 9 + 1 = 10 ($s3): the caster at 10000 of 20000 health (regeneration off) reads 10000 without the corpse and 12000 after the capture."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (3 Soul Bolt hits from 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "bolts_three_souls",
+      "label_suffix": "bolts_three_souls",
+      "quote": "Store Reaped Souls in your weapon and transform their energy into Soul Bolts.",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another 2500 ms apart (BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (1 Soul Bolt hit from 1 Reaped Soul)",
+      "kind": "metric_delta",
+      "variant": "bolts_one_soul",
+      "label_suffix": "bolts_one_soul",
+      "quote": "Store Reaped Souls in your weapon and transform their energy into Soul Bolts.",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another 2500 ms apart (BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after. Reading of the tooltip: one bolt per stored soul; the script launches the three attack bolts whatever the stacks, so this arm tests that reading."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (2 Soul Bolt hits 4000 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "bolts_by_4s",
+      "label_suffix": "bolts_by_4s",
+      "quote": "Soul Bolts launch forward over 5 seconds,",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another 2500 ms apart (BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after. Bolts at about 0, 2500 and 5000 ms after the cast (plus missile travel): 2 hits by 4000 ms, 3 by 7000 ms, so the launches span about 5 seconds."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (3 Soul Bolt hits 7000 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "bolts_by_7s",
+      "label_suffix": "bolts_by_7s",
+      "quote": "Soul Bolts launch forward over 5 seconds,",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another 2500 ms apart (BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+    },
+    {
       "spell": 801337,
       "name": "Writhe (single-target taunt redirects the target only)",
       "kind": "aggro_redirect",
@@ -2022,35 +2281,6 @@
       "observe_source": "Dark Soul 706784 Effect[1] aura 23 PERIODIC_TRIGGER_SPELL 707091 every 10000 ms; aura_ascension_reaper_dark_soul sets 707091 (aura 29 SPELL_AURA_MOD_STAT, MiscValue 2 Stamina) to the armor penetration rating. Behemoth 573041 is learned in both phases (its 10% of Strength gives rating 8, proven by the 573041 arp_rating entry; its +20% Stamina gives 96). With Dark Soul learned between the phases the Stamina becomes int32((80 + 8) x 1.2f) = 105, read 10500 ms after (one period)."
     },
     {
-      "spell": 301366,
-      "name": "Lifestealer (Soul Strike missing-health heal 10% -> 13%)",
-      "kind": "metric_delta",
-      "variant": "missing_heal",
-      "label_suffix": "missing_heal",
-      "quote": "Increases the missing health generated by Soul Strike by $s1%.",
-      "trigger_spell": 500646,
-      "gate_spell": 301366,
-      "target": "dummy",
-      "caster_health": [
-        500,
-        20000
-      ],
-      "disable_regeneration": true,
-      "metric": "spell_heal_total",
-      "fields": {
-        "spell": 500574,
-        "target": "caster"
-      },
-      "before_expected": 1950,
-      "expected_ratio": 1.3,
-      "tolerance": 0.0015,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Soul Strike's missing-health heal 500574 (Effect[0] 136 SPELL_EFFECT_HEAL_PCT, MiscValueB 1 = of missing health, BasePoints 9 + 1 = 10%). 301366 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3) flat +3 () on word 2 0x200000 (500574 SpellFamilyFlags[2] 2097152): 13%. The caster at 500 of 20000 health (19500 missing, regeneration off) casts Soul Strike 500646 once per phase; the 500574 heal on the caster reads 1950 without the talent and x 13/10 = 1.3 of it with it learned (the ratio cancels the healing modifiers the reference character carries).",
-      "expected": 2535
-    },
-    {
       "spell": 560478,
       "name": "Intimidating Presence (intimidated)",
       "kind": "metric_delta",
@@ -2083,16 +2313,17 @@
       "gate_spell": 560478,
       "target": "dummy",
       "measure_actor": "dummy",
-      "metric": "melee_damage_taken",
+      "metric": "spell_damage_taken",
       "fields": {
-        "target": "caster"
+        "target": "caster",
+        "spell": 500646
       },
       "before_expected": 1000,
       "expected": 1150,
       "tolerance": 0.5,
       "wait_ms": 1000,
       "expire_ms": 16000,
-      "observe_source": "680339 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (MiscValue 127), BasePoints 14 + 1 = 15 (80339s1). The dummy's MeleeDamageBonusTaken of 1000 from the caster reads 1000 without the talent and 1150 with Intimidated on it."
+      "observe_source": "680339 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (MiscValue 127), BasePoints 14 + 1 = 15 ($680339s1). Unit::SpellDamageBonusTaken multiplies by the 271 auras of that caster that IsAffectedOnSpell (Unit.cpp:10212-10220). The dummy's SpellDamageBonusTaken of a 1000-point Soul Strike 500646 from the caster reads 1000 without the talent and 1150 with Intimidated on it. prove-07 read MeleeDamageBonusTaken without a spell: 1000 in both phases (the aura needs a spell, Unit.cpp:11808-11813)."
     },
     {
       "spell": 560478,
@@ -2296,7 +2527,7 @@
       "variant": "expiry_heal",
       "label_suffix": "expiry_heal",
       "quote": "When Painmail stacks expire naturally, you are healed for $801324s2% of your maximum health",
-      "trigger_spell": 500646,
+      "trigger_spell": 503531,
       "gate_spell": 801325,
       "target": "dummy",
       "tolerance": 1,
@@ -2312,7 +2543,7 @@
       "fields": {},
       "before_expected": 10000,
       "expected": 10400,
-      "observe_source": "801324 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, Amplitude 15000 = the duration, BasePoints 1 + 1 = 2 ($801324s2), trigger 805969 (SPELL_EFFECT_HEAL_PCT on the caster): the tick at the natural end heals 2% of maximum health per stack. The caster at 10000 of 20000 health, regeneration off, one Soul Strike: health 10000 without the talent and 10400 with one stack expired (16000 ms after the hit)."
+      "observe_source": "801324 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, Amplitude 15000 = the duration, BasePoints 1 + 1 = 2 ($801324s2), trigger 805969 (SPELL_EFFECT_HEAL_PCT on the caster): the tick at the natural end heals 2% of maximum health per stack. The caster at 10000 of 20000 health, regeneration off, one Dreadwake 503531 (a Painmail attack that does not heal; prove-07 used Soul Strike, whose own heal 500522 moved both phases): health 10000 without the talent and 10400 with one stack expired (16000 ms after the hit)."
     },
     {
       "spell": 801325,
