@@ -406,6 +406,62 @@
       "observe_source": "504037 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 11 SPELLMOD_COOLDOWN, EffectBasePoints[1] -10001 + 1 = -10000 ms ($/1000;s2 = 10), EffectSpellClassMask[3] 0x20 (effect 1 word 0), which Reliquary of the Lost 500631 carries (SpellFamilyFlags[0] 32). 500631 RecoveryTime 20000 ms: 10000 ms with the talent. Arms: 10500 ms after a priming cast refused without the talent (SPELL_FAILED_NOT_READY), through with it, 9500 ms refused with it."
     },
     {
+      "spell": 706576,
+      "name": "Bountiful Harvest (Reap +25%)",
+      "kind": "hit_ratio",
+      "variant": "reap",
+      "label_suffix": "reap",
+      "quote": "Increases the damage of Reap and Murder by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 573303,
+      "control": {},
+      "treatment": {
+        "learn": [
+          706576
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "void_on_cast_failure": true,
+      "expected_source": "706576 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER (EffectMiscValue[0] 0 SPELLMOD_DAMAGE), BasePoints 24 + 1 = +25% ($s1), EffectSpellClassMask[1] 65 = Reap (SpellFamilyFlags[1] 1) and Murder (64). Non-critical hits of Reap 573303 (rank 60) at the dummy without (control) and with 706576 learned: expected mean ratio 1.25 (band 5% of the value). A same-spell ratio, run under M-r1-10 while the absolute Reap damage claim is held.",
+      "parts": 3
+    },
+    {
+      "spell": 706576,
+      "name": "Bountiful Harvest (Murder +25%)",
+      "kind": "hit_ratio",
+      "variant": "murder",
+      "label_suffix": "murder",
+      "quote": "Increases the damage of Reap and Murder by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 504622,
+      "cast_power": 300,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706576
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "void_on_cast_failure": true,
+      "expected_source": "706576 Effect[0] aura 108 SPELLMOD_DAMAGE +25%, EffectSpellClassMask[1] 64 = Murder (SpellFamilyFlags[1] 64). Non-critical hits of Murder 504622 (rank 60, 300 Runic Power, cast_power 300 before each cast) at the dummy without and with 706576 learned: expected mean ratio 1.25. Murder is Shadow damage, partly resisted on the level-60 dummy in both arms alike. 823764 (target resistance -9999, family 33) on the caster in both arms removes the partial Shadow resists that made prove-02 need 2363 trials.",
+      "parts": 3
+    },
+    {
       "spell": 704556,
       "name": "Doomer (Slaughter +30%)",
       "kind": "hit_ratio",
@@ -1009,6 +1065,33 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
+      "spell": 500434,
+      "name": "Slaughter (generates 1 Reaped Soul)",
+      "variant": "reaped_soul",
+      "label_suffix": "reaped_soul",
+      "quote": "Generates 1 Reaped Soul",
+      "trigger_spell": 500434,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Lot D shape (Soul Strike 500646 reaped_soul, M-r1-5). Slaughter 500434 Effect[2] 64 SPELL_EFFECT_TRIGGER_SPELL 500363 (Reaped Soul, StackAmount 3) on the caster; TargetAuraState 13 needs the target below 35% health, so the dummy is set to 25% then 20% at each phase start (prove-03: a set right before the cast was refused SPELL_FAILED_TARGET_AURASTATE 111). Reaped Soul stacks read 0 in the uncast before phase and 1 1000 ms after one real Slaughter (200 Runic Power covered by cast_power).",
+      "phase_target_health_pct": [
+        25,
+        20
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
       "spell": 524735,
       "name": "Redshade (Thresh generates 1 Soul Fragment)",
       "variant": "thresh_fragment",
@@ -1068,6 +1151,143 @@
       "observe_source": "The clause is in Thresh 505170's text embedded in 524735 (@s:505170:0@). Lot D shape, starting at 0 Fragments. AscensionCustomResourceData.h:373-374 {30, 505326, 505326, 805077, 1, AuraStacks, FirstSuccessfulDamagingHit}. Bloodshatter 505326 has CasterAuraSpell 525299 (contracts), set at each phase start; 823764 removes the dummy's Shadow resistance so the hit always deals damage. Soul Fragment 805077 reads 0 uncast and 1 1000 ms after one real Bloodshatter."
     },
     {
+      "spell": 524735,
+      "name": "Redshade (Reap transforms into Thresh)",
+      "kind": "metric_delta",
+      "variant": "reap_to_thresh",
+      "label_suffix": "reap_to_thresh",
+      "quote": "Using Reap now transforms your Reap into Thresh for 10 sec.",
+      "trigger_spell": 573303,
+      "gate_spell": 524735,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 573303
+      },
+      "before_expected": 573303,
+      "expected": 505170,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 11000,
+      "observe_source": "524735 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 525058 (Thresh dummy, DurationIndex 1 = 10000 ms) on a Reap; aura_ascension_reaper_redshade_transform (AscensionReaperRedshade.cpp:222-245) calls ReplaceReap, which sets the temporary replacement of every known Reap rank to Thresh 505170 while 525058 is up. Control: Reap 573303 cast without Redshade leaves no replacement (0); with 524735 learned the replacement of 573303 reads 505170 1000 ms after a Reap. expire_ms 11000 lets any before-phase state lapse. The replacement read returns the spell itself when no replacement is set (prove-03 read 573303 before the learn; Bloodmage 504728 shape), so the control is 573303."
+    },
+    {
+      "spell": 524735,
+      "name": "Redshade (Thresh form lasts 10 sec)",
+      "kind": "metric_delta",
+      "variant": "thresh_lasts",
+      "label_suffix": "thresh_lasts",
+      "quote": "Using Reap now transforms your Reap into Thresh for 10 sec.",
+      "trigger_spell": 573303,
+      "gate_spell": 524735,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 525058
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9600,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9500,
+          10000
+        ],
+        "expired": [
+          10000,
+          10500
+        ]
+      },
+      "observe_source": "Thresh dummy 525058 DurationIndex 1 = 10000 ms (the literal 10 sec): with Redshade 524735 known, a real Reap applies it; present 9600 ms after the Reap and gone at the expiry read about 10300 ms, in the G-19 band (500 ms). The uncast before phase reads 0."
+    },
+    {
+      "spell": 524735,
+      "name": "Redshade (Thresh transforms into Bloodshatter)",
+      "kind": "metric_delta",
+      "variant": "thresh_to_bloodshatter",
+      "label_suffix": "thresh_to_bloodshatter",
+      "quote": "@s:505170:0@",
+      "trigger_spell": 505170,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "learn": [
+        524735,
+        573303
+      ],
+      "phase_auras": [
+        [
+          525058,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 573303
+      },
+      "before_expected": 505170,
+      "expected": 505326,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "The clause is in Thresh 505170's text embedded in 524735 (@s:505170:0@). Thresh 505170 Effect[1] 64 triggers 525299 (Bloodshatter dummy, aura 337 override 505326, DurationIndex 1 = 10000 ms) on cast; ReapReplacement (AscensionReaperRedshade.cpp:39-46) prefers Bloodshatter while 525299 is up. Redshade 524735 is learned at the start and the Thresh dummy 525058 is set at each phase start, so the uncast before phase reads the Reap replacement Thresh 505170 and 1000 ms after a real Thresh it reads Bloodshatter 505326. Reap 573303 is learned too: ReplaceReap only replaces known Reap ranks (AscensionReaperRedshade.cpp:48-53), and prove-03 read 573303 in both phases without it."
+    },
+    {
+      "spell": 524735,
+      "name": "Redshade (Bloodshatter form lasts 10 sec)",
+      "kind": "metric_delta",
+      "variant": "bloodshatter_lasts",
+      "label_suffix": "bloodshatter_lasts",
+      "quote": "@s:505170:0@",
+      "trigger_spell": 505170,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [
+        524735,
+        573303
+      ],
+      "phase_auras": [
+        [
+          525058,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 525299
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9600,
+      "expiry_wait_ms": 700,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9500,
+          10000
+        ],
+        "expired": [
+          10000,
+          10500
+        ]
+      },
+      "observe_source": "The clause is in Thresh 505170's text embedded in 524735 (@s:505170:0@). Bloodshatter dummy 525299 DurationIndex 1 = 10000 ms: a real Thresh 505170 applies it; present 9600 ms after the cast and gone at the expiry read about 10300 ms (G-19 band 500 ms). The uncast before phase reads 0. Reap 573303 is learned too: ReplaceReap only replaces known Reap ranks (AscensionReaperRedshade.cpp:48-53), and prove-03 read 573303 in both phases without it."
+    },
+    {
       "spell": 805205,
       "name": "Darkrend Scythe (bleed stacks 5 times)",
       "kind": "metric_delta",
@@ -1125,6 +1345,187 @@
       "wait_ms": 500,
       "expire_ms": 16000,
       "observe_source": "Crimson Thirst 807415 Effect[0] aura 42 (ProcChance 100) triggers 807416 (StackAmount 5 = $807416u, DurationIndex 8 = 15000 ms) on Physical damage dealt. Six real Reap 573303 hits (Physical, no cost) 1600 ms apart: 807416 on the caster reads 0 without the talent and 5 with it (six procs capped at 5). The same read gives the count of 'At $u stacks' (807416 $u = 5)."
+    },
+    {
+      "spell": 504269,
+      "name": "The Grim Reaper (Wraith Claw slows the dummy by 40%)",
+      "kind": "metric_delta",
+      "variant": "wraith_slow",
+      "label_suffix": "wraith_slow",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 807234,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.685716,
+      "tolerance": 0.0001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wraith Claw 807234 (embedded @s:807234:0@) Effect[0] aura 33, BasePoints -41 + 1 = -40 ($s1), DurationIndex 31 = 8000 ms. Dummy speed 1.14286 uncast, 0.685716 1000 ms after a real Wraith Claw (tolerance 0.0001). 823764 removes the dummy's Shadow resistance (binary spell)."
+    },
+    {
+      "spell": 504269,
+      "name": "The Grim Reaper (Wraith Claw steals 40% movement speed)",
+      "kind": "metric_delta",
+      "variant": "wraith_steal",
+      "label_suffix": "wraith_steal",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 807234,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.4,
+      "tolerance": 0.0001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wraith Claw 807234 Effect[1] 64 triggers 803986 (+40% run speed on the caster). Caster run_speed_rate 1.0 uncast, 1.4 1000 ms after a real Wraith Claw."
+    },
+    {
+      "spell": 504269,
+      "name": "The Grim Reaper (Wraith Claw slow lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "wraith_lasts",
+      "label_suffix": "wraith_lasts",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 807234,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807234
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 600,
+      "game_time": {
+        "after": [
+          7600,
+          8000
+        ],
+        "expired": [
+          8000,
+          8400
+        ]
+      },
+      "observe_source": "Wraith Claw 807234 DurationIndex 31 = 8000 ms ($d): the slow aura is on the dummy 7600 ms after a real cast and gone at the expiry read about 8200 ms (G-19 band 400 ms); 0 uncast."
+    },
+    {
+      "spell": 807234,
+      "name": "Wraith Claw (2 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges,15 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 15000,
+      "target": "dummy",
+      "observe_source": "Wraith Claw 807234 is the spell The Grim Reaper 504269 turns Ghost Claw into (AscensionTalentReplacementData.h:69, spec 56); its text is embedded in 504269 (@s:807234:0@). SpellCharges.dbc row 807234 -> SpellChargesCategory 151 (MaxCharges 2, RecoveryTime 15000 ms). Spends both charges at the dummy, the third cast is refused at 0 charges, and the recharge is bracketed at 5% (14250 ms still 0, 15750 ms 1)."
+    },
+    {
+      "spell": 504269,
+      "name": "The Grim Reaper (Ghost Claw becomes Wraith Claw)",
+      "kind": "metric_delta",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Your Ghost Claw transforms into Wraith Claw and now has 2 charges.",
+      "specialization": 56,
+      "unlearn_after_specialization": [
+        504269
+      ],
+      "learn": [
+        803985
+      ],
+      "gate_spell": 504269,
+      "gate_timing": "between",
+      "trigger_spell": 60234,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 803985
+      },
+      "before_expected": 803985,
+      "expected": 807234,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "AscensionTalentReplacementData.h:69 { 30, 56, 504269, 803985, {807234} }: in specialization 56 the known Ghost Claw 803985 is replaced by Wraith Claw 807234 while The Grim Reaper 504269 is learned (Bloodmage Transgression 504728 shape: switch to the specialization, unlearn the talent, learn Ghost Claw). Control: replacement of 803985 reads 803985 (the spell itself, no replacement) before the learn; 807234 after it."
+    },
+    {
+      "spell": 807740,
+      "name": "Siphon Essence (3 sec school lockout)",
+      "kind": "school_lockout",
+      "variant": "lockout",
+      "label_suffix": "lockout",
+      "quote": "preventing any spell from that school from being cast for $d.",
+      "interrupt_spell": 807740,
+      "cast_spell": 807740,
+      "channel_spell": 12051,
+      "observe_source": "Siphon Essence 807740 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST, DurationIndex 27 = 3000 ms ($d), instant, RecoveryTime 20000 ms (Spell.dbc). The dummy channels Evocation 12051 (Arcane); the Arcane school is locked just before 3000 ms after the cast and free just after (expiry pair, Cave In 500615 shape)."
+    },
+    {
+      "spell": 807740,
+      "name": "Siphon Essence (interrupts casting)",
+      "kind": "metric_delta",
+      "variant": "interrupt_stops_cast",
+      "label_suffix": "interrupt_stops_cast",
+      "quote": "interrupting casting and preventing any spell from that school from being cast for $d.",
+      "trigger_spell": 807740,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "target_casts_before": [
+        12051
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807740 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST. The dummy channels Evocation 12051 in both phases (target_casts_before): casting reads 1 in the uncast control and 0 500 ms after a real Siphon Essence (Cave In 500615 shape)."
     }
   ],
   "player_observations": [],
