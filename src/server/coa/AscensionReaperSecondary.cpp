@@ -41,7 +41,9 @@ enum ReaperSecondarySpells : uint32
     SPELL_LAMENTING_HEAL = 807420,
     SPELL_SHADE = 573038,
     SPELL_DEATHSTALKER = 804054,
-    SPELL_ANXIETY = 807776
+    SPELL_ANXIETY = 807776,
+    SPELL_DARKREND_SCYTHE = 805205,
+    SPELL_DARKREND_BLEED = 704256
 };
 
 void HealFromDamage(Player* player, uint32 reference, uint32 helper, uint32 damage)
@@ -323,6 +325,42 @@ class spell_ascension_reaper_deathstalker : public SpellScript
     }
 };
 
+class aura_ascension_reaper_darkrend_scythe : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_reaper_darkrend_scythe);
+
+    bool Validate(SpellInfo const* info) override
+    {
+        return info->Id == SPELL_DARKREND_SCYTHE &&
+            info->Effects[EFFECT_0].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) &&
+            info->Effects[EFFECT_0].TriggerSpell == SPELL_DARKREND_BLEED && ValidateSpellInfo({SPELL_DARKREND_BLEED});
+    }
+
+    void AddStackWithoutRefresh(AuraEffect const* aurEff, ProcEventInfo& eventInfo)
+    {
+        PreventDefaultAction();
+        Unit* caster = GetTarget();
+        Unit* victim = eventInfo.GetActionTarget();
+        if (!victim || victim == caster)
+            return;
+
+        if (Aura* bleed = victim->GetAura(SPELL_DARKREND_BLEED, caster->GetGUID()))
+        {
+            if (bleed->GetStackAmount() < bleed->GetSpellInfo()->CalcMaxAuraStacks(caster))
+                bleed->SetStackAmount(bleed->GetStackAmount() + 1);
+            return;
+        }
+
+        caster->CastSpell(victim, SPELL_DARKREND_BLEED, true, nullptr, aurEff);
+    }
+
+    void Register() override
+    {
+        OnEffectProc += AuraEffectProcFn(aura_ascension_reaper_darkrend_scythe::AddStackWithoutRefresh, EFFECT_0,
+            SPELL_AURA_PROC_TRIGGER_SPELL);
+    }
+};
+
 class reaper_secondary_metadata : public GlobalScript
 {
 public:
@@ -362,4 +400,5 @@ void AddSC_AscensionReaperSecondary()
     RegisterSpellScript(aura_ascension_reaper_shade);
     RegisterSpellScript(aura_ascension_ghostly_weapon);
     RegisterSpellScript(spell_ascension_reaper_deathstalker);
+    RegisterSpellScript(aura_ascension_reaper_darkrend_scythe);
 }

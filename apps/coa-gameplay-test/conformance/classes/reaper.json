@@ -964,6 +964,88 @@
       "expected": 0,
       "target_entry": 69,
       "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "spell": 504014,
+      "name": "Soulslam (generates 20 Runic Power)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "Generates 20 Runic Power.",
+      "trigger_spell": 504014,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "expected_gain": 200,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip 504014 'Generates 20 Runic Power.' = 200 internal Runic Power (power type 6 is stored x10). Spell.dbc 504014 has no ENERGIZE effect (Effect[0] aura 12 stun, Effect[1] SCHOOL_DAMAGE, PowerType 6, ManaCost 0, CasterAuraSpell Soul Infusion 803031, set by the required-aura step). Reaper ADR 0011 (M-r5-1, M-r3-1): the NativePowerGainRules row {30, 504014, 6, 200, FirstSuccessfulHostileTarget} in AscensionCustomResourceData.h adds it on the first enemy hit, the shape of Soulrend/Doomrend/Requiem. Caster Runic Power set to 0 in both phases, regeneration and decay off; the uncast before phase is the no-cast control (0), one real Soulslam at the dummy in the after phase reads 200. Live (coa-history, M-r5-1 control): 0 of 74 Soulslam casts have a caster energize within 300 ms, and the control spells whose tooltip names a Runic Power gain without a DBC ENERGIZE show the same 0 (Reap 5396 casts, Doomrend 3768, Soulrend 539, Withering Touch 349, Requiem 41, Dirge 80, Tormented Souls 12: only unrelated Reliquary/Soul Tap/Sacred Grove energizes, at most 1.6%); Scythe Rush (own 805339 ENERGIZE) 448/448. Such gains are not logged, so live is void for this claim."
+    },
+    {
+      "spell": 805205,
+      "name": "Darkrend Scythe (additional applications do not refresh)",
+      "kind": "last_application_expiry",
+      "label_suffix": "no_refresh",
+      "quote": "Additional applications do not refresh the duration.",
+      "gate_spell": 805205,
+      "trigger_spell": 504537,
+      "aura": 704256,
+      "expected_ms": 10000,
+      "control_window_ms": 500,
+      "window_ms": 11500,
+      "poll_ms": 50,
+      "repeat": {
+        "count": 3,
+        "every_ms": 1600
+      },
+      "no_refresh": true,
+      "observe_source": "Darkrend Scythe 805205 Effect[0] aura 42 (ProcChance 100) triggers the bleed 704256 (DurationIndex 1 = 10000 ms, StackAmount 5) on Crow's Harvest and Doomrend damage. Crow's Harvest 504537 cast 3 times 1600 ms apart at the dummy (Witch Hunter 560226 no_refresh shape): without the talent no application; with it exactly one application is counted while the stacks rise to 3, and the bleed ends about 10000 ms after the first application (G-19 band), not after the last. trigger_power 1000 covers the three 300 Runic Power casts (prove-06 saw one application: stacks reached 1). Reaper ADR 0012 (M-r5-7): aura_ascension_reaper_darkrend_scythe (AscensionReaperSecondary.cpp) handles the 805205 proc: an existing 704256 of the caster gains a stack through Aura::SetStackAmount (no RefreshTimers, ADR 0006 shape), otherwise the bleed is cast; pre-fix prove-12 read 3 stacks at 10600 ms.",
+      "trigger_power": 1000
+    },
+    {
+      "spell": 805205,
+      "kind": "metric_delta",
+      "name": "Darkrend Scythe (applications at 0, +2, +4 s end 10 s after the first)",
+      "variant": "first_expiry",
+      "label_suffix": "first_expiry",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 504537,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 300,
+      "setup_casts": [
+        504537,
+        504537
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704256
+      },
+      "before_expected": 3,
+      "expected": 3,
+      "after_expiry_expected": 0,
+      "wait_ms": 5400,
+      "expiry_wait_ms": 1200,
+      "tolerance": 0,
+      "expire_ms": 11000,
+      "observe_source": "M-r3-9. Darkrend Scythe 805205 Effect[0] aura 42 triggers the bleed 704256 (StackAmount 5, DurationIndex 1 = 10000 ms) from Crow's Harvest damage. Crow's Harvest 504537 at 0, +2000 and +4000 ms at the dummy: talent known from the start (Haunter _ends shape): uncast before phase 0 stacks; after the casts 3 stacks 5400 ms after the third cast (9400 ms after the first) and 0 at 10600 ms after the first: the bleed ends 10 s after the first application. A refresh would keep it until 14000 ms. Live (coa-history raw, logs 2026-08-16 and 2026-08-30): 527 bleeds with 2+ applications end about 10 s after the first application, 0-9 s after the last (scratch/darkrend-live.txt). Stock refreshing-aura control not built (no castable stock stacking aura found in the time box). The before phase also casts (gate_timing start): its read at 9400 ms is the presence read (3); the after phase repeats the casts and reads presence and the 10600 ms expiry. Reaper ADR 0012 (M-r5-7): aura_ascension_reaper_darkrend_scythe (AscensionReaperSecondary.cpp) handles the 805205 proc: an existing 704256 of the caster gains a stack through Aura::SetStackAmount (no RefreshTimers, ADR 0006 shape), otherwise the bleed is cast; pre-fix prove-12 read 3 stacks at 10600 ms.",
+      "gate_timing": "start",
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
