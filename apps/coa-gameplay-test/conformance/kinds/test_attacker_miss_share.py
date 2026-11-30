@@ -58,8 +58,9 @@ class AttackerMissShareTests(unittest.TestCase):
         values.update(held or {})
         return values
 
-    def pooled(self, control, treated, parts: int = 2, held: dict | None = None, ran: int | None = None):
-        _, expectation = self.built(parts=parts)
+    def pooled(self, control, treated, parts: int = 2, held: dict | None = None, ran: int | None = None,
+               entry: dict | None = None):
+        _, expectation = self.built(entry, parts=parts)
         runs = []
         for index in range(parts if ran is None else ran):
             part = FakeRun(self.values(expectation, control, treated, held if index == 1 else None))
@@ -146,6 +147,42 @@ class AttackerMissShareTests(unittest.TestCase):
         self.assertEqual(self.pooled((400, 8000), (640, 8000), held=contaminated).status, 'unmeasured')
         self.assertEqual(self.pooled((160, 8000), (400, 8000)).status, 'unmeasured')
         self.assertEqual(self.pooled((400, 8000), (640, 8000), ran=1).status, 'unmeasured')
+
+    def test_a_one_sided_clamp_judges_a_low_control_that_the_stated_rise_keeps_under_sixty_percent(self):
+        one_sided = {**ENTRY, 'one_sided_clamp': True}
+        verdict = self.pooled((160, 8000), (400, 8000), entry=one_sided)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.measured, 3.0)
+        self.assertEqual(self.pooled((160, 8000), (400, 8000)).status, 'unmeasured')
+        self.assertEqual(self.pooled((160, 8000), (160, 8000), entry=one_sided).status, 'alert')
+        near_top = self.pooled((4640, 8000), (4880, 8000), entry=one_sided)
+        self.assertEqual(near_top.status, 'unmeasured')
+        self.assertIn('moved by the stated +3 points reaches 61%, outside the 0 to 60% miss clamp',
+                      near_top.explanation)
+        at_top = self.pooled((22800, 40000), (24000, 40000), entry=one_sided)
+        self.assertEqual(at_top.status, 'ok', at_top.explanation)
+
+    def test_a_one_sided_clamp_checks_the_lower_end_for_a_stated_fall(self):
+        model = {'clamp': [0.0, 60.0], 'one_sided_clamp': True}
+        self.assertIsNone(share.clamp_hiding(0.05, -3.0, model))
+        self.assertIsNone(share.clamp_hiding(0.59, -3.0, model))
+        self.assertIn('reaches -1%', share.clamp_hiding(0.02, -3.0, model))
+        self.assertIn('lies outside the 0 to 60% miss clamp', share.clamp_hiding(0.61, -3.0, model))
+        self.assertIsNotNone(share.clamp_hiding(0.02, -3.0, {'clamp': [0.0, 60.0]}))
+
+    def test_a_one_sided_clamp_is_opt_in_and_states_the_end_it_checks(self):
+        _, plain = self.built()
+        self.assertNotIn('one_sided_clamp', plain.model)
+        scenario, expectation = self.built({**ENTRY, 'one_sided_clamp': True})
+        self.assertIs(expectation.model['one_sided_clamp'], True)
+        self.assertIn('that the stated +3 points would carry past its upper end is unmeasured', scenario['contract'])
+        self.assertNotIn('within 3 points of the', scenario['contract'])
+        self.assertEqual(self.built({**ENTRY, 'one_sided_clamp': False})[0], self.built()[0])
+        for raw in (1, 'true', None):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                self.built({**ENTRY, 'one_sided_clamp': raw})
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_fixture_class_file(23), {**DUST, 'one_sided_clamp': True})
 
     def test_refused_treatment_casts_are_named_as_an_invalid_setup(self):
         _, expectation = self.built()

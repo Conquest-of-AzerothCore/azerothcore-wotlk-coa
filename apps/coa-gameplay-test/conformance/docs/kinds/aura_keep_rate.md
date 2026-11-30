@@ -29,7 +29,12 @@ consumer, the roll `abs(803995 Effect[1])` = 50% (`HarvestTimePreserves`, Ascens
 `taken_hit_consumer` (`{"striker_entry", "spell", "interval_ms"}`, interval at least 500 ms, ADR 1418, provisional)
 makes the consuming event a hit taken: a stationary passive `striker` creature of that entry casts `spell` at the caster
 in every trial, after the caster's health fixture (full, 10000) and the aura refill (one stack: `aura_stacks` must be
-1, so a consumed stack reads the aura absent). `aura` is read `interval_ms` later beside the cumulative landed hits of
+1, so a consumed stack reads the aura absent). The refill removes the aura and sets it again (ADR 1422), so every trial
+starts the aura's full duration and no read falls on its expiry (a running 20 s Tormented Souls expired at every 20th
+1000 ms trial). `striker_untriggered: true` (ADR 1422, opt-in) casts every strike with `"triggered": false`
+(TRIGGERED_NONE): the default triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS, and Aura::GetProcEffectMask
+refuses a proc from a triggered spell unless the aura has SPELL_ATTR3_CAN_PROC_FROM_PROCS or `spell_proc`
+PROC_ATTR_TRIGGERED_CAN_PROC (SpellAuras.cpp:2250-2256), which Tormented Souls 500481 lacks. `aura` is read `interval_ms` later beside the cumulative landed hits of
 `spell` on the caster from the striker (`<prefix> <arm> <n> landed`, with a `0` read before each arm); a trial whose
 strike did not land exactly once is no trial (counted as failed). `consumer` and `control_spell` both name the strike.
 The control arm strikes before `spell` (the entry's passive) is learned, so `learn` must not list it; the passive is

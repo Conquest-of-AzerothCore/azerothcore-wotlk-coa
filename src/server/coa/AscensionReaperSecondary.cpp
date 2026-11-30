@@ -2,6 +2,7 @@
 #include "AscensionReaperTalents.h"
 #include "CellImpl.h"
 #include "GridNotifiersImpl.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -45,7 +46,6 @@ enum ReaperSecondarySpells : uint32
     SPELL_SHADE = 573038,
     SPELL_DEATHSTALKER = 804054,
     SPELL_DEATHSTALKER_SPEED = 807775,
-    SPELL_ANXIETY = 807776,
     SPELL_DARKREND_SCYTHE = 805205,
     SPELL_DARKREND_BLEED = 704256
 };
@@ -164,6 +164,82 @@ private:
 
         Player const* _caster;
     };
+};
+
+class aura_ascension_reaper_deathstalker_speed : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_reaper_deathstalker_speed);
+
+    bool Validate(SpellInfo const* info) override
+    {
+        if (!ValidateSpellInfo({SPELL_DEATHSTALKER, SPELL_ANXIETY}) ||
+            !info->Effects[EFFECT_0].IsAura(SPELL_AURA_MOD_INCREASE_SPEED))
+            return false;
+        SpellEffectInfo const& range = sSpellMgr->AssertSpellInfo(SPELL_ANXIETY)->Effects[EFFECT_1];
+        return range.HasRadius() && range.Amplitude > 0;
+    }
+
+    void FollowMark(AuraEffect const*, bool& isPeriodic, int32& amplitude)
+    {
+        isPeriodic = true;
+        amplitude = int32(sSpellMgr->AssertSpellInfo(SPELL_ANXIETY)->Effects[EFFECT_1].Amplitude);
+    }
+
+    void RememberSpeed(AuraEffect const*, int32& amount, bool&)
+    {
+        _speed = amount;
+    }
+
+    void SuspendBeyondRange(AuraEffect const* aurEff)
+    {
+        Unit* stalker = GetTarget();
+        Unit* mark = FindMark(stalker);
+        float const range = sSpellMgr->AssertSpellInfo(SPELL_ANXIETY)->Effects[EFFECT_1].CalcRadius(stalker);
+        int32 const amount = mark && stalker->IsWithinDistInMap(mark, range, false) ? _speed : 0;
+        if (aurEff->GetAmount() != amount)
+            GetEffect(aurEff->GetEffIndex())->ChangeAmount(amount);
+    }
+
+    Unit* FindMark(Unit* stalker)
+    {
+        if (Unit* mark = ObjectAccessor::GetUnit(*stalker, _mark))
+            if (mark->HasAura(SPELL_DEATHSTALKER, stalker->GetGUID()))
+                return mark;
+
+        _mark.Clear();
+        Unit* found = nullptr;
+        StalkedBy check(stalker);
+        Acore::UnitSearcher<StalkedBy> searcher(stalker, found, check);
+        Cell::VisitObjects(stalker, searcher, stalker->GetVisibilityRange());
+        if (found)
+            _mark = found->GetGUID();
+        return found;
+    }
+
+    void Register() override
+    {
+        DoEffectCalcPeriodic += AuraEffectCalcPeriodicFn(aura_ascension_reaper_deathstalker_speed::FollowMark,
+            EFFECT_0, SPELL_AURA_MOD_INCREASE_SPEED);
+        DoEffectCalcAmount += AuraEffectCalcAmountFn(aura_ascension_reaper_deathstalker_speed::RememberSpeed,
+            EFFECT_0, SPELL_AURA_MOD_INCREASE_SPEED);
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_ascension_reaper_deathstalker_speed::SuspendBeyondRange,
+            EFFECT_0, SPELL_AURA_MOD_INCREASE_SPEED);
+    }
+
+    struct StalkedBy
+    {
+        explicit StalkedBy(Unit const* stalker) : _stalker(stalker) { }
+
+        bool operator()(Unit* unit) const
+        {
+            return unit->HasAura(SPELL_DEATHSTALKER, _stalker->GetGUID());
+        }
+
+        Unit const* _stalker;
+    };
+
+    int32 _speed = 0;
+    ObjectGuid _mark;
 };
 
 class reaper_secondary_hits : public AllSpellScript
@@ -346,30 +422,6 @@ class aura_ascension_ghostly_weapon : public AuraScript
     }
 };
 
-class spell_ascension_reaper_deathstalker : public SpellScript
-{
-    PrepareSpellScript(spell_ascension_reaper_deathstalker);
-
-    bool Validate(SpellInfo const* info) override
-    {
-        return info->Id == SPELL_DEATHSTALKER && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_TRIGGER_SPELL &&
-            info->Effects[EFFECT_1].TriggerSpell == SPELL_ANXIETY && ValidateSpellInfo({SPELL_ANXIETY});
-    }
-
-    void AnxietyOnlyOnHumanoids(SpellEffIndex effIndex)
-    {
-        Unit* target = GetHitUnit();
-        if (target && !target->IsPlayer() && target->GetCreatureType() != CREATURE_TYPE_HUMANOID)
-            PreventHitDefaultEffect(effIndex);
-    }
-
-    void Register() override
-    {
-        OnEffectLaunchTarget += SpellEffectFn(spell_ascension_reaper_deathstalker::AnxietyOnlyOnHumanoids, EFFECT_1,
-            SPELL_EFFECT_TRIGGER_SPELL);
-    }
-};
-
 class aura_ascension_reaper_darkrend_scythe : public AuraScript
 {
     PrepareAuraScript(aura_ascension_reaper_darkrend_scythe);
@@ -443,8 +495,8 @@ void AddSC_AscensionReaperSecondary()
     new reaper_secondary_metadata();
     RegisterSpellScript(aura_ascension_gravesite);
     RegisterSpellScript(aura_ascension_crimson_thirst);
+    RegisterSpellScript(aura_ascension_reaper_deathstalker_speed);
     RegisterSpellScript(aura_ascension_reaper_shade);
     RegisterSpellScript(aura_ascension_ghostly_weapon);
-    RegisterSpellScript(spell_ascension_reaper_deathstalker);
     RegisterSpellScript(aura_ascension_reaper_darkrend_scythe);
 }
