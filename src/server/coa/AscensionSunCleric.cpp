@@ -306,8 +306,8 @@ void ActivateDawn(Player* player)
         for (uint32 root : {800054, 520024, 805629})
             ReducePercent(player, root, std::abs(Amount(712380)));
     if (player->HasSpell(520639) || player->HasAura(520639))
-        for (auto [spec, helper] : {std::pair(92137u, 520641u), std::pair(500207u, 520644u),
-                                    std::pair(500209u, 520645u), std::pair(680627u, 520646u)})
+        for (auto [spec, helper] : {std::pair(92137u, 520641u), std::pair(92135u, 520644u),
+                                    std::pair(92136u, 520645u), std::pair(707072u, 520646u)})
             if (player->HasSpell(spec) || player->HasAura(spec))
                 Cast(player, player, helper);
     Refresh(player);
