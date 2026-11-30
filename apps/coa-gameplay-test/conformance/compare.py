@@ -148,7 +148,7 @@ CALC_VALUE_STATUS = 'calc_value_status'
 PERCENT_POINT_METRICS = frozenset({'melee_crit_chance', 'melee_crit_chance_refreshed', 'spell_crit_chance',
                                    'melee_hit_chance', 'spell_hit_chance', 'parry_chance', 'dodge_chance',
                                    'spell_done_crit_chance'})
-FRACTIONAL_METRICS = PERCENT_POINT_METRICS | {'weapon_damage_min'}
+FRACTIONAL_METRICS = PERCENT_POINT_METRICS | {'weapon_damage_min', 'weapon_damage_max'}
 FRACTIONAL_FLOOR = 0.01
 RATE_METRICS = frozenset({'run_speed_rate'})
 PERCENT_POINTS_PER_RATE = 100.0
