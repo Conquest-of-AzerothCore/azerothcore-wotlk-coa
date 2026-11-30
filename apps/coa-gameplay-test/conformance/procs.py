@@ -46,7 +46,8 @@ ENERGIZE_EVENTS = 'spell_energize_count'
 EVENT_METRICS = frozenset({CAST_COUNT, 'spell_damage_count', MELEE_EVENTS, MINION_PROC_COUNT, ENERGIZE_EVENTS})
 SUMMON_EVENTS = 'owned_creature_summon_count'
 CHARGES = 'spell_charges'
-TRIGGER_TARGETS = frozenset({TARGET, ALLY})
+SELF = 'self'
+TRIGGER_TARGETS = frozenset({TARGET, ALLY, SELF})
 PERIODIC_DAMAGE_AURA = 3
 PERIODIC_LEECH_AURA = 53
 TICKS_PER_ATTEMPT = 2
@@ -281,7 +282,7 @@ def cast_baseline_steps(class_file: dict, entry: dict, plan: ProcPlan) -> list[d
     events = [baseline_casts_step(entry)] if stacks else [{**event_steps(entry)[0], 'label': labels['events']}]
     casts = [aimed(step, target) for attempt in range(1, stream_baseline_attempts(entry, plan.chance_pct) + 1)
              for step in attempt_power_steps(class_file, entry, facts)
-             + cast_steps(facts, spell, target, plan.attempt_ms, 1, attempt_fixtures(entry))
+             + cast_steps(facts, spell, cast_target(entry), plan.attempt_ms, 1, attempt_fixtures(entry))
              + ([read_step(entry, read_label(entry['aura'], attempt, True))] if stacks else [])]
     drain = {'action': 'wait', 'label': 'baseline drain', 'ms': DRAIN_MS}
     return ([{'action': 'learn', 'actor': CASTER, 'spell': spell}] + casts
@@ -537,6 +538,20 @@ def trigger_target(entry: dict) -> str:
     return target
 
 
+def cast_target(entry: dict) -> str | None:
+    target = trigger_target(entry)
+    return None if target == SELF else target
+
+
+def checked_self_trigger(entry: dict, facts) -> None:
+    spell = entry['trigger']['spell']
+    if facts.passive or is_hostile(facts) or targets_ally(facts):
+        raise Unmodelled(f'trigger spell {spell} is not a self cast: it is passive or names an enemy or ally target')
+    if not entry.get('trial_casts') and not trigger_lands_no_hit(entry):
+        raise ValueError(f'Proc {entry["aura"]} casts {spell} on the caster, whose trials are its completed casts '
+                         f'(trial_casts) or the landed hits of the spells it adds ({TRIGGER_LANDS_NO_HIT})')
+
+
 def counts_charges(entry: dict) -> bool:
     if entry['event_metric'] != CHARGES:
         return False
@@ -664,6 +679,8 @@ def attempt_interval(class_file: dict, entry: dict) -> int:
     if trigger_target(entry) == ALLY:
         if facts.passive or not (targets_ally(facts) or counts_effective_heals(entry) and chain_heals_ally(facts)):
             raise Unmodelled(f'trigger spell {trigger["spell"]} is not cast at an ally')
+    elif trigger_target(entry) == SELF:
+        checked_self_trigger(entry, facts)
     elif facts.passive or not (is_hostile(facts) or events_baseline(entry)):
         raise Unmodelled(f'trigger spell {trigger["spell"]} is not cast at an enemy')
     return max(cast_interval(class_file, trigger['spell'], cooldown), tick_spacing(class_file, facts, trigger['spell']))
@@ -808,6 +825,9 @@ def trial_rule(entry: dict) -> str:
         return heal_trial_rule(entry)
     if trigger_target(entry) == ALLY:
         return f'trials: completed casts of {entry["trigger"]["spell"]} at the ally (spell_cast_count)'
+    if trigger_target(entry) == SELF and entry.get('trial_casts'):
+        return (f'trials: completed casts of {entry["trigger"]["spell"]} on the caster (spell_cast_count), the trigger '
+                f'cast with no explicit target')
     if trigger_lands_no_hit(entry):
         added = ' or '.join(map(str, trigger_spells(entry)[1:]))
         return (f'trials: damage events of {added} on the target (spell_damage_count of each), one trial per landed '
@@ -878,7 +898,7 @@ def cast_attempts(class_file: dict, entry: dict, plan: ProcPlan) -> list[dict]:
     steps = []
     for attempt in range(1, plan.per_part + 1):
         steps += attempt_power_steps(class_file, entry, facts)
-        steps += [aimed(step, target) for step in cast_steps(facts, spell, target, plan.attempt_ms, 1,
+        steps += [aimed(step, target) for step in cast_steps(facts, spell, cast_target(entry), plan.attempt_ms, 1,
                                                              attempt_fixtures(entry))]
         if counts_charges(entry):
             steps.append(measurement(charge_label(entry['aura'], attempt), CASTER, CHARGES, spell=spell))

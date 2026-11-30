@@ -1720,6 +1720,7 @@ class MetricDeltaStrike:
     owned_entry: int | None = None
     reaction: int | None = None
     striker_entry: int | None = None
+    attack_after: bool = False
 
 
 def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
@@ -1730,6 +1731,9 @@ def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
     for _ in range(strike.count):
         steps += [{'action': 'cast', 'actor': STRIKER, 'spell': strike.spell, **target},
                   {'action': 'wait', 'label': 'strike', 'ms': strike.wait_ms}]
+    if strike.attack_after:
+        steps.append({'action': 'creature_attack', 'label': 'the striker melees the caster', 'actor': STRIKER,
+                      'target': CASTER})
     return steps
 
 
@@ -1794,7 +1798,7 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
     if raw is None:
         return None
     unknown = set(raw) - {'spell', 'health', 'max_health', 'count', 'wait_ms', 'dx', 'after_trigger_ms', 'in_before',
-                          'owned_entry', 'reaction', 'striker_entry'}
+                          'owned_entry', 'reaction', 'striker_entry', 'attack_after'}
     if unknown:
         raise ValueError(f'metric_delta strike fields {sorted(unknown)} are unknown')
     strike = MetricDeltaStrike(int(raw['spell']), int(raw['health']), int(raw['max_health']),
@@ -1802,12 +1806,17 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
                                None if raw.get('after_trigger_ms') is None else int(raw['after_trigger_ms']),
                                raw.get('in_before', False),
                                None if raw.get('owned_entry') is None else int(raw['owned_entry']),
-                               raw.get('reaction'), raw.get('striker_entry'))
+                               raw.get('reaction'), raw.get('striker_entry'), raw.get('attack_after', False))
     if strike.striker_entry is not None and (type(strike.striker_entry) is not int or strike.striker_entry < 1):
         raise ValueError('metric_delta strike striker_entry names a positive creature entry')
     if strike.reaction is not None and (type(strike.reaction) is not int or strike.reaction not in (0, 1, 2)):
         raise ValueError('metric_delta strike reaction is the striker\'s react state: 0 passive, 1 defensive, '
                          '2 aggressive')
+    if type(strike.attack_after) is not bool or (strike.attack_after and (strike.owned_entry is not None
+                                                                         or strike.reaction == 2)):
+        raise ValueError('metric_delta strike attack_after is a boolean; the striker then melees the caster after its '
+                         'strikes, so it strikes the caster (no owned_entry) and is not aggressive (reaction 2 engages '
+                         'at spawn)')
     if strike.owned_entry is not None and (strike.in_before or strike.owned_entry < 1):
         raise ValueError('metric_delta strike owned_entry names a positive creature entry, struck in the after phase '
                          'only')
@@ -2352,6 +2361,9 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         scenario.setdefault('creatures', []).append(striker_creature(class_file, spec.strike))
         if spec.strike.striker_entry is not None:
             scenario['contract'] += f' The striker is creature {spec.strike.striker_entry}.'
+        if spec.strike.attack_after:
+            scenario['contract'] += (' After its strikes in each phase the striker melees the caster '
+                                     '(creature_attack), so it engages only after the setup and the equipment.')
         if spec.strike.reaction is not None:
             scenario['contract'] += (f' The striker\'s react state is {reaction}, so it fights only through its '
                                      f'scripted casts.' if reaction == 0 else
@@ -4684,10 +4696,12 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} after_casts needs a cooldown gate and an after_wait_ms below the beyond wait')
     if spec.strike is not None and (spec.resource != 'cooldown' or spec.resets or spec.strike.in_before
                                     or spec.strike.owned_entry is not None or spec.strike.after_trigger_ms is not None
+                                    or spec.strike.attack_after
                                     or not 0 < spec.after_wait_ms + spec.strike.wait_ms * spec.strike.count
                                     < cost_gate_levels(spec, base)[1]):
         raise ValueError(f'{spec.spell} cost_gate strike is a cooldown gate\'s strike of the caster after '
-                         f'after_wait_ms, before the beyond wait, with no in_before, owned_entry or after_trigger_ms')
+                         f'after_wait_ms, before the beyond wait, with no in_before, owned_entry, after_trigger_ms '
+                         f'or attack_after')
     if spec.strike_victim_auras and spec.strike is None:
         raise ValueError(f'{spec.spell} cost_gate strike_victim_auras need a strike')
     if spec.cast_power is not None and spec.resource != 'cooldown':

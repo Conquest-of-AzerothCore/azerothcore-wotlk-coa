@@ -503,7 +503,7 @@ STATE_PROMISES = {
     'attack_power': r'attack power', 'ranged_attack_power': r'ranged attack power',
     'max_health': r'maximum health', 'owned_creature_max_health': r'(?:maximum )?health', 'max_power': POWER_WORDS,
     'power': rf'{POWER_WORDS}|\bcosts?', 'unit_flag_set': r'disarm\w*',
-    'run_speed_rate': r'movement speed|run speed|slow\w*',
+    'run_speed_rate': r'movement speed|run speed|slow\w*|(?:increas\w*|reduc\w*) (?:your|their|its) speed',
     'attack_time_ms': r'haste|attack speed', 'parry_chance': r'parry', 'dodge_chance': r'dodge',
     'block_chance': r'block', 'block_value': r'block value',
     'melee_crit_chance': CRIT_WORDS, 'melee_crit_chance_refreshed': CRIT_WORDS,

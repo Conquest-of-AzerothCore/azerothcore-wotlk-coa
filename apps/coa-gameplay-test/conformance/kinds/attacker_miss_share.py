@@ -51,6 +51,7 @@ class AttackerMissShareSpec:
     relocate_dx: float | None = None
     caster_auras: tuple[int, ...] = ()
     one_sided_clamp: bool = False
+    clear_auras: tuple[int, ...] = ()
 
     @property
     def full_reduction(self) -> bool:
@@ -68,7 +69,7 @@ def attacker_miss_share_spec(entry: dict) -> AttackerMissShareSpec:
                                  int(entry['quote_spell']) if 'quote_spell' in entry else None,
                                  tuple(int(spell) for spell in entry.get('pre_cast', [])),
                                  float(entry['relocate_dx']) if 'relocate_dx' in entry else None,
-                                 caster_auras(entry), one_sided_clamp(entry))
+                                 caster_auras(entry), one_sided_clamp(entry), clear_auras(entry))
     if spec.one_sided_clamp and spec.full_reduction:
         raise ValueError(f'{spec.spell} attacker_miss_share one_sided_clamp has no clamp to check on a full '
                          f'reduction, whose judge leaves the miss clamp out')
@@ -94,6 +95,15 @@ def caster_auras(entry: dict) -> tuple[int, ...]:
             or len(set(raw)) != len(raw):
         raise ValueError(f'{entry["spell"]} attacker_miss_share caster_auras is a list of distinct spell ids, '
                          f'not {raw!r}')
+    return tuple(raw)
+
+
+def clear_auras(entry: dict) -> tuple[int, ...]:
+    raw = entry.get('clear_auras', [])
+    if not isinstance(raw, list) or any(type(aura) is not int or aura < 1 for aura in raw) \
+            or len(set(raw)) != len(raw) or (raw and int(entry['aura']) not in raw):
+        raise ValueError(f'{entry["spell"]} attacker_miss_share clear_auras is a list of distinct spell ids that '
+                         f'names the judged aura {entry["aura"]}, not {raw!r}')
     return tuple(raw)
 
 
@@ -205,8 +215,11 @@ def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) 
                 + [{'action': 'wait', 'label': f'pre cast {spell}', 'ms': pre_fact.cast_time_ms + CAST_MARGIN_MS}])
     aura_on = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 1} for aura in spec.caster_auras]
     aura_off = [{'action': 'cancel_aura', 'actor': CASTER, 'spell': aura} for aura in spec.caster_auras]
-    cast = pre + power + aura_on + [step for step in hit_ratio_cast(records, spec.cast_spell, CASTER, attackers[0])
-                                    if step['action'] != 'wait'] + aura_off
+    clear = [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 0, 'target': attacker}
+             for attacker in attackers for aura in spec.clear_auras]
+    own_cast = [step for step in hit_ratio_cast(records, spec.cast_spell, CASTER, attackers[0])
+                if step['action'] != 'wait']
+    cast = pre + power + aura_on + clear + own_cast + aura_off
     swing_ms = swing_interval(class_file) + TAKEN_OUTCOME_SWING_MARGIN_MS
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': spell}
              for spell in dict.fromkeys((*spec.learn, spec.cast_spell))] + [health]
@@ -249,6 +262,10 @@ def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) 
         fixture += (f'; caster aura {", ".join(str(aura) for aura in spec.caster_auras)} set right before every '
                     f'cast of {spec.cast_spell} and cancelled right after it, a named precondition fixture of the '
                     f'cast (G-21 point 6) that never lasts into the counted swings')
+    if spec.clear_auras:
+        fixture += (f'; aura {", ".join(str(aura) for aura in spec.clear_auras)} removed from every attacker right '
+                    f'before every cast of {spec.cast_spell}, with no wait between, so each cast applies aura '
+                    f'{spec.aura} afresh instead of refreshing it (a named precondition fixture, G-21 point 6)')
     if spec.full_reduction:
         judging = (f'The stated {expected:g} points cover the attackers\' whole chance to hit, so every swing of the '
                    f'treatment arm is expected to miss: its miss share is judged against 100% with the taken-outcome '
