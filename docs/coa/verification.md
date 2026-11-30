@@ -290,9 +290,9 @@ Output defaults to a new `.cache/verify-all/<UTC YYYYmmdd-HHMMSS>/` directory (w
 that exists); `--output DIR` selects another, which must be new or empty.
 
 - `report.json`: `schema`, overall `status`, `stages` (each with `status`, `seconds`, `summary` and `log`), the
-  resolved settings (paths only), `output`, the total `seconds` and `machine`: `start` (taken before the first stage, so every worldserver counted
-  there is foreign) and `end` (taken after the stages, also on interrupt), each with the `load_average`, the number of
-  running `worldserver` processes and the `cpus`. The gameplay summary repeats the batch
+  resolved settings (paths only), `output`, the total `seconds` and `machine`: `start` (taken before the first stage,
+  so every worldserver counted there is foreign) and `end` (taken after the stages, also on interrupt), each with the
+  `load_average`, the number of running `worldserver` processes and the `cpus`. The gameplay summary repeats the batch
   `counts`, the `verification` status, `clock`, `lanes`, `failed_cases`, `acceleration_sensitive`,
   `batch_sensitive`, `isolated_only`, `exploratory` and the `batch_failures` that belong to no case.
 - `<stage>.log`: the output of each stage.

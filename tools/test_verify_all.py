@@ -1101,7 +1101,8 @@ class ReportTests(WorkspaceTest):
                 self.assertEqual(stdout.splitlines()[-1],
                                  f"VERIFY ALL: {label} {workspace.base / 'result' / 'report.json'}")
                 self.assertEqual(len(stdout.splitlines()), len(verify_all.STAGES) + 1)
-                self.assertEqual(set(report), {'schema', 'status', 'stages', 'settings', 'output', 'seconds', 'machine'})
+                self.assertEqual(
+                    set(report), {'schema', 'status', 'stages', 'settings', 'output', 'seconds', 'machine'})
                 for stage in report['stages'].values():
                     self.assertEqual(set(stage), {'status', 'seconds', 'summary', 'log'})
                 self.assertNotIn(SECRET, json.dumps(report) + stdout)
