@@ -184,6 +184,28 @@ class AttackerMissShareTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_fixture_class_file(23), {**DUST, 'one_sided_clamp': True})
 
+    def test_clear_auras_removes_the_aura_from_every_attacker_right_before_every_treatment_cast(self):
+        scenario, expectation = self.built({**ENTRY, 'clear_auras': [807175]})
+        steps = run.validate(scenario, run.SIMULATED_CLOCK)['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == 572752]
+        clears = [index for index, step in enumerate(steps) if step['action'] == 'set_aura' and step['stacks'] == 0]
+        attackers = {step['id'] for step in scenario['creatures']}
+        self.assertEqual(len(clears), len(casts) * len(attackers))
+        for previous, cast in zip([-1] + casts, casts):
+            own = [index for index in clears if previous < index < cast]
+            self.assertEqual({steps[index]['target'] for index in own}, attackers)
+            self.assertTrue(own and all(steps[index]['spell'] == 807175 for index in own))
+            self.assertFalse(any(step['action'] == 'wait' for step in steps[own[0]:cast]))
+        self.assertIn('removed from every attacker right before every cast of 572752', expectation.model['fixture'])
+        self.assertEqual(self.built({**ENTRY, 'clear_auras': []})[0], self.built()[0])
+        self.assertNotIn('removed from every attacker', self.built()[1].model['fixture'])
+
+    def test_clear_auras_is_a_list_of_distinct_ids_naming_the_judged_aura(self):
+        for raw in ([572754], [807175, 807175], [0], 807175, ['807175'], [True]):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                self.built({**ENTRY, 'clear_auras': raw})
+        self.built({**ENTRY, 'clear_auras': [572754, 807175]})
+
     def test_refused_treatment_casts_are_named_as_an_invalid_setup(self):
         _, expectation = self.built()
         ready = {expectation.model['auras']['treatment'][0]: 0.0}
