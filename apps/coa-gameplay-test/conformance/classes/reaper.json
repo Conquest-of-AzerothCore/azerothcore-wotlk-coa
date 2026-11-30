@@ -1577,7 +1577,9 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp:85-110 casts it with the main hand for Effect[0] and the off hand for Effect[1]) and spell_ascension_reaper_dirge_dagger sets the 1.85 factor per hand at BeforeCast (AscensionReaperDirge.cpp:142-153). Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, item_template 2026-11-30: Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0; the Witch Hunter Inquisition set's sword): W 87.729. Rune Sword 15216 was set aside after reading its row: RandomProperty 12400 (212 random enchantments rolled by Player::AddItem) and PvE Power 48 (ItemAddon, on-equip 101648), which scales damage to creatures by 0.24% per point at level 60 (AscensionPvePower.cpp:62-75). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled. Mentor M-r1-1 and M-r1-12 (dagger in either hand, Ranger Q-r1-3). Reference search 2026-11-30: coa-history Dirge: 801311 215 player SPELL_DAMAGE (508-1827) from 64 casts in 1 log; no weapon per hit, so nothing beyond the tooltip and the DBC for the factor. $s1% Weapon Damage on two swords (no dagger: factor 1): the hit scales with W, so +1000 attack power (+164.29 per hand at 2300 ms) gives (87.729 + 164.286) / 87.729 = 2.8727; the percent and the dummy's mitigation cancel."
+      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp:85-110 casts it with the main hand for Effect[0] and the off hand for Effect[1]) and spell_ascension_reaper_dirge_dagger sets the 1.85 factor per hand at BeforeCast (AscensionReaperDirge.cpp:142-153). Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, item_template 2026-11-30: Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0; the Witch Hunter Inquisition set's sword): W 87.729. Rune Sword 15216 was set aside after reading its row: RandomProperty 12400 (212 random enchantments rolled by Player::AddItem) and PvE Power 48 (ItemAddon, on-equip 101648), which scales damage to creatures by 0.24% per point at level 60 (AscensionPvePower.cpp:62-75). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled. Mentor M-r1-1 and M-r1-12 (dagger in either hand, Ranger Q-r1-3). Reference search 2026-11-30: coa-history Dirge: 801311 215 player SPELL_DAMAGE (508-1827) from 64 casts in 1 log; no weapon per hit, so nothing beyond the tooltip and the DBC for the factor. $s1% Weapon Damage on two swords (no dagger: factor 1): the hit scales with W, so +1000 attack power (+164.29 per hand at 2300 ms) gives (87.729 + 164.286) / 87.729 = 2.8727; the percent and the dummy's mitigation cancel. Sized to 2 parts of 60 trials (120 per arm) after prove-06 read 31 trials per arm: the rondel mean_ratio 99% half-width 2.98 points against 1.82 (half the band), 2.98 x sqrt(31 / 120) = 1.51.",
+      "trials": 60,
+      "parts": 2
     },
     {
       "spell": 803839,
@@ -1612,12 +1614,14 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp:85-110 casts it with the main hand for Effect[0] and the off hand for Effect[1]) and spell_ascension_reaper_dirge_dagger sets the 1.85 factor per hand at BeforeCast (AscensionReaperDirge.cpp:142-153). Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, item_template 2026-11-30: Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0; the Witch Hunter Inquisition set's sword): W 87.729. Rune Sword 15216 was set aside after reading its row: RandomProperty 12400 (212 random enchantments rolled by Player::AddItem) and PvE Power 48 (ItemAddon, on-equip 101648), which scales damage to creatures by 0.24% per point at level 60 (AscensionPvePower.cpp:62-75). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled. Mentor M-r1-1 and M-r1-12 (dagger in either hand, Ranger Q-r1-3). Reference search 2026-11-30: coa-history Dirge: 801311 215 player SPELL_DAMAGE (508-1827) from 64 casts in 1 log; no weapon per hit, so nothing beyond the tooltip and the DBC for the factor. Rondel in both hands: (81.989 + 114.286) / 81.989 = 2.3939 with +1000 attack power. The dagger factor is judged by mean_ratio: the control arm per-hit mean over the dirge_swords control arm, 1.85 x 81.989 / 87.729 = 1.7290 with the factor (0.9346 without it).",
+      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp:85-110 casts it with the main hand for Effect[0] and the off hand for Effect[1]) and spell_ascension_reaper_dirge_dagger sets the 1.85 factor per hand at BeforeCast (AscensionReaperDirge.cpp:142-153). Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, item_template 2026-11-30: Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0; the Witch Hunter Inquisition set's sword): W 87.729. Rune Sword 15216 was set aside after reading its row: RandomProperty 12400 (212 random enchantments rolled by Player::AddItem) and PvE Power 48 (ItemAddon, on-equip 101648), which scales damage to creatures by 0.24% per point at level 60 (AscensionPvePower.cpp:62-75). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled. Mentor M-r1-1 and M-r1-12 (dagger in either hand, Ranger Q-r1-3). Reference search 2026-11-30: coa-history Dirge: 801311 215 player SPELL_DAMAGE (508-1827) from 64 casts in 1 log; no weapon per hit, so nothing beyond the tooltip and the DBC for the factor. Rondel in both hands: (81.989 + 114.286) / 81.989 = 2.3939 with +1000 attack power. The dagger factor is judged by mean_ratio: the control arm per-hit mean over the dirge_swords control arm, 1.85 x 81.989 / 87.729 = 1.7290 with the factor (0.9346 without it). Sized to 2 parts of 60 trials (120 per arm) after prove-06 read 31 trials per arm: the rondel mean_ratio 99% half-width 2.98 points against 1.82 (half the band), 2.98 x sqrt(31 / 120) = 1.51.",
       "mean_ratio": {
         "of": "803839 behaviour_hit_ratio dirge_swords",
         "arm": "control",
         "expected": 1.729
-      }
+      },
+      "trials": 60,
+      "parts": 2
     },
     {
       "spell": 803839,
@@ -1652,12 +1656,14 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp:85-110 casts it with the main hand for Effect[0] and the off hand for Effect[1]) and spell_ascension_reaper_dirge_dagger sets the 1.85 factor per hand at BeforeCast (AscensionReaperDirge.cpp:142-153). Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, item_template 2026-11-30: Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0; the Witch Hunter Inquisition set's sword): W 87.729. Rune Sword 15216 was set aside after reading its row: RandomProperty 12400 (212 random enchantments rolled by Player::AddItem) and PvE Power 48 (ItemAddon, on-equip 101648), which scales damage to creatures by 0.24% per point at level 60 (AscensionPvePower.cpp:62-75). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled. Mentor M-r1-1 and M-r1-12 (dagger in either hand, Ranger Q-r1-3). Reference search 2026-11-30: coa-history Dirge: 801311 215 player SPELL_DAMAGE (508-1827) from 64 casts in 1 log; no weapon per hit, so nothing beyond the tooltip and the DBC for the factor. Rondel main hand, Scimitar off hand. The tooltip's 'if a dagger is equipped' is read as a dagger in either hand (M-r1-12): both strikes get 1.85. AP contrast (196.275 + 252.015) / (81.989 + 87.729) = 2.6414 (the per-hand reading gives 2.5694, inside the band: this label checks only the arithmetic). mean_ratio against the dirge_swords control arm: 1.85 x (81.989 + 87.729) / (2 x 87.729) = 1.7895 with both strikes x1.85; the per-hand script (the sword strike at 1.0) gives (1.85 x 81.989 + 87.729) / (2 x 87.729) = 1.3645.",
+      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp:85-110 casts it with the main hand for Effect[0] and the off hand for Effect[1]) and spell_ascension_reaper_dirge_dagger sets the 1.85 factor per hand at BeforeCast (AscensionReaperDirge.cpp:142-153). Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, item_template 2026-11-30: Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0; the Witch Hunter Inquisition set's sword): W 87.729. Rune Sword 15216 was set aside after reading its row: RandomProperty 12400 (212 random enchantments rolled by Player::AddItem) and PvE Power 48 (ItemAddon, on-equip 101648), which scales damage to creatures by 0.24% per point at level 60 (AscensionPvePower.cpp:62-75). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled. Mentor M-r1-1 and M-r1-12 (dagger in either hand, Ranger Q-r1-3). Reference search 2026-11-30: coa-history Dirge: 801311 215 player SPELL_DAMAGE (508-1827) from 64 casts in 1 log; no weapon per hit, so nothing beyond the tooltip and the DBC for the factor. Rondel main hand, Scimitar off hand. The tooltip's 'if a dagger is equipped' is read as a dagger in either hand (M-r1-12): both strikes get 1.85. AP contrast (196.275 + 252.015) / (81.989 + 87.729) = 2.6414 (the per-hand reading gives 2.5694, inside the band: this label checks only the arithmetic). mean_ratio against the dirge_swords control arm: 1.85 x (81.989 + 87.729) / (2 x 87.729) = 1.7895 with both strikes x1.85; the per-hand script (the sword strike at 1.0) gives (1.85 x 81.989 + 87.729) / (2 x 87.729) = 1.3645. Sized to 2 parts of 60 trials (120 per arm) after prove-06 read 31 trials per arm: the rondel mean_ratio 99% half-width 2.98 points against 1.82 (half the band), 2.98 x sqrt(31 / 120) = 1.51.",
       "mean_ratio": {
         "of": "803839 behaviour_hit_ratio dirge_swords",
         "arm": "control",
         "expected": 1.7895
-      }
+      },
+      "trials": 60,
+      "parts": 2
     },
     {
       "spell": 705401,
@@ -1863,6 +1869,385 @@
       "target_entry": 6,
       "expected": 0,
       "observe_source": "Soul Shock 803989 TargetCreatureType 99 (Beast 1, Dragonkin 2, Humanoid 7, Undead 6 bits); SpellInfo::CheckTarget returns SPELL_FAILED_BAD_TARGETS 12 for a creature outside the mask (SpellInfo.cpp:2143-2147). Underwalk 800797 cast first (Stances form 30, Soul set worn), as in the sap entry. Reference search 2026-11-30: coa-history Soul Shock: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Target Kobold Vermin 6 (Humanoid, inside the mask): no cast failure (0)."
+    },
+    {
+      "spell": 803989,
+      "name": "Soul Shock (damage dealt interrupts the sap)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage dealt will interrupt this effect.",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        803989
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803989,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504622,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Murder 504622 hits the sapped Kobold Vermin once in the after phase (0 before)."
+          }
+        ]
+      },
+      "observe_source": "Soul Shock 803989 AuraInterruptFlags 16777218 (bit 1 AURA_INTERRUPT_FLAG_TAKE_DAMAGE), SPELL_ATTR5_LIMIT_N (one target per caster), DurationIndex 31 = 8000 ms; Underwalk 800797 cast first (form 30, Soul set), Soul Shock keeps it (SPELL_ATTR1_ALLOW_WHILE_STEALTHED). Reference search 2026-11-30: coa-history Soul Shock: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Shape of Ranger Blackjack 520568 damage_breaks: the sap on Kobold Vermin 6 is present in the before phase (setup only, 1) and gone 500 ms after one Murder 504622 hit (0)."
+    },
+    {
+      "spell": 803989,
+      "name": "Soul Shock (a second sap on an enemy player frees the first sapped Humanoid)",
+      "kind": "metric_delta",
+      "variant": "single_target",
+      "label_suffix": "single_target",
+      "quote": "Can only affect 1 target at a time.",
+      "trigger_spell": 803989,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "select_dummy": true,
+      "target_entry": 6,
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        803989
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803989,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soul Shock 803989 AuraInterruptFlags 16777218 (bit 1 AURA_INTERRUPT_FLAG_TAKE_DAMAGE), SPELL_ATTR5_LIMIT_N (one target per caster), DurationIndex 31 = 8000 ms; Underwalk 800797 cast first (form 30, Soul set), Soul Shock keeps it (SPELL_ATTR1_ALLOW_WHILE_STEALTHED). Reference search 2026-11-30: coa-history Soul Shock: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Shape of Ranger Blackjack 520568 single_target: Kobold Vermin 6 sapped in the before phase (1); a second Soul Shock at an enemy player (race 2, not in combat) removes it from the Kobold (0)."
+    },
+    {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804660,
+        "caster": "caster"
+      },
+      "expire_ms": 500,
+      "name": "Soulrot (Deathchaser damage applies Soulrot)",
+      "variant": "applied",
+      "label_suffix": "applied",
+      "quote": "Damage dealt by Deathchaser now applies Soulrot.",
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soulrot talent 805196 Effect[0] aura 42 PROC_TRIGGER_SPELL 804660; spell_ascension_reaper_talent_proc StackSoulrotWithoutRefresh (AscensionReaperTalentProcs.cpp:152-174) casts 804660 on the victim per Deathchaser damage and keeps the first application's duration. Soulrot 804660 DurationIndex 8 = 15000 ms ($d), StackAmount 20 ($u), Dispel 2. Deathchaser 573053: Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 250, DurationIndex 36 = 1000 ms: 4 ticks; it needs Soul Infusion 803031 and consumes 3 Reaped Souls 500363, set at each phase start (lot D Soulrend shape), with beeg spellpen 823764; class file hit ratings 10000 (no miss). Reference search 2026-11-30: coa-history Soulrot: 804660 27 SPELL_AURA_APPLIED, 109 APPLIED_DOSE, 27 REMOVED in 1 log (no duration or per-cast count read); nothing found beyond the tooltip and the DBC. Learned contrast: Deathchaser without the talent leaves no Soulrot (0), with it Soulrot is on the dummy 1500 ms after the cast (1)."
+    },
+    {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804660,
+        "caster": "caster"
+      },
+      "expire_ms": 500,
+      "name": "Soulrot (one stack per Deathchaser damage)",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "@s:804660:0@",
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soulrot talent 805196 Effect[0] aura 42 PROC_TRIGGER_SPELL 804660; spell_ascension_reaper_talent_proc StackSoulrotWithoutRefresh (AscensionReaperTalentProcs.cpp:152-174) casts 804660 on the victim per Deathchaser damage and keeps the first application's duration. Soulrot 804660 DurationIndex 8 = 15000 ms ($d), StackAmount 20 ($u), Dispel 2. Deathchaser 573053: Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 250, DurationIndex 36 = 1000 ms: 4 ticks; it needs Soul Infusion 803031 and consumes 3 Reaped Souls 500363, set at each phase start (lot D Soulrend shape), with beeg spellpen 823764; class file hit ratings 10000 (no miss). Reference search 2026-11-30: coa-history Soulrot: 804660 27 SPELL_AURA_APPLIED, 109 APPLIED_DOSE, 27 REMOVED in 1 log (no duration or per-cast count read); nothing found beyond the tooltip and the DBC. Stacks of 804660 on the dummy 1500 ms after one Deathchaser: 0 without the talent, 4 with it (one per tick: 4 ticks of 250 ms in 1000 ms)."
+    },
+    {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804660,
+        "caster": "caster"
+      },
+      "expire_ms": 500,
+      "name": "Soulrot (curse lasts 15 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "@s:804660:0@",
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14300,
+      "game_time": {
+        "after": [
+          14250,
+          15000
+        ]
+      },
+      "observe_source": "Soulrot talent 805196 Effect[0] aura 42 PROC_TRIGGER_SPELL 804660; spell_ascension_reaper_talent_proc StackSoulrotWithoutRefresh (AscensionReaperTalentProcs.cpp:152-174) casts 804660 on the victim per Deathchaser damage and keeps the first application's duration. Soulrot 804660 DurationIndex 8 = 15000 ms ($d), StackAmount 20 ($u), Dispel 2. Deathchaser 573053: Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 250, DurationIndex 36 = 1000 ms: 4 ticks; it needs Soul Infusion 803031 and consumes 3 Reaped Souls 500363, set at each phase start (lot D Soulrend shape), with beeg spellpen 823764; class file hit ratings 10000 (no miss). Reference search 2026-11-30: coa-history Soulrot: 804660 27 SPELL_AURA_APPLIED, 109 APPLIED_DOSE, 27 REMOVED in 1 log (no duration or per-cast count read); nothing found beyond the tooltip and the DBC. Learned contrast at the held read: without the talent no Soulrot at 14300 ms (0); with it still present (first stack at the 250 ms tick, kept unrefreshed: 15250 ms after the cast)."
+    },
+    {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804660,
+        "caster": "caster"
+      },
+      "expire_ms": 500,
+      "name": "Soulrot (curse lasts 15 sec), end bracket",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "quote": "@s:804660:0@",
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14300,
+      "expiry_wait_ms": 1300,
+      "game_time": {
+        "after": [
+          14250,
+          15000
+        ],
+        "expired": [
+          15000,
+          15750
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "Soulrot talent 805196 Effect[0] aura 42 PROC_TRIGGER_SPELL 804660; spell_ascension_reaper_talent_proc StackSoulrotWithoutRefresh (AscensionReaperTalentProcs.cpp:152-174) casts 804660 on the victim per Deathchaser damage and keeps the first application's duration. Soulrot 804660 DurationIndex 8 = 15000 ms ($d), StackAmount 20 ($u), Dispel 2. Deathchaser 573053: Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 250, DurationIndex 36 = 1000 ms: 4 ticks; it needs Soul Infusion 803031 and consumes 3 Reaped Souls 500363, set at each phase start (lot D Soulrend shape), with beeg spellpen 823764; class file hit ratings 10000 (no miss). Reference search 2026-11-30: coa-history Soulrot: 804660 27 SPELL_AURA_APPLIED, 109 APPLIED_DOSE, 27 REMOVED in 1 log (no duration or per-cast count read); nothing found beyond the tooltip and the DBC. Talent known in both phases, uncast before phase: present at 14300 ms, gone at 15600 ms (15250 ms with the first-application duration; a refresh by the last tick at 1000 ms would hold it to 16000)."
+    },
+    {
+      "spell": 706731,
+      "kind": "metric_delta",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Soul Collector (Reap generates 1 Soul Fragment)",
+      "variant": "reap_fragment",
+      "label_suffix": "reap_fragment",
+      "quote": "Your Reap generates 1 Soul Fragment.",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Soul Collector 706731 Effect[0] aura 42 PROC_TRIGGER_SPELL 805077 (Soul Fragment). Shape copied from lot D Reap 573303 soul_fragment (M-r1-5: generation built by lot D on Reap). Reference search 2026-11-30: coa-history Soul Collector: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Soul Fragment 805077 stacks: 0 before (no cast), 1 after one Reap."
+    },
+    {
+      "spell": 706731,
+      "kind": "metric_delta",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Soul Collector (the third Soul Fragment makes a Reaped Soul)",
+      "variant": "fragments_soul",
+      "label_suffix": "fragments_soul",
+      "quote": "Generating 3 Soul Fragments generates a Reaped Soul.",
+      "phase_auras": [
+        [
+          805077,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Soul Collector 706731 Effect[0] aura 42 PROC_TRIGGER_SPELL 805077 (Soul Fragment). Shape copied from lot D Reap 573303 soul_fragment (M-r1-5: generation built by lot D on Reap). Reference search 2026-11-30: coa-history Soul Collector: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. 2 Soul Fragments set at each phase start; Reap generates the third: Reaped Soul 500363 stacks 0 before (no cast), 1 after."
+    },
+    {
+      "spell": 706731,
+      "kind": "metric_delta",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Soul Collector (the third Reaped Soul makes Soul Infusion)",
+      "variant": "souls_infusion",
+      "label_suffix": "souls_infusion",
+      "quote": "Generating 3 Reaped Souls generates a Soul Infusion, which allows the use of powerful abilties.",
+      "phase_auras": [
+        [
+          805077,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803031
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Soul Collector 706731 Effect[0] aura 42 PROC_TRIGGER_SPELL 805077 (Soul Fragment). Shape copied from lot D Reap 573303 soul_fragment (M-r1-5: generation built by lot D on Reap). Reference search 2026-11-30: coa-history Soul Collector: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. 2 Soul Fragments and 2 Reaped Souls set at each phase start; Reap's Fragment makes the third Reaped Soul: Soul Infusion 803031 absent before (no cast), present after."
     }
   ],
   "player_observations": [],
