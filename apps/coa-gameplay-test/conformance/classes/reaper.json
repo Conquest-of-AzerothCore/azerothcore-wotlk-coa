@@ -6022,6 +6022,86 @@
       "select_dummy": true
     },
     {
+      "spell": 504269,
+      "kind": "metric_delta",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 807234,
+      "gate_timing": "start",
+      "target": "dummy",
+      "setup_casts": [
+        807234
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807234
+      },
+      "before_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "select_dummy": true,
+      "name": "The Grim Reaper (a Ghost Claw cooldown modifier reaches Wraith Claw)",
+      "variant": "ghost_mod",
+      "label_suffix": "ghost_mod",
+      "learn": [
+        807234,
+        680997
+      ],
+      "expected": 3,
+      "void_on_cast_failure": true,
+      "observe_source": "Expected written before the run (M-r12-4, behaviour route of M-r6-6). Wraith Claw 807234 and Ghost Claw 803985 share SpellFamilyName 36 and SpellFamilyFlags[2] 0x01000000. The only learnable family-36 modifier on that bit in the server DBC set (4e4ed9ba, scan of every EffectSpellClassMask word 2) is Death Comes Once 680997: passive (Attributes 0x40), Effect[0] aura 107 ADD_FLAT_MODIFIER, EffectMiscValue 11 SPELLMOD_COOLDOWN, BasePoints -30001 + 1 = -30000 ms, EffectSpellClassMask word 2 0x01000000 (its text names Lord of Death; M-r6-6: the DBC mask stands). Wraith Claw has 2 charges (SpellCharges 807234 -> category 151, 15000 ms); Player::ConsumeSpellCharge (Player.cpp:17788-17803) applies SPELLMOD_COOLDOWN to the charge recovery and clamps it to at least 1 ms, so with 680997 a spent charge is back 1 ms later. Before phase (setup_only_after): one timed Wraith Claw at the dummy, 1 completed cast. After phase: one setup Wraith Claw at the dummy, 1500 ms (GCD 1250), then the timed Wraith Claw. With 680997 learned the charges never run out: completed casts 1 before, 3 after. The control ghost_mod_control (no 680997) reads 2: the third cast is refused at 0 charges. Reference search 2026-11-30: coa-history Wraith Claw 807234 and Death Comes Once 680997: 0 events in 186 logs; nothing found beyond the tooltip and Spell.dbc."
+    },
+    {
+      "spell": 504269,
+      "kind": "metric_delta",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 807234,
+      "gate_timing": "start",
+      "target": "dummy",
+      "setup_casts": [
+        807234
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807234
+      },
+      "before_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "select_dummy": true,
+      "name": "The Grim Reaper (control: no Ghost Claw modifier, the third Wraith Claw is refused)",
+      "variant": "ghost_mod_control",
+      "label_suffix": "ghost_mod_control",
+      "learn": [
+        807234
+      ],
+      "expected": 2,
+      "observe_source": "Expected written before the run (M-r12-4, behaviour route of M-r6-6). Wraith Claw 807234 and Ghost Claw 803985 share SpellFamilyName 36 and SpellFamilyFlags[2] 0x01000000. The only learnable family-36 modifier on that bit in the server DBC set (4e4ed9ba, scan of every EffectSpellClassMask word 2) is Death Comes Once 680997: passive (Attributes 0x40), Effect[0] aura 107 ADD_FLAT_MODIFIER, EffectMiscValue 11 SPELLMOD_COOLDOWN, BasePoints -30001 + 1 = -30000 ms, EffectSpellClassMask word 2 0x01000000 (its text names Lord of Death; M-r6-6: the DBC mask stands). Wraith Claw has 2 charges (SpellCharges 807234 -> category 151, 15000 ms); Player::ConsumeSpellCharge (Player.cpp:17788-17803) applies SPELLMOD_COOLDOWN to the charge recovery and clamps it to at least 1 ms, so with 680997 a spent charge is back 1 ms later. Before phase (setup_only_after): one timed Wraith Claw at the dummy, 1 completed cast. After phase: one setup Wraith Claw at the dummy, 1500 ms (GCD 1250), then the timed Wraith Claw. Without 680997 the 15000 ms recharge holds: the before cast and the setup cast spend both charges and the timed cast is refused: completed casts 1 before, 2 after."
+    },
+    {
       "spell": 803995,
       "name": "Harvest Time (Soul Infusion kept by Doomrend at 50%)",
       "kind": "aura_keep_rate",
