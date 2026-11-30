@@ -666,6 +666,14 @@ class EvidenceStatusTest(unittest.TestCase):
         readback = [replace(verdicts[0], detail={'metric': 'aura_amount', 'contrast': CONDITION_CONTRAST})]
         self.assertEqual(evidence_of(condition, readback)[0], [DATA])
 
+    def test_a_condition_contrast_proves_a_kill_condition_claim(self):
+        verdicts = [judged('1 behaviour_metric_delta', BEHAVIOUR_METRIC_DELTA, 'power', contrast=CONDITION_CONTRAST)]
+        kill = [claim('After killing an enemy you generate $/10;359018s1 Runic Power every $t2 sec.',
+                      '1 behaviour_metric_delta')]
+        self.assertEqual(evidence_of(kill, verdicts)[0], [BEHAVIOUR])
+        later = [claim('After 5 sec you generate Runic Power.', '1 behaviour_metric_delta')]
+        self.assertEqual(evidence_of(later, verdicts)[0], [DATA])
+
     def test_a_modifier_readback_in_a_learned_contrast_stays_data(self):
         verdicts = [judged('1 e0 spell_modifier 2', PASSIVE_DELTA, 'spell_modifier')]
         clauses = [claim('Increases the damage of Reckoning by $s1%.', '1 e0 spell_modifier 2')]

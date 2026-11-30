@@ -324,7 +324,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   value after the spell alone and after the similar spell too, and only equal readings (`compare.STACKED_SAME`,
   ADR 0446) prove the clause. A `setup_only_after` condition contrast (a state read without and with the condition
   set up, the talent known in both phases) is behaviour for a claim that states that condition: its words start with
-  "While", "Whenever" or "As long as" (`coverage.CONDITION_WORDS`, ADR 0548); the effect claim of the same sentence
+  "While", "Whenever", "As long as" (`coverage.CONDITION_WORDS`, ADR 0548) or "After killing" (a kill as the
+  condition, set up by a real killing cast on a corpse fixture, ADR 1413); the effect claim of the same sentence
   still needs its own promised read. `distance_2d` (the distance between two actors) is a state read too: behaviour
   under a learned or own-cast contrast for a clause that promises the move ("location", "hook", "pull", ADR 0584).
   `point_distance_2d` (the distance from a unit to a fixed point) is one as well, for a clause that promises a leap

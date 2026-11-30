@@ -761,7 +761,7 @@ def observed_metric(model: dict) -> str | None:
 
 
 NO_STACK_WORDS = r'do(?:es)? not stack'
-CONDITION_WORDS = r'while|whenever|as long as'
+CONDITION_WORDS = r'while|whenever|as long as|after killing'
 PRIMARY_ATTRIBUTES_WORDS = r'primary attributes'
 PRIMARY_STAT_IDS = frozenset({0, 1, 2, 3, 4})
 
