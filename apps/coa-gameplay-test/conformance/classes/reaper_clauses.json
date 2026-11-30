@@ -1910,7 +1910,8 @@
     "clause": "Direct critical strikes made against enemies within a Gravesite now deals ${$300979m1*$<scalingbp>+$AP*0.36} Shadow damage.",
     "labels": [
       "572213 effect_value 300979e0 #1",
-      "572213 behaviour_metric_delta own_gravesite"
+      "572213 behaviour_metric_delta own_gravesite",
+      "572213 behaviour_hit_ratio ap"
     ],
     "kind": "claim",
     "evidence": "behaviour",

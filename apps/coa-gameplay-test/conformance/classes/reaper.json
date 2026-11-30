@@ -11046,6 +11046,75 @@
       "observe_source": "Gravesite 572213: a non-triggered Endbringer 800922 cast by a Reaper who has 572213 casts 804722 on itself (AscensionReaperSecondary.cpp:139-142); 804722 Effect[1] 27 persistent area aura (aura 4) at the caster's position, B 16 enemies in radius index 13 = 10 yd, DurationIndex 8. The dummy stands 3 yd away. Before (572213 unknown): Endbringer leaves no 804722 on the dummy (0). After (572213 learned between phases): 804722 present on the dummy 1000 ms after the cast (1). The duration $804722d is the data label 572213 spell_duration 804722 #0. Reference search 2026-11-30: coa-history Gravesite / 804722: nothing found beyond the tooltip, the DBC and the code."
     },
     {
+      "spell": 572213,
+      "kind": "hit_ratio",
+      "name": "Gravesite (+1000 attack power on the Gravesite hit)",
+      "variant": "ap",
+      "label_suffix": "ap",
+      "quote": "Direct critical strikes made against enemies within a Gravesite now deals ${$300979m1*$<scalingbp>+$AP*0.36} Shadow damage.",
+      "expected": 1.53213,
+      "observe_spell": 300979,
+      "cast_spell": 504622,
+      "cast_wait_ms": 1600,
+      "cast_power": 1000,
+      "weapon_set": "Soul",
+      "force_crit": "spell",
+      "void_on_cast_failure": true,
+      "control": {
+        "learn": [
+          572213,
+          804722
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            1209023,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 804722,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 1000
+      },
+      "treatment": {
+        "learn": [
+          572213,
+          804722
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            1209023,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 804722,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 1000
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Claim 142 applied-hit contrast (mentor M-r13-2, Jailer's Call 332 shape). Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 on a direct critical hit against an enemy carrying 804722 (aura_ascension_gravesite, AscensionReaperSecondary.cpp). 300979 Effect[0] SCHOOL_DAMAGE BasePoints 529, roll 530..553, $<scalingbp> ScalingBase(60) 0.987431: mean 541.5 x 0.987431 = 534.69; SPELL_ATTR2_CANT_CRIT, so every hit is non-critical. The tooltip's $AP*0.36 at 394 AP: 534.69 + 141.84 = 676.53; with QA Test +1000 AP 10031 in the treatment arm: 534.69 + 501.84 = 1036.53; ratio 1.53213, computed before the run. Each trial casts Gravesite 804722 at the caster (Effect[1] persistent area aura, 10 yd) and waits 1000 ms for it to reach the dummy 3 yd away, then a forced-crit Murder 504622 at the dummy; 823764 against resists and 1209023 on the caster in both arms. Reaper ADR 0027: rev_20261130_122_reaper_gravesite_power.sql adds spell_bonus_data (300979, ap_bonus 0.36); before it the hit read 533 at 394 AP (postpair diagnostic 20261130-202852), ratio 1.000. Reference search 2026-11-30: coa-history 300979 / Gravesite: 0 events in 186 logs."
+    },
+    {
       "spell": 705424,
       "kind": "metric_delta",
       "name": "Anima Ambusher (the extra damage ticks 5 times)",
