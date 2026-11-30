@@ -17,8 +17,9 @@ SAMPLE = re.compile(r'^(\w+) (\d+) (total|count) #(\d+)$')
 
 SPELLS = {
     505326: {'coefficient': 0.2, 'minimum': 20},
-    570097: {'coefficient': 0.36, 'minimum': 6, 'read': 'probe'},
+    570097: {'coefficient': 0.36, 'minimum': 6, 'base': 660.0, 'armor_constant': 5500.0},
     573053: {'coefficient': 0.08, 'minimum': 15},
+    704299: {'coefficient': 0.18, 'minimum': 15},
     803742: {'coefficient': 0.5, 'minimum': 12},
     806147: {'coefficient': 0.25, 'minimum': 12},
     806844: {'coefficient': 0.4, 'minimum': 20},
@@ -97,6 +98,16 @@ def slope(arm, base, change):
     return welch_interval(arm_mean - base_mean, [(arm_share, arm_count), (base_share, base_count)], change)
 
 
+def armor_factor(reads, config):
+    if 'armor_constant' not in config:
+        return 1.0
+    armors = {reads[f'{arm} armor'] for arm in ARMS}
+    if len(armors) != 1:
+        raise ValueError(f'the arms must share one armor value, read {sorted(armors)}')
+    armor = armors.pop()
+    return config['armor_constant'] / (config['armor_constant'] + armor)
+
+
 def check(directory, spell):
     config = SPELLS[spell]
     reads = load(directory)
@@ -116,13 +127,11 @@ def check(directory, spell):
         raise ValueError('ap: the fixture must move only attack_power')
     probe = reads[f'base probe spell_damage_done {spell}']
     multiplier = probe / (PROBE_BASE + config['coefficient'] * stats['base', 'attack_power'])
-    expected = config['coefficient'] * multiplier
+    armor = armor_factor(reads, config)
+    expected = config['coefficient'] * multiplier * armor
     low_band, high_band = expected * (1 - BAND), expected * (1 + BAND)
     change = stats['ap', 'attack_power'] - stats['base', 'attack_power']
-    if config.get('read') == 'probe':
-        value = low = high = (reads[f'ap probe spell_damage_done {spell}'] - probe) / change
-    else:
-        value, low, high = slope(arms['ap'], arms['base'], change)
+    value, low, high = slope(arms['ap'], arms['base'], change)
     counts = ', '.join(f'{arm} n={len(found)} mean={fmean(found):.2f}' for arm, found in arms.items())
     resist = ', '.join(f'{arm} {reads[f"{arm} resist chance"]:g}%' for arm in ARMS
                        if f'{arm} resist chance' in reads)
@@ -133,13 +142,22 @@ def check(directory, spell):
           + ', '.join(f'{arm} {amount:g}' for arm, amount in resisted.items()))
     if any(absorbed.values()):
         raise ValueError(f'{spell}: absorbed damage is outside the landed plus resisted read')
-    print(f'attack_power slope ({config.get("read", "landed")}) {value:.5f} [{low:.5f}, {high:.5f}] '
-          f'against {expected:.5f} (band {low_band:.5f}-{high_band:.5f})')
+    print(f'attack_power slope {value:.5f} [{low:.5f}, {high:.5f}] '
+          f'against {expected:.5f} (band {low_band:.5f}-{high_band:.5f}); armor factor {armor:.5f}')
     if not low_band <= value <= high_band:
         raise ValueError(f'{spell}: attack_power slope {value:.5f} outside {low_band:.5f}-{high_band:.5f}')
     if (high - low) / 2 > PRECISION_SHARE * (high_band - low_band) / 2:
         raise ValueError(f'{spell}: 99% half-width {(high - low) / 2:.5f} exceeds '
                          f'{PRECISION_SHARE * (high_band - low_band) / 2:.5f}')
+    if 'base' in config:
+        for arm in ARMS:
+            landed = (config['base'] + config['coefficient'] * stats[arm, 'attack_power']) * multiplier * armor
+            mean = fmean(arms[arm])
+            print(f'{arm} landed mean {mean:.2f} against {landed:.2f} '
+                  f'(band {landed * (1 - BAND):.2f}-{landed * (1 + BAND):.2f})')
+            if not landed * (1 - BAND) <= mean <= landed * (1 + BAND):
+                raise ValueError(f'{spell}: {arm} landed mean {mean:.2f} outside '
+                                 f'{landed * (1 - BAND):.2f}-{landed * (1 + BAND):.2f}')
 
 
 def main():

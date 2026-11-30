@@ -187,3 +187,107 @@ class AuraKeepRateTreatmentSetupTests(unittest.TestCase):
                         {'treatment_setup_casts': [str(HARVEST_TIME)]}, {'treatment_setup_casts': [SOUL_INFUSION]}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.generated(**changes)
+
+
+HARNESSED_LIFE, TORMENTED_SOULS, STRIKE = 705406, 500481, 32247
+TAKEN_ENTRY = {'spell': HARNESSED_LIFE, 'name': 'Harnessed Life (Tormented Souls kept on hits taken)',
+               'kind': 'aura_keep_rate', 'label_suffix': 'keep_rate',
+               'quote': 'to not consume a stack from damage taken',
+               'aura': TORMENTED_SOULS, 'consumer': STRIKE, 'control_spell': STRIKE, 'chance_pct': 25, 'trials': 20,
+               'control_trials': 3, 'taken_hit_consumer': {'striker_entry': 36, 'spell': STRIKE, 'interval_ms': 1000}}
+TAKEN_PREFIX = f'{HARNESSED_LIFE} behaviour_metric_delta keep_rate'
+
+
+def taken_readings(kept: int, control_kept: int = 0, unlanded: int = 0) -> dict:
+    values = {f'{TAKEN_PREFIX} control 0 landed': 0.0}
+    for trial in range(1, 4):
+        values[f'{TAKEN_PREFIX} control {trial} aura'] = 1.0 if trial <= control_kept else 0.0
+        values[f'{TAKEN_PREFIX} control {trial} landed'] = float(trial)
+    landed = 3.0
+    values[f'{TAKEN_PREFIX} treatment 0 landed'] = landed
+    for trial in range(1, 21):
+        landed += 0.0 if trial > 20 - unlanded else 1.0
+        values[f'{TAKEN_PREFIX} treatment {trial} aura'] = 1.0 if trial <= kept or trial > 20 - unlanded else 0.0
+        values[f'{TAKEN_PREFIX} treatment {trial} landed'] = landed
+    return values
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AuraKeepRateTakenHitTests(unittest.TestCase):
+    def generated(self, **changes):
+        return behaviour_scenario(load_class_file(30), {**TAKEN_ENTRY, **changes})
+
+    def test_a_striker_hits_the_caster_after_each_refill_and_the_passive_is_learned_between_the_arms(self):
+        scenario, [expectation] = self.generated()
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast']
+        self.assertEqual(len(strikes), 23)
+        self.assertTrue(all((steps[index]['actor'], steps[index]['spell'], steps[index]['target'])
+                            == ('striker', STRIKE, 'caster') for index in strikes))
+        for index in strikes:
+            self.assertEqual(steps[index - 1], {'action': 'set_aura', 'actor': 'caster', 'spell': TORMENTED_SOULS,
+                                                'stacks': 1})
+            self.assertEqual(steps[index - 2], {'action': 'set_aura', 'actor': 'caster', 'spell': TORMENTED_SOULS,
+                                                'stacks': 0})
+            self.assertNotIn('triggered', steps[index])
+            self.assertEqual((steps[index + 2]['metric'], steps[index + 3]['metric']), ('aura', 'spell_damage_count'))
+            self.assertEqual(steps[index + 3]['caster'], 'striker')
+        [learn] = [index for index, step in enumerate(steps)
+                   if step['action'] == 'learn' and step['spell'] == HARNESSED_LIFE]
+        self.assertTrue(strikes[2] < learn < strikes[3])
+        self.assertEqual([creature['id'] for creature in scenario['creatures']], ['dummy', 'striker'])
+        self.assertEqual(expectation.model['taken_hit_consumer']['spell'], STRIKE)
+        self.assertIn('Taken-hit consumer', scenario['contract'])
+
+    def test_without_the_field_the_cast_consumer_scenario_is_unchanged(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(30), HARVEST_ENTRY)
+        self.assertNotIn('taken_hit_consumer', expectation.model)
+        self.assertNotIn('Taken-hit consumer', scenario['contract'])
+        self.assertEqual([creature['id'] for creature in scenario['creatures']], ['dummy'])
+
+    def test_kept_control_alerts_and_strikes_that_did_not_land_are_no_trials(self):
+        _, [expectation] = self.generated()
+        base = base_verdict(expectation)
+        model = expectation.model
+        sized = model['minimum_trials'] // 20 + 1
+        self.assertEqual(keep_rate_verdict(base, [FakeRun(taken_readings(5))] * sized, model).status, 'ok')
+        self.assertEqual(keep_rate_verdict(base, [FakeRun(taken_readings(5, control_kept=1))] * sized,
+                                           model).status, 'alert')
+        verdict = keep_rate_verdict(base, [FakeRun(taken_readings(5, unlanded=4))], model)
+        self.assertEqual((verdict.detail['failed'], verdict.detail['trials'], verdict.detail['kept']), (4, 16, 5))
+
+    def test_a_missing_landed_read_is_unmeasured(self):
+        _, [expectation] = self.generated()
+        values = taken_readings(5)
+        del values[f'{TAKEN_PREFIX} treatment 0 landed']
+        self.assertEqual(keep_rate_verdict(base_verdict(expectation), [FakeRun(values)], expectation.model).status,
+                         'unmeasured')
+
+    def test_an_untriggered_striker_casts_every_strike_with_triggered_false(self):
+        strike = {**TAKEN_ENTRY['taken_hit_consumer'], 'striker_untriggered': True}
+        scenario, [expectation] = self.generated(taken_hit_consumer=strike)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        strikes = [step for step in scenario['steps'] if step['action'] == 'cast']
+        self.assertEqual(len(strikes), 23)
+        self.assertTrue(all(step['triggered'] is False for step in strikes))
+        self.assertIs(expectation.model['taken_hit_consumer']['striker_untriggered'], True)
+        self.assertIn('as an untriggered cast (TRIGGERED_NONE', scenario['contract'])
+        plain, [unflagged] = self.generated()
+        self.assertNotIn('striker_untriggered', unflagged.model['taken_hit_consumer'])
+        self.assertNotIn('untriggered', plain['contract'])
+        unset = {**TAKEN_ENTRY['taken_hit_consumer'], 'striker_untriggered': False}
+        self.assertEqual(self.generated(taken_hit_consumer=unset)[0], plain)
+
+    def test_a_malformed_or_conflicting_taken_hit_entry_is_refused(self):
+        strike = TAKEN_ENTRY['taken_hit_consumer']
+        for changes in ({'taken_hit_consumer': {**strike, 'interval_ms': 499}},
+                        {'taken_hit_consumer': {**strike, 'striker_untriggered': 1}},
+                        {'taken_hit_consumer': {**strike, 'striker_untriggered': 'true'}},
+                        {'taken_hit_consumer': {**strike, 'extra': 1}},
+                        {'taken_hit_consumer': {**strike, 'spell': True}},
+                        {'control_spell': 803369}, {'consumer': 803369},
+                        {'learn': [HARNESSED_LIFE]}, {'aura_stacks': 2},
+                        {'treatment_setup_casts': [HARVEST_TIME]}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.generated(**changes)

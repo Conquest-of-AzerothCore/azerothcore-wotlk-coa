@@ -50,6 +50,7 @@ class AttackerMissShareSpec:
     pre_cast: tuple[int, ...] = ()
     relocate_dx: float | None = None
     caster_auras: tuple[int, ...] = ()
+    one_sided_clamp: bool = False
 
     @property
     def full_reduction(self) -> bool:
@@ -67,7 +68,10 @@ def attacker_miss_share_spec(entry: dict) -> AttackerMissShareSpec:
                                  int(entry['quote_spell']) if 'quote_spell' in entry else None,
                                  tuple(int(spell) for spell in entry.get('pre_cast', [])),
                                  float(entry['relocate_dx']) if 'relocate_dx' in entry else None,
-                                 caster_auras(entry))
+                                 caster_auras(entry), one_sided_clamp(entry))
+    if spec.one_sided_clamp and spec.full_reduction:
+        raise ValueError(f'{spec.spell} attacker_miss_share one_sided_clamp has no clamp to check on a full '
+                         f'reduction, whose judge leaves the miss clamp out')
     if spec.relocate_dx is not None and (not math.isfinite(spec.relocate_dx) or spec.relocate_dx == 0
                                          or abs(spec.relocate_dx) >= STRIKER_DISTANCE):
         raise ValueError(f'{spec.spell} attacker_miss_share relocate_dx is nonzero and under {STRIKER_DISTANCE:g} yd, '
@@ -91,6 +95,13 @@ def caster_auras(entry: dict) -> tuple[int, ...]:
         raise ValueError(f'{entry["spell"]} attacker_miss_share caster_auras is a list of distinct spell ids, '
                          f'not {raw!r}')
     return tuple(raw)
+
+
+def one_sided_clamp(entry: dict) -> bool:
+    raw = entry.get('one_sided_clamp', False)
+    if type(raw) is not bool:
+        raise ValueError(f'{entry["spell"]} attacker_miss_share one_sided_clamp is true or false, not {raw!r}')
+    return raw
 
 
 def stated_points(records: Records, spec: AttackerMissShareSpec) -> float:
@@ -245,6 +256,12 @@ def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) 
                    f'control aura or a control share within that band of 100% is unmeasured. The '
                    f'{MELEE_MISS_CLAMP[0]:g} to {MELEE_MISS_CLAMP[1]:g}% miss clamp of Unit::MeleeSpellMissChance is '
                    f'not part of the expectation.')
+    elif spec.one_sided_clamp:
+        judging = (f'The miss shares of the two arms are compared against the stated {expected:+g} points with the '
+                   f'taken-outcome 99% interval; a lapsed treatment aura, a control aura, or a control share outside '
+                   f'the {MELEE_MISS_CLAMP[0]:g} to {MELEE_MISS_CLAMP[1]:g}% miss clamp or that the stated '
+                   f'{expected:+g} points would carry past its {"upper" if expected > 0 else "lower"} end is '
+                   f'unmeasured; the other end cannot hide a change in that direction.')
     else:
         judging = (f'The miss shares of the two arms are compared against the stated {expected:+g} points with the '
                    f'taken-outcome 99% interval; a lapsed treatment aura, a control aura or a control share within '
@@ -278,6 +295,8 @@ def attacker_miss_share_scenario(class_file: dict, spec: AttackerMissShareSpec) 
              'auras': auras, 'clamp': list(MELEE_MISS_CLAMP), 'fixture': fixture}
     if spec.full_reduction:
         model['full_reduction'] = True
+    if spec.one_sided_clamp:
+        model['one_sided_clamp'] = True
     expectation = Expectation(share_label(spec), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.aura, None, f'{expected:g}',
                               prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
@@ -338,11 +357,9 @@ def share_judgement(base, runs: list, model: dict, note: str = ''):
     expected = float(model['expected'])
     if model.get('full_reduction'):
         return full_reduction_judgement(base, shares, model, parts, note)
-    low_clamp, high_clamp = model['clamp']
-    if not low_clamp + abs(expected) <= control * 100 <= high_clamp - abs(expected):
-        return replace(base, status='unmeasured',
-                       explanation=f'control miss share {control:.2%} lies within {abs(expected):g} points of the '
-                                   f'{low_clamp:g} to {high_clamp:g}% miss clamp, which could hide the change')
+    hidden = clamp_hiding(control, expected, model)
+    if hidden is not None:
+        return replace(base, status='unmeasured', explanation=hidden)
     spread = control * (1 - control) / control_swings + treated * (1 - treated) / treated_swings
     bonus = Bonus((treated - control) * 100, Z_99 * math.sqrt(spread) * 100, expected,
                   int(min(control_swings, treated_swings)))
@@ -358,6 +375,23 @@ def share_judgement(base, runs: list, model: dict, note: str = ''):
                                f'{bonus.low:+.4g} to {bonus.high:+.4g}) against the stated {expected:+g} points, '
                                f'band +-{bonus.band:.3g}; excludes below {low:+.4g} or above {high:+.4g} points; '
                                f'{reason}; {model["fixture"]}{note}')
+
+
+def clamp_hiding(control: float, expected: float, model: dict) -> str | None:
+    low_clamp, high_clamp = model['clamp']
+    points = control * 100
+    if not model.get('one_sided_clamp'):
+        if low_clamp + abs(expected) <= points <= high_clamp - abs(expected):
+            return None
+        return (f'control miss share {control:.2%} lies within {abs(expected):g} points of the '
+                f'{low_clamp:g} to {high_clamp:g}% miss clamp, which could hide the change')
+    if not low_clamp <= points <= high_clamp:
+        return f'control miss share {control:.2%} lies outside the {low_clamp:g} to {high_clamp:g}% miss clamp'
+    moved = points + expected
+    if low_clamp <= moved <= high_clamp:
+        return None
+    return (f'control miss share {control:.2%} moved by the stated {expected:+g} points reaches {moved:.4g}%, '
+            f'outside the {low_clamp:g} to {high_clamp:g}% miss clamp, which could hide the change')
 
 
 def full_reduction_judgement(base, shares: dict, model: dict, parts: int, note: str):

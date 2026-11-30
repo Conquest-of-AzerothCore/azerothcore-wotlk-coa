@@ -1324,6 +1324,17 @@ partner or own part that did not run, another metric or a missing read is `unmea
 versus, `expected_token` or stated parts. Flank 582530 Daggers set against Polearm set (Ranger claim 376): the
 dagger doubling shows in the absolute means, which a within-entry ratio cancels.
 
+`mean_ratio.per_cast: {"hits", "of_hits", "source", "shared_auras"}` (ADR 1423, provisional, opt-in) compares the
+per-cast damage of two different spells: each side's per-hit mean times its stated landed hits per cast (`hits` for this
+entry, `of_hits` for the partner, whole counts from 1; `source` says where they come from and goes into the contract).
+With it the partner may observe another spell; metric and critical filter must still match, and both entries must
+hold the same caster fixture (`weapon_set`, `fixture`, `caster`, `caster_entry`, `level`, `target_entry`) and every
+`shared_auras` `[spell, stacks]` in the compared arm's `auras` (the stated attack power fixture). A trial that lands more
+hits than its stated count is `unmeasured`; fewer (a miss) leaves the per-hit mean, so the ratio is of landed damage.
+The verdict detail gives the landed hits per trial of both sides. Reaper claim 349 part 4: Shudder Scythe 801322 (5
+strikes per cast) over Murder 504622 (1 hit) at the 35785 attack power arm, stated 1.0759
+(`.agents/plans/reaper-conformance/flow/lot-a/design-349-part4.md`).
+
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and
 `lead_ms` whole numbers of `swing_ms`. The strikers of `proc_avoided` swing at the caster in both arms with the caster's dodge at 100%
@@ -2588,6 +2599,8 @@ Options with a module:
   `can_detect` of it or its `can_detect` of the caster (ADR 1410, provisional)
 - [`aura_state_before_trigger`](metric_delta_options/aura_state_before_trigger.md): a wait of at least 100 ms, then
   a unit's `has_aura_state` read right before each trigger cast, a mismatch is unmeasured (ADR 1414, provisional)
+- [`target_reaction`](metric_delta_options/target_reaction.md): the dummy's react state, defensive or aggressive
+  instead of the harness's passive default (ADR 1417, provisional)
 - [`vehicle_landed`](metric_delta_options/vehicle_landed.md): the strike spell's aura applications on the caster
   counted outside every timed interval, a phase whose strikes did not all apply is unmeasured (ADR 1231)
 - [`before_aura_absent`](metric_delta_options/before_aura_absent.md): an aura the owned creature must not hold at

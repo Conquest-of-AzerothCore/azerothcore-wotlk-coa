@@ -8050,8 +8050,10 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
     option = spec.mean_ratio
     partner = next((item for item in class_file.get('behaviours', []) if item.get('kind') == 'hit_ratio'
                     and hit_ratio_entry_label(item) == option['of']), None)
+    own_entry = next((item for item in class_file.get('behaviours', []) if item.get('kind') == 'hit_ratio'
+                      and hit_ratio_entry_label(item) == expectation.label), None)
     hit_ratio_mean_ratio.check_partner(spec.spell, expectation.label, option, partner, spec.metric, spec.critical,
-                                       spec.observe_spell)
+                                       spec.observe_spell, own_entry)
     scenario['contract'] += hit_ratio_mean_ratio.contract(option)
     ratio = Expectation(hit_ratio_mean_ratio.label(expectation.label), BEHAVIOUR_HIT_RATIO, spec.spell,
                         spec.observe_spell, None, str(option['expected']), prose_rule(entry.quote, spec.spell),
