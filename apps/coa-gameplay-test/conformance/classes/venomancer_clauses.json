@@ -2219,7 +2219,9 @@
       },
       {
         "claim": "and while Locust Swarm is active your summons now gain $s1% increased damage",
-        "labels": []
+        "labels": [
+          "704264 effect_value e0 #1"
+        ]
       }
     ],
     "kind": "claim"
@@ -2811,11 +2813,7 @@
       },
       {
         "claim": "to grant you Serpent Lord's Amulet",
-        "labels": [
-          "706018 effect_value 800914e0 #1",
-          "706018 effect_value 800914e1 #2",
-          "706018 spell_duration 800914 #3"
-        ]
+        "labels": []
       },
       {
         "claim": "@ext: If Serpent Lord's Amulet is already active, triggering this will instead extend its duration by 5 seconds.",
