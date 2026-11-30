@@ -727,6 +727,46 @@
         }
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 92142,
+      "name": "Rot Lich",
+      "tooltip": "|cFF66DDFFLevel 10 Passive|r\r\nDirect damage dealt now has a $h% chance to reset the cooldown of |cffffffffSerpent's Fang|r and grant you |cffffffffRot Lich|r and allies |cffffffffReplenishment|r.@s:706032:0@@s:1257670:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 706032,
+      "events_per_proc": 1,
+      "proc_spell_source": "92142 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 706032 (Rot Lich); the script clears Serpent's Fang and casts 706032 and 1257670 at the caster on a proc (AscensionVenomancerEvents.cpp:151-155, Cast(player,player,706032)); Spell.dbc.",
+      "handler": "rev_20260910_14_venomancer_completion.sql:4 (92142: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 so the script roll is the only one and aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:69: Check case 92142 passes a direct (non-periodic) damage event of the owner that is not 504543 or 503925 and rolls Chance(player, 92142), roll_chance_i of the DBC ProcChance 20). Trigger: Venom Fang 502903, an instant direct damage hit; each landed damage event of it on the dummy is one trial. Reference search 2026-11-30 (coa-history spell, 186 logs): 92142: 0 events (passive); 706032: 108 applications in 7 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "92142": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "92142": {
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "Chance": 100,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
@@ -4428,6 +4468,494 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "803657 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 23. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803657/Greater Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape). The ally's armor gains 285 from the aura plus 2 per Agility point (Player::UpdateArmor adds GetStat(STAT_AGILITY) * 2, StatSystem.cpp:394) on the +12 Agility of effect 1: 285 + 24 = 309."
+    },
+    {
+      "spell": 573307,
+      "name": "Lethargy (a Wilt tick applies Lethargy to the dummy)",
+      "kind": "metric_delta",
+      "variant": "applies",
+      "label_suffix": "applies",
+      "quote": "Damage dealt by your Wilt now applies Lethargy to affected enemies.",
+      "trigger_spell": 804982,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804979,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lethargy 573307 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 804979 (Lethargy debuff, DurationIndex 31 = 8000 ms); AscensionVenomancerEvents.cpp Check case 573307 passes a damage event of the owner from Wilt 804982 and Proc casts 804979 at the target. Wilt 804982 is a periodic damage aura (Effect[0] aura 3, EffectAmplitude 3000, DurationIndex 85 = 18000 ms): the first tick lands 3000 ms after the cast, so the read is taken 3600 ms after it. Arm: Wilt is cast for real at the dummy before and after the passive is learned; the debuff 804979 from the caster is absent on the dummy before (0, control) and present after (1). Reference search 2026-11-30 (coa-history spell, 186 logs): 573307: 0 events (passive); 804979: 147 applications in 4 logs, 510 refreshes in 5 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706012,
+      "name": "Wilting Away (Wilt strikes an additional nearby enemy)",
+      "kind": "metric_delta",
+      "variant": "extra_target",
+      "label_suffix": "extra_target",
+      "quote": "Your Wilt now strikes an additional nearby enemy.",
+      "trigger_spell": 804982,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "area_dummies": [
+        11.0,
+        17.0
+      ],
+      "measure_actor": "area1",
+      "metric": "aura",
+      "fields": {
+        "spell": 804982,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wilting Away 706012 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints -1 + DieSides 1 = +1 on the Wilt class mask (EffectSpellClassMask word 0 = 64); Wilt 804982 has EffectChainTarget[0] = 1 (Effect[0] aura 3, 3000 ms ticks, 18000 ms). The dummy stands 8 yd from the caster, area1 11 yd (3 yd from the dummy) and area2 17 yd (6 yd beyond area1): after a real Wilt at the dummy with the passive learned, area1 carries Wilt from the caster (1) and area2 does not (0); before the learn area1 reads 0 (control). Reference search 2026-11-30 (coa-history spell, 186 logs): 706012: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706012,
+      "name": "Wilting Away (only one additional enemy is struck)",
+      "kind": "metric_delta",
+      "variant": "one_only",
+      "label_suffix": "one_only",
+      "quote": "Your Wilt now strikes an additional nearby enemy.",
+      "trigger_spell": 804982,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "area_dummies": [
+        11.0,
+        17.0
+      ],
+      "measure_actor": "area2",
+      "metric": "aura",
+      "fields": {
+        "spell": 804982,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of extra_target: the same layout read on area2 (17 yd, 6 yd beyond area1). Wilting Away adds one jump (SPELLMOD_JUMP_TARGETS +1 on EffectChainTarget 1), so the farther enemy is not struck: Wilt from the caster stays absent on it before and after the learn (0 and 0). Reference search 2026-11-30 (coa-history spell, 186 logs): 706012: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504356,
+      "name": "Mycelial Synchronization (Shadra's Aid at an ally also covers the caster)",
+      "kind": "metric_delta",
+      "variant": "self_cast",
+      "label_suffix": "self_cast",
+      "quote": "Casting Shadra's Aid on an ally now also casts it on yourself.",
+      "trigger_spell": 504352,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504352
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerAbilities.cpp OnSpellCast: a Shadra's Aid 504352 cast at a target other than the caster, with Mycelial Synchronization 504356 held, casts 504352 on the caster too (Cast(player,player,504352)). Shadra's Aid 504352 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, DurationIndex 8 = 15000 ms. Arm: a real Shadra's Aid at the grouped ally; the caster's own 504352 aura reads 0 before the passive is learned (control: the ally holds it, the caster does not) and 1 after. Reference search 2026-11-30 (coa-history spell, 186 logs): 504356: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706945,
+      "name": "Melioration (a Serpent's Fang cast gives back a spent Alkahest charge)",
+      "kind": "metric_delta",
+      "variant": "charge_back",
+      "label_suffix": "charge_back",
+      "quote": "Your Serpent's Fang now refreshes a charge of Alkahest.",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "learn": [
+        504342
+      ],
+      "setup_casts": [
+        504342,
+        504342
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2000,
+      "cast_power": 1500,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "post_trigger_casts": {
+        "spell": 504342,
+        "count": 1,
+        "gap_ms": 1600
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504342
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "wait_ms": 2500,
+      "expire_ms": 26000,
+      "observe_source": "AscensionVenomancerAbilities.cpp OnSpellCast: a Serpent's Fang cast with Melioration 706945 held calls RestoreSpellCharge(Highest(player, 504342)). Alkahest 504342 is '2 Charges, 12 sec recharge' (Spell.dbc Description). Arm: two real Alkahest casts at the caster spend both charges, Serpent's Fang 800946 is cast at the dummy, then a third Alkahest is attempted: before the learn it is refused (SPELL_FAILED_NOT_READY 67, no charge left, control), after it goes through (0). expire_ms 26000 lets both charges recharge (12000 ms each) between the phases. Reference search 2026-11-30 (coa-history spell, 186 logs): 706945: 0 events (passive); 504342 not queried; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 806449,
+      "name": "Mycelial Healing (an effective heal puts Mycelial Healing on the ally)",
+      "kind": "metric_delta",
+      "variant": "grants",
+      "label_suffix": "grants",
+      "quote": "All effective healing done now increases your periodic healing done to an ally by $806454s1%",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 806454,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerEvents.cpp Check case 806449 passes an effective heal of the owner and Proc casts Mycelial Healing 806454 at the healed unit. Alkahest 504342 (Effect[0] SPELL_EFFECT_HEAL, 1600 ms cast) is cast for real at the grouped ally, set to 1000 of 200000 health so the heal is effective: before the learn the ally holds no 806454 from the caster (0, control), after it holds it (1). Reference search 2026-11-30 (coa-history spell, 186 logs): 806449: 0 events (passive); 806454: 333 applications and 1225 doses in 16 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 806449,
+      "name": "Mycelial Healing (the applied aura carries the stated percent per stack)",
+      "kind": "metric_delta",
+      "variant": "amount",
+      "label_suffix": "amount",
+      "quote": "increases your periodic healing done to an ally by $806454s1%",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 806454,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Healing 806454 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER (EffectBasePoints 0, shown as $806454s1 = 1 in the tooltip of 806449). A DoEffectCalcAmount hook of the aura scripts sets the amount after CalcValue, so the amount is read off the applied aura (aura_amount, effect 0) on the ally after a real Alkahest heal: absent before the learn (0), 1 after one heal. Reference search 2026-11-30 (coa-history spell, 186 logs): 806449: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706016,
+      "name": "Worship (a critical heal puts Worship on the healed ally)",
+      "kind": "metric_delta",
+      "variant": "grants",
+      "label_suffix": "grants",
+      "quote": "Allows all critical heals to increase periodic healing the target receives from you by $706017s1%",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "measure_actor": "ally",
+      "force_crit": "spell",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 706017,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerEvents.cpp Check case 706016 passes an effective heal of the owner that is critical (PROC_HIT_CRITICAL) and Proc casts Worship 706017 at the healed unit. Alkahest 504342 is cast for real at the grouped ally (1000 of 200000 health) with the caster's spell critical rating forced (force_crit spell), so the heal critically strikes in both phases: before the learn 706017 is absent on the ally (0, control), after it is present (1). Reference search 2026-11-30 (coa-history spell, 186 logs): 706016: 0 events (passive); 706017: 649 applications, 1537 refreshes in 3 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706016,
+      "name": "Worship (the applied aura carries the stated percent)",
+      "kind": "metric_delta",
+      "variant": "amount",
+      "label_suffix": "amount",
+      "quote": "increase periodic healing the target receives from you by $706017s1%",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "measure_actor": "ally",
+      "force_crit": "spell",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 706017,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 2200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Worship 706017 Effect[0] aura 283 SPELL_AURA_MOD_HEALING_RECEIVED, EffectBasePoints 9 + 1 = 10 ($706017s1); a DoEffectCalcAmount hook of its aura script sets the amount after CalcValue (Contracts.cpp:190), so the amount is read off the applied aura (aura_amount, effect 0) on the ally after a real critical Alkahest heal with the passive learned: absent before (0), 10 after. Reference search 2026-11-30 (coa-history spell, 186 logs): 706016: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504736,
+      "name": "Venom Weaving (a Serpent's Fang cast gives the Alkahest bonus aura)",
+      "kind": "metric_delta",
+      "variant": "grants",
+      "label_suffix": "grants",
+      "quote": "Your Serpent's Fang now increases the healing of your next 2 Alkahests by $504737s2%",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 504737
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerAbilities.cpp OnSpellCast: a Serpent's Fang cast with Venom Weaving 504736 held casts Venom Weaving 504737 on the caster. Serpent's Fang 800946 is cast for real at the dummy: 504737 is absent before the learn (0, control) and present after (1). Reference search 2026-11-30 (coa-history spell, 186 logs): 504736: 0 events (passive); 504737: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504736,
+      "name": "Venom Weaving (the aura adds the stated percent to Alkahest)",
+      "kind": "metric_delta",
+      "variant": "amount",
+      "label_suffix": "amount",
+      "quote": "increases the healing of your next 2 Alkahests by $504737s2%",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 504737,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Venom Weaving 504737 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectBasePoints 24 + 1 = 25 ($504737s2), set after CalcValue by a DoEffectCalcAmount hook (Contracts.cpp:135): the amount is read off the applied aura (aura_amount, effect 1) after a real Serpent's Fang with the passive learned: absent before (0), 25 after. Reference search 2026-11-30 (coa-history spell, 186 logs): 504736: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504736,
+      "name": "Venom Weaving (still on after the first of the next two Alkahests)",
+      "kind": "metric_delta",
+      "variant": "after_first",
+      "label_suffix": "after_first",
+      "quote": "your next 2 Alkahests",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "learn": [
+        504342
+      ],
+      "cast_power": 1500,
+      "post_trigger_casts": {
+        "spell": 504342,
+        "count": 1,
+        "gap_ms": 1600
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504737
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Venom Weaving 504737 holds 2 charges (AscensionVenomancerAuras.cpp:39 SetCharges(2)); Abilities.cpp Finish removes one charge per Alkahest cast and the aura on the last. Serpent's Fang at the dummy grants the aura, then one real Alkahest at the caster: the aura is still there (1); before the learn it never was (0). Reference search 2026-11-30 (coa-history spell, 186 logs): 504736: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504736,
+      "name": "Venom Weaving (gone after the second of the next two Alkahests)",
+      "kind": "metric_delta",
+      "variant": "after_second",
+      "label_suffix": "after_second",
+      "quote": "your next 2 Alkahests",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "learn": [
+        504342
+      ],
+      "cast_power": 1500,
+      "post_trigger_casts": {
+        "spell": 504342,
+        "count": 2,
+        "gap_ms": 1700
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 504737
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2200,
+      "expire_ms": 26000,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of after_first: two real Alkahests at the caster after the Serpent's Fang use up both charges of 504737, so the aura is gone (0); the 'next 2' stops there. A third reading is not needed: the aura of the first Alkahest is judged in after_first. Reference search 2026-11-30 (coa-history spell, 186 logs): 504736: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681320,
+      "name": "Sublime Extraction (a Green Salve clears the Serpent's Fang cooldown)",
+      "kind": "cost_gate",
+      "variant": "fang_reset",
+      "label_suffix": "fang_reset",
+      "quote": "Casting Green Salve now resets the cooldown of Serpent's Fang",
+      "gated_spell": 800946,
+      "resource": "cooldown",
+      "reduction": 8000,
+      "resets": true,
+      "after_casts": [
+        [
+          800902,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "margin_ms": 2000,
+      "target": "dummy",
+      "observe_source": "AscensionVenomancerAbilities.cpp OnSpellCast: a Green Salve 800902 cast with Sublime Extraction 681320 held calls Reduce(player, 800946, INT32_MAX), which clears the cooldown of every known rank of Serpent's Fang, and casts Sublime Extraction 681321 (Effect[0] SPELL_EFFECT_ASCENSION_RESET_COOLDOWN MiscValue 800946). Serpent's Fang 800946 has an 8000 ms cooldown (RecoveryTime 8000, Spell.dbc). Arm: Serpent's Fang is cast, a Green Salve follows 2000 ms later and Serpent's Fang is attempted 2000 ms after that (past the 1500 ms global cooldown of Green Salve, 4000 ms after the first cast): refused without the passive (the 8000 ms cooldown still runs, control) and cast with it. Reference search 2026-11-30 (coa-history spell, 186 logs): 681320: 0 events (passive); 681321: 69 applications in 2 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503923,
+      "name": "Serpent Lord's Ring (Mycosis starts no cooldown)",
+      "kind": "cost_gate",
+      "variant": "no_cooldown",
+      "label_suffix": "no_cooldown",
+      "quote": "causing your Mycosis to trigger no cooldown",
+      "gated_spell": 804986,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "setup_casts": [
+        [
+          503923,
+          "caster"
+        ]
+      ],
+      "removal_wait_ms": 4500,
+      "target": "dummy",
+      "observe_source": "Serpent Lord's Ring 503923 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -101 + 1 = -100% on the Mycosis mask (EffectSpellClassMask word 1 = 32), DurationIndex 8 = 15000 ms. Mycosis 804986 has a 15000 ms cooldown (CategoryRecoveryTime 15000) and a 2500 ms cast. Arm: the Ring is cast for real, Mycosis is cast, and a second Mycosis is attempted 4500 ms after the first: refused without the Ring learned (the 15000 ms cooldown, control) and cast with it. Reference search 2026-11-30 (coa-history spell, 186 logs): 503923: 0 events (active, passive-named); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706021,
+      "name": "Mycelial Replenishment (critical strike chance +20)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "Increases your critical strike chance and critical healing done by $s1%",
+      "trigger_spell": 706021,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mycelial Replenishment 706021 Effect[1] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 19 + 1 = 20 ($s1; Spell.dbc). The caster's Nature spell critical chance (school 3) is read before the cast (control) and after a real cast of 706021: the gain is 20 points. Reference search 2026-11-30 (coa-history spell, 186 logs): 706021: 0 events (active); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706021,
+      "name": "Mycelial Replenishment (consumes the Mycelial Healing stacks of a nearby ally)",
+      "kind": "metric_delta",
+      "variant": "consumes",
+      "label_suffix": "consumes",
+      "quote": "but consumes all stacks of Mycelial Healing on all nearby allies.",
+      "trigger_spell": 706021,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            806454,
+            3,
+            "ally",
+            "caster"
+          ]
+        ]
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806454,
+        "caster": "caster"
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerAbilities.cpp OnSpellCast: a 706021 cast removes the caster's Mycelial Healing 806454 from every ally within 40 yd (RemoveAurasDueToSpell(806454, caster)). The grouped ally holds 3 stacks of 806454 from the caster as a precondition fixture (set_aura, the aura is not the subject): the read before the cast (control, no cast) is 3 and the read after a real cast of 706021 is 0. Reference search 2026-11-30 (coa-history spell, 186 logs): 706021: 0 events (active); 806454: 333 applications in 16 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 707224,
+      "name": "Venoxis Rage (a Mycosis hit speeds up the Fungarian attack by 30 percent)",
+      "kind": "metric_delta",
+      "variant": "attack_speed",
+      "label_suffix": "attack_speed",
+      "quote": "increasing its damage and attack speed by $805431s1%",
+      "trigger_spell": 804986,
+      "target": "dummy",
+      "learn": [
+        504344
+      ],
+      "setup_casts": [
+        504344
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1800,
+      "cast_power": 1500,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "owned_creature_attack_time_ms",
+      "fields": {
+        "entry": 45896
+      },
+      "before_expected": 2000,
+      "expected": 1538.4615,
+      "tolerance": 2,
+      "wait_ms": 4500,
+      "expire_ms": 19000,
+      "observe_source": "Venoxis Rage 707224 Effect[0] aura 42 (AscensionVenomancerEvents.cpp Check case 707224 passes a damage event of the owner from Mycosis 804986, Proc casts Venoxis Rage 805431 on every owned Fungarian 45896). 805431 Effect[1] is aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE; the Spell.dbc value is 49 + 1 = 50, but the tooltip of the learned spell 707224 states $805431s1 = 30 (805431 Effect[0] 29 + 1), the server sets 805431 Effect[1] to 30 (Contracts.cpp:236-241) and mentor ruling Q2 (guide G-1) takes the learned spell's tooltip: 30 percent. Fungarian 45896 is summoned by Fungal Assailant 504344 (cast at the dummy, 18000 ms) and has the default melee attack time of 2000 ms; its attack time reads 2000 before the learn (control) and 2000 / 1.30 = 1538.46 after a real Mycosis. expire_ms 19000 lets the first Fungarian despawn before the second phase. Reference search 2026-11-30 (coa-history spell, 186 logs): 707224: 0 events (passive); 805431: 8 applications in 3 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
