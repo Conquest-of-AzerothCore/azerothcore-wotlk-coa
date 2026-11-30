@@ -233,7 +233,156 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 504037,
+      "name": "Dark Fate (Crow's Harvest cost)",
+      "kind": "cost_gate",
+      "variant": "crows_harvest",
+      "label_suffix": "crows_harvest",
+      "quote": "Reduces the cost of Crow's Harvest by $/10;s1 Runic Power",
+      "gated_spell": 504537,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "504037 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 14 SPELLMOD_COST, EffectBasePoints[0] -101 + DieSides 1 = -100 ($/10;s1 = 10 Runic Power shown), EffectSpellClassMask[0] 0x00200000, which Crow's Harvest 504537 carries (SpellFamilyFlags[0] 2097152). 504537 costs 300 Runic Power (PowerType 6, ManaCost 300; 30 shown): 200 with the talent. Arms: 200 without the talent refused (SPELL_FAILED_NO_POWER), with it through, 199 with it refused."
+    },
+    {
+      "spell": 705409,
+      "name": "Ravenous Thirst (Ghastly Screech cost)",
+      "kind": "cost_gate",
+      "variant": "ghastly_screech",
+      "label_suffix": "ghastly_screech",
+      "quote": "Reduces the Runic Power cost of Ghastly Screech and Soul Strike by $/10;s1.",
+      "gated_spell": 807721,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "705409 Effect[0] aura 107 SPELLMOD_COST (EffectMiscValue[0] 14), EffectBasePoints[0] -101 + 1 = -100 ($/10;s1 = 10), EffectSpellClassMask[0] 0x4000 and [1] 0x800. Ghastly Screech 807721 (rank 60; SpellFamilyFlags[0] 16384) costs 200 Runic Power: 100 with the talent. Arms: 100 without refused (SPELL_FAILED_NO_POWER), with through, 99 with refused."
+    },
+    {
+      "spell": 705409,
+      "name": "Ravenous Thirst (Soul Strike cost)",
+      "kind": "cost_gate",
+      "variant": "soul_strike",
+      "label_suffix": "soul_strike",
+      "quote": "Reduces the Runic Power cost of Ghastly Screech and Soul Strike by $/10;s1.",
+      "gated_spell": 500646,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "705409 Effect[0] aura 107 SPELLMOD_COST, -100 raw ($/10;s1 = 10), EffectSpellClassMask[1] 0x800, which Soul Strike 500646 (rank 51, the highest rank at or below level 60; SpellFamilyFlags[1] 2048) carries. 500646 costs 400 Runic Power: 300 with the talent. EquippedItemSubClassMask 173555 accepts the Harvest polearm 15811. Arms: 300 without refused, with through, 299 with refused."
+    },
+    {
+      "spell": 707305,
+      "name": "Blood Wraith (Wraithblade cost)",
+      "kind": "cost_gate",
+      "variant": "wraithblade",
+      "label_suffix": "wraithblade",
+      "quote": "and its Runic Power cost is reduced by $/10;s2.",
+      "gated_spell": 806823,
+      "resource": "power",
+      "reduction": 200,
+      "target": "dummy",
+      "observe_source": "707305 Effect[1] aura 107 SPELLMOD_COST (EffectMiscValue[1] 14), EffectBasePoints[1] -201 + 1 = -200 ($/10;s2 = 20), EffectSpellClassMask[3] 0x2 (effect 1 word 0), which Wraithblade 806823 (rank 58, the highest at or below level 60; SpellFamilyFlags[0] 2) carries. 806823 costs 400 Runic Power: 200 with the talent. Arms: 200 without refused, with through, 199 with refused."
+    },
+    {
+      "spell": 560892,
+      "name": "Sanguine Harvester (melee haste +10%)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "Increases your melee haste by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560892,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3800,
+      "expected": 3454.5454,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560892 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, EffectBasePoints[0] 9 + DieSides 1 = +10% ($s1). The Harvest set's polearm 15811 swings every 3800 ms; the aura applies ApplyAttackTimePercentMod (factor 100/110), so the main-hand attack time moves from 3800 ms (control, talent unknown) to 3454.55 ms after a real learn; tolerance 1 ms excludes the +20% rank (3166.67) and no change."
+    },
+    {
+      "spell": 561339,
+      "name": "Sanguine Harvester (melee haste +20%)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "Increases your melee haste by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 561339,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3800,
+      "expected": 3166.6667,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561339 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, EffectBasePoints[0] 19 + DieSides 1 = +20% ($s1). Polearm 15811 at 3800 ms; factor 100/120 gives 3166.67 ms after a real learn, 3800 ms in the control; tolerance 1 ms excludes the +10% rank (3454.55)."
+    },
+    {
+      "spell": 500542,
+      "name": "Executioner (melee crit rating from Strength)",
+      "kind": "metric_delta",
+      "variant": "rating_8",
+      "label_suffix": "rating_8",
+      "quote": "Increases your critical strike rating by $s2% of your Strength.",
+      "trigger_spell": 60234,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 8
+      },
+      "before_expected": 0,
+      "expected": 16,
+      "wait_ms": 500,
+      "observe_source": "500542 Effect[1] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, EffectMiscValue[1] 1792 (CR_CRIT_MELEE 8, CR_CRIT_RANGED 9, CR_CRIT_SPELL 10), EffectMiscValueB[1] 0 (Strength), $s2 = 20 (EffectBasePoints[1] 19 + 1). PlayerUpdates.cpp:665-676 adds int32(CalculatePct(GetStat(STAT_STRENGTH), 20)) to each rating in the mask; the reference character's Strength is 84 (class file reference_stats stat 0), so 16.8 truncates to 16. Control: 0 before the learn."
+    },
+    {
+      "spell": 500542,
+      "name": "Executioner (ranged crit rating from Strength)",
+      "kind": "metric_delta",
+      "variant": "rating_9",
+      "label_suffix": "rating_9",
+      "quote": "Increases your critical strike rating by $s2% of your Strength.",
+      "trigger_spell": 60234,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 9
+      },
+      "before_expected": 0,
+      "expected": 16,
+      "wait_ms": 500,
+      "observe_source": "As rating_8, CR_CRIT_RANGED 9 of EffectMiscValue[1] 1792: int32(84 x 20%) = 16."
+    },
+    {
+      "spell": 500542,
+      "name": "Executioner (spell crit rating from Strength)",
+      "kind": "metric_delta",
+      "variant": "rating_10",
+      "label_suffix": "rating_10",
+      "quote": "Increases your critical strike rating by $s2% of your Strength.",
+      "trigger_spell": 60234,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 10
+      },
+      "before_expected": 0,
+      "expected": 16,
+      "wait_ms": 500,
+      "observe_source": "As rating_8, CR_CRIT_SPELL 10 of EffectMiscValue[1] 1792: int32(84 x 20%) = 16."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
