@@ -1074,6 +1074,7 @@ class CastLeechRatioSpec:
     dummy_distance: float | None = None
     damage_spell: int = 0
     wait_ms: int = 0
+    periodic_damage: bool = False
 
     def __post_init__(self):
         if not self.cast_spell:
@@ -1084,6 +1085,23 @@ class CastLeechRatioSpec:
             raise ValueError(f'{self.spell} cast_leech_ratio: damage_also_spell has no control arm read')
         if isinstance(self.wait_ms, bool) or not isinstance(self.wait_ms, int) or self.wait_ms < 0:
             raise ValueError(f'{self.spell} cast_leech_ratio: wait_ms {self.wait_ms!r} is a whole number of ms from 0')
+        if type(self.periodic_damage) is not bool or (self.periodic_damage and self.damage_also_spell):
+            raise ValueError(f'{self.spell} cast_leech_ratio: periodic_damage is true or absent, without '
+                             f'damage_also_spell')
+
+
+def periodic_damage_links(records: Records, spec: CastLeechRatioSpec) -> list[tuple[int, int, int]]:
+    links = [(spell, effect, int(records.field('Spell', spell, f'Effect[{effect}]')))
+             for spell in dict.fromkeys((spec.spell, spec.cast_spell)) for effect in range(3)
+             if int(records.field('Spell', spell, f'EffectTriggerSpell[{effect}]')) == spec.heal_spell]
+    if not links:
+        raise ValueError(f'{spec.spell} cast_leech_ratio periodic_damage {spec.heal_spell} is not triggered by any '
+                         f'Spell.dbc effect of {spec.spell} or the cast spell {spec.cast_spell} (EffectTriggerSpell)')
+    duration = int(records.duration_ms(spec.heal_spell))
+    if spec.wait_ms < duration:
+        raise ValueError(f'{spec.spell} cast_leech_ratio periodic_damage waits {spec.wait_ms} ms, less than the '
+                         f'{duration} ms of {spec.heal_spell}\'s ticks')
+    return links
 
 
 def damage_spell_links(records: Records, spec: CastLeechRatioSpec) -> list[tuple[int, int]]:
@@ -1103,7 +1121,8 @@ def cast_leech_ratio_scenario(class_file: dict, spec: CastLeechRatioSpec) -> tup
     dummy = creature_fixture(class_file)
     if spec.dummy_distance is not None:
         dummy = creature_fixture(class_file, dummy_placement(records, spec.spell, spec.dummy_distance, None))
-    heal_factor = (1.0 if ignores_caster_heal_modifiers(records, spec.heal_spell)
+    periodic_links = periodic_damage_links(records, spec) if spec.periodic_damage else []
+    heal_factor = (1.0 if spec.periodic_damage or ignores_caster_heal_modifiers(records, spec.heal_spell)
                   else leech_heal_modifier_factor(records, class_file))
     prefix = f'{spec.spell} cast_leech_ratio' + (f' {spec.label_suffix}' if spec.label_suffix else '')
     damage_label = f'{prefix} damage'
@@ -1127,8 +1146,11 @@ def cast_leech_ratio_scenario(class_file: dict, spec: CastLeechRatioSpec) -> tup
     def reads(labels: tuple[str, str]) -> list[dict]:
         also = ([measurement(damage_also_label, CASTER, 'spell_damage_total', spell=spec.damage_also_spell,
                              target=dummy['id'])] if damage_also_label else [])
+        returned = (measurement(labels[1], CASTER, 'spell_damage_total', spell=spec.heal_spell, target=dummy['id'])
+                    if spec.periodic_damage else
+                    measurement(labels[1], CASTER, 'spell_heal_total', spell=spec.heal_spell, target=CASTER))
         return [measurement(labels[0], CASTER, 'spell_damage_total', spell=spec.damage_spell, target=dummy['id']),
-                *also, measurement(labels[1], CASTER, 'spell_heal_total', spell=spec.heal_spell, target=CASTER)]
+                *also, returned]
 
     def prelude() -> list[dict]:
         steps = []
@@ -1176,6 +1198,12 @@ def cast_leech_ratio_scenario(class_file: dict, spec: CastLeechRatioSpec) -> tup
     if spec.wait_ms:
         contract += (f' Every cast is followed by {spec.wait_ms} ms over its periodic ticks before the damage and '
                      f'heal totals are read.')
+    if spec.periodic_damage:
+        contract += (f' The "heal" read is the periodic damage {spec.heal_spell} deals the dummy, not a heal '
+                     f'(Spell.dbc ' + ', '.join(f'{spell} Effect[{effect}] {kind}' for spell, effect, kind
+                                                in periodic_links)
+                     + f' -> {spec.heal_spell}): its total over the wait is judged against the hit, with no heal-done '
+                       f'modifier, and a run where it dealt nothing is unmeasured.')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cast leech ratio'
@@ -1192,6 +1220,8 @@ def cast_leech_ratio_scenario(class_file: dict, spec: CastLeechRatioSpec) -> tup
                       'control_heal_label': control_labels[1]})
     if damage_also_label:
         model['damage_also_label'] = damage_also_label
+    if spec.periodic_damage:
+        model.update({'metric': 'spell_damage_total', 'periodic_damage': True})
     label = f'{spec.spell} {spec.heal_spell} behaviour_ratio' + (f' {spec.label_suffix}' if spec.label_suffix else '')
     expectation = Expectation(label, BEHAVIOUR_RATIO, spec.spell,
                               spec.heal_spell, None, str(spec.expected * heal_factor),
@@ -1206,7 +1236,8 @@ def cast_leech_ratio_spec(entry: dict) -> CastLeechRatioSpec:
                               entry.get('label_suffix', ''), entry.get('damage_also_spell', 0),
                               tuple(int(spell) for spell in entry.get('prelude_casts', ())),
                               None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
-                              int(entry.get('damage_spell', 0)), entry.get('wait_ms', 0))
+                              int(entry.get('damage_spell', 0)), entry.get('wait_ms', 0),
+                              entry.get('periodic_damage', False))
 
 
 @dataclass(frozen=True)

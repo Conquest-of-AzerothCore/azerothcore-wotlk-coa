@@ -3770,6 +3770,10 @@ def behaviour_leech_ratio_verdict(base: Verdict, run: Run, model: dict) -> Verdi
                        explanation=f'{model["damage_label"]} measured {damage:g}; a ratio needs a positive damage '
                                    f'amount')
     actual_heal = heal - baseline
+    if model.get('periodic_damage') and actual_heal <= 0:
+        return replace(base, status='unmeasured', measured=actual_heal,
+                       explanation=f'{model["heal_label"]} measured {heal:g} ({baseline:g} in the control): no '
+                                   f'periodic tick landed, so the periodic/hit ratio is not shown')
     ratio = actual_heal / damage
     expected_ratio = float(model['expected'])
     delta = actual_heal - damage

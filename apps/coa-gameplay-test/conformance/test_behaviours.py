@@ -11609,6 +11609,47 @@ class RefreshStatsEntryTests(unittest.TestCase):
             self.written(haunt_charge_entry(refresh_stats=1))
 
 
+def anima_ambusher_entry(**changes) -> dict:
+    return {'spell': 705424, 'name': 'Anima Ambusher (periodic share of the Spectre Stride hit)',
+            'kind': 'cast_leech_ratio', 'label_suffix': 'periodic_total',
+            'quote': 'Spectre Stride now deals an additional ${($705425d*1000/$705425T1)*($m1)}% of its damage dealt '
+                     'over $705425d.',
+            'heal_spell': 705425, 'expected': 1.25, 'cast_spell': 803742, 'auras': [[705424, 1]], 'wait_ms': 5500,
+            'periodic_damage': True, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CastLeechRatioPeriodicDamageTests(unittest.TestCase):
+    def test_the_periodic_total_is_read_on_the_dummy_after_its_ticks_with_the_dbc_link_cited(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(30), anima_ambusher_entry())
+        steps = run.validate(scenario)['steps']
+        heal = next(step for step in steps if step.get('label') == expectation.model['heal_label'])
+        self.assertEqual((heal['metric'], heal['spell'], heal['target']), ('spell_damage_total', 705425, 'dummy'))
+        self.assertEqual(expectation.model['expected'], 1.25)
+        self.assertIn('Spell.dbc 705424 Effect[0] 6 -> 705425', scenario['contract'])
+        ticks = [step['ms'] for step in steps if step.get('label') == '705424 cast_leech_ratio periodic_total ticks']
+        self.assertEqual(ticks, [5500, 5500])
+
+    def test_no_periodic_tick_is_unmeasured_and_landed_ticks_are_judged(self):
+        _, [expectation] = behaviour_scenario(load_class_file(30), anima_ambusher_entry())
+        model = expectation.model
+        judge = lambda ticks: judge_behaviour(base_verdict(expectation), FakeRun({
+            model['damage_baseline_label']: 400.0, model['heal_baseline_label']: 0.0,
+            model['damage_label']: 800.0, model['heal_label']: ticks}), expectation).status
+        self.assertEqual(judge(500.0), 'ok')
+        self.assertEqual(judge(100.0), 'alert')
+        self.assertEqual(judge(0.0), 'unmeasured')
+
+    def test_an_unlinked_spell_a_short_wait_and_a_wrong_value_are_refused_and_absent_is_unchanged(self):
+        for change in ({'heal_spell': 500363}, {'wait_ms': 4000}, {'periodic_damage': 1}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(30), anima_ambusher_entry(**change))
+        plain, [expectation] = behaviour_scenario(load_class_file(30), anima_ambusher_entry(periodic_damage=False))
+        heal = next(step for step in plain['steps'] if step.get('label') == expectation.model['heal_label'])
+        self.assertEqual((heal['metric'], heal['target']), ('spell_heal_total', CASTER))
+        self.assertNotIn('periodic_damage', expectation.model)
+
+
 def r3b_entry(spell: int, kind: str, suffix: str = '') -> dict:
     return r1a_entry(spell, kind, suffix)
 
