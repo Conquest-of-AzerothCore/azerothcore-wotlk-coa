@@ -2847,7 +2847,6 @@
     "spell": 705424,
     "clause": "Spectre Stride now deals an additional ${($705425d*1000/$705425T1)*($m1)}% of its damage dealt over $705425d.",
     "labels": [
-      "705424 effect_value e0 #0",
       "705424 spell_duration 705425 #1",
       "705424 705425 behaviour_ratio anima_ambush",
       "705424 behaviour_metric_delta anima_ticks"
@@ -2855,7 +2854,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-26"
+    "source_prove": "prove-26",
+    "dropped_labels": [
+      "705424 effect_value e0 #0"
+    ],
+    "reason": "The label compares the CalcValue read of $m1 (25) with the whole token ${($705425d*1000/$705425T1)*($m1)} (125), so it judges a value the effect does not hold. The claim states the whole 125% over $705425d; the behaviour label 705424 705425 behaviour_ratio anima_ambush measures it (1.2493 against 1.25) and 705424 behaviour_metric_delta anima_ticks measures the 5 ticks, both ok in both class-end pair runs 20261130-194357 and 20261130-200137 (build 7c0d42b3), with 705424 spell_duration 705425 #1 ok (5000 ms). Guide 11.1: the stated value is linked to the measuring labels that pass in the same runs; a ledger-only correction re-audited on the count-of-record pair counts at once (G-17). Mentor M-r13-3."
   },
   {
     "spell": 705426,
