@@ -2799,12 +2799,13 @@
     "clause": "Increases the amount of armor Soulrend causes you to ignore by $s1%.",
     "labels": [
       "705418 effect_value e0 #0",
-      "705418 behaviour_metric_delta armor_ignore"
+      "705418 behaviour_metric_delta armor_ignore",
+      "705418 behaviour_hit_ratio armor_ignore_hits"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-11"
+    "source_prove": "close3/prove-02"
   },
   {
     "spell": 705424,
@@ -3239,9 +3240,13 @@
     "spell": 707305,
     "clause": "Wraithblade now deals an additional $s1% Weapon Damage",
     "labels": [
-      "707305 effect_value e0 #0"
+      "707305 effect_value e0 #0",
+      "707305 behaviour_hit_ratio wraithblade_weapon"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "close3/prove-03",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707305,
@@ -3843,12 +3848,13 @@
     "clause": "and Crow's Harvest now deals $s2% additional damage to enemies inside.",
     "labels": [
       "801335 effect_value e1 #1",
-      "801335 behaviour_metric_delta deathwind_amount"
+      "801335 behaviour_metric_delta deathwind_amount",
+      "801335 behaviour_hit_ratio crows_harvest_inside"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07"
+    "source_prove": "close3/prove-02"
   },
   {
     "spell": 801337,
@@ -4021,12 +4027,14 @@
     "spell": 803989,
     "clause": "$?s705393[\r\n\r\nYour first attack against them causes $s2% increased damage.][]",
     "labels": [
-      "803989 behaviour_metric_delta soul_eater_amount"
+      "803989 behaviour_metric_delta soul_eater_amount",
+      "803989 behaviour_metric_delta soul_eater_first_attack",
+      "803989 behaviour_metric_delta soul_eater_first_attack_control"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-27"
+    "source_prove": "close3/prove-03"
   },
   {
     "spell": 803990,

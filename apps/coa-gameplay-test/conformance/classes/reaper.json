@@ -507,6 +507,43 @@
       "observe_source": "707305 Effect[1] aura 107 SPELLMOD_COST (EffectMiscValue[1] 14), EffectBasePoints[1] -201 + 1 = -200 ($/10;s2 = 20), EffectSpellClassMask[3] 0x2 (effect 1 word 0), which Wraithblade 806823 (rank 58, the highest at or below level 60; SpellFamilyFlags[0] 2) carries. 806823 costs 400 Runic Power: 200 with the talent. Arms: 200 without refused, with through, 199 with refused."
     },
     {
+      "spell": 707305,
+      "kind": "hit_ratio",
+      "name": "Blood Wraith (Wraithblade 250% Weapon Damage, 150% without)",
+      "variant": "wraithblade_weapon",
+      "label_suffix": "wraithblade_weapon",
+      "quote": "Wraithblade now deals an additional $s1% Weapon Damage",
+      "expected": 1.4333,
+      "observe_spell": 806823,
+      "cast_power": 1000,
+      "weapon_set": "Harvest",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707305
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "707305 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 99 + 1 = +100 ($s1) on mask word 0 0x2 = Wraithblade 806823 (rank 7, SpellLevel 58, the level-60 rank), whose Effect[2] WEAPON_PERCENT_DAMAGE is 149 + 1 = 150%: 250% with the talent (c0 effect read 150 -> 250). Wraithblade (Shadow) also has Effect[0] NORMALIZED_WEAPON_DMG +0 and Effect[1] SCHOOL_DAMAGE 257 + int(2 levels x 4.28333) = 265 plus 1..43 (mean 287), to which its tooltip adds $ap*0.18 and $sp*0.625 (spell power 0 here). Harvest polearm 15811 normalized 3.3, attack power 394 + 20000 fixture = 20394: weapon 92.72 + 20394 / 14 x 3.3 = 4899.88, school part 287 + 0.18 x 20394 = 3957.92. Per hit (3957.92 + 2.5 x 4899.88) / (3957.92 + 1.5 x 4899.88) = 16207.6 / 11307.7 = 1.4333 (a +50% talent would read 1.2167, none 1.0); armor does not apply (Shadow), 823764 removes partial resists, non-critical hits only. Incorrect test corrected (cause first): close3 prove-02 expected 1.6416 from the DBC terms alone, leaving out the tooltip's $ap*0.18 on the lot D reading that the AP term was absent (fix-note-806823, an effect-value read); the damage read 1.4332 / 1.4341, with treatment minus control 4898 / 4906 = one 100% weapon damage (4899.88), so the AP term is in the server's damage and the expectation now carries the full tooltip formula."
+    },
+    {
       "spell": 560892,
       "name": "Sanguine Harvester (melee haste +10%)",
       "kind": "metric_delta",
@@ -2765,6 +2802,84 @@
       "observe_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 on mask word 1 0x20000000 = Deathwind 502994, whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (BasePoints -1, no die: 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000). One Deathwind at the dummy: the Effect[2] amount on the dummy reads 0 without the talent and 15 with it. The hit-ratio design was dropped: casting Deathwind before every trial overlapped several clouds, and Crow's Harvest read +50.7% / +50.4% (prove-06), about 1.15^3: each overlapping cloud's aura stacks (observation in progress.md)."
     },
     {
+      "spell": 801335,
+      "kind": "hit_ratio",
+      "name": "Hungering Scythe (Crow's Harvest inside one Deathwind +15%)",
+      "variant": "crows_harvest_inside",
+      "label_suffix": "crows_harvest_inside",
+      "quote": "and Crow's Harvest now deals $s2% additional damage to enemies inside.",
+      "expected": 1.15,
+      "observe_spell": 504537,
+      "cast_power": 1000,
+      "cast_wait_ms": 13000,
+      "weapon_set": "Harvest",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805077,
+            0
+          ],
+          [
+            500363,
+            0
+          ],
+          [
+            504034,
+            0
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502994,
+            "target": "dummy",
+            "power": 1000
+          }
+        ]
+      },
+      "treatment": {
+        "learn": [
+          801335
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805077,
+            0
+          ],
+          [
+            500363,
+            0
+          ],
+          [
+            504034,
+            0
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502994,
+            "target": "dummy",
+            "power": 1000
+          }
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 ($s2) on Deathwind 502994 (mask word 1 0x20000000), whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (BasePoints -1 + 1 = 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000 = 504537 SpellFamilyFlags[0]); the deathwind_amount entry reads 0 and 15 on the dummy. Both arms cast one real Deathwind at the dummy (1000 Runic Power before it) before each Crow's Harvest 504537, then wait 13000 ms after the Crow's Harvest, so each Deathwind (10000 ms, 14000 ms with the talent's +4000) has ended before the next trial's cast: one cloud per hit. The prove-06 design cast Deathwind before every trial without that wait and read +50.7%: overlapping clouds each add their aura (about 1.15^3). Control without 801335 (amount 0), treatment with it: ratio 1.15. Fragment 805077, Reaped Soul 500363 and Spectral Affinity 504034 reset before every trial; attack power fixture +20000; non-critical hits only.",
+      "trials": 16,
+      "parts": 2
+    },
+    {
       "spell": 524735,
       "name": "Redshade (Bloodshatter attack power term: +980 attack power)",
       "kind": "hit_ratio",
@@ -3554,6 +3669,95 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "705418 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 9 + 1 = +10, mask word 1 0x400 = Soulrend debuff 573320 (SpellFamilyFlags[1] 1024). 573320 Effect[0] aura 338 SPELL_AURA_ASCENSION_MOD_IGNORE_ARMOR_PCT BasePoints 19 + 1 = 20 ('ignore $s1% Armor'). Soulrend 572342 (Soul Infusion, 3 Reaped Souls and 823764 set at each phase start, Haunter 705410 shape) applies 573320 to the dummy: amount 20 without the talent, 30 with it (flat points, as claim 54)."
+    },
+    {
+      "spell": 705418,
+      "kind": "hit_ratio",
+      "name": "Callous Soul (Crow's Harvest on an armored dummy carrying Soulrend: 30% of armor ignored, 20% without)",
+      "variant": "armor_ignore_hits",
+      "label_suffix": "armor_ignore_hits",
+      "quote": "Increases the amount of armor Soulrend causes you to ignore by $s1%.",
+      "expected": 1.0949,
+      "observe_spell": 504537,
+      "cast_power": 1000,
+      "weapon_set": "Harvest",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            805077,
+            0
+          ],
+          [
+            504034,
+            0
+          ]
+        ],
+        "casts": [
+          572342
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            15000
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705418
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            805077,
+            0
+          ],
+          [
+            504034,
+            0
+          ]
+        ],
+        "casts": [
+          572342
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            15000
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "705418 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 9 + 1 = +10, mask word 1 0x400 = Soulrend debuff 573320, whose Effect[0] aura 338 SPELL_AURA_ASCENSION_MOD_IGNORE_ARMOR_PCT is 19 + 1 = 20 (the armor_ignore entry reads 20 and 30). Unit::CalcArmorReducedDamage (Unit.cpp:2536-2560) adds the victim's 338 auras cast by the attacker and floors AddPct(armor, -pct). Both arms cast a real Soulrend 572342 (Soul Infusion 803031 and 3 Reaped Souls set every trial) before each Crow's Harvest 504537 (physical, Harvest polearm); the dummy carries Lesser Armor 673 at 15000 (Bane of Frailty 707903 ignore_armor shape): armor 528 + 15000 = 15528. Control 20%: floor(12422.4) = 12422; treatment (705418 learned) 30%: floor(10869.6) = 10869; level 60 constant 85 x 60 + 400 = 5500 (mitigation.armor_reduction); ratio (12422 + 5500) / (10869 + 5500) = 17922 / 16369 = 1.0949 (25% would read 1.0453, no talent 1.0). Fragment 805077, Reaped Soul and Spectral Affinity 504034 reset before every trial so no later trial is raised; attack power fixture +20000 so the weapon roll is small against the hit; non-critical hits only."
     },
     {
       "spell": 805205,
@@ -11396,6 +11600,117 @@
       "expire_ms": 8500,
       "void_on_cast_failure": true,
       "observe_source": "Soul Shock 803989 Effect[1] aura 271 MOD_DAMAGE_FROM_CASTER (MiscValue 127, all schools) BasePoints -1 + 1 = 0 ($s2 without the talent); Soul Eater 705393 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) +25 on class mask word 1 0x8000000 (Soul Shock SpellFamilyFlags[1] 134217736): $s2 = 25 with 705393. The sap's aura breaks on the first damage (AuraInterruptFlags TAKE_DAMAGE, claim 286), so the +25% applies to the first attack only. A real Underwalk then Soul Shock at Kobold Vermin 6 (Humanoid) in both phases, 8500 ms apart (the first sap expired); aura_amount of 803989 effect 1 on the target: 0 without 705393, 25 with it learned (gate_spell). Reference search 2026-11-30: coa-history Soul Shock / Soul Eater: 0 events."
+    },
+    {
+      "spell": 803989,
+      "kind": "metric_delta",
+      "name": "Soul Shock (Soul Eater: the first attack on the sapped target hits 25% harder than the next)",
+      "variant": "soul_eater_first_attack",
+      "label_suffix": "soul_eater_first_attack",
+      "quote": "Your first attack against them causes $s2% increased damage.",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "weapon_set": "Soul",
+      "learn": [
+        705393
+      ],
+      "setup_casts": [
+        800797,
+        803989,
+        504622
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504622,
+        "target": "dummy"
+      },
+      "before_expected": 100,
+      "expected": 180,
+      "expected_ratio": 1.8,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Second design (the first, close3 prove-02, used Void Zone 92559 as the attack: 999 then 1998 in both entries, an incorrect test: Soul Shock's Effect[1] aura 271 has no class mask, so AuraEffect::IsAffectedOnSpell (SpellAuraEffects.cpp:1213-1226) applies it only to SpellFamilyName 36 spells, and Void Zone has family 0). Soul Shock 803989 Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (MiscValue 127, every school) BasePoints -1 + 1 = 0 ($s2), Soul Eater 705393 Effect[0] aura 107 SPELLMOD_EFFECT2 +25 on word 1 0x8000000 = Soul Shock (soul_eater_amount reads 0 and 25); the sap breaks on damage (AuraInterruptFlags 0x1000002, TAKE_DAMAGE). Soul Shock needs Underwalk 800797 (form 30) and a peaceful target (SPELL_ATTR1_ONLY_PEACEFUL_TARGETS), so it is set up once, in the before phase (setup_only_before, Deathstalker 804054 shape): Underwalk, Soul Shock at Kobold Vermin 6 (Humanoid), then Murder 504622 (SpellFamilyName 36, Shadow, 496..589 + $AP*0.18) at it; the after phase casts a second Murder on the unsapped target. Both Murders crit (forced spell crit, the same multiplier), Runic Power 1000 at each phase start, 823764 against partial resists, attack power +100000 so the 0.18 x AP term (about 18070) dwarfs the 93-point die (each hit within 0.3% of the other). Read: cumulative Murder damage; after over before = (1.25 + 1) / 1.25 = 1.8 with 705393 learned at the start (tolerance 0.01); the _control twin without the talent reads 2.0.",
+      "force_crit": "spell",
+      "player_attack_power": 100000,
+      "phase_power": [
+        6,
+        1000,
+        1000
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 803989,
+      "kind": "metric_delta",
+      "name": "Soul Shock (control: without Soul Eater the first attack hits as hard as the next)",
+      "variant": "soul_eater_first_attack_control",
+      "label_suffix": "soul_eater_first_attack_control",
+      "quote": "Your first attack against them causes $s2% increased damage.",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        803989,
+        504622
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504622,
+        "target": "dummy"
+      },
+      "before_expected": 100,
+      "expected": 200,
+      "expected_ratio": 2.0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Second design (the first, close3 prove-02, used Void Zone 92559 as the attack: 999 then 1998 in both entries, an incorrect test: Soul Shock's Effect[1] aura 271 has no class mask, so AuraEffect::IsAffectedOnSpell (SpellAuraEffects.cpp:1213-1226) applies it only to SpellFamilyName 36 spells, and Void Zone has family 0). Soul Shock 803989 Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (MiscValue 127, every school) BasePoints -1 + 1 = 0 ($s2), Soul Eater 705393 Effect[0] aura 107 SPELLMOD_EFFECT2 +25 on word 1 0x8000000 = Soul Shock (soul_eater_amount reads 0 and 25); the sap breaks on damage (AuraInterruptFlags 0x1000002, TAKE_DAMAGE). Soul Shock needs Underwalk 800797 (form 30) and a peaceful target (SPELL_ATTR1_ONLY_PEACEFUL_TARGETS), so it is set up once, in the before phase (setup_only_before, Deathstalker 804054 shape): Underwalk, Soul Shock at Kobold Vermin 6 (Humanoid), then Murder 504622 (SpellFamilyName 36, Shadow, 496..589 + $AP*0.18) at it; the after phase casts a second Murder on the unsapped target. Both Murders crit (forced spell crit, the same multiplier), Runic Power 1000 at each phase start, 823764 against partial resists, attack power +100000 so the 0.18 x AP term (about 18070) dwarfs the 93-point die (each hit within 0.3% of the other). Read: cumulative Murder damage; after over before = (1000 + 1000) / 1000 = 2.0 without the talent (tolerance 0.01).",
+      "force_crit": "spell",
+      "player_attack_power": 100000,
+      "phase_power": [
+        6,
+        1000,
+        1000
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 805195,
