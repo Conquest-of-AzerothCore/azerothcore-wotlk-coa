@@ -15,6 +15,8 @@ enum GuidanceSpells : uint32
     SeismicTremor = 680442,
     SeismicWave = 805462,
     BoulderDash = 500692,
+    BoulderDashPulse = 500693,
+    ProtectorOfTheGrove = 504198,
     PrimalConvergence = 800181,
     Bearskin = 800094,
     Rupturer = 706208,
@@ -53,6 +55,9 @@ class aura_ascension_primalist_direct_damage : public AuraScript
         Unit* owner = GetTarget();
         Unit* victim = event.GetActionTarget();
         DamageInfo const* damage = event.GetDamageInfo();
+        SpellInfo const* source = event.GetSpellInfo();
+        if (GetId() == ProtectorOfTheGrove && source && source->Id == BoulderDashPulse)
+            return false;
         return owner->IsAlive() && event.GetActor() == owner && victim && victim != owner &&
             !owner->IsFriendlyTo(victim) && damage && damage->GetDamage() &&
             damage->GetDamageType() != DOT;
