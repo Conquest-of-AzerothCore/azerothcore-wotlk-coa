@@ -7830,6 +7830,49 @@
       "observe_source": "$d = 8 sec: Soul Shock 803989 DurationIndex 31 = 8000 ms; Effect[0] aura 12 SPELL_AURA_MOD_STUN with EffectMechanic 30 (sapped); Stances 536870912 (form 30, from Underwalk 800797 Effect[0] aura 36 MiscValue 30) and TargetCreatureType 99 (Beast, Dragonkin, Humanoid, Undead). The target is Kobold Vermin 6 (a Humanoid, target_entry as ADR 0381) in place of the Mechanical dummy 36, and the caster enters Underwalk with a real cast (Soul set worn: Underwalk needs a dagger) before Soul Shock (M-r1-16 b). The remaining duration of 803989 on the target is read 100 ms after the cast: 7900 ms, tolerance 300 excludes 10% off (7200 or 8800). Control: no cast, 0. Reference search 2026-11-30: coa-history 803989: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
     },
     {
+      "spell": 803989,
+      "name": "Soul Shock (the sap ends after 8 sec)",
+      "kind": "metric_delta",
+      "variant": "sap_lasts",
+      "label_suffix": "sap_lasts",
+      "quote": "Shock an enemy's soul, sapping them for $d.",
+      "trigger_spell": 803989,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 803989,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7700,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 500,
+      "game_time": {
+        "after": [
+          7600,
+          8000
+        ],
+        "expired": [
+          8000,
+          8400
+        ]
+      },
+      "observe_source": "$d = 8 sec: Soul Shock 803989 DurationIndex 31 = 8000 ms (server DBC set 4e4ed9ba), not a missile. Same setup as sap_duration (Kobold Vermin 6, a real Underwalk 800797 cast first, Soul set): the sap is read present on the Humanoid 7700 ms after the cast and gone 500 ms later; the game-time windows [7600, 8000] and [8000, 8400] are the G-19 band (5% of 8000 = 400 ms) on each side of $d, so a 10% longer or shorter sap fails. Control: no cast, 0. The expiry pair is the behaviour route of claim 284 (sap_duration reads the remaining time, a readback). Postpair close.",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
       "spell": 520371,
       "name": "Death's Presence (party damage, ally read)",
       "kind": "party_stat_ratio",
