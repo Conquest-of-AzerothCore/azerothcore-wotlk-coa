@@ -6537,6 +6537,38 @@
       "trials": 40,
       "expected_source": "Dreadwake 503531 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 134 + 1 = 135 ($s1), Effect[1] 31 WEAPON_PERCENT_DAMAGE 79 + 1 = 80% ($s2), DBC order 121 then 31 (weapon_percent_before_flat not listed), so Spell::EffectWeaponDmg multiplies (roll + 135) by 0.80. Domination polearm 15811 (77.24-108.2, normalized speed 3.3) plus attack power / 14 x 3.3: reference 394 -> mean 185.59; QA Test +1000 attack power 10031 in the treatment arm only (1394) -> mean 421.31. (185.59 + 135) x 0.8 = 256.47 against (421.31 + 135) x 0.8 = 445.05: ratio 1.7353. The tooltip order (roll x 0.8 + 135) gives 1.6652 and no attack power in the roll 1.0. Frost: armor does not apply; percent modifiers cancel; reference spell power 0. Decimate 500523 ap precedent (prove-41/42). Non-critical hits only.",
       "parts": 8
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Enemies who attack the lure are horrified for $561827d.",
+      "name": "Soulstone Lure (an enemy that attacks the lure is horrified)",
+      "variant": "lure_horror",
+      "label_suffix": "lure_horror",
+      "target_entry": 6,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 561827
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 9000,
+      "observe_source": "Soulstone Lure 561376 (Stances 536870912 = form 30, SPELL_ATTR0_ONLY_STEALTHED): a real Underwalk 800797 cast first (Effect[0] aura 36 shapeshift form 30, Effect[1] aura 16 stealth). 561376 Effect[0] 28 SUMMON entry 557911 at the target location, DurationIndex 8 = 15000 ms ($d), stationary (AscensionReaperSpellContracts.cpp:85-87); the lure AI casts 561826 on itself (AscensionReaperSpellContracts.cpp:164-176): Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313 every 5000 ms ($561826t1), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (0x200, a tick at apply); 562313 Effect[0] aura 11 MOD_TAUNT + Effect[1] 114 ATTACK_ME on TARGET_UNIT_SRC_AREA_ENEMY radius index 13 (10 yd), DurationIndex 27 = 3000 ms ($562313d). 561826 Effect[1] aura 42 PROC_TRIGGER_SPELL 561827 with spell_proc ProcFlags 1048576 PROC_FLAG_TAKEN_DAMAGE (rev_20260920_15_reaper_soulstone_lure.sql); 561827 Effect[0] aura 7 MOD_FEAR, Mechanic 24 (horror), DurationIndex 551 = 3500 ms ($561827d). M-r1-16: the fixture dummy 36 is immune to fear and horror, so the target is Kobold Vermin 6 (Humanoid, the Deathstalker precedent). The taunted target attacks the lure; the horror's applications on it are counted over 9000 ms (two taunt ticks): none before (no cast), at least 1 after. Third design (M-r9-4, ADR 1417): the Kobold Vermin 6 target is aggressive (target_reaction 2) and stands 25 yd from the caster. Creature::GetAggroRange (Creature.cpp:3726-3766): detection_range of entry 6 is 10 (creature_template base row), less the level difference; target and caster at 60 give 10 yd, so the unstealthed caster at 25 yd draws no aggro during the settle, and the lure 557911 (creature_template level 80) gives 10 - 20 -> the 5 yd minimum. The lure lands at the target's position (Spell::InitExplicitTargets sets the missing destination of 561376, Targets 64, from the unit target), inside that 5 yd and inside 30 yd RangeIndex 4. The aggressive target attacks the lure, which puts the lure on its threat list (EffectTaunt needs one, SpellEffects.cpp:4431-4445); the lure's damage taken procs 561826 Effect[1] 561827 on the attacker.",
+      "target_reaction": 2,
+      "dummy_distance": 25
     }
   ],
   "player_observations": [],
