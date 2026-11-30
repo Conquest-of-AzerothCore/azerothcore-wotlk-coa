@@ -4526,6 +4526,14 @@ private:
                 (hand == OFF_ATTACK ? UNIT_FIELD_MINOFFHANDDAMAGE : UNIT_FIELD_MINRANGEDDAMAGE);
             return unit->GetFloatValue(field);
         }
+        if (metric == "weapon_damage_max")
+        {
+            uint32 hand = step.get<uint32>("hand", BASE_ATTACK);
+            Require(hand < MAX_ATTACK, "Invalid weapon damage hand");
+            uint16 field = hand == BASE_ATTACK ? UNIT_FIELD_MAXDAMAGE :
+                (hand == OFF_ATTACK ? UNIT_FIELD_MAXOFFHANDDAMAGE : UNIT_FIELD_MAXRANGEDDAMAGE);
+            return unit->GetFloatValue(field);
+        }
         if (metric == "resistance")
         {
             uint32 school = step.get<uint32>("school");

@@ -790,7 +790,8 @@ next swing (0 when ready). `aura_amplitude_ms` reads an aura effect's periodic i
 `cast_remaining_ms` requires `spell` and returns its active cast/channel timer, or zero when inactive.
 `cast_pushback_ms` reads the player's cumulative native cast-delay notifications, excluding elapsed cast time.
 `weapon_damage_min` reads the calculated minimum damage, including weapon-dependent passive bonuses;
-optional `hand` selects main hand (0, default), off hand (1), or ranged (2).
+optional `hand` selects main hand (0, default), off hand (1), or ranged (2). `weapon_damage_max` reads the
+calculated maximum damage of the same hand.
 `spell_critical_damage` requires `spell` and `target` and calculates a critical hit from a fixed base of 1000,
 including native critical damage modifiers, without executing an attack or applying mitigation.
 `armor_reduced_damage` requires `spell` and `target` and applies native armor mitigation to a fixed base of
