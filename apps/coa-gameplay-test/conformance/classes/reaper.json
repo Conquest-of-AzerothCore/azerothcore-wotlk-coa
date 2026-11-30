@@ -3000,6 +3000,191 @@
       "wait_ms": 1600,
       "expire_ms": 10500,
       "observe_source": "582526 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 9 + 1 = 10 (Unit.cpp:11069). Deathwind at the caster's position: SpellHealingBonusTaken of a 1000 Greater Heal 2050 reads 1000 without the talent and 1100 with it."
+    },
+    {
+      "spell": 301986,
+      "name": "Spirit Culling (one real Spectral Scythe: Soul Strike modifier 1000 -> 1200)",
+      "kind": "metric_delta",
+      "variant": "scythe_modifier",
+      "label_suffix": "scythe_modifier",
+      "quote": "For the duration of Spectral Scythe, the damage of Soul Strike is increased by $s1%.",
+      "trigger_spell": 500484,
+      "gate_spell": 301986,
+      "target": "caster",
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 500646,
+        "op": 0,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 1200,
+      "tolerance": 0.5,
+      "wait_ms": 1000,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "301986 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) +20 (BasePoints 19 + 1, $s1) on class mask word 2 0x2000 = Spectral Scythe 500484 (SpellFamilyFlags[2] 8192). 500484 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 0 (SPELLMOD_DAMAGE), BasePoints -1 + 1 = 0, mask word 1 0x800 = Soul Strike 500646 (SpellFamilyFlags[1] 2048), on the caster for DurationIndex 18 = 20000 ms. ONE real Spectral Scythe cast per phase (3 Reaped Souls set, its CasterAuraSpell), 301986 learned between the phases (M-r3-11): the caster's SPELLMOD_DAMAGE applied to a base of 1000 for Soul Strike reads 1000 (0% aura) without the talent and 1200 with it, one Scythe stack."
+    },
+    {
+      "spell": 301986,
+      "name": "Spirit Culling (bonus still on at 19580 ms)",
+      "kind": "metric_delta",
+      "variant": "scythe_modifier_held",
+      "label_suffix": "scythe_modifier_held",
+      "quote": "For the duration of Spectral Scythe, the damage of Soul Strike is increased by $s1%.",
+      "trigger_spell": 500484,
+      "gate_spell": 301986,
+      "target": "caster",
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 500646,
+        "op": 0,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 1200,
+      "tolerance": 0.5,
+      "wait_ms": 19580,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "As scythe_modifier, read 19580 ms after the one Spectral Scythe cast (500484 DurationIndex 18 = 20000 ms): 1200 with the talent, 1000 without."
+    },
+    {
+      "spell": 301986,
+      "name": "Spirit Culling (bonus gone at 20400 ms)",
+      "kind": "metric_delta",
+      "variant": "scythe_modifier_gone",
+      "label_suffix": "scythe_modifier_gone",
+      "quote": "For the duration of Spectral Scythe, the damage of Soul Strike is increased by $s1%.",
+      "trigger_spell": 500484,
+      "gate_spell": 301986,
+      "target": "caster",
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 500646,
+        "op": 0,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "tolerance": 0.5,
+      "wait_ms": 20400,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "As scythe_modifier, read 20400 ms after the cast: the Scythe aura has expired and the modifier is back to 1000 with the talent: the bonus lasts (19580, 20400] ms against 20000."
+    },
+    {
+      "spell": 524939,
+      "name": "Jailer's Will (Soul Strike bonus amount = 30% of Strength)",
+      "kind": "metric_delta",
+      "variant": "str_amount",
+      "label_suffix": "str_amount",
+      "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 524939,
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 578264,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "524939 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 578264 every 2000 ms; 578264 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) on Soul Strike 500646 (mask word 1 0x800), amount set by aura_ascension_reaper_jailers_will_helper::Calculate (AscensionReaperTalentProcs.cpp:105-109) to int(Strength x 0.3). Reference Strength 84 (reaper.json 'stat 0'): ${$STR*0.3} = 25.2 -> 25. Without the talent 578264 is absent (0), with it learned between the phases 25, read 2500 ms after the timed self-cast."
+    },
+    {
+      "spell": 524939,
+      "name": "Jailer's Will (Soul Strike Shadow part 157 -> 182)",
+      "kind": "metric_delta",
+      "variant": "soul_strike_value",
+      "label_suffix": "soul_strike_value",
+      "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 524939,
+      "target": "caster",
+      "metric": "spell_effect_value",
+      "fields": {
+        "spell": 500646,
+        "effect": 1
+      },
+      "before_expected": 157,
+      "expected": 182,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "Soul Strike 500646 Effect[1] 121 NORMALIZED_WEAPON_DMG BasePoints 156 + 1 = 157 ($s2, 'plus $s2 as Shadow damage'); 578264's SPELLMOD_EFFECT2 adds int(84 x 0.3) = 25: the caster's effect value of Soul Strike effect 1 reads 157 without the talent and 182 with it."
+    },
+    {
+      "spell": 560919,
+      "name": "Essence Binder (Soul Strike grants +15% Strength)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Soul Strike now steals some of the target's health and Strength for $800436d, granting it to you at increased value.",
+      "trigger_spell": 500646,
+      "gate_spell": 560919,
+      "target": "dummy",
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 84,
+      "expected": 96,
+      "expected_gain": 12,
+      "tolerance": 0.7,
+      "wait_ms": 1000,
+      "expire_ms": 30000,
+      "void_on_cast_failure": true,
+      "observe_source": "560919 Effect[0] aura 42 PROC_TRIGGER_SPELL 800436 (spell_proc 560919 ProcFlags 69652, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 100); 800436 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 0 (Strength) BasePoints 14 + 1 = 15. Reference Strength 84: one Soul Strike at the dummy gives 84 without the talent and 84 x 1.15 = 96.6 (96 truncated, G-26; tolerance 0.7 holds both, excludes 84 and +10%/+20%) with it. The tooltip gives no number; 15% is the server DBC value."
+    },
+    {
+      "spell": 560919,
+      "name": "Essence Binder (Strength buff on the caster)",
+      "kind": "metric_delta",
+      "variant": "buff",
+      "label_suffix": "buff",
+      "quote": "Soul Strike now steals some of the target's health and Strength for $800436d, granting it to you at increased value.",
+      "trigger_spell": 500646,
+      "gate_spell": 560919,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 800436
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 30000,
+      "void_on_cast_failure": true,
+      "observe_source": "As strength: 800436 present on the caster after one Soul Strike with the talent, absent without."
     }
   ],
   "player_observations": [],
