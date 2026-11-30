@@ -453,6 +453,7 @@ METRIC_EVIDENCE = {
     **dict.fromkeys(('spell_modifier', 'spell_power_cost', 'spell_effect_value', 'spell_max_stacks',
                      'spell_cast_time_ms', 'spell_duration_ms', 'spell_effect_radius', 'spell_max_range',
                      'aura_amount', 'aura_duration_ms', 'aura_amplitude_ms', 'aura_charges', 'cooldown_ms',
+                     'spell_charges',
                      'spell_cooldown_packet_ms',
                      'spell_damage_done', 'spell_healing_done', 'spell_healing_taken', 'spell_critical_damage',
                      'spell_done_crit_chance', 'spell_taken_crit_chance', 'spell_hit_bonus_taken',
@@ -744,8 +745,23 @@ def metric_class(verdict: Verdict) -> str:
     return metric_evidence()[metric]
 
 
+def require_generated_metric_evidence(expectations) -> None:
+    classes, known = evidence_classes(), metric_evidence()
+    missing = sorted({(expectation.label, metric) for expectation in expectations
+                      if classes.get(expectation.check) == BY_METRIC
+                      for metric in [observed_metric(expectation.model or {})]
+                      if isinstance(metric, str) and metric not in known})
+    if missing:
+        raise EvidenceError('; '.join(f'{label}: metric {metric!r} has no evidence class in coverage.METRIC_EVIDENCE'
+                                      for label, metric in missing))
+
+
+def observed_metric(model: dict) -> str | None:
+    return model.get('evidence_metric', model.get('metric', model.get('observe_metric')))
+
+
 NO_STACK_WORDS = r'do(?:es)? not stack'
-CONDITION_WORDS = r'while|whenever|as long as'
+CONDITION_WORDS = r'while|whenever|as long as|after killing'
 PRIMARY_ATTRIBUTES_WORDS = r'primary attributes'
 PRIMARY_STAT_IDS = frozenset({0, 1, 2, 3, 4})
 

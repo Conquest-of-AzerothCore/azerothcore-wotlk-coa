@@ -495,7 +495,7 @@ class Tooltip:
         return min(self.caster.sp_by_school[school] for school in schools)
 
     def caster_value(self, name: str) -> float:
-        if name == 'AP':
+        if name in ('AP', 'ap'):
             return self.caster.ap
         if name == 'RAP':
             return self.caster.rap
