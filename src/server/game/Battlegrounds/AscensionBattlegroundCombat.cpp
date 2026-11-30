@@ -5,6 +5,7 @@
 #include "AscensionBattlegroundBracketsPolicy.h"
 #include "Battleground.h"
 #include "Map.h"
+#include "ObjectMgr.h"
 #include "Player.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
@@ -25,6 +26,7 @@ namespace
     std::vector<std::vector<Policy::RankStep>> RankChains;
     std::unordered_map<uint32, std::size_t> RankChainBySpell;
     std::unordered_set<uint64> ExcludedRankEffects;
+    thread_local Policy::StatTermContextStack<Unit, SpellInfo> StatTermContexts;
 
     uint64 RankEffectKey(uint32 spellId, uint8 effIndex)
     {
@@ -84,6 +86,75 @@ namespace
             return false;
 
         return true;
+    }
+
+    bool IsWeaponEffect(uint32 effect)
+    {
+        return effect == SPELL_EFFECT_WEAPON_DAMAGE || effect == SPELL_EFFECT_WEAPON_DAMAGE_NOSCHOOL ||
+            effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG || effect == SPELL_EFFECT_WEAPON_PERCENT_DAMAGE;
+    }
+
+    uint8 StatTermEffectMask(SpellInfo const* spell, uint8 effIndex)
+    {
+        uint8 mask = uint8(1u << effIndex);
+        if (IsWeaponEffect(spell->Effects[effIndex].Effect))
+            for (uint8 index = 0; index < MAX_SPELL_EFFECTS; ++index)
+                if (IsWeaponEffect(spell->Effects[index].Effect))
+                    mask |= uint8(1u << index);
+        return mask;
+    }
+
+    Policy::LevelValues StatTermLevelValues(Player const* player, uint8 level)
+    {
+        PlayerClassLevelInfo classInfo;
+        sObjectMgr->GetPlayerClassLevelInfo(player->getClass(), level, &classInfo);
+
+        PlayerLevelInfo levelInfo;
+        sObjectMgr->GetPlayerLevelInfo(player->getRace(true), player->getClass(), level, &levelInfo);
+
+        Policy::LevelValues values{ classInfo.basehealth, classInfo.basemana, {} };
+        for (uint8 stat = STAT_STRENGTH; stat < MAX_STATS; ++stat)
+            values.stats[stat] = levelInfo.stats[stat];
+        return values;
+    }
+
+    Policy::StatTermContextStack<Unit, SpellInfo>::Entry StatTermEntry(Unit const* caster, Unit const* target,
+        SpellInfo const* spell, uint8 effIndex)
+    {
+        Policy::StatTermContextStack<Unit, SpellInfo>::Entry entry;
+        entry.caster = caster;
+        entry.spell = spell;
+        if (!StatTermParity.load(std::memory_order_relaxed) || !caster || !spell || effIndex >= MAX_SPELL_EFFECTS)
+            return entry;
+
+        Player const* player = caster->ToPlayer();
+        if (!player)
+            return entry;
+
+        uint8 const ownLevel = player->GetLevel();
+        uint8 const liftLevel = player->GetBattlegroundLiftLevel();
+        float const ratio = player->GetBattlegroundOutputRatio();
+        if (liftLevel <= ownLevel || !(ratio > 1.0f))
+            return entry;
+
+        uint32 const effect = spell->Effects[effIndex].Effect;
+        bool const healing = effect == SPELL_EFFECT_HEAL;
+        if (!healing && effect != SPELL_EFFECT_SCHOOL_DAMAGE && !IsWeaponEffect(effect))
+            return entry;
+
+        if (!ShouldScale(caster, target, spell, healing, false))
+            return entry;
+
+        entry.effectMask = StatTermEffectMask(spell, effIndex);
+        entry.factors = Policy::ComputeStatTermFactors(StatTermLevelValues(player, ownLevel),
+            StatTermLevelValues(player, liftLevel), ownLevel, liftLevel, ratio);
+        entry.active = true;
+        return entry;
+    }
+
+    Policy::StatTermKind AttackPowerKind(WeaponAttackType attType)
+    {
+        return attType == RANGED_ATTACK ? Policy::StatTermKind::RangedAttackPower : Policy::StatTermKind::AttackPower;
     }
 }
 
@@ -232,5 +303,75 @@ namespace AscensionBattlegroundCombat
     bool StatTermParityEnabled()
     {
         return StatTermParity.load(std::memory_order_relaxed);
+    }
+
+    StatTermScope::StatTermScope(Unit const* caster, Unit const* target, SpellInfo const* spell, uint8 effIndex)
+    {
+        StatTermContexts.Push(StatTermEntry(caster, target, spell, effIndex));
+    }
+
+    StatTermScope::~StatTermScope()
+    {
+        StatTermContexts.Pop();
+    }
+
+    StatTermReader::StatTermReader(Player* player, SpellInfo const* spell, uint8 effIndex)
+        : _player(player), _matched(false)
+    {
+        if (Policy::StatTermFactors const* factors = StatTermContexts.Match(player, spell, effIndex))
+        {
+            _factors = *factors;
+            _matched = true;
+        }
+    }
+
+    Policy::StatTermFactors const* StatTermReader::Factors() const
+    {
+        return _matched ? &_factors : nullptr;
+    }
+
+    float StatTermReader::AttackPower(WeaponAttackType attType) const
+    {
+        return Policy::ApplyStatTerm(Factors(), AttackPowerKind(attType), _player->GetTotalAttackPowerValue(attType));
+    }
+
+    int32 StatTermReader::SpellPower(SpellSchoolMask schoolMask) const
+    {
+        return Policy::ApplyStatTerm(Factors(), Policy::StatTermKind::SpellPower,
+            _player->SpellBaseDamageBonusDone(schoolMask));
+    }
+
+    int32 StatTermReader::HealingPower(SpellSchoolMask schoolMask) const
+    {
+        return Policy::ApplyStatTerm(Factors(), Policy::StatTermKind::HealingPower,
+            _player->SpellBaseHealingBonusDone(schoolMask));
+    }
+
+    float StatTermReader::Stat(Stats stat) const
+    {
+        return Policy::ApplyPrimaryStatTerm(Factors(), std::size_t(stat), _player->GetStat(stat));
+    }
+
+    int32 StatTermSpellPower(Unit const* caster, SpellInfo const* spell, uint8 effIndex, int32 value)
+    {
+        return Policy::ApplyStatTerm(StatTermContexts.Match(caster, spell, effIndex), Policy::StatTermKind::SpellPower,
+            value);
+    }
+
+    int32 StatTermHealingPower(Unit const* caster, SpellInfo const* spell, uint8 effIndex, int32 value)
+    {
+        return Policy::ApplyStatTerm(StatTermContexts.Match(caster, spell, effIndex),
+            Policy::StatTermKind::HealingPower, value);
+    }
+
+    float StatTermAttackPower(Unit const* caster, SpellInfo const* spell, uint8 effIndex, WeaponAttackType attType,
+        float value)
+    {
+        return Policy::ApplyStatTerm(StatTermContexts.Match(caster, spell, effIndex), AttackPowerKind(attType), value);
+    }
+
+    int32 StatTermSpellPowerForSpell(Unit const* caster, SpellInfo const* spell, int32 value)
+    {
+        return Policy::ApplyStatTerm(StatTermContexts.Match(caster, spell), Policy::StatTermKind::SpellPower, value);
     }
 }

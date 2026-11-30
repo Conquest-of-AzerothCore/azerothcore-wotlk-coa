@@ -5,11 +5,14 @@
 
 #include "AscensionBattlegroundBracketsPolicy.h"
 #include "Define.h"
+#include "SharedDefines.h"
 #include <utility>
 #include <vector>
 
+class Player;
 class SpellInfo;
 class Unit;
+enum WeaponAttackType : uint8;
 
 namespace AscensionBattlegroundCombat
 {
@@ -28,6 +31,38 @@ namespace AscensionBattlegroundCombat
     int32 RankCatchUpBasePoints(Unit const* caster, SpellInfo const* spell, uint8 effIndex, int32 basePoints);
     bool SetStatTermParity(bool enabled);
     bool StatTermParityEnabled();
+
+    class StatTermScope
+    {
+    public:
+        StatTermScope(Unit const* caster, Unit const* target, SpellInfo const* spell, uint8 effIndex);
+        ~StatTermScope();
+        StatTermScope(StatTermScope const&) = delete;
+        StatTermScope& operator=(StatTermScope const&) = delete;
+    };
+
+    class StatTermReader
+    {
+    public:
+        StatTermReader(Player* player, SpellInfo const* spell, uint8 effIndex);
+        float AttackPower(WeaponAttackType attType) const;
+        int32 SpellPower(SpellSchoolMask schoolMask) const;
+        int32 HealingPower(SpellSchoolMask schoolMask) const;
+        float Stat(Stats stat) const;
+
+    private:
+        AscensionBattlegroundBracketsPolicy::StatTermFactors const* Factors() const;
+
+        Player* _player;
+        AscensionBattlegroundBracketsPolicy::StatTermFactors _factors;
+        bool _matched;
+    };
+
+    int32 StatTermSpellPower(Unit const* caster, SpellInfo const* spell, uint8 effIndex, int32 value);
+    int32 StatTermHealingPower(Unit const* caster, SpellInfo const* spell, uint8 effIndex, int32 value);
+    float StatTermAttackPower(Unit const* caster, SpellInfo const* spell, uint8 effIndex, WeaponAttackType attType,
+        float value);
+    int32 StatTermSpellPowerForSpell(Unit const* caster, SpellInfo const* spell, int32 value);
 }
 
 #endif

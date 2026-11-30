@@ -379,6 +379,10 @@ SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns'
                      'battleground-class-tuning-lift-damage-on',
                      'battleground-class-tuning-lift-healing-off',
                      'battleground-class-tuning-lift-healing-on',
+                     'battleground-stat-term-parity-spell-power-off',
+                     'battleground-stat-term-parity-spell-power-on',
+                     'battleground-stat-term-parity-attack-power-off',
+                     'battleground-stat-term-parity-attack-power-on',
                      'crows-cache-mercenary-wall-12720', 'crows-cache-carrier-cannot-hide-12720',
                      'crows-cache-carrier-drops-12720'}
 UTC_EVENING = datetime(2026, 9, 24, 22, 40, tzinfo=timezone.utc)
