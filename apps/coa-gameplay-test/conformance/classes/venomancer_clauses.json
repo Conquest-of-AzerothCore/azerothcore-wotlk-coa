@@ -1108,17 +1108,21 @@
         "labels": [
           "504736 behaviour_metric_delta grants",
           "504736 behaviour_metric_delta amount"
-        ]
+        ],
+        "evidence": "behaviour"
       },
       {
         "claim": "your next 2 Alkahests",
         "labels": [
           "504736 behaviour_metric_delta after_first",
           "504736 behaviour_metric_delta after_second"
-        ]
+        ],
+        "evidence": "behaviour"
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour"
   },
   {
     "spell": 504798,
@@ -1415,10 +1419,12 @@
         "claim": "and its spell power scaling by $s1%",
         "labels": [
           "560194 behaviour_hit_ratio sp_large"
-        ]
+        ],
+        "evidence": "behaviour"
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 560195,
@@ -1595,11 +1601,13 @@
         "claim": "and its spell power scaling by $s1%",
         "labels": [
           "561349 behaviour_hit_ratio sp_large"
-        ]
+        ],
+        "evidence": "behaviour"
       }
     ],
     "kind": "claim",
-    "reason": "B6 alert: Serpent's Fang at 100000 spell power with 561349 learned alone reads x1.30 against x1.69 expected (damage +30% applied, spell power scaling +30% not applied); rank 1 560194 reads x1.3224 = 1.15 x 1.15. The code reads the scaling through GetAuraEffectOfRankedSpell(560194, EFFECT_1) (AscensionVenomancerContracts.cpp:392); the cause (no rank chain from 560194 to 561349) is not proven."
+    "reason": "B6 alert: Serpent's Fang at 100000 spell power with 561349 learned alone reads x1.30 against x1.69 expected (damage +30% applied, spell power scaling +30% not applied); rank 1 560194 reads x1.3224 = 1.15 x 1.15. The code reads the scaling through GetAuraEffectOfRankedSpell(560194, EFFECT_1) (AscensionVenomancerContracts.cpp:392); the cause (no rank chain from 560194 to 561349) is not proven.",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 570123,
@@ -2241,14 +2249,16 @@
         "labels": [
           "681320 cost_gate 800946 fang_reset without",
           "681320 cost_gate 800946 fang_reset with"
-        ]
+        ],
+        "evidence": "behaviour"
       },
       {
         "claim": "and removes the cost of your next Serpent's Fang",
         "labels": []
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 681443,
@@ -2416,7 +2426,9 @@
     "labels": [
       "705876 behaviour_metric_delta wicked_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour"
   },
   {
     "spell": 705949,
@@ -3305,7 +3317,8 @@
           "706271 cost_gate 502903 spray_free without",
           "706271 cost_gate 502903 spray_free with aura",
           "706271 cost_gate 502903 spray_free with"
-        ]
+        ],
+        "evidence": "behaviour"
       },
       {
         "claim": "within $706272d",
@@ -3314,7 +3327,8 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 706271,
@@ -3322,7 +3336,9 @@
     "labels": [
       "706271 behaviour_hit_ratio spray_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour"
   },
   {
     "spell": 706271,
@@ -3503,7 +3519,9 @@
     "labels": [
       "706945 behaviour_metric_delta charge_back"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour"
   },
   {
     "spell": 706955,
@@ -4354,14 +4372,16 @@
         "labels": [
           "502895 behaviour_metric_delta root_behind",
           "502895 behaviour_metric_delta root_front"
-        ]
+        ],
+        "evidence": "behaviour"
       }
     ],
     "kind": "claim",
     "dropped_labels": [
       "502895 aura_duration_ms #0"
     ],
-    "reason": "Spindlebind targets TARGET_UNIT_CONE_ENEMY_54 (enemies behind the caster); the generic value scenario has no enemy and reads the root on the caster (0). The root_duration entry roots a dummy 5 yd behind the caster with a real cast: held 3712 ms and gone 4321 ms after it in game time, bracketing the 4000 ms $d (DurationIndex 35) inside +-10%."
+    "reason": "Spindlebind targets TARGET_UNIT_CONE_ENEMY_54 (enemies behind the caster); the generic value scenario has no enemy and reads the root on the caster (0). The root_duration entry roots a dummy 5 yd behind the caster with a real cast: held 3712 ms and gone 4321 ms after it in game time, bracketing the 4000 ms $d (DurationIndex 35) inside +-10%.",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 502895,
@@ -4374,7 +4394,9 @@
     "dropped_labels": [
       "502895 effect_value e0 #1"
     ],
-    "reason": "effect_value e0 #1 read 330 CalcValue rolls (mean 448.03) and needs 331, more than the value scenario holds (status measured); the damage entries read the real hit instead: 417 at 0 spell power (roll range 392 to 500) and 448 at 5000 spell power, where the tooltip's $spn*0.4 gives 2392 to 2500."
+    "reason": "effect_value e0 #1 read 330 CalcValue rolls (mean 448.03) and needs 331, more than the value scenario holds (status measured); the damage entries read the real hit instead: 417 at 0 spell power (roll range 392 to 500) and 448 at 5000 spell power, where the tooltip's $spn*0.4 gives 2392 to 2500.",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour"
   },
   {
     "spell": 800892,
@@ -6956,7 +6978,9 @@
     "labels": [
       "806603 behaviour_metric_delta acid_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour"
   },
   {
     "spell": 806603,
@@ -6964,7 +6988,9 @@
     "labels": [
       "806603 behaviour_metric_delta crit_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour"
   },
   {
     "spell": 806603,
@@ -6982,10 +7008,12 @@
           "806603 behaviour_metric_delta duration_1",
           "806603 behaviour_metric_delta duration_10",
           "806603 behaviour_metric_delta stacks_consumed"
-        ]
+        ],
+        "evidence": "behaviour"
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 806603,
@@ -6995,7 +7023,9 @@
       "806603 behaviour_metric_delta ticks_fast_high",
       "806603 behaviour_metric_delta ticks_fast_low"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "evidence": "behaviour"
   },
   {
     "spell": 806603,
