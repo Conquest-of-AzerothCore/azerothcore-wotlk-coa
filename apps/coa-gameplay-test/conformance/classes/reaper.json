@@ -4547,13 +4547,123 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "observe_source": "807416 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 14 SPELLMOD_COST, EffectBasePoints[1] -11 + DieSides 1 = -10% per stack ($s2), EffectSpellClassMask[4] 0x40 (effect 1 word 1) = Murder 504622 (SpellFamilyFlags[1] 64). Murder costs 300 Runic Power (ManaCost 300): 270 at one stack. Beyond arm of murder_cost_gate: 269 Runic Power with one stack set, refused 85: the reduction is 30, not more."
+    },
+    {
+      "spell": 573039,
+      "name": "Extinction (5% chance per direct Physical hit, no Reaped Soul)",
+      "kind": "flat_chance_rate",
+      "variant": "proc_rate",
+      "label_suffix": "proc_rate",
+      "quote": "Direct Physical damage dealt now has a $h% chance to grant you Extinction for $560414d.",
+      "chance_pct": 5,
+      "trigger_spell": 573303,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_wait_ms": 1400,
+      "attempt_auras": [
+        {
+          "spell": 500363,
+          "stacks": 0,
+          "source": "precondition fixture: no Reaped Soul 500363 before every Reap, so spell_ascension_reaper_extinction rolls its base 5% (AscensionCompat.cpp:11285-11296)"
+        },
+        {
+          "spell": 805077,
+          "stacks": 0,
+          "source": "precondition fixture: Soul Fragments 805077 cleared before every Reap, so the Fragment each Reap grants never converts into a Reaped Soul"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 573303,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 520501
+      },
+      "cycles": 66,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 9,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Reap 573303 strikes its target only (EffectImplicitTargetA 6, no radius); Extinction's Stack Adder 520501 and the buff 560414 are caster-only (TargetA 1); 8 streams stand 100/7 = 14.3 yd apart; streams are ungrouped."
+      },
+      "observe_source": "573039 ProcChance 5 ($h), Effect[0] aura 42 PROC_TRIGGER_SPELL 520501 (Stack Adder: effect 175 adds a stack of 560414). spell_proc rev_20260920_11: ProcFlags 20 (melee auto attack, melee-class spell), SchoolMask 1, SpellTypeMask 1, SpellPhaseMask 2 (landed hit), Chance 100; spell_ascension_reaper_extinction::CheckProc rolls roll_chance_i(5 + 10 x Reaped Soul stacks) (AscensionCompat.cpp:11272-11301). Trials: landed Reap 573303 hits (Physical, melee class, no cost); events: casts of 520501. Control: Reap without 573039 learned, no event."
+    },
+    {
+      "spell": 573039,
+      "name": "Extinction (15% with one Reaped Soul: +10% per soul)",
+      "kind": "flat_chance_rate",
+      "variant": "proc_rate_one_soul",
+      "label_suffix": "proc_rate_one_soul",
+      "quote": "Chance to trigger this effect is increased by $500611s1% for each Reaped Soul active.",
+      "chance_pct": 15,
+      "trigger_spell": 573303,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_wait_ms": 1400,
+      "attempt_auras": [
+        {
+          "spell": 500363,
+          "stacks": 1,
+          "source": "precondition fixture: one Reaped Soul 500363 before every Reap (the stack the roll counts, AscensionCompat.cpp:11290-11292); the subject is the chance, not the stack"
+        },
+        {
+          "spell": 805077,
+          "stacks": 0,
+          "source": "precondition fixture: Soul Fragments 805077 cleared before every Reap, so no Fragment conversion adds a second Reaped Soul"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 573303,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 520501
+      },
+      "cycles": 176,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 9,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Reap 573303 strikes its target only (EffectImplicitTargetA 6, no radius); 520501 and 560414 are caster-only (TargetA 1); 8 streams stand 100/7 = 14.3 yd apart; streams are ungrouped."
+      },
+      "observe_source": "$500611s1 = 10 (500611 Effect[0] BasePoints 9 + 1). spell_ascension_reaper_extinction::CheckProc rolls 5 + 10 x the stacks of Reaped Soul 500363 (AscensionCompat.cpp:11272-11296, ChancePerSoul 10): one stack held before every Reap gives 15%. Paired with proc_rate (0 stacks, 5%), the two rates separate the per-soul +10 from a flat chance."
     }
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
   "conditional_spells": [],
-  "weapon_percent_before_flat": [500357, 504056, 504057, 504058, 504557, 505151, 573302, 573303, 500517, 500518, 500519, 500520, 500521, 500646, 504011, 504532, 504533, 504534, 504535, 504536, 504537],
+  "weapon_percent_before_flat": [
+    500357,
+    504056,
+    504057,
+    504058,
+    504557,
+    505151,
+    573302,
+    573303,
+    500517,
+    500518,
+    500519,
+    500520,
+    500521,
+    500646,
+    504011,
+    504532,
+    504533,
+    504534,
+    504535,
+    504536,
+    504537
+  ],
   "self_stack_bonus": [],
   "dual_target_effects": [],
   "target_aura_gates": [],
