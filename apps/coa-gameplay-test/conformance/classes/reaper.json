@@ -233,7 +233,685 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 300791,
+      "name": "Deathwail (Wraithblade Runic Power cost -50%)",
+      "kind": "cost_gate",
+      "variant": "wraithblade",
+      "label_suffix": "wraithblade",
+      "quote": "Reduces the Runic Power cost of Wraithblade by $s1%.",
+      "gated_spell": 806823,
+      "resource": "power",
+      "reduction": 200,
+      "target": "dummy",
+      "observe_source": "$s1 = 50: Deathwail 300791 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 14 SPELLMOD_COST, EffectBasePoints[0] -51 + DieSides 1 = -50, EffectSpellClassMask[0] 2 = SpellFamilyFlags[0] of every Wraithblade rank (805258, 806818..806824). Wraithblade Rank 7 806823 (SpellLevel 58, the level-60 rank; Rank 8 806824 is level 66) costs ManaCost 400 PowerType 6 (40 Runic Power shown): 200 with the talent. Arms: 200 power without the talent refused, with it through, 199 with it refused. Reference search 2026-11-30: coa-history 300791: 0 events in 186 logs (a passive leaves none); 806823 Wraithblade: 532 SPELL_DAMAGE events in 16 logs (no cost figure in combat logs); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 705392,
+      "name": "Soul Bane (Reliquary of the Lost cooldown -5 sec)",
+      "kind": "cost_gate",
+      "variant": "reliquary",
+      "label_suffix": "reliquary",
+      "quote": "Reduces the cooldown of Reliquary of the Lost by $/1000;s1 sec.",
+      "gated_spell": 500631,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "margin_ms": 500,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 500631,
+          "auras": [
+            500363
+          ],
+          "stacks": 3,
+          "reason": "Reliquary of the Lost 500631 has CasterAuraSpell 500363 (Reaped Soul) in Spell.dbc and consumes the Reaped Souls: 3 stacks are set on the caster before every cast (precondition fixture, harness set_aura; the claim is the cooldown)"
+        }
+      ],
+      "observe_source": "$/1000;s1 = 5: Soul Bane 705392 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 11 SPELLMOD_COOLDOWN, EffectBasePoints[0] -5001 + DieSides 1 = -5000 ms, EffectSpellClassMask[0] 32 = SpellFamilyFlags[0] of Reliquary of the Lost 500631 (RecoveryTime 20000, the only family-36 spell with that flag). 20000 ms goes to 15000 ms: without the talent refused 15500 ms after the priming cast, with it through, refused at 14500 ms. Reference search 2026-11-30: coa-history 705392: 0 events in 186 logs; 500631: 2199 SPELL_ENERGIZE events in 20 logs (no cooldown figure); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 712683,
+      "name": "Fleeting Soul (Soulslam cooldown -15 sec)",
+      "kind": "cost_gate",
+      "variant": "soulslam",
+      "label_suffix": "soulslam",
+      "quote": "Reduces the cooldown of Soulslam by $/1000;s1 sec.",
+      "gated_spell": 504014,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "margin_ms": 500,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 504014,
+          "auras": [
+            803031
+          ],
+          "reason": "Soulslam 504014 has CasterAuraSpell 803031 (Soul Infusion) in Spell.dbc and its tooltip consumes 3 Reaped Souls 500363: Soul Infusion and 3 Reaped Souls are set on the caster before every cast (precondition fixture, harness set_aura; the claim is the cooldown)"
+        },
+        {
+          "spell": 504014,
+          "auras": [
+            500363
+          ],
+          "stacks": 3,
+          "reason": "3 Reaped Souls 500363 (StackAmount 3) for the consumption the tooltip states; precondition fixture"
+        }
+      ],
+      "observe_source": "$/1000;s1 = 15: Fleeting Soul 712683 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 11 SPELLMOD_COOLDOWN, EffectBasePoints[0] -15001 + 1 = -15000 ms, EffectSpellClassMask[0] 67108864 = SpellFamilyFlags[0] of Soulslam 504014 (RecoveryTime 45000, the only family-36 spell with that flag). 45000 ms goes to 30000 ms: without the talent refused 30500 ms after the priming cast, with it through, refused at 29500 ms. Reference search 2026-11-30: coa-history 712683: 0 events in 186 logs; 504014: 472 SPELL_DAMAGE events in 16 logs (no cooldown figure); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561170,
+      "name": "Spectre (Underwalk cooldown -10 sec)",
+      "kind": "cost_gate",
+      "variant": "underwalk",
+      "label_suffix": "underwalk",
+      "quote": "Reduces the cooldown of Underwalk by $/1000;s1 sec.",
+      "gated_spell": 800797,
+      "resource": "cooldown",
+      "reduction": 10000,
+      "margin_ms": 500,
+      "target": "caster",
+      "observe_source": "$/1000;s1 = 10: Spectre 561170 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 11 SPELLMOD_COOLDOWN, EffectBasePoints[0] -10001 + 1 = -10000 ms, EffectSpellClassMask[0] word 1 67108864 = SpellFamilyFlags[1] of Underwalk 800797 (RecoveryTime 15000; the mask also matches the NPC copy 802795 and Spectator 803351, not player spells of this talent). Underwalk carries SPELL_ATTR0_COOLDOWN_ON_EVENT (Attributes 0x1a140010) and a self aura (stealth, form 30), so the gate cancels it after each priming cast (ADR 1364) and the cooldown runs from there: 15000 ms goes to 5000 ms, without the talent refused 5500 ms after the priming cast, with it through, refused at 4500 ms. The Soul weapon set (daggers) is worn: Underwalk's EquippedItemSubClassMask 41105 holds the dagger and not the polearm. Reference search 2026-11-30: coa-history 561170: 0 events in 186 logs; 800797: 20 SPELL_CAST_SUCCESS in 9 logs (no cooldown figure); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 807419,
+      "name": "Reaver (Deathstalker cooldown -50%)",
+      "kind": "cost_gate",
+      "variant": "deathstalker",
+      "label_suffix": "deathstalker",
+      "quote": "Reduces the cooldown of Deathstalker, Soul Shear, and Soulstone Lure by $s2%.",
+      "gated_spell": 804054,
+      "resource": "cooldown",
+      "reduction": 45000,
+      "margin_ms": 1000,
+      "target": "dummy",
+      "cast_auras": [
+        {
+          "spell": 804054,
+          "auras": [
+            800797
+          ],
+          "reason": "Deathstalker 804054 has Stances 536870912 (form 30) in Spell.dbc, the form Underwalk 800797 grants (Effect[0] aura 36 MiscValue 30): Underwalk is set on the caster before every cast (precondition fixture, harness set_aura; the claim is the cooldown)"
+        }
+      ],
+      "observe_source": "$s2 = 50: Reaver 807419 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 11 SPELLMOD_COOLDOWN, EffectBasePoints[1] -51 + 1 = -50, EffectSpellClassMask word 2 = 4 = SpellFamilyFlags[2] of Deathstalker 804054 (RecoveryTime 90000), Soul Shear 520862 (16000) and Soulstone Lure 561376 (30000), the three spells of the clause and the only family-36 spells with that flag. Effect[0] (aura 108 MiscValue 8, BasePoints -1 + 1 = 0) changes nothing. Deathstalker: 90000 ms goes to 45000 ms, without the talent refused 46000 ms after the priming cast, with it through, refused at 44000 ms. Reference search 2026-11-30: coa-history 807419 and 804054: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 807419,
+      "name": "Reaver (Soulstone Lure cooldown -50%)",
+      "kind": "cost_gate",
+      "variant": "soulstone_lure",
+      "label_suffix": "soulstone_lure",
+      "quote": "Reduces the cooldown of Deathstalker, Soul Shear, and Soulstone Lure by $s2%.",
+      "gated_spell": 561376,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "cast_auras": [
+        {
+          "spell": 561376,
+          "auras": [
+            800797
+          ],
+          "reason": "Soulstone Lure 561376 has Stances 536870912 (form 30) in Spell.dbc, the form Underwalk 800797 grants: Underwalk is set on the caster before every cast (precondition fixture, harness set_aura; the claim is the cooldown)"
+        }
+      ],
+      "observe_source": "$s2 = 50 (see the Deathstalker entry): Soulstone Lure 561376 RecoveryTime 30000 ms goes to 15000 ms, without the talent refused 15500 ms after the priming cast, with it through, refused at 14500 ms. Reference search 2026-11-30: nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561102,
+      "name": "Sepulchral Renewal (resets Limbo)",
+      "kind": "cost_gate",
+      "variant": "limbo",
+      "label_suffix": "limbo",
+      "quote": "Resets the cooldown of Limbo, Soulslam, and Shade.",
+      "gated_spell": 800845,
+      "resource": "cooldown",
+      "reduction": 180000,
+      "resets": true,
+      "after_casts": [
+        [
+          561102,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "margin_ms": 500,
+      "target": "caster",
+      "observe_source": "Sepulchral Renewal 561102 Effect[0] 195 with EffectMiscValue[0] 800845 (Limbo), Effect[1] 195 with 504014 (Soulslam), Effect[2] 195 with 573038 (Shade): one cooldown-reset effect per named spell. Limbo 800845 (RecoveryTime 180000) is primed, Sepulchral Renewal is cast 2000 ms later, Limbo is attempted 500 ms after it: refused without the talent's cast (control), through with it. Reference search 2026-11-30: coa-history 561102 and 800845: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561102,
+      "name": "Sepulchral Renewal (resets Soulslam)",
+      "kind": "cost_gate",
+      "variant": "soulslam",
+      "label_suffix": "soulslam",
+      "quote": "Resets the cooldown of Limbo, Soulslam, and Shade.",
+      "gated_spell": 504014,
+      "resource": "cooldown",
+      "reduction": 45000,
+      "resets": true,
+      "after_casts": [
+        [
+          561102,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "margin_ms": 500,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 504014,
+          "auras": [
+            803031
+          ],
+          "reason": "Soulslam 504014 has CasterAuraSpell 803031 (Soul Infusion) and consumes 3 Reaped Souls 500363: both are set on the caster before every cast (precondition fixture, harness set_aura; the claim is the reset)"
+        },
+        {
+          "spell": 504014,
+          "auras": [
+            500363
+          ],
+          "stacks": 3,
+          "reason": "3 Reaped Souls 500363 (StackAmount 3) for the consumption the tooltip states; precondition fixture"
+        }
+      ],
+      "observe_source": "Sepulchral Renewal 561102 Effect[1] 195 with EffectMiscValue[1] 504014: Soulslam (RecoveryTime 45000) is primed, Sepulchral Renewal is cast 2000 ms later, Soulslam is attempted 500 ms after it: refused without the talent's cast (control), through with it. Reference search 2026-11-30: coa-history 561102: 0 events; 504014: 472 SPELL_DAMAGE events in 16 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561102,
+      "name": "Sepulchral Renewal (resets Shade)",
+      "kind": "cost_gate",
+      "variant": "shade",
+      "label_suffix": "shade",
+      "quote": "Resets the cooldown of Limbo, Soulslam, and Shade.",
+      "gated_spell": 573038,
+      "resource": "cooldown",
+      "reduction": 180000,
+      "resets": true,
+      "after_casts": [
+        [
+          561102,
+          "caster"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "margin_ms": 500,
+      "target": "caster",
+      "observe_source": "Sepulchral Renewal 561102 Effect[2] 195 with EffectMiscValue[2] 573038: Shade (RecoveryTime 180000) is primed, Sepulchral Renewal is cast 2000 ms later (it carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED, AttributesEx 0x420, so the Shade stealth does not stop it), Shade is attempted 500 ms after it: refused without the talent's cast (control), through with it. Reference search 2026-11-30: coa-history 573038: 1 SPELL_AURA_APPLIED in 1 log; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561083,
+      "name": "Ghost Form (movement speed +60%)",
+      "kind": "metric_delta",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "Shift into a ghostly form, gaining $s3% increased movement speed, slowing your falling speed, and allowing you to walk on water.",
+      "trigger_spell": 561083,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.6,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = 60: Ghost Form 561083 Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, EffectBasePoints[2] 59 + DieSides 1 = 60 (Spell.dbc); CastingTimeIndex 16 = 1500 ms. A real cast of 561083 on the caster (outdoors, out of combat) raises run_speed_rate from 1.0 (uncast control) to 1.6, read 2500 ms after the cast starts (1500 ms cast + 1000 ms margin). Effect[0] aura 56 (transform 841213) and Effect[1] aura 104 (water walk) are not read here. Reference search 2026-11-30: coa-history 561083: 21 SPELL_CAST_START in 4 logs (no speed figure); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561083,
+      "name": "Ghost Form (not usable indoors)",
+      "kind": "cast_condition",
+      "quote": "Not usable in combat or indoors.",
+      "condition": "outdoors",
+      "blocked_result": 93,
+      "observe_source": "Ghost Form 561083 carries SPELL_ATTR0_ONLY_OUTDOORS (Attributes 0x10848000 holds 0x00008000; Spell.dbc), so Spell::CheckCast returns SPELL_FAILED_ONLY_OUTDOORS (93) indoors (Firebrew Inn) and 0 in the open world. Reference search 2026-11-30: coa-history 561083: 21 SPELL_CAST_START in 4 logs; nothing found beyond the tooltip and the DBC.",
+      "variant": "indoors",
+      "label_suffix": "indoors"
+    },
+    {
+      "spell": 807084,
+      "name": "Improved Ghost Form (Ghost Form speed +40%)",
+      "kind": "metric_delta",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "Increases your speed while in Ghost Form by $s1%.",
+      "trigger_spell": 561083,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.6,
+      "expected": 2.0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 40: Improved Ghost Form 807084 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 23 (SPELLMOD_EFFECT3), EffectBasePoints[0] 39 + 1 = 40, EffectSpellClassMask word 2 32768 = SpellFamilyFlags[2] of Ghost Form 561083, whose Effect[2] is the 60% speed aura: 60 + 40 = 100, as Ghost Form's own aura tooltip reads ($?s807084[100][60]%). Ghost Form is cast for real before (807084 unknown: 1.6) and after a real learn of 807084 (2.0); run_speed_rate is read 2500 ms after each cast starts (cast 1500 ms). Reference search 2026-11-30: coa-history 807084: 0 events in 186 logs; nothing found beyond the tooltips and the DBC."
+    },
+    {
+      "spell": 800797,
+      "name": "Underwalk (movement speed -20%)",
+      "kind": "metric_delta",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "Sneak around in the spirit world, becoming stealthed, but reducing your movement speed by $s3%.",
+      "trigger_spell": 800797,
+      "target": "caster",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.8,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$s3 = -20 (shown as 20%): Underwalk 800797 Effect[2] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, EffectBasePoints[2] -21 + DieSides 1 = -20 (Spell.dbc). A real cast of 800797 on the caster out of combat lowers run_speed_rate from 1.0 (uncast control) to 0.8, read 1000 ms after the instant cast. The Soul set (daggers) is worn: Underwalk's EquippedItemSubClassMask 41105 holds the dagger, not the polearm. Reference search 2026-11-30: coa-history 800797: 20 SPELL_CAST_SUCCESS in 9 logs (no speed figure); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 800797,
+      "name": "Underwalk (cannot be used in combat)",
+      "kind": "cast_condition",
+      "quote": "Cannot be used in combat.",
+      "condition": "out_of_combat",
+      "blocked_result": 1,
+      "weapon_set": "Soul",
+      "observe_source": "Underwalk 800797 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Attributes 0x1a140010 holds 0x10000000; Spell.dbc). cast_condition out_of_combat casts 800797 out of combat (through), then engages the dummy and attempts it again: SPELL_FAILED_AFFECTING_COMBAT (1). Reference search 2026-11-30: coa-history 800797: 20 SPELL_CAST_SUCCESS in 9 logs; nothing found beyond the tooltip and the DBC.",
+      "variant": "combat",
+      "label_suffix": "combat"
+    },
+    {
+      "spell": 705401,
+      "name": "Death Dealer (Ghostly Weapon duration +5 sec)",
+      "kind": "metric_delta",
+      "variant": "ghostly_weapon_duration",
+      "label_suffix": "ghostly_weapon_duration",
+      "quote": "Increases the duration of Ghostly Weapon and Soulrend by $/1000;s1 sec.",
+      "trigger_spell": 803997,
+      "target": "caster",
+      "cast_power": 1000,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803997
+      },
+      "before_expected": 14900,
+      "expected": 19900,
+      "expected_gain": 5000,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "expire_ms": 20500,
+      "observe_source": "$/1000;s1 = 5: Death Dealer 705401 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 1 SPELLMOD_DURATION, EffectBasePoints[0] 4999 + 1 = 5000 ms, EffectSpellClassMask words 1 33792 and 2 1073741824: word 2 is SpellFamilyFlags[2] of Ghostly Weapon 803997 (DurationIndex 8 = 15000 ms), word 1 bit 1024 is the Soulrend aura 573320 (15000 ms) and bit 32768 Gravesite Damage 300979 (no duration). Ghostly Weapon is cast on the caster before (705401 unknown: 15000 less the 100 ms wait) and after a real learn (20000 less 100); the tolerance 300 excludes a gain 10% off (4500 or 5500). Runic Power is set to 1000 before each cast (cost 200). Reference search 2026-11-30: coa-history 705401: 0 events; 803997: 14 SPELL_AURA_APPLIED in 1 log (no duration figure); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 705401,
+      "name": "Death Dealer (Ghostly Weapon still present at 19500 ms)",
+      "kind": "metric_delta",
+      "variant": "ghostly_weapon_held",
+      "label_suffix": "ghostly_weapon_held",
+      "quote": "Increases the duration of Ghostly Weapon and Soulrend by $/1000;s1 sec.",
+      "trigger_spell": 803997,
+      "gate_spell": 705401,
+      "target": "caster",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 803997
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19500,
+      "expire_ms": 500,
+      "observe_source": "Behaviour arm of the duration claim: Ghostly Weapon 803997 lasts 15000 ms (DurationIndex 8), 20000 ms with Death Dealer's +5000 ms. Read 19500 ms after the cast: absent without the talent (control, expired 4500 ms earlier), present with it (500 ms before the stated end). A gain 10% short (4500 ms, end at 19500) would sit on the read; the duration entry bounds it. Reference search: see the duration entry."
+    },
+    {
+      "spell": 803997,
+      "name": "Ghostly Weapon (aura lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Imbue your weapon with ghostly power for $d,",
+      "trigger_spell": 803997,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803997
+      },
+      "before_expected": 0,
+      "expected": 14900,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "expire_ms": 15500,
+      "observe_source": "$d = 15 sec: Ghostly Weapon 803997 DurationIndex 8 = 15000 ms (SpellDuration.dbc). The remaining duration of the aura on the caster is read 100 ms after a real cast: 14900 ms; the tolerance 300 excludes a duration 10% off (13500 or 16500). Control phase: known, not cast, 0. Runic Power set to 1000 before the cast (cost 200). Reference search 2026-11-30: coa-history 803997: 14 SPELL_AURA_APPLIED in 1 log (no duration figure); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 800922,
+      "name": "Endbringer (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Become an Endbringer for $d,",
+      "trigger_spell": 800922,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800922
+      },
+      "before_expected": 0,
+      "expected": 14900,
+      "tolerance": 300,
+      "wait_ms": 100,
+      "expire_ms": 15500,
+      "observe_source": "$d = 15 sec: Endbringer 800922 DurationIndex 8 = 15000 ms (SpellDuration.dbc). The remaining duration of the aura on the caster is read 100 ms after a real cast: 14900 ms; the tolerance 300 excludes a duration 10% off (13500 or 16500). Control phase: known, not cast, 0. Reference search 2026-11-30: coa-history 800922: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561083,
+      "name": "Ghost Form (refused in combat)",
+      "kind": "metric_delta",
+      "variant": "in_combat_refused",
+      "label_suffix": "in_combat_refused",
+      "quote": "Not usable in combat or indoors.",
+      "trigger_spell": 561083,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "setup_casts": [
+        504622
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 561083
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "Ghost Form 561083 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Attributes 0x10848000 holds 0x10000000; Spell.dbc), so Spell::CheckCast refuses it in combat with SPELL_FAILED_AFFECTING_COMBAT (1). Before (out of combat, control): the cast goes through (cast_failure 0). After: Murder 504622 cast at the dummy puts the caster in combat, then Ghost Form is refused (1). The cast_condition out_of_combat form was not used: its 500 ms read after the cast and the aura cancel come before Ghost Form's 1500 ms cast ends, so the caster entered Ghost Form after the cancel and never engaged (prove-01, combat_blocked 0, void). Reference search 2026-11-30: coa-history 561083: 21 SPELL_CAST_START in 4 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 705386,
+      "kind": "hit_ratio",
+      "name": "Spectre's Call R1 (Murder +15%)",
+      "variant": "murder",
+      "label_suffix": "murder",
+      "quote": "Increases the damage of Deathwind, Murder, and Soul Strike by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 504622,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705386
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Spectre's Call 705386 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[2] 0 SPELLMOD_DAMAGE, EffectBasePoints[2] 14 + 1 = +15% ($s1), EffectSpellClassMask word 1 2112 = Murder (SpellFamilyFlags[1] 64) and Soul Strike (2048); Effect[0] SPELLMOD_DOT +15% on word 1 536872960 = Deathwind (536870912) and Soul Strike. Murder Rank 8 504622 is the level-60 rank (direct SCHOOL_DAMAGE, 15 yd). Non-critical hits of Murder 504622 at the dummy without the talent (control) and with 705386 learned: expected mean ratio 1.15 (stated +15%, band 5% of the value). beeg spellpen 823764 is set on the caster in both arms (removes partial resists; precondition fixture). Runic Power set to 1000 before each cast. Reference search 2026-11-30: coa-history 705386: 0 events in 186 logs (a passive leaves none); nothing found beyond the tooltip and the DBC.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 705386,
+      "kind": "hit_ratio",
+      "name": "Spectre's Call R1 (Soul Strike +15%)",
+      "variant": "soul_strike",
+      "label_suffix": "soul_strike",
+      "quote": "Increases the damage of Deathwind, Murder, and Soul Strike by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 500646,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705386
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Spectre's Call 705386 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[2] 0 SPELLMOD_DAMAGE, EffectBasePoints[2] 14 + 1 = +15% ($s1), EffectSpellClassMask word 1 2112 = Murder (SpellFamilyFlags[1] 64) and Soul Strike (2048); Effect[0] SPELLMOD_DOT +15% on word 1 536872960 = Deathwind (536870912) and Soul Strike. Soul Strike Rank 6 500646 (SpellLevel 51, MaxLevel 60) is the level-60 rank (Effect[0] WEAPON_PERCENT_DAMAGE, Effect[1] NORMALIZED_WEAPON_DMG); same-spell ratio, so the open +5-15% gap on its absolute hit (M-r1-9) cancels. Non-critical hits of Soul Strike 500646 at the dummy without the talent (control) and with 705386 learned: expected mean ratio 1.15 (stated +15%, band 5% of the value). beeg spellpen 823764 is set on the caster in both arms (removes partial resists; precondition fixture). Runic Power set to 1000 before each cast. Reference search 2026-11-30: coa-history 705386: 0 events in 186 logs (a passive leaves none); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 707802,
+      "kind": "hit_ratio",
+      "name": "Spectre's Call R2 (Murder +30%)",
+      "variant": "murder",
+      "label_suffix": "murder",
+      "quote": "Increases the damage of Deathwind, Murder, and Soul Strike by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 504622,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707802
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Spectre's Call 707802 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[2] 0 SPELLMOD_DAMAGE, EffectBasePoints[2] 29 + 1 = +30% ($s1), EffectSpellClassMask word 1 2112 = Murder (SpellFamilyFlags[1] 64) and Soul Strike (2048); Effect[0] SPELLMOD_DOT +30% on word 1 536872960 = Deathwind (536870912) and Soul Strike. Murder Rank 8 504622 is the level-60 rank (direct SCHOOL_DAMAGE, 15 yd). Non-critical hits of Murder 504622 at the dummy without the talent (control) and with 707802 learned: expected mean ratio 1.3 (stated +30%, band 5% of the value). beeg spellpen 823764 is set on the caster in both arms (removes partial resists; precondition fixture). Runic Power set to 1000 before each cast. Reference search 2026-11-30: coa-history 707802: 0 events in 186 logs (a passive leaves none); nothing found beyond the tooltip and the DBC.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 707802,
+      "kind": "hit_ratio",
+      "name": "Spectre's Call R2 (Soul Strike +30%)",
+      "variant": "soul_strike",
+      "label_suffix": "soul_strike",
+      "quote": "Increases the damage of Deathwind, Murder, and Soul Strike by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 500646,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707802
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Spectre's Call 707802 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[2] 0 SPELLMOD_DAMAGE, EffectBasePoints[2] 29 + 1 = +30% ($s1), EffectSpellClassMask word 1 2112 = Murder (SpellFamilyFlags[1] 64) and Soul Strike (2048); Effect[0] SPELLMOD_DOT +30% on word 1 536872960 = Deathwind (536870912) and Soul Strike. Soul Strike Rank 6 500646 (SpellLevel 51, MaxLevel 60) is the level-60 rank (Effect[0] WEAPON_PERCENT_DAMAGE, Effect[1] NORMALIZED_WEAPON_DMG); same-spell ratio, so the open +5-15% gap on its absolute hit (M-r1-9) cancels. Non-critical hits of Soul Strike 500646 at the dummy without the talent (control) and with 707802 learned: expected mean ratio 1.3 (stated +30%, band 5% of the value). beeg spellpen 823764 is set on the caster in both arms (removes partial resists; precondition fixture). Runic Power set to 1000 before each cast. Reference search 2026-11-30: coa-history 707802: 0 events in 186 logs (a passive leaves none); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 803998,
+      "kind": "hit_ratio",
+      "name": "Ghostly Magic R1 (Reap +10%)",
+      "variant": "reap",
+      "label_suffix": "reap",
+      "quote": "Increases the damage of Reap, Dirge, and Reliquary of the Lost by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 573303,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          803998
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Ghostly Magic 803998 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 0 SPELLMOD_DAMAGE, EffectBasePoints[1] 9 + 1 = +10% ($s1), EffectSpellClassMask word 0 8388608 = Soul Bolt Damage 500627 (Reliquary of the Lost) and word 1 1 = every Reap rank (573303 is the level-60 rank). Reap Rank 8 573303 (Effect[0] WEAPON_PERCENT_DAMAGE, Effect[1] NORMALIZED_WEAPON_DMG); same-spell ratio, so the open gap on its absolute hit (M-r1-9) cancels. Non-critical hits of Reap 573303 at the dummy without the talent (control) and with 803998 learned: expected mean ratio 1.1 (stated +10%, band 5% of the value). beeg spellpen 823764 is set on the caster in both arms (removes partial resists; precondition fixture). Runic Power set to 1000 before each cast. Reference search 2026-11-30: coa-history 803998: 0 events in 186 logs (a passive leaves none); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 807889,
+      "kind": "hit_ratio",
+      "name": "Ghostly Magic R2 (Reap +20%)",
+      "variant": "reap",
+      "label_suffix": "reap",
+      "quote": "Increases the damage of Reap, Dirge, and Reliquary of the Lost by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 573303,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          807889
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Ghostly Magic 807889 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 0 SPELLMOD_DAMAGE, EffectBasePoints[1] 19 + 1 = +20% ($s1), EffectSpellClassMask word 0 8388608 = Soul Bolt Damage 500627 (Reliquary of the Lost) and word 1 1 = every Reap rank (573303 is the level-60 rank). Reap Rank 8 573303 (Effect[0] WEAPON_PERCENT_DAMAGE, Effect[1] NORMALIZED_WEAPON_DMG); same-spell ratio, so the open gap on its absolute hit (M-r1-9) cancels. Non-critical hits of Reap 573303 at the dummy without the talent (control) and with 807889 learned: expected mean ratio 1.2 (stated +20%, band 5% of the value). beeg spellpen 823764 is set on the caster in both arms (removes partial resists; precondition fixture). Runic Power set to 1000 before each cast. Reference search 2026-11-30: coa-history 807889: 0 events in 186 logs (a passive leaves none); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 705386,
+      "kind": "hit_ratio",
+      "name": "Spectre's Call R1 (Deathwind ticks +15%)",
+      "variant": "deathwind",
+      "label_suffix": "deathwind",
+      "quote": "Increases the damage of Deathwind, Murder, and Soul Strike by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 502994,
+      "cast_power": 1000,
+      "cast_wait_ms": 10500,
+      "dummy_distance": 10,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705386
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Spectre's Call 705386 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 14 + 1 = +15% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, DurationIndex 1 = 10000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 10500 ms, so its five ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.15 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 705386: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 707802,
+      "kind": "hit_ratio",
+      "name": "Spectre's Call R2 (Deathwind ticks +30%)",
+      "variant": "deathwind",
+      "label_suffix": "deathwind",
+      "quote": "Increases the damage of Deathwind, Murder, and Soul Strike by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 502994,
+      "cast_power": 1000,
+      "cast_wait_ms": 10500,
+      "dummy_distance": 10,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          707802
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Spectre's Call 707802 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 29 + 1 = +30% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, DurationIndex 1 = 10000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 10500 ms, so its five ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.3 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 707802: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
