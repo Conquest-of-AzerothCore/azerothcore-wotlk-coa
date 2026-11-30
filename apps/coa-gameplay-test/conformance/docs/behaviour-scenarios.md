@@ -1214,6 +1214,14 @@ remove each time instead of being refused with `SPELL_FAILED_NOTHING_TO_DISPEL` 
 readings and the judge are unchanged. Reaper Reaver 807419 (Soul Shear 520862, Effect[0] 38 dispel magic at an enemy)
 sets Power Word: Fortitude 1243 and Arcane Intellect 1459 (both Dispel 1).
 
+`location` (`{"map", "x", "y", "z", "o"[, "ignore_access"]}`, the `metric_delta` `location` module's shape, ADR 1405,
+provisional) starts the scenario at that position, so the dummy stands along x from it. `Spell::CheckCast` refuses a
+dispel at a non-friendly target with `SPELL_FAILED_NOTHING_TO_DISPEL` (86) when the caster or the target is in a
+sanctuary (Spell.cpp:6331-6340), and the default start, Northshire Valley (AreaTable 9, flags 0x4840), carries
+`AREA_FLAG_SANCTUARY` 0x800. The steps, the arms and the judge are unchanged; the contract names the start. Reaper
+Reaver 807419's Soul Shear arm uses the Elwynn Forest start of `TAKEN_HIT_PVP_LOCATION` and of Witch Hunter Purge Evil
+572306 (map 0, -9617.06, -288.949, 57.3053; AreaTable 12 flags 0x40).
+
 `forced_roll` (a talent id, ADR 0545) adds the forcing fixture of mentor ruling N-a1 to a cost gate whose opening
 needs a proc: a SPELLMOD_CHANCE_OF_SUCCESS +1000% spell modifier mutant on that talent right after the learns, so its
 roll lands on every setup or after cast, removed at the end and read gone (the `released` label, 0). It is for effect

@@ -14893,6 +14893,34 @@ class CostGateTargetAurasTests(unittest.TestCase):
                 behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(**changes))
 
 
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CostGateLocationTests(unittest.TestCase):
+    OUTSIDE_SANCTUARY = {'map': 0, 'x': -9617.06, 'y': -288.949, 'z': 57.3053, 'o': 0}
+
+    def test_the_scenario_starts_at_the_stated_location(self):
+        scenario, _ = behaviour_scenario(load_fixture_class_file(19),
+                                         rooted_titanstrike_entry(location=self.OUTSIDE_SANCTUARY))
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        self.assertEqual(scenario['location'], {key: float(value) if key != 'map' else value
+                                                for key, value in self.OUTSIDE_SANCTUARY.items()})
+        self.assertIn('The scenario starts on map 0 at (-9617.06, -288.949, 57.3053).', scenario['contract'])
+
+    def test_without_the_option_the_steps_and_readings_match(self):
+        plain, plain_expectations = behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry())
+        placed, placed_expectations = behaviour_scenario(load_fixture_class_file(19),
+                                                         rooted_titanstrike_entry(location=self.OUTSIDE_SANCTUARY))
+        self.assertNotIn('location', plain)
+        self.assertEqual(plain_expectations, placed_expectations)
+        self.assertEqual(plain['steps'], placed['steps'])
+
+    def test_a_location_names_a_map_and_finite_coordinates(self):
+        for location in ({'map': 0, 'x': 1, 'y': 2, 'z': 3}, {**self.OUTSIDE_SANCTUARY, 'map': -1},
+                         {**self.OUTSIDE_SANCTUARY, 'x': float('nan')}, {**self.OUTSIDE_SANCTUARY, 'zone': 12}):
+            with self.subTest(location=location), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(location=location))
+
+
 DEFENSE_OF_THE_ANCIENTS = 705094
 BLOOD_CURSED_ARMOR = 685028
 
