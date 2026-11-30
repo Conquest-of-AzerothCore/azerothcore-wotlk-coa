@@ -69,8 +69,14 @@ excludes; the remaining hooks add coefficient terms, multiply by level-independe
   heal.
 - Chains whose amount also carries Attack Power, weapon or stat terms have only their base part moved; the sweep showed
   factors above 2 on some of them (up to 5.07, Reaper Doomrend at L=19/T=59).
-- Heals are covered by the same rule but were not measured in the default configuration; the measured Sun Cleric
-  Illumination ratio (0.99-1.45 with gear) is not yet explained.
+- Heals are covered by the same rule. Measured in the default configuration with the direct heal Illumination
+  (`battleground-rank-catch-up-illumination-*`, top level 29, no gear): raising takes the lifted / top ratio of a
+  below-top rank from 0.844 to 1.064, lowering takes an above-top rank from 1.111 to 1.036.
+- Under the production configuration with gear, the Sun Cleric Illumination ratio at levels 10-45 is 1.00-1.48 with
+  both keys off and 1.06-1.17 with both on (measured). The excess is explained by a model, not by an isolated
+  measurement: healing power is multiplied by `R`, and the class healing aura 887015 stays at the caster's own level.
+  The model reproduces the five both-keys-on rows within 0.011. With the ADR 1337 key also on, the measured ratios are
+  0.85, 0.96, 0.99, 0.99 and 1.03 at levels 10, 15, 20, 29 and 45.
 - A cast rank above the top rank yields `K < 1` and is lowered when `LowerSpellsAboveTop` is on.
 - Absorb and periodic aura effects, pets, summons, mana and costs, `UnscaledFactor`, `UnitUnscaledFactor` and the
   `scaled_output` read are not rebased. Warcraft Reborn twins of chain spells are not in the rank data and are not
@@ -78,7 +84,7 @@ excludes; the remaining hooks add coefficient terms, multiply by level-independe
 - Amounts that a script derives from a rebased hit or heal follow it: damage copies, procs and inherited shields (the
   Life For Power shield stores a share of each heal taken). This is intended: they land as the top player's would. The
   two Necromancer sites that read a chain member's value, Corpse Explosion 533236 effect 0 and Blight 500217 effect 1,
-  read a `SPELL_EFFECT_DUMMY` and a `SPELL_EFFECT_APPLY_AURA` effect in the DBC set `/srv/coa/server-data/dbc`, so the
+  read a `SPELL_EFFECT_DUMMY` and a `SPELL_EFFECT_APPLY_AURA` effect in the server's DBC set, so the
   effect-type gate leaves them unchanged and the copies 533240 and 500267 are not moved by the rebase itself.
 - Known limit: a script that casts a chain spell with an explicit base value equal to the spell's own data (its base
   points, or the base points plus one for a spell with a die) is taken for spell data and rebased. No such case was
