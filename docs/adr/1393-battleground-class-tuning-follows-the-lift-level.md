@@ -1,4 +1,4 @@
-# 1337. Battleground class tuning follows the lift level
+# 1393. Battleground class tuning follows the lift level
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-29
@@ -58,7 +58,7 @@ change, leaving, logout and level change. The key is read only there, never insi
   off by a reload does not remove amounts already applied; they stay until the player's next refresh point.
 - The Templar code and its three auras are unchanged in both key states.
 - Effects against creatures (aura 341, and aura 87 with `MiscValueB` 2) keep the own-level amount, also against
-  battleground NPCs. The spell parity lever (ADR 1336) also changes amounts against battleground NPCs, so the two
+  battleground NPCs. The spell parity lever (ADR 1392) also changes amounts against battleground NPCs, so the two
   levers treat NPC targets differently.
 - Aura 136 in the class auras applies to all healing, so every heal of a lifted player follows the lift; inside a
   battleground that is essentially player healing.

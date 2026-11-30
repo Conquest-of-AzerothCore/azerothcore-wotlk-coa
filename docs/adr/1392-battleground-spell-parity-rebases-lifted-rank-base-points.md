@@ -1,4 +1,4 @@
-# 1336. Battleground spell parity rebases a lifted player's rank base points to the bracket top
+# 1392. Battleground spell parity rebases a lifted player's rank base points to the bracket top
 
 - Status: proposed (provisional number, renumbered at merge)
 - Date: 2026-11-29
@@ -75,7 +75,7 @@ excludes; the remaining hooks add coefficient terms, multiply by level-independe
 - Under the production configuration with gear, the Sun Cleric Illumination ratio at levels 10-45 is 1.00-1.48 with
   both keys off and 1.06-1.17 with both on (measured). The excess is explained by a model, not by an isolated
   measurement: healing power is multiplied by `R`, and the class healing aura 887015 stays at the caster's own level.
-  The model reproduces the five both-keys-on rows within 0.011. With the ADR 1337 key also on, the measured ratios are
+  The model reproduces the five both-keys-on rows within 0.011. With the ADR 1393 key also on, the measured ratios are
   0.85, 0.96, 0.99, 0.99 and 1.03 at levels 10, 15, 20, 29 and 45.
 - A cast rank above the top rank yields `K < 1` and is lowered when `LowerSpellsAboveTop` is on.
 - Absorb and periodic aura effects, pets, summons, mana and costs, `UnscaledFactor`, `UnitUnscaledFactor` and the
@@ -83,7 +83,7 @@ excludes; the remaining hooks add coefficient terms, multiply by level-independe
   covered.
 - Amounts that a script derives from a rebased hit or heal follow it: damage copies, procs and inherited shields (the
   Life For Power shield stores a share of each heal taken). This is intended: their base part lands as the top player's would. It does not
-  make the whole amount equal to the top's: while the ADR 1337 key
+  make the whole amount equal to the top's: while the ADR 1393 key
   `CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel` is off, a Sun Cleric direct heal keeps the class healing
   aura 887015 at the caster's own level, so with the base part at the top's mean the lifted heal is the top heal times
   `(1 + own amount / 100) / (1 + top amount / 100)` (1.054 at level 15 against 29), and amounts derived from it carry
@@ -97,5 +97,5 @@ excludes; the remaining hooks add coefficient terms, multiply by level-independe
 - Measured before any production activation, under the production configuration with gear: the lifted / top ratio of
   82 rows (52 damage, 25 heal, 5 absorb) of six classes (Cultist, Necromancer, Sun Cleric, Templar, Witch Doctor,
   Witch Hunter) at levels 10 to 45, on characters without a specialization. Rows below 0.90 / inside 0.90 to 1.10 /
-  above 1.10 are 8 / 33 / 41 with both keys off, 4 / 52 / 26 with both on and 9 / 51 / 22 with the ADR 1337 key also
+  above 1.10 are 8 / 33 / 41 with both keys off, 4 / 52 / 26 with both on and 9 / 51 / 22 with the ADR 1393 key also
   on. Not measured: a real in-game test, the other CoA classes and specialization tuning auras.
