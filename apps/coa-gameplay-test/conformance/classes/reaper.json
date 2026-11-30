@@ -3383,7 +3383,8 @@
         ]
       },
       "trials": 300,
-      "expected_source": "Spirit Chaser 560434 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (MiscValue 15) BasePoints 14 + 1 = +15 (the tooltip says $s1 = 10 for both: owner question Q-r2-1, M-r2-10), class masks word 1 = 1 = Reap 573303 SpellFamilyFlags[1]. Reap 573303 DmgClass 2 (melee), physical. M-r1-16 a: probe Reap, not the periodic Deathchaser. Reference search 2026-11-30: coa-history 560434: see progress; nothing found beyond the tooltip and the DBC. Critical share of Reap hits without the talent (control) and with 560434 learned: +10 points, the 5%-or-2-points band."
+      "expected_source": "Spirit Chaser 560434 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (MiscValue 15) BasePoints 14 + 1 = +15 (the tooltip says $s1 = 10 for both: owner question Q-r2-1, M-r2-10), class masks word 1 = 1 = Reap 573303 SpellFamilyFlags[1]. Reap 573303 DmgClass 2 (melee), physical. M-r1-16 a: probe Reap, not the periodic Deathchaser. Reference search 2026-11-30: coa-history 560434: see progress; nothing found beyond the tooltip and the DBC. Critical share of Reap hits without the talent (control) and with 560434 learned: +10 points, the 5%-or-2-points band. refresh_stats (ADR 1402, M-r5-4): the base set_skill steps refresh the stats, so the control's Reap crit share is the recomputed base (~7.53%, M-r6-4) instead of the clamped 0 of prove-09.",
+      "refresh_stats": true
     },
     {
       "spell": 560434,
@@ -4999,6 +5000,167 @@
         ]
       },
       "observe_source": "Control of 705389 stealth_level, without Apparition: Underwalk 800797 Effect[1] aura 16 stealth 469 at level 60 (EffectBasePoints 4 + 1 + 8 x (60 - 2)); the lurker with Life Scent 706617 (+400 detection) at 20 yd has 725 - 469 = 256 points = 76.8 yd + reach, so it still sees the stealthed caster: 1 before and 1 after. A 0 here means the lurker fixture does not detect at all and voids the Apparition reading."
+    },
+    {
+      "spell": 561082,
+      "kind": "metric_delta",
+      "name": "Spirit Walker (ghost movement speed)",
+      "variant": "ghost_speed",
+      "label_suffix": "ghost_speed",
+      "quote": "Movement speed increased by $561093s1% while dead.",
+      "trigger_spell": 803997,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 2.0,
+      "tolerance": 0.01,
+      "wait_ms": 1000,
+      "ghost_before_after_read": true,
+      "observe_source": "Spirit Walker 561082 (aura 4 dummy) under reaper_spirit_walker (AscensionReaperSecondary.cpp:66-88): when the Reaper has Ghost 8326 and 561082, the script casts 561093 (Effect[0] aura 31 MOD_INCREASE_SPEED EffectBasePoints 99 + 1 = +100%, Effect[1] aura 58 swim +50%). Ghost 8326 (Player.cpp:4863 at repop) carries Effect[1] aura 31 +50%. Unit::UpdateSpeed takes GetMaxPositiveAuraModifier(SPELL_AURA_MOD_INCREASE_SPEED) (Unit.cpp:12593): max(50, 100) = +100%, so the released ghost's run_speed_rate is 2.0 with Spirit Walker (1.5 without, control 803997 ghost_speed_control), matching 'Does not stack with similar effects'. Before: living caster 1.0. After (ghost_before_after_read, ADR 1406): Spirit Walker learned, Ghostly Weapon 803997 cast on the caster (an instant self cast with no speed effect, removed at death), die, release_spirit, read 1000 ms later. Reference search 2026-11-30: coa-history Spirit Walker: 0 events in 186 logs."
+    },
+    {
+      "spell": 803997,
+      "kind": "metric_delta",
+      "name": "Ghostly Weapon (control for Spirit Walker: ghost speed without the talent)",
+      "variant": "ghost_speed_control",
+      "label_suffix": "ghost_speed_control",
+      "quote": "Imbue your weapon with ghostly power",
+      "trigger_spell": 803997,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.5,
+      "tolerance": 0.01,
+      "wait_ms": 1000,
+      "ghost_before_after_read": true,
+      "observe_source": "Control of 561082 ghost_speed without Spirit Walker: the released ghost has Ghost 8326 Effect[1] aura 31 +50% only, run_speed_rate 1.5 (before: living caster 1.0). Same trigger (Ghostly Weapon 803997 on the caster), die and release_spirit (ADR 1406)."
+    },
+    {
+      "spell": 572213,
+      "kind": "metric_delta",
+      "name": "Gravesite (still active in another Reaper's Gravesite)",
+      "variant": "ally_gravesite",
+      "label_suffix": "ally_gravesite",
+      "quote": "This effect is still active while in another Reaper's Gravesite.",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "gate_timing": "start",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 300979,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "force_crit": "spell",
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1209023,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_setup_casts": {
+        "spells": [
+          800922
+        ],
+        "learn": [
+          572213
+        ]
+      },
+      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage), spell_proc row 572213 (ProcFlags 69972, chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:180-198): the proc needs a critical, non-periodic damage hit of the Gravesite owner on an enemy that has 804722 (victim->HasAura(SPELL_GRAVESITE_AREA), any caster). A Reaper with 572213 who casts Endbringer 800922 casts 804722 (OnSpellCast, :139-142; Effect[1] 27 persistent area aura, ImplicitTarget 18/16 enemies in the area, DurationIndex 8). The caster learns 572213 at the start (gate_timing start) and never casts Endbringer. Before: Murder 504622 (DmgClass 1, Shadow) at the dummy with forced spell crit, no Gravesite anywhere: 0 hits of 300979. After: a grouped ally Reaper (ally_setup_casts, ADR 1409) with 572213 casts Endbringer at the shared spawn (dummy 3 yd away, inside the area), then the caster's forced-crit Murder: 1 hit of 300979 from the caster. Precision 1209023 (Effect[0] aura 54 +8% melee hit, Effect[1] aura 55 +8% spell hit) on the caster in both phases lifts the 4% equal-level spell miss to a 100% hit chance (forced condition). 823764 on the caster against resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code."
+    },
+    {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "name": "Soulrot (dispelling it damages the dispeller)",
+      "variant": "dispeller_damage",
+      "label_suffix": "dispeller_damage",
+      "quote": "Damage dealt by Deathchaser now applies Soulrot.",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1209023,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 805089,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "target_casts": [
+        475
+      ],
+      "enemy_cast_wait_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soulrot 805196 Effect[0] aura 42 -> 804660 (DispelType 2 curse, StackAmount 20) on Deathchaser damage; aura_ascension_reaper_soulrot AfterDispel (AscensionReaperTalentProcs.cpp:221-241) casts 805089 from the Soulrot caster at any dispeller (805089 Effect[0] 2, EffectBasePoints 1199 + 1 = 1200, spell_bonus_data ap_bonus 2 in rev_20260925_01_reaper_soulrot.sql: 1200 + 2 x 394 = 1988 at the reference AP, data label 805196 effect_value 805089e0 #2). The dispeller is the dummy (target_casts, no option needed, tool lane B3-2): after each Deathchaser 573053 cast it casts Remove Lesser Curse 475 (Effect[0] 38, EffectMiscValue 2) at itself, triggered (CheckCast skips NOTHING_TO_DISPEL). Before (Soulrot not learned): no curse, 805089 count 0. After (805196 learned): the curse is dispelled and 805089 hits the dummy once (count 1); the count, not the amount, is judged (a crit would move the amount). Deathchaser fixtures: Soul Infusion 803031 and 3 Reaped Souls 500363. Precision 1209023 (Effect[0] aura 54 +8% melee hit, Effect[1] aura 55 +8% spell hit) on the caster in both phases lifts the 4% equal-level spell miss to a 100% hit chance (forced condition). Reference search 2026-11-30: coa-history Soulrot: 807085 SPELL_DAMAGE 26 in 1 log (no dispel event named)."
+    },
+    {
+      "spell": 705424,
+      "kind": "cast_leech_ratio",
+      "name": "Anima Ambusher (Spectre Stride extra damage over 5 sec)",
+      "label_suffix": "anima_ambush",
+      "quote": "Spectre Stride now deals an additional ${($705425d*1000/$705425T1)*($m1)}% of its damage dealt over $705425d.",
+      "cast_spell": 803742,
+      "heal_spell": 705425,
+      "periodic_damage": true,
+      "auras": [
+        [
+          705424,
+          1
+        ]
+      ],
+      "wait_ms": 5500,
+      "expected": 1.25,
+      "weapon_set": "Soul",
+      "observe_source": "Anima Ambusher 705424 Effect[0] aura 354 EffectBasePoints 24 + 1 = 25, EffectTriggerSpell 705425; Anima Ambush 705425 Effect[0] aura 3 periodic damage, EffectAmplitude 1000, DurationIndex 28 = 5000 ms. spell_ascension_reaper_anima_ambusher on 803742 (AscensionReaperAnimaAmbusher.cpp:21-35, rev_20260928_21_reaper_anima_ambusher.sql) casts 705425 with base point = 25% of the Spectre Stride hit after it lands. Tooltip: (5000 x 1000 / 1000 ms) ... = 5 ticks x 25% = 125% of the hit: expected 1.25 (ADR 1404, M-r5-9 b). Spectre Stride hit 803742 cast without (control) and with 705424 (auras); 705425's spell_damage_total on the dummy over wait_ms 5500 against the hit. Reference search 2026-11-30: coa-history Anima Ambusher: 0 events in 186 logs."
     }
   ],
   "player_observations": [],
