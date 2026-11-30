@@ -6175,6 +6175,23 @@ class ThreatSlopeSpec:
     label_suffix: str = ''
     settle_ms: int = 0
     unlanded: tuple[int, ...] = ()
+    setup_casts: tuple[int, ...] = ()
+
+
+def threat_slope_setup_steps(records: Records, spec: ThreatSlopeSpec) -> tuple[list[dict], list[str]]:
+    steps, labels = [], []
+    for spell in spec.setup_casts:
+        setup_facts = facts_of(records, spell)
+        label = threat_slope_label(spec, f'{spell}_aura', 'before')
+        labels.append(label)
+        steps += ([{'action': 'learn', 'actor': CASTER, 'spell': spell}]
+                  if spell not in spec.learn and spell != spec.hit_spell else [])
+        steps += ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spell}]
+                  + cast_gate_power_step(setup_facts) + required_aura_steps(setup_facts)
+                  + [{'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': CASTER},
+                     {'action': 'wait', 'label': f'{spell} setup cast', 'ms': setup_facts.cast_time_ms + GCD_WAIT_MS},
+                     measurement(label, CASTER, 'aura', spell=spell)])
+    return steps, labels
 
 
 def threat_slope_label(spec: ThreatSlopeSpec, metric: str, moment: str) -> str:
@@ -6200,9 +6217,13 @@ def threat_slope_scenario(class_file: dict, spec: ThreatSlopeSpec) -> tuple[dict
         raise ValueError(f'{spec.spell} threat_slope settle_ms {spec.settle_ms} must be positive to hold unlanded '
                          f'spells and is never negative')
     unlanded_labels = {spell: threat_slope_label(spec, f'{spell}_damage_count', 'after') for spell in spec.unlanded}
+    if any(type(spell) is not int or spell < 1 for spell in spec.setup_casts):
+        raise ValueError(f'{spec.spell} threat_slope setup_casts {list(spec.setup_casts)!r} are spell ids')
+    setup_steps, setup_labels = threat_slope_setup_steps(records, spec)
     steps = (base_steps(class_file)
              + [{'action': 'learn', 'actor': CASTER, 'spell': spec.hit_spell}]
              + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in spec.learn]
+             + setup_steps
              + [measurement(labels['health before'], TARGET, 'health'),
                 {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.hit_spell}]
              + cast_gate_power_step(facts) + required_aura_steps(facts)
@@ -6227,7 +6248,9 @@ def threat_slope_scenario(class_file: dict, spec: ThreatSlopeSpec) -> tuple[dict
                     + (f' The read comes {spec.settle_ms} ms later than the cast time and margin, after the delayed '
                        f'hit.' if spec.settle_ms else '')
                     + (f' {", ".join(str(spell) for spell in spec.unlanded)} must not have damaged the dummy by the '
-                       f'threat read, else the trial is void.' if spec.unlanded else ''),
+                       f'threat read, else the trial is void.' if spec.unlanded else '')
+                    + (f' Before the hit, {list(spec.setup_casts)} are cast for real on the caster and their auras '
+                       f'read on it; an absent aura makes the trial void.' if spec.setup_casts else ''),
         'players': [player_fixture(class_file)],
         'creatures': [creature_fixture(class_file)],
         'steps': steps}
@@ -6236,6 +6259,8 @@ def threat_slope_scenario(class_file: dict, spec: ThreatSlopeSpec) -> tuple[dict
              'threat_label': labels['threat after'], 'cast_label': labels['cast_failure after']}
     if spec.unlanded:
         model['unlanded_labels'] = [unlanded_labels[spell] for spell in spec.unlanded]
+    if setup_labels:
+        model['setup_aura_labels'] = setup_labels
     suffix = f' {spec.label_suffix}' if spec.label_suffix else ''
     expectation = Expectation(f'{spec.spell} behaviour_threat_slope {spec.hit_spell}{suffix}', BEHAVIOUR_THREAT_SLOPE,
                               spec.spell, spec.hit_spell, None, f'{spec.expected_slope:g}',
@@ -6248,7 +6273,8 @@ def threat_slope_spec(entry: dict) -> ThreatSlopeSpec:
                            float(entry['expected_slope']), tuple(int(spell) for spell in entry.get('flat_spells', ())),
                            float(entry.get('flat', 0.0)), tuple(int(spell) for spell in entry.get('learn', ())),
                            entry.get('label_suffix', ''), int(entry.get('settle_ms', 0)),
-                           tuple(int(spell) for spell in entry.get('unlanded', ())))
+                           tuple(int(spell) for spell in entry.get('unlanded', ())),
+                           tuple(entry.get('setup_casts', ())))
 
 
 EVENT_DELAY_TRIALS = 3

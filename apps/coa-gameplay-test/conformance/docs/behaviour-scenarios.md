@@ -888,6 +888,15 @@ Opt-in fields (ADR 1203): `flat` adds a stated flat part (the SpellLevel initial
 `unmeasured`. Sun Down 572752 (flat 178, `settle_ms` 2500, `unlanded` [807175]) reads after its 572753 hit and
 before the first Solar Flare tick; its control without the talent must read 1.0.
 
+`setup_casts` (a list of spell ids, ADR 1398) casts each spell for real on the caster before the health read (learned
+unless `learn` or `hit_spell` already holds it, cooldown reset, power set, its `CasterAuraSpell` set, then a wait of its
+cast time plus the global cooldown) and reads its aura on the caster (`<spell> threat_slope <hit>[ <suffix>]
+<setup>_aura before`); an absent aura makes the trial `unmeasured`. The judge is otherwise unchanged. It is for a
+talent that is a stance to cast, not a passive: Dominion 807735 (`learn` and `setup_casts` [807735]) on Dreadwake
+503531 (Frost), `flat` 58 = Dreadwake's `SpellLevel` (Spell.dbc), the initial threat `Spell::HandleThreatSpells` adds for
+a spell with no `spell_threat` row (`Spell.cpp:5745-5754`), unscaled by the stance; expected slope 8.8 (4.4 x
+`Rate.Threat.TankStance` 2.0). Its Shadow arm stays a gap (no castable Shadow hit: Horrorbolt is refused for mana).
+
 ### Event-delay scenarios (`behaviour_event_delay`, `kind: "event_delay"`)
 
 A spell whose effect casts another spell some time later (`SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED`, ADR 0144)
