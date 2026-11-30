@@ -2609,12 +2609,13 @@
     "clause": "Dealing direct critical strikes with Shadow damage reduce the cooldown of Limbo by $/1000;504035s1 sec.",
     "labels": [
       "704558 behaviour_metric_delta limbo_cooldown",
-      "704558 effect_value 504035e0 #0"
+      "704558 effect_value 504035e0 #0",
+      "704558 behaviour_metric_delta limbo_cut_packet"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-06"
+    "source_prove": "close3/prove-01"
   },
   {
     "spell": 705386,
@@ -2821,24 +2822,26 @@
     "clause": "Increases the healing absorbed by Doomrend by $s1%.",
     "labels": [
       "705416 effect_value e0 #0",
-      "705416 behaviour_metric_delta absorb"
+      "705416 behaviour_metric_delta absorb",
+      "705416 behaviour_metric_delta absorbed_heal"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08"
+    "source_prove": "close3/prove-01"
   },
   {
     "spell": 705418,
     "clause": "Increases the amount of armor Soulrend causes you to ignore by $s1%.",
     "labels": [
       "705418 effect_value e0 #0",
-      "705418 behaviour_metric_delta armor_ignore"
+      "705418 behaviour_metric_delta armor_ignore",
+      "705418 behaviour_hit_ratio armor_ignore_hits"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-11"
+    "source_prove": "close3/prove-02"
   },
   {
     "spell": 705424,
@@ -3273,9 +3276,13 @@
     "spell": 707305,
     "clause": "Wraithblade now deals an additional $s1% Weapon Damage",
     "labels": [
-      "707305 effect_value e0 #0"
+      "707305 effect_value e0 #0",
+      "707305 behaviour_hit_ratio wraithblade_weapon"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "close3/prove-03",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707305,
@@ -3536,7 +3543,8 @@
     "labels": [
       "567532 effect_value e2 #2",
       "567532 spell_duration 560361 #3",
-      "567532 behaviour_metric_delta heal_absorb"
+      "567532 behaviour_metric_delta heal_absorb",
+      "567532 behaviour_metric_delta heal_absorbed"
     ],
     "kind": "claim",
     "text_source": {
@@ -3549,9 +3557,9 @@
       "spell": 567532,
       "dbc_differs": "no field differs from Spell.dbc"
     },
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-18"
+    "source_prove": "close3/prove-01"
   },
   {
     "spell": 502994,
@@ -3703,12 +3711,13 @@
     "clause": "Become an Endbringer for $d,",
     "labels": [
       "800922 aura_duration_ms #0",
-      "800922 behaviour_metric_delta duration"
+      "800922 behaviour_metric_delta duration",
+      "800922 behaviour_metric_delta lasts"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-14"
+    "source_prove": "close3/prove-01"
   },
   {
     "spell": 800922,
@@ -3875,12 +3884,13 @@
     "clause": "and Crow's Harvest now deals $s2% additional damage to enemies inside.",
     "labels": [
       "801335 effect_value e1 #1",
-      "801335 behaviour_metric_delta deathwind_amount"
+      "801335 behaviour_metric_delta deathwind_amount",
+      "801335 behaviour_hit_ratio crows_harvest_inside"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-07"
+    "source_prove": "close3/prove-02"
   },
   {
     "spell": 801337,
@@ -3994,12 +4004,14 @@
     "clause": "Whenever you kill an enemy, the cooldown of this ability is reset.",
     "labels": [
       "803985 behaviour_metric_delta kill_reset",
-      "803985 behaviour_metric_delta kill_reset_control"
+      "803985 behaviour_metric_delta kill_reset_control",
+      "803985 behaviour_metric_delta kill_reset_cast",
+      "803985 behaviour_metric_delta kill_reset_cast_control"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-15"
+    "source_prove": "close3/prove-01"
   },
   {
     "spell": 803989,
@@ -4051,12 +4063,14 @@
     "spell": 803989,
     "clause": "$?s705393[\r\n\r\nYour first attack against them causes $s2% increased damage.][]",
     "labels": [
-      "803989 behaviour_metric_delta soul_eater_amount"
+      "803989 behaviour_metric_delta soul_eater_amount",
+      "803989 behaviour_metric_delta soul_eater_first_attack",
+      "803989 behaviour_metric_delta soul_eater_first_attack_control"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-27"
+    "source_prove": "close3/prove-03"
   },
   {
     "spell": 803990,
@@ -4221,12 +4235,13 @@
     "clause": "Imbue your weapon with ghostly power for $d,",
     "labels": [
       "803997 aura_duration_ms #0",
-      "803997 behaviour_metric_delta duration"
+      "803997 behaviour_metric_delta duration",
+      "803997 behaviour_metric_delta lasts"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-29"
+    "source_prove": "close3/prove-01"
   },
   {
     "spell": 803997,
@@ -4448,12 +4463,14 @@
     "spell": 805181,
     "clause": "This will not trigger while already active.",
     "labels": [
-      "805181 behaviour_metric_delta no_retrigger"
+      "805181 behaviour_metric_delta no_retrigger",
+      "805181 behaviour_metric_delta no_retrigger_casts",
+      "805181 behaviour_metric_delta no_retrigger_souls"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-39"
+    "source_prove": "close3/prove-01"
   },
   {
     "spell": 805181,
@@ -4934,9 +4951,13 @@
     "spell": 805708,
     "clause": "each dealing ${$801322m1+$801322ppl1}% Weapon Damage and granting you a Soul Fragment with each strike.",
     "labels": [
-      "805708 effect_value 801322e0 #0"
+      "805708 effect_value 801322e0 #0",
+      "805708 behaviour_hit_ratio shudder_per_cast mean_ratio",
+      "805708 behaviour_metric_delta fragments"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "close3/prove-01"
   },
   {
     "spell": 805716,
@@ -5096,12 +5117,13 @@
     "clause": "Beckon the jailer, gaining a shield that absorbs damage equal to 30% of your maximum health for $d.",
     "labels": [
       "805718 behaviour_metric_delta shield_amount",
-      "805718 aura_duration_ms #0"
+      "805718 aura_duration_ms #0",
+      "805718 behaviour_metric_delta shield_absorbed"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-03"
+    "source_prove": "close3/prove-01"
   },
   {
     "spell": 805718,
