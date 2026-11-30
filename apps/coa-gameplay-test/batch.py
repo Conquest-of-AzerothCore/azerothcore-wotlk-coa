@@ -49,6 +49,7 @@ import argparse
 from collections import deque
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
+import hashlib
 import json
 import math
 import os
@@ -279,28 +280,52 @@ def clock_policy(directory=catalog.DIRECTORY):
     return exclusive
 
 
-def select_cases(values, directory=catalog.DIRECTORY, excluded=(), clock=REAL_CLOCK):
+def validation_receipt(path, clock):
+    if path is None:
+        return {}
+    receipt = run.read_json(path)
+    run.require(isinstance(receipt, dict) and set(receipt) == {'schema', 'clock', 'files'}
+                and type(receipt['schema']) is int and receipt['schema'] == 1
+                and isinstance(receipt['files'], dict)
+                and all(isinstance(digest, str) for digest in receipt['files'].values()),
+                f'Unsupported validation receipt: {path}')
+    return receipt['files'] if receipt['clock'] == clock else {}
+
+
+def receipted(scenario, data, source, receipt, where, clock):
+    expected = receipt.get(source)
+    if expected is not None and expected == hashlib.sha256(data).hexdigest():
+        return scenario
+    return validated(scenario, where, clock)
+
+
+def select_cases(values, directory=catalog.DIRECTORY, excluded=(), clock=REAL_CLOCK, receipt=None):
+    receipt = receipt or {}
     checks = catalog.bindings(directory)
     definitions = {row['id']: catalog.read_json(catalog.ROOT / row['path'])
                    for row in catalog.catalog(directory)}
     fingerprints = {}
     for key, definition in definitions.items():
         fingerprints.setdefault(json.dumps(definition, sort_keys=True), key)
-    requested, exploratory, sources = [], {}, set()
+    requested, exploratory, sources, taken = [], {}, set(), set(definitions)
     for value in values or sorted(set(definitions) - set(excluded)):
         if value in definitions:
             requested.append(value)
             continue
         path = Path(value)
         run.require(path.is_file(), f'Unknown scenario id or file: {value}')
-        scenario = run.read_json(path)
+        data = path.read_bytes()
+        scenario = run.decode_json(data)
         key = fingerprints.get(json.dumps(scenario, sort_keys=True))
         if key:
             requested.append(key)
-        elif str(path.resolve()) not in sources:
-            sources.add(str(path.resolve()))
-            name = exploratory_key(path, exploratory.keys() | definitions.keys())
-            exploratory[name] = Case(name, validated(scenario, value, clock), str(path.resolve()))
+            continue
+        source = str(path.resolve())
+        if source not in sources:
+            sources.add(source)
+            name = exploratory_key(path, taken)
+            taken.add(name)
+            exploratory[name] = Case(name, receipted(scenario, data, source, receipt, value, clock), source)
     cases = [Case(key, validated(definitions[key], key)) for key in catalog.companion_cases(requested, checks)]
     cases.extend(exploratory.values())
     run.require(cases, 'No scenarios selected')
@@ -1279,7 +1304,8 @@ class Batch:
 
 def run_batch(args, directory=catalog.DIRECTORY):
     started = time.monotonic()
-    cases = select_cases(args.scenario, directory, getattr(args, 'skip_scenario', []), args.clock)
+    receipt = validation_receipt(getattr(args, 'validated', None), args.clock)
+    cases = select_cases(args.scenario, directory, getattr(args, 'skip_scenario', []), args.clock, receipt)
     if args.clock == SIMULATED_CLOCK:
         exclusive = clock_policy(directory)
         for case in cases:
@@ -1381,6 +1407,10 @@ def parser():
     mode.add_argument('--fresh-databases', action='store_true', help='Use disposable copies without the world cache')
     mode.add_argument('--refresh-world', action='store_true', help='Replace each slot world cache on first use')
     result.add_argument('--skip-scenario', nargs='+', default=[], help='Catalog ids omitted from default selection')
+    result.add_argument('--validated', type=Path,
+                        help='JSON receipt of scenario files already validated for this clock (schema, clock, files: '
+                             'resolved path to the SHA-256 of the validated bytes); a file whose current bytes match '
+                             'its entry is not validated again, every other file is')
     result.add_argument('--world-cache-root', type=Path, default=CACHE_ROOT,
                         help='Parent directory of the per-worker world-cache slots')
     result.add_argument('--copy-workers', type=run.copy_worker_count, default=run.DEFAULT_COPY_WORKERS,

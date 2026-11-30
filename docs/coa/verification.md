@@ -218,7 +218,13 @@ disable the others, so pair it with `--stages`; a filter for a stage that is not
   of L3 cache group `k` mod the number of groups; see [Several simulated servers](#several-simulated-servers).
 
 Companion scenarios required by a registered numerical check are added to any gameplay selection. All selected
-definitions are validated before a server starts. `--jobs N` sets build, unit and harness parallelism;
+definitions are validated before a server starts: `verify_all.py` refuses an invalid scenario file before any stage
+runs, validating 64 files or more in `--jobs` worker processes (the first invalid file in selection order is
+reported), and writes `validated-scenarios.json` in the output directory, a receipt with the SHA-256 of each
+exploratory file's validated bytes. It passes the receipt as `batch.py --validated`; the runner still reads every
+file and skips its own validation only for a file whose current bytes match its receipt entry, so a file changed in
+between is validated again. `batch.py` run without `--validated` validates every file itself. `--jobs N` sets
+build, unit and harness parallelism and the scenario-file validation workers;
 `--gameplay-jobs N` sets the number of gameplay worldservers: 1 by default on the simulated clock
 ([several simulated servers](#several-simulated-servers)), `gameplay_jobs` on the real clock. When the gameplay
 stage is selected, a `--gameplay-lanes` or `--gameplay-db-workers` above 1, or `--gameplay-cpu-spread`, is rejected
@@ -300,6 +306,9 @@ that exists); `--output DIR` selects another, which must be new or empty.
   `counts`, the `verification` status, `clock`, `lanes`, `failed_cases`, `acceleration_sensitive`,
   `batch_sensitive`, `isolated_only`, `exploratory` and the `batch_failures` that belong to no case.
 - `<stage>.log`: the output of each stage.
+- `gameplay-scenarios.txt`: the selection list file, written only when the selection exceeds the command-line limit.
+- `validated-scenarios.json`: the validation receipt (`schema` 1, `clock`, `files`: resolved scenario path to the
+  SHA-256 of the bytes `verify_all.py` validated), written when the gameplay selection holds exploratory files.
 - `gameplay/`: the gameplay stage's result tree, described below.
 
 The console prints one line per stage and finishes with `VERIFY ALL: PASSED|FAILED|INCOMPLETE <report path>`.

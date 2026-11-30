@@ -893,6 +893,78 @@ class BatchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'too large'):
                 batch.select_cases([str(probe)], self.definitions, **clock)
 
+    def probe_files(self, *contracts):
+        paths = [self.path / f'probe-{index}.json' for index in range(len(contracts))]
+        for path, contract in zip(paths, contracts):
+            self.write(path, {**SCENARIOS['alpha'], 'contract': contract})
+        return paths
+
+    def digest(self, path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def validated_names(self, values, receipt=None):
+        with patch.object(run, 'validate', wraps=run.validate) as validate:
+            cases = batch.select_cases(values, self.definitions, receipt=receipt)
+        return cases, sorted(call.args[0]['contract'] or call.args[0]['name'] for call in validate.call_args_list)
+
+    def test_a_receipt_entry_matching_the_current_bytes_skips_only_that_validation(self):
+        first, second = self.probe_files('first', 'second')
+        cases, names = self.validated_names([str(first), str(second), 'beta'],
+                                            {str(first.resolve()): self.digest(first)})
+        self.assertEqual(names, ['Beta', 'second'])
+        self.assertEqual([case.key for case in cases], ['beta', 'probe-0', 'probe-1'])
+        self.assertEqual(cases[1].scenario, run.read_json(first))
+        _, names = self.validated_names([str(first), str(second), 'beta'],
+                                        {str(first.resolve()): hashlib.sha256(b'other bytes').hexdigest()})
+        self.assertEqual(names, ['Beta', 'first', 'second'])
+        _, names = self.validated_names([str(first), str(second), 'beta'])
+        self.assertEqual(names, ['Beta', 'first', 'second'])
+
+    def test_an_invalid_file_is_rejected_when_its_receipt_entry_names_other_bytes(self):
+        (probe,) = self.probe_files('valid when receipted')
+        receipt = {str(probe.resolve()): self.digest(probe)}
+        self.write(probe, {**SCENARIOS['alpha'], 'steps': []})
+        with self.assertRaises(ValueError) as raised:
+            batch.select_cases([str(probe)], self.definitions, receipt=receipt)
+        self.assertEqual(str(raised.exception), f'{probe}: Expected 1..10000 steps')
+
+    def test_validated_option_reaches_the_selection_for_the_matching_clock_only(self):
+        (probe,) = self.probe_files('receipted')
+        files = {str(probe.resolve()): self.digest(probe)}
+        receipt = self.path / 'validated.json'
+        self.write(receipt, {'schema': 1, 'clock': batch.SIMULATED_CLOCK, 'files': files})
+        self.assertEqual(batch.validation_receipt(receipt, batch.SIMULATED_CLOCK), files)
+        self.assertEqual(batch.validation_receipt(receipt, batch.REAL_CLOCK), {})
+        self.assertEqual(batch.validation_receipt(None, batch.REAL_CLOCK), {})
+        selections = []
+
+        def select(values, directory, excluded, clock, receipt):
+            selections.append((values, clock, receipt))
+            raise ValueError('selection seen')
+        with patch.object(batch, 'select_cases', side_effect=select):
+            code, _ = self.batch('--clock', 'simulated', '--validated', str(receipt), '--scenario', str(probe))
+            self.assertEqual(code, 1)
+            self.batch('--scenario', str(probe))
+        self.assertEqual(selections, [([str(probe)], batch.SIMULATED_CLOCK, files),
+                                      ([str(probe)], batch.REAL_CLOCK, {})])
+        self.write(receipt, {'schema': 1, 'clock': batch.REAL_CLOCK, 'files': {str(probe): 1}})
+        with self.assertRaisesRegex(ValueError, 'Unsupported validation receipt'):
+            batch.validation_receipt(receipt, batch.REAL_CLOCK)
+
+    def test_exploratory_keys_and_duplicate_json_keys_behave_as_before(self):
+        directories = [self.path / name for name in ('a', 'b', 'c')]
+        paths = []
+        for directory in directories:
+            directory.mkdir()
+            paths.append(directory / 'alpha.json')
+            self.write(paths[-1], {**SCENARIOS['alpha'], 'contract': directory.name})
+        cases = batch.select_cases([*map(str, paths), str(paths[0])], self.definitions)
+        self.assertEqual([case.key for case in cases if case.exploratory], ['alpha-2', 'alpha-3', 'alpha-4'])
+        duplicate = self.path / 'duplicate.json'
+        duplicate.write_text('{"schema": 1, "schema": 1}', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Duplicate JSON key: schema'):
+            batch.select_cases([str(duplicate)], self.definitions)
+
     def test_simulated_lanes_run_cases_concurrently_with_write_ahead(self):
         code, result = self.simulated('--lanes', '2', '--scenario', *SLOW, 'beta')
         self.assertEqual(code, 0, self.stderr.getvalue())
