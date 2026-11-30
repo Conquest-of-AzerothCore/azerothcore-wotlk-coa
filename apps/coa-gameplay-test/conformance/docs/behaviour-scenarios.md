@@ -2402,6 +2402,11 @@ claim depends on the attacker's creature type (Unbroken 707407: Demon, Undead an
 A `strike` may set `reaction` (ADR 0654), the striker's react state: 0 passive, 1 defensive (the default), 2
 aggressive. A passive striker swings only through its scripted casts (Ghoul Mastery 503740: the Ghoul's Command: Ghouls
 801514 hits the striker, and a defensive striker could daze the Ghoul before the control reading).
+A `strike` may set `attack_after: true` (ADR 1426): after its strikes in each phase the striker melees the caster
+(harness `creature_attack`), so a striker that must swing at the caster engages only after the setup (an aggressive
+striker engages at spawn and the weapon set equip is refused in combat). It needs a strike at the caster (no
+`owned_entry`) and a reaction other than 2; `cost_gate` refuses it. Spiritual Reflexes 705436: dodged swings at 30%
+health against Soul Harvest 573050 hits (`ratio_to_metric` increments).
 A `script_hit` entry may name `strike_owned_entry`: the striker casts `strike_spell` at that owned creature in the
 treatment arm only, after the arm's casts and one `settle_ms`, while the control arm waits the same time unstruck, so
 `control_casts` may repeat the casts (Raise: Abomination 500335: the cloud fires when the Abomination is attacked).
@@ -2597,6 +2602,9 @@ Options with a module:
   spells at itself for real in the after phase only, before the trigger (ADR 1409, provisional)
 - [`lurker`](metric_delta_options/lurker.md): a second stationary creature with self-set auras, the caster's
   `can_detect` of it or its `can_detect` of the caster (ADR 1410, provisional)
+- [`far_target`](metric_delta_options/far_target.md): a second stationary creature at a stated x offset; the caster
+  moves to it in relocate steps of at most 20 yd right before the one trigger cast, which targets it (ADR 1428,
+  provisional)
 - [`aura_state_before_trigger`](metric_delta_options/aura_state_before_trigger.md): a wait of at least 100 ms, then
   a unit's `has_aura_state` read right before each trigger cast, a mismatch is unmeasured (ADR 1414, provisional)
 - [`target_reaction`](metric_delta_options/target_reaction.md): the dummy's react state, defensive or aggressive
