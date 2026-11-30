@@ -2570,6 +2570,8 @@ Options with a module:
   dealt, read after each reading, an after phase that adds less than `least` is unmeasured (ADR 1401, provisional)
 - [`setup_only_before`](metric_delta_options/setup_only_before.md): with `setup_in_before`, the setup casts are made
   in the before phase only, the after phase casts the trigger on the state they left (ADR 1403, provisional)
+- [`ghost_before_after_read`](metric_delta_options/ghost_before_after_read.md): the caster dies and releases its
+  spirit after the after phase's trigger, the after reading of the ghost is the last step (ADR 1406, provisional)
 - [`vehicle_landed`](metric_delta_options/vehicle_landed.md): the strike spell's aura applications on the caster
   counted outside every timed interval, a phase whose strikes did not all apply is unmeasured (ADR 1231)
 - [`before_aura_absent`](metric_delta_options/before_aura_absent.md): an aura the owned creature must not hold at
