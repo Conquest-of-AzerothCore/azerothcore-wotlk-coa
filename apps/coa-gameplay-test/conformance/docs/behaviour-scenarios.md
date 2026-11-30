@@ -716,6 +716,18 @@ the caster steps `dummy_distance` yd back along -x before every cast after the f
 the dummy (inside a minimum range) casts from the placement again; a return farther than one relocate step (20 yd)
 is refused. Witch Hunter: Hunt 802006 (5-30 yd charge, 15 yd).
 
+Two opt-in fields (ADR 1399, provisional) prepare the caster. `setup_casts` (distinct spell ids) casts each spell for
+real on the caster after `spell` is learned and before the `initial` read (learned unless it is `spell`, cooldown
+reset, power set, its `CasterAuraSpell` set, then a wait of its cast time plus the global cooldown) and reads its aura
+on the caster (`<spell> charge_recharge setup <setup> aura`); an absent aura makes the verdict `unmeasured`. It is for
+a charged spell usable only in a state a cast grants: Haunt 573425 (`SPELL_ATTR0_ONLY_STEALTHED`, `Stances` forms 28
+and 30) after a real Underwalk 800797 (aura 36 form 30 and aura 16 stealth; `weapon_set` "Soul", as Underwalk's
+`EquippedItemSubClassMask` 41105 holds daggers). `cancel_auras` (distinct spell ids) cancels each aura on the caster
+(`cancel_aura`, the client's own cancel) before every cast after the first, the over-cast attempt included, and reads
+it gone (`<spell> charge_recharge cancel <aura> before_attempt_<n>|before_overcast`); an aura still present makes the
+verdict `unmeasured`. It is for a charged spell whose own aura refuses its next cast: Ghostly Weapon 803997
+(`ExcludeCasterAuraSpell` 803997). Absent, both leave the scenario, model and judge unchanged.
+
 ### Cast-gate scenarios (`behaviour_cast_gate`, `kind: "cast_gate"`)
 
 Some tooltips state a castability condition on the *target*'s own health, rather than a magnitude or a count:
@@ -1854,6 +1866,16 @@ and the contract cites the link. A zero damage read in either arm leaves the ent
 or the judged cast's damage beyond it). The first run of an entry with `wait_ms` counts only when its damage read
 shows nonzero periodic (aura 53) tick damage.
 
+`periodic_damage: true` (ADR 1404, provisional) judges a periodic damage share of a hit instead of a heal: the
+`heal_spell` read becomes that spell's `spell_damage_total` on the dummy, no heal-done modifier is folded in, and the
+band, control rule and ratio are otherwise unchanged. `heal_spell` must be named by an `EffectTriggerSpell` of the
+entry's spell or of the cast spell (the contract cites the link), `wait_ms` must cover its duration, and it cannot be
+combined with `damage_also_spell`. A judged periodic total at or below 0 (control taken out) is `unmeasured`: ticks
+must be shown before a ratio counts. Anima Ambusher 705424 (claim 201): Spectre Stride 803742 cast without and with
+705424 (`auras`), Anima Ambush 705425 (Spell.dbc 705424 Effect[0] -> 705425; aura 3, amplitude 1000, 5000 ms; each tick
+25% of the hit, `AscensionReaperAnimaAmbusher.cpp:21-35`) totalled over `wait_ms` 5500 against the hit: expected 1.25
+(5 ticks x 25%).
+
 ### Templar entries
 
 | Passive | Kind | Quote | Expected | Mechanism |
@@ -2536,6 +2558,10 @@ Options with a module:
   cast only, the fourth named point `after_trigger_steps` (ADR 0606)
 - [`strike_landed`](metric_delta_options/strike_landed.md): the strike's damage logs read after the after reading, no
   landed strike is unmeasured, the fifth named point `verdict` (ADR 0625)
+- [`owned_damage_landed`](metric_delta_options/owned_damage_landed.md): the damage the caster's creatures of one entry
+  dealt, read after each reading, an after phase that adds less than `least` is unmeasured (ADR 1401, provisional)
+- [`setup_only_before`](metric_delta_options/setup_only_before.md): with `setup_in_before`, the setup casts are made
+  in the before phase only, the after phase casts the trigger on the state they left (ADR 1403, provisional)
 - [`vehicle_landed`](metric_delta_options/vehicle_landed.md): the strike spell's aura applications on the caster
   counted outside every timed interval, a phase whose strikes did not all apply is unmeasured (ADR 1231)
 - [`before_aura_absent`](metric_delta_options/before_aura_absent.md): an aura the owned creature must not hold at
