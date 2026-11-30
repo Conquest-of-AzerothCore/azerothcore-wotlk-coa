@@ -6340,116 +6340,6 @@
       "observe_source": "ADR 1400 shape. spell_ascension_soul_capture marks the captured corpse with Soul Captured 572887 and refuses a corpse that carries it (SPELL_FAILED_NO_EDIBLE_CORPSES, AscensionReaperTalents.cpp:282-322); a capture grants Reaped Soul 500363 (1 stack). Control phase: no corpse, the capture is refused: 0. Treatment: Void Zone 92559 kills the Kobold Vermin 6 corpse fixture, a first Soul Capture at the caster (1 soul), cooldown cleared (trigger_reset_after_setup), the judged Soul Capture on the same corpse is refused: 1 (2 if the corpse could be captured again)."
     },
     {
-      "spell": 500523,
-      "name": "Decimate (54-degree frontal cone at 3.3 yd: 21 degrees struck, 33 degrees and behind spared)",
-      "kind": "metric_delta",
-      "variant": "cone_angle",
-      "label_suffix": "cone_angle",
-      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
-      "trigger_spell": 500523,
-      "cast_in_before": false,
-      "target": "dummy",
-      "phase_auras": [
-        [
-          573289,
-          6,
-          "caster",
-          "caster"
-        ]
-      ],
-      "area_dummies": {
-        "placed": [
-          {
-            "dx": 3.081,
-            "dy": 1.183,
-            "before_expected": 0,
-            "expected": 1
-          },
-          {
-            "dx": 3.081,
-            "dy": -1.183,
-            "before_expected": 0,
-            "expected": 1
-          },
-          {
-            "dx": 2.768,
-            "dy": 1.797,
-            "before_expected": 0,
-            "expected": 0
-          },
-          {
-            "dx": 2.768,
-            "dy": -1.797,
-            "before_expected": 0,
-            "expected": 0
-          },
-          {
-            "dx": -3.3,
-            "dy": 0,
-            "before_expected": 0,
-            "expected": 0
-          }
-        ]
-      },
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 500523,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Decimate 500523 EffectImplicitTargetA[0]=54 TARGET_UNIT_CONE_ENEMY_54 (54 degrees, Spell.cpp:1292-1293, no spell_cone row), EffectRadiusIndex[0]=14 = 8 yd ($a1), MaxAffectedTargets 10 ($i); RangeIndex 2 (melee). Second design (M-r7-9) after the cone form refused a melee cone (prove-41: its dummies stand at 4 yd or more and the relocated primary fell out of melee reach). Placed form: the primary at the default melee distance on the caster's +x facing, four dummies 3.3 yd from the caster at bearings +-21 degrees (inside the 27-degree half angle) and +-33 degrees (outside), and one 3.3 yd behind. WorldObjectSpellConeTargetCheck (Spell.cpp:9535-9552) uses isInFront without a target radius, and the boundary bypass (Unit::IsWithinBoundaryRadius, max(boundary, 2 yd) centre distance) does not reach 3.3 yd. Decimate's damage is computed in Effect[1] (31 WEAPON_PERCENT_DAMAGE) only: Spell::EffectWeaponDmg returns at Effect[0] (121) when a later weapon effect exists ('multiple weapon dmg effect workaround', SpellEffects.cpp), and Effect[1] has EffectRadiusIndex 0, so its cone reaches the leeway 2.66 plus the target's reach 1.275 = 3.935 yd, not the 8 yd of Effect[0] (prove-43: dummies at 4.0-8 yd and at 4.5 yd unstruck; defect lead fix-notes/500523-decimate-damage-reach.md). Every dummy stands inside 3.935 yd. Expected: primary and the two inside dummies struck once, the outside and behind dummies not."
-    },
-    {
-      "spell": 500523,
-      "name": "Decimate (strikes at most 10 of 12 enemies in the cone)",
-      "kind": "metric_delta",
-      "variant": "cone_cap",
-      "label_suffix": "cone_cap",
-      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
-      "trigger_spell": 500523,
-      "cast_in_before": false,
-      "target": "dummy",
-      "phase_auras": [
-        [
-          573289,
-          6,
-          "caster",
-          "caster"
-        ]
-      ],
-      "area_dummies": [
-        2.1,
-        2.25,
-        2.4,
-        2.55,
-        2.7,
-        2.85,
-        3.15,
-        3.3,
-        3.45,
-        3.6,
-        3.75
-      ],
-      "area_sum": true,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 500523,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 10,
-      "tolerance": 0,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Decimate 500523 EffectImplicitTargetA[0]=54 TARGET_UNIT_CONE_ENEMY_54 (54 degrees, Spell.cpp:1292-1293, no spell_cone row), EffectRadiusIndex[0]=14 = 8 yd ($a1), MaxAffectedTargets 10 ($i); RangeIndex 2 (melee). Twelve dummies on the facing line from 2.1 to 3.75 yd (all inside the cone and the 3.935 yd damage reach; Decimate's damage is computed in Effect[1] (31 WEAPON_PERCENT_DAMAGE) only: Spell::EffectWeaponDmg returns at Effect[0] (121) when a later weapon effect exists ('multiple weapon dmg effect workaround', SpellEffects.cpp), and Effect[1] has EffectRadiusIndex 0, so its cone reaches the leeway 2.66 plus the target's reach 1.275 = 3.935 yd, not the 8 yd of Effect[0] (prove-43: dummies at 4.0-8 yd and at 4.5 yd unstruck; defect lead fix-notes/500523-decimate-damage-reach.md).); MaxAffectedTargets 10 (Spell::SelectImplicitConeTargets resizes the target list to maxTargets plus SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, Spell.cpp:1316-1320): one real Decimate strikes 10 of them in total (area_sum over the dummy and the 11 area dummies)."
-    },
-    {
       "spell": 503531,
       "name": "Dreadwake (cone reaches 12 yd plus leeway and the target's reach)",
       "kind": "metric_delta",
@@ -6527,40 +6417,6 @@
       "observe_source": "Second design for the two-actor gap: the Warden's damage is read on the caster (owned_creature_damage_total entry 100481, ADR 1401 reads it from the caster's damage logs), so heal and damage share one actor. Life Tap learned from the start (gate_timing start), the Warden cast only in the treatment phase (trigger_only_after); caster health set to 2000 of 20000 at the start of each phase, regeneration off; the heal has no spell event (DealHeal), so the caster's health gain over the Warden damage of the same window is judged: 2.0."
     },
     {
-      "spell": 707116,
-      "name": "Warden of the Lost (one Spectral Warden cooldown cut per Warden hit)",
-      "kind": "metric_delta",
-      "variant": "cut_per_hit",
-      "label_suffix": "cut_per_hit",
-      "quote": "Damage dealt by Spectral Scythes and Spectral Wardens now reduces the cooldown of Spectral Warden by $/1000;707127S1 sec.",
-      "trigger_spell": 805716,
-      "gate_timing": "start",
-      "trigger_only_after": true,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "metric": "spell_cooldown_modify_count",
-      "fields": {
-        "spell": 805716
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "after_at_least": 1,
-      "same_arm_ratio": {
-        "metric": "owned_creature_damage_count",
-        "fields": {
-          "entry": 100481
-        },
-        "ratio": 1.0,
-        "tolerance": 0.1,
-        "least": 5,
-        "source": "707116 Effect[0] 190 applies its aura to the summons; spell_proc 707116 (rev_20260927_01) procs on the summon's done damage, Effect[0] aura 42 triggers 707128 (FORCE_CAST 707127 on the master), 707127 Effect[0] 165 ASCENSION_MODIFY_COOLDOWN MiscValue 805716 BasePoints -501 + 1 = -500 ms: one cut per Warden damage event"
-      },
-      "wait_ms": 15000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Second design for the two-actor gap: the Warden's damage events are read on the caster (owned_creature_damage_count entry 100481) next to the caster's SMSG_MODIFY_COOLDOWN packets for 805716 (spell_cooldown_modify_count: one per shortening that leaves the cooldown running). 707116 learned from the start, the Warden cast only in the treatment phase: the control reads 0 packets, the treatment one packet per Warden damage event (ratio 1.0, tolerance 0.1 for a hit at the reading edge). The cut amount -500 ms is the data label 707116 effect_value 707127e0. prove-43 read 2 cuts / 2 hits and 2 cuts / 3 hits in 6000 ms; the wait is 15000 ms (Warden DurationIndex 18 = 20000 ms) for at least 5 hits."
-    },
-    {
       "spell": 301366,
       "name": "Lifestealer (Soul Strike missing-health part 10% -> 13%)",
       "kind": "metric_delta",
@@ -6587,47 +6443,6 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "HandleAscensionReaperSoulStrikeHit (AscensionReaperSoulStrike.cpp:55-79) casts heal 500522 for leech% (573293 BasePoints 79 + 1 = 80) of the Soul Strike damage plus missing% (500574 Effect[0] BasePoints 9 + 1 = 10, CalcValue(player) applies the caster's spell modifiers) of the missing health. 301366 Effect[0] aura 107 SPELLMOD_EFFECT1 flat +3 on 500574 (word 2 0x200000): 13%. Caster at 500 of 100000 health (99500 missing, regeneration off) at the start of each phase, one Soul Strike 500646 per phase: 9950 + 0.8 D before, 12935 + 0.8 D' after. spell_heal_total is cumulative over the scenario (prove-43: 10178 before, 23273 after), so the gain is the treatment heal itself: 12935 + 0.8 D', D' a Soul Strike of about 200-290 (prove-43: 13095 and 13123): judged 13135 within 300 (12835-13435); 10% (9950 + 0.8 D'), 12% (11940 + 0.8 D') and 14% (13930 + 0.8 D') lie outside. Replaces the held entry on 500574, which never heals by itself (prove-07)."
-    },
-    {
-      "spell": 500523,
-      "name": "Decimate (the 8 yd cone strikes a dummy 6.5 yd ahead)",
-      "kind": "metric_delta",
-      "variant": "cone_reach",
-      "label_suffix": "cone_reach",
-      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
-      "trigger_spell": 500523,
-      "cast_in_before": false,
-      "target": "dummy",
-      "phase_auras": [
-        [
-          573289,
-          6,
-          "caster",
-          "caster"
-        ]
-      ],
-      "area_dummies": {
-        "placed": [
-          {
-            "dx": 6.5,
-            "dy": 0,
-            "before_expected": 0,
-            "expected": 1
-          }
-        ]
-      },
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 500523,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Decimate 500523 Effect[0] EffectRadiusIndex 14 = 8 yd ($a1, SpellRadius 14 RadiusMin/Max 8), TargetA 54. A dummy 6.5 yd ahead on the facing line (inside 8 + leeway 2.66 + reach 1.275) is expected struck once. Defect lead, alerts by design until the fix lane rules: the damage is computed only in Effect[1] (EffectRadiusIndex 0, reach 3.935 yd), see fix-notes/500523-decimate-damage-reach.md (prove-43)."
     },
     {
       "spell": 503531,
@@ -6689,6 +6504,224 @@
       "observe_source": "Soulstone Lure 561376 (Stances 536870912 = form 30, SPELL_ATTR0_ONLY_STEALTHED): a real Underwalk 800797 cast first (Effect[0] aura 36 shapeshift form 30, Effect[1] aura 16 stealth). 561376 Effect[0] 28 SUMMON entry 557911 at the target location, DurationIndex 8 = 15000 ms ($d), stationary (AscensionReaperSpellContracts.cpp:85-87); the lure AI casts 561826 on itself (AscensionReaperSpellContracts.cpp:164-176): Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313 every 5000 ms ($561826t1), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (0x200, a tick at apply); 562313 Effect[0] aura 11 MOD_TAUNT + Effect[1] 114 ATTACK_ME on TARGET_UNIT_SRC_AREA_ENEMY radius index 13 (10 yd), DurationIndex 27 = 3000 ms ($562313d). 561826 Effect[1] aura 42 PROC_TRIGGER_SPELL 561827 with spell_proc ProcFlags 1048576 PROC_FLAG_TAKEN_DAMAGE (rev_20260920_15_reaper_soulstone_lure.sql); 561827 Effect[0] aura 7 MOD_FEAR, Mechanic 24 (horror), DurationIndex 551 = 3500 ms ($561827d). M-r1-16: the fixture dummy 36 is immune to fear and horror, so the target is Kobold Vermin 6 (Humanoid, the Deathstalker precedent). The taunted target attacks the lure; the horror's applications on it are counted over 9000 ms (two taunt ticks): none before (no cast), at least 1 after. Third design (M-r9-4, ADR 1417): the Kobold Vermin 6 target is aggressive (target_reaction 2) and stands 25 yd from the caster. Creature::GetAggroRange (Creature.cpp:3726-3766): detection_range of entry 6 is 10 (creature_template base row), less the level difference; target and caster at 60 give 10 yd, so the unstealthed caster at 25 yd draws no aggro during the settle, and the lure 557911 (creature_template level 80) gives 10 - 20 -> the 5 yd minimum. The lure lands at the target's position (Spell::InitExplicitTargets sets the missing destination of 561376, Targets 64, from the unit target), inside that 5 yd and inside 30 yd RangeIndex 4. The aggressive target attacks the lure, which puts the lure on its threat list (EffectTaunt needs one, SpellEffects.cpp:4431-4445); the lure's damage taken procs 561826 Effect[1] 561827 on the attacker.",
       "target_reaction": 2,
       "dummy_distance": 25
+    },
+    {
+      "spell": 500523,
+      "name": "Decimate (the 8 yd cone strikes dummies 6.5 and 10 yd ahead, spares one at 13 yd)",
+      "kind": "metric_delta",
+      "variant": "cone_reach",
+      "label_suffix": "cone_reach",
+      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
+      "trigger_spell": 500523,
+      "cast_in_before": false,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          573289,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6.5,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 10.0,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 13.0,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500523,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Decimate 500523 Effect[0] 121 NORMALIZED_WEAPON_DMG EffectRadiusIndex 14 = 8 yd ($a1), Effect[1] 31 WEAPON_PERCENT_DAMAGE EffectRadiusIndex 0, both TargetA 54 TARGET_UNIT_CONE_ENEMY_54 (54 degrees, Spell.cpp:1292-1293, no spell_cone row, 27-degree half angle), MaxAffectedTargets 10 ($i); RangeIndex 2 (melee). Spell::EffectWeaponDmg deals the damage at the last weapon effect (Effect[1]); owner ruling Q-r9-1 radius_8 and Reaper ADR 0021: reaper_spell_contracts gives Effect[1] the radius of Effect[0], so the damage cone reaches 8 + player leeway 2.66 (Spell.cpp:1303-1305, Object.cpp:1787-1808, LEEWAY_BONUS_RANGE) + the dummy's combat reach 1.275 = 11.935 yd from the caster. Placed dummies on the caster's +x facing line: 6.5 yd and 10 yd (inside 11.935 yd, both beyond the former 3.935 yd radius-0 reach of prove-43) expected struck once, 13 yd (beyond 11.935) not struck; the primary at the default melee distance struck once. Catalog regression scenarios/reaper-decimate-cone-reach-8-yards.json."
+    },
+    {
+      "spell": 500523,
+      "name": "Decimate (54-degree frontal cone at 6 yd: 21 degrees struck, 33 degrees and behind spared)",
+      "kind": "metric_delta",
+      "variant": "cone_angle",
+      "label_suffix": "cone_angle",
+      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
+      "trigger_spell": 500523,
+      "cast_in_before": false,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          573289,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 5.601,
+            "dy": 2.15,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 5.601,
+            "dy": -2.15,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 5.032,
+            "dy": 3.268,
+            "before_expected": 0,
+            "expected": 0
+          },
+          {
+            "dx": 5.032,
+            "dy": -3.268,
+            "before_expected": 0,
+            "expected": 0
+          },
+          {
+            "dx": -6.0,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500523,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Decimate 500523 Effect[0] 121 NORMALIZED_WEAPON_DMG EffectRadiusIndex 14 = 8 yd ($a1), Effect[1] 31 WEAPON_PERCENT_DAMAGE EffectRadiusIndex 0, both TargetA 54 TARGET_UNIT_CONE_ENEMY_54 (54 degrees, Spell.cpp:1292-1293, no spell_cone row, 27-degree half angle), MaxAffectedTargets 10 ($i); RangeIndex 2 (melee). Spell::EffectWeaponDmg deals the damage at the last weapon effect (Effect[1]); owner ruling Q-r9-1 radius_8 and Reaper ADR 0021: reaper_spell_contracts gives Effect[1] the radius of Effect[0], so the damage cone reaches 8 + player leeway 2.66 (Spell.cpp:1303-1305, Object.cpp:1787-1808, LEEWAY_BONUS_RANGE) + the dummy's combat reach 1.275 = 11.935 yd from the caster. Placed form: the primary at the default melee distance on the facing line, four dummies 6 yd from the caster at bearings +-21 degrees (inside the 27-degree half angle) and +-33 degrees (outside), one 6 yd behind; 6 yd lies inside the 11.935 yd reach and beyond the boundary bypass (Unit::IsWithinBoundaryRadius, max(boundary, 2 yd)). WorldObjectSpellConeTargetCheck (Spell.cpp:9535-9552) uses isInFront. Expected: primary and the two inside dummies struck once, the outside and behind dummies not (catalog scenarios/reaper-decimate-cone-reach-8-yards.json)."
+    },
+    {
+      "spell": 500523,
+      "name": "Decimate (strikes at most 10 of 12 enemies across the 8 yd cone)",
+      "kind": "metric_delta",
+      "variant": "cone_cap",
+      "label_suffix": "cone_cap",
+      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
+      "trigger_spell": 500523,
+      "cast_in_before": false,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          573289,
+          6,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0,
+        6.5,
+        7.0,
+        7.5,
+        8.0,
+        8.5,
+        9.0
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500523,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Decimate 500523 Effect[0] 121 NORMALIZED_WEAPON_DMG EffectRadiusIndex 14 = 8 yd ($a1), Effect[1] 31 WEAPON_PERCENT_DAMAGE EffectRadiusIndex 0, both TargetA 54 TARGET_UNIT_CONE_ENEMY_54 (54 degrees, Spell.cpp:1292-1293, no spell_cone row, 27-degree half angle), MaxAffectedTargets 10 ($i); RangeIndex 2 (melee). Spell::EffectWeaponDmg deals the damage at the last weapon effect (Effect[1]); owner ruling Q-r9-1 radius_8 and Reaper ADR 0021: reaper_spell_contracts gives Effect[1] the radius of Effect[0], so the damage cone reaches 8 + player leeway 2.66 (Spell.cpp:1303-1305, Object.cpp:1787-1808, LEEWAY_BONUS_RANGE) + the dummy's combat reach 1.275 = 11.935 yd from the caster. The primary at the default melee distance and 11 area dummies on the facing line from 4 to 9 yd, all inside the cone and the 11.935 yd reach. Both effects now share targets and radius, so Spell::SelectEffectImplicitTargets selects one list and Spell::SelectImplicitConeTargets resizes it to MaxAffectedTargets 10 (Spell.cpp:1316-1320): one Decimate strikes 10 in total (area_sum over the dummy and the 11 area dummies). Catalog scenarios/reaper-decimate-ten-target-cap.json."
+    },
+    {
+      "spell": 707116,
+      "name": "Warden of the Lost (one Spectral Warden cooldown cut per Warden hit)",
+      "kind": "metric_delta",
+      "variant": "cut_per_hit",
+      "label_suffix": "cut_per_hit",
+      "quote": "Damage dealt by Spectral Scythes and Spectral Wardens now reduces the cooldown of Spectral Warden by $/1000;707127S1 sec.",
+      "trigger_spell": 805716,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 805716
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "same_arm_ratio": {
+        "metric": "owned_creature_damage_count",
+        "fields": {
+          "entry": 100481
+        },
+        "ratio": 1.0,
+        "tolerance": 0.05,
+        "least": 5,
+        "source": "707116 Effect[0] 190 applies its aura to the summons; spell_proc 707116 (rev_20260927_01) procs on the summon's done damage, Effect[0] aura 42 triggers 707128 (FORCE_CAST 707127 on the master), 707127 Effect[0] 165 ASCENSION_MODIFY_COOLDOWN MiscValue 805716 BasePoints -501 + 1 = -500 ms: one cut per Warden damage event"
+      },
+      "wait_ms": 15000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Second design for the two-actor gap: the Warden's damage events are read on the caster (owned_creature_damage_count entry 100481) next to the caster's SMSG_MODIFY_COOLDOWN packets for 805716 (spell_cooldown_modify_count: one per shortening that leaves the cooldown running). 707116 learned from the start, the Warden cast only in the treatment phase: the control reads 0 packets, the treatment one packet per Warden damage event (ratio 1.0, tolerance 0.1 for a hit at the reading edge). The cut amount -500 ms is the data label 707116 effect_value 707127e0. prove-43 read 2 cuts / 2 hits and 2 cuts / 3 hits in 6000 ms; the wait is 15000 ms (Warden DurationIndex 18 = 20000 ms) for at least 5 hits. Closing pass (Reaper ADR 0018, reaper_spectral_summon_owner_auras refreshes 707116's target map on the Warden's OnCreatureAddWorld, so the first hit carries the proc aura): N Warden hits give N cuts; tolerance 0.05 so that one uncut hit among up to 19 alerts (the defect read 8 cuts / 9 hits, ratio 0.889, diag-01)."
+    },
+    {
+      "spell": 705406,
+      "name": "Harnessed Life (Tormented Souls stack kept on a hit taken 25%)",
+      "kind": "aura_keep_rate",
+      "label_suffix": "keep_rate",
+      "quote": "Your Tormented Souls now has a $s1% chance to not consume a stack from damage taken.",
+      "aura": 500481,
+      "consumer": 32247,
+      "control_spell": 32247,
+      "chance_pct": 25,
+      "trials": 50,
+      "control_trials": 50,
+      "parts": 6,
+      "taken_hit_consumer": {
+        "striker_entry": 36,
+        "spell": 32247,
+        "interval_ms": 1000,
+        "striker_untriggered": true
+      },
+      "observe_source": "Harnessed Life 705406 Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS BasePoints -26 + 1 = -25 ($s1 25) on the Tormented Souls buff 500481 (class mask word 2 0x800); spell_proc 500481 Chance 100, ProcFlags 139944 (taken melee, ranged and spell damage of every class, SpellTypeMask 1 damage, SpellPhaseMask 2 hit; rev_20260928_24); aura_ascension_reaper_tormented_souls::Consume heals with 500482 and removes one stack (AscensionReaperTormentedSouls.cpp:85-94). Taken-hit consumer (ADR 1418): striker creature 36, the class file's striker (Soul Slip 500286 proc entry), stationary and passive at 3 yd, casts 32247 at the caster: Effect[0] 2 SCHOOL_DAMAGE BasePoints 999 + 1 = 1000, SPELL_ATTR3_ALWAYS_HIT (lands every time), DmgClass 0 -> PROC_FLAG_TAKEN_SPELL_NONE_DMG_CLASS_NEG 0x2000, inside 139944; the Primalist lethal-strike precedent. Caster at its 10000 health fixture before each strike (1000 damage never kills). Control: strikes before 705406 is learned keep the one stack in no trial (proc 100%). Treatment: 705406 learned, the stack is kept at 25% (proc 75%). G-20 step 1 (M-r9-5b): 300 trials per arm over 6 parts, interval stated; the band needs about 18,576. ADR 1422: the strike is cast untriggered (striker_untriggered true), since a triggered 32247 cannot proc 500481 (spell_proc AttributesMask 0, SpellAuras.cpp:2250-2256), and each refill removes then sets the aura so every trial starts its full 20000 ms duration."
     }
   ],
   "player_observations": [],
