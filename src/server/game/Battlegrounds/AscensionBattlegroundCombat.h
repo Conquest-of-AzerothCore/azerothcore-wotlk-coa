@@ -35,7 +35,8 @@ namespace AscensionBattlegroundCombat
     class StatTermScope
     {
     public:
-        StatTermScope(Unit const* caster, Unit const* target, SpellInfo const* spell, uint8 effIndex);
+        StatTermScope(Unit const* caster, Unit const* originalCaster, Unit const* target, SpellInfo const* spell,
+            uint8 effIndex);
         StatTermScope(StatTermScope const&) = delete;
         StatTermScope& operator=(StatTermScope const&) = delete;
         static void* operator new(std::size_t) = delete;

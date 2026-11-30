@@ -118,13 +118,14 @@ namespace
         return values;
     }
 
-    Policy::StatTermContextStack<Unit, SpellInfo>::Entry StatTermEntry(Unit const* caster, Unit const* target,
-        SpellInfo const* spell, uint8 effIndex)
+    Policy::StatTermContextStack<Unit, SpellInfo>::Entry StatTermEntry(Unit const* caster, Unit const* originalCaster,
+        Unit const* target, SpellInfo const* spell, uint8 effIndex)
     {
         Policy::StatTermContextStack<Unit, SpellInfo>::Entry entry;
         entry.caster = caster;
         entry.spell = spell;
-        if (!StatTermParity.load(std::memory_order_relaxed) || !caster || !spell || effIndex >= MAX_SPELL_EFFECTS)
+        if (!StatTermParity.load(std::memory_order_relaxed) || !caster || originalCaster != caster || !spell ||
+            effIndex >= MAX_SPELL_EFFECTS)
             return entry;
 
         Player const* player = caster->ToPlayer();
@@ -305,8 +306,9 @@ namespace AscensionBattlegroundCombat
         return StatTermParity.load(std::memory_order_relaxed);
     }
 
-    StatTermScope::StatTermScope(Unit const* caster, Unit const* target, SpellInfo const* spell, uint8 effIndex)
-        : _scope(StatTermContexts, StatTermEntry(caster, target, spell, effIndex))
+    StatTermScope::StatTermScope(Unit const* caster, Unit const* originalCaster, Unit const* target,
+        SpellInfo const* spell, uint8 effIndex)
+        : _scope(StatTermContexts, StatTermEntry(caster, originalCaster, target, spell, effIndex))
     {
     }
 

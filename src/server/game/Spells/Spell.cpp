@@ -5802,8 +5802,9 @@ void Spell::HandleEffects(Unit* pUnitTarget, Item* pItemTarget, GameObject* pGOT
 
     LOG_DEBUG("spells.aura", "Spell: {} Effect : {}", m_spellInfo->Id, eff);
 
+    AscensionBattlegroundCombat::StatTermScope const statTerms(m_caster, m_originalCaster, unitTarget, m_spellInfo,
+        uint8(i));
     // we do not need DamageMultiplier here.
-    AscensionBattlegroundCombat::StatTermScope const statTerms(m_caster, unitTarget, m_spellInfo, uint8(i));
     damage = CalculateSpellDamage(i, nullptr);
 
     bool preventDefault = CallScriptEffectHandlers((SpellEffIndex)i, mode);
