@@ -741,6 +741,26 @@ private:
     bool _original;
 };
 
+class BattlegroundStatTermParityConfig
+{
+public:
+    explicit BattlegroundStatTermParityConfig(bool enabled)
+        : _original(AscensionBattlegroundCombat::SetStatTermParity(enabled))
+    {
+    }
+
+    BattlegroundStatTermParityConfig(BattlegroundStatTermParityConfig const&) = delete;
+    BattlegroundStatTermParityConfig& operator=(BattlegroundStatTermParityConfig const&) = delete;
+
+    ~BattlegroundStatTermParityConfig()
+    {
+        AscensionBattlegroundCombat::SetStatTermParity(_original);
+    }
+
+private:
+    bool _original;
+};
+
 class EconomyLogConfig
 {
 public:
@@ -2592,6 +2612,8 @@ public:
             _battlegroundRankCatchUp.emplace(*rankCatchUp);
         if (auto followLift = _scenario.get_optional<bool>("battleground_class_tuning_follow_lift"))
             _battlegroundClassTuningLift.emplace(*followLift);
+        if (auto statTermParity = _scenario.get_optional<bool>("battleground_stat_term_parity"))
+            _battlegroundStatTermParity.emplace(*statTermParity);
         if (_scenario.get<bool>("economy_log", false))
             _economyLog.emplace();
         if (auto questLogSize = _scenario.get_optional<uint32>("quest_log_size"))
@@ -10359,6 +10381,7 @@ private:
     std::optional<BattlegroundKillXpConfig> _battlegroundKillXp;
     std::optional<BattlegroundRankCatchUpConfig> _battlegroundRankCatchUp;
     std::optional<BattlegroundClassTuningLiftConfig> _battlegroundClassTuningLift;
+    std::optional<BattlegroundStatTermParityConfig> _battlegroundStatTermParity;
     std::optional<QuestLogSizeConfig> _questLogSize;
     std::optional<MaxPlayerLevelConfig> _maxPlayerLevel;
     std::optional<EconomyLogConfig> _economyLog;

@@ -854,6 +854,8 @@ public:
         ClassTuningFollowsLiftLevel.store(
             sConfigMgr->GetOption<bool>("CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel", false),
             std::memory_order_relaxed);
+        AscensionBattlegroundCombat::SetStatTermParity(
+            sConfigMgr->GetOption<bool>("CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop", false));
 
         if (reload)
             return;

@@ -649,7 +649,7 @@ def validate(scenario, clock=REAL_CLOCK):
           'creature_scaling', 'ptr_character_copy', 'ptr_character_copy_interruption', 'vanity_ownership',
           'two_side', 'quest_log_size', 'max_player_level', 'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
-          'economy_log', 'dungeon_difficulty'},
+          'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty'},
          'scenario')
     schema = scenario['schema']
     require(type(schema) is int and schema in MAX_PLAYERS, 'Unsupported scenario schema')
@@ -670,6 +670,8 @@ def validate(scenario, clock=REAL_CLOCK):
             require(type(value) is bool, f'battleground_rank_catch_up.{name} must be boolean')
     require(type(scenario.get('battleground_class_tuning_follow_lift', False)) is bool,
             'battleground_class_tuning_follow_lift must be boolean')
+    require(type(scenario.get('battleground_stat_term_parity', False)) is bool,
+            'battleground_stat_term_parity must be boolean')
     require(type(scenario.get('economy_log', False)) is bool, 'economy_log must be boolean')
     require(type(scenario.get('ptr_character_copy', False)) is bool, 'ptr_character_copy must be boolean')
     if 'ptr_character_copy_interruption' in scenario:

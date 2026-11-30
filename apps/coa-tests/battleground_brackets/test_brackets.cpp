@@ -6,6 +6,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <limits>
+#include <type_traits>
 
 #define CHECK(condition) \
     do \
@@ -343,6 +344,53 @@ static void ComputesRankCatchUpFactor()
     }
 }
 
+static void ChoosesRankCatchUpDirectionsPerEffect()
+{
+    for (RankCatchUpDirections const spellParity : { RankCatchUpDirections{ false, false },
+             RankCatchUpDirections{ true, false }, RankCatchUpDirections{ false, true },
+             RankCatchUpDirections{ true, true } })
+        for (bool const statTermParity : { false, true })
+        {
+            RankCatchUpDirections const school =
+                RankCatchUpEffectDirections(RankCatchUpEffect::SchoolDamageOrHeal, spellParity, statTermParity);
+            CHECK(school.raiseBelowTop == spellParity.raiseBelowTop);
+            CHECK(school.lowerAboveTop == spellParity.lowerAboveTop);
+            RankCatchUpDirections const weapon =
+                RankCatchUpEffectDirections(RankCatchUpEffect::FlatWeapon, spellParity, statTermParity);
+            CHECK(weapon.raiseBelowTop == statTermParity && weapon.lowerAboveTop == statTermParity);
+            RankCatchUpDirections const other =
+                RankCatchUpEffectDirections(RankCatchUpEffect::Other, spellParity, statTermParity);
+            CHECK(!other.raiseBelowTop && !other.lowerAboveTop);
+        }
+}
+
+static void RebasesFlatWeaponPointsInBothDirections()
+{
+    RankCatchUpDirections const weapon =
+        RankCatchUpEffectDirections(RankCatchUpEffect::FlatWeapon, RankCatchUpDirections{}, true);
+    CHECK(Near(RankCatchUpFactor(49.0f, 25.0f, 717.0f / 456.0f, weapon), 1.2465f, 0.0005f));
+    CHECK(ScaleAmount(std::int32_t(25), RankCatchUpFactor(49.0f, 25.0f, 717.0f / 456.0f, weapon)) == 31);
+    CHECK(Near(RankCatchUpFactor(52.5f, 31.5f, 717.0f / 456.0f, weapon), 1.0600f, 0.0005f));
+    CHECK(Near(RankCatchUpFactor(52.5f, 52.5f, 717.0f / 684.0f, weapon), 0.9540f, 0.0005f));
+    RankCatchUpDirections const keyOff =
+        RankCatchUpEffectDirections(RankCatchUpEffect::FlatWeapon, RankCatchUpDirections{ true, true }, false);
+    CHECK(RankCatchUpFactor(49.0f, 25.0f, 717.0f / 456.0f, keyOff) == 1.0f);
+    CHECK(RankCatchUpFactor(52.5f, 52.5f, 717.0f / 684.0f, keyOff) == 1.0f);
+}
+
+static void NeutralStatTermFactorsLeaveWeaponTermsExact()
+{
+    StatTermFactors const neutral;
+    for (float const value : { 0.0f, 17.25f, 28.75f, 100.0f, 4271.4287f, 1.0e9f, -3.5f,
+             std::numeric_limits<float>::denorm_min(), std::numeric_limits<float>::max() })
+    {
+        CHECK(value * neutral.weapon == value);
+        CHECK(value * neutral.attackPower / 14.0f * 2.4f == value / 14.0f * 2.4f);
+        CHECK(value * neutral.rangedAttackPower / 14.0f * 2.8f == value / 14.0f * 2.8f);
+        CHECK(value * neutral.spellPower * .2f == value * .2f);
+    }
+}
+
 static void RebasesWithExistingScaleAmount()
 {
     CHECK(ScaleAmount(std::int32_t(68), 1.3981f) == 95);
@@ -405,6 +453,21 @@ static void BuildsChainsFromRankData()
     CHECK(dawnsear && (*dawnsear)[0].requiredLevel == 0 && (*dawnsear)[2].spellId == 502367);
     auto const* horusathBlast = ChainStartingWith(chains, 500154);
     CHECK(horusathBlast && (*horusathBlast)[0].requiredLevel == 0 && (*horusathBlast)[2].spellId == 502381);
+}
+
+static void ResolvesWeaponStrikeChainRanks()
+{
+    std::vector<std::vector<RankStep>> const chains = ChainsFromRankData();
+    auto const* smiteEvil = ChainStartingWith(chains, 802004);
+    CHECK(smiteEvil);
+    auto const smiteRanks = ResolveCatchUpRanks(*smiteEvil, 802004, 20, 29, 17);
+    CHECK(smiteRanks && (*smiteEvil)[smiteRanks->top].spellId == 803359 &&
+        (*smiteEvil)[smiteRanks->denominator].spellId == 802004);
+    auto const* darkslayer = ChainStartingWith(chains, 804179);
+    CHECK(darkslayer);
+    auto const darkslayerRanks = ResolveCatchUpRanks(*darkslayer, 680257, 20, 29, 1);
+    CHECK(darkslayerRanks && (*darkslayer)[darkslayerRanks->top].spellId == 680258 &&
+        (*darkslayer)[darkslayerRanks->denominator].spellId == 680257);
 }
 
 static bool IsChainMember(std::vector<std::vector<RankStep>> const& chains, std::uint32_t spellId)
@@ -495,6 +558,293 @@ static void CapsTheTuningLiftWithMaxLiftLevels()
         LevelScaledPointsDelta(15, 20, 10, 10, 60, -0.56f));
 }
 
+static void InterpolatesStatTermBudgets()
+{
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 10), 19.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 11), 24.3f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 13), 34.9f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 15), 45.5f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 24), 83.0556f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 49), 293.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 59), 388.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 60), 388.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 5), 19.0f, 0.001f));
+    CHECK(StatTermBudget(StatTermKind::HealingPower, 24) == StatTermBudget(StatTermKind::SpellPower, 24));
+    CHECK(Near(StatTermBudget(StatTermKind::AttackPower, 11), 84.5f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::AttackPower, 24), 204.7222f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::AttackPower, 49), 474.0714f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::AttackPower, 59), 700.5f, 0.001f));
+    CHECK(StatTermBudget(StatTermKind::RangedAttackPower, 49) == StatTermBudget(StatTermKind::AttackPower, 49));
+    CHECK(Near(StatTermBudget(StatTermKind::Weapon, 24), 25.6711f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::Weapon, 10), 9.79f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::Weapon, 59), 47.6f, 0.001f));
+
+    for (StatTermKind kind : { StatTermKind::AttackPower, StatTermKind::RangedAttackPower, StatTermKind::SpellPower,
+             StatTermKind::HealingPower, StatTermKind::Weapon })
+        for (std::uint32_t level = 10; level < 59; ++level)
+            CHECK(StatTermBudget(kind, level) < StatTermBudget(kind, level + 1));
+}
+
+static LevelValues const NeutralStatLevel = { 100, 0, { 20, 20, 20, 20, 20 } };
+
+static void ComputesStatTermFactors()
+{
+    CHECK(Near(StatTermFactor(102.5f / 45.5f, 1.8597f), 1.2113f, 0.001f));
+
+    StatTermFactors const fifteen = ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 15, 59, 7.276f);
+    CHECK(Near(fifteen.spellPower, 1.1720f, 0.001f));
+    CHECK(Near(fifteen.healingPower, 1.1720f, 0.001f));
+    CHECK(Near(fifteen.attackPower, 0.7859f, 0.001f));
+    CHECK(Near(fifteen.rangedAttackPower, 0.7859f, 0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 20, 59, 5.494f).weapon, 0.3747f, 0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 10, 59, 9.821f).spellPower, 2.0793f,
+        0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 45, 59, 1.631f).attackPower, 1.1199f,
+        0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 10, 59, 9.821f).attackPower, 0.9511f,
+        0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 10, 29, 2.7791f).attackPower, 1.1994f,
+        0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 20, 29, 1.5724f).attackPower, 0.9436f,
+        0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 15, 29, 1.8597f).spellPower, 1.2113f,
+        0.001f));
+}
+
+static void AppliesTheRatioTheOutputPathApplies()
+{
+    CHECK(StatTermAppliedRatio(CatchUpSkipReason::None, 1.5137f) == 1.5137f);
+    CHECK(StatTermAppliedRatio(CatchUpSkipReason::PercentHealthHeal, 1.4171f) == 1.0f);
+    for (CatchUpSkipReason neutral : { CatchUpSkipReason::PeriodicDamagePercent, CatchUpSkipReason::InheritedAmount,
+        CatchUpSkipReason::ExplicitChannel, CatchUpSkipReason::Leech, CatchUpSkipReason::MaxHealthHeal })
+        CHECK(!StatTermAppliedRatio(neutral, 1.4171f));
+
+    StatTermFactors const skipped = ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 20, 29,
+        *StatTermAppliedRatio(CatchUpSkipReason::PercentHealthHeal, 1.4171f));
+    CHECK(Near(skipped.spellPower, 102.5f / 67.5f, 0.0001f));
+    CHECK(Near(skipped.attackPower, 250.0f / 168.5f, 0.0001f));
+    StatTermFactors const scaled = ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 20, 29,
+        *StatTermAppliedRatio(CatchUpSkipReason::None, 1.4171f));
+    CHECK(Near(scaled.spellPower, 102.5f / 67.5f / 1.4171f, 0.0001f));
+}
+
+static bool AllStatTermFactorsAreOne(StatTermFactors const& factors)
+{
+    if (factors.attackPower != 1.0f || factors.rangedAttackPower != 1.0f || factors.spellPower != 1.0f
+        || factors.healingPower != 1.0f || factors.weapon != 1.0f)
+        return false;
+    for (float stat : factors.stats)
+        if (stat != 1.0f)
+            return false;
+    return true;
+}
+
+static void StatTermFactorsAreNeutralWithoutALift()
+{
+    float const nan = std::numeric_limits<float>::quiet_NaN();
+    float const inf = std::numeric_limits<float>::infinity();
+    CHECK(StatTermFactor(2.5f, 1.0f) == 2.5f);
+    for (float bad : { nan, inf, -inf, 0.0f, -1.0f })
+    {
+        CHECK(StatTermFactor(2.5f, bad) == 1.0f);
+        CHECK(StatTermFactor(bad, 2.5f) == 1.0f);
+    }
+    for (float belowOne : { 0.5f, 0.999f, 1e-30f })
+        CHECK(StatTermFactor(2.5f, belowOne) == 1.0f);
+    CHECK(StatTermFactor(std::numeric_limits<float>::max(), 1e-30f) == 1.0f);
+    CHECK(AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 15, 29, 0.5f)));
+
+    CHECK(AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 29, 29, 2.0f)));
+    CHECK(AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 45, 29, 2.0f)));
+
+    LevelValues own = NeutralStatLevel;
+    own.stats[3] = 0;
+    LevelValues lifted = NeutralStatLevel;
+    lifted.stats[3] = 80;
+    CHECK(ComputeStatTermFactors(own, lifted, 15, 29, 2.0f).stats[3] == 1.0f);
+
+    LevelValues dropped = NeutralStatLevel;
+    dropped.stats[1] = 0;
+    CHECK(ComputeStatTermFactors(NeutralStatLevel, dropped, 15, 29, 2.0f).stats[1] == 1.0f);
+}
+
+static void StatTermFactorsAreNeutralOutsideTheMeasuredLevels()
+{
+    CHECK(AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 9, 29, 2.0f)));
+    CHECK(AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 1, 19, 2.0f)));
+    CHECK(AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 59, 60, 1.1f)));
+    CHECK(AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 15, 80, 2.0f)));
+    CHECK(!AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 10, 59, 2.0f)));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 10, 59, 1.0f).spellPower, 388.0f / 19.0f,
+        0.001f));
+}
+
+static void PrimaryStatFactorsFollowTheLevelTables()
+{
+    LevelValues lifted = NeutralStatLevel;
+    lifted.stats[2] = 60;
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, lifted, 15, 29, 2.0f).stats[2], 1.5f, 0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 15, 29, 2.0f).stats[2], 0.5f, 0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, lifted, 15, 29, 1.0f).stats[2], 3.0f, 0.001f));
+}
+
+struct StackCaster
+{
+    int id;
+};
+
+struct StackSpell
+{
+    int id;
+};
+
+using TestStatTermStack = StatTermContextStack<StackCaster, StackSpell>;
+
+static TestStatTermStack::Entry StackEntry(StackCaster const* caster, StackSpell const* spell, std::uint8_t mask,
+    float spellPower, bool active)
+{
+    TestStatTermStack::Entry entry;
+    entry.caster = caster;
+    entry.spell = spell;
+    entry.effectMask = mask;
+    entry.factors.spellPower = spellPower;
+    entry.factors.stats[3] = spellPower;
+    entry.active = active;
+    return entry;
+}
+
+static_assert(!std::is_copy_constructible_v<TestStatTermStack::Scope>);
+static_assert(!std::is_move_constructible_v<TestStatTermStack::Scope>);
+static_assert(!std::is_copy_assignable_v<TestStatTermStack::Scope>);
+static_assert(!std::is_move_assignable_v<TestStatTermStack::Scope>);
+static_assert(!std::is_copy_constructible_v<TestStatTermStack>);
+
+static void MatchesOnlyTheTopActiveStatTermEntry()
+{
+    StackCaster const caster{ 1 };
+    StackCaster const other{ 2 };
+    StackSpell const spell{ 10 };
+    StackSpell const nested{ 11 };
+    TestStatTermStack stack;
+
+    CHECK(!stack.MatchWithoutEffectIndex(&caster, &spell));
+    CHECK(!stack.Match(&caster, &spell, 0));
+
+    {
+        TestStatTermStack::Scope const outer(stack, StackEntry(&caster, &spell, 0x1 | 0x4, 2.0f, true));
+        CHECK(stack.Depth() == 1);
+        CHECK(stack.Match(&caster, &spell, 0) && stack.Match(&caster, &spell, 0)->spellPower == 2.0f);
+        CHECK(stack.Match(&caster, &spell, 2));
+        CHECK(!stack.Match(&caster, &spell, 1));
+        CHECK(!stack.Match(&caster, &spell, 8));
+        CHECK(!stack.Match(&caster, &spell, 255));
+        CHECK(!stack.Match(&other, &spell, 0));
+        CHECK(!stack.Match(&caster, &nested, 0));
+
+        {
+            TestStatTermStack::Scope const inactive(stack, StackEntry(&caster, &spell, 0x1, 3.0f, false));
+            CHECK(stack.Depth() == 2);
+            CHECK(!stack.MatchWithoutEffectIndex(&caster, &spell));
+            CHECK(!stack.Match(&caster, &spell, 0));
+        }
+        CHECK(stack.Depth() == 1);
+        CHECK(stack.Match(&caster, &spell, 0) && stack.Match(&caster, &spell, 0)->spellPower == 2.0f);
+
+        {
+            TestStatTermStack::Scope const inner(stack, StackEntry(&caster, &nested, 0x1, 4.0f, true));
+            CHECK(!stack.Match(&caster, &spell, 0));
+            CHECK(!stack.MatchWithoutEffectIndex(&caster, &spell));
+            CHECK(stack.Match(&caster, &nested, 0) && stack.Match(&caster, &nested, 0)->spellPower == 4.0f);
+        }
+        CHECK(stack.Match(&caster, &spell, 0) && stack.Match(&caster, &spell, 0)->spellPower == 2.0f);
+    }
+    CHECK(stack.Depth() == 0 && !stack.MatchWithoutEffectIndex(&caster, &spell));
+}
+
+static void MatchesWithoutAnEffectIndexOnTheWholeFrame()
+{
+    StackCaster const caster{ 1 };
+    StackCaster const other{ 2 };
+    StackSpell const spell{ 10 };
+    StackSpell const nested{ 11 };
+    TestStatTermStack stack;
+    TestStatTermStack::Scope const frame(stack, StackEntry(&caster, &spell, 0x2, 2.0f, true));
+
+    CHECK(!stack.Match(&caster, &spell, 0));
+    CHECK(!stack.Match(&caster, &spell, 2));
+    CHECK(stack.Match(&caster, &spell, 1));
+    StatTermFactors const* whole = stack.MatchWithoutEffectIndex(&caster, &spell);
+    CHECK(whole && whole == stack.Match(&caster, &spell, 1) && whole->spellPower == 2.0f);
+    CHECK(!stack.MatchWithoutEffectIndex(&other, &spell));
+    CHECK(!stack.MatchWithoutEffectIndex(&caster, &nested));
+    CHECK(!stack.MatchWithoutEffectIndex(&caster, nullptr));
+}
+
+static void UnmatchedStatTermsReturnTheLiveValue()
+{
+    StackCaster const caster{ 1 };
+    StackSpell const spell{ 10 };
+    TestStatTermStack stack;
+
+    float const liveFloat = 123.456f;
+    std::int32_t const liveInt = 987;
+    {
+        TestStatTermStack::Scope const frame(stack, StackEntry(&caster, &spell, 0x1, 1.5f, false));
+        for (StatTermKind kind : { StatTermKind::AttackPower, StatTermKind::RangedAttackPower,
+                 StatTermKind::SpellPower, StatTermKind::HealingPower, StatTermKind::Weapon })
+        {
+            CHECK(ApplyStatTerm(stack.Match(&caster, &spell, 0), kind, liveFloat) == liveFloat);
+            CHECK(ApplyStatTerm(stack.Match(&caster, &spell, 0), kind, liveInt) == liveInt);
+        }
+        CHECK(ApplyPrimaryStatTerm(stack.Match(&caster, &spell, 0), 3, liveFloat) == liveFloat);
+    }
+
+    TestStatTermStack::Scope const frame(stack, StackEntry(&caster, &spell, 0x1, 1.5f, true));
+    StatTermFactors const* active = stack.Match(&caster, &spell, 0);
+    CHECK(Near(ApplyStatTerm(active, StatTermKind::SpellPower, 100.0f), 150.0f, 0.001f));
+    CHECK(ApplyStatTerm(active, StatTermKind::SpellPower, std::int32_t(101)) == 152);
+    CHECK(ApplyStatTerm(active, StatTermKind::AttackPower, liveFloat) == liveFloat);
+    CHECK(Near(ApplyPrimaryStatTerm(active, 3, 40.0f), 60.0f, 0.001f));
+    CHECK(ApplyPrimaryStatTerm(active, 2, liveFloat) == liveFloat);
+    CHECK(ApplyPrimaryStatTerm(active, 5, liveFloat) == liveFloat);
+    CHECK(ApplyStatTerm(stack.Match(&caster, &spell, 1), StatTermKind::SpellPower, liveFloat) == liveFloat);
+}
+
+static void AppliesEachStatTermKindToItsOwnFactor()
+{
+    StatTermFactors factors;
+    factors.attackPower = 2.0f;
+    factors.rangedAttackPower = 3.0f;
+    factors.spellPower = 5.0f;
+    factors.healingPower = 7.0f;
+    factors.weapon = 11.0f;
+    factors.stats = { 13.0f, 17.0f, 19.0f, 23.0f, 29.0f };
+
+    CHECK(ApplyStatTerm(&factors, StatTermKind::AttackPower, 10.0f) == 20.0f);
+    CHECK(ApplyStatTerm(&factors, StatTermKind::RangedAttackPower, 10.0f) == 30.0f);
+    CHECK(ApplyStatTerm(&factors, StatTermKind::SpellPower, std::int32_t(10)) == 50);
+    CHECK(ApplyStatTerm(&factors, StatTermKind::HealingPower, std::int32_t(10)) == 70);
+    CHECK(ApplyStatTerm(&factors, StatTermKind::Weapon, 10.0f) == 110.0f);
+    for (std::size_t stat = 0; stat < factors.stats.size(); ++stat)
+        CHECK(ApplyPrimaryStatTerm(&factors, stat, 10.0f) == 10.0f * factors.stats[stat]);
+}
+
+static void RoundsAndSaturatesIntegerStatTerms()
+{
+    StatTermFactors half;
+    half.spellPower = 1.5f;
+    CHECK(ApplyStatTerm(&half, StatTermKind::SpellPower, std::int32_t(-101)) == -152);
+    CHECK(ApplyStatTerm(&half, StatTermKind::SpellPower, std::int32_t(-100)) == -150);
+    CHECK(ApplyStatTerm(&half, StatTermKind::SpellPower, std::int32_t(0)) == 0);
+
+    StatTermFactors saturating;
+    saturating.spellPower = 1e9f;
+    CHECK(ApplyStatTerm(&saturating, StatTermKind::SpellPower, std::int32_t(1000)) ==
+        std::numeric_limits<std::int32_t>::max());
+    CHECK(ApplyStatTerm(&saturating, StatTermKind::SpellPower, std::int32_t(-1000)) ==
+        std::numeric_limits<std::int32_t>::min());
+}
+
 int main()
 {
     ParsesDefaultRanges();
@@ -515,12 +865,27 @@ int main()
     ResolvesDenominatorToHigherOfOwnBestAndCastRank();
     RejectsUnresolvableRanks();
     ComputesRankCatchUpFactor();
+    ChoosesRankCatchUpDirectionsPerEffect();
+    RebasesFlatWeaponPointsInBothDirections();
+    NeutralStatTermFactorsLeaveWeaponTermsExact();
     RebasesWithExistingScaleAmount();
     BuildsChainsFromRankData();
+    ResolvesWeaponStrikeChainRanks();
     ExcludesTemplarPerLevelCancellation();
     FindsTuningEntriesAndTwins();
     SelectsOnlyPlayerFacingLevelScaledEffects();
     ComputesClassTuningLiftDeltas();
     CapsTheTuningLiftWithMaxLiftLevels();
+    InterpolatesStatTermBudgets();
+    ComputesStatTermFactors();
+    StatTermFactorsAreNeutralWithoutALift();
+    AppliesTheRatioTheOutputPathApplies();
+    StatTermFactorsAreNeutralOutsideTheMeasuredLevels();
+    PrimaryStatFactorsFollowTheLevelTables();
+    MatchesOnlyTheTopActiveStatTermEntry();
+    MatchesWithoutAnEffectIndexOnTheWholeFrame();
+    UnmatchedStatTermsReturnTheLiveValue();
+    AppliesEachStatTermKindToItsOwnFactor();
+    RoundsAndSaturatesIntegerStatTerms();
     std::cout << "Battleground wide bracket policy checks passed\n";
 }

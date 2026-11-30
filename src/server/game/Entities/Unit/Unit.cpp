@@ -3637,12 +3637,12 @@ MeleeHitOutcome Unit::RollMeleeOutcomeAgainst(Unit const* victim, WeaponAttackTy
 }
 
 uint32 Unit::CalculateDamage(WeaponAttackType attType, bool normalized, bool addTotalPct, uint8 itemDamagesMask /*= 0*/,
-    Unit* victim /*= nullptr*/)
+    Unit* victim /*= nullptr*/, AscensionBattlegroundBracketsPolicy::StatTermFactors const* statTerms /*= nullptr*/)
 {
     float minDamage = 0.0f;
     float maxDamage = 0.0f;
 
-    if (normalized || !addTotalPct || itemDamagesMask)
+    if (normalized || !addTotalPct || itemDamagesMask || statTerms)
     {
         // get both by default
         if (!itemDamagesMask)
@@ -3655,7 +3655,11 @@ uint32 Unit::CalculateDamage(WeaponAttackType attType, bool normalized, bool add
             if (itemDamagesMask & (1 << i))
             {
                 float minTmp, maxTmp;
-                CalculateMinMaxDamage(attType, normalized, addTotalPct, minTmp, maxTmp, i);
+                if (statTerms && IsPlayer())
+                    ToPlayer()->CalculateMinMaxDamageWithStatTerms(attType, normalized, addTotalPct, minTmp, maxTmp, i,
+                        *statTerms);
+                else
+                    CalculateMinMaxDamage(attType, normalized, addTotalPct, minTmp, maxTmp, i);
                 minDamage += minTmp;
                 maxDamage += maxTmp;
             }
@@ -9990,6 +9994,7 @@ uint32 Unit::SpellDamageBonusDone(Unit* victim, SpellInfo const* spellProto, uin
     // These physical Primalist effects explicitly scale with Nature spell power.
     // Keep physical mitigation and the normal coefficient/modifier path.
     SpellSchoolMask spellPowerSchool = spellProto->GetSchoolMask();
+    int32 const benefitBeforeSpellPower = DoneAdvertisedBenefit;
     if (UsesPrimalistNatureSpellPower(spellProto, effIndex, damagetype))
         spellPowerSchool = SPELL_SCHOOL_MASK_NATURE;
     if (UsesPrimalistHigherFireOrNatureSpellPower(spellProto, effIndex))
@@ -10020,6 +10025,8 @@ uint32 Unit::SpellDamageBonusDone(Unit* victim, SpellInfo const* spellProto, uin
             default:
                 break;
         }
+    DoneAdvertisedBenefit = benefitBeforeSpellPower + AscensionBattlegroundCombat::StatTermSpellPower(this, spellProto,
+        effIndex, DoneAdvertisedBenefit - benefitBeforeSpellPower);
 
     // Check for table values
     float coeff = spellProto->Effects[effIndex].BonusMultiplier;
@@ -10038,7 +10045,8 @@ uint32 Unit::SpellDamageBonusDone(Unit* victim, SpellInfo const* spellProto, uin
     {
         WeaponAttackType attType = (spellProto->UseRangedAttackPowerForDamage || (spellProto->IsRangedWeaponSpell() && spellProto->DmgClass != SPELL_DAMAGE_CLASS_MELEE)) ? RANGED_ATTACK : BASE_ATTACK;
         float APbonus = float(victim->GetTotalAuraModifier(attType == BASE_ATTACK ? SPELL_AURA_MELEE_ATTACK_POWER_ATTACKER_BONUS : SPELL_AURA_RANGED_ATTACK_POWER_ATTACKER_BONUS));
-        APbonus += GetTotalAttackPowerValue(attType);
+        APbonus += AscensionBattlegroundCombat::StatTermAttackPower(this, spellProto, effIndex, attType,
+            GetTotalAttackPowerValue(attType));
         DoneTotal += int32(apCoeff * stack * ApCoeffMod * APbonus);
     }
 
@@ -10978,7 +10986,8 @@ uint32 Unit::SpellHealingBonusDone(Unit* victim, SpellInfo const* spellProto, ui
     }
 
     // Done fixed damage bonus auras
-    DoneAdvertisedBenefit += SpellBaseHealingBonusDone(spellProto->GetSchoolMask());
+    DoneAdvertisedBenefit += AscensionBattlegroundCombat::StatTermHealingPower(this, spellProto, effIndex,
+        SpellBaseHealingBonusDone(spellProto->GetSchoolMask()));
     float coeff = spellProto->Effects[effIndex].BonusMultiplier;
 
     // Check for table values
@@ -10998,8 +11007,12 @@ uint32 Unit::SpellHealingBonusDone(Unit* victim, SpellInfo const* spellProto, ui
 
     apCoeff = ApplyAscensionCoefficientMods(spellProto, damagetype == DOT, true, apCoeff);
     if (apCoeff > 0)
-        DoneTotal += int32(apCoeff * ApCoeffMod * stack * GetTotalAttackPowerValue(
-                               (spellProto->IsRangedWeaponSpell() && spellProto->DmgClass != SPELL_DAMAGE_CLASS_MELEE) ? RANGED_ATTACK : BASE_ATTACK));
+    {
+        WeaponAttackType const attType = (spellProto->IsRangedWeaponSpell() &&
+            spellProto->DmgClass != SPELL_DAMAGE_CLASS_MELEE) ? RANGED_ATTACK : BASE_ATTACK;
+        DoneTotal += int32(apCoeff * ApCoeffMod * stack * AscensionBattlegroundCombat::StatTermAttackPower(this,
+            spellProto, effIndex, attType, GetTotalAttackPowerValue(attType)));
+    }
     coeff = ApplyAscensionCoefficientMods(spellProto, damagetype == DOT, false, coeff);
 
     // Default calculation
@@ -11628,7 +11641,8 @@ uint32 Unit::MeleeDamageBonusDone(Unit* victim, uint32 pdamage, WeaponAttackType
             coeff /= 100.0f;
         }
 
-        DoneFlatBenefit += int32(SpellBaseDamageBonusDone(damageSchoolMask) * coeff * CalculateLevelPenalty(spellProto));
+        DoneFlatBenefit += int32(AscensionBattlegroundCombat::StatTermSpellPowerForSpell(this, spellProto,
+            SpellBaseDamageBonusDone(damageSchoolMask)) * coeff * CalculateLevelPenalty(spellProto));
     }
 
     // Done total percent damage auras

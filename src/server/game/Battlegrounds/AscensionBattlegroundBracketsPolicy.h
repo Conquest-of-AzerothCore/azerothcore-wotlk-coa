@@ -195,25 +195,32 @@ namespace AscensionBattlegroundBracketsPolicy
         10, 15, 20, 25, 29, 35, 40, 45, 46, 49, 55, 59
     };
 
-    inline float InterpolateLevelTable(std::uint32_t level, std::array<float, 12> const& values)
+    template <std::size_t Count>
+    inline float InterpolateAnchoredTable(std::uint32_t level, std::array<std::uint32_t, Count> const& anchors,
+        std::array<float, Count> const& values)
     {
-        if (level <= GearAnchorLevels.front())
+        if (level <= anchors.front())
             return values.front();
-        if (level >= GearAnchorLevels.back())
+        if (level >= anchors.back())
             return values.back();
 
-        for (std::size_t index = 1; index < GearAnchorLevels.size(); ++index)
+        for (std::size_t index = 1; index < anchors.size(); ++index)
         {
-            if (level <= GearAnchorLevels[index])
+            if (level <= anchors[index])
             {
-                std::uint32_t const lowLevel = GearAnchorLevels[index - 1];
-                std::uint32_t const highLevel = GearAnchorLevels[index];
+                std::uint32_t const lowLevel = anchors[index - 1];
+                std::uint32_t const highLevel = anchors[index];
                 float const fraction = static_cast<float>(level - lowLevel) /
                     static_cast<float>(highLevel - lowLevel);
                 return values[index - 1] + (values[index] - values[index - 1]) * fraction;
             }
         }
         return values.back();
+    }
+
+    inline float InterpolateLevelTable(std::uint32_t level, std::array<float, 12> const& values)
+    {
+        return InterpolateAnchoredTable(level, GearAnchorLevels, values);
     }
 
     inline float GearHealthBudget(std::uint32_t level)
@@ -425,6 +432,28 @@ namespace AscensionBattlegroundBracketsPolicy
         bool lowerAboveTop = false;
     };
 
+    enum class RankCatchUpEffect : std::uint8_t
+    {
+        Other,
+        SchoolDamageOrHeal,
+        FlatWeapon
+    };
+
+    inline RankCatchUpDirections RankCatchUpEffectDirections(RankCatchUpEffect effect,
+        RankCatchUpDirections spellParity, bool statTermParity)
+    {
+        switch (effect)
+        {
+            case RankCatchUpEffect::SchoolDamageOrHeal:
+                return spellParity;
+            case RankCatchUpEffect::FlatWeapon:
+                return statTermParity ? RankCatchUpDirections{ true, true } : RankCatchUpDirections{};
+            case RankCatchUpEffect::Other:
+                break;
+        }
+        return RankCatchUpDirections{};
+    }
+
     inline float RankCatchUpFactor(float topMean, float ownMean, float ratio, RankCatchUpDirections directions)
     {
         if (!std::isfinite(ratio) || ratio <= 1.0f || !(topMean > 0.0f) || !(ownMean > 0.0f))
@@ -516,6 +545,208 @@ namespace AscensionBattlegroundBracketsPolicy
         std::uint32_t const kept = static_cast<std::uint32_t>(std::lround(scaled));
         return std::min(std::max(kept, 1u), newMax);
     }
+
+    enum class StatTermKind : std::uint8_t
+    {
+        AttackPower,
+        RangedAttackPower,
+        SpellPower,
+        HealingPower,
+        Weapon
+    };
+
+    inline constexpr std::array<std::uint32_t, 6> StatTermAnchorLevels = { 10, 15, 20, 29, 45, 59 };
+
+    inline float StatTermBudget(StatTermKind kind, std::uint32_t level)
+    {
+        static constexpr std::array<float, 6> AttackPowerValues = { 75.0f, 122.5f, 168.5f, 250.0f, 383.5f, 700.5f };
+        static constexpr std::array<float, 6> SpellPowerValues = { 19.0f, 45.5f, 67.5f, 102.5f, 255.0f, 388.0f };
+        static constexpr std::array<float, 6> WeaponValues = { 9.79f, 14.0f, 23.12f, 28.86f, 41.9f, 47.6f };
+        switch (kind)
+        {
+            case StatTermKind::AttackPower:
+            case StatTermKind::RangedAttackPower:
+                return InterpolateAnchoredTable(level, StatTermAnchorLevels, AttackPowerValues);
+            case StatTermKind::SpellPower:
+            case StatTermKind::HealingPower:
+                return InterpolateAnchoredTable(level, StatTermAnchorLevels, SpellPowerValues);
+            case StatTermKind::Weapon:
+                return InterpolateAnchoredTable(level, StatTermAnchorLevels, WeaponValues);
+        }
+        return 0.0f;
+    }
+
+    inline float StatTermFactor(float growth, float appliedRatio)
+    {
+        if (!std::isfinite(growth) || !std::isfinite(appliedRatio) || growth <= 0.0f || appliedRatio < 1.0f)
+            return 1.0f;
+        float const factor = growth / appliedRatio;
+        return std::isfinite(factor) ? factor : 1.0f;
+    }
+
+    struct StatTermFactors
+    {
+        float attackPower = 1.0f;
+        float rangedAttackPower = 1.0f;
+        float spellPower = 1.0f;
+        float healingPower = 1.0f;
+        float weapon = 1.0f;
+        std::array<float, 5> stats{ 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
+    };
+
+    inline float StatTermKindFactor(std::uint32_t ownLevel, std::uint32_t liftLevel, StatTermKind kind,
+        float appliedRatio)
+    {
+        return StatTermFactor(StatTermBudget(kind, liftLevel) / StatTermBudget(kind, ownLevel), appliedRatio);
+    }
+
+    inline StatTermFactors ComputeStatTermFactors(LevelValues const& own, LevelValues const& lifted,
+        std::uint32_t ownLevel, std::uint32_t liftLevel, float appliedRatio)
+    {
+        StatTermFactors factors;
+        if (liftLevel <= ownLevel || ownLevel < StatTermAnchorLevels.front() ||
+            liftLevel > StatTermAnchorLevels.back())
+            return factors;
+
+        factors.attackPower = StatTermKindFactor(ownLevel, liftLevel, StatTermKind::AttackPower, appliedRatio);
+        factors.rangedAttackPower =
+            StatTermKindFactor(ownLevel, liftLevel, StatTermKind::RangedAttackPower, appliedRatio);
+        factors.spellPower = StatTermKindFactor(ownLevel, liftLevel, StatTermKind::SpellPower, appliedRatio);
+        factors.healingPower = StatTermKindFactor(ownLevel, liftLevel, StatTermKind::HealingPower, appliedRatio);
+        factors.weapon = StatTermKindFactor(ownLevel, liftLevel, StatTermKind::Weapon, appliedRatio);
+        for (std::size_t stat = 0; stat < factors.stats.size(); ++stat)
+            if (own.stats[stat] != 0)
+                factors.stats[stat] = StatTermFactor(
+                    static_cast<float>(lifted.stats[stat]) / static_cast<float>(own.stats[stat]), appliedRatio);
+        return factors;
+    }
+
+    enum class CatchUpSkipReason : std::uint8_t
+    {
+        None,
+        PeriodicDamagePercent,
+        InheritedAmount,
+        ExplicitChannel,
+        Leech,
+        MaxHealthHeal,
+        PercentHealthHeal
+    };
+
+    inline std::optional<float> StatTermAppliedRatio(CatchUpSkipReason reason, float ratio)
+    {
+        switch (reason)
+        {
+            case CatchUpSkipReason::None:
+                return ratio;
+            case CatchUpSkipReason::PercentHealthHeal:
+                return 1.0f;
+            default:
+                return std::nullopt;
+        }
+    }
+
+    inline float StatTermKindFactorOf(StatTermFactors const& factors, StatTermKind kind)
+    {
+        switch (kind)
+        {
+            case StatTermKind::AttackPower:
+                return factors.attackPower;
+            case StatTermKind::RangedAttackPower:
+                return factors.rangedAttackPower;
+            case StatTermKind::SpellPower:
+                return factors.spellPower;
+            case StatTermKind::HealingPower:
+                return factors.healingPower;
+            case StatTermKind::Weapon:
+                return factors.weapon;
+        }
+        return 1.0f;
+    }
+
+    inline float ApplyStatTerm(StatTermFactors const* factors, StatTermKind kind, float value)
+    {
+        return factors ? value * StatTermKindFactorOf(*factors, kind) : value;
+    }
+
+    inline std::int32_t ApplyStatTerm(StatTermFactors const* factors, StatTermKind kind, std::int32_t value)
+    {
+        return factors ? SaturatedScale(value, StatTermKindFactorOf(*factors, kind)) : value;
+    }
+
+    inline float ApplyPrimaryStatTerm(StatTermFactors const* factors, std::size_t stat, float value)
+    {
+        return factors && stat < factors->stats.size() ? value * factors->stats[stat] : value;
+    }
+
+    template <typename Caster, typename Spell>
+    class StatTermContextStack
+    {
+    public:
+        struct Entry
+        {
+            Caster const* caster = nullptr;
+            Spell const* spell = nullptr;
+            std::uint8_t effectMask = 0;
+            StatTermFactors factors;
+            bool active = false;
+        };
+
+        class Scope
+        {
+        public:
+            Scope(StatTermContextStack& stack, Entry const& entry) : _stack(stack)
+            {
+                _stack._entries.push_back(entry);
+            }
+
+            ~Scope()
+            {
+                _stack._entries.pop_back();
+            }
+
+            Scope(Scope const&) = delete;
+            Scope& operator=(Scope const&) = delete;
+            static void* operator new(std::size_t) = delete;
+            static void* operator new[](std::size_t) = delete;
+
+        private:
+            StatTermContextStack& _stack;
+        };
+
+        StatTermContextStack()
+        {
+            _entries.reserve(16);
+        }
+
+        StatTermContextStack(StatTermContextStack const&) = delete;
+        StatTermContextStack& operator=(StatTermContextStack const&) = delete;
+
+        std::size_t Depth() const
+        {
+            return _entries.size();
+        }
+
+        StatTermFactors const* MatchWithoutEffectIndex(Caster const* caster, Spell const* spell) const
+        {
+            if (_entries.empty())
+                return nullptr;
+            Entry const& top = _entries.back();
+            if (!top.active || top.caster != caster || top.spell != spell)
+                return nullptr;
+            return &top.factors;
+        }
+
+        StatTermFactors const* Match(Caster const* caster, Spell const* spell, std::uint8_t effIndex) const
+        {
+            StatTermFactors const* factors = MatchWithoutEffectIndex(caster, spell);
+            if (!factors || effIndex >= 8 || (_entries.back().effectMask & (1u << effIndex)) == 0)
+                return nullptr;
+            return factors;
+        }
+
+    private:
+        std::vector<Entry> _entries;
+    };
 }
 
 #endif

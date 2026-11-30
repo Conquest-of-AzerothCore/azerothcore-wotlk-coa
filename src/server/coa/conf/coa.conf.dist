@@ -484,6 +484,61 @@ CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop = 0
 
 CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel = 0
 
+#    CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop
+#        Description: A player lifted to a higher level in a battleground keeps the attack power, spell
+#                     power, healing power and stats of their own level, and the output ratio then
+#                     multiplies the part of a spell that comes from them, so that part can land above or
+#                     below what the same class deals at the level they are lifted to. When enabled, while
+#                     the amount of a lifted player's direct damage, direct heal or weapon strike effect on
+#                     a player, or a unit a player controls (pet, guardian, totem), of the same
+#                     battleground is calculated, and only where the output ratio scales that effect, each
+#                     of these values counts as the class has it at the level they are lifted to, up or
+#                     down, from shared level tables. A heal the output ratio does not scale only because
+#                     the spell also heals a percentage of maximum health (the Sun Cleric's Solar Prayer,
+#                     the Necromancer's Transfer Life) also counts these values at the level they are
+#                     lifted to; its percentage part and its flat points are not changed. This covers the
+#                     spell power, healing power and attack power bonuses of the server's damage and heal
+#                     bonus calculation, the weapon damage of weapon strikes with its attack power part
+#                     (and the Starcaller's arcane spell power part), and the stat terms that the class
+#                     bonus scripts add to a spell the player casts: the coefficient tables of the
+#                     Necromancer, Witch Hunter, Templar (Divine Trample, the damage of Divine Charge,
+#                     included), Witch Doctor, Sun Cleric, Cultist, Felsworn, Pyromancer, Starcaller,
+#                     Tinker, Venomancer and Knight of Xoroth, the Sun Cleric's Devotion and Justice
+#                     bonuses, the Felsworn's Ruin and Agility talent bonuses, the Primalist's Seismic
+#                     Smash and Mountain Fury bonuses, the Barbarian's Throw Weapon, Ancestral Strike,
+#                     Crush and Shattered Spear bonuses, the Bloodmage's heal and Shadow Strength
+#                     bonuses, the Chronomancer's Singularity Core bonus, the Guardian's Spiked
+#                     Reinforcement bonus and the Ranger's Quick-Witted bonus. The flat bonus of a ranked
+#                     weapon strike also takes the value of the rank the class has at that level, up or
+#                     down, as RaiseSpellsBelowTop and LowerSpellsAboveTop do for direct damage and heals,
+#                     whatever those keys say; like them, this does not depend on the target. Spells cast
+#                     by a summoned unit or device (such as the Primalist's Lesser Spirit Charge, cast by
+#                     the spirit, the Runemaster's Rift Explosion, cast by a rift clone, and the Tinker's
+#                     Overcharge: Restorative Beacon, cast by the beacon) and spells cast on behalf of
+#                     another unit keep their own-level values, as do the Witch Hunter bonuses computed
+#                     outside its table, block value, maximum health, maximum mana and combat rating
+#                     bonuses, stat terms that feed an aura amount, an absorb, a health leech or a
+#                     resource effect, stat terms computed by individual spell handlers, a flat bonus
+#                     that another spell passes to a weapon strike, spells whose amount is copied from
+#                     another spell, weapon damage that a shapeshift form replaces with a level-based
+#                     value, the base damage of a disarmed main hand, the ammunition damage of classes
+#                     that use ammunition and the other spells the output ratio does not scale (such as
+#                     the Templar spells it leaves out on purpose). The player's stats, health,
+#                     auto-attacks (melee swings and the ranged attacks that repeat by themselves, such as
+#                     Auto Shot and Wand), absorbs, periodic effects, the damage and heals of pets,
+#                     guardians and totems, tooltips and the character sheet are not changed. The level
+#                     they are lifted to is the bracket top, or at most MaxLiftLevels above their own
+#                     level when that key is set. This key is meant to be enabled together with
+#                     CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel: measured with both on, a
+#                     lifted Sun Cleric's Solar Prayer heals 0.995 to 1.005 of what the same class heals
+#                     at the bracket top (lifted from levels 10 to 45 to 59), against 1.059 to 1.229 with
+#                     this key on and that key off. Applies on startup and .reload config, from the next
+#                     spell on.
+#        Default:     0 - (Disabled, the output ratio multiplies the own-level values)
+#                     1 - (Enabled)
+
+CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop = 0
+
 ###################################################################################################
 # BATTLEGROUND CLASS TUNING
 #

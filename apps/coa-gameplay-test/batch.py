@@ -1213,6 +1213,7 @@ def run_batch(args, directory=catalog.DIRECTORY):
                               or case.scenario.get('battleground_kill_xp', False)
                               or 'battleground_rank_catch_up' in case.scenario
                               or 'battleground_class_tuning_follow_lift' in case.scenario
+                              or 'battleground_stat_term_parity' in case.scenario
                               or case.scenario.get('economy_log', False)
                               or (not case.exploratory and case.key in exclusive) or case.hour is not None)
     output = args.output.resolve()

@@ -1,0 +1,2603 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity counts a lifted player's spell power term at the bracket top level",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is on (battleground_stat_term_parity true). Rule (AscensionBattlegroundCombat::StatTermScope, opened by Spell::HandleEffects around each handled effect, and StatTermReader in the class hook): while a lifted player (battleground lift level above the own level, output ratio R above 1) resolves a SCHOOL_DAMAGE, HEAL or weapon effect against a player of the same non-arena battleground whose output ratio R applies to that effect, the attack power, spell power, healing power and primary stat reads of the class coefficient hook for that spell and effect are multiplied by F = G / R, where G is the growth of the stat term table (AscensionBattlegroundBracketsPolicy::StatTermBudget, anchors 10/15/20/29/45/59, linear between them) from the own level to the lift level, so the term times R equals the table term at the lift level; an int32 spell power read is rounded. The stored stats and every read outside the effect (spell_effect_value, the stat reads) are never scaled. Lever 1 is off (battleground_rank_catch_up with both members false), so base points are the own-rank values. Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Three Alliance Human Necromancers (class 23) n15 (level 15, fixture spell_power 100), n15z (level 15, no fixture spell power) and n29 (level 29, the bracket top, fixture spell_power 100) cast Lichfrost ten times each at enemy, a level-29 Undead Necromancer, with filler1 and filler2 (level-29 Undead Necromancers) completing the teams. Lichfrost tooltip: \"Unleash a shard of frozen decay at an enemy, dealing ${$m1+0+$spfr*.86989416} Frost damage, slowing their movement speed by $s3% for $d, and generating Runic Power.\" Effect 0 is SCHOOL_DAMAGE; its spell power term is the Necromancer hook row (AscensionNecromancerData.h, coefficient 0.86989416 on Frost spell power, no Intellect or attack power term), read at AscensionNecromancerContracts.cpp in ModifySpellEffectBaseValue; spell_bonus_data is 0 for these ids, so no native term exists. n15 casts Lichfrost 501970 (DBC: bp 65, die 5, 0.99 per level, levels 12/12/16; roll 68-72): R = 1.8597 (bare health 623 at level 29 over 335 at level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), G = 102.5 / 45.5, F = 1.2113; the spell power read is 100 off and 121 on, effect 0 is 173-177 in this state (own level 154-158 outside a cast), and each non-critical hit is trunc(round(trunc(trunc(value x 0.9) x 1.10) x R) x 0.5), 157-162 (off 140-145, on 157-162). n15z casts Lichfrost 501970 (DBC: bp 65, die 5, 0.99 per level, levels 12/12/16; roll 68-72): R = 1.8597 (bare health 623 at level 29 over 335 at level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), G = 102.5 / 45.5, F = 1.2113; the spell power read is 0 off and 0 on, effect 0 is 67-72 in this state (own level 67-72 outside a cast), and each non-critical hit is trunc(round(trunc(trunc(value x 0.9) x 1.10) x R) x 0.5), 60-65 (off 60-65, on 60-65). n29 casts Lichfrost 501972 (DBC: bp 168, die 9, 2.425 per level, levels 24/24/28; roll 178-186): not lifted, ratio 1, so F does not apply; the spell power read is 100 off and 100 on, effect 0 is 264-272 in this state (own level 264-272 outside a cast), and each non-critical hit is trunc(trunc(trunc(value x 0.9) x 1.10) x 0.5), 129-134 (off 129-134, on 129-134). Damage done and taken: the class tuning aura 887111 effect 0 (damage done to players, -10 percent) is read on every caster and effect 1 (damage taken from players, +10 percent) on enemy; the output ratio then scales the damage (ModifySpellDamageTaken, rounded); Resilient Constitution 552011 on enemy halves it (compiled default 50 percent). Guard outside a battleground: after leaving by teleport n15 casts Lichfrost ten times at a passive stationary Harvest Golem (entry 36, level 15); outside a battleground the lift and R are 0 and 1, the scope stays inactive with the key on, and each non-critical hit equals the own-level effect value 154-158 (class tuning aura 887011 damage done to creatures 0 percent), in both states. The golem burst keeps only unresisted non-critical hits; its partial resist chance (level based, read 3 percent) is asserted at most 5 percent and its critical chance at most 10 percent, so no unresisted non-critical hit among ten has probability at most ((5 + 10) / 100)^10 = 5.8e-09. Stored state: for every caster the attack power, ranged attack power, spell power, maximum health and the five primary stats read after the ten casts equal the reads taken before them, and the spell_effect_value read outside a cast stays the own-level value in both states. Windows: every truncation, rounding or ceiling of the chain also admits the neighbouring integer when its product is within 1e-4 of an integer, as a float multiplier may land on either side. Each burst asserts that all ten casts landed (the count without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged, as the last cast can still be in flight). No probabilistic assertion: rolls are covered by the per-roll minimum and maximum; crits are removed by the critical false filter and the average is asserted only when at least one non-critical hit landed, the sole failure being all ten casts critting, at most (20 / 100)^10 = 1.0e-07 with the critical chance on the target asserted at most 20 percent; misses are excluded by 10000 hit rating; the resist chance is asserted 0 and the resisted false filter keeps count and total on the same hits; enemy health is set to 100000 before every burst, regeneration is off, mana is refilled and the cooldown reset before every cast.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": true,
+  "players": [
+    {
+      "id": "n15",
+      "race": 1,
+      "class": 23,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "spell_power": 100
+    },
+    {
+      "id": "n15z",
+      "race": 1,
+      "class": 23,
+      "level": 15,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "n29",
+      "race": 1,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "spell_power": 100
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler1",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "filler2",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "golem",
+      "owner": "n15",
+      "entry": 36,
+      "level": 15,
+      "health": 1000000,
+      "distance": 8,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 (level 15) has output ratio 1",
+      "actor": "n15",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 (level 15) has 100 Frost spell power (fixture only)",
+      "actor": "n15",
+      "metric": "spell_power",
+      "school": 4,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 (level 15) Lichfrost 501970 effect 0 is the own-level 154-158",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 154,
+      "max": 158
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15z (level 15) has output ratio 1",
+      "actor": "n15z",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15z (level 15) has 0 Frost spell power (fixture only)",
+      "actor": "n15z",
+      "metric": "spell_power",
+      "school": 4,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15z (level 15) Lichfrost 501970 effect 0 is the own-level 67-72",
+      "actor": "n15z",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 67,
+      "max": 72
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n29 (level 29) has output ratio 1",
+      "actor": "n29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n29 (level 29) has 100 Frost spell power (fixture only)",
+      "actor": "n29",
+      "metric": "spell_power",
+      "school": 4,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n29 (level 29) Lichfrost 501972 effect 0 is the own-level 264-272",
+      "actor": "n29",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 264,
+      "max": 272
+    },
+    {
+      "action": "client_packet",
+      "actor": "n15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "n15z",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "n29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n15 is invited to the 10-29 bracket",
+      "actor": "n15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "enemy is invited to the 10-29 bracket",
+      "actor": "enemy",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n15z is invited to the 10-29 bracket",
+      "actor": "n15z",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 is invited to the 10-29 bracket",
+      "actor": "filler1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n29 is invited to the 10-29 bracket",
+      "actor": "n29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 is invited to the 10-29 bracket",
+      "actor": "filler2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n15"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n15 enters Warsong Gulch",
+      "actor": "n15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "enemy",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "enemy"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "enemy enters Warsong Gulch",
+      "actor": "enemy",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n15z",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n15z"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n15z enters Warsong Gulch",
+      "actor": "n15z",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler1 enters Warsong Gulch",
+      "actor": "filler1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n29"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n29 enters Warsong Gulch",
+      "actor": "n29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "filler2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "filler2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "filler2 enters Warsong Gulch",
+      "actor": "filler2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "n15 meets the others outdoors",
+      "actor": "n15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others outdoors",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n15z meets the others outdoors",
+      "actor": "n15z",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others outdoors",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n29 meets the others outdoors",
+      "actor": "n29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others outdoors",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "n15 fights for the expected side",
+      "actor": "n15",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "enemy fights for the expected side",
+      "actor": "enemy",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "n15z fights for the expected side",
+      "actor": "n15z",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler1 fights for the expected side",
+      "actor": "filler1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "n29 fights for the expected side",
+      "actor": "n29",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "filler2 fights for the expected side",
+      "actor": "filler2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "n15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "n15 meets the others again once the match starts",
+      "actor": "n15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "enemy meets the others again once the match starts",
+      "actor": "enemy",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n15z meets the others again once the match starts",
+      "actor": "n15z",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler1 meets the others again once the match starts",
+      "actor": "filler1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n29 meets the others again once the match starts",
+      "actor": "n29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "filler2 meets the others again once the match starts",
+      "actor": "filler2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "n15 loses the entry Honorless Target",
+      "actor": "n15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy loses the entry Honorless Target",
+      "actor": "enemy",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "n15z loses the entry Honorless Target",
+      "actor": "n15z",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler1 loses the entry Honorless Target",
+      "actor": "filler1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "n29 loses the entry Honorless Target",
+      "actor": "n29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "filler2 loses the entry Honorless Target",
+      "actor": "filler2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "enemy carries Resilient Constitution 552011",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "enemy Necromancer class tuning aura 887111 effect 1 (damage taken from players) is 10 percent",
+      "actor": "enemy",
+      "metric": "aura_amount",
+      "spell": 887111,
+      "effect": 1,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "n15 class tuning aura 887111 effect 0 (damage done) is -10 percent",
+      "actor": "n15",
+      "metric": "aura_amount",
+      "spell": 887111,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "n15z class tuning aura 887111 effect 0 (damage done) is -10 percent",
+      "actor": "n15z",
+      "metric": "aura_amount",
+      "spell": 887111,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "n29 class tuning aura 887111 effect 0 (damage done) is -10 percent",
+      "actor": "n29",
+      "metric": "aura_amount",
+      "spell": 887111,
+      "effect": 0,
+      "equals": -10
+    },
+    {
+      "action": "assert",
+      "label": "n15 has the Necromancer output ratio 1.8597",
+      "actor": "n15",
+      "metric": "battleground_output_ratio",
+      "min": 1.8596,
+      "max": 1.8598
+    },
+    {
+      "action": "assert",
+      "label": "n15 Lichfrost 501970 effect 0 read outside any cast is the own-level 154-158 in both states",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 154,
+      "max": 158
+    },
+    {
+      "action": "assert",
+      "label": "n15 Frost resist chance on the enemy is 0",
+      "actor": "n15",
+      "metric": "spell_resist_chance",
+      "school": 4,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15 Lichfrost critical chance on the enemy is at most 20 percent",
+      "actor": "n15",
+      "metric": "spell_taken_crit_chance",
+      "spell": 501970,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "n15 scaled_output of 1000 from Lichfrost at the enemy is 1860",
+      "actor": "n15",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 501970,
+      "healing": false,
+      "equals": 1860
+    },
+    {
+      "action": "assert",
+      "label": "n15z has the Necromancer output ratio 1.8597",
+      "actor": "n15z",
+      "metric": "battleground_output_ratio",
+      "min": 1.8596,
+      "max": 1.8598
+    },
+    {
+      "action": "assert",
+      "label": "n15z Lichfrost 501970 effect 0 read outside any cast is the own-level 67-72 in both states",
+      "actor": "n15z",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 67,
+      "max": 72
+    },
+    {
+      "action": "assert",
+      "label": "n15z Frost resist chance on the enemy is 0",
+      "actor": "n15z",
+      "metric": "spell_resist_chance",
+      "school": 4,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15z Lichfrost critical chance on the enemy is at most 20 percent",
+      "actor": "n15z",
+      "metric": "spell_taken_crit_chance",
+      "spell": 501970,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "n15z scaled_output of 1000 from Lichfrost at the enemy is 1860",
+      "actor": "n15z",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 501970,
+      "healing": false,
+      "equals": 1860
+    },
+    {
+      "action": "assert",
+      "label": "n29 at the bracket top has output ratio 1",
+      "actor": "n29",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 Lichfrost 501972 effect 0 read outside any cast is the own-level 264-272 in both states",
+      "actor": "n29",
+      "metric": "spell_effect_value",
+      "spell": 501972,
+      "effect": 0,
+      "min": 264,
+      "max": 272
+    },
+    {
+      "action": "assert",
+      "label": "n29 Frost resist chance on the enemy is 0",
+      "actor": "n29",
+      "metric": "spell_resist_chance",
+      "school": 4,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n29 Lichfrost critical chance on the enemy is at most 20 percent",
+      "actor": "n29",
+      "metric": "spell_taken_crit_chance",
+      "spell": 501972,
+      "target": "enemy",
+      "max": 20
+    },
+    {
+      "action": "assert",
+      "label": "n29 scaled_output of 1000 from Lichfrost at the enemy is 1000",
+      "actor": "n29",
+      "metric": "scaled_output",
+      "target": "enemy",
+      "amount": 1000,
+      "spell": 501972,
+      "healing": false,
+      "equals": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "n15 attack_power before the casts",
+      "actor": "n15",
+      "metric": "attack_power",
+      "save_as": "n15_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "n15 ranged_attack_power before the casts",
+      "actor": "n15",
+      "metric": "ranged_attack_power",
+      "save_as": "n15_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "n15 spell_power before the casts",
+      "actor": "n15",
+      "metric": "spell_power",
+      "save_as": "n15_spell_power_4",
+      "school": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "n15 max_health before the casts",
+      "actor": "n15",
+      "metric": "max_health",
+      "save_as": "n15_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "n15 stat before the casts",
+      "actor": "n15",
+      "metric": "stat",
+      "save_as": "n15_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "n15 stat before the casts",
+      "actor": "n15",
+      "metric": "stat",
+      "save_as": "n15_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "n15 stat before the casts",
+      "actor": "n15",
+      "metric": "stat",
+      "save_as": "n15_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "n15 stat before the casts",
+      "actor": "n15",
+      "metric": "stat",
+      "save_as": "n15_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "n15 stat before the casts",
+      "actor": "n15",
+      "metric": "stat",
+      "save_as": "n15_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "n15z attack_power before the casts",
+      "actor": "n15z",
+      "metric": "attack_power",
+      "save_as": "n15z_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "n15z ranged_attack_power before the casts",
+      "actor": "n15z",
+      "metric": "ranged_attack_power",
+      "save_as": "n15z_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "n15z spell_power before the casts",
+      "actor": "n15z",
+      "metric": "spell_power",
+      "save_as": "n15z_spell_power_4",
+      "school": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "n15z max_health before the casts",
+      "actor": "n15z",
+      "metric": "max_health",
+      "save_as": "n15z_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "n15z stat before the casts",
+      "actor": "n15z",
+      "metric": "stat",
+      "save_as": "n15z_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "n15z stat before the casts",
+      "actor": "n15z",
+      "metric": "stat",
+      "save_as": "n15z_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "n15z stat before the casts",
+      "actor": "n15z",
+      "metric": "stat",
+      "save_as": "n15z_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "n15z stat before the casts",
+      "actor": "n15z",
+      "metric": "stat",
+      "save_as": "n15z_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "n15z stat before the casts",
+      "actor": "n15z",
+      "metric": "stat",
+      "save_as": "n15z_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "n29 attack_power before the casts",
+      "actor": "n29",
+      "metric": "attack_power",
+      "save_as": "n29_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "n29 ranged_attack_power before the casts",
+      "actor": "n29",
+      "metric": "ranged_attack_power",
+      "save_as": "n29_ranged_attack_power"
+    },
+    {
+      "action": "snapshot",
+      "label": "n29 spell_power before the casts",
+      "actor": "n29",
+      "metric": "spell_power",
+      "save_as": "n29_spell_power_4",
+      "school": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "n29 max_health before the casts",
+      "actor": "n29",
+      "metric": "max_health",
+      "save_as": "n29_max_health"
+    },
+    {
+      "action": "snapshot",
+      "label": "n29 stat before the casts",
+      "actor": "n29",
+      "metric": "stat",
+      "save_as": "n29_stat_0",
+      "stat": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "n29 stat before the casts",
+      "actor": "n29",
+      "metric": "stat",
+      "save_as": "n29_stat_1",
+      "stat": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "n29 stat before the casts",
+      "actor": "n29",
+      "metric": "stat",
+      "save_as": "n29_stat_2",
+      "stat": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "n29 stat before the casts",
+      "actor": "n29",
+      "metric": "stat",
+      "save_as": "n29_stat_3",
+      "stat": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "n29 stat before the casts",
+      "actor": "n29",
+      "metric": "stat",
+      "save_as": "n29_stat_4",
+      "stat": 4
+    },
+    {
+      "action": "learn",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "learn",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "learn",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten n15 Lichfrost casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (1)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (2)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (3)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (4)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (5)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (6)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (7)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (8)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (9)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15 casts Lichfrost 501970 at the enemy (10)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "All ten n15 casts of 501970 landed as hits, critical or not",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "save_as": "n15_501970_hits",
+      "spell": 501970,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted n15 Lichfrost hit landed on the enemy",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 501970,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical n15 Lichfrost 501970 hit averages 157-162",
+      "actor": "n15",
+      "metric": "spell_damage_total",
+      "ratio_to": "n15_501970_hits",
+      "min": 157,
+      "max": 162,
+      "spell": 501970,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten n15z Lichfrost casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (1)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (2)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (3)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (4)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (5)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (6)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (7)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (8)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (9)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15z",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15z",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "n15z casts Lichfrost 501970 at the enemy (10)",
+      "actor": "n15z",
+      "spell": 501970,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "All ten n15z casts of 501970 landed as hits, critical or not",
+      "actor": "n15z",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "n15z",
+      "metric": "spell_damage_count",
+      "save_as": "n15z_501970_hits",
+      "spell": 501970,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted n15z Lichfrost hit landed on the enemy",
+      "actor": "n15z",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 501970,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical n15z Lichfrost 501970 hit averages 60-65",
+      "actor": "n15z",
+      "metric": "spell_damage_total",
+      "ratio_to": "n15z_501970_hits",
+      "min": 60,
+      "max": 65,
+      "spell": 501970,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "set_health",
+      "label": "enemy survives ten n29 Lichfrost casts",
+      "actor": "enemy",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (1)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (2)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (3)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (4)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (5)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (6)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (7)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (8)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (9)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "set_power",
+      "actor": "n29",
+      "power": 0,
+      "value": 602
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n29",
+      "spell": 501972
+    },
+    {
+      "action": "cast",
+      "label": "n29 casts Lichfrost 501972 at the enemy (10)",
+      "actor": "n29",
+      "spell": 501972,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2800
+    },
+    {
+      "action": "assert",
+      "label": "All ten n29 casts of 501972 landed as hits, critical or not",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "spell": 501972,
+      "target": "enemy",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "save_as": "n29_501972_hits",
+      "spell": 501972,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted n29 Lichfrost hit landed on the enemy",
+      "actor": "n29",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 501972,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Each non-critical n29 Lichfrost 501972 hit averages 129-134",
+      "actor": "n29",
+      "metric": "spell_damage_total",
+      "ratio_to": "n29_501972_hits",
+      "min": 129,
+      "max": 134,
+      "spell": 501972,
+      "target": "enemy",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "n15 attack power after the casts equals the read before them",
+      "actor": "n15",
+      "metric": "attack_power",
+      "relative_to": "n15_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15 ranged attack power after the casts equals the read before them",
+      "actor": "n15",
+      "metric": "ranged_attack_power",
+      "relative_to": "n15_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15 spell power after the casts equals the read before them",
+      "actor": "n15",
+      "metric": "spell_power",
+      "relative_to": "n15_spell_power_4",
+      "equals": 0,
+      "school": 4
+    },
+    {
+      "action": "assert",
+      "label": "n15 maximum health after the casts equals the read before them",
+      "actor": "n15",
+      "metric": "max_health",
+      "relative_to": "n15_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15 Strength after the casts equals the read before them",
+      "actor": "n15",
+      "metric": "stat",
+      "relative_to": "n15_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15 Agility after the casts equals the read before them",
+      "actor": "n15",
+      "metric": "stat",
+      "relative_to": "n15_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15 Stamina after the casts equals the read before them",
+      "actor": "n15",
+      "metric": "stat",
+      "relative_to": "n15_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "n15 Intellect after the casts equals the read before them",
+      "actor": "n15",
+      "metric": "stat",
+      "relative_to": "n15_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "n15 Spirit after the casts equals the read before them",
+      "actor": "n15",
+      "metric": "stat",
+      "relative_to": "n15_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "n15z attack power after the casts equals the read before them",
+      "actor": "n15z",
+      "metric": "attack_power",
+      "relative_to": "n15z_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15z ranged attack power after the casts equals the read before them",
+      "actor": "n15z",
+      "metric": "ranged_attack_power",
+      "relative_to": "n15z_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15z spell power after the casts equals the read before them",
+      "actor": "n15z",
+      "metric": "spell_power",
+      "relative_to": "n15z_spell_power_4",
+      "equals": 0,
+      "school": 4
+    },
+    {
+      "action": "assert",
+      "label": "n15z maximum health after the casts equals the read before them",
+      "actor": "n15z",
+      "metric": "max_health",
+      "relative_to": "n15z_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15z Strength after the casts equals the read before them",
+      "actor": "n15z",
+      "metric": "stat",
+      "relative_to": "n15z_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "n15z Agility after the casts equals the read before them",
+      "actor": "n15z",
+      "metric": "stat",
+      "relative_to": "n15z_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "n15z Stamina after the casts equals the read before them",
+      "actor": "n15z",
+      "metric": "stat",
+      "relative_to": "n15z_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "n15z Intellect after the casts equals the read before them",
+      "actor": "n15z",
+      "metric": "stat",
+      "relative_to": "n15z_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "n15z Spirit after the casts equals the read before them",
+      "actor": "n15z",
+      "metric": "stat",
+      "relative_to": "n15z_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "assert",
+      "label": "n29 attack power after the casts equals the read before them",
+      "actor": "n29",
+      "metric": "attack_power",
+      "relative_to": "n29_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n29 ranged attack power after the casts equals the read before them",
+      "actor": "n29",
+      "metric": "ranged_attack_power",
+      "relative_to": "n29_ranged_attack_power",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n29 spell power after the casts equals the read before them",
+      "actor": "n29",
+      "metric": "spell_power",
+      "relative_to": "n29_spell_power_4",
+      "equals": 0,
+      "school": 4
+    },
+    {
+      "action": "assert",
+      "label": "n29 maximum health after the casts equals the read before them",
+      "actor": "n29",
+      "metric": "max_health",
+      "relative_to": "n29_max_health",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n29 Strength after the casts equals the read before them",
+      "actor": "n29",
+      "metric": "stat",
+      "relative_to": "n29_stat_0",
+      "equals": 0,
+      "stat": 0
+    },
+    {
+      "action": "assert",
+      "label": "n29 Agility after the casts equals the read before them",
+      "actor": "n29",
+      "metric": "stat",
+      "relative_to": "n29_stat_1",
+      "equals": 0,
+      "stat": 1
+    },
+    {
+      "action": "assert",
+      "label": "n29 Stamina after the casts equals the read before them",
+      "actor": "n29",
+      "metric": "stat",
+      "relative_to": "n29_stat_2",
+      "equals": 0,
+      "stat": 2
+    },
+    {
+      "action": "assert",
+      "label": "n29 Intellect after the casts equals the read before them",
+      "actor": "n29",
+      "metric": "stat",
+      "relative_to": "n29_stat_3",
+      "equals": 0,
+      "stat": 3
+    },
+    {
+      "action": "assert",
+      "label": "n29 Spirit after the casts equals the read before them",
+      "actor": "n29",
+      "metric": "stat",
+      "relative_to": "n29_stat_4",
+      "equals": 0,
+      "stat": 4
+    },
+    {
+      "action": "teleport",
+      "label": "n15 leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "n15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "n15 leaves Warsong Gulch",
+      "actor": "n15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n15 output ratio is 1 after leaving",
+      "actor": "n15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, n15 Lichfrost 501970 effect 0 is the own-level 154-158",
+      "actor": "n15",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 154,
+      "max": 158
+    },
+    {
+      "action": "teleport",
+      "label": "n15z leaves Warsong Gulch by teleport, as combat blocks the leave packet",
+      "actor": "n15z",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "n15z leaves Warsong Gulch",
+      "actor": "n15z",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n15z output ratio is 1 after leaving",
+      "actor": "n15z",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, n15z Lichfrost 501970 effect 0 is the own-level 67-72",
+      "actor": "n15z",
+      "metric": "spell_effect_value",
+      "spell": 501970,
+      "effect": 0,
+      "min": 67,
+      "max": 72
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 Frost resist chance on the golem is at most 5 percent",
+      "actor": "n15",
+      "metric": "spell_resist_chance",
+      "school": 4,
+      "target": "golem",
+      "max": 5
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n15 critical chance on the golem is at most 10 percent",
+      "actor": "n15",
+      "metric": "spell_taken_crit_chance",
+      "spell": 501970,
+      "target": "golem",
+      "max": 10
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (1)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (2)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (3)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (4)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (5)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (6)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (7)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (8)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (9)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "n15",
+      "power": 0,
+      "value": 278
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "n15",
+      "spell": 501970
+    },
+    {
+      "action": "cast",
+      "label": "Outside the battleground n15 casts Lichfrost 501970 at the golem (10)",
+      "actor": "n15",
+      "spell": 501970,
+      "target": "golem",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "All ten n15 casts of 501970 landed on the golem, critical or not",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "spell": 501970,
+      "target": "golem",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "save_as": "n15_golem_hits",
+      "spell": 501970,
+      "target": "golem",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "At least one non-critical unresisted n15 Lichfrost hit landed on the golem",
+      "actor": "n15",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "spell": 501970,
+      "target": "golem",
+      "critical": false,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground each non-critical n15 Lichfrost hit on the golem averages the own-level 154-158",
+      "actor": "n15",
+      "metric": "spell_damage_total",
+      "ratio_to": "n15_golem_hits",
+      "min": 154,
+      "max": 158,
+      "spell": 501970,
+      "target": "golem",
+      "critical": false,
+      "resisted": false
+    }
+  ]
+}
