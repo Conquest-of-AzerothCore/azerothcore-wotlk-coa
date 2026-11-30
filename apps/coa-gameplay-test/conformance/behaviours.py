@@ -7128,10 +7128,37 @@ class ChargeRechargeSpec:
     target: str = CASTER
     tolerance: float = DEFAULT_CHARGE_RECHARGE_TOLERANCE
     dummy_distance: float | None = None
+    setup_casts: tuple[int, ...] = ()
+    cancel_auras: tuple[int, ...] = ()
 
 
 def charge_recharge_label(spec: ChargeRechargeSpec, moment: str) -> str:
     return f'{spec.spell} spell_charges {moment}'
+
+
+def charge_recharge_setup_steps(records: Records, spec: ChargeRechargeSpec) -> tuple[list[dict], list[str]]:
+    steps, labels = [], []
+    for spell in spec.setup_casts:
+        setup_facts = facts_of(records, spell)
+        label = f'{spec.spell} charge_recharge setup {spell} aura'
+        labels.append(label)
+        steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell}] if spell != spec.spell else []
+        steps += ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spell}]
+                  + cast_gate_power_step(setup_facts) + required_aura_steps(setup_facts)
+                  + [{'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': CASTER},
+                     {'action': 'wait', 'label': f'{spell} setup cast', 'ms': setup_facts.cast_time_ms + GCD_WAIT_MS},
+                     measurement(label, CASTER, 'aura', spell=spell)])
+    return steps, labels
+
+
+def charge_recharge_cancel_steps(spec: ChargeRechargeSpec, moment: str) -> tuple[list[dict], list[str]]:
+    steps, labels = [], []
+    for aura in spec.cancel_auras:
+        label = f'{spec.spell} charge_recharge cancel {aura} {moment}'
+        labels.append(label)
+        steps += [{'action': 'cancel_aura', 'actor': CASTER, 'spell': aura},
+                  measurement(label, CASTER, 'aura', spell=aura)]
+    return steps, labels
 
 
 def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tuple[dict, list[Expectation]]:
@@ -7149,10 +7176,19 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
     if returns and placement > RELOCATE_STEP_LIMIT_YD:
         raise ValueError(f'{spec.spell} charge_recharge returns the caster {placement:g} yd after each charge, more '
                          f'than the {RELOCATE_STEP_LIMIT_YD:g} yd a relocate step moves')
+    for field, spells in (('setup_casts', spec.setup_casts), ('cancel_auras', spec.cancel_auras)):
+        if any(type(spell) is not int or spell < 1 for spell in spells) or len(set(spells)) != len(spells):
+            raise ValueError(f'{spec.spell} charge_recharge {field} {list(spells)!r} are distinct spell ids')
+    setup_steps, setup_labels = charge_recharge_setup_steps(records, spec)
+    cancel_labels: list[str] = []
 
-    def attempt_steps(first: bool = False) -> list[dict]:
+    def attempt_steps(first: bool = False, moment: str = '') -> list[dict]:
         steps = [{'action': 'relocate', 'actor': CASTER, 'dx': CHARGE_OFFSET_YD}] \
             if spec.target == ALLY and closes_distance(facts) else []
+        if not first:
+            cancels, labels = charge_recharge_cancel_steps(spec, moment)
+            steps += cancels
+            cancel_labels.extend(labels)
         if returns and not first:
             steps.append({'action': 'relocate', 'actor': CASTER, 'dx': -placement})
         if facts.mana_cost > 0 and not facts.mana_cost_percentage and not facts.mana_cost_per_level:
@@ -7185,11 +7221,12 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell}]
     if spec.target == ALLY:
         steps.append({'action': 'group', 'actor': CASTER, 'target': ALLY})
+    steps += setup_steps
     steps.append(measurement(initial_label, CASTER, 'spell_charges', spell=spec.spell))
     for index, label in enumerate(attempt_labels):
-        steps += attempt_steps(index == 0)
+        steps += attempt_steps(index == 0, f'before_attempt_{index + 1}')
         steps.append(measurement(label, CASTER, 'spell_charges', spell=spec.spell))
-    steps += attempt_steps()
+    steps += attempt_steps(moment='before_overcast')
     steps.append(measurement(overcast_label, CASTER, 'spell_charges', spell=spec.spell))
     steps.append(measurement(cast_failure_label, CASTER, 'cast_failure', spell=spec.spell))
     steps.append({'action': 'wait', 'label': 'up to the recharge window', 'ms': early_wait_ms})
@@ -7216,6 +7253,12 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
         if returns:
             scenario['contract'] += (f' {spec.spell} closes the distance, so the caster steps {placement:g} yd back '
                                      f'from the dummy before every cast after the first.')
+    if spec.setup_casts:
+        scenario['contract'] += (f' Before the first charge, {list(spec.setup_casts)} are cast for real on the caster '
+                                 f'and their auras read on it; an absent aura makes the verdict unmeasured.')
+    if spec.cancel_auras:
+        scenario['contract'] += (f' Before every cast after the first, the caster cancels {list(spec.cancel_auras)} '
+                                 f'and reads them gone; an aura still present makes the verdict unmeasured.')
     if waited_ms(scenario['steps']) >= RUN_DEFAULT_TIMEOUT_MS:
         timed(scenario, waited_ms(scenario['steps']))
 
@@ -7225,6 +7268,10 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
              'before_recharge_label': before_recharge_label, 'after_recharge_label': after_recharge_label,
              'max_charges': spec.max_charges, 'recharge_ms': spec.recharge_ms, 'tolerance': spec.tolerance,
              'quote': entry.quote}
+    if setup_labels:
+        model['setup_aura_labels'] = setup_labels
+    if cancel_labels:
+        model['cancel_aura_labels'] = cancel_labels
     expectation = Expectation(label, BEHAVIOUR_CHARGE_RECHARGE, spec.spell, spec.spell, None,
                               f'{spec.max_charges} charges, {spec.recharge_ms} ms recharge',
                               prose_rule(entry.quote, spec.spell), model)
@@ -7235,7 +7282,8 @@ def charge_recharge_spec(entry: dict) -> ChargeRechargeSpec:
     return ChargeRechargeSpec(entry['spell'], entry['name'], entry['quote'], entry['max_charges'],
                               entry['recharge_ms'], entry.get('target', CASTER),
                               entry.get('tolerance', DEFAULT_CHARGE_RECHARGE_TOLERANCE),
-                              None if entry.get('dummy_distance') is None else float(entry['dummy_distance']))
+                              None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
+                              tuple(entry.get('setup_casts', ())), tuple(entry.get('cancel_auras', ())))
 
 
 HIT_RATIO_TRIALS = 60

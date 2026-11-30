@@ -716,6 +716,18 @@ the caster steps `dummy_distance` yd back along -x before every cast after the f
 the dummy (inside a minimum range) casts from the placement again; a return farther than one relocate step (20 yd)
 is refused. Witch Hunter: Hunt 802006 (5-30 yd charge, 15 yd).
 
+Two opt-in fields (ADR 1399, provisional) prepare the caster. `setup_casts` (distinct spell ids) casts each spell for
+real on the caster after `spell` is learned and before the `initial` read (learned unless it is `spell`, cooldown
+reset, power set, its `CasterAuraSpell` set, then a wait of its cast time plus the global cooldown) and reads its aura
+on the caster (`<spell> charge_recharge setup <setup> aura`); an absent aura makes the verdict `unmeasured`. It is for
+a charged spell usable only in a state a cast grants: Haunt 573425 (`SPELL_ATTR0_ONLY_STEALTHED`, `Stances` forms 28
+and 30) after a real Underwalk 800797 (aura 36 form 30 and aura 16 stealth; `weapon_set` "Soul", as Underwalk's
+`EquippedItemSubClassMask` 41105 holds daggers). `cancel_auras` (distinct spell ids) cancels each aura on the caster
+(`cancel_aura`, the client's own cancel) before every cast after the first, the over-cast attempt included, and reads
+it gone (`<spell> charge_recharge cancel <aura> before_attempt_<n>|before_overcast`); an aura still present makes the
+verdict `unmeasured`. It is for a charged spell whose own aura refuses its next cast: Ghostly Weapon 803997
+(`ExcludeCasterAuraSpell` 803997). Absent, both leave the scenario, model and judge unchanged.
+
 ### Cast-gate scenarios (`behaviour_cast_gate`, `kind: "cast_gate"`)
 
 Some tooltips state a castability condition on the *target*'s own health, rather than a magnitude or a count:

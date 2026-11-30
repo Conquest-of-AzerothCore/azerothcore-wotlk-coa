@@ -11477,6 +11477,107 @@ class ThreatSlopeSetupCastTests(unittest.TestCase):
             behaviour_scenario(load_class_file(30), dominion_threat_entry(setup_casts=['807735']))
 
 
+HAUNT = 573425
+UNDERWALK = 800797
+GHOSTLY_WEAPON = 803997
+
+
+def haunt_charge_entry(**changes) -> dict:
+    return {'spell': HAUNT, 'name': 'Haunt (3 charges, 30 sec recharge)', 'kind': 'charge_recharge',
+            'quote': '3 Charges, 30 sec recharge', 'max_charges': 3, 'recharge_ms': 30000, 'target': 'caster',
+            'weapon_set': 'Soul', 'setup_casts': [UNDERWALK], **changes}
+
+
+def ghostly_weapon_charge_entry(**changes) -> dict:
+    return {'spell': GHOSTLY_WEAPON, 'name': 'Ghostly Weapon (2 charges, 40 sec recharge)', 'kind': 'charge_recharge',
+            'quote': '2 Charges, 40 sec recharge', 'max_charges': 2, 'recharge_ms': 40000, 'target': 'caster',
+            'cancel_auras': [GHOSTLY_WEAPON], **changes}
+
+
+def reaper_charge_scenario(entry: dict) -> tuple[dict, Expectation]:
+    scenario, [expectation] = behaviour_scenario(for_entry(load_class_file(30), entry['spell'],
+                                                           entry.get('weapon_set')), entry)
+    return scenario, expectation
+
+
+def charge_values(model: dict, attempts: list[float]) -> dict:
+    return {model['initial_label']: float(model['max_charges']),
+            **dict(zip(model['attempt_labels'], attempts)), model['overcast_label']: 0.0,
+            model['cast_failure_label']: 24.0, model['before_recharge_label']: 0.0,
+            model['after_recharge_label']: 1.0}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class ChargeRechargeSetupAndCancelTests(unittest.TestCase):
+    def test_the_stealth_is_cast_on_the_caster_and_read_before_the_first_charge(self):
+        scenario, expectation = reaper_charge_scenario(haunt_charge_entry())
+        steps = run.validate(scenario)['steps']
+        stealth = cast_indices(steps, UNDERWALK)
+        self.assertEqual(len(stealth), 1)
+        self.assertEqual(steps[stealth[0]]['target'], CASTER)
+        self.assertEqual(sum(step['action'] == 'learn' and step['spell'] == UNDERWALK for step in steps), 1)
+        [label] = expectation.model['setup_aura_labels']
+        read = next(index for index, step in enumerate(steps) if step.get('label') == label)
+        self.assertEqual((steps[read]['metric'], steps[read]['spell']), ('aura', UNDERWALK))
+        initial = next(index for index, step in enumerate(steps)
+                       if step.get('label') == expectation.model['initial_label'])
+        self.assertLess(stealth[0], read)
+        self.assertLess(read, initial)
+        self.assertLess(initial, cast_indices(steps, HAUNT)[0])
+        self.assertEqual(len(cast_indices(steps, HAUNT)), 4)
+        self.assertIn(f'[{UNDERWALK}] are cast for real on the caster', scenario['contract'])
+
+    def test_an_absent_stealth_voids_the_verdict_and_a_present_one_keeps_the_judge(self):
+        _, expectation = reaper_charge_scenario(haunt_charge_entry())
+        model = expectation.model
+        [label] = model['setup_aura_labels']
+        judge = lambda aura, attempts: judge_behaviour(base_verdict(expectation), FakeRun(
+            {label: aura, **charge_values(model, attempts)}), expectation).status
+        self.assertEqual(judge(1.0, [2.0, 1.0, 0.0]), 'ok')
+        self.assertEqual(judge(1.0, [3.0, 3.0, 3.0]), 'alert')
+        self.assertEqual(judge(0.0, [3.0, 3.0, 3.0]), 'unmeasured')
+
+    def test_the_weapon_aura_is_cancelled_and_read_gone_before_every_cast_after_the_first(self):
+        scenario, expectation = reaper_charge_scenario(ghostly_weapon_charge_entry())
+        steps = run.validate(scenario)['steps']
+        casts = cast_indices(steps, GHOSTLY_WEAPON)
+        cancels = [index for index, step in enumerate(steps)
+                   if step['action'] == 'cancel_aura' and step['spell'] == GHOSTLY_WEAPON]
+        self.assertEqual(len(casts), 3)
+        self.assertEqual(len(cancels), 2)
+        self.assertLess(casts[0], cancels[0])
+        self.assertLess(cancels[0], casts[1])
+        self.assertLess(casts[1], cancels[1])
+        self.assertLess(cancels[1], casts[2])
+        labels = expectation.model['cancel_aura_labels']
+        self.assertEqual(labels, [f'{GHOSTLY_WEAPON} charge_recharge cancel {GHOSTLY_WEAPON} before_attempt_2',
+                                  f'{GHOSTLY_WEAPON} charge_recharge cancel {GHOSTLY_WEAPON} before_overcast'])
+        reads = [index for index, step in enumerate(steps) if step.get('label') in labels]
+        self.assertEqual([index - 1 for index in reads], cancels)
+        self.assertIn(f'cancels [{GHOSTLY_WEAPON}] and reads them gone', scenario['contract'])
+
+    def test_an_aura_left_after_its_cancel_voids_the_verdict(self):
+        _, expectation = reaper_charge_scenario(ghostly_weapon_charge_entry())
+        model = expectation.model
+        judge = lambda left: judge_behaviour(base_verdict(expectation), FakeRun(
+            {**{label: left for label in model['cancel_aura_labels']},
+             **charge_values(model, [1.0, 0.0])}), expectation).status
+        self.assertEqual(judge(0.0), 'ok')
+        self.assertEqual(judge(1.0), 'unmeasured')
+
+    def test_without_the_fields_the_scenario_and_model_are_unchanged(self):
+        plain, expectation = reaper_charge_scenario(ghostly_weapon_charge_entry(cancel_auras=[]))
+        self.assertNotIn('cancel_aura_labels', expectation.model)
+        self.assertNotIn('setup_aura_labels', expectation.model)
+        self.assertFalse([step for step in plain['steps'] if step['action'] == 'cancel_aura'])
+        self.assertNotIn('cancels', plain['contract'])
+        self.assertNotIn('cast for real', plain['contract'])
+        for change in ({'cancel_auras': ['803997']}, {'cancel_auras': [GHOSTLY_WEAPON, GHOSTLY_WEAPON]},
+                       {'setup_casts': [0]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                reaper_charge_scenario(ghostly_weapon_charge_entry(**change))
+
+
 def r3b_entry(spell: int, kind: str, suffix: str = '') -> dict:
     return r1a_entry(spell, kind, suffix)
 
