@@ -3,7 +3,7 @@
 -- health that a stun breaks, and Enrage at a quarter. He has no stun immunity.
 -- Ink Cloud is the realm's own copy of Ink Spray (355807): a 4 s cast that lowers the target's hit chance by 50% for
 -- 8 s at up to 30 yd, which kicks interrupt (PreventionType 1, InterruptFlags 15). A stun breaks the cast, and the
--- script stops it when a knockback lands him. Chronicler Harvey (500325) casts the same spell.
+-- script stops it when a knockback lands him.
 DELETE FROM `spell_dbc` WHERE `ID` = 355807;
 INSERT INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attributes`, `AttributesEx`, `AttributesEx2`, `AttributesEx3`,
     `AttributesEx4`, `AttributesEx5`, `AttributesEx6`, `AttributesEx7`, `ShapeshiftMask`, `unk_320_2`,

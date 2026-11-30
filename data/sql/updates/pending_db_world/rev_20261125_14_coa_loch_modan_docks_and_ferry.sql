@@ -1,6 +1,6 @@
 -- Loch Modan docks and the Thelsamar Ferry: ferrymen, two rowboat ferries (vehicle 548), the fishing quay,
 -- Boatripper, Old Scuttles and quests 18174/18175. Needs npc_coa_thelsamar_ferry, spell_coa_ride_ferry and
--- spell_coa_leave_ferry (AscensionThelsamarFerry.cpp). Sources and grades: plan folder NOTES.md.
+-- spell_coa_leave_ferry (AscensionCaravanCarts.cpp). Sources and grades: plan folder NOTES.md.
 INSERT INTO `creature_template` (`entry`, `difficulty_entry_1`, `difficulty_entry_2`, `difficulty_entry_3`, `KillCredit1`, `KillCredit2`, `name`, `subname`, `IconName`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`, `speed_walk`, `speed_run`, `speed_swim`, `speed_flight`, `detection_range`, `rank`, `dmgschool`, `DamageModifier`, `BaseAttackTime`, `RangeAttackTime`, `BaseVariance`, `RangeVariance`, `unit_class`, `unit_flags`, `unit_flags2`, `dynamicflags`, `family`, `type`, `type_flags`, `lootid`, `pickpocketloot`, `skinloot`, `PetSpellDataId`, `VehicleId`, `mingold`, `maxgold`, `AIName`, `MovementType`, `HoverHeight`, `HealthModifier`, `ManaModifier`, `ArmorModifier`, `ExperienceModifier`, `RacialLeader`, `movementId`, `RegenHealth`, `CreatureImmunitiesId`, `flags_extra`, `ScriptName`, `VerifiedBuild`)
 VALUES
 (255397, 0, 0, 0, 0, 0, 'Thelsamar Ferry', NULL, NULL, 0, 1, 1, 0, 35, 0, 1.0, 1.14286, 1.0, 1.0, 20.0, 0, 0, 1.0, 2000, 2000, 1.0, 1.0, 1, 768, 2048, 0, 0, 10, 1048576, 0, 0, 0, 0, 548, 0, 0, '', 0, 1.0, 1.0, 1.0, 1.0, 1.0, 0, 999, 1, 0, 0, 'npc_coa_thelsamar_ferry', 0),
