@@ -15,7 +15,7 @@ removes it, and removes `clear_auras` before every strike (precondition fixtures
   at most `residual` / 6 per run: the smallest trials per part whose exact binomial false-fail through the judge
   (every resisted count the judge does not pass) meets it, stated per arm in the contract. Labels `<suffix>`
   (control and treatment) and `<suffix>_low_health` (control and low health).
-- `mode: "added"` (ADR 1374, provisional): a resist chance the engine adds to the same roll as the stock miss
+- `mode: "added"` (ADR 1382, provisional): a resist chance the engine adds to the same roll as the stock miss
   (`SPELL_AURA_MOD_MECHANIC_RESISTANCE`, `Unit::MagicSpellHitResult`: `tmp += GetMechanicResistChance * 100`).
   `added_chance_pct` a is required, `low_health_pct` refused. Control trials, then a real learn of `spell`, then
   treatment trials. Expected shares: p and p + a. Both arms pooled and sized as in the rate mode (the residual split

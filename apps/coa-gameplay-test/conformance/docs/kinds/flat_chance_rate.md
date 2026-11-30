@@ -21,7 +21,7 @@ cycles, then `wait_ms`), `start` and `end` (the reads of one cycle, for a counte
 
 Reads: `trial` is `spell_damage_count` (with `periodic` and `target`), `spell_heal_count` (with `target`),
 `spell_cast_count`, `owned_creature_spell_cast_count` (with `entry`), or a creature's melee count read by `entry`
-alone, no `spell` (ADR 1372): `pet_melee_hits` (its landed swings: crits, glancing and plain hits) or
+alone, no `spell` (ADR 1380): `pet_melee_hits` (its landed swings: crits, glancing and plain hits) or
 `pet_melee_swings` (every swing), both recorded from the attacker state updates the caster sees
 (`CoAGameplayTest.cpp` `meleeOutcomesByAttacker`), for a chance per hit of a summoned creature (Pecking 570737,
 War Falcon 50393); `event` is `spell_cast_count`,
@@ -42,7 +42,7 @@ chosen haste (a ranged haste aura's percent, for a stated Auto Shot period). `at
 (`{"hand": 0..2, "expected_ms": n, "tolerance_ms": n}`) reads the caster's `attack_time_ms` of that hand on every
 stream at the end of the treatment arm; a part whose read is missing or off the stated period by more than the
 tolerance makes the verdict `unmeasured` (the fixture is not the stated arm), and a held period is named in the
-explanation (ADR 1365, provisional).
+explanation (ADR 1373, provisional).
 
 The judge pools the parts: a Wilson interval below 10 parts, the between-part t interval from 10 parts, inside the
 G-19 band of the chance (`compare.banded_rate`). Sizing is the flip-proof rule of `stack_chance_rate` (mentor M-14):
@@ -50,7 +50,7 @@ G-19 band of the chance (`compare.banded_rate`). Sizing is the flip-proof rule o
 refuses fewer measured trials. The verdict states the fixtures. Its evidence metric is `flat_chance_rate`, an event
 count.
 
-`out_of_combat_control: true` (ADR 1371) turns the control into a combat contrast, for a chance the tooltip limits
+`out_of_combat_control: true` (ADR 1379) turns the control into a combat contrast, for a chance the tooltip limits
 to combat ("only ... while in combat"): `talents` are learned before the control arm instead of between the arms,
 and every control trigger cast is preceded by a player `.combatstop` (`Player::CombatStop` and
 `RemoveMeFromThreatLists`; every caster gets `security` 2, as the scenarios that use the command do) and an assert

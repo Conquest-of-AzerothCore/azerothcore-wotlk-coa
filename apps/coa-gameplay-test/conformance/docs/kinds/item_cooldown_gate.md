@@ -14,7 +14,7 @@ An `item_cooldown_gate` entry's `label_suffix` (ADR 0534) keeps several entries 
 and `shared_item` is refused right after the combat end, still refused just before the cooldown from the combat end
 and accepted just after it.
 
-`user: "caster"` with `talent` and `base_cooldown_ms` (ADR 1375, provisional) gates an item cooldown a talent of the
+`user: "caster"` with `talent` and `base_cooldown_ms` (ADR 1383, provisional) gates an item cooldown a talent of the
 caster shortens ("Reduces the cooldown of Bushcraft Glider by 30 sec."): the caster holds the item (no ally, no
 group) and uses it through the real item-use handler. Control, before `talent` is learned: accepted, then refused
 `cooldown_ms + margin_ms` after the first use (the base cooldown still runs). `base_cooldown_ms + margin_ms` after the

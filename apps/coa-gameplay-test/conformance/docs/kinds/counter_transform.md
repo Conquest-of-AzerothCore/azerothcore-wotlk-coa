@@ -1,4 +1,4 @@
-# Counter transform (`behaviour_metric_delta`, `kind: "counter_transform"`, ADR 1349, provisional)
+# Counter transform (`behaviour_metric_delta`, `kind: "counter_transform"`, ADR 1357, provisional)
 
 "Every Nth X transforms into Y" and "Every Nth critical strike with X transforms your next Z into Y" claims: a talent
 counts casts or critical strikes and then replaces a spell on the action bar. The count N is read from the quote's one
@@ -19,7 +19,7 @@ by one per cast is unmeasured. A counted or replacement spell whose DBC row has 
 from a `set_aura` step before each of its casts (Skullpiercer 802036 needs Advantage 804329), and the contract names
 it as a precondition fixture, not a subject of any check (G-21 point 6). A `counted_spell` whose DBC row has a
 health `TargetAuraState` (Assault 803108: below 20%) brings the dummy to the fixture health (15%) once, before the
-first counted cast, and the contract names it as a precondition (ADR 1355). `dummy_distance` places the dummy (default
+first counted cast, and the contract names it as a precondition (ADR 1363). `dummy_distance` places the dummy (default
 3 yd).
 
 Any other reading alerts. The evidence metric is `counter_transform_casts` (`METRIC_EVIDENCE` event).

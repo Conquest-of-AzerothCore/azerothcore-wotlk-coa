@@ -281,7 +281,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "tool16/prove-03",
     "claim_index": 17,
-    "note": "item_cooldown_gate caster talent route (ADR 1375) ok/ok: control 0/1 then 67/1, with 301365 0/2, 67/2, 0/3 (entry flow/tool16/entries-to-the-skies.json)."
+    "note": "item_cooldown_gate caster talent route (ADR 1383) ok/ok: control 0/1 then 67/1, with 301365 0/2, 67/2, 0/3 (entry flow/tool16/entries-to-the-skies.json)."
   },
   {
     "spell": 500071,
@@ -337,7 +337,7 @@
     "dropped_labels": [
       "575836 effect_value e0 #0"
     ],
-    "note": "Applied tick damage of 575836 on the dummy 15 yd away, one Advantage stack (3 ticks), prove-01 counted pair ok/ok (verify runs in prove-01/run1 and run2, build bd589ce4f7, exit 0, no flip): tick_amount_reference_rap 477 = 3 x 159 at the reference ranged attack power 240 (expected 470.4 = 3 x (136 + 0.25 x 240) x 0.8, band 461-479.8); tick_amount_high_rap 12477 = 3 x 4159 at 240 + 20000 (expected 12470.4 = 3 x (136 + 0.25 x 20240) x 0.8, band 12221-12719.8); tick_count 3. Slope (12477 - 477) / (3 x 20000) = 0.2 = 0.25 x 0.8 per ranged attack power per tick; base 159 - 0.2 x 240 = 111 = 139 x 0.8 (136 + 3 per level, owner Q-r1-2 open: both readings sit inside the 2% band under every Q-r1-2 answer). aura_amount e0 #0 tolerated in two value runs (fix/n416/value-21, ADR 1380 fold). Provisional count, count of record from the class-end full pair."
+    "note": "Applied tick damage of 575836 on the dummy 15 yd away, one Advantage stack (3 ticks), prove-01 counted pair ok/ok (verify runs in prove-01/run1 and run2, build bd589ce4f7, exit 0, no flip): tick_amount_reference_rap 477 = 3 x 159 at the reference ranged attack power 240 (expected 470.4 = 3 x (136 + 0.25 x 240) x 0.8, band 461-479.8); tick_amount_high_rap 12477 = 3 x 4159 at 240 + 20000 (expected 12470.4 = 3 x (136 + 0.25 x 20240) x 0.8, band 12221-12719.8); tick_count 3. Slope (12477 - 477) / (3 x 20000) = 0.2 = 0.25 x 0.8 per ranged attack power per tick; base 159 - 0.2 x 240 = 111 = 139 x 0.8 (136 + 3 per level, owner Q-r1-2 open: both readings sit inside the 2% band under every Q-r1-2 answer). aura_amount e0 #0 tolerated in two value runs (fix/n416/value-21, ADR 1388 fold). Provisional count, count of record from the class-end full pair."
   },
   {
     "spell": 575836,
@@ -509,7 +509,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "reason": "Throatpunch 2.0 s lockout end judged by the act-anchored arm at 10% (ten_percent_shift): 5% cannot bracket a 2000 ms end after the anchor error. Ruling D-200 (10% retry only where 5% cannot bracket, stated in the verdict), mentor M-r21; ADR 1368. 2 runs ok. Dropped data labels 500617 aura_duration_ms #0: linked to the behaviour expiry label measuring the same stated duration (mentor M-r23-1 link).",
+    "reason": "Throatpunch 2.0 s lockout end judged by the act-anchored arm at 10% (ten_percent_shift): 5% cannot bracket a 2000 ms end after the anchor error. Ruling D-200 (10% retry only where 5% cannot bracket, stated in the verdict), mentor M-r21; ADR 1376. 2 runs ok. Dropped data labels 500617 aura_duration_ms #0: linked to the behaviour expiry label measuring the same stated duration (mentor M-r23-1 link).",
     "source_prove": "e34/prove-03",
     "dropped_labels": [
       "500617 aura_duration_ms #0"
@@ -753,7 +753,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-01",
     "claim_index": 51,
-    "note": "Read as 'the cast keeps stealth' (cast_state kept, ADR 1345; Adrenaline Rush carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED). The mentor rules on the reading."
+    "note": "Read as 'the cast keeps stealth' (cast_state kept, ADR 1353; Adrenaline Rush carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED). The mentor rules on the reading."
   },
   {
     "spell": 520581,
@@ -880,7 +880,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "owner12/prove-01",
     "claim_index": 60,
-    "note": "Freedom frees up to 10, the caster counted (owner N in all, Q-ext2-2 / ADR 0294). With aura_ascension_ranger_freedom_recipients bound to 520628 (rev_20261128_02, Ranger ADR 0031) the area aura keeps the caster and its 9 nearest grouped units: freedom_cap reads 10 holders of 12 candidates and the control freedom_all 6 of 6, in both runs. Regression ranger-freedom-ten-nearest-recipients: allies at 1-9 yd hold it, 10 and 11 yd do not, at 0.5 s and 3 s, twice; control 6 of 6. Before the fix (tool15 prove-01) 12 of 12 in both runs. 520628 effect_value #0 is value-linked to freedom_cap and freedom_all (mentor decision M-r39, ADR 1382 shape). Owner card Q-rg-22 (cap against live) is non-blocking: an answer for no cap reopens the row."
+    "note": "Freedom frees up to 10, the caster counted (owner N in all, Q-ext2-2 / ADR 0294). With aura_ascension_ranger_freedom_recipients bound to 520628 (rev_20261128_02, Ranger ADR 0031) the area aura keeps the caster and its 9 nearest grouped units: freedom_cap reads 10 holders of 12 candidates and the control freedom_all 6 of 6, in both runs. Regression ranger-freedom-ten-nearest-recipients: allies at 1-9 yd hold it, 10 and 11 yd do not, at 0.5 s and 3 s, twice; control 6 of 6. Before the fix (tool15 prove-01) 12 of 12 in both runs. 520628 effect_value #0 is value-linked to freedom_cap and freedom_all (mentor decision M-r39, ADR 1390 shape). Owner card Q-rg-22 (cap against live) is non-blocking: an answer for no cap reopens the row."
   },
   {
     "spell": 520628,
@@ -941,7 +941,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-01",
     "claim_index": 64,
-    "note": "Read as 'the cast keeps stealth' (cast_state kept, ADR 1345; Guise carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED). The mentor rules on the reading."
+    "note": "Read as 'the cast keeps stealth' (cast_state kept, ADR 1353; Guise carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED). The mentor rules on the reading."
   },
   {
     "spell": 520783,
@@ -969,7 +969,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "tool16/prove-02",
     "claim_index": 66,
-    "note": "internal_cooldown_gate kill route (ADR 1373) ok/ok: gate in (3862, 4074] ms both runs, band [3800, 4200] (entry flow/tool16/entries-falcon-diving-gate.json)."
+    "note": "internal_cooldown_gate kill route (ADR 1381) ok/ok: gate in (3862, 4074] ms both runs, band [3800, 4200] (entry flow/tool16/entries-falcon-diving-gate.json)."
   },
   {
     "spell": 520804,
@@ -1327,7 +1327,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "tool16/prove-06",
     "claim_index": 90,
-    "note": "bounce_amounts modifier damage_multiplier (ADR 1377) ok/ok: treatment ratios 1.266/1.5873 and 1.2472/1.5595 vs 1.25/1.5625, control about 1.0 (entry flow/tool16/entries-hunting-precision.json)."
+    "note": "bounce_amounts modifier damage_multiplier (ADR 1385) ok/ok: treatment ratios 1.266/1.5873 and 1.2472/1.5595 vs 1.25/1.5625, control about 1.0 (entry flow/tool16/entries-hunting-precision.json)."
   },
   {
     "spell": 524870,
@@ -1487,7 +1487,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "tool19/prove-02",
     "claim_index": 100,
-    "note": "stack_per_hit ok/ok (the caster's mark on the dummy 1 after Outmaneuver, 2 after one landed Wild Strike), stack_per_hit_three ok/ok (3 after two, 4 after three; Polearm set, one hit per Wild Strike), stack_cap ok/ok (19-stack fixture after the cast, ADR 1383 commit 14805c9403, then Daggers Wild Strikes: 20 before and 20 after, after_setup_stacks 20 in both phases). max_stacks 557325 #1 ok in c0b (entry flow/tool19/entries-outmaneuver-100.json).",
+    "note": "stack_per_hit ok/ok (the caster's mark on the dummy 1 after Outmaneuver, 2 after one landed Wild Strike), stack_per_hit_three ok/ok (3 after two, 4 after three; Polearm set, one hit per Wild Strike), stack_cap ok/ok (19-stack fixture after the cast, ADR 1391 commit 14805c9403, then Daggers Wild Strikes: 20 before and 20 after, after_setup_stacks 20 in both phases). max_stacks 557325 #1 ok in c0b (entry flow/tool19/entries-outmaneuver-100.json).",
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261129_04_ranger_client_texts.sql",
@@ -2050,7 +2050,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-01",
     "claim_index": 135,
-    "note": "Read as 'the cast keeps Elude' (cast_state kept, ADR 1345; Falcon Scout carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED). The mentor rules on the reading."
+    "note": "Read as 'the cast keeps Elude' (cast_state kept, ADR 1353; Falcon Scout carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED). The mentor rules on the reading."
   },
   {
     "spell": 562301,
@@ -3007,7 +3007,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "tool16/prove-04",
     "claim_index": 201,
-    "note": "debuff_resist_rate added mode (ADR 1374) ok/ok: Grasping Void 993738, control 0.0418/0.0352 vs 0.0399, treatment 0.2903/0.2916 vs 0.2899 (entry flow/tool16/entries-dirty-fighter-root.json)."
+    "note": "debuff_resist_rate added mode (ADR 1382) ok/ok: Grasping Void 993738, control 0.0418/0.0352 vs 0.0399, treatment 0.2903/0.2916 vs 0.2899 (entry flow/tool16/entries-dirty-fighter-root.json)."
   },
   {
     "spell": 705047,
@@ -3776,7 +3776,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "tool17/prove-06",
     "claim_index": 253,
-    "note": "after_trigger_casts relocate_dx and set_power in both phases, void_on_cast_failure except 560962/27 (ADR 1379), Polearm set: one front forced-crit Wild Strike leaves 704545 on the caster (one_attack_left 1), two remove it about 3.7 s after the grant, inside its 5000 ms (two_attacks_spent 0); control without the talent 0; two_attacks reads 2 charges after the grant (entries flow/tool17/entries-highwayman-two-attacks.json). With the Daggers set one Wild Strike spends both charges: it also strikes with the off-hand (560962), tool17 prove-03."
+    "note": "after_trigger_casts relocate_dx and set_power in both phases, void_on_cast_failure except 560962/27 (ADR 1387), Polearm set: one front forced-crit Wild Strike leaves 704545 on the caster (one_attack_left 1), two remove it about 3.7 s after the grant, inside its 5000 ms (two_attacks_spent 0); control without the talent 0; two_attacks reads 2 charges after the grant (entries flow/tool17/entries-highwayman-two-attacks.json). With the Daggers set one Wild Strike spends both charges: it also strikes with the off-hand (560962), tool17 prove-03."
   },
   {
     "spell": 707848,
@@ -3949,7 +3949,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "fix/n262/prove-01",
     "claim_index": 264,
-    "note": "spread_cap ok/ok (area1-5 at 6.0-8.0 yd 0->1, area6 at 9.0 yd and area7 at 14 yd 0->0) and spread_radius ok/ok, now with a placed dummy 11.3 yd from the primary (10% inside the 12.55 yd effective edge, 16.8 yd from the caster): copied at 9.5 yd (x2) and 11.3 yd, not at 13.5 yd (x2), both runs. effect_value #2 (unmodelled) and #5 (unreadable $560965a) close through the value links of classes/ranger.json (#5 needs ADR 1382 and its safeguard (a)-(c): the arithmetic names 560965 EffectRadiusIndex 13 = 10.0 yd, the arms bracket the edge within 10%, no group B label) at the class-end pair, where the value scenario runs with the entries.",
+    "note": "spread_cap ok/ok (area1-5 at 6.0-8.0 yd 0->1, area6 at 9.0 yd and area7 at 14 yd 0->0) and spread_radius ok/ok, now with a placed dummy 11.3 yd from the primary (10% inside the 12.55 yd effective edge, 16.8 yd from the caster): copied at 9.5 yd (x2) and 11.3 yd, not at 13.5 yd (x2), both runs. effect_value #2 (unmodelled) and #5 (unreadable $560965a) close through the value links of classes/ranger.json (#5 needs ADR 1390 and its safeguard (a)-(c): the arithmetic names 560965 EffectRadiusIndex 13 = 10.0 yd, the arms bracket the edge within 10%, no group B label) at the class-end pair, where the value scenario runs with the entries.",
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261129_04_ranger_client_texts.sql",
@@ -3974,7 +3974,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "fix/n262/prove-01",
     "claim_index": 265,
-    "note": "extend_ravage and extend_ravage_control ok/ok in both runs of the fix build (game_time_anchor, ADR 1381); effect_value 561161e0 #3 ok in c0b (2000).",
+    "note": "extend_ravage and extend_ravage_control ok/ok in both runs of the fix build (game_time_anchor, ADR 1389); effect_value 561161e0 #3 ok in c0b (2000).",
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261129_04_ranger_client_texts.sql",
@@ -5070,7 +5070,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-01",
     "claim_index": 339,
-    "note": "Re-proved after ADR 1353: the cast now carries the entry's 3 Advantage stacks."
+    "note": "Re-proved after ADR 1361: the cast now carries the entry's 3 Advantage stacks."
   },
   {
     "spell": 802039,
@@ -5438,7 +5438,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "prove-01",
     "claim_index": 366,
-    "note": "Pick pocket of Wrathscale Sorceress 17336 (Humanoid, pickpocket loot Piece of Coral 5371 at 100%) under the Elude 801345 form fixture: loot_count of item 5371 reads 0 before and 1 after one real cast, in both runs; the tool15 loot_count metric (ADR 1370)."
+    "note": "Pick pocket of Wrathscale Sorceress 17336 (Humanoid, pickpocket loot Piece of Coral 5371 at 100%) under the Elude 801345 form fixture: loot_count of item 5371 reads 0 before and 1 after one real cast, in both runs; the tool15 loot_count metric (ADR 1378)."
   },
   {
     "spell": 806924,
@@ -6076,7 +6076,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "reason": "Toxic Dart silence 2.5 s expiry pair judged at 10% shift with the anchored after wait (126/74, ADR 1367). Ruling D-200 (10% retry only where 5% cannot bracket, stated in the verdict), mentor M-r21. 2 runs ok. Dropped data labels 807330 spell_duration 807821 #2: linked to the behaviour expiry label measuring the same stated duration (mentor M-r23-1 link).",
+    "reason": "Toxic Dart silence 2.5 s expiry pair judged at 10% shift with the anchored after wait (126/74, ADR 1375). Ruling D-200 (10% retry only where 5% cannot bracket, stated in the verdict), mentor M-r21. 2 runs ok. Dropped data labels 807330 spell_duration 807821 #2: linked to the behaviour expiry label measuring the same stated duration (mentor M-r23-1 link).",
     "source_prove": "e34/prove-03",
     "dropped_labels": [
       "807330 spell_duration 807821 #2"

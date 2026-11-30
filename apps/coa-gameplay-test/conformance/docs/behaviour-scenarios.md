@@ -308,7 +308,7 @@ before the treatment phase's trigger cast and right before the after reading, an
 `expiry_wait_ms`) also before the expiry reading. Each reading's game time after the cast must lie in its window (the
 G-19 band around the stated duration or cast time, so a held / ends pair brackets the end inside the band on both sides
 in game time); a reading outside its window alerts, a missing stamp is `unmeasured`. The
-[`game_time_anchor`](metric_delta_options/game_time_anchor.md) option (ADR 1381) also stamps a setup cast and judges the
+[`game_time_anchor`](metric_delta_options/game_time_anchor.md) option (ADR 1389) also stamps a setup cast and judges the
 readings in windows from it, for an aura that setup cast applies and the trigger lengthens.
 `expected_ratio` with a `tolerance` (ADR 0380) judges the after reading over the before reading instead, with
 `before_expected` its least before reading: Pierced 570216 leaves 0.9 of the dummy's armor. `setup_target` sends the
@@ -675,11 +675,11 @@ first: nonzero is an immediate `alert` (fired again before the window closed). O
 between the last two readings: exactly `+1` is `ok`, anything else `alert`. No tolerated band — an integer event
 count at a fixed timing boundary has no near-miss.
 
-An optional `closed_gap_ms` (ADR 1373, provisional) replaces the half-cooldown first gap: the second attempt comes
+An optional `closed_gap_ms` (ADR 1381, provisional) replaces the half-cooldown first gap: the second attempt comes
 `closed_gap_ms` after the first and the third `internal_cooldown_ms - closed_gap_ms + reopen_margin_ms` after the
 second, so the two probes can sit on both edges of the G-19 band. Absent, the gaps are unchanged.
 
-`trigger_actor: "kill"` (ADR 1373, provisional) is a kill-event proc ("Killing an enemy that yields experience ...
+`trigger_actor: "kill"` (ADR 1381, provisional) is a kill-event proc ("Killing an enemy that yields experience ...
 Can only occur once every 4 sec."): no `trigger_spell`, no `target`, and `closed_gap_ms` is required. Three dummies
 (creature 36 at 3, 5 and 7 yd, `dummy`, `dummy2`, `dummy3`) stand in for the victims; each attempt is the caster's
 killing blow on the nearest living one (harness `attack_nearby` with `kill`: `Unit::DealDamage`, then `Unit::Kill`
@@ -794,7 +794,7 @@ without the allowing attribute: must be refused with `blocked_result`), reads `a
 comes first because the spell under test may remove the state it is allowed in. The three readings are judged by
 `compare.behaviour_cast_gate_verdict` (exact).
 
-`kept: true` (in place of `blocked_result`, ADR 1345) is the form for a state the caster's own casts end rather than
+`kept: true` (in place of `blocked_result`, ADR 1353) is the form for a state the caster's own casts end rather than
 refuse, such as stealth: `Spell::prepare` removes the `AURA_INTERRUPT_FLAG_CAST` auras for a spell without
 `SPELL_ATTR1_ALLOW_WHILE_STEALTHED` ("Does not break stealth"). The caster sets `state_aura` on itself, casts
 `control_spell` on itself (`<spell> cast_state control` 0, `control_state` 0: the state is gone), sets the state
@@ -818,7 +818,7 @@ readings are judged exactly (`compare.behaviour_cast_gate_verdict`). An entry's 
 SpellCastResult code other than 255 `SPELL_CAST_OK`, default 22) replaces 22 in the `blocked` reading and the contract, for a spell whose block
 reaches the caster through another check: Ranger Crippling Shot 804725 (aura 77 MECHANIC_IMMUNITY on the mount
 mechanic 21) is refused 146 SPELL_FAILED_DAMAGE_IMMUNE by `Spell::CheckCast` (Spell.cpp:6288-6294, a self-cast spell
-whose Mechanic the caster is immune to) (ADR [1360](../../../../docs/adr/1360-mount-block-stated-refusal-code.md)).
+whose Mechanic the caster is immune to) (ADR [1368](../../../../docs/adr/1368-mount-block-stated-refusal-code.md)).
 `blocked_code` is accepted as the same field (Sun Cleric Chains of Light 801524); an entry states one of the two,
 not both. `aura_spell` sets that aura on the caster in place of `spell` (Sun Cleric 806697).
 
@@ -1015,7 +1015,7 @@ Unit.cpp:7107-7121). Two percentages of opposite signs are refused when the scen
 multiplying: a crit chance of 5.25 reads 8.25 under +3%. Chilling Presence 300958: the grouped ally's melee crit
 chance gains 3 points, and the caster's Frost spell crit chance gains 3 with Electrifying Aura 560568 as well, not 6.
 An effect with `EffectRealPointsPerLevel` is read at the class file's `level`, counted from the spell's `BaseLevel`
-(`Records.levels_above_base`), and the contract names it (ADR 1344); before, the read refused it and `generate`
+(`Records.levels_above_base`), and the contract names it (ADR 1352); before, the read refused it and `generate`
 stopped. Ranger Defense of the Ancients 705094 and Blood-Cursed Armor 685028 (both 390 armor + 25 per level above 30)
 read 1140 each at level 60, so with `relation: "additive"` the combined armor is the baseline plus 1140, not 2280.
 
@@ -1086,7 +1086,7 @@ the same cast refused without the group. Judged exactly (`compare.behaviour_cast
 a cast goes through. `cost_gate_scenario` attempts `gated_spell` at the reduced level: `resource: "power"` sets the
 caster's power to the reduced cost (rounded up; regeneration is off), `resource: "cooldown"` attempts it
 `reduction` less than its cooldown plus `margin_ms` (500) after a priming cast. A cooldown gate whose `gated_spell`
-has `SPELL_ATTR0_COOLDOWN_ON_EVENT` and a self aura (ADR 1356) cancels that aura right after each priming cast, so the
+has `SPELL_ATTR0_COOLDOWN_ON_EVENT` and a self aura (ADR 1364) cancels that aura right after each priming cast, so the
 cooldown runs from there (Elude 801345). An optional `caster_health_pct`
 (ADR 1197, 1-99, with `after_casts`) sets the caster to that percent of the health fixture before every arm's after
 casts, so a heal among them is effective (a proc on an effective heal, Hope 300349). Arms, each with its own
@@ -1184,7 +1184,7 @@ dash. Reachwalker 705135 (Chaos Rush before Felhoof Charge) uses it.
 `rooted_dummy` (`true`, dummy target only) roots the dummy once before the first arm with Self Root Forever 42716
 (`set_aura` with the dummy as target and caster, as `aggro_redirect`'s `rooted`). `Spell::EffectKnockBack` skips a
 rooted target, so a gated spell that knocks the dummy back leaves it in range for the next attempt. Ranger Snapseed
-804027 (Effect[2] triggers the knockback 807167) uses it (ADR 1339).
+804027 (Effect[2] triggers the knockback 807167) uses it (ADR 1347).
 
 `forced_roll` (a talent id, ADR 0545) adds the forcing fixture of mentor ruling N-a1 to a cost gate whose opening
 needs a proc: a SPELLMOD_CHANCE_OF_SUCCESS +1000% spell modifier mutant on that talent right after the learns, so its
@@ -1261,14 +1261,14 @@ takes no casts, warmup or target health, and has no `observe_spell` (ADR 0142).
 cast: the verdict is `unmeasured`, never ok or alert, and the contract says so. Absent by default; it changes no
 step, so a run without a refusal is judged as without the option.
 
-`treatment_amounts: [[spell, effect, amount], ...]` (ADR 1364, provisional; `hit_ratio_amounts.py`) reads the caster's
+`treatment_amounts: [[spell, effect, amount], ...]` (ADR 1372, provisional; `hit_ratio_amounts.py`) reads the caster's
 `aura_amount` of each before every treatment observed cast, after the arm's casts and lead wait. Every read of every
 part must equal its amount; otherwise the verdict is `unmeasured` ("the treatment cause was absent"), never ok or alert,
 and when they hold the explanation counts the reads. It proves that the cause was present at each trial, which a
 warmup or summon shorter than the arm cannot (mentor M-r17-1). Refused with swings or a rate. Guidance 532261: one
 Dragonhawk counted, effect 0 = 1, before every treatment Quick Shot.
 
-`mean_ratio: {"of": LABEL, "arm": "control"|"treatment", "expected": ratio, "band_points"?: n}` (ADR 1366,
+`mean_ratio: {"of": LABEL, "arm": "control"|"treatment", "expected": ratio, "band_points"?: n}` (ADR 1374,
 provisional; `hit_ratio_mean_ratio.py`) adds a second expectation, `<label> mean_ratio`, that compares this entry's
 per-hit mean on one arm with the same arm of another `hit_ratio` entry of the class file (another scenario, typically
 another `weapon_set`), each pooled over its parts: the ratio of the two means against `expected`, with the hit_ratio
@@ -1376,7 +1376,7 @@ in the expiry scenario, for an aura that only a critical hit grants (ADR 0182): 
 after one forced-crit Argent Blade 807268, ending after 19500 and by 20625 ms against 20000.
 
 `dummy_entry` (a creature entry above 0, with the dummy as `target` or `cast_target`) replaces the dummy's entry 36
-in the readback and in the expiry scenario, and the contract names it (ADR 1342). Only the creature entry changes: a
+in the readback and in the expiry scenario, and the contract names it (ADR 1350). Only the creature entry changes: a
 spell whose effect needs the creature template's own state uses an entry that has it, cited in `observe_source`. A
 disarm (`MECHANIC_DISARM`) needs an armed creature: `SpellInfo::CheckTarget` refuses an unarmed one with
 `SPELL_FAILED_TARGET_NO_WEAPONS` (124), so Ranger Snatch 803115's disarm 803123 never lands on entry 36, and entry 38
@@ -1514,13 +1514,13 @@ Speed 0, `expiry.lands_within_its_cast_step`; ADR 0143). That arm has no applied
 itself (`expiry.act_anchored_arm`): the before reading `floor(shift) - 26` ms before `E`, the after reading 26 ms after
 it (`expiry.act_margins_of`), which leaves a judgeable pair down to about 2.54 s. A `school_lockout` entry may set
 `ten_percent_shift: true`: when 5% leaves no pair, the arm is retried once at the 10% shift
-(`expiry.act_anchored_arm_widening`, D-200, ADR 1368): the before reading 174 ms before a 2000 ms end and the after
+(`expiry.act_anchored_arm_widening`, D-200, ADR 1376): the before reading 174 ms before a 2000 ms end and the after
 reading 26 ms after it, and the contract says that an end 10% off fails and one 5% off is not excluded; an end that
 10% cannot bracket (1000 ms) stays `unmodelled`. Throatpunch 500617's 2000 ms lockout is read that way. Beckon
 804914's 3000 ms taunt is
 read on the dummy 2876 ms and 3026 ms after the cast. The same holds for an aura the instant cast spell triggers
 through `SPELL_EFFECT_TRIGGER_SPELL` (64) when the triggered spell has cast time 0 and Speed 0: the trigger runs at
-launch (`Spell::EffectTriggerSpell` handles only the launch modes), whatever the cast spell's own Speed (ADR 1340).
+launch (`Spell::EffectTriggerSpell` handles only the launch modes), whatever the cast spell's own Speed (ADR 1348).
 Ranger Snatch 803115 triggers its 4000 ms disarm 803123 and is read 174 ms before and 26 ms after the end;
 Cutthroat 800359's 1000 ms stun 805958 stays `unmodelled` (a 50 ms shift is two steps).
 An aura that travels to its target after the cast (`Speed` above 0) sets `read_after_ms` on the entry (ADR 0880):
@@ -1530,7 +1530,7 @@ with a 10% shift and states one poll period (25 ms) as `anchor_error_ms`, added 
 judge. Chains of Darkness 680521's 3000 ms taunt on the dummy is read 126 ms before and 99 ms after the end.
 The after reading must clear one step plus the anchor error (50 ms), or the judge cannot place it past the end
 (`after_ms` below `E + 25`); when the conservative margin falls short of that and the pair still fits, the margin
-is placed midway between that floor and the tight upper bound (`expiry.anchored_after`, ADR 1367). Toxic Dart
+is placed midway between that floor and the tight upper bound (`expiry.anchored_after`, ADR 1375). Toxic Dart
 807330's 2500 ms silence is read 126 ms before and 74 ms after the end.
 Heartseeking Bolt 807284 (3000 ms cast) reads its 807316 debuff on the dummy 3200 ms after the cast starts (it
 lands at the cast end, about 2950 ms); its expiry's applied poll waits 2000 ms plus that cast time.
@@ -1739,7 +1739,7 @@ in place of the DBC's hand, for that order only: the off-hand weapon of the entr
 (`UNIT_MOD_DAMAGE_OFFHAND` `TOTAL_PCT`, `Unit.cpp:519`) on the roll and on the flat part. The expectation follows the
 tooltip; a server that strikes with the other hand reads about twice the hit and alerts. Without `hand` the DBC hand
 applies (`profile.attack_hand`). Betrayer 300476's strike back 804336, "$804336s2% off-hand Weapon Damage".
-ADR 1363 widens both orders: a flat part may carry points per level, the engine's `CalcValue` term
+ADR 1371 widens both orders: a flat part may carry points per level, the engine's `CalcValue` term
 int(points per level x (level - max(BaseLevel, SpellLevel))) with the level clamped by MaxLevel and BaseLevel
 (`SpellInfo.cpp:479-498`, `hits.calc_value_term`), named in the model's displayed terms; and a weapon percent effect
 followed by a normalized weapon damage effect with a non-zero flat is modelled in that order: the engine handles every
@@ -2020,7 +2020,7 @@ read that disagrees leaves the verdict unmeasured); `cast_power` sets the power 
 places the dummy (absent: the 3 yd default). Deal With The Devil 680255 `guaranteed_crit`: 160 Quickdraws per arm,
 680255 learned in the treatment only, power 165 (150 x 1.10 from its own cost aura).
 
-An arm takes `refresh: true` (default false, ADR 1350, provisional; it needs the arm's `auras`): the arm removes each of
+An arm takes `refresh: true` (default false, ADR 1358, provisional; it needs the arm's `auras`): the arm removes each of
 its auras (`set_aura` with `stacks` 0) right before setting them for every cast. The harness `set_aura` gives an aura
 without a duration 60 s once and never refreshes an existing one, so an aura such as Skirmish 802039 would otherwise
 vanish for one cast in every 17th cycle (Brutal Shot 570014 `skirmish_crit`, fix note N13). Other kinds refuse the field.
@@ -2028,7 +2028,7 @@ vanish for one cast in every 17th cycle (Brutal Shot 570014 `skirmish_crit`, fix
 An observed spell with a `TargetAuraState` gets the DBC's own fixture once, at the start of the first arm that
 observes it, and never again (`required_target_health_steps`: `set_health_pct` 15 and a 1000 ms wait for state 2, 30
 for state 13, Frost Nova for the frozen state; the harness refuses a `set_health_pct` that raises health; arms needing
-different fixtures are refused; ADR 1362, provisional), and the contract names it. Without it, Assault 503103 (TargetAuraState 2) was
+different fixtures are refused; ADR 1370, provisional), and the contract names it. Without it, Assault 503103 (TargetAuraState 2) was
 refused 111 on every cast (Instinctual Combatant 707319 `assault_first`). `crit_rate` refuses `target_auras`: it set
 none before, so the field was silently ignored.
 
@@ -2380,7 +2380,7 @@ every module imports, names its kind and has a test file); its page is `docs/kin
   clear-cooldown packets per trigger hit (ADR 0603)
 - [`corpse_per_raise`](kinds/corpse_per_raise.md): the corpses a periodic raise leaves, against the raises (ADR 0595)
 - [`counter_transform`](kinds/counter_transform.md): a spell replaced after the stated count of casts or critical
-  strikes, against a control without the talent, and cleared once cast (ADR 1349, provisional)
+  strikes, against a control without the talent, and cleared once cast (ADR 1357, provisional)
 - [`disease_copy`](kinds/disease_copy.md): a disease copied by a snapshot ability, its amount and duration kept against
   a fresh cast after a spell power raise (ADR 0622)
 - [`effectiveness_delta`](kinds/effectiveness_delta.md): an effect cast without and with the modifier that raises its
@@ -2411,7 +2411,7 @@ every module imports, names its kind and has a test file); its page is `docs/kin
 - [`offensive_dispel_resist_rate`](kinds/offensive_dispel_resist_rate.md): survival rate of a positive Magic buff on the
   caster or a grouped ally under enemy dispels through `Aura::CalcDispelChance` (ADR 1294, provisional)
 - [`owned_spawn_pickup`](kinds/owned_spawn_pickup.md): an owned creature consumed by a grouped ally placed inside its
-  pickup radius and left alone by the same ally beyond it, with the pickup's heal or speed and duration (ADR 1348,
+  pickup radius and left alone by the same ally beyond it, with the pickup's heal or speed and duration (ADR 1356,
   provisional)
 - [`parried_restore`](kinds/parried_restore.md): a restore of a percent of the missing health and Rage per
   parried swing, one swing per cycle at a set state (ADR 0801; judged window ADR 0850)
@@ -2463,7 +2463,7 @@ Options with a module:
 - [`after_setup_stacks`](metric_delta_options/after_setup_stacks.md): an exact stack count on the caster or the dummy
   after the last setup cast of each phase, a mismatch is `unmeasured` (ADR 1257)
 - [`after_setup_auras`](metric_delta_options/after_setup_auras.md): a stack-count fixture on the caster or the dummy
-  right after a named setup cast of each phase, for a cap no real feed reaches in time (ADR 1383, provisional)
+  right after a named setup cast of each phase, for a cap no real feed reaches in time (ADR 1391, provisional)
 - [`setup_cast_targets`](metric_delta_options/setup_cast_targets.md): one target per setup cast, the named point
   `setup_cast_target` (ADR 1256)
 - [`before_trigger_reads`](metric_delta_options/before_trigger_reads.md): a unit aura (caster or dummy) read before the
@@ -2610,7 +2610,7 @@ Options with a module:
   recorded damage event is critical dropped, the rest judged one by one, below a stated minimum unmeasured (ADR 1288,
   provisional)
 - [`game_time_anchor`](metric_delta_options/game_time_anchor.md): the game time also read before the treatment's last
-  cast of a named setup spell, the after and expired readings judged in windows from that cast (ADR 1381, provisional)
+  cast of a named setup spell, the after and expired readings judged in windows from that cast (ADR 1389, provisional)
 - `single_target` (`target_entry`, `cast_power`, ADR 1328): optional hostile-target mode for `SPELL_ATTR5_LIMIT_N`
   crowd control; when `target_entry` is set, spawns two hostile creatures (`dummy`, `dummy2`) of that entry at 5 yd
   instead of two grouped allies, with optional explicit `cast_power` before each cast. Omitting both reproduces the

@@ -9,7 +9,7 @@
   (`Group::AddMember`): from `ally5` on, the allies stand in raid subgroups 2..4, outside the caster's party (code
   reading only), where a party-scoped spell (`TARGET_CHECK_PARTY`, `IsInPartyWith`, `GetPartyMembers`) reads 0:
   `ally5` to `ally9` in subgroup 2, `ally10` to `ally14` in subgroup 3 and `ally15` and `ally16` in subgroup 4
-  (ADR 1369), so an area aura capped at ten targets (`MaxAffectedTargets` 10) can be offered twelve recipients.
+  (ADR 1377), so an area aura capped at ten targets (`MaxAffectedTargets` 10) can be offered twelve recipients.
   Up to seven allies and the caster keep scenario schema 1 (cap 8 players, `run.py` `MAX_PLAYERS`); eight to sixteen
   allies switch the scenario to schema 2 (cap 25, `CoAGameplayTest.cpp` `MaximumPlayers`) and the contract says so
   (ADR 1281, ADR 1343 provisional), so an entry of seven allies or fewer generates as before. With schema 1, a scenario
@@ -23,7 +23,7 @@
   trigger's cast `target`, is `ally5` to `ally16` (or when `sum_all_players: true` with `allies >= 5`), and refused
   otherwise. It cites the code or data line that makes the spell reach raid subgroups 2..4 (for example a script filter
   by `IsInRaidWith`, or a DBC implicit target checked by `TARGET_CHECK_ALLY`), never a run's reading. The contract
-  states it and names the subgroups the read units stand in (ADR 1369). On each use, the reviewer opens the cited lines
+  states it and names the subgroups the read units stand in (ADR 1377). On each use, the reviewer opens the cited lines
   and checks that the spell's whole target selection (DBC implicit targets and every script filter) reaches the raid,
   not only the party (mentor D-56).
 - `sum_all_players` (ADR 1343, provisional): `true`, needing at least one ally and `measure_actor: "caster"`. Reads the
