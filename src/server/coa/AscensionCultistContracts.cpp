@@ -104,6 +104,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == Madness)
         info->Effects[1].Effect = 0;
+    if (id == 804369)
+        info->AttributesEx3 |= SPELL_ATTR3_ALWAYS_HIT;
     if (id == 801157)
         info->Effects[1].Effect = SPELL_EFFECT_DUMMY;
     if (id == 807877)
