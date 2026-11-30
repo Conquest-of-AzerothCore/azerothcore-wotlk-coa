@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "name": "Reaper Spiritual Reflexes dodge below 35% health (705436)",
+  "contract": "Reaper ADR 0024 regression (Spiritual Reflexes 705436, claim 207): \"While below 35% maximum health, your chance to dodge attacks is increased by $707454s1%\". 707454 Effect[0] aura 49 MOD_DODGE_PERCENT 24 + 1 = +25. reaper_spiritual_reflexes_threshold (UnitScript OnHealthChanged) and the 705436 aura script keep 707454 on the Reaper while it is alive, below 35% (Unit::HealthBelowPct) and holds 705436, and remove it otherwise; Unit::GetUnitDodgeChance no longer adds the bonus itself, so the roll and the character sheet read the same dodge (PLAYER_DODGE_PERCENTAGE, dodge_chance). Health set by native SetHealth with maximum 10000, each read 50 ms after the change (out-of-combat regeneration only raises health): dodge gain against full health +25 and 707454 present at 30% and 34%, 0 and absent at 50%, at exactly 35% after a raise from 34%, and after unlearning the talent. Before the fix the sheet showed no gain at 30% (lot B prove-30, dodge_chance 13.118 before and after).",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60
+    }
+  ],
+  "creatures": [],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 705436
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 50
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "dodge_chance",
+      "save_as": "dodge_full_health"
+    },
+    {
+      "action": "assert",
+      "label": "100% aura 707454",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707454,
+      "caster": "reaper",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "100% dodge gain",
+      "actor": "reaper",
+      "metric": "dodge_chance",
+      "relative_to": "dodge_full_health",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 3000,
+      "maximum": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 50
+    },
+    {
+      "action": "assert",
+      "label": "30% aura 707454",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707454,
+      "caster": "reaper",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "30% dodge gain",
+      "actor": "reaper",
+      "metric": "dodge_chance",
+      "relative_to": "dodge_full_health",
+      "min": 24.99,
+      "max": 25.01
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 5000,
+      "maximum": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 50
+    },
+    {
+      "action": "assert",
+      "label": "50% aura 707454",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707454,
+      "caster": "reaper",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "50% dodge gain",
+      "actor": "reaper",
+      "metric": "dodge_chance",
+      "relative_to": "dodge_full_health",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 3400,
+      "maximum": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 50
+    },
+    {
+      "action": "assert",
+      "label": "34% aura 707454",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707454,
+      "caster": "reaper",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "34% dodge gain",
+      "actor": "reaper",
+      "metric": "dodge_chance",
+      "relative_to": "dodge_full_health",
+      "min": 24.99,
+      "max": 25.01
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 3500,
+      "maximum": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 50
+    },
+    {
+      "action": "assert",
+      "label": "35% after the heal aura 707454",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707454,
+      "caster": "reaper",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "35% after the heal dodge gain",
+      "actor": "reaper",
+      "metric": "dodge_chance",
+      "relative_to": "dodge_full_health",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "value": 3000,
+      "maximum": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 50
+    },
+    {
+      "action": "assert",
+      "label": "30% again aura 707454",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707454,
+      "caster": "reaper",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "30% again dodge gain",
+      "actor": "reaper",
+      "metric": "dodge_chance",
+      "relative_to": "dodge_full_health",
+      "min": 24.99,
+      "max": 25.01
+    },
+    {
+      "action": "unlearn",
+      "actor": "reaper",
+      "spell": 705436
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "30% without the talent aura 707454",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 707454,
+      "caster": "reaper",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "30% without the talent dodge gain",
+      "actor": "reaper",
+      "metric": "dodge_chance",
+      "relative_to": "dodge_full_health",
+      "min": -0.01,
+      "max": 0.01
+    }
+  ]
+}

@@ -547,6 +547,15 @@
     {
       "script": "check_reaper_power_coefficients.py",
       "scenarios": [
+        "reaper-masochistic-rage-power-arms"
+      ],
+      "args": [
+        "570097"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
         "reaper-bloodshatter-power-arms"
       ],
       "args": [
@@ -560,6 +569,15 @@
       ],
       "args": [
         "806147"
+      ]
+    },
+    {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-jailers-call-power-arms"
+      ],
+      "args": [
+        "704299"
       ]
     },
     {

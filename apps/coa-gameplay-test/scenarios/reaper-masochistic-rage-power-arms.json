@@ -1,0 +1,1189 @@
+{
+  "schema": 1,
+  "name": "Masochistic Rage: self damage attack power coefficient on the done side",
+  "contract": "Reaper ADR 0003 and 0014 regression (Masochistic Rage 803030, the rank learned by level 60, first rank 803030): the tooltip names ${$570097m1+$570097ppl1+$AP*0.36} self damage, carried by spell_bonus_data ap_bonus 0.36 on 570097, the self hit that 803030 Effect[0] (delayed trigger, 1000 ms) casts on the caster. Two arms: base (Harvest set, polearm 15811) and ap (fixture Test Blessing of Might 619740, Effect[0] aura 99, by harness set_aura with amount 5000). Before each cast the arm cancels aura 570097 (the previous cast's buff) and is set to 100000000 health. The spell hits its caster: the cast, the probes and every read target the arm itself. The landed self hit passes the caster's armor but not Resilient Constitution 552011 (owner answer Q-r7-1: resilience does not apply when the attacker is the victim, shared ADR 1419): check_reaper_power_coefficients.py takes m = base probe / (1000 + 0.36 x base attack power) from the spell_damage_done probe of each arm (base 1000) and the armor factor 5500 / (5500 + armor) (attacker level 60), requires the landed per-cast slope over the attack power change inside the G-19 band (+-5%) around 0.36 x m x armor factor, and each arm's landed per-cast mean (6 casts per arm, non-critical, landed plus resisted) inside +-5% of (660 + 0.36 x attack power) x m x armor factor; absorbed must be 0. Before the coefficient fix the slope was 0 (283 per hit at 394 and at +10000 attack power in lot D prove-08); before the shared resilience fix the landed hit was half of that (343 / 1114).",
+  "timeout_ms": 600000,
+  "players": [
+    {
+      "id": "base",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ap",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "base",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "base",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "base",
+      "spell": 803030
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "base attack_power",
+      "actor": "base",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base ranged_attack_power",
+      "actor": "base",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base aura 619740",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 619740,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "base equipped_item 15",
+      "actor": "base",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "base knows_spell 803030",
+      "actor": "base",
+      "metric": "knows_spell",
+      "spell": 803030,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "base first_rank_spell 803030",
+      "actor": "base",
+      "metric": "first_rank_spell",
+      "spell": 803030,
+      "equals": 803030
+    },
+    {
+      "action": "assert",
+      "label": "base aura 552011",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "base aura 887118",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 887118,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base probe spell_damage_done 570097",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 570097,
+      "effect": 0,
+      "target": "base",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base probe spell_damage_taken 570097",
+      "actor": "base",
+      "metric": "spell_damage_taken",
+      "spell": 570097,
+      "target": "base",
+      "base": 1000,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base armor",
+      "actor": "base",
+      "metric": "armor",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "add_item",
+      "actor": "ap",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "ap",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ap",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 619740,
+      "stacks": 1,
+      "amount": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ap attack_power",
+      "actor": "ap",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap ranged_attack_power",
+      "actor": "ap",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap aura 619740",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 619740,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "ap equipped_item 15",
+      "actor": "ap",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 15811
+    },
+    {
+      "action": "assert",
+      "label": "ap knows_spell 803030",
+      "actor": "ap",
+      "metric": "knows_spell",
+      "spell": 803030,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "ap first_rank_spell 803030",
+      "actor": "ap",
+      "metric": "first_rank_spell",
+      "spell": 803030,
+      "equals": 803030
+    },
+    {
+      "action": "assert",
+      "label": "ap aura 552011",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 552011,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "ap aura 887118",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 887118,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap probe spell_damage_done 570097",
+      "actor": "ap",
+      "metric": "spell_damage_done",
+      "spell": 570097,
+      "effect": 0,
+      "target": "ap",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap probe spell_damage_taken 570097",
+      "actor": "ap",
+      "metric": "spell_damage_taken",
+      "spell": 570097,
+      "target": "ap",
+      "base": 1000,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap armor",
+      "actor": "ap",
+      "metric": "armor",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 buff absent before the cast",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "base"
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 803030,
+      "target": "base"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 total #0",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 count #0",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 buff absent before the cast",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "ap"
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 803030,
+      "target": "ap"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 total #0",
+      "actor": "ap",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 count #0",
+      "actor": "ap",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 buff absent before the cast",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "base"
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 803030,
+      "target": "base"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 total #1",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 count #1",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 buff absent before the cast",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "ap"
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 803030,
+      "target": "ap"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 total #1",
+      "actor": "ap",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 count #1",
+      "actor": "ap",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 buff absent before the cast",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "base"
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 803030,
+      "target": "base"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 total #2",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 count #2",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 buff absent before the cast",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "ap"
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 803030,
+      "target": "ap"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 total #2",
+      "actor": "ap",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 count #2",
+      "actor": "ap",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 buff absent before the cast",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "base"
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 803030,
+      "target": "base"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 total #3",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 count #3",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 buff absent before the cast",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "ap"
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 803030,
+      "target": "ap"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 total #3",
+      "actor": "ap",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 count #3",
+      "actor": "ap",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 buff absent before the cast",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "base"
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 803030,
+      "target": "base"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 total #4",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 count #4",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 buff absent before the cast",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "ap"
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 803030,
+      "target": "ap"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 total #4",
+      "actor": "ap",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 count #4",
+      "actor": "ap",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 buff absent before the cast",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "base"
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 803030,
+      "target": "base"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 total #5",
+      "actor": "base",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 count #5",
+      "actor": "base",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 803030
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 570097,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 buff absent before the cast",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 570097,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "value": 100000000,
+      "maximum": 100000000,
+      "actor": "ap"
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 803030,
+      "target": "ap"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 total #5",
+      "actor": "ap",
+      "metric": "spell_damage_with_resist_total",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 count #5",
+      "actor": "ap",
+      "metric": "spell_log_count",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "label": "drain",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "base 803030 cast_count",
+      "actor": "base",
+      "metric": "spell_cast_count",
+      "spell": 803030,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base attack_power end",
+      "actor": "base",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base ranged_attack_power end",
+      "actor": "base",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base aura 619740 end",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 619740,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 critical count",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 570097,
+      "target": "base",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 resisted count",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 570097,
+      "target": "base",
+      "resisted": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 blocked count",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 570097,
+      "target": "base",
+      "blocked": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 absorb total",
+      "actor": "base",
+      "metric": "spell_absorb_total",
+      "spell": 570097,
+      "target": "base",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 570097 resist total",
+      "actor": "base",
+      "metric": "spell_resist_total",
+      "spell": 570097,
+      "target": "base",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 803030 cast_count",
+      "actor": "ap",
+      "metric": "spell_cast_count",
+      "spell": 803030,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap attack_power end",
+      "actor": "ap",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap ranged_attack_power end",
+      "actor": "ap",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap aura 619740 end",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 619740,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 critical count",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 570097,
+      "target": "ap",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 resisted count",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 570097,
+      "target": "ap",
+      "resisted": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 blocked count",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 570097,
+      "target": "ap",
+      "blocked": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 absorb total",
+      "actor": "ap",
+      "metric": "spell_absorb_total",
+      "spell": 570097,
+      "target": "ap",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 570097 resist total",
+      "actor": "ap",
+      "metric": "spell_resist_total",
+      "spell": 570097,
+      "target": "ap",
+      "critical": false,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    }
+  ]
+}
