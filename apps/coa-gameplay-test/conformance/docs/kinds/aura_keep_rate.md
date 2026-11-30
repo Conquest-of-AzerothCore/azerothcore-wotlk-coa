@@ -26,6 +26,18 @@ Reaper: Harvest Time 803995 "gives your spells that require Soul Infusion a $s2%
 299, mentor M-r6-9 b): Soul Infusion 803031 is the fixture aura, Doomrend 567532 (`CasterAuraSpell` 803031) the
 consumer, the roll `abs(803995 Effect[1])` = 50% (`HarvestTimePreserves`, AscensionCompat.cpp:3920-3931).
 
+`taken_hit_consumer` (`{"striker_entry", "spell", "interval_ms"}`, interval at least 500 ms, ADR 1418, provisional)
+makes the consuming event a hit taken: a stationary passive `striker` creature of that entry casts `spell` at the caster
+in every trial, after the caster's health fixture (full, 10000) and the aura refill (one stack: `aura_stacks` must be
+1, so a consumed stack reads the aura absent). `aura` is read `interval_ms` later beside the cumulative landed hits of
+`spell` on the caster from the striker (`<prefix> <arm> <n> landed`, with a `0` read before each arm); a trial whose
+strike did not land exactly once is no trial (counted as failed). `consumer` and `control_spell` both name the strike.
+The control arm strikes before `spell` (the entry's passive) is learned, so `learn` must not list it; the passive is
+learned between the arms, and no control trial may keep the aura (any kept control trial alerts). Refused with
+`treatment_setup_casts` or `off_hand_item`. Reaper: Harnessed Life 705406 "$s1% chance to not consume a stack from
+damage taken" (claim 192, mentor M-r9-5b): Tormented Souls 500481's taken-damage proc both heals (500482) and removes a
+stack (AscensionReaperTormentedSouls.cpp:86-94); 705406's SPELLMOD_CHANCE_OF_SUCCESS -25 leaves that proc at 75%.
+
 No server mutant reaches the rate: the roll is a script constant (`roll_chance_i`), which no spell modifier changes;
 the seeded tests alert on a consumed control and on a rate far off the band.
 
