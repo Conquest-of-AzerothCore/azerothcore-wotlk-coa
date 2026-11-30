@@ -5713,6 +5713,124 @@
       "trials": 40,
       "void_on_cast_failure": true,
       "expected_source": "Siphon Essence 807740 (Shadow, DmgClass magic, BaseLevel 56): Effect[1] HEALTH_LEECH BasePoints 59 + DieSides 2 = 60..61 (mean 60.5), RealPointsPerLevel 0, plus 0.310294 x attack power (tooltip; spell_bonus_data 806125 ap_bonus 0.310294, rev_20261130_10, first-rank lookup SpellMgr.cpp:1031-1044). Reference AP 394, treatment +980 (35785): (60.5 + 0.310294 x 1374) / (60.5 + 0.310294 x 394) = 486.84 / 182.76 = 2.6639. 823764 removes Shadow resists in both arms; non-crit hits only."
+    },
+    {
+      "spell": 705413,
+      "name": "Harvesting Grounds (an enemy leaving the ground is pulled back)",
+      "kind": "metric_delta",
+      "variant": "pull_back",
+      "label_suffix": "pull_back",
+      "quote": "For the duration, enemies that try to exit the harvesting ground will be pulled back to its center.",
+      "trigger_spell": 705413,
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 25,
+      "expected": 11.25,
+      "tolerance": 9.25,
+      "dummy_walk_out": {
+        "dx": 0,
+        "dy": 25,
+        "walk_ms": 9000
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Design 2 (lot A author 5): cycle-bounded escape test. Harvesting Grounds 705413 Effect[0] persistent area aura at the dummy (TARGET_DEST_DYNOBJ_ENEMY), radius index 18 = 15 yd, DurationIndex 8 = 15000 ms; aura_ascension_reaper_harvesting_grounds::Leave (AscensionReaperSpellContracts.cpp:100-115) MoveJumps an enemy that leaves the radius to the DynamicObject position, the ground's center. The harness MovePoint resumes after each jump (diag-197 series, .cache/verify-all/20261130-151909: walk out at 6.4 yd/s, aura kept to 17.36 yd, jump lands 3.10 / 3.15 yd from the caster = the center, walk resumes), so a single read samples a cycle. Control (no ground): the dummy walks 25 yd sideways from 3 yd in front of the caster, 25.18 yd. Treatment: the dummy can never get farther from the center than 15 yd + its 1.275 yd object size (AnyAoETargetUnitInObjectRangeCheck, GridNotifiers.h:1132; creature_model_info 367 CombatReach 1.275) + one 500 ms target-map refresh (SpellAuras.cpp:46) of its slowed run (8.0 x 0.8 = 6.4 yd/s, 707591 -20%) = 19.475 yd, plus a tick margin: 2..20.5 yd from the caster. A missing pull reads 25.18. walk_ms 9000 + wait 500: read 9.5 s after the cast, inside $d."
+    },
+    {
+      "spell": 705414,
+      "kind": "metric_delta",
+      "quote": "Your Slaughter now has a $h% chance to cast an additional time free of cost.",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_target_health_pct": [
+        20,
+        15
+      ],
+      "phase_auras": [
+        [
+          500363,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Crimson Death (forced roll: one additional Slaughter)",
+      "variant": "extra_cast",
+      "label_suffix": "extra_cast",
+      "forced_roll": 705414,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500434,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "observe_source": "Design 2 (lot A author 5): forced roll. Crimson Death 705414 ProcChance 20 ($h), spell_proc Chance 20 (rev_20260927_99, SpellPhaseMask 2); forced_roll 705414 (SPELLMOD_CHANCE_OF_SUCCESS +1000% mutant reaching 705414 by targetSpellId, CoAGameplayTest.cpp:8456-8486; Aura::CalcProcChance applies it, SpellAuras.cpp:2397-2398: 20 x 11 = 220%, every roll lands). The dummy is set to 20% then 15% health at the phase starts (TargetAuraState 13, below 35%). spell_ascension_reaper_talent_proc::RepeatSlaughter (AscensionReaperTalentProcs.cpp:145-150) recasts the same rank with TRIGGERED_FULL_MASK. One Slaughter 500434 (level-60 rank) at the dummy: 1 hit without the talent; with it exactly 2 more (the count is cumulative over the scenario: 1 then 3) (one additional time: an aura never procs from the spell it triggered, SpellAuras.cpp:2245, so the forced roll cannot chain). Fixture: setup cast Harvesting Grounds 705413 at the dummy and a 1600 ms wait after the phase's set_health_pct, so the dummy's AURA_STATE_HEALTHLESS_35_PERCENT is refreshed by Unit::Update (Unit.cpp:843-844) before the Slaughter; 705413 costs nothing and cannot proc 705414 (CheckProc: Slaughter ranks only, AscensionReaperTalentProcs.h:39).",
+      "setup_casts": [
+        705413
+      ],
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 705414,
+      "kind": "metric_delta",
+      "quote": "Your Slaughter now has a $h% chance to cast an additional time free of cost.",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_target_health_pct": [
+        20,
+        15
+      ],
+      "phase_auras": [
+        [
+          500363,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Crimson Death (forced roll: the additional Slaughter is free)",
+      "variant": "free_cost",
+      "label_suffix": "free_cost",
+      "forced_roll": 705414,
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "disable_regeneration": true,
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "observe_source": "Design 2 (lot A author 5): forced roll. Crimson Death 705414 ProcChance 20 ($h), spell_proc Chance 20 (rev_20260927_99, SpellPhaseMask 2); forced_roll 705414 (SPELLMOD_CHANCE_OF_SUCCESS +1000% mutant reaching 705414 by targetSpellId, CoAGameplayTest.cpp:8456-8486; Aura::CalcProcChance applies it, SpellAuras.cpp:2397-2398: 20 x 11 = 220%, every roll lands). The dummy is set to 20% then 15% health at the phase starts (TargetAuraState 13, below 35%). spell_ascension_reaper_talent_proc::RepeatSlaughter (AscensionReaperTalentProcs.cpp:145-150) recasts the same rank with TRIGGERED_FULL_MASK. Runic Power after the Slaughter, regeneration off: with a setup cast the generator sets Runic Power to Slaughter's own cost, ManaCost 200 (PowerType 6), right before it, so it reads 0 in both phases; the forced additional cast (extra_cast: 2 more hits) lands with 0 Runic Power left, so it is free (TRIGGERED_FULL_MASK ignores the cost); a charged recast would fail for lack of power. Fixture: setup cast Harvesting Grounds 705413 at the dummy and a 1600 ms wait after the phase's set_health_pct, so the dummy's AURA_STATE_HEALTHLESS_35_PERCENT is refreshed by Unit::Update (Unit.cpp:843-844) before the Slaughter; 705413 costs nothing and cannot proc 705414 (CheckProc: Slaughter ranks only, AscensionReaperTalentProcs.h:39).",
+      "setup_casts": [
+        705413
+      ],
+      "setup_wait_ms": 1600
     }
   ],
   "player_observations": [],
