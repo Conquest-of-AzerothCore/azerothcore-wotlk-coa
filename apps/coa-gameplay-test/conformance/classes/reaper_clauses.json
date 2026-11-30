@@ -1073,9 +1073,15 @@
   {
     "spell": 504269,
     "clause": "Scales with modifiers to Ghost Claw.",
-    "labels": [],
+    "labels": [
+      "504269 behaviour_metric_delta ghost_mod",
+      "504269 behaviour_metric_delta ghost_mod_control"
+    ],
     "kind": "claim",
-    "note": "No data label (ready lane, 2026-11-30): the ledger generator (conformance.py ledger --class 30 at this head, server DBC set 4e4ed9ba) emits no label for this clause, which carries no $ token. Its data reading is the mentor's M-r6-6 mask comparison (Wraith Claw 807234 shares SpellFamilyFlags[2] 0x01000000 with Ghost Claw 803985, so every class mask that names Ghost Claw also reaches Wraith Claw), which no label kind reads. A behaviour proof is possible (a fixture modifier on that bit with a Ghost Claw control, M-r6-6) and not built, so the claim stays unproven."
+    "note": "No data label: the clause carries no $ token. Behaviour route M-r12-4 (close1 prove-02): the learned Ghost Claw cooldown modifier Death Comes Once 680997 (SPELLMOD_COOLDOWN on SpellFamilyFlags[2] 0x01000000) keeps Wraith Claw 807234 charges available (ghost_mod 3 casts), the control without it refuses the third cast (ghost_mod_control 2).",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "prove-02"
   },
   {
     "spell": 504309,
@@ -1825,7 +1831,9 @@
       "561376 behaviour_metric_delta lure_taunt_gone",
       "561376 behaviour_metric_delta lure_taunt_again",
       "561376 behaviour_metric_delta lure_held",
-      "561376 behaviour_metric_delta lure_gone"
+      "561376 behaviour_metric_delta lure_gone",
+      "561376 behaviour_metric_delta lure_period_2",
+      "561376 behaviour_metric_delta lure_period_3"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -2191,7 +2199,8 @@
     "labels": [
       "572342 behaviour_hit_ratio ap",
       "572342 effect_value e0 #0",
-      "572342 behaviour_hit_ratio sp"
+      "572342 behaviour_hit_ratio sp",
+      "572342 behaviour_metric_delta applied_hit"
     ],
     "kind": "claim",
     "text_source": {
@@ -4709,7 +4718,8 @@
     "clause": "Dispelling this effect causes the dispeller to instantly take ${$805089m1+$AP*2} Shadow Damage.",
     "labels": [
       "805196 effect_value 805089e0 #2",
-      "805196 behaviour_metric_delta dispeller_damage"
+      "805196 behaviour_metric_delta dispeller_damage",
+      "805196 behaviour_metric_delta dispeller_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",

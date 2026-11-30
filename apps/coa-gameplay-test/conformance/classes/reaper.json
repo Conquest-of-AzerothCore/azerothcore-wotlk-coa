@@ -6022,6 +6022,86 @@
       "select_dummy": true
     },
     {
+      "spell": 504269,
+      "kind": "metric_delta",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 807234,
+      "gate_timing": "start",
+      "target": "dummy",
+      "setup_casts": [
+        807234
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807234
+      },
+      "before_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "select_dummy": true,
+      "name": "The Grim Reaper (a Ghost Claw cooldown modifier reaches Wraith Claw)",
+      "variant": "ghost_mod",
+      "label_suffix": "ghost_mod",
+      "learn": [
+        807234,
+        680997
+      ],
+      "expected": 3,
+      "void_on_cast_failure": true,
+      "observe_source": "Expected written before the run (M-r12-4, behaviour route of M-r6-6). Wraith Claw 807234 and Ghost Claw 803985 share SpellFamilyName 36 and SpellFamilyFlags[2] 0x01000000. The only learnable family-36 modifier on that bit in the server DBC set (4e4ed9ba, scan of every EffectSpellClassMask word 2) is Death Comes Once 680997: passive (Attributes 0x40), Effect[0] aura 107 ADD_FLAT_MODIFIER, EffectMiscValue 11 SPELLMOD_COOLDOWN, BasePoints -30001 + 1 = -30000 ms, EffectSpellClassMask word 2 0x01000000 (its text names Lord of Death; M-r6-6: the DBC mask stands). Wraith Claw has 2 charges (SpellCharges 807234 -> category 151, 15000 ms); Player::ConsumeSpellCharge (Player.cpp:17788-17803) applies SPELLMOD_COOLDOWN to the charge recovery and clamps it to at least 1 ms, so with 680997 a spent charge is back 1 ms later. Before phase (setup_only_after): one timed Wraith Claw at the dummy, 1 completed cast. After phase: one setup Wraith Claw at the dummy, 1500 ms (GCD 1250), then the timed Wraith Claw. With 680997 learned the charges never run out: completed casts 1 before, 3 after. The control ghost_mod_control (no 680997) reads 2: the third cast is refused at 0 charges. Reference search 2026-11-30: coa-history Wraith Claw 807234 and Death Comes Once 680997: 0 events in 186 logs; nothing found beyond the tooltip and Spell.dbc."
+    },
+    {
+      "spell": 504269,
+      "kind": "metric_delta",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 807234,
+      "gate_timing": "start",
+      "target": "dummy",
+      "setup_casts": [
+        807234
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807234
+      },
+      "before_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "select_dummy": true,
+      "name": "The Grim Reaper (control: no Ghost Claw modifier, the third Wraith Claw is refused)",
+      "variant": "ghost_mod_control",
+      "label_suffix": "ghost_mod_control",
+      "learn": [
+        807234
+      ],
+      "expected": 2,
+      "observe_source": "Expected written before the run (M-r12-4, behaviour route of M-r6-6). Wraith Claw 807234 and Ghost Claw 803985 share SpellFamilyName 36 and SpellFamilyFlags[2] 0x01000000. The only learnable family-36 modifier on that bit in the server DBC set (4e4ed9ba, scan of every EffectSpellClassMask word 2) is Death Comes Once 680997: passive (Attributes 0x40), Effect[0] aura 107 ADD_FLAT_MODIFIER, EffectMiscValue 11 SPELLMOD_COOLDOWN, BasePoints -30001 + 1 = -30000 ms, EffectSpellClassMask word 2 0x01000000 (its text names Lord of Death; M-r6-6: the DBC mask stands). Wraith Claw has 2 charges (SpellCharges 807234 -> category 151, 15000 ms); Player::ConsumeSpellCharge (Player.cpp:17788-17803) applies SPELLMOD_COOLDOWN to the charge recovery and clamps it to at least 1 ms, so with 680997 a spent charge is back 1 ms later. Before phase (setup_only_after): one timed Wraith Claw at the dummy, 1 completed cast. After phase: one setup Wraith Claw at the dummy, 1500 ms (GCD 1250), then the timed Wraith Claw. Without 680997 the 15000 ms recharge holds: the before cast and the setup cast spend both charges and the timed cast is refused: completed casts 1 before, 2 after."
+    },
+    {
       "spell": 803995,
       "name": "Harvest Time (Soul Infusion kept by Doomrend at 50%)",
       "kind": "aura_keep_rate",
@@ -10244,6 +10324,67 @@
       "enemy_cast_wait_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Soulrot 805196 Effect[0] aura 42 -> 804660 (DispelType 2 curse, StackAmount 20) on Deathchaser damage; aura_ascension_reaper_soulrot AfterDispel (AscensionReaperTalentProcs.cpp:221-241) casts 805089 from the Soulrot caster at any dispeller (805089 Effect[0] 2, EffectBasePoints 1199 + 1 = 1200, spell_bonus_data ap_bonus 2 in rev_20260925_01_reaper_soulrot.sql: 1200 + 2 x 394 = 1988 at the reference AP, data label 805196 effect_value 805089e0 #2). The dispeller is the dummy (target_casts, no option needed, tool lane B3-2): after each Deathchaser 573053 cast it casts Remove Lesser Curse 475 (Effect[0] 38, EffectMiscValue 2) at itself, triggered (CheckCast skips NOTHING_TO_DISPEL). Before (Soulrot not learned): no curse, 805089 count 0. After (805196 learned): the curse is dispelled and 805089 hits the dummy once (count 1); the count, not the amount, is judged (a crit would move the amount). Deathchaser fixtures: Soul Infusion 803031 and 3 Reaped Souls 500363. Precision 1209023 (Effect[0] aura 54 +8% melee hit, Effect[1] aura 55 +8% spell hit) on the caster in both phases lifts the 4% equal-level spell miss to a 100% hit chance (forced condition). Reference search 2026-11-30: coa-history Soulrot: 807085 SPELL_DAMAGE 26 in 1 log (no dispel event named)."
+    },
+    {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "name": "Soulrot (applied hit on the dispeller)",
+      "variant": "dispeller_hit",
+      "label_suffix": "dispeller_hit",
+      "quote": "@s:804660:0@",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1209023,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 805089,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1988,
+      "after_at_least": 1889,
+      "after_at_most": 2087,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "target_casts": [
+        475
+      ],
+      "enemy_cast_wait_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expected written before the run (ADR 0686, M-r12-5): the dispeller_damage entry counts the 805089 hits, this entry judges the amount. 805089 (Soulrot, Damage Dispel): Effect[0] SCHOOL_DAMAGE BasePoints 1199, DieSides 1 (1200), DmgClass 0, SchoolMask 96, SpellFamilyName 36; spell_bonus_data 805089 (rev_20260925_01_reaper_soulrot.sql): direct_bonus 0, ap_bonus 2. Unit::SpellDamageBonusDone adds int32(2 x AP 394) = 788 (a bonus row lifts the DmgClass NONE early return); no spell power term. aura_ascension_reaper_soulrot AfterDispel (AscensionReaperTalentProcs.cpp:221-241) casts 805089 once from the Soulrot caster at the dispeller. Same route as dispeller_damage: Deathchaser 573053 applies the Soulrot curse 804660, the dummy casts Remove Lesser Curse 475 at itself after the cast (target_casts) and takes one 805089 hit. Expected 1200 + 788 = 1988; window [1200 x 0.95 + 788 x 0.95, 1200 x 1.05 + 788 x 1.05] = [1889, 2087] (G-19 +-5%): the 1200 base alone or an AP coefficient of 1 (1594) falls outside. DmgClass NONE cannot crit (Unit::SpellDoneCritChance returns 0) and a SpellFamilyName spell of DmgClass NONE never misses (Unit::SpellHitResult); Blessed Resilience 33143 on the dummy stays as a crit guard, 823764 against Shadow/Arcane resists, Precision 1209023 and the Deathchaser fixtures (Soul Infusion 803031, 3 Reaped Souls 500363) as on dispeller_damage. Control: Soulrot not learned, no curse, 0. Reference search 2026-11-30: coa-history 805089 0 events in 186 logs; Soulrot 807085 26 SPELL_DAMAGE in 1 log (no dispel event); nothing found beyond the tooltip, the DBC and the bonus row."
     },
     {
       "spell": 705424,
@@ -16271,6 +16412,62 @@
       "kind": "metric_delta",
       "trigger_spell": 561376,
       "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 562313
+      },
+      "before_expected": 0,
+      "name": "Soulstone Lure (two taunt applications 9.5 sec after the lure)",
+      "variant": "lure_period_2",
+      "label_suffix": "lure_period_2",
+      "expected": 2,
+      "wait_ms": 9500,
+      "observe_source": "Expected written before the run (M-r12-2, second design of the period). Soulstone Lure 561376 (CastingTimeIndex 1, Speed 0) summons the lure 557911, whose LureAI::IsSummonedBy (AscensionReaperSpellContracts.cpp:176-189) casts 561826 on it at once: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313, EffectAmplitude 5000 ms ($561826t1 = 5 sec), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (a tick at apply), so 562313 (instant, taunt MOD_TAUNT + ATTACK_ME on area enemies within 10 yd, DurationIndex 27 = 3000 ms) lands on the dummy at L, L + P, L + 2P after the lure cast. aura_apply_count of 562313 on the dummy counts every Unit::_ApplyAura and every stack/refresh application (CoAGameplayTest.cpp AuraApplyCounter, OnAuraApply at Unit.cpp:5542 and :5683), so each tick counts; the 3000 ms taunt is gone before the next tick anyway (lure_taunt_gone). L lies under 500 ms (lure_taunt reads the taunt at 500 ms) and is a few world ticks here (instant cast, no missile); the simulated clock steps at most 25 ms (lot C prove-49 result.json max_step_ms 25), so a read lags its wait by at most 25 ms. The pair 2 at 9500 ms and 3 at 10900 ms brackets the period: 2 at 9500 needs L + 2P > 9500, P > 4550 with L <= 400; 3 at 10900 needs L + 2P <= 10925, P <= 5463; [4550, 5463] lies inside the 10% bracket [4500, 5500] around 5000 (ADR 1390 (b)), and a 4500 ms or 5500 ms period fails one of the two reads. Real Underwalk 800797 first (561376 needs stealth and form 30), dummy 36 (passive, never attacks the lure, so no horror). Control: no lure cast in the before phase, 0. Reference search 2026-11-30: coa-history Soulstone Lure and 562313: 0 events in 186 logs; nothing found beyond the tooltip and Spell.dbc. This read: 2 applications (ticks at L and L + P) at 9500 ms."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 562313
+      },
+      "before_expected": 0,
+      "name": "Soulstone Lure (three taunt applications 10.9 sec after the lure)",
+      "variant": "lure_period_3",
+      "label_suffix": "lure_period_3",
+      "expected": 3,
+      "wait_ms": 10900,
+      "observe_source": "Expected written before the run (M-r12-2, second design of the period). Soulstone Lure 561376 (CastingTimeIndex 1, Speed 0) summons the lure 557911, whose LureAI::IsSummonedBy (AscensionReaperSpellContracts.cpp:176-189) casts 561826 on it at once: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313, EffectAmplitude 5000 ms ($561826t1 = 5 sec), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (a tick at apply), so 562313 (instant, taunt MOD_TAUNT + ATTACK_ME on area enemies within 10 yd, DurationIndex 27 = 3000 ms) lands on the dummy at L, L + P, L + 2P after the lure cast. aura_apply_count of 562313 on the dummy counts every Unit::_ApplyAura and every stack/refresh application (CoAGameplayTest.cpp AuraApplyCounter, OnAuraApply at Unit.cpp:5542 and :5683), so each tick counts; the 3000 ms taunt is gone before the next tick anyway (lure_taunt_gone). L lies under 500 ms (lure_taunt reads the taunt at 500 ms) and is a few world ticks here (instant cast, no missile); the simulated clock steps at most 25 ms (lot C prove-49 result.json max_step_ms 25), so a read lags its wait by at most 25 ms. The pair 2 at 9500 ms and 3 at 10900 ms brackets the period: 2 at 9500 needs L + 2P > 9500, P > 4550 with L <= 400; 3 at 10900 needs L + 2P <= 10925, P <= 5463; [4550, 5463] lies inside the 10% bracket [4500, 5500] around 5000 (ADR 1390 (b)), and a 4500 ms or 5500 ms period fails one of the two reads. Real Underwalk 800797 first (561376 needs stealth and form 30), dummy 36 (passive, never attacks the lure, so no horror). Control: no lure cast in the before phase, 0. Reference search 2026-11-30: coa-history Soulstone Lure and 562313: 0 events in 186 logs; nothing found beyond the tooltip and Spell.dbc. This read: 3 applications (ticks at L, L + P and L + 2P) at 10900 ms."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
       "measure_actor": "caster",
       "cast_in_before": false,
       "setup_casts": [
@@ -18125,6 +18322,61 @@
       "critical": false,
       "trials": 20,
       "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*.297 term of ${$m1+0+$AP*.36+$sps*.297}. Soulrend 572342 Effect[0] SCHOOL_DAMAGE BasePoints 431, DieSides 33 (432..464, mean 448), SchoolMask 32 Shadow; AP 394 adds int32(0.36 x 394) = 141 (control 589, measured 589.0 by the ap entry). 572342 SpellLevel 60, MaxLevel 67 at level 60: CalculateLevelPenalty 1.0 (Unit.cpp:3713-3723: no penalty below 20, factor (60 + 6) / 60 capped at 1). QA Test +1000 SP 10030 (aura 345, EffectMiscValue 127) in the treatment arm only: + int32(1000 x 0.297) = 297, 886 against 589, ratio 1.504244. Readings that must alert: no SP term 1.0. Soul Infusion 803031 and 3 Reaped Souls 500363 before every trial (the ap entry shape); 823764 removes resists in both arms; non-critical hits."
+    },
+    {
+      "spell": 572342,
+      "kind": "metric_delta",
+      "name": "Soulrend (applied hit at 4000 spell power)",
+      "variant": "applied_hit",
+      "label_suffix": "applied_hit",
+      "quote": "Rend an enemies soul, dealing ${$m1+0+$AP*.36+$sps*.297} Shadow damage,",
+      "trigger_spell": 572342,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 4000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572342,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1777,
+      "after_at_least": 1673,
+      "after_at_most": 1882,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expected written before the run from the tooltip, the DBC and the bonus row (M-r12-3, ADR 0686/0734; Wraithblade 806823 applied_hit shape). Soulrend 572342 (SpellLevel 60, MaxLevel 67, DmgClass 2, SchoolMask 32 Shadow): Effect[0] SCHOOL_DAMAGE BasePoints 431, DieSides 33 (432..464, mean 448); Effect[2] WEAPON_PERCENT_DAMAGE BasePoints -1 (0%); spell_bonus_data 573316 (first rank, rev_20260930_70_reaper_soulrend_coefficients.sql): direct_bonus 0.297, ap_bonus 0.36. Unit::SpellDamageBonusDone adds int32(0.36 x AP 394) = 141 and int32(4000 x 0.297 x CalculateLevelPenalty 1.0) = 1188 (SpellLevel 60 + 6 >= level 60, Unit.cpp:3705-3724). player_spell_power {4000, hit_arm} sets the spell power fixture and records the Shadow spell power read before the judged reading. Expected 448 + 141 + 1188 = 1777 (range 1761..1793); window [573 x 0.95 + 0.297 x 0.95 x 4000, 605 x 1.05 + 0.297 x 1.05 x 4000] = [1673, 1882] (base +-5%, spell power term +-5%, G-19): a hit without the spell power term (573..605) or without the attack power term (1620..1652) falls below it. Soul Infusion 803031 and 3 Reaped Souls 500363 (the cast needs and consumes them), 823764 against Shadow resists, Blessed Resilience 33143 on the dummy (aura 197, -1001 attacker crit chance) removes crits, so one non-critical hit is summed; 572342 has SPELL_ATTR7_NO_ATTACK_DODGE/PARRY and the reference hit rating 10000. Control: no cast before the learn, 0. The sp hit_ratio entry stays as slope evidence (1.5008 / 1.5032 vs 1.504244). Reference search 2026-11-30: coa-history Soulrend 572342 510 SPELL_DAMAGE in 14 logs, 886..18747 (gear and spell power unknown, no per-hit power read); nothing found beyond the tooltip, the DBC and the bonus row."
     },
     {
       "spell": 807721,
@@ -20865,6 +21117,14 @@
         "807740 behaviour_expiry lockout"
       ],
       "arithmetic": "$d = 807740 DurationIndex 27 = SpellDuration 3000 ms (server DBC set 4e4ed9ba): lockout reads the Arcane school prohibited 2876..2926 ms after the interrupt and free 3026..3126 ms after it, an end inside 2876..3126 ms (lot A prove-27)"
+    },
+    {
+      "label": "561376 effect_value #3",
+      "checked_by": [
+        "561376 behaviour_metric_delta lure_period_2",
+        "561376 behaviour_metric_delta lure_period_3"
+      ],
+      "arithmetic": "$/1000;561826t1 = 561826 EffectAmplitude[0] 5000 ms / 1000 = 5 sec (server DBC set 4e4ed9ba); lure_period_2 reads 2 taunt applications on the dummy at 9500 ms and lure_period_3 reads 3 at 10900 ms after the lure (first tick at apply, SPELL_ATTR5_EXTRA_INITIAL_PERIOD): 4550 < P <= 5463 ms, inside the 10% bracket [4500, 5500] (ADR 1390 (b))"
     }
   ]
 }
