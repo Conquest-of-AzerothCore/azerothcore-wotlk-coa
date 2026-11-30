@@ -26,3 +26,20 @@ bounds the lifetime on one side only (at least the last poll, or at most the fir
 alerts when that bound lies wholly outside the band and is otherwise `unmeasured`, never `ok`. `roll_source` (only with a baseline)
 names the server line that rolls the talent outside the forcing modifier, cited in the contract; such entries pool
 `parts`.
+
+`spawn_at_cast: true` (ADR 1355, absent by default) is for a creature summoned inside the trigger's cast, which the
+first spawn poll already sees: the count is read right before the treatment cast and that read, stamped with the
+treatment start, opens the spawn polls (as the baseline form does), so the spawn edge lies in (start, first poll]. A
+creature present before the cast leaves the spawn edge open (`unmeasured`); a lifetime outside the band alerts as in the
+plain form. Ranger Dragonhawk Tamer 573056 with Horn of
+War 800086: spawn in (0, 8] ms, gone in (14974, 15008] ms against 15000.
+
+`setup_casts` (spell ids) and `setup_auras` (`[spell, stacks]` pairs) with `dummy_distance` (ADR 1359, provisional;
+opt-in, absent by default) put the caster in the state the clause names before every trigger cast, in both arms: each
+setup cast is learned once, then cast at the dummy with its cooldown reset, its cost set, its `CasterAuraSpell` set and
+one global cooldown waited; the `setup_auras` are then set on the caster with `set_aura` (Phoenix Plumes needs
+Advantage 804329 stacks before a Skullpiercer trigger) and removed at the end. They are precondition fixtures named in
+the contract (G-21 point 6), never the subject of a check. The treatment reads the owned count right after the setup
+and before the cast, and that read opens the spawn polls as in `spawn_at_cast`, so a creature the setup itself summoned
+reads `unmeasured`. `dummy_distance` stands the dummy outside a minimum range (the ranged setup and trigger casts need
+it). A kill as setup is not modelled.

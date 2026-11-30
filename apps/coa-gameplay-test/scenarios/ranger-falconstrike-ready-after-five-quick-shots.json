@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "name": "Ranger Falconstrike is ready after five Quick Shots, not four (Ranger ADR 0040)",
+  "contract": "Ranger ADR 0040 regression (mentor decision M-r39, claim 156). Falconstrike's talent 573060 reads 'Every 5th Quick Shot within 15 s transforms into Falconstrike' and 'Requires a Ranger's Horn or 5 Quick Shots'. In the Ascension logs the counter 573248 takes doses 1 to 4 on Quick Shots 1 to 4 and the 5th Quick Shot removes it and applies the ready aura 573338 (865 of 868 runs at exactly 5). Four Quick Shots at a dummy 10 yd away leave the counter at 4 doses, no ready aura and Quick Shot unreplaced; the fifth readies Falconstrike (Quick Shot reads 806443, the counter is gone); a Falconstrike cast consumes the ready aura and restores Quick Shot; a Horn of War 800086 readies it at once. Passed only with the ready test of ranger_falconstrike_casts at the counter's maximum stack count.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "ranger",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 10.0,
+      "dy": 0.0
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranger",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 800086
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 573060
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Quick Shot 1 settles",
+      "ms": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Quick Shot 2 settles",
+      "ms": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Quick Shot 3 settles",
+      "ms": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Quick Shot 4 settles",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "The counter holds four doses after four Quick Shots",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 573248,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "Falconstrike is not ready after four Quick Shots",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 573338,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Quick Shot is not replaced after four Quick Shots",
+      "actor": "ranger",
+      "metric": "temporary_spell_replacement",
+      "spell": 572732,
+      "equals": 572732
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Quick Shot 5 settles",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "The fifth Quick Shot readies Falconstrike",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 573338,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Quick Shot is replaced by Falconstrike after the fifth Quick Shot",
+      "actor": "ranger",
+      "metric": "temporary_spell_replacement",
+      "spell": 572732,
+      "equals": 806443,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The counter is consumed by the fifth Quick Shot",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 573248,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 806443
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 806443,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Falconstrike settles",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Falconstrike consumes the ready aura",
+      "actor": "ranger",
+      "metric": "aura_stacks",
+      "spell": 573338,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Quick Shot is restored after Falconstrike",
+      "actor": "ranger",
+      "metric": "temporary_spell_replacement",
+      "spell": 572732,
+      "equals": 572732,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 800086
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 800086
+    },
+    {
+      "action": "wait",
+      "label": "Horn settles",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a Horn still readies Falconstrike at once",
+      "actor": "ranger",
+      "metric": "temporary_spell_replacement",
+      "spell": 572732,
+      "equals": 806443,
+      "within_ms": 2000
+    }
+  ]
+}

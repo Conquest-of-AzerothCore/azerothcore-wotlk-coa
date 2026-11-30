@@ -755,6 +755,24 @@ class EvidenceStatusTest(unittest.TestCase):
         self.assertEqual(evidence_of([claim('Root yourself for 8 sec', label)], [read])[0], [BEHAVIOUR])
         self.assertEqual(evidence_of([claim('Stuns the target for 8 sec', label)], [read])[0], [DATA])
 
+    def test_a_loot_count_is_a_state_read_where_the_clause_promises_a_pocket_or_loot(self):
+        label = '1 behaviour_metric_delta pick_pocket'
+        read = judged(label, BEHAVIOUR_METRIC_DELTA, 'loot_count', contrast=LEARNED_CONTRAST)
+        self.assertEqual(METRIC_EVIDENCE['loot_count'], STATE)
+        self.assertEqual(evidence_of([claim("Pick an enemy target's pocket.", label)], [read])[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([claim('Increases the loot you find.', label)], [read])[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([claim('Stuns the target for 4 sec.', label)], [read])[0], [DATA])
+        unlearned = judged(label, BEHAVIOUR_METRIC_DELTA, 'loot_count')
+        self.assertEqual(evidence_of([claim("Pick an enemy target's pocket.", label)], [unlearned])[0], [DATA])
+
+    def test_mutant_a_loot_count_without_its_row_fails_the_coverage_run(self):
+        label = '1 behaviour_metric_delta pick_pocket'
+        read = judged(label, BEHAVIOUR_METRIC_DELTA, 'loot_count', contrast=LEARNED_CONTRAST)
+        rows = {metric: kind for metric, kind in METRIC_EVIDENCE.items() if metric != 'loot_count'}
+        with mock.patch.dict(METRIC_EVIDENCE, rows, clear=True), \
+                self.assertRaisesRegex(EvidenceError, "metric 'loot_count' has no evidence class"):
+            evidence_of([claim("Pick an enemy target's pocket.", label)], [read])
+
     def test_a_carried_aura_count_is_promised_by_an_empowerment(self):
         label = '1 behaviour_metric_delta empowerment'
         read = judged(label, BEHAVIOUR_METRIC_DELTA, 'carried_aura_count', contrast=LEARNED_CONTRAST)
@@ -1067,6 +1085,7 @@ class EvidenceTablesTest(unittest.TestCase):
     def test_cross_class_guard_a_metric_without_its_evidence_row_is_found(self):
         seeded = {metric: kind for metric, kind in metric_evidence().items() if metric != 'owned_creature_distance_2d'}
         self.assertEqual(self.unclassed_metrics(seeded), {'necromancer.json': ['owned_creature_distance_2d'],
+                                                          'ranger.json': ['owned_creature_distance_2d'],
                                                           'witch_doctor.json': ['owned_creature_distance_2d']})
 
     def test_cross_class_guard_the_sun_cleric_lockout_read_without_its_evidence_row_is_found(self):
@@ -1886,7 +1905,21 @@ class ServerPacketEvidenceTest(unittest.TestCase):
             self.assertEqual(evidence_of([proved], verdicts)[0], [BEHAVIOUR])
 
     def test_server_packet_reads_are_event_reads(self):
-        self.assertEqual({METRIC_EVIDENCE[name] for name in ('server_packets', 'server_packet_u32')}, {EVENT})
+        self.assertEqual({METRIC_EVIDENCE[name]
+                          for name in ('server_packets', 'server_packet_u32', 'server_packet_float')}, {EVENT})
+
+    def test_a_server_packet_float_read_is_behaviour_for_a_leap_clause(self):
+        label = '1 behaviour_metric_delta backstep_backwards'
+        read = judged(label, BEHAVIOUR_METRIC_DELTA, 'server_packet_float', contrast=LEARNED_CONTRAST)
+        self.assertEqual(evidence_of([claim('Leap backwards up to $a1 yds.', label)], [read])[0], [BEHAVIOUR])
+
+    def test_mutant_a_server_packet_float_without_its_row_fails_the_coverage_run(self):
+        label = '1 behaviour_metric_delta backstep_backwards'
+        read = judged(label, BEHAVIOUR_METRIC_DELTA, 'server_packet_float', contrast=LEARNED_CONTRAST)
+        rows = {metric: kind for metric, kind in METRIC_EVIDENCE.items() if metric != 'server_packet_float'}
+        with mock.patch.dict(METRIC_EVIDENCE, rows, clear=True), \
+                self.assertRaisesRegex(EvidenceError, "metric 'server_packet_float' has no evidence class"):
+            evidence_of([claim('Leap backwards up to $a1 yds.', label)], [read])
 
 
 class BonusTermProofTest(unittest.TestCase):

@@ -1,8 +1,8 @@
 from pathlib import Path
 from typing import Callable, Mapping, Sequence
 
-from coverage import (BEHAVIOUR, CLAIM_WORDS, DATA, DECLARED_CLAIMS, claim_rows, clause_claims, clause_coverage,
-                      load_clauses, require_claims, resolved_labels)
+from coverage import (BEHAVIOUR, CLAIM_WORDS, DATA, DECLARED_CLAIMS, PROMISE_OF, claim_rows, clause_claims,
+                      clause_coverage, load_clauses, require_claims, require_promise_sources, resolved_labels)
 from profile import require_server_sha
 from prove import RunOutcome
 
@@ -33,6 +33,7 @@ def clause_rows(clause: dict, present: dict[str, str]) -> list[dict]:
 
 def ledger_rows(ledger: Sequence[dict]) -> Callable[[dict], list[dict]]:
     require_claims(list(ledger))
+    require_promise_sources(list(ledger))
 
     def rows(manifest: dict) -> list[dict]:
         present = manifest_labels(manifest)
@@ -40,8 +41,20 @@ def ledger_rows(ledger: Sequence[dict]) -> Callable[[dict], list[dict]]:
     return rows
 
 
+def promise_sources(rows: list[dict]) -> list[dict]:
+    present = {(row['spell'], row['clause']) for row in rows}
+    named = dict.fromkeys((row['spell'], row[PROMISE_OF]) for row in rows if PROMISE_OF in row)
+    return [{'spell': spell, 'clause': text, 'labels': [], 'kind': 'no_claim'} for spell, text in named
+            if (spell, text) not in present]
+
+
+def with_promise(row: dict, found: list[dict]) -> list[dict]:
+    return [{**entry, PROMISE_OF: row[PROMISE_OF]} for entry in found] if PROMISE_OF in row else found
+
+
 def ledger_evidence(rows: list[dict], outcomes: Sequence[RunOutcome]) -> list[dict]:
-    results = [clause_coverage(rows, outcome.verdicts, outcome.header.get('build')) for outcome in outcomes]
+    judged = promise_sources(rows) + rows
+    results = [clause_coverage(judged, outcome.verdicts, outcome.header.get('build')) for outcome in outcomes]
     sha = [require_server_sha(outcome.header.get('spell_dbc_sha256'), f'verdicts of {outcome.header.get("results")}')
            for outcome in outcomes][0]
     kept = []
@@ -49,7 +62,7 @@ def ledger_evidence(rows: list[dict], outcomes: Sequence[RunOutcome]) -> list[di
         per_run = [result.claim_evidence[index] for result in results]
         statuses = [BEHAVIOUR if {run[claim] for run in per_run} == {BEHAVIOUR} else DATA
                     for claim in range(len(per_run[0]))]
-        kept += claim_rows(row, statuses, sha)
+        kept += with_promise(row, claim_rows(row, statuses, sha))
     return kept
 
 

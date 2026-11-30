@@ -7,7 +7,9 @@
   `fields.target` may name them. The harness `group` step converts a full party to a raid
   (`CoAGameplayTest.cpp` `action == "group"`), and a raid member joins the first subgroup with fewer than five
   (`Group::AddMember`): from `ally5` on, the allies stand in raid subgroups 2..4, outside the caster's party (code
-  reading only), where a party-scoped spell (`TARGET_CHECK_PARTY`, `IsInPartyWith`, `GetPartyMembers`) reads 0.
+  reading only), where a party-scoped spell (`TARGET_CHECK_PARTY`, `IsInPartyWith`, `GetPartyMembers`) reads 0:
+  `ally5` to `ally9` in subgroup 2, `ally10` to `ally14` in subgroup 3 and `ally15` and `ally16` in subgroup 4
+  (ADR 1377), so an area aura capped at ten targets (`MaxAffectedTargets` 10) can be offered twelve recipients.
   Up to seven allies and the caster keep scenario schema 1 (cap 8 players, `run.py` `MAX_PLAYERS`); eight to sixteen
   allies switch the scenario to schema 2 (cap 25, `CoAGameplayTest.cpp` `MaximumPlayers`) and the contract says so
   (ADR 1281, ADR 1343 provisional), so an entry of seven allies or fewer generates as before. With schema 1, a scenario
@@ -21,8 +23,9 @@
   trigger's cast `target`, is `ally5` to `ally16` (or when `sum_all_players: true` with `allies >= 5`), and refused
   otherwise. It cites the code or data line that makes the spell reach raid subgroups 2..4 (for example a script filter
   by `IsInRaidWith`, or a DBC implicit target checked by `TARGET_CHECK_ALLY`), never a run's reading. The contract
-  states it. On each use, the reviewer opens the cited lines and checks that the spell's whole target selection (DBC
-  implicit targets and every script filter) reaches the raid, not only the party (mentor D-56).
+  states it and names the subgroups the read units stand in (ADR 1377). On each use, the reviewer opens the cited lines
+  and checks that the spell's whole target selection (DBC implicit targets and every script filter) reaches the raid,
+  not only the party (mentor D-56).
 - `sum_all_players` (ADR 1343, provisional): `true`, needing at least one ally and `measure_actor: "caster"`. Reads the
   main judged metric on `caster` and every grouped ally (`ally..allyN`) at each moment and judges their total sum
   (enforcing `reach_source` when `allies >= 5`). Useful for raid-wide target-cap proofs (for example `12` of `14`
@@ -104,7 +107,7 @@
   arm's `fields`, right after the main before and after readings, and judges the sums:
   `|sum - expected| <= tolerance`. Every value is a finite number stated with its `source`; no default tolerance. The
   metric needs a `METRIC_EVIDENCE` row that is not a readback. An arm whose `actors` or `fields.target` name `ally5`
-  to `ally9` states its own `reach_source`, as the option's main reading does, with the same review duty; on
+  to `ally11` states its own `reach_source`, as the option's main reading does, with the same review duty; on
   any other arm it is refused. A ratio reads two arms, so a ratio over such an arm rests on that arm's
   `reach_source`.
 - A ratio-only arm `{actors, metric, count_metric, fields?, source, reach_source?}` omits `before_expected`,

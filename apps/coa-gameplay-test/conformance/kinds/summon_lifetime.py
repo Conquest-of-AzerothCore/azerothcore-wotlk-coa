@@ -3,13 +3,13 @@ import math
 from pathlib import Path
 
 from behaviours import (BEHAVIOUR_METRIC_DELTA, FORCED_CHANCE_OP, FORCED_CHANCE_OWNER_AURA, FORCED_CHANCE_PERCENT,
-                        behaviour_entry, prose_rule, waited_ms)
+                        behaviour_entry, dummy_placement, dummy_placement_text, prose_rule, waited_ms)
 from bonus import bonus_band
 from compare import Run, Verdict, missing_measurement
 from hits import creature_fixture, timed
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
 from tooltip import Records
-from values import Expectation, GCD_WAIT_MS, TARGET, dataset, facts_of
+from values import Expectation, GCD_WAIT_MS, TARGET, dataset, facts_of, required_aura_steps
 
 KIND = 'summon_lifetime'
 ORDER = 8
@@ -36,6 +36,10 @@ class SummonLifetimeSpec:
     baseline_count: int = 0
     baseline_ms: int | None = None
     roll_source: str = ''
+    spawn_at_cast: bool = False
+    setup_casts: tuple[int, ...] = ()
+    setup_auras: tuple[tuple[int, int], ...] = ()
+    dummy_distance: float | None = None
 
 
 def summon_lifetime_mark(spec: SummonLifetimeSpec, phase: str, mark: str) -> str:
@@ -56,6 +60,7 @@ def summon_lifetime_scenario(class_file: dict, spec: SummonLifetimeSpec) -> tupl
         raise ValueError(f'{spec.spell} summon_lifetime names a roll_source only with a baseline')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'summon_lifetime', spec.quote, float(spec.expected_ms))
+    distance = dummy_placement(records, spec.spell, spec.dummy_distance, None)
     facts = facts_of(records, spec.trigger_spell)
     count = {'entry': spec.entry}
     polls = {}
@@ -91,28 +96,47 @@ def summon_lifetime_scenario(class_file: dict, spec: SummonLifetimeSpec) -> tupl
                 measurement(summon_lifetime_mark(spec, 'control', 'expired count'), CASTER, 'owned_creature_count',
                             **count)]
 
+    def setup_steps() -> list[dict]:
+        steps = []
+        for spell in spec.setup_casts:
+            setup = facts_of(records, spell)
+            steps += ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spell}]
+                      + ([{'action': 'set_power', 'actor': CASTER, 'power': setup.power_type,
+                           'value': setup.mana_cost}] if setup.mana_cost > 0 else [])
+                      + required_aura_steps(setup)
+                      + [{'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': TARGET},
+                         {'action': 'wait', 'label': 'setup cast global cooldown', 'ms': GCD_WAIT_MS}])
+        return steps + [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
+                        for spell, stacks in spec.setup_auras]
+
     def pre_cast_steps() -> list[dict]:
-        if not spec.baseline_count:
+        if not (spec.baseline_count or spec.spawn_at_cast or spec.setup_casts or spec.setup_auras):
             return []
         return [measurement(summon_lifetime_mark(spec, 'treatment', 'pre count'), CASTER, 'owned_creature_count',
                             **count)]
 
-    steps = (base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': spec.trigger_spell},
-                                       {'action': 'spell_mod_mutant', 'actor': CASTER, 'spell': spec.talent,
-                                        'op': FORCED_CHANCE_OP, 'percent': FORCED_CHANCE_PERCENT}]
-             + cast('control') + [{'action': 'wait', 'label': 'control trigger', 'ms': spec.stop_ms}] + stop()
+    steps = (base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': spec.trigger_spell}]
+             + [{'action': 'learn', 'actor': CASTER, 'spell': spell}
+                for spell in dict.fromkeys(spec.setup_casts) if spell != spec.trigger_spell]
+             + [{'action': 'spell_mod_mutant', 'actor': CASTER, 'spell': spec.talent,
+                 'op': FORCED_CHANCE_OP, 'percent': FORCED_CHANCE_PERCENT}]
+             + setup_steps() + cast('control')
+             + [{'action': 'wait', 'label': 'control trigger', 'ms': spec.stop_ms}] + stop()
              + [{'action': 'wait', 'label': 'control settle', 'ms': GCD_WAIT_MS},
                 measurement(summon_lifetime_mark(spec, 'control', 'count'), CASTER, 'owned_creature_count', **count)]
              + baseline_expiry_steps()
              + [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent}]
-             + pre_cast_steps() + cast('treatment') + [{'action': 'wait', 'label': 'to the spawn window', 'ms': spawn_low}]
+             + setup_steps() + pre_cast_steps() + cast('treatment')
+             + [{'action': 'wait', 'label': 'to the spawn window', 'ms': spawn_low}]
              + poll('spawn', spawn_low, spawn_high))
     polled = spawn_low + len(polls['spawn']) * SUMMON_LIFETIME_POLL_MS
     steps += ([{'action': 'wait', 'label': 'to the trigger stop', 'ms': max(1, spec.stop_ms - polled)}] + stop()
               + [{'action': 'wait', 'label': 'to the end window', 'ms': end_low - max(spec.stop_ms, polled + 1)}]
               + poll('end', end_low, end_high)
               + [{'action': 'set_aura', 'actor': CASTER, 'spell': FORCED_CHANCE_OWNER_AURA, 'stacks': 0},
-                 measurement(summon_lifetime_mark(spec, 'treatment', 'released'), CASTER, 'spell_mod_mutants')])
+                 measurement(summon_lifetime_mark(spec, 'treatment', 'released'), CASTER, 'spell_mod_mutants')]
+              + [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0}
+                 for spell, _ in spec.setup_auras])
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour summon lifetime'
@@ -125,11 +149,12 @@ def summon_lifetime_scenario(class_file: dict, spec: SummonLifetimeSpec) -> tupl
                      f'{SUMMON_LIFETIME_POLL_MS} ms in {spec.spawn_window} and {spec.end_window} ms after the cast, '
                      f'the trigger aura removed at {spec.stop_ms} ms so one creature is summoned; its lifetime, '
                      f'bracketed by the polls, must be {spec.expected_ms} ms within the G-19 band.'
-                     + baseline_contract(spec)),
+                     + baseline_contract(spec) + spawn_at_cast_contract(spec) + setup_contract(spec)
+                     + dummy_placement_text(distance)),
         'players': [player_fixture(class_file)],
-        'creatures': [creature_fixture(class_file)],
+        'creatures': [creature_fixture(class_file, distance)],
         'steps': steps}
-    if spec.baseline_count:
+    if spec.baseline_count or spec.spawn_at_cast or spec.setup_casts or spec.setup_auras:
         polls['spawn'] = [[summon_lifetime_mark(spec, 'treatment', 'start'),
                            summon_lifetime_mark(spec, 'treatment', 'pre count')], *polls['spawn']]
     model = {'kind': 'summon_lifetime', 'metric': 'owned_creature_count', 'quote': entry.quote,
@@ -162,6 +187,50 @@ def baseline_contract(spec: SummonLifetimeSpec) -> str:
                f'parts that roll no summon are left out of the pool.' if spec.roll_source else ''))
 
 
+def spawn_at_cast_contract(spec: SummonLifetimeSpec) -> str:
+    if not spec.spawn_at_cast or spec.baseline_count:
+        return ''
+    return (f' The creature may appear at the cast instant: the count is read right before the treatment cast (0, '
+            f'else the spawn edge is unmeasured) and that read, stamped with the cast start, opens the spawn polls, '
+            f'so the spawn edge lies in (cast start, first poll].')
+
+
+def setup_contract(spec: SummonLifetimeSpec) -> str:
+    if not (spec.setup_casts or spec.setup_auras):
+        return ''
+    casts = (f'{", ".join(str(spell) for spell in spec.setup_casts)} is cast at the dummy (cooldown reset, cost set, '
+             f'one global cooldown waited), ' if spec.setup_casts else '')
+    listed = ", ".join(f"{spell} is set on the caster with {stacks} stack(s)" for spell, stacks in spec.setup_auras)
+    auras = f'{listed} with set_aura, ' if spec.setup_auras else ''
+    return (f' Setup before each trigger cast, in both arms: {casts}{auras}and the count is read 0 right after it in '
+            f'the treatment (else the spawn edge is unmeasured). These are precondition fixtures that put the caster '
+            f'in the state the clause names, not the subject of any check, and the auras are removed at the end.')
+
+
+def setup_casts_of(entry: dict) -> tuple[int, ...]:
+    raw = entry.get('setup_casts', ())
+    if not isinstance(raw, (list, tuple)) or any(type(spell) is not int or spell <= 0 for spell in raw):
+        raise ValueError(f"{entry['spell']} summon_lifetime setup_casts is a list of spell ids, not {raw!r}")
+    return tuple(raw)
+
+
+def setup_auras_of(entry: dict) -> tuple[tuple[int, int], ...]:
+    raw = entry.get('setup_auras', ())
+    if not isinstance(raw, (list, tuple)) or any(
+            not isinstance(item, (list, tuple)) or len(item) != 2 or any(type(value) is not int or value <= 0
+                                                                         for value in item) for item in raw):
+        raise ValueError(f"{entry['spell']} summon_lifetime setup_auras is a list of [spell, stacks] with both above "
+                         f"0, not {raw!r}")
+    return tuple((spell, stacks) for spell, stacks in raw)
+
+
+def spawn_at_cast_of(entry: dict) -> bool:
+    value = entry.get('spawn_at_cast', False)
+    if type(value) is not bool:
+        raise ValueError(f"{entry['spell']} summon_lifetime spawn_at_cast is true or false, not {value!r}")
+    return value
+
+
 def summon_lifetime_spec(entry: dict) -> SummonLifetimeSpec:
     return SummonLifetimeSpec(entry['spell'], entry['name'], entry['quote'], int(entry['talent']),
                               int(entry['trigger_spell']), int(entry['stop_ms']), int(entry['entry']),
@@ -169,7 +238,8 @@ def summon_lifetime_spec(entry: dict) -> SummonLifetimeSpec:
                               tuple(int(value) for value in entry['end_window']), entry.get('cast_power'),
                               entry.get('label_suffix', ''), int(entry.get('baseline_count', 0)),
                               None if entry.get('baseline_ms') is None else int(entry['baseline_ms']),
-                              str(entry.get('roll_source', '')))
+                              str(entry.get('roll_source', '')), spawn_at_cast_of(entry), setup_casts_of(entry),
+                              setup_auras_of(entry), entry.get('dummy_distance'))
 
 
 def summon_lifetime_edge(run: Run, polls: list, start: float, rising: bool,

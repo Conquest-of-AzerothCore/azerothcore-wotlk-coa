@@ -392,6 +392,13 @@ jumps ahead to it, and the real clock runs the case in single mode with a fixed 
 `realm_local_start`. Optional `creature_scaling: true` enables CoA creature scaling with its built-in multipliers
 for that case, whatever the module config says, and restores the configured state when the case ends; the batch
 runs such a case exclusively because the setting is process-global. Optional
+`dungeon_difficulty: {"heroic": {"health": 150, "physical_damage": 200, "magic_damage": 50}}` replaces the
+`CoA.DungeonDifficulty.Heroic.*` percentages for that case (an omitted field is 100, each 5-1100) and is likewise
+run exclusively. `"maps": {"34": {"health": 150, "physical_damage": 200, "magic_damage": 50}}` inside `heroic`
+replaces the `CoA.DungeonDifficulty.Heroic.Map*` overrides, one object per map id with each field optional (an omitted
+one falls back to the global value). A creature summoned by a player is never scaled, so summon a measured creature
+with `unowned`.
+Optional
 `vanity_ownership: {"unlock_all": false, "starter_items": [98457]}` replaces `CoA.UnlockAllVanity` and
 `CoA.StarterVanityItems` for that case in the same way, and is likewise run exclusively. Optional
 `two_side: {"trade": true, "mail": false}` sets `AllowTwoSide.Trade` and `AllowTwoSide.Interaction.Mail` for that
@@ -787,8 +794,8 @@ next swing (0 when ready). `aura_amplitude_ms` reads an aura effect's periodic i
 `forced_forward` reads the server's force-movement flag; it does not simulate client movement or navigation.
 `cast_remaining_ms` requires `spell` and returns its active cast/channel timer, or zero when inactive.
 `cast_pushback_ms` reads the player's cumulative native cast-delay notifications, excluding elapsed cast time.
-`weapon_damage_min` reads the calculated minimum damage, including weapon-dependent passive bonuses;
-optional `hand` selects main hand (0, default), off hand (1), or ranged (2).
+`weapon_damage_min` and `weapon_damage_max` read the calculated minimum and maximum damage, including
+weapon-dependent passive bonuses; optional `hand` selects main hand (0, default), off hand (1), or ranged (2).
 `spell_critical_damage` requires `spell` and `target` and calculates a critical hit from a fixed base of 1000,
 including native critical damage modifiers, without executing an attack or applying mitigation.
 `armor_reduced_damage` requires `spell` and `target` and applies native armor mitigation to a fixed base of
@@ -851,7 +858,8 @@ damage events, or sum their post-mitigation damage, from the actor's native comb
 filters the victim, `pet: true` selects the actor's current pet as caster, `caster` selects another actor such
 as a creature fixture, and `critical` filters critical or noncritical hits. `blocked` keeps only the direct hits
 whose log reports (true) or lacks (false) a blocked amount; periodic damage is never blocked. `resisted` does the same
-with the log's resisted amount; periodic damage always reads unresisted. `periodic` keeps only the periodic aura
+with a direct log's resisted amount; this filter reads every periodic tick as unresisted, although the server sends a
+tick's resisted amount (`spell_resist_total` with `periodic: true` reads it). `periodic` keeps only the periodic aura
 ticks (true) or only the direct hits (false) of the spell. Values accumulate
 throughout the scenario; use snapshots and `relative_to` around a cast.
 `spell_damage_min` and `spell_damage_max` read the smallest and largest hit in the same filtered sample.
@@ -867,7 +875,9 @@ without the creature is observable (a hit a spell magnet redirected to a summon)
 They exclude zero damage, melee swing packets, and healing, and do not test network delivery.
 `spell_log_count`, `spell_absorb_total` and `spell_resist_total` read the same native direct spell damage logs,
 including a hit that an absorb took whole: they count the logs of `spell`, or sum the absorbed or the resisted amount
-each log reports. They take the `caster`, `target` and `critical` filters; periodic logs are not read.
+each log reports. They take the `caster`, `target` and `critical` filters. `periodic: true` reads the periodic damage
+logs (`SMSG_PERIODICAURALOG` of a periodic damage aura, with their absorbed and resisted amounts) in place of the direct
+ones; without it, or with `false`, only direct logs are read.
 `spell_damage_with_resist_total` reads the same logs with the same filters and sums each log's landed damage plus its
 resisted amount, so a partial resist does not lower it; absorbed damage stays excluded.
 `spell_resist_chance` reads back, in percentage points, the average resist the player's spells of `school` (1..6) meet

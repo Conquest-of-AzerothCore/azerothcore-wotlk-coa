@@ -26,3 +26,11 @@ each cast of the trigger spell by the caster, named in the contract and the mode
 
 - Templar 19 and Necromancer 23 regenerate byte-identical (no entry states the option).
 - Witch Hunter: `681156 behaviour_metric_delta hunt_mana` (Hunt branch of the clause).
+
+## Amendment (Ranger tool lane 19, mentor decision M-r35 item 4)
+
+The bound is 20 yd, not 40. `run.py validate` refuses a `relocate` step whose `dx`, `dy` or `dz` lies outside -20 to
+20 (apps/coa-gameplay-test/run.py:933-934), so a shift of 21 to 40 yd generated and then failed at scenario
+validation: a late refusal, never a wrong measurement. `MAX_SHIFT_YD` is 20, the option refuses 21 and -21 at
+generation, and `test_a_shift_is_nonzero_and_bounded` keeps 20 and -20 valid. Every `relocate_before_trigger` in
+`classes/*.json` lies within 20 yd, so no generated scenario changes.

@@ -28,6 +28,11 @@ ALLY = 'ally'
 ALLY_CASTS_KEY = 'value_ally_casts'
 VALUE_REAGENTS_KEY = 'value_reagents'
 HONOUR_MIN_RANGE_KEY = 'honour_min_range'
+SKIP_RANKS_ABOVE_LEVEL_KEY = 'skip_ranks_above_level'
+MISSILE_WAIT_AT_MELEE_DISTANCE_KEY = 'missile_wait_at_melee_distance'
+SPELL_ATTR0_COOLDOWN_ON_EVENT = 0x02000000
+COOLDOWN_ON_EVENT_RULE = ('; read after cancelling the rank\'s own aura: SPELL_ATTR0_COOLDOWN_ON_EVENT holds the '
+                          'cooldown until the aura is removed (Aura::_UnapplyForTarget, Player::SendCooldownEvent)')
 MISSILE_WAIT_AT_DUMMY_KEY = 'missile_wait_at_dummy'
 BASE_MANA_POWER_COST_KEY = 'base_mana_power_cost'
 BASE_HEALTH_KEY = 'base_health'
@@ -165,22 +170,29 @@ def armed_for(class_file: dict, records: Records, rank_id: int) -> dict:
     return armed(class_file, weapon_requirement(records, rank_id, class_file), rank_id)
 
 
-def honour_min_range(class_file: dict | None) -> bool:
-    if class_file is None or HONOUR_MIN_RANGE_KEY not in class_file:
+def class_flag(class_file: dict | None, key: str) -> bool:
+    if class_file is None or key not in class_file:
         return False
-    value = class_file[HONOUR_MIN_RANGE_KEY]
+    value = class_file[key]
     if type(value) is not bool:
-        raise ValueError(f'{HONOUR_MIN_RANGE_KEY} must be a boolean')
+        raise ValueError(f'{key} must be a boolean')
     return value
+
+
+def honour_min_range(class_file: dict | None) -> bool:
+    return class_flag(class_file, HONOUR_MIN_RANGE_KEY)
+
+
+def skip_ranks_above_level(class_file: dict | None) -> bool:
+    return class_flag(class_file, SKIP_RANKS_ABOVE_LEVEL_KEY)
+
+
+def missile_wait_at_melee_distance(class_file: dict | None) -> bool:
+    return class_flag(class_file, MISSILE_WAIT_AT_MELEE_DISTANCE_KEY)
 
 
 def missile_wait_at_dummy(class_file: dict | None) -> bool:
-    if class_file is None or MISSILE_WAIT_AT_DUMMY_KEY not in class_file:
-        return False
-    value = class_file[MISSILE_WAIT_AT_DUMMY_KEY]
-    if type(value) is not bool:
-        raise ValueError(f'{MISSILE_WAIT_AT_DUMMY_KEY} must be a boolean')
-    return value
+    return class_flag(class_file, MISSILE_WAIT_AT_DUMMY_KEY)
 
 
 def cast_distance(records: Records, spell_id: int, min_range: bool = False) -> float:
@@ -332,10 +344,21 @@ def pay_power_steps(power_type: int, cost: int, actor: str = CASTER) -> list[dic
     return [{'action': 'set_power', 'actor': actor, 'power': power_type, 'value': cost}]
 
 
-def required_aura_steps(facts: RankFacts) -> list[dict]:
+def stacks_set_since_last_cast(steps: list[dict], spell: int) -> int | None:
+    for step in reversed(steps):
+        if step.get('action') == 'cast':
+            return None
+        if (step.get('action') == 'set_aura' and step.get('spell') == spell and step.get('actor') == CASTER
+                and 'target' not in step):
+            return step['stacks'] if step['stacks'] > 0 else None
+    return None
+
+
+def required_aura_steps(facts: RankFacts, preceding: list[dict] | None = None) -> list[dict]:
     if not facts.caster_aura_spell:
         return []
-    return [{'action': 'set_aura', 'actor': CASTER, 'spell': facts.caster_aura_spell, 'stacks': 1}]
+    stacks = 1 if preceding is None else stacks_set_since_last_cast(preceding, facts.caster_aura_spell) or 1
+    return [{'action': 'set_aura', 'actor': CASTER, 'spell': facts.caster_aura_spell, 'stacks': stacks}]
 
 
 def cast_aura_entry(aura) -> tuple[int, int]:
@@ -469,6 +492,12 @@ FIXTURE_MAX_HEALTH = 10000
 def fixture_health_step(actor: str, pct: int) -> dict:
     value = (pct * FIXTURE_MAX_HEALTH) // 100
     return {'action': 'set_health', 'actor': actor, 'value': value, 'maximum': FIXTURE_MAX_HEALTH}
+
+
+def cooldown_starts_on_aura_removal(records: Records, rank_id: int, facts: RankFacts) -> bool:
+    return (bool(records.field('Spell', rank_id, 'Attributes') & SPELL_ATTR0_COOLDOWN_ON_EVENT)
+            and any(facts.effects[effect] and facts.aura_names[effect] and facts.target_a[effect] in SELF_TARGETS
+                    for effect in EFFECTS))
 
 
 def first_aura_effect(facts: RankFacts, removed: frozenset[int] = frozenset()) -> int | None:
@@ -758,6 +787,7 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
                             'referenced value does not depend on caster state')
     measured: list[dict] = []
     after_cast: list[dict] = []
+    after_removal: list[dict] = []
     ally_grant_proofs: list[dict] = []
     expectations: list[Expectation] = []
     periodic_totals: list[dict] = []
@@ -1016,8 +1046,14 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
                                 and not power_cost.rule.startswith(UNREADABLE))
         if facts.recast_ms > 0:
             label = f'{rank_id} cooldown_ms'
-            after_cast.append(measurement(label, CASTER, 'cooldown_ms', spell=rank_id))
-            expect(label, 'cooldown_ms', None, str(facts.recast_ms), 'max(RecoveryTime, CategoryRecoveryTime)')
+            cooldown_read = measurement(label, CASTER, 'cooldown_ms', spell=rank_id)
+            rule = 'max(RecoveryTime, CategoryRecoveryTime)'
+            if cooldown_starts_on_aura_removal(records, rank_id, facts):
+                after_removal.extend([{'action': 'cancel_aura', 'actor': CASTER, 'spell': rank_id}, cooldown_read])
+                rule += COOLDOWN_ON_EVENT_RULE
+            else:
+                after_cast.append(cooldown_read)
+            expect(label, 'cooldown_ms', None, str(facts.recast_ms), rule)
             cast_wanted = True
     target_aura_steps = value_target_auras(class_file, rank_id)
     if target_aura_steps and not cast_wanted:
@@ -1061,7 +1097,8 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             for step in after_cast)
         distance = (target_distance_override if target_distance_override is not None
                     else cast_distance(records, rank_id, use_min_range))
-        travel_ms = (missile_wait_ms(records, rank_id, distance, force=wait_at_dummy or destination_unit == TARGET)
+        force_wait = wait_at_dummy or destination_unit == TARGET or missile_wait_at_melee_distance(class_file)
+        travel_ms = (missile_wait_ms(records, rank_id, distance, force=force_wait)
                      if is_hostile(facts) or destination_unit == TARGET else 0)
         if travel_ms:
             cast_steps.append({'action': 'wait', 'label': MISSILE_WAIT_LABEL, 'ms': travel_ms})
@@ -1079,7 +1116,7 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             + [{'action': 'learn', 'actor': CASTER, 'spell': gating} for gating in sorted(known_spells)]
             + [{'action': 'learn', 'actor': CASTER, 'spell': setup} for setup in ally_cast or ()])
     budget = min(MAX_SCENARIO_STEPS - len(learn) - len(measured) - len(cast_steps) - len(after_cast)
-                 - len(ally_grant_proofs), READ_BUDGET_MS // READ_STEP_MS)
+                 - len(after_removal) - len(ally_grant_proofs), READ_BUDGET_MS // READ_STEP_MS)
     sampled, samples = sampled_reads(measured, rolled, budget)
     expectations = [replace(item, model={**(item.model or {}), 'samples': samples[item.label]})
                     if item.check == 'effect_value' and item.label in samples else item for item in expectations]
@@ -1091,7 +1128,7 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
         'contract': ('No-combat check of the effect values, cost, cooldown and aura of one rank against its tooltip.'
                      + percent_contract),
         'players': [player_fixture(class_file)],
-        'steps': learn + sampled + cast_steps + after_cast + ally_grant_proofs}
+        'steps': learn + sampled + cast_steps + after_cast + after_removal + ally_grant_proofs}
     summon_target = summon_reads and is_hostile(facts_of(records, summon_carrier['summon']))
     if (is_hostile(facts) or destination_unit == TARGET or summon_target or target_aura_steps) and cast_wanted:
         placed = (rank_id if is_hostile(facts) or destination_unit == TARGET or target_aura_steps

@@ -15,6 +15,15 @@ removes it, and removes `clear_auras` before every strike (precondition fixtures
   at most `residual` / 6 per run: the smallest trials per part whose exact binomial false-fail through the judge
   (every resisted count the judge does not pass) meets it, stated per arm in the contract. Labels `<suffix>`
   (control and treatment) and `<suffix>_low_health` (control and low health).
+- `mode: "added"` (ADR 1382, provisional): a resist chance the engine adds to the same roll as the stock miss
+  (`SPELL_AURA_MOD_MECHANIC_RESISTANCE`, `Unit::MagicSpellHitResult`: `tmp += GetMechanicResistChance * 100`).
+  `added_chance_pct` a is required, `low_health_pct` refused. Control trials, then a real learn of `spell`, then
+  treatment trials. Expected shares: p and p + a. Both arms pooled and sized as in the rate mode (the residual split
+  over the two arms); one label `<suffix>` (control and treatment). The strike must have no diminishing returns
+  group on a player: every root, stun or other mechanic aura of a family other than 1 diminishes
+  (`GetDiminishingReturnsGroupForSpell`, `DRTYPE_PLAYER`), so a player is immune after three landings in 15 s and the
+  trials read immunity, not the roll. Ranger: Dirty Fighter 705044 (Grasping Void 993738, SpellFamilyName 1,
+  p 0.0399, a 0.25).
 - `mode: "lockout"`: a real learn first; per trial a priming strike, primed when `lockout_aura` is on the caster
   300 ms later. `locked_trials` per part strike again `locked_gap_ms` after the primed read: primed trials resist at
   p, the others at 1 - (1 - p)^2: each group's Wilson interval at the z of `residual` / 12 holds its chance and its

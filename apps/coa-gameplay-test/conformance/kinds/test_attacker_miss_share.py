@@ -282,5 +282,72 @@ class SpellClampTests(unittest.TestCase):
         self.assertEqual(verdict_evidence(verdict, SPELL_CLAMP['quote'], {}), BEHAVIOUR)
 
 
+DUST = {'spell': 807820, 'name': 'Dust Toss (the dusted attacker misses every swing)', 'kind': 'attacker_miss_share',
+        'quote': 'reducing their chance to hit by 100%', 'cast_spell': 807820, 'aura': 807820, 'expected': 100,
+        'attackers': 1, 'caster_auras': [801345], 'arm_ms': 35000, 'cycle_ms': 3500, 'settle_ms': 1200}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FullReductionTests(unittest.TestCase):
+    def built(self, **changes):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), {**DUST, **changes})
+        return scenario, expectation
+
+    def judged(self, control: tuple[int, int], treated: tuple[int, int]):
+        _, expectation = self.built()
+        values = AttackerMissShareTests.values(None, expectation, control, treated)
+        return share.POOLED_JUDGE(base_verdict(expectation), [FakeRun(values)], expectation.model)
+
+    def test_every_cast_is_framed_by_the_caster_aura_and_the_model_expects_every_swing_to_miss(self):
+        scenario, expectation = self.built()
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast']
+        self.assertEqual(len(casts), 1 + DUST['arm_ms'] // DUST['cycle_ms'])
+        for index in casts:
+            self.assertEqual((steps[index]['spell'], steps[index]['target']), (807820, 'attacker1'))
+            self.assertEqual(steps[index + 1], {'action': 'cancel_aura', 'actor': 'caster', 'spell': 801345})
+            aura = max(before for before in range(index) if steps[before]['action'] == 'set_aura')
+            self.assertEqual(steps[aura], {'action': 'set_aura', 'actor': 'caster', 'spell': 801345, 'stacks': 1})
+            self.assertEqual({step['action'] for step in steps[aura + 1:index]}, {'set_power', 'reset_cooldown'})
+        self.assertEqual(len([step for step in steps if step['action'] == 'set_aura']), len(casts))
+        self.assertEqual(expectation.model['expected'], 100.0)
+        self.assertIs(expectation.model['full_reduction'], True)
+        self.assertIn('caster aura 801345 set right before every cast of 807820', expectation.model['fixture'])
+        self.assertIn('every swing of the treatment arm is expected to miss', scenario['contract'])
+        self.assertEqual(len(scenario['creatures']), 1)
+
+    def test_a_plain_entry_keeps_its_model_and_contract(self):
+        scenario, [expectation] = behaviour_scenario(class_file(), ENTRY)
+        self.assertNotIn('full_reduction', expectation.model)
+        self.assertNotIn('cancel_aura', [step['action'] for step in scenario['steps']])
+        self.assertIn('within 3 points of the 0 to 60% miss clamp is unmeasured.', scenario['contract'])
+
+    def test_every_swing_missing_passes_and_the_sixty_percent_clamp_alerts(self):
+        verdict = self.judged((40, 800), (800, 800))
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertEqual((verdict.measured, verdict.expected), (100.0, 100.0))
+        self.assertEqual(self.judged((40, 800), (790, 800)).status, 'ok')
+        clamped = self.judged((40, 800), (480, 800))
+        self.assertEqual(clamped.status, 'alert', clamped.explanation)
+        self.assertAlmostEqual(clamped.measured, 60.0)
+        self.assertEqual(self.judged((40, 800), (40, 800)).status, 'alert')
+
+    def test_a_control_near_full_misses_or_a_short_arm_is_not_judged(self):
+        self.assertEqual(self.judged((770, 800), (800, 800)).status, 'unmeasured')
+        self.assertEqual(self.judged((40, 800), (99, 99)).status, 'unmeasured')
+        self.assertEqual(self.judged((5, 100), (97, 100)).status, 'insufficient_trials')
+
+    def test_entries_the_full_reduction_cannot_measure_are_refused(self):
+        refused = [{'quote': 'reducing their chance to hit by'}, {'expected': 50}, {'caster_auras': 801345},
+                   {'caster_auras': [801345, 801345]}, {'caster_auras': [0]}, {'cycle_ms': 4000, 'arm_ms': 40000},
+                   {'settle_ms': 900}]
+        for changes in refused:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.built(**changes)
+        with self.assertRaises(ValueError):
+            behaviour_scenario(class_file(), {**ENTRY, 'expected': 100, 'quote': ENTRY['quote']})
+
+
 if __name__ == '__main__':
     unittest.main()
