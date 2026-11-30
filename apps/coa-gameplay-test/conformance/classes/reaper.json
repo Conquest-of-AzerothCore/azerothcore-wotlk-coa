@@ -595,7 +595,7 @@
         "target": "dummy",
         "spell": 133
       },
-      "observe_source": "300969 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (MiscValue 127), BasePoints -4 + 1 = -5 (). Voidwarding 560002 Effect[0] is the same area aura 87 at -5% (Cultist), a member of spell_group 2000185 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, rev_20260909_10_raid_damage_reduction_group.sql) with Charmed Plating 300974; the test world DB lists no group for 300969. The caster's SpellDamageBonusTaken of a 1000 Fireball 133 from the dummy reads 1000 with neither, 950 with 300969 alone and must stay 950 (strongest -5%), not about 902 (summed), with 560002 learned too (fixture only)."
+      "observe_source": "300969 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (MiscValue 127), BasePoints -4 + 1 = -3 ($s1). Voidwarding 560002 Effect[0] is the same area aura 87 at -3% (Cultist), a member of spell_group 2000185 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, rev_20260909_10_raid_damage_reduction_group.sql) with Charmed Plating 300974; rev_20261130_81_reaper_ethereal_guard_stack_group.sql adds 300969 to that group. The caster's SpellDamageBonusTaken of a 1000 Fireball 133 from the dummy reads 1000 with neither, 970 with 300969 alone and must stay 970 (the highest -3% of the exclusive group), not 940 (summed, prove-02 before the row), with 560002 learned too (fixture only)."
     },
     {
       "spell": 92147,
@@ -5177,6 +5177,309 @@
       "expected": 0,
       "target_entry": 69,
       "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "spell": 806844,
+      "name": "Requiem (damage, +1000 attack power: the $AP*0.4 term)",
+      "kind": "hit_ratio",
+      "variant": "ap",
+      "label_suffix": "ap",
+      "quote": "Swing at enemies around you in a fury of souls, dealing ${$m1+0+$AP*0.4} Shadowfrost Damage,",
+      "expected": 1.90192,
+      "observe_spell": 806844,
+      "learn": [
+        806844
+      ],
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Requiem 806844 (the level-60 rank) Effect[0] SCHOOL_DAMAGE BasePoints 259 + 1..54 = 260-313 (mean 286.5, $m1; RealPointsPerLevel 3.6 from BaseLevel 60 adds 0 at 60), SchoolMask 48 Shadowfrost, DmgClass 2. The $AP*0.4 term comes from the first-rank row (805717, ap_bonus 0.4) of rev_20261130_10_reaper_power_coefficients.sql, read through the first-rank fallback; Unit::SpellDamageBonusDone adds int32(0.4 x AP) (Unit.cpp:10031-10040). Reference attack power 394 (class file reference_stats): 286.5 + 157 = 443.5; with QA Test +1000 Melee and Ranged AP 10031 on the caster in the treatment arm only (1394): 286.5 + 557 = 843.5; ratio 1.90192 (+90.2%, band 4.5 points). Without the term the ratio is 1.0. Precondition fixtures set before every trial in both arms: 3 Reaped Souls 500363 (consumed by each cast) and Soul Infusion 803031 (CasterAuraSpell), beeg spellpen 823764 (no partial resists of the Shadowfrost hit; the fix lane read a 12% resisted share without it). Non-critical hits on the dummy; the percent damage modifiers of both arms cancel in the ratio. Live: coa-history name Requiem, rank 806842 148 hits mean 750 (caster attack power unknown; fix-lane note-806844-requiem.md); the level-60 rank has no live events."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (Soul Bolt damage, +1000 attack power: the $AP*.4 term)",
+      "kind": "hit_ratio",
+      "variant": "soul_bolt_ap",
+      "label_suffix": "soul_bolt_ap",
+      "quote": "each dealing ${$500627m1*$<scalingbp>+$AP*.4} Shadowfrost Damage to enemies in a line.",
+      "expected": 1.5,
+      "observe_spell": 500627,
+      "cast_spell": 500631,
+      "cast_wait_ms": 7000,
+      "learn": [
+        500631
+      ],
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            500363,
+            3
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500363,
+            3
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "expected_source": "Soul Bolt 500627 Effect[0] SCHOOL_DAMAGE BasePoints 649 + 1..5 = 650-654 ($500627m1), SchoolMask 32, DmgClass 1; AscensionScalingBaseData.h:125 lists 500627 effect 0, so ascension_scaling_base (AscensionScalingBase.cpp:13-16, 36-53) multiplies the base by ScalingBase(60) = 0.0267292 + 0.0048541 x 60 + 0.00018596 x 3600 = 0.98743 ($<scalingbp>): 641-645, mean 643. spell_bonus_data (500627, ap_bonus 0.4) of rev_20260919_34_reaper_reliquary_of_the_lost.sql adds int32(0.4 x AP): 157 at the reference 394, 557 at 1394 (QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only): 800 against 1200, ratio 1.5 (+50%, band 2.5 points). Without the term 1.0; without the scaling (652 base) 1.4944. One Reliquary 500631 per trial with 3 Reaped Souls set before it (CasterAuraSpell 500363) launches its Soul Bolts 2500 ms apart (AscensionReaperReliquary.cpp:17-37); the per-hit mean is judged, so the bolt count (claim 56, Q-r3-1) does not enter. beeg spellpen 823764 in both arms (no partial resists). Non-critical hits on the dummy."
+    },
+    {
+      "spell": 805719,
+      "name": "Soul Splinters (Soul Splinter tick, +1000 attack power: the $AP*0.05 term over the Stamina base)",
+      "kind": "hit_ratio",
+      "variant": "splinter_ap",
+      "label_suffix": "splinter_ap",
+      "quote": "Erupt with ghastly force whenever you harvest a Reaped Soul, dealing ${($805720d*1000/$805720T1)*($805720m1+$805720ppl1+$STA*0.035+$AP*0.05)} Spellshadow Damage to nearby enemies over $805720d.",
+      "expected": 2.35135,
+      "observe_spell": 805720,
+      "cast_spell": 500646,
+      "cast_wait_ms": 7500,
+      "cast_power": 1000,
+      "learn": [
+        500646,
+        805719
+      ],
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            500363,
+            0
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500363,
+            0
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "expected_source": "A real Soul Strike 500646 at the dummy harvests one Reaped Soul (AscensionCustomResourceData.h:346, FirstSuccessfulHostileTarget; souls cleared to 0 before each trial so the gain is never capped), and HandleAscensionReaperResource casts Soul Splinter 805720 when 805719 is known (AscensionReaperTalents.cpp:646-664). 805720 Effect[0] aura 3 PERIODIC_DAMAGE every 2000 ms ($805720T1) for 6000 ms (DurationIndex 32, $805720d), BasePoints 3 + 1 = 4 plus RealPointsPerLevel 0.35 x (60 - BaseLevel 27) = 11.55 ($805720m1+$805720ppl1); the base-value hook adds Stamina x 0.035 (AscensionReaperTalents.cpp:639-641): 80 x 0.035 = 2.8, so int32(18.35) = 18 per tick. spell_bonus_data (805720, ap_dot_bonus 0.05) of rev_20260914_05_reaper_talents.sql adds int32(0.05 x AP) per tick (Unit.cpp:10031-10040): 19 at the reference 394, 69 at 1394 (QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only): 37 against 87, ratio 2.35135 (+135.1%, band 6.8 points). Without the Stamina part 2.47 (outside the band); without the AP term 1.0. 805720 SPELL_ATTR2_CANT_CRIT and SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS; beeg spellpen 823764 in both arms (no partial resists). The per-tick mean is judged; the tooltip's tick count (6000 / 2000 = 3) is not."
+    },
+    {
+      "spell": 300969,
+      "name": "Ethereal Guard (direct damage taken -3%, alone)",
+      "kind": "taken_hit",
+      "variant": "taken_alone",
+      "label_suffix": "taken_alone",
+      "judge": "damage_ratio",
+      "expected": 0.97,
+      "quote": "Does not stack with similar effects.",
+      "strike_spell": 92559,
+      "caster_health_pct": 50,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            300969
+          ]
+        }
+      ],
+      "observe_source": "300969 Effect[0] 65 APPLY_AREA_AURA_RAID aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127, BasePoints -4 + 1 = -3. Void Zone 92559 (1000 Physical, DmgClass 0: no miss or crit) strikes the caster held at 50% of 100000 health; the treatment arm learns Ethereal Guard (a real learn): x0.97. Control for the both arm."
+    },
+    {
+      "spell": 300969,
+      "name": "Ethereal Guard (Voidwarding alone gives the same -3%)",
+      "kind": "taken_hit",
+      "variant": "taken_partner_alone",
+      "label_suffix": "taken_partner_alone",
+      "judge": "damage_ratio",
+      "expected": 0.97,
+      "quote": "Does not stack with similar effects.",
+      "strike_spell": 92559,
+      "caster_health_pct": 50,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            560002
+          ]
+        }
+      ],
+      "observe_source": "Voidwarding 560002 (Cultist) Effect[0] the same area aura 87 MiscValue 127 at BasePoints -4 + 1 = -3, member of spell_group 2000185 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT). Learned alone in the treatment arm (fixture, not the claim's spell): x0.97 on the Void Zone 92559 strike. Control for the both arm."
+    },
+    {
+      "spell": 300969,
+      "name": "Ethereal Guard (with Voidwarding: one -3%, not -6%)",
+      "kind": "taken_hit",
+      "variant": "taken_both",
+      "label_suffix": "taken_both",
+      "judge": "damage_ratio",
+      "expected": 0.97,
+      "quote": "Does not stack with similar effects.",
+      "strike_spell": 92559,
+      "caster_health_pct": 50,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            300969,
+            560002
+          ]
+        }
+      ],
+      "observe_source": "Both passives learned in the treatment arm: rev_20261130_81_reaper_ethereal_guard_stack_group.sql adds 300969 to spell_group 2000185 (EXCLUSIVE_SAME_EFFECT with Voidwarding 560002), so the highest single -3% applies (Unit::GetHighestExclusiveSameEffectSpellGroupValue): x0.97, not x0.9409 (summed, prove-02 read 940 of 1000 before the row). Band 2 points around -3%: excludes -5.9%. Each passive alone reads x0.97 in taken_alone and taken_partner_alone."
+    },
+    {
+      "spell": 300969,
+      "name": "Ethereal Guard (party member's damage taken -3%, ally read)",
+      "kind": "party_stat_ratio",
+      "label_suffix": "party_damage_taken",
+      "quote": "Reduces the damage taken by party and raid members by $s1%.",
+      "expected": 0.97,
+      "metric": "spell_damage_taken",
+      "metric_fields": {
+        "spell": 133,
+        "target": "dummy"
+      },
+      "needs_dummy_target": true,
+      "radius_reason": "300969 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 (all schools), BasePoints -4 + 1 = -3 ($s1), EffectRadiusIndex 287. The SpellDamageBonusTaken of a 1000 Fireball 133 from the dummy is read on a grouped, non-caster ally before and after the caster learns 300969: 1000 -> 970."
+    },
+    {
+      "spell": 500484,
+      "name": "Spectral Scythe (the dummy holds no threat on a Scythe that hit it)",
+      "kind": "metric_delta",
+      "variant": "threat_redirect",
+      "label_suffix": "threat_redirect",
+      "quote": "Threat generated by the Spectral Scythe is redirected to the Reaper.",
+      "trigger_spell": 500484,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_threat",
+      "fields": {
+        "entry": 250305,
+        "target": "dummy"
+      },
+      "owned_damage_landed": {
+        "entry": 250305,
+        "least": 1
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "ADR 1401 shape. 500484 Effect[0] 28 SUMMON entry 250305 (three Scythes with 3 Reaped Souls set, AscensionReaperSpectralScythe.cpp:19-24). owned_creature_threat reads the dummy's threat on the first living Scythe the caster owns; a Scythe whose threat went to the Reaper leaves 0. owned_damage_landed requires at least 1 damage from the Scythes between the before and after readings, otherwise unmeasured (a Scythe that never hit also reads 0). Both phases cast the summon (the read needs a present creature); the Scythes of the before phase expire (20000 ms) before the after cast."
+    },
+    {
+      "spell": 805716,
+      "name": "Spectral Warden (the dummy holds no threat on a Warden that hit it)",
+      "kind": "metric_delta",
+      "variant": "threat_redirect",
+      "label_suffix": "threat_redirect",
+      "quote": "Threat generated by the Spectral Warden is redirected to the Reaper.",
+      "trigger_spell": 805716,
+      "target": "dummy",
+      "metric": "owned_creature_threat",
+      "fields": {
+        "entry": 100481,
+        "target": "dummy"
+      },
+      "owned_damage_landed": {
+        "entry": 100481,
+        "least": 1
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "observe_source": "ADR 1401 shape. 805716 Effect[0] 28 SUMMON entry 100481, DurationIndex 18 = 20000 ms. owned_creature_threat reads the dummy's threat on the caster's Warden; owned_damage_landed requires Warden damage between the readings (else unmeasured). Both phases cast the summon; the before phase's Warden expires before the after cast."
     }
   ],
   "player_observations": [],
