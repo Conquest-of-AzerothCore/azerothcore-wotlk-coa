@@ -5859,7 +5859,8 @@ private:
             }
             return counts[BASE_ATTACK] + counts[OFF_ATTACK];
         }
-        if (metric == "spell_damage_count" || metric == "spell_damage_total")
+        if (metric == "spell_damage_count" || metric == "spell_damage_total" ||
+            metric == "spell_damage_min" || metric == "spell_damage_max")
         {
             ObjectGuid caster = step.get<bool>("pet", false) ? player->GetPetGUID() : player->GetGUID();
             if (auto entry = step.get_optional<uint32>("entry"))
@@ -5880,7 +5881,7 @@ private:
                 !step.get_optional<std::string>("caster")), "Spell damage query selects one caster source");
             ObjectGuid target;
             if (auto id = step.get_optional<std::string>("target"))
-                target = GetUnit(*id)->GetGUID();
+                target = ActorGuid(*id);
             auto const targetEntry = step.get_optional<uint32>("target_entry");
             Require(!targetEntry || !target, "Spell damage query selects a target or a target entry");
             auto critical = step.get_optional<bool>("critical");
@@ -5888,7 +5889,10 @@ private:
             auto resisted = step.get_optional<bool>("resisted");
             auto periodic = step.get_optional<bool>("periodic");
             auto schoolMask = step.get_optional<int32>("school_mask");
-            uint64 value = 0;
+            bool const minimum = metric == "spell_damage_min";
+            bool const maximum = metric == "spell_damage_max";
+            uint64 const noMinimum = std::numeric_limits<uint64>::max();
+            uint64 value = minimum ? noMinimum : 0;
             for (SpellDamageEvent const& event : _actors.at(step.get<std::string>("actor")).spellDamage)
                 if ((casterEntry ? event.casterEntry == *casterEntry : caster && event.caster == caster) &&
                     event.spell == spell && (!target || event.target == target) &&
@@ -5896,8 +5900,15 @@ private:
                     (!critical || event.critical == *critical) &&
                     (!blocked || event.blocked == *blocked) && (!resisted || event.resisted == *resisted) &&
                     (!periodic || event.periodic == *periodic) && (!schoolMask || event.schoolMask == *schoolMask))
-                    value += metric == "spell_damage_count" ? 1 : event.damage;
-            return double(value);
+                {
+                    if (minimum)
+                        value = std::min<uint64>(value, event.damage);
+                    else if (maximum)
+                        value = std::max<uint64>(value, event.damage);
+                    else
+                        value += metric == "spell_damage_count" ? 1 : event.damage;
+                }
+            return minimum && value == noMinimum ? 0.0 : double(value);
         }
         if (metric == "spell_log_count" || metric == "spell_absorb_total" || metric == "spell_resist_total" ||
             metric == "spell_damage_with_resist_total")
@@ -5992,7 +6003,8 @@ private:
                         event.heal - (metric == "owned_creature_effective_heal_total" ? event.overheal : 0);
             return double(value);
         }
-        if (metric == "spell_heal_count" || metric == "spell_heal_total" || metric == "spell_effective_heal_total")
+        if (metric == "spell_heal_count" || metric == "spell_heal_total" ||
+            metric == "spell_heal_min" || metric == "spell_heal_max" || metric == "spell_effective_heal_total")
         {
             ObjectGuid caster = step.get<bool>("pet", false) ? player->GetPetGUID() : player->GetGUID();
             ObjectGuid target;
@@ -6009,14 +6021,24 @@ private:
             }
             auto critical = step.get_optional<bool>("critical");
             auto casterEntry = step.get_optional<uint32>("caster_entry");
-            uint64 value = 0;
+            bool const minimum = metric == "spell_heal_min";
+            bool const maximum = metric == "spell_heal_max";
+            uint64 const noMinimum = std::numeric_limits<uint64>::max();
+            uint64 value = minimum ? noMinimum : 0;
             for (SpellHealEvent const& event : _actors.at(step.get<std::string>("actor")).spellHeals)
                 if ((casterEntry ? event.casterEntry == *casterEntry : caster && event.caster == caster) &&
                     event.spell == spell &&
                     (!target || event.target == target) && (!critical || event.critical == *critical))
-                    value += metric == "spell_heal_count" ? 1 :
-                        event.heal - (metric == "spell_effective_heal_total" ? event.overheal : 0);
-            return double(value);
+                {
+                    if (minimum)
+                        value = std::min<uint64>(value, event.heal);
+                    else if (maximum)
+                        value = std::max<uint64>(value, event.heal);
+                    else
+                        value += metric == "spell_heal_count" ? 1 :
+                            event.heal - (metric == "spell_effective_heal_total" ? event.overheal : 0);
+                }
+            return minimum && value == noMinimum ? 0.0 : double(value);
         }
         if (metric == "spell_energize_count" || metric == "spell_energize_total")
         {
