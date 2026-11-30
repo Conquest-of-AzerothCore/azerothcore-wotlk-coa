@@ -238,8 +238,8 @@
       "spell": 705427,
       "name": "Ghost (stealth kept through damage taken)",
       "kind": "metric_delta",
-      "variant": "kept_through_damage",
-      "label_suffix": "kept_through_damage",
+      "variant": "ghost_taken",
+      "label_suffix": "ghost_taken",
       "quote": "Enter an enhanced stealth mode that does not break on damage dealt or taken.",
       "trigger_spell": 805185,
       "gate_spell": 705426,
@@ -257,20 +257,20 @@
           "caster"
         ]
       ],
-      "strike": {
-        "spell": 92559,
-        "health": 50000,
-        "max_health": 100000,
-        "count": 1,
-        "wait_ms": 300,
-        "after_trigger_ms": 300
-      },
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 1000,
+      "wait_ms": 2500,
       "expire_ms": 3500,
-      "observe_source": "Ghost 705427 (aura 16 stealth + aura 275, DurationIndex 27 = 3000 ms, granted by Sinister Litany 805185 with 705426 learned): a Void Zone 92559 strike (1000 Physical) lands 300 ms after the cast and 705427 still reads 1 at 1000 ms; without the talent there is no 705427 (0). Damage dealt is not exercised here."
+      "observe_source": "Ghost 705427 (Effect[0] aura 16 MOD_STEALTH, AuraInterruptFlags 0, DurationIndex 27 = 3000 ms) is granted by Sinister Litany 805185 with Ghost 705426 learned (claim 203 shape: Underwalk 800797 set in each phase for Sinister Litany's form 30). Right after the trigger cast of each phase (ADR 1407 after_trigger_auras) Darkrend Scythe's bleed 704256 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ms, BasePoints 55) is set on the caster by the dummy (the caster takes the bleed damage without a targeted creature cast, which a stealthed caster refuses: prove-07 BAD_TARGETS); its first tick lands 2000 ms later, inside Ghost's 3000 ms. 705427 is read on the caster 2500 ms after the trigger: 0 without the talent (before phase), 1 with it.",
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ]
     },
     {
       "spell": 573071,
@@ -2610,12 +2610,12 @@
         "spell": 500482
       },
       "before_expected": 0,
-      "expected": 77.05,
-      "tolerance": 1.5,
+      "expected": 76,
+      "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 over SpellLevel 10 (25 at level 60), AP 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. Reaper ADR 0008 (M-r4-3): aura_ascension_reaper_tormented_souls casts 500482 with base points m1 + 0.24 x Stamina = lround(29.2) = 29; the engine adds the per-level 25 (SpellInfo.cpp:481-497, also to custom base points) and the spell_bonus_data AP row 0.058 as int32(22.852) = 22 (Unit.cpp:10999-11001): engine read 76. Tolerance 1.5 covers only those two engine roundings (lround +-0.5, AP truncation up to -1); the pre-fix 146 (50 + 0.5 x level counted twice, lot D prove-10) lies far outside. One proc heals once; 984954 (aura 57 spell crit -1000) on the caster keeps the heal from critting (precondition fixture, Necromancer 705746 shape). dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, magic) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape). No-stack control: the before phase casts no 500483, so no 500481 stack exists when the same Light of the Naaru lands: 0. Reference search 2026-11-30: coa-history 'Tormented Soul' (500482) range recorded in Reaper ADR 0008 as information only."
+      "observe_source": "Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 over SpellLevel 10 (25 at level 60), AP 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. Reaper ADR 0008 (M-r4-3): aura_ascension_reaper_tormented_souls casts 500482 with base points m1 + 0.24 x Stamina = lround(29.2) = 29; the engine adds the per-level 25 (SpellInfo.cpp:481-497, also to custom base points) and the spell_bonus_data AP row 0.058 as int32(22.852) = 22 (Unit.cpp:10999-11001): engine read 76. Judged exactly at the engine value 76 (mentor M-r6-7: engine chain 29 + 25 + 22 = 76 accepted); the pre-fix 146 (50 + 0.5 x level counted twice, lot D prove-10) lies far outside. One proc heals once; 984954 (aura 57 spell crit -1000) on the caster keeps the heal from critting (precondition fixture, Necromancer 705746 shape). dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, magic) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape). No-stack control: the before phase casts no 500483, so no 500481 stack exists when the same Light of the Naaru lands: 0. Reference search 2026-11-30: coa-history 'Tormented Soul' (500482) range recorded in Reaper ADR 0008 as information only."
     },
     {
       "spell": 504622,
@@ -3331,12 +3331,12 @@
         "spell": 500482
       },
       "before_expected": 0,
-      "expected": 135.05,
-      "tolerance": 1.5,
+      "expected": 134,
+      "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "AP contrast arm of heal_per_hit (M-r4-3): QA Test +1000 Melee and Ranged AP 10031 (aura 99 and 124, BasePoints 999 + 1) on the caster in both phases: AP 1394. Tooltip at that AP: 10 + 25 + 1394 x 0.058 (80.852) + 80 x 0.24 (19.2) = 135.05; engine read 29 + 25 + int32(80.852) = 134. The step from heal_per_hit (76 to 134, 58) is 1000 x 0.058: the AP row is the engine's (spell_bonus_data 500482, Unit.cpp:10999-11001), the script adds no AP term. Tolerance 1.5 as heal_per_hit (two engine roundings). Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 over SpellLevel 10 (25 at level 60), AP 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. Reaper ADR 0008 (M-r4-3): aura_ascension_reaper_tormented_souls casts 500482 with base points m1 + 0.24 x Stamina = lround(29.2) = 29; the engine adds the per-level 25 (SpellInfo.cpp:481-497, also to custom base points) and the spell_bonus_data AP row 0.058 as int32(22.852) = 22 (Unit.cpp:10999-11001): engine read 76. Tolerance 1.5 covers only those two engine roundings (lround +-0.5, AP truncation up to -1); the pre-fix 146 (50 + 0.5 x level counted twice, lot D prove-10) lies far outside. One proc heals once; 984954 (aura 57 spell crit -1000) on the caster keeps the heal from critting (precondition fixture, Necromancer 705746 shape). dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, magic) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape). No-stack control: the before phase casts no 500483, so no 500481 stack exists when the same Light of the Naaru lands: 0. Reference search 2026-11-30: coa-history 'Tormented Soul' (500482) range recorded in Reaper ADR 0008 as information only."
+      "observe_source": "AP contrast arm of heal_per_hit (M-r4-3): QA Test +1000 Melee and Ranged AP 10031 (aura 99 and 124, BasePoints 999 + 1) on the caster in both phases: AP 1394. Tooltip at that AP: 10 + 25 + 1394 x 0.058 (80.852) + 80 x 0.24 (19.2) = 135.05; engine read 29 + 25 + int32(80.852) = 134. The step from heal_per_hit (76 to 134, 58) is 1000 x 0.058: the AP row is the engine's (spell_bonus_data 500482, Unit.cpp:10999-11001), the script adds no AP term. Judged exactly at the engine value 134 (mentor M-r6-7, AP arm). Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 over SpellLevel 10 (25 at level 60), AP 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. Reaper ADR 0008 (M-r4-3): aura_ascension_reaper_tormented_souls casts 500482 with base points m1 + 0.24 x Stamina = lround(29.2) = 29; the engine adds the per-level 25 (SpellInfo.cpp:481-497, also to custom base points) and the spell_bonus_data AP row 0.058 as int32(22.852) = 22 (Unit.cpp:10999-11001): engine read 76. Judged exactly at the engine value 76 (mentor M-r6-7); the pre-fix 146 (50 + 0.5 x level counted twice, lot D prove-10) lies far outside. One proc heals once; 984954 (aura 57 spell crit -1000) on the caster keeps the heal from critting (precondition fixture, Necromancer 705746 shape). dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, magic) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape). No-stack control: the before phase casts no 500483, so no 500481 stack exists when the same Light of the Naaru lands: 0. Reference search 2026-11-30: coa-history 'Tormented Soul' (500482) range recorded in Reaper ADR 0008 as information only."
     },
     {
       "spell": 803839,
@@ -4380,6 +4380,147 @@
       "trials": 12,
       "void_on_cast_failure": true,
       "expected_source": "706785 Effect[1] aura 112 MiscValue 20001 MiscValueB 2 becomes ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 (AscensionConditionalCombatData.h:80), BasePoints 24 + 1 = 25 ($s2), Soul Bolt 500627 mask; Unit::SpellCriticalDamageBonus adds it to crit_mod and applies AddPct to the whole crit total (Unit.cpp:10764-10776): a magic crit of 1.5x becomes 1.875x, whole-hit ratio 1.25. Reliquary of the Lost 500631 (CasterAuraSpell Reaped Soul 500363, set before every cast) launches its bolts over 5000 ms (AscensionReaperReliquary.cpp:12-35); critical Soul Bolt hits at the dummy held at 15% health, spell crits forced in both arms, 823764 against partial resists."
+    },
+    {
+      "spell": 502994,
+      "name": "Deathwind (cloud lasts 10 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "cloud",
+      "label_suffix": "cloud",
+      "quote": "Create a cloud of mist at the target location for $d.",
+      "expected_ms": 10000,
+      "applied_aura": 502994,
+      "target": "dummy",
+      "cast_spell": 502994,
+      "cast_target": "dummy",
+      "caster_auras": [
+        823764
+      ],
+      "observe_source": "Deathwind 502994 Effect[0..2] 27 SPELL_EFFECT_PERSISTENT_AREA_AURA (TARGET_UNIT_DEST_AREA_ENEMY / DEST_AREA_ALLY, EffectRadiusIndex 14: 8 yd), DurationIndex 1 = 10000 ms ($d; c0 aura_duration_ms read 9988 both runs). Cast at the dummy, the cloud's aura 502994 is read on the dummy standing in it: present before the stated end, absent after (Tranquil Circle 801205 shape). 823764 on the caster removes the level-60 dummy's resists against the Frost leech."
+    },
+    {
+      "spell": 805184,
+      "name": "Soul Furnace (Soul Harvest leech heal x1.5)",
+      "kind": "hit_ratio",
+      "variant": "leech",
+      "label_suffix": "leech",
+      "quote": "Increases the amount leeched from Soul Harvest by an additional $s2%.",
+      "expected": 1.5,
+      "observe_spell": 573050,
+      "metric": "spell_heal_total",
+      "read_target": "caster",
+      "cast_wait_ms": 1600,
+      "weapon_set": "Soul",
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            10031,
+            10
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            984954,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            10
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            805184,
+            1
+          ],
+          [
+            984954,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Soul Furnace 805184 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 27 (SPELLMOD_VALUE_MULTIPLIER) BasePoints 49 + 1 = +50%, EffectSpellClassMask flags[1] 4096 = Soul Harvest 573050 SpellFamilyFlags[1] 4096 (Effect[0] is SPELLMOD_DAMAGE +0). 573050 Effect[0] 9 HEALTH_LEECH, EffectValueMultiplier[0] 1.0; Spell.cpp:2933-2951 heals the caster uint32(damage x CalcValueMultiplier), CalcValueMultiplier applying SPELLMOD_VALUE_MULTIPLIER (SpellInfo.cpp:603-608): 1.0 without, 1.5 with the talent; SpellHealingBonusDone adds nothing to a HEALTH_LEECH heal (DoneTotal 0). Ratio 1.5 (the tooltip's 'additional 50%' on the 100% leech). Soul Harvest is cast directly at the dummy as lot B's claim 63/209 entry (server value ruling Q-c1-3 revised, brief: cast it as needed); +10000 attack power (10031 x 10) in both arms makes the blast about 570 so the integer truncation of the heal stays below 0.1%; 823764 removes the dummy's Shadow resists; non-critical hits; 805184 set as an aura in the treatment arm only (ATTR2_ALLOW_WHILE_NOT_SHAPESHIFTED: active outside form 28). Heals read on the caster (ADR 1397 read_target). 984954 (aura 57 spell crit -1000) on the caster in both arms: prove-15 run 2 control trial 11 healed 853 = a critical 569 x 1.5 blast leeched at x1.0 (the heal metric counts the leech of a critical blast; 'critical': false only filters the damage hits), so crits are removed (precondition fixture, Necromancer 705746 shape)."
+    },
+    {
+      "spell": 705427,
+      "name": "Ghost (stealth kept through damage dealt)",
+      "kind": "metric_delta",
+      "variant": "ghost_dealt",
+      "label_suffix": "ghost_dealt",
+      "quote": "Enter an enhanced stealth mode that does not break on damage dealt or taken.",
+      "trigger_spell": 805185,
+      "gate_spell": 705426,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 705427
+      },
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 3500,
+      "observe_source": "Ghost 705427 (Effect[0] aura 16 MOD_STEALTH, AuraInterruptFlags 0, DurationIndex 27 = 3000 ms) is granted by Sinister Litany 805185 with Ghost 705426 learned (claim 203 shape: Underwalk 800797 set in each phase for Sinister Litany's form 30). Right after the trigger cast of each phase (ADR 1407 after_trigger_auras) Darkrend Scythe's bleed 704256 (Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ms, BasePoints 55) is set on the dummy by the caster (the caster deals the bleed damage without a cast); its first tick lands 2000 ms later, inside Ghost's 3000 ms. 705427 is read on the caster 2500 ms after the trigger: 0 without the talent (before phase), 1 with it.",
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705427,
+      "name": "Ghost (control: the same damage taken ends Underwalk)",
+      "kind": "metric_delta",
+      "variant": "underwalk_taken_control",
+      "label_suffix": "underwalk_taken_control",
+      "quote": "Enter an enhanced stealth mode that does not break on damage dealt or taken.",
+      "trigger_spell": 800797,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "after_trigger_auras": [
+        [
+          704256,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800797
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control for ghost_taken: Underwalk 800797 (AuraInterruptFlags 0x1023807, TAKE_DAMAGE bit 0x2; Unit.cpp:1250-1257 removes such auras on damage taken) cast for real out of combat (Soul weapon set: EquippedItemSubClassMask 41105 has daggers), then the same Darkrend bleed 704256 set on the caster by the dummy right after the cast; its tick at 2000 ms ends Underwalk: 0 at 2500 ms. A refused Underwalk cast voids the trial. The uncast before phase reads 0. Veilwalk stealth_kept (claim 294) shows a real Underwalk cast stays without damage."
     }
   ],
   "player_observations": [],
