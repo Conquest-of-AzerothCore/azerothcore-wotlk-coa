@@ -15360,6 +15360,53 @@
       "observe_source": "Soul Strike 500646 Effect[1] 121 NORMALIZED_WEAPON_DMG BasePoints 156 + 1 = 157 ($s2, 'plus $s2 as Shadow damage'); 578264's SPELLMOD_EFFECT2 adds int(84 x 0.3) = 25: the caster's effect value of Soul Strike effect 1 reads 157 without the talent and 182 with it."
     },
     {
+      "spell": 524939,
+      "kind": "hit_ratio",
+      "name": "Jailer's Will (Soul Strike damage +0.3 x Strength)",
+      "variant": "soul_strike_damage",
+      "label_suffix": "soul_strike_damage",
+      "quote": "Soul Strike now deals ${$STR*0.3} increased damage, scaling with Strength.",
+      "expected": 1.09593,
+      "observe_spell": 500646,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          524939
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "treatment_amounts": [
+        [
+          578264,
+          0,
+          25
+        ]
+      ],
+      "expected_source": "Design 2 for claim 96 (mentor M-r13-3; design 1 = the str_amount and soul_strike_value readbacks). 524939 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 578264 every 2000 ms; 578264 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 on Soul Strike 500646 with the amount int(Strength x 0.3) (aura_ascension_reaper_jailers_will_helper::Calculate, AscensionReaperTalentProcs.cpp:105-109): ${$STR*0.3} at the reference Strength 84 = 25.2 -> 25, computed before the run. Soul Strike 500646: Effect[0] 31 WEAPON_PERCENT_DAMAGE 75% then Effect[1] 121 NORMALIZED_WEAPON_DMG 157 Shadow; Spell::EffectWeaponDmg applies the percent to the weapon roll first and adds the fixed bonus after it (SpellEffects.cpp, effects in index order; Shadow school, so no weapon_total_pct), so the talent adds 25 per hit before the melee damage multipliers, none at the reference character. Control mean: the class hit model of 500646 at the reference stats and Harvest set, 260.62 per non-critical hit (pair final01 hit_mean ok, 894 hits, 'modifiers none'). Expected per-hit ratio (260.62 + 25) / 260.62 = 1.09593 (+9.593%); the G-19 band is the 2-point floor, +7.593% to +11.593%: a talent adding nothing (+0%) or 0.2 x Strength (16, +6.14%) alerts. Non-critical hits of 500646 at the dummy without the talent (control) and with 524939 learned (treatment); two warmup Soul Strikes per arm (3200 ms) let the first 578264 tick land before the start reading, and treatment_amounts reads 578264 effect 0 = 25 before every treatment cast. beeg spellpen 823764 on the caster in both arms removes partial resists. Reference search 2026-11-30: coa-history Jailer's Will 0 events in 186 logs; Soul Strike 500646 14 SPELL_DAMAGE in 5 logs (285 to 2868, gear and talents unknown, no Strength figure): evidence of live hits, not of the +0.3 x Strength term; nothing found beyond the tooltip, the DBC and the code. Sizing before the run: the hit model sigma 24.68 per hit (9.47% of 260.62) gives a 99% half-width of about 2.6 x 9.47 x sqrt(2 / n) points, at most 0.8 of the 1-point power limit from n = 1894 per arm: 13 parts of 154 trials (trial limit 164), 2002 per arm.",
+      "warmup": [
+        500646,
+        500646
+      ],
+      "trials": 154,
+      "parts": 13,
+      "min_trials": 154
+    },
+    {
       "spell": 560919,
       "name": "Essence Binder (Soul Strike grants +15% Strength)",
       "kind": "metric_delta",
