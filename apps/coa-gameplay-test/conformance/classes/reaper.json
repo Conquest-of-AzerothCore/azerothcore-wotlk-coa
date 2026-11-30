@@ -4212,8 +4212,14 @@
       "before_expected": 0,
       "expected": 1,
       "wait_ms": 3000,
-      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Dummy at 15% health: Deathchaser 3000 ms after the cast is gone without the talent (0) and still on the dummy with it (1). prove-12 cause: with the cast in both phases the dummy loses a little health to the first phase's ticks, so the after phase's set_health_pct to the same percent is a raise and the harness refuses it ('set_health_pct cannot raise health'); the before phase is now uncast (Deathchaser's own 1 s end is claim 327's duration entry).",
-      "cast_in_before": false
+      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Dummy at 15% health: Deathchaser 3000 ms after the cast is gone without the talent (0) and still on the dummy with it (1). prove-12 cause: with the cast in both phases the dummy loses a little health to the first phase's ticks, so the after phase's set_health_pct to the same percent is a raise and the harness refuses it ('set_health_pct cannot raise health'); the before phase is now uncast (Deathchaser's own 1 s end is claim 327's duration entry). Incorrect test corrected (M-r7-6, ADR 1414 aura_state_before_trigger): the health aura states are refreshed in Unit::Update, so the scenario waits 100 ms after set_health_pct and reads has_aura_state 2 (AURA_STATE_HEALTHLESS_20_PERCENT, 807418 TargetAuraState 2) on the dummy right before each Deathchaser cast: present at 15%.",
+      "cast_in_before": false,
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 2,
+        "expected": 1,
+        "wait_ms": 100
+      }
     },
     {
       "spell": 707455,
@@ -4251,7 +4257,14 @@
       },
       "tolerance": 0,
       "expire_ms": 6500,
-      "void_on_cast_failure": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            807418,
+            27
+          ]
+        ]
+      },
       "name": "Chasing Death (no persistence above 20% health)",
       "variant": "above_20",
       "label_suffix": "above_20",
@@ -4259,8 +4272,14 @@
       "before_expected": 0,
       "expected": 0,
       "wait_ms": 3000,
-      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Control: dummy at 50% health: Deathchaser gone 3000 ms after the cast with and without the talent (0, 0). A 1 with the talent means the 20% condition is not applied (the spell_proc row carries none): defect lead, fix note. prove-12 cause: with the cast in both phases the dummy loses a little health to the first phase's ticks, so the after phase's set_health_pct to the same percent is a raise and the harness refuses it ('set_health_pct cannot raise health'); the before phase is now uncast (Deathchaser's own 1 s end is claim 327's duration entry).",
-      "cast_in_before": false
+      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Control: dummy at 50% health: Deathchaser gone 3000 ms after the cast with and without the talent (0, 0). A 1 with the talent means the 20% condition is not applied (the spell_proc row carries none): defect lead, fix note. prove-12 cause: with the cast in both phases the dummy loses a little health to the first phase's ticks, so the after phase's set_health_pct to the same percent is a raise and the harness refuses it ('set_health_pct cannot raise health'); the before phase is now uncast (Deathchaser's own 1 s end is claim 327's duration entry). Incorrect test corrected (M-r7-6, ADR 1414 aura_state_before_trigger): the health aura states are refreshed in Unit::Update, so the scenario waits 100 ms after set_health_pct and reads has_aura_state 2 (AURA_STATE_HEALTHLESS_20_PERCENT, 807418 TargetAuraState 2) on the dummy right before each Deathchaser cast: absent at 50%. At 50% the server refuses 807418 with 27 (SPELL_FAILED_DONT_REPORT: TargetAuraState 2 unmet), which is the control's expected outcome (prove-23 run 1 and 2, state read 0): that named refusal does not void the trial; any other refusal still does.",
+      "cast_in_before": false,
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 2,
+        "expected": 0,
+        "wait_ms": 100
+      }
     },
     {
       "spell": 707455,
@@ -4310,7 +4329,13 @@
       "expiry_wait_ms": 2500,
       "gate_timing": "start",
       "trigger_only_after": true,
-      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Talent known, dummy at 15%: Deathchaser still present 4500 ms after the cast (past 10% short of 5 s) and gone 2500 ms later (7000 ms: 807418 ends at 5000 ms, the last extension adds at most 1002 ms)."
+      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Talent known, dummy at 15%: Deathchaser still present 4500 ms after the cast (past 10% short of 5 s) and gone 2500 ms later (7000 ms: 807418 ends at 5000 ms, the last extension adds at most 1002 ms). Incorrect test corrected (M-r7-6, ADR 1414 aura_state_before_trigger): the health aura states are refreshed in Unit::Update, so the scenario waits 100 ms after set_health_pct and reads has_aura_state 2 (AURA_STATE_HEALTHLESS_20_PERCENT, 807418 TargetAuraState 2) on the dummy right before each Deathchaser cast: present at 15%.",
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 2,
+        "expected": 1,
+        "wait_ms": 100
+      }
     },
     {
       "spell": 707455,
@@ -4356,8 +4381,14 @@
       "before_expected": 0,
       "expected": 1,
       "wait_ms": 3000,
-      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Diagnostic read for the extension path: Chasing Death 807418 by the caster on the dummy (15% health) 3000 ms after Deathchaser: 0 uncast, 1 with the talent (within its 5000 ms). prove-12 cause: with the cast in both phases the dummy loses a little health to the first phase's ticks, so the after phase's set_health_pct to the same percent is a raise and the harness refuses it ('set_health_pct cannot raise health'); the before phase is now uncast (Deathchaser's own 1 s end is claim 327's duration entry).",
-      "cast_in_before": false
+      "observe_source": "Chasing Death 707455 Effect[0] aura 42 PROC_TRIGGER_SPELL 807418; spell_proc 707455 (rev_20260927_86): family 36 mask0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4), ProcFlags 16 DONE_SPELL_MELEE_DMG_CLASS, chance 100, no health condition in the row. 807418 DurationIndex 28 = 5000 ms ($807418d), Effect[0] aura 23 periodic trigger 807546 every 499 ms; 807546 (spell_ascension_reaper_chasing_death_extender, AscensionReaperTalentProcs.cpp:179-218) sets Deathchaser's remaining duration back to 1002 ms. Deathchaser 573053 alone lasts 1000 ms (DurationIndex 36). Soul Infusion and 3 Reaped Souls set each phase (lot D shape), 823764 against resists. Reference search 2026-11-30: coa-history Chasing Death: see refs-coa-history.txt. Diagnostic read for the extension path: Chasing Death 807418 by the caster on the dummy (15% health) 3000 ms after Deathchaser: 0 uncast, 1 with the talent (within its 5000 ms). prove-12 cause: with the cast in both phases the dummy loses a little health to the first phase's ticks, so the after phase's set_health_pct to the same percent is a raise and the harness refuses it ('set_health_pct cannot raise health'); the before phase is now uncast (Deathchaser's own 1 s end is claim 327's duration entry). Incorrect test corrected (M-r7-6, ADR 1414 aura_state_before_trigger): the health aura states are refreshed in Unit::Update, so the scenario waits 100 ms after set_health_pct and reads has_aura_state 2 (AURA_STATE_HEALTHLESS_20_PERCENT, 807418 TargetAuraState 2) on the dummy right before each Deathchaser cast: present at 15%.",
+      "cast_in_before": false,
+      "aura_state_before_trigger": {
+        "unit": "dummy",
+        "state": 2,
+        "expected": 1,
+        "wait_ms": 100
+      }
     },
     {
       "spell": 92146,
@@ -5282,7 +5313,14 @@
           "caster"
         ]
       ],
-      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage, DmgClass 2), spell_proc row 572213 (ProcFlags 69972, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, Chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:178-199): a critical, non-periodic damage hit of the Gravesite owner on an enemy carrying 804722. The caster's own non-triggered Endbringer 800922 casts 804722 when it has 572213 (OnSpellCast :139-142; 804722 Effect[1] 27 persistent area aura, A 18 / B 16 enemies, radius index 13 = 10 yd, DurationIndex 8). The caster learns 572213 at the start (gate_timing start). Before: forced-crit Murder 504622 at the dummy (3 yd) with no Gravesite: 0 hits of 300979. After: the caster casts Endbringer (setup, after phase only), then the forced-crit Murder (804722 reaching the dummy in this geometry is the endbringer_marks entry): 1 hit of 300979. Positive control for claim 143 (ally Gravesite). Forced spell crit as in 520056 murder_crit_soul (prove-21: the Murder crit soul read 2 -> 3 both runs under the same fixture). Precision 1209023 (+8% melee and spell hit) and 823764 on the caster in both phases against misses and resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code."
+      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage, DmgClass 2), spell_proc row 572213 (ProcFlags 69972, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, Chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:178-199): a critical, non-periodic damage hit of the Gravesite owner on an enemy carrying 804722. The caster's own non-triggered Endbringer 800922 casts 804722 when it has 572213 (OnSpellCast :139-142; 804722 Effect[1] 27 persistent area aura, A 18 / B 16 enemies, radius index 13 = 10 yd, DurationIndex 8). The caster learns 572213 at the start (gate_timing start). Before: forced-crit Murder 504622 at the dummy (3 yd) with no Gravesite: 0 hits of 300979. After: the caster casts Endbringer (setup, after phase only), then the forced-crit Murder (804722 reaching the dummy in this geometry is the endbringer_marks entry): 1 hit of 300979. Positive control for claim 143 (ally Gravesite). Forced spell crit as in 520056 murder_crit_soul (prove-21: the Murder crit soul read 2 -> 3 both runs under the same fixture). Precision 1209023 (+8% melee and spell hit) and 823764 on the caster in both phases against misses and resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code. Design check (author 6, after prove-22 read 0 / 0): the passive aura 572213 is judged present on the caster before the trigger cast.",
+      "before_trigger_reads": [
+        {
+          "spell": 572213,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ]
     },
     {
       "spell": 572213,
