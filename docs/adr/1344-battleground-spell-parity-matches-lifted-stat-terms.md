@@ -253,7 +253,8 @@ checked on, and their accuracy for other classes and specializations is unknown.
   attack power, raised at level 10 and lowered at level 20, with the effect value read outside the battleground
   unchanged), by `battleground-stat-term-parity-native-{damage,heal,ranged-attack-power}-{off,on}` (native sites:
   Runemaster Primordial Blast spell power and melee attack power in `SpellDamageBonusDone`, Bloodmage Sanguine Mend
-  healing power and attack power in `SpellHealingBonusDone` on a teammate, Barbarian Guts Spilled ranged attack power),
+  healing power and attack power in `SpellHealingBonusDone` on a teammate, with the Spirit term of the converted
+  Bloodmage hook, Barbarian Guts Spilled ranged attack power),
   each with the top player unchanged, stored stats equal before and after the casts and windows that exclude a missing,
   inverted or doubled factor, and by the `battleground_brackets` harness checks of the tables, factors, neutral edges
   and context stack, by `battleground-stat-term-parity-weapon-{melee,spell-power,ranged}-{off,on}` (Witch Hunter weapon
