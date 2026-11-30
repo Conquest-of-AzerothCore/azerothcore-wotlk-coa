@@ -1061,6 +1061,15 @@ class GameplayTests(WorkspaceTest):
             self.assertEqual(lines, ['--scenario', *selection])
             self.assertNotIn(listed, verify_all.gameplay_command(small))
 
+    def test_posix_selections_beyond_the_argument_limit_pass_through_a_list_file(self):
+        workspace = self.workspace()
+        selection = [f'scenario-{index:05d}-' + 'x' * 40 for index in range(2000)]
+        small, large = workspace.context(scenarios=selection[:10]), workspace.context(scenarios=selection)
+        with patch.object(verify_all, 'WINDOWS', False), \
+                patch.object(verify_all, 'posix_argument_limit', return_value=128 * 1024):
+            self.assertEqual(verify_all.gameplay_command(large)[-1], f'@{verify_all.scenario_list_path(large)}')
+            self.assertEqual(verify_all.gameplay_command(small)[-11:], ['--scenario', *selection[:10]])
+
     def test_scenario_list_files_expand_in_both_parsers(self):
         workspace = self.workspace()
         listed = write(workspace.base / 'list.txt', ''.join(f'{line}\n' for line in ('--scenario', 'first', 'second')))

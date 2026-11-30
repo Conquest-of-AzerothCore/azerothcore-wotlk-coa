@@ -200,8 +200,9 @@ disable the others, so pair it with `--stages`; a filter for a stage that is not
   only, is reported separately, is excluded from registered numerical checks and is never labeled combined
   verification. It must still pass for the gameplay stage to pass, and a selection of exploratory files only
   leaves the stage `unavailable` (`INCOMPLETE`) even when they pass. `@FILE` reads arguments from a file, one per
-  line, so a selection of thousands of files fits one run; on Windows a selection beyond the command-line limit
-  reaches the gameplay runner through `gameplay-scenarios.txt` in the output directory.
+  line, so a selection of thousands of files fits one run; a selection beyond the command-line limit (Windows:
+  32,767 characters; elsewhere: half of the system's `ARG_MAX`) reaches the gameplay runner through
+  `gameplay-scenarios.txt` in the output directory.
 - `--spell ID`, `--quest ID`, `--query TEXT`: select gameplay scenarios through the catalog, as
   `apps/coa-gameplay-test/catalog.py` does.
 - `--harness NAME ...`: harness scripts by directory name or file stem.

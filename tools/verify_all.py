@@ -1014,7 +1014,8 @@ def gameplay_command(context):
         command.append(WORLD_DATABASE_FLAGS[context.world_databases])
     if context.scenarios:
         inline = [*command, '--scenario', *context.scenarios]
-        command = inline if fits_command_line(inline) else [*command, f'@{scenario_list_path(context)}']
+        listed = [*command, f'@{scenario_list_path(context)}']
+        command = inline if fits_command_line(inline, child_environment(context.environment)) else listed
     else:
         skipped = inactive_module_scenarios(context)
         if skipped:
@@ -1022,9 +1023,17 @@ def gameplay_command(context):
     return [str(part) for part in command]
 
 
-def fits_command_line(command):
-    length = len(subprocess.list2cmdline([str(part) for part in command]))
-    return not WINDOWS or length + COMMAND_MARGIN <= WINDOWS_COMMAND_LIMIT
+def posix_argument_limit():
+    return os.sysconf('SC_ARG_MAX')
+
+
+def fits_command_line(command, environment):
+    if WINDOWS:
+        length = len(subprocess.list2cmdline([str(part) for part in command]))
+        return length + COMMAND_MARGIN <= WINDOWS_COMMAND_LIMIT
+    entries = [str(part) for part in command] + [f'{key}={value}' for key, value in environment.items()]
+    size = sum(len(os.fsencode(entry)) + 1 for entry in entries)
+    return size + COMMAND_MARGIN <= posix_argument_limit() // 2
 
 
 def scenario_list_path(context):
@@ -1040,7 +1049,7 @@ def write_scenario_list(context, command):
 def check_command_length(context):
     if not (WINDOWS and 'gameplay' in context.stages and context.scenarios):
         return
-    if not fits_command_line(gameplay_command(context)):
+    if not fits_command_line(gameplay_command(context), child_environment(context.environment)):
         raise ValueError(f'The gameplay selection of {len(context.scenarios)} scenarios exceeds the Windows '
                          'command-line limit; narrow --scenario/--spell/--quest/--query or select the whole catalog')
 
