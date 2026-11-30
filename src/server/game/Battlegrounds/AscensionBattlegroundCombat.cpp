@@ -100,18 +100,18 @@ namespace
             effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG;
     }
 
-    Policy::RankCatchUpEffect RankCatchUpEffectOf(uint32 effect)
+    Policy::RankCatchUpEffect RankCatchUpEffectOf(SpellInfo const* spell, uint32 effect)
     {
         if (effect == SPELL_EFFECT_SCHOOL_DAMAGE || effect == SPELL_EFFECT_HEAL)
             return Policy::RankCatchUpEffect::SchoolDamageOrHeal;
-        if (IsFlatWeaponEffect(effect))
+        if (IsFlatWeaponEffect(effect) && !spell->IsAutoRepeatRangedSpell())
             return Policy::RankCatchUpEffect::FlatWeapon;
         return Policy::RankCatchUpEffect::Other;
     }
 
-    uint8 RankCatchUpEffectBits(uint32 effect)
+    uint8 RankCatchUpEffectBits(SpellInfo const* spell, uint32 effect)
     {
-        return DirectionBits(Policy::RankCatchUpEffectDirections(RankCatchUpEffectOf(effect),
+        return DirectionBits(Policy::RankCatchUpEffectDirections(RankCatchUpEffectOf(spell, effect),
             DirectionsFromBits(RankCatchUpDirectionBits.load(std::memory_order_relaxed)),
             StatTermParity.load(std::memory_order_relaxed)));
     }
@@ -147,7 +147,7 @@ namespace
         entry.caster = caster;
         entry.spell = spell;
         if (!StatTermParity.load(std::memory_order_relaxed) || !caster || originalCaster != caster || !spell ||
-            effIndex >= MAX_SPELL_EFFECTS)
+            spell->IsAutoRepeatRangedSpell() || effIndex >= MAX_SPELL_EFFECTS)
             return entry;
 
         Player const* player = caster->ToPlayer();
@@ -275,7 +275,7 @@ namespace AscensionBattlegroundCombat
             return basePoints;
 
         uint32 const effect = spell->Effects[effIndex].Effect;
-        uint8 const bits = RankCatchUpEffectBits(effect);
+        uint8 const bits = RankCatchUpEffectBits(spell, effect);
         if (bits == 0)
             return basePoints;
 

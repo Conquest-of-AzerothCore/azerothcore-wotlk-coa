@@ -14,9 +14,9 @@ grows like health, so a lifted term lands at `R / G` of the top's, with `G` the 
 the lift level.
 
 Measured on production geared read-backs (lift level 59, own level 10 / 15 / 20 / 29 / 45): Templar Crusader attack
-power 1.16 / 1.33 / 1.32 / 1.31 / 0.92 of the top's term, Witch Hunter Black Knight attack power - / 2.12 / 2.22 /
-1.66 / 1.23, Necromancer Death spell power 0.43 / 0.81 / 1.02 / 0.83 / 1.11, Sun Cleric Piety spell power 0.37 / 0.78 /
-0.87 / 0.92 / 1.15. Over 21 measured spell rows (Argent Blade, Noctis Blade, Burrow Bolt, Chastise, Benediction, Hexfire,
+power 1.16 / 1.33 / 1.32 / 1.31 / 0.92 of the top's term, Witch Hunter Black Knight attack power - / 2.12 / 2.22 / 1.66
+/ 1.23, Necromancer Death spell power 0.43 / 0.81 / 1.02 / 0.83 / 1.11, Sun Cleric Piety spell power 0.37 / 0.78 / 0.87
+/ 0.92 / 1.15. Over 21 measured spell rows (Argent Blade, Noctis Blade, Burrow Bolt, Chastise, Benediction, Hexfire,
 Lichfrost, Horusath Blast, Dawnsear, Malevolence) the lifted value lies at 0.78 to 1.81 of the top's with levers 1 and 2
 on.
 
@@ -51,9 +51,10 @@ Second round, keeping scaled values out of stored state:
   handled effect and closes it at the end of the handler. It pushes one entry on a `thread_local` stack: the caster, the
   spell, an effect mask and the factors. Only the stack's RAII `Scope` (non-copyable, non-movable, not allocatable with
   `new`) pushes and pops, so every pop removes the entry its own push added. The entry is active only when the key is
-  on, the caster is a player and the spell's original caster (a spell cast on behalf of another unit stays inactive), it
-  is lifted (battleground lift level above its level, R above 1), the effect is `SCHOOL_DAMAGE`, `HEAL` or one of the
-  four weapon damage types, and R applies to that effect against that target (`ShouldScale`: same non-arena
+  on, the caster is a player and the spell's original caster (a spell cast on behalf of another unit stays inactive),
+  the spell is not a ranged auto-attack (`SPELL_ATTR2_AUTO_REPEAT`, `SpellInfo::IsAutoRepeatRangedSpell`: Auto Shot,
+  Wand), it is lifted (battleground lift level above its level, R above 1), the effect is `SCHOOL_DAMAGE`, `HEAL` or one
+  of the four weapon damage types, and R applies to that effect against that target (`ShouldScale`: same non-arena
   battleground, hostility matching the channel, not skipped by `SpellSkipsCatchUp`, not
   `AscensionInheritsResolvedAmount`). The mask holds the effect's bit, and for a weapon effect the bits of every weapon
   effect of the spell.
@@ -76,15 +77,29 @@ Second round, keeping scaled values out of stored state:
   `Player::CalculateMinMaxDamageWithStatTerms`, which holds the former body of `Player::CalculateMinMaxDamage` with
   three multiplications: the weapon damage range of both item damage indices times `F_w`, the attack power (melee) or
   ranged attack power (ranged) times `F_ap` or `F_rap`, and the Starcaller arcane spell power term times `F_sp`. The
-  virtual `Player::CalculateMinMaxDamage` forwards with default-constructed (all 1) factors. Weapon damage that a
-  shapeshift form replaces with a level-based value, and the base damage of a disarmed main hand, are not multiplied.
+  virtual `Player::CalculateMinMaxDamage` forwards with default-constructed (all 1) factors. Not multiplied: weapon
+  damage that a form overriding the attack speed replaces with `level x 0.85 / 1.25 x speed`
+  (`IsAttackSpeedOverridenShapeShift`, `SpellShapeshiftForm.dbc` attack speed above 0; in the server set Cat, Bear,
+  Dire Bear, Aspect of Hethiss, Aspect of Shadra, Mechsuit: Shredder (melee only), Rotweaver Form, Vizier Form, Gift
+  of the Unrepentant, BG Transform and Baby Murloc Form, not the Venomancer Stalker and Scorpid forms), the base
+  damage of a disarmed main hand, and the ammunition damage per second that
+  `UsesProjectileAmmo` classes (stock classes only) add to a ranged weapon; the attack power part of these hits is
+  still multiplied.
   The flat spell power read of `MeleeDamageBonusDone` (an `ASCENSION_SPELL_POWER_COEFFICIENT_FLAT` aura, such as Cinder
   and Ashes on Purifier's Edge) carries `F_sp` through the frame of the weapon effect.
-- Flat points of ranked weapon effects (`WEAPON_DAMAGE`, `WEAPON_DAMAGE_NOSCHOOL`, `NORMALIZED_WEAPON_DMG`): with the key
-  on, `RankCatchUpBasePoints` rebases them like lever 1 rebases `SCHOOL_DAMAGE` and `HEAL` (same chains, `K`, gates and
-  exclusions), in both directions whatever the lever-1 keys say (`RankCatchUpEffectDirections`). As for lever 1 the
-  rebase does not depend on the target. A flat value another spell passes as custom base points (Purifier's Edge's
-  trigger effects) is never rebased, as for lever 1; `WEAPON_PERCENT_DAMAGE` is a percentage and is not rebased.
+- Auto-attacks stay out (decision of the lever, a later lever): melee swings call `CalculateDamage` without factors,
+  and ranged auto-attacks are spells with weapon effects that the `SPELL_ATTR2_AUTO_REPEAT` gate keeps inactive. The
+  attribute marks the spells the engine repeats on the ranged attack timer (`Spell::m_autoRepeat`); of the 32 Spell.dbc
+  rows carrying it, the ones CoA classes are granted are Auto Shot 75 (4 classes) and Wand 5019 (13 classes). Shoot
+  3018 and Throw 2764 (13 classes each, `AscensionCustomClassData.h`) do not carry it: the player casts each one, so
+  they are weapon strikes and in scope. On-next-swing spells (`SPELL_ATTR0_ON_NEXT_SWING*`) replace a swing with an
+  ability the player chose, and are in scope too.
+- Flat points of ranked weapon effects (`WEAPON_DAMAGE`, `WEAPON_DAMAGE_NOSCHOOL`, `NORMALIZED_WEAPON_DMG`) of a spell
+  that is not a ranged auto-attack: with the key on, `RankCatchUpBasePoints` rebases them like lever 1 rebases
+  `SCHOOL_DAMAGE` and `HEAL` (same chains, `K`, gates and exclusions), in both directions whatever the lever-1 keys say
+  (`RankCatchUpEffectDirections`). As for lever 1 the rebase does not depend on the target. A flat value another spell
+  passes as custom base points (Purifier's Edge's trigger effects) is never rebased, as for lever 1;
+  `WEAPON_PERCENT_DAMAGE` is a percentage and is not rebased.
 - Spells that R does not scale keep their own-level terms (this revision applies the rule only where R applies).
 
 Inherited lines added: `Spell.cpp` (the include and the scope line in `HandleEffects`, above the inherited comment of
@@ -112,6 +127,7 @@ comes from. Every stat table uses one provenance, the read-back ("actual") colum
 | Attack power, ranged attack power | 75 / 122.5 / 168.5 / 250 / 383.5 / 700.5 | `attack_power` read-back, median of Templar Crusader and Witch Hunter Boltslinger |
 | Weapon damage per second | 9.79 / 14 / 23.12 / 28.86 / 41.9 / 47.6 | main hand `dps` of the rare fixture, median of Templar Crusader, Templar Zealot, Witch Hunter Black Knight |
 
+The weapon damage table comes from main hands and is applied to ranged weapons as well (Darkslayer, Shoot).
 Ranged attack power shares the melee table. The measured ranged read-backs grow faster: Boltslinger 58 / 103 / 148 /
 207 / 339 / 665 and Crusader 48 / 80 / 102 / 167 / 276 / 542 (median 53 / 91.5 / 125 / 187 / 307.5 / 603.5, growth
 10 to 59 of 11.4 against 9.3 for the melee table). The tables are in-sample: they come from the specs they were
@@ -124,14 +140,15 @@ checked on, and their accuracy for other classes and specializations is unknown.
   damage computation multiplies by factors of exactly 1, which leaves each value bit for bit unchanged (each factor
   multiplies a getter result before any other operation, so a fused multiply-add sees the same exact product).
 - Nothing a unit stores reads a scaled value, by construction: the getters are unchanged, so stat updates, maximum
-  health and mana, stored attack power and weapon damage, aura amounts, pet stats and script snapshots read live
-  values whatever runs inside a handler. A factor reaches a number only through an accessor, and accessors are called
-  only where an amount is built. Weapon damage: `UpdateDamagePhysical` and every other storer call the virtual
+  health and mana, stored attack power and weapon damage, aura amounts, pet stats and script snapshots read live values
+  whatever runs inside a handler. A factor reaches a number only through an accessor, and accessors are called only
+  where an amount is built. Weapon damage: `UpdateDamagePhysical` and every other storer call the virtual
   `CalculateMinMaxDamage`, whose player override passes constant neutral factors and never reads the context; only
   `CalculateDamage` with explicit factors reaches the overload, and `CalculateDamage` returns a rolled amount without
-  storing anything; only `EffectWeaponDmg` passes factors. Auto-attacks call `CalculateDamage` without factors. Aura effects never match given the aura's own effect index (an aura effect index is
-  never one of the qualifying effect types), a nested cast pushes its own entry and a different spell never matches, so
-  nested and triggered casts, periodic ticks, auto-attacks and pets read live terms.
+  storing anything; only `EffectWeaponDmg` passes factors. Melee auto-attacks call `CalculateDamage` without factors,
+  and ranged auto-attacks never open an active frame. Aura effects never match given the aura's own effect index (an
+  aura effect index is never one of the qualifying effect types), a nested cast pushes its own entry and a different
+  spell never matches, so nested and triggered casts, periodic ticks, auto-attacks and pets read live terms.
 - Known exception: stock `SpellAuraEffects.cpp` computes a `SPELL_AURA_DAMAGE_SHIELD` amount with effect index 0
   instead of the aura's own. That amount would carry the factors only if it were computed while the same caster's
   frame for the same spell, with effect 0 qualifying, is on top (a nested cast of the same spell, or a recalculation
@@ -157,7 +174,8 @@ checked on, and their accuracy for other classes and specializations is unknown.
 - With factors, a physical strike that is neither normalized nor item-masked computes its weapon damage live instead of
   reading the stored fields; both are the same computation with current stats.
 - Later levers: single-rank spells with per-level points (Burrow Bolt's base) and the flat per-level points of skipped
-  spells; auto-attacks; spells that R skips (owner decision pending).
+  spells; auto-attacks, melee and ranged; spells that R skips (owner decision pending); weapon damage replaced by a
+  form, the disarmed base damage and ammunition damage.
 - Covered by `battleground-stat-term-parity-{spell-power,attack-power}-{off,on}` (class coefficient hooks: Necromancer
   Lichfrost spell power, raised, with a hit on a creature outside the battleground unchanged; Witch Hunter Burrow Bolt
   attack power, raised at level 10 and lowered at level 20, with the effect value read outside the battleground
@@ -173,5 +191,12 @@ checked on, and their accuracy for other classes and specializations is unknown.
   strike, for the ranged attack power), each with the top player unchanged, the stored weapon damage, attack power and
   stats equal before and after the casts and equal to the unscaled character-sheet value, and windows that exclude a
   missing, inverted or doubled factor, and by the harness checks of the per-effect rebase directions and the neutral
-  factors. Primary stat reads (`StatTermReader::Stat`) exist only in the Necromancer hook's Intellect rows; no scenario
-  drives one.
+  factors, and by `battleground-stat-term-parity-ranged-attacks-{off,on}` (lifted Witch Hunter Auto Shot and Witch
+  Doctor Wand hits within the same per-hit window in both states, outside the window the factors would give; Witch
+  Doctor Shoot, a non-normalized physical `WEAPON_DAMAGE` strike, factored through the live branch of
+  `CalculateDamage` with the key on). Purifier's Edge 803357 has Spell.dbc school mask Physical + Fire, which the
+  stock load rule of `SpellMgr::LoadSpellInfoCustomAttributes` reduces to Fire (a Physical bit mixed with a magic
+  school is removed): its hits take no armor and read Fire spell power, both asserted. Primary stat reads
+  (`StatTermReader::Stat`) exist only in the Necromancer hook's Intellect rows; no scenario drives one. Not driven by a
+  scenario: a form-replaced or disarmed weapon damage, the Starcaller arcane term, and the weapon factor `F_w` apart
+  from the fixed-damage sword of Smite Evil (the other windows cover the weapon roll).
