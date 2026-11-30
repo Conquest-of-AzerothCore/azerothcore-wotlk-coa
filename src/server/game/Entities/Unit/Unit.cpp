@@ -1856,7 +1856,7 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
                 }
 
                 int32 resilienceReduction = damage;
-                if (CanApplyResilience() && !spellInfo->AscensionInheritsResolvedAmount)
+                if (CanApplyResilience() && victim != this && !spellInfo->AscensionInheritsResolvedAmount)
                 {
                     if (attackType != RANGED_ATTACK)
                     {
@@ -1885,7 +1885,7 @@ void Unit::CalculateSpellDamageTaken(SpellNonMeleeDamage* damageInfo, int32 dama
                 }
 
                 int32 resilienceReduction = damage;
-                if (CanApplyResilience() && !spellInfo->AscensionInheritsResolvedAmount)
+                if (CanApplyResilience() && victim != this && !spellInfo->AscensionInheritsResolvedAmount)
                 {
                     Unit::ApplyResilience(victim, nullptr, &resilienceReduction, crit, CR_CRIT_TAKEN_SPELL);
                 }
@@ -2251,7 +2251,7 @@ void Unit::CalculateMeleeDamage(Unit* victim, CalcDamageInfo* damageInfo, Weapon
         int32 dmg = damageInfo->damages[i].damage;
         int32 cleanDamage = damageInfo->cleanDamage;
         // attackType is checked already for BASE_ATTACK or OFF_ATTACK so it can't be RANGED_ATTACK here
-        if (CanApplyResilience())
+        if (CanApplyResilience() && victim != this)
         {
             int32 resilienceReduction = damageInfo->damages[i].damage;
             Unit::ApplyResilience(victim, nullptr, &resilienceReduction, (damageInfo->hitOutCome == MELEE_HIT_CRIT), CR_CRIT_TAKEN_MELEE);
@@ -4377,16 +4377,7 @@ uint32 Unit::GetDefenseSkillValue(Unit const* target) const
 float Unit::GetUnitDodgeChance() const
 {
     if (IsPlayer())
-    {
-        float dodge = ToPlayer()->GetRealDodge();
-        enum SpiritualReflexesSpells : uint32 { SpiritualReflexes = 705436, SpiritualReflexesAmount = 707454 };
-        // Evaluate health at the roll, so a heal or hit in the same update cannot
-        // leave the conditional dodge bonus active on the wrong side of 35%.
-        if (getClass() == CLASS_REAPER && HealthBelowPct(35) && HasAura(SpiritualReflexes))
-            if (SpellInfo const* helper = sSpellMgr->GetSpellInfo(SpiritualReflexesAmount))
-                dodge += helper->Effects[EFFECT_0].CalcValue(this);
-        return dodge;
-    }
+        return ToPlayer()->GetRealDodge(); //GetFloatValue(PLAYER_DODGE_PERCENTAGE);
     else
     {
         if (ToCreature()->IsTotem())
@@ -16975,7 +16966,7 @@ void Unit::ApplyResilience(Unit const* victim, float* crit, int32* damage, bool 
     if (!target)
         return;
 
-    // Damage callers have already required player-controlled outgoing damage.
+    // Damage callers have already required player-controlled outgoing damage from another unit.
     if (damage && *damage > 0 && target->HasAura(ResilientConstitution::Aura))
         *damage = ResilientConstitution::Reduce(*damage, isCrit, target != victim);
 

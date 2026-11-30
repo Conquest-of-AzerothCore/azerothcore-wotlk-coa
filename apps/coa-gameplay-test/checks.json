@@ -572,6 +572,15 @@
       ]
     },
     {
+      "script": "check_reaper_power_coefficients.py",
+      "scenarios": [
+        "reaper-jailers-call-power-arms"
+      ],
+      "args": [
+        "704299"
+      ]
+    },
+    {
       "script": "check_witch_hunter_shadow_rage.py",
       "scenarios": [
         "witch-hunter-shadow-rage-damage-stacks-3939"
