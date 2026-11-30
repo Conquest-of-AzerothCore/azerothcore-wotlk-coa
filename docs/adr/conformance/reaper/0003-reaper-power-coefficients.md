@@ -71,3 +71,43 @@ Stride rank (`801624`, `802422`-`802428`) triggers `803742` and shares its row. 
 - Hits of these spells grow by the stated power term, ranks included by the first-rank fallback. Anima Ambusher
   `705424` takes a share of the `803742` landed damage and grows with it, as its tooltip implies; its value claims
   are remeasured (M-r2-5).
+
+## Addendum 2026-11-30: Bloodshatter and Ghastly Screech (mentor decision M-r3-6)
+
+This addendum extends the decision above to two more tooltip attack power terms through the same channel, method and
+regression standard; the sections above are unchanged. It is an addendum rather than a new record because nothing
+new is decided: no other option arises, the checker and scenario shape are the same, and a separate record would
+split one decision across two files.
+
+| Spell (rank cast, row) | Tooltip term | Effect | Engine stat | Before the fix |
+|---|---|---|---|---|
+| Bloodshatter `505326`, `505326` | `$AP*.2` | e0 school damage | melee | ratio 1.00 against 1.428 (+980 AP) |
+| Ghastly Screech `807721`, `806147` | `$AP*.25` at the end | `806147` e0 school damage | magic | 360 in both arms |
+
+The before reads are the conformance pairs `20261130-124009` / `20261130-124102` (lot A, Bloodshatter, no-resist
+fixture `823764`, Attack Power 980 `35785`) and `20261130-122349` / `20261130-122431` (lot D, Ghastly Screech,
+`823764`, QA Test `10031`), rev `66e4985fff62`. Bloodshatter has no rank chain: Redshade `524735` teaches the single
+spell, cast in place of Reap while `525299` is up. Every Ghastly Screech rank (`806146`, `807719`, `807720`, `807721`;
+`807721` learned at level 60) deals its end damage through `806147`: Effect[2] aura 227
+(`SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE`, amplitude 3800 ms) casts it with the rank's `$m3` as its base points,
+the Reaper as caster (it needs an explicit unit target). Its school damage goes through
+`Unit::SpellDamageBonusDone` as direct damage with `806147` as the spell, so the row sits on `806147`; a row on the
+`806146` chain would never be read. Neither id has a `spell_bonus_data` row, a script that changes its damage, a
+family-36 coefficient modifier, or a nonzero `EffectBonusMultiplier`, and both are Reaper-only.
+
+`data/sql/updates/pending_db_world/rev_20261130_11_reaper_bloodshatter_ghastly_screech_coefficients.sql` adds:
+
+| Entry | Spell | Column | Value |
+|---|---|---|---|
+| `505326` | Bloodshatter | `ap_bonus` | 0.2 |
+| `806147` | Ghastly Screech end damage (all ranks) | `ap_bonus` | 0.25 |
+
+Two more catalog scenarios, `scenarios/reaper-bloodshatter-power-arms.json` and
+`scenarios/reaper-ghastly-screech-power-arms.json`, use the same arms, fixture amount 5000 and judge. Bloodshatter
+sets its caster aura `525299` before each cast; Ghastly Screech casts rank `807721` with runic power set before each
+cast and reads the `806147` hits its aura 227 tick casts, so the row is proven through the trigger.
+After the change, counted pair `20261130-132855` / `20261130-133026` (binary sha256 `4b1869dbd6dbc3a1`, all six
+power-arms scenarios) measured Bloodshatter 0.20072 / 0.19993 (band 0.18986-0.20984) and Ghastly Screech 0.25000 /
+0.25000 (0.23739-0.26238); the four rows above stayed inside their bands (Requiem 0.40052 / 0.40044, Siphon Essence
+0.31017 / 0.31018, Deathchaser 0.07983 / 0.08085, Spectre Stride 0.49978 / 0.49593), no flip. Hits of both spells
+grow by the stated power term; the Ghastly Screech row serves every rank through the shared `806147`.
