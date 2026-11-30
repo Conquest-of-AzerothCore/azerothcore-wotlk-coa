@@ -111,3 +111,49 @@ power-arms scenarios) measured Bloodshatter 0.20072 / 0.19993 (band 0.18986-0.20
 0.25000 (0.23739-0.26238); the four rows above stayed inside their bands (Requiem 0.40052 / 0.40044, Siphon Essence
 0.31017 / 0.31018, Deathchaser 0.07983 / 0.08085, Spectre Stride 0.49978 / 0.49593), no flip. Hits of both spells
 grow by the stated power term; the Ghastly Screech row serves every rank through the shared `806147`.
+
+## Addendum 3, 2026-11-30: Doomrend, Darkrend Scythe bleed and Blood Frenzy (mentor decisions M-r6-1, M-r6-2)
+
+This addendum extends the decision above to four more tooltip attack power terms through the same channel; the
+sections above are unchanged. Nothing new is decided, so it is an addendum rather than a new record. The regression
+differs in shape only: Doomrend's hit also carries a weapon part that scales with attack power, so the slope judge of
+the power-arms scenarios does not fit it, and the four terms are proven by conformance hit ratios plus a probe
+scenario.
+
+| Spell (row) | Tooltip term | Effect | Before the fix (lot A prove-15, run 1 / run 2) |
+|---|---|---|---|
+| Doomrend `567532` (and first rank `800172`) | `${$m1+0+$AP*.35}` plus `$s2%` weapon | e0 school damage | ratio 1.5192 / 1.5244 against 1.848 |
+| Darkrend Scythe bleed `704256` | `${$704256m1*$<scalingbp>+$AP*0.085}` per tick | e0 periodic damage | 0.9982 / 0.9991 against 1.933 |
+| Blood Frenzy tick `530295` | `${$m1+0+$AP*.36}` | e0 school damage (triggered by `803039` aura 23) | 1.0 / 1.0 against 2.135 |
+| Blood Frenzy end hit `530296` | `${$530296m1+$530296ppl1+$AP*.45}` | e0 school damage | 1.0 / 1.0 against 1.695 |
+
+The ratios contrast the reference attack power 394 with Attack Power 980 `35785` (+980) on the same non-critical hit
+(pair `/home/fab/.t3/worktrees/azerothcore-wotlk-coa/reaper-lot-a/.agents/plans/reaper-conformance/lot-a/prove-15`,
+rev `66e4985fff62`). None of the five ids had a `spell_bonus_data` row or a script that adds a power term, and
+their school damage effects have `EffectBonusMultiplier` 0 (567532 is also in `AscensionStockCoefficientData.h`).
+Rank rule: `SpellMgr::GetSpellBonusData` looks up the exact id, then the first rank (`SpellMgr.cpp:1031-1044`).
+Every Doomrend rank (`800172`, `502668`-`502671`, `567531`, `567532`) states the same term, so the row sits on the
+level-60 rank `567532` and on the first rank `800172`, which serves the others. `704256`, `530295` and `530296`
+have no rank chain. The Blood Frenzy base follows the DBC (M-r6-2): 169 per tick (`530295` BasePoints 164 + 1,
+RealPointsPerLevel 4 over BaseLevel 59) every 999 ms (`803039` EffectAmplitude[0]); the tooltip's `$m1` reads
+`803039` Effect[0] and its "0.75 sec" are text to align, not server values.
+
+`data/sql/updates/pending_db_world/rev_20261130_12_reaper_doomrend_darkrend_blood_frenzy_coefficients.sql` adds:
+
+| Entry | Spell | Column | Value |
+|---|---|---|---|
+| `567532` | Doomrend, level-60 rank | `ap_bonus` | 0.35 |
+| `800172` | Doomrend, first rank (lower ranks by fallback) | `ap_bonus` | 0.35 |
+| `704256` | Darkrend Scythe bleed | `ap_dot_bonus` | 0.085 |
+| `530295` | Blood Frenzy tick | `ap_bonus` | 0.36 |
+| `530296` | Blood Frenzy end damage | `ap_bonus` | 0.45 |
+
+Regression: catalog scenario `reaper-group-c-power-terms.json` reads the `spell_damage_done` probe (1000 base,
+Effect[0], periodic for the bleed) at attack power 394 and 5394 (fixture `619740` amount 5000), rank 6 `567531`
+and rank 1 `800172` included: 1137 / 2887 (Doomrend, all three ids), 1033 / 1458, 1141 / 2941, 1177 / 3427, each
+`1000 + int32(coefficient x attack power)`; before the rows every probe read 1000. Catalog runs
+`20261130-142232` and `20261130-142318` read exactly these values. The conformance entries `567532 ap_term`,
+`805205 bleed_ap`, `707899 tick_ap` and `707899 end_ap` prove the landed hits: counted pair `20261130-142018` /
+`20261130-142057` (worldserver sha256 `2b5ac16367217586`, both runs ok, no flip) measured 1.8480 / 1.8510
+(expected 1.848), 1.9356 / 1.9346 (1.933), 2.1387 / 2.1387 (2.135) and 1.6956 / 1.6956 (1.695). Hits of these
+spells grow by the stated power term.

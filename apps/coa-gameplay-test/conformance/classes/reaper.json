@@ -964,6 +964,157 @@
       "expected": 0,
       "target_entry": 69,
       "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "spell": 567532,
+      "name": "Doomrend (attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "ap_term",
+      "label_suffix": "ap_term",
+      "quote": "Rend an enemy dealing $s2% Weapon Damage plus ${$m1+0+$AP*.35},",
+      "expected": 1.84771,
+      "observe_spell": 567532,
+      "control": {
+        "auras": [
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803031,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "Doomrend 567532 (Physical, DmgClass melee): Effect[0] SCHOOL_DAMAGE BasePoints 407 + DieSides 38 = 408..445 (mean 426.5) plus 0.35 x attack power (tooltip ${$m1+0+$AP*.35}); Effect[1] WEAPON_PERCENT_DAMAGE 140% ($s2) of the non-normalized main hand (no NORMALIZED_WEAPON_DMG effect): polearm 15811 77.24-108.2 (mean 92.72) + AP x 3.8 / 14. Reference AP 394: 564.4 + 1.4 x 199.663 = 843.93. Treatment adds Attack Power 980 35785 (fixture, aura 99): AP 1374, 907.4 + 1.4 x 465.663 = 1559.33. Expected non-critical ratio 1559.33 / 843.93 = 1.84771; armor and other multipliers are common to both arms. Without the 0.35 AP term the ratio is 1078.43 / 706.03 = 1.5275. Soul Infusion 803031 (CasterAuraSpell) set before every trial. Group C AP contrast of triage alert 248 (M-r1-16 c, Doomrend first). Reaper ADR 0003 addendum 3 (M-r6-1): spell_bonus_data ap_bonus 0.35 on 567532 and on the first rank 800172; pre-fix pair prove-15 read 1.5192 / 1.5244."
+    },
+    {
+      "spell": 805205,
+      "name": "Darkrend Scythe (bleed attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "bleed_ap",
+      "label_suffix": "bleed_ap",
+      "quote": "Damage dealt by Doomrend and Crow's Harvest now applies a bleed, dealing ${$704256m1*$<scalingbp>+$AP*0.085} Physical damage every $704256t1 sec for $704256d,",
+      "expected": 1.933,
+      "observe_spell": 704256,
+      "cast_spell": 567532,
+      "cast_wait_ms": 10500,
+      "learn": [
+        805205
+      ],
+      "control": {
+        "auras": [
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803031,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Darkrend Scythe bleed 704256 (aura 3 PERIODIC_DAMAGE, Amplitude 2000, DurationIndex 1 = 10000 ms, mechanic 15 bleed): per tick ${$704256m1*$<scalingbp>+$AP*0.085}, the c0 model's tick at AP 394 is 89.28 (roll 56..57 x scalingbp 0.9875 = 55.79, plus 0.085 x 394 = 33.49). Treatment adds Attack Power 980 35785 (fixture): 55.79 + 0.085 x 1374 = 172.58. Expected tick ratio 172.58 / 89.28 = 1.933; a tick without the AP term reads 1.0. 805205 learned in both arms; each trial casts Doomrend 567532 (Soul Infusion 803031 set before it) at the dummy, whose hit applies one stack (spell_proc rev_20260917_70), and waits 10500 ms so the stack expires before the next trial. Group C AP contrast of triage alert 344 (M-r1-16 c). Reaper ADR 0003 addendum 3 (M-r6-1): ap_dot_bonus 0.085 on 704256; pre-fix prove-15 read 0.9982 / 0.9991."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (tick attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "tick_ap",
+      "label_suffix": "tick_ap",
+      "quote": "@s:803039:0@",
+      "expected": 2.135,
+      "observe_spell": 530295,
+      "cast_spell": 803039,
+      "cast_wait_ms": 8000,
+      "learn": [
+        803039
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Blood Frenzy 803039 (embedded via 707899) Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 999 ms (EffectAmplitude[0]) casts the tick 530295 (Effect[0] SCHOOL_DAMAGE BasePoints 164 + DieSides 1, RealPointsPerLevel 4 over BaseLevel 59: 169 at level 60) with the tooltip term $AP*.36 (M-r6-2: the tooltip $m1 reads 803039 e0 and is a text artifact; base 169 every 999 ms is the DBC value, text-align). Reference attack power 394: 169 + 0.36 x 394 = 310.84; with Attack Power 980 35785 (fixture) 169 + 0.36 x 1374 = 663.64. Expected tick ratio 663.64 / 310.84 = 2.135 (replaces 3.4699). Reaper ADR 0003 addendum 3: ap_bonus 0.36 on 530295 (direct damage of a triggered spell). Pre-fix prove-15 read 1.0 / 1.0. 803039 is cast directly at the dummy (fixture: the Harvest Time proc route is proven by claim 151); 823764 against Shadow partial resists. Group C AP contrast of triage alert 240."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (end hit attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "end_ap",
+      "label_suffix": "end_ap",
+      "quote": "@s:803039:0@",
+      "expected": 1.695,
+      "observe_spell": 530296,
+      "cast_spell": 803039,
+      "cast_wait_ms": 8000,
+      "learn": [
+        803039
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Blood Frenzy end hit 530296: tooltip ${$530296m1+$530296ppl1+$AP*.45}, Effect[0] BasePoints 456 + 1 = 457, RealPointsPerLevel 0: 457 + 0.45 x 394 = 634.3 at the reference attack power, 457 + 0.45 x 1374 = 1075.3 with Attack Power 980 35785 (fixture). Expected ratio 1.695 (M-r6-1, M-r6-2). Reaper ADR 0003 addendum 3: ap_bonus 0.45 on 530296. Pre-fix prove-15 read 1.0 / 1.0. 803039 Effect[1] PERIODIC_TRIGGER_SPELL 530296 with Amplitude 7499 inside DurationIndex 792 = 7500 ms; 803039 cast directly at the dummy (fixture, see tick_ap), 823764 against partial resists. Group C AP contrast of triage alert 241."
     }
   ],
   "player_observations": [],
