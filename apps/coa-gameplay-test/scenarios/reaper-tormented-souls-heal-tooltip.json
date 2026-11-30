@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "name": "Tormented Souls: one consumed stack heals for the tooltip amount",
+  "contract": "Tormented Souls 500481: 'heals you for ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}'. 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 over SpellLevel 10 (25 at level 60), AP 394 x 0.058 = 22.852, Stamina 80 x 0.24 = 19.2: 77.05. The script supplies 10 + 0.24 x Stamina (lround 29); the engine adds the per-level 25 and the spell_bonus_data AP row as int32(22.852) = 22: 76. The bounds 75.55-78.55 hold only those two roundings; the former 50 + 0.5 x level base read 146. Control: before Tormented Souls is cast, the same Light of the Naaru 41394 hit from the dummy heals 0. 984954 holds the heal crit off; 803393 on the dummy removes its spell miss roll (precondition fixtures). Reaper ADR 0008.",
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "assert",
+      "label": "Reference attack power 394",
+      "actor": "caster",
+      "metric": "attack_power",
+      "min": 393.5,
+      "max": 394.5
+    },
+    {
+      "action": "assert",
+      "label": "Reference Stamina 80",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 2,
+      "min": 79.5,
+      "max": 80.5
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 500483
+    },
+    {
+      "action": "select",
+      "actor": "caster",
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 803393,
+      "stacks": 1,
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dummy",
+      "spell": 41394,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "label": "dummy cast 1 of 1",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "No Tormented Souls stack: the hit heals nothing",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 500482,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 500481
+    },
+    {
+      "action": "wait",
+      "label": "let the first effect fully expire",
+      "ms": 500
+    },
+    {
+      "action": "select",
+      "actor": "caster",
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 803393,
+      "stacks": 1,
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 500483
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 500483,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "before the dummy casts",
+      "ms": 500
+    },
+    {
+      "action": "cast",
+      "actor": "dummy",
+      "spell": 41394,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "label": "dummy cast 1 of 1",
+      "ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "One stack consumed heals 10 + 25 + 394 x 0.058 + 80 x 0.24 = 77.05 (engine 76)",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 500482,
+      "min": 75.55,
+      "max": 78.55
+    }
+  ]
+}

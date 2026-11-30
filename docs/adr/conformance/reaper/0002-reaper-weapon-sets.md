@@ -30,6 +30,9 @@ spells need a two-hander, the Soul spells two one-handers.
 | Harvest (default) | 15811 Heavy Spear (2H polearm, skill 229) | none | none | none |
 | Soul | 2534 Rondel (1H dagger, skill 173) | 2534 Rondel (1H dagger, skill 173) | none | none |
 | Domination | 15811 Heavy Spear (2H polearm, skill 229) | none | none | none |
+| Swords (Dirge only) | 2027 Scimitar (1H sword, skill 43) | 2027 Scimitar (1H sword, skill 43) | none | none |
+| Mixed (Dirge only) | 2534 Rondel (1H dagger, skill 173) | 2027 Scimitar (1H sword, skill 43) | none | none |
+| MixedReversed (Dirge only) | 2027 Scimitar (1H sword, skill 43) | 2534 Rondel (1H dagger, skill 173) | none | none |
 
 Sources:
 
@@ -88,6 +91,14 @@ of its specialization, and the Class-tab Wraithblade `805258` (any melee) fits e
 
 - A behaviour, proc or trigger entry is measured with the weapons of its own specialization.
 - Dirge is measured with two daggers only: its 1.85 dagger clause is exercised, its base clause is not.
+  Amended 2026-11-30 (mentor M-r1-12, M-r4-1): Dirge's own `hit_ratio` entries name the Swords, Mixed and
+  MixedReversed sets through their `weapon_set`; no `spell_weapon_sets` row changes. The base clause ($s1%, factor
+  1.0) is the Swords set, the dagger in either hand the two mixed sets (Reaper ADR 0009).
+- The sword is `2027` Scimitar (`item_template` 2026-11-30: class 2 subclass 7, inventory type 13, `17.25-28.75`,
+  `2300` ms, Quality 1, no stats, no spell, `RandomProperty` 0, ItemAddon PvE/PvP Power 0; the Witch Hunter
+  Inquisition item). Rune Sword `15216` was read first and set aside: `RandomProperty` 12400 (random enchantments
+  rolled on `Player::AddItem`) and PvE Power 48 (ItemAddon, on-equip `101648`), which scales damage to creatures and
+  would sit as a hidden bias in every sword arm (Ranger M-r5-4).
 - If the naked run refuses the off-hand Rondel, `weapon_set_spells` gains `{"Soul": [674]}`.
 - If the owner changes an unsourced item choice, only that item changes, and the naked run and the pair repeat.
 - Reference stats are re-read by a naked run per set.

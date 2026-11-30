@@ -11,10 +11,15 @@ def parse(raw: dict) -> tuple[int, int, float]:
     return int(raw['entry']), int(raw['health']), float(raw['distance'])
 
 
+def kills_corpse(spec) -> bool:
+    return spec.setup_target == CORPSE or CORPSE in (dict(spec.options).get('setup_cast_targets') or ())
+
+
 def check(spec, corpse: tuple[int, int, float] | None):
-    if spec.setup_target == CORPSE and (corpse is None or not spec.setup_only_after):
+    kills = kills_corpse(spec)
+    if kills and (corpse is None or not spec.setup_only_after):
         raise ValueError(f'{spec.spell} kills a corpse fixture only when it declares one, in the treatment phase only')
-    if corpse is not None and spec.setup_target != CORPSE:
+    if corpse is not None and not kills:
         raise ValueError(f'{spec.spell} declares a corpse fixture that no setup cast kills')
 
 

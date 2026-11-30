@@ -3770,6 +3770,10 @@ def behaviour_leech_ratio_verdict(base: Verdict, run: Run, model: dict) -> Verdi
                        explanation=f'{model["damage_label"]} measured {damage:g}; a ratio needs a positive damage '
                                    f'amount')
     actual_heal = heal - baseline
+    if model.get('periodic_damage') and actual_heal <= 0:
+        return replace(base, status='unmeasured', measured=actual_heal,
+                       explanation=f'{model["heal_label"]} measured {heal:g} ({baseline:g} in the control): no '
+                                   f'periodic tick landed, so the periodic/hit ratio is not shown')
     ratio = actual_heal / damage
     expected_ratio = float(model['expected'])
     delta = actual_heal - damage
@@ -4611,6 +4615,19 @@ def behaviour_charge_recharge_verdict(base: Verdict, run: Run, model: dict) -> V
     missing = next((label for label, value in values.items() if value is None), None)
     if missing:
         return replace(base, explanation=missing_measurement(run, missing))
+    for label in (*model.get('setup_aura_labels', ()), *model.get('cancel_aura_labels', ())):
+        if run.values.get(label) is None:
+            return replace(base, explanation=missing_measurement(run, label))
+    for label in model.get('setup_aura_labels', ()):
+        if float(run.values[label]) <= 0:
+            return replace(base, status='unmeasured', expected=1.0,
+                           explanation=f'{label} {float(run.values[label]):g}: the setup cast left no aura on the '
+                                       f'caster, so the charges were not spent in the stated state')
+    for label in model.get('cancel_aura_labels', ()):
+        if float(run.values[label]) > 0:
+            return replace(base, status='unmeasured', expected=1.0,
+                           explanation=f'{label} {float(run.values[label]):g}: the cancel left the aura on the caster, '
+                                       f'so a refused cast does not show a spent charge')
     max_charges = int(model['max_charges'])
     initial = values[model['initial_label']]
     attempts = [values[label] for label in model['attempt_labels']]
@@ -4700,6 +4717,13 @@ def behaviour_threat_slope_verdict(base: Verdict, run: Run, model: dict) -> Verd
         return replace(base, explanation=missing_measurement(run, missing))
     cast, before, after, threat = (float(run.values[label]) for label in labels)
     expected = float(model['expected'])
+    for label in model.get('setup_aura_labels', ()):
+        if run.values.get(label) is None:
+            return replace(base, explanation=missing_measurement(run, label))
+        if float(run.values[label]) <= 0:
+            return replace(base, status='unmeasured', expected=expected,
+                           explanation=f'{label} {float(run.values[label]):g}: the setup cast left no aura on the '
+                                       f'caster, so the trial is void')
     for label in model.get('unlanded_labels', ()):
         if run.values.get(label) is None:
             return replace(base, explanation=missing_measurement(run, label))

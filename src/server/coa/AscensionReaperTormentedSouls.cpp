@@ -18,8 +18,6 @@ constexpr uint32 SoulfusedConstitution = 561100;
 constexpr uint32 SoulfusedConstitutionWard = 561234;
 constexpr uint32 AdditionalTormentedSouls = 525013;
 constexpr uint32 AdditionalTormentedSoulCount = 2;
-constexpr float HealBase = 50.0f;
-constexpr float HealPerLevel = 0.5f;
 constexpr float HealPerStamina = 0.24f;
 
 class spell_ascension_reaper_tormented_souls : public SpellScript
@@ -87,8 +85,8 @@ class aura_ascension_reaper_tormented_souls : public AuraScript
     {
         PreventDefaultAction();
         Unit* owner = GetTarget();
-        float const heal = HealBase + HealPerLevel * owner->GetLevel() +
-            HealPerStamina * std::max(0.0f, owner->GetStat(STAT_STAMINA));
+        int32 const baseHeal = sSpellMgr->AssertSpellInfo(TormentedSoulHeal)->Effects[EFFECT_0].CalcValue();
+        float const heal = baseHeal + HealPerStamina * std::max(0.0f, owner->GetStat(STAT_STAMINA));
         owner->CastCustomSpell(TormentedSoulHeal, SPELLVALUE_BASE_POINT0, int32(std::lround(heal)), owner, true);
         GetAura()->ModStackAmount(-1);
     }
