@@ -2659,15 +2659,9 @@ public:
         request.activity = LaneActivity::Stepping;
         if (!_stepStarted || _nextStep == _steps.end())
             return request;
-        Tree const& step = _nextStep->second;
-        std::string const action = step.get<std::string>("action", "");
-        bool const waiting = action == "wait";
-        uint64 const window = waiting ? step.get<uint32>("ms", 0) : action == "cast_until_aura"
-            ? uint64(step.get<uint32>("every_ms", 0)) * step.get<uint32>("max_casts", 0)
-            : step.get<uint32>("within_ms", 0);
         uint64 const elapsed = GameElapsed(_stepTime);
-        request.activity = waiting ? LaneActivity::Waiting : LaneActivity::Polling;
-        request.remaining = Milliseconds(Milliseconds::rep(window > elapsed ? window - elapsed : 0));
+        request.activity = _stepWaiting ? LaneActivity::Waiting : LaneActivity::Polling;
+        request.remaining = Milliseconds(Milliseconds::rep(_stepWindow > elapsed ? _stepWindow - elapsed : 0));
         return request;
     }
 
@@ -7770,7 +7764,14 @@ private:
         {
             _stepStarted = true;
             _stepTime = GameTime::Now();
+            std::string const stepAction = step.get<std::string>("action", "");
+            _stepWaiting = stepAction == "wait";
+            _stepWindow = _stepWaiting ? step.get<uint32>("ms", 0) : stepAction == "cast_until_aura"
+                ? uint64(step.get<uint32>("every_ms", 0)) * step.get<uint32>("max_casts", 0)
+                : step.get<uint32>("within_ms", 0);
         }
+        if (_stepWaiting && GameElapsed(_stepTime) < _stepWindow)
+            return;
         std::string action = step.get<std::string>("action");
         Tree record;
         record.put("index", _completed);
@@ -10244,6 +10245,8 @@ private:
     std::optional<TransactionCallback> _relogSave;
     bool _targetsCreated = false;
     bool _stepStarted = false;
+    bool _stepWaiting = false;
+    uint64 _stepWindow = 0;
     uint32 _untilAuraAttempts = 0;
     bool _swingWaitStarted = false;
     uint32 _swingStartCount = 0;
