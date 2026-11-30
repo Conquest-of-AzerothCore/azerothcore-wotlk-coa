@@ -2495,13 +2495,15 @@ void Player::KillCreditGO(uint32 entry, ObjectGuid guid)
                         SendQuestUpdateAddCreatureOrGo(qInfo, guid, j, curCastCount, addCastCount);
                     }
 
-                    if (curCastCount < reqCastCount && q_status.CreatureOrGOCount[j] >= reqCastCount)
-                        objectiveCompleted = true;
-
                     if (CanCompleteQuest(questid))
                         CompleteQuest(questid);
                     else
+                    {
+                        if (curCastCount < reqCastCount && q_status.CreatureOrGOCount[j] >= reqCastCount)
+                            objectiveCompleted = true;
+
                         AdditionalSavingAddMask(ADDITIONAL_SAVING_QUEST_STATUS);
+                    }
 
                     // same objective target can be in many active quests, but not in 2 objectives for single quest (code optimization).
                     break;
