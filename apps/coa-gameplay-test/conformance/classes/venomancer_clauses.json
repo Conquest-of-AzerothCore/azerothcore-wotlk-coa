@@ -1053,7 +1053,8 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "504402 aura_amplitude_ms #1"
+          "504402 behaviour_metric_delta tick_period",
+          "504402 behaviour_metric_delta tick_period_control"
         ]
       },
       {
@@ -2129,7 +2130,8 @@
     "spell": 681047,
     "clause": "Every $502946t3 sec,",
     "labels": [
-      "681047 aura_amplitude_ms #0"
+      "681047 behaviour_metric_delta tick_period",
+      "681047 behaviour_metric_delta tick_period_control"
     ],
     "kind": "claim"
   },
@@ -2693,7 +2695,8 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "705982 aura_amplitude_ms #1"
+          "705982 behaviour_metric_delta tick_period",
+          "705982 behaviour_metric_delta tick_period_control"
         ]
       },
       {
@@ -2803,7 +2806,8 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "705998 aura_amplitude_ms #4"
+          "705998 behaviour_metric_delta tick_period",
+          "705998 behaviour_metric_delta tick_period_control"
         ]
       },
       {
@@ -2860,7 +2864,8 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "706001 aura_amplitude_ms #3"
+          "706001 behaviour_metric_delta tick_period",
+          "706001 behaviour_metric_delta tick_period_control"
         ]
       },
       {
@@ -4289,7 +4294,8 @@
       {
         "claim": "every $T2 sec",
         "labels": [
-          "800878 aura_amplitude_ms #0"
+          "800878 behaviour_metric_delta tick_period",
+          "800878 behaviour_metric_delta tick_period_control"
         ]
       },
       {
@@ -6446,7 +6452,7 @@
       {
         "claim": "every $681291t1 sec",
         "labels": [
-          "805238 aura_amplitude_ms #3"
+          "805238 behaviour_metric_delta tick_period"
         ]
       }
     ],

@@ -11165,6 +11165,798 @@
         "after_trigger_ms": 1000
       },
       "observe_source": "Beetle Form 803183 \"you are immune to polymorph effects\". AscensionVenomancerAuras.cpp:35 and :241 (the form set 800841, 803183, 804980, 800912) applies IMMUNITY_MECHANIC MECHANIC_POLYMORPH while the form is up. Polymorph 13323 (Mechanic 17, a creature cast) is cast at the caster by a striker 1000 ms after a no-effect Remove Venoms 630872 cast without the form (before phase, control: aura 13323 reads 1) and with a real Beetle Form cast first (after phase: reads 0). Same layout as Weaver Form 804980 polymorph_aura. Reference search 2026-11-30: coa-history spell 803183: 465 casts in 90 logs; installed /srv/coa/server-data/dbc governs."
+    },
+    {
+      "spell": 504402,
+      "name": "Wicked Barbs (Wicked Poison ticks every 1.5 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $t1 sec",
+      "quote_spell": 705985,
+      "amplitude": [
+        705985,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 705985,
+      "on": "dummy",
+      "trigger_spell": 803644,
+      "trigger_target": "dummy",
+      "learn": [
+        504402
+      ],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 803183,
+          "target": "caster",
+          "wait_ms": 1600
+        }
+      ],
+      "window_ms": 6600,
+      "poll_ms": 10,
+      "observe_source": "Wicked Barbs 504402 pulls Wicked Poison 705985 (@s:705985:0@): Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 1500 ms ($t1 = 1.5 sec), DurationIndex 32 (6000 ms, 4 ticks). Route: the 504402 proc (AscensionVenomancerEvents.cpp:79, damage by 803196/803208/803570) casts 705985 on the target (:187). Real Beetle Form 803183 cast (Chitin Rush CasterAuraSpell), then 150 Rage set and Chitin Rush 803644 cast at the dummy; the 705985 hits on the dummy are polled every 10 ms (+9 ms step) over 6600 ms. Live logs: 705985 SPELL_PERIODIC_DAMAGE 54022 events in 74 logs; raw 2026-08-16-18.59.34 median gap 1512 ms over 2668 gaps (1500 ms bucket 1418). coabuildhub skills-db text says every 1.5 sec, its talent-tree text says every 2 sec; the installed DBC and the live log give 1500 ms."
+    },
+    {
+      "spell": 504402,
+      "name": "Wicked Barbs (control: no tick without the talent)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "every $t1 sec",
+      "quote_spell": 705985,
+      "amplitude": [
+        705985,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 705985,
+      "on": "dummy",
+      "trigger_spell": 803644,
+      "trigger_target": "dummy",
+      "learn": [],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 803183,
+          "target": "caster",
+          "wait_ms": 1600
+        }
+      ],
+      "window_ms": 6600,
+      "poll_ms": 10,
+      "observe_source": "Control arm: the same Beetle Form and Chitin Rush 803644 at the dummy without Wicked Barbs 504402 learned; no 705985 tick may land over 6600 ms. Reference search 2026-11-30: ~/CoaServer/reference coabuildhub spells_master_index; ~/Projects/coa-log-history coa-history spell and raw-log tick intervals (scratch log_intervals.py).",
+      "control": true
+    },
+    {
+      "spell": 705982,
+      "name": "Wicked Poison (Wicked Poison ticks every 1.5 sec after a Hivebreak crit)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $t1 sec",
+      "quote_spell": 705985,
+      "amplitude": [
+        705985,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 705985,
+      "on": "dummy",
+      "trigger_spell": 572038,
+      "trigger_target": "dummy",
+      "learn": [
+        705982
+      ],
+      "force_crit": "melee",
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 803183,
+          "target": "caster",
+          "wait_ms": 1600
+        }
+      ],
+      "window_ms": 6600,
+      "poll_ms": 10,
+      "observe_source": "Wicked Poison 705982 pulls 705985 (@s:705985:0@): Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 1500 ms ($t1 = 1.5 sec), DurationIndex 32 (6000 ms). Route: the 705982 proc (AscensionVenomancerEvents.cpp:92, a critical damage hit of 803570/803199/803193) casts 705985 (:187). Hivebreak 572038 (DmgClass 2, melee) under the forced melee crit rating fixture, after a real Beetle Form 803183 cast (CasterAuraSpell) and 200 Rage set; 705985 hits on the dummy polled every 10 ms over 6600 ms. Live: see Wicked Barbs 504402 (median 1512 ms)."
+    },
+    {
+      "spell": 705982,
+      "name": "Wicked Poison (control: no tick without the talent)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "every $t1 sec",
+      "quote_spell": 705985,
+      "amplitude": [
+        705985,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 705985,
+      "on": "dummy",
+      "trigger_spell": 572038,
+      "trigger_target": "dummy",
+      "learn": [],
+      "force_crit": "melee",
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 803183,
+          "target": "caster",
+          "wait_ms": 1600
+        }
+      ],
+      "window_ms": 6600,
+      "poll_ms": 10,
+      "observe_source": "Control arm: the same forced-crit Hivebreak 572038 without Wicked Poison 705982 learned; no 705985 tick may land over 6600 ms. Reference search 2026-11-30: ~/CoaServer/reference coabuildhub spells_master_index; ~/Projects/coa-log-history coa-history spell and raw-log tick intervals (scratch log_intervals.py).",
+      "control": true
+    },
+    {
+      "spell": 705998,
+      "name": "Slimy (Beetle Slime ticks every 2 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $t1 sec",
+      "quote_spell": 704347,
+      "amplitude": [
+        704347,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 704347,
+      "on": "dummy",
+      "learn": [
+        705998
+      ],
+      "caster_health": 100000,
+      "setup_casts": [
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        }
+      ],
+      "window_ms": 9000,
+      "poll_ms": 20,
+      "observe_source": "Slimy 705998 pulls Beetle Slime 704347 (@s:704347:0@): Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ms ($t1 = 2 sec), DurationIndex 31 (8000 ms). Route: the 705998 proc on direct damage taken (AscensionVenomancerEvents.cpp:53, !periodic, Chance ProcChance 20 with a 3000 ms timer) casts 704347 at the attacker's position (:240). Cause: the dummy casts Light of the Naaru 41394 (1100 Holy, instant, no cooldown) at the caster (health set to 100000) 35 times 20 ms apart (about 1.3 s, inside the 3000 ms timer and before a pool's first 2000 ms tick), so at most one pool forms; P(no pool) = 0.8^35 = 4.1e-4 per run (8.1e-4 per pair). Chance() rolls roll_chance_i, which forced_roll cannot force. 704347 hits on the dummy polled every 20 ms over 9000 ms after the strikes. Live logs: 704347 SPELL_PERIODIC_DAMAGE 90718 events in 83 logs; raw 2026-08-16-18.59.34 median gap 2011 ms over 2963 gaps (2000 ms bucket 1874)."
+    },
+    {
+      "spell": 705998,
+      "name": "Slimy (control: no tick without the talent)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "every $t1 sec",
+      "quote_spell": 704347,
+      "amplitude": [
+        704347,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 704347,
+      "on": "dummy",
+      "learn": [],
+      "caster_health": 100000,
+      "setup_casts": [
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        },
+        {
+          "actor": "dummy",
+          "spell": 41394,
+          "target": "caster",
+          "wait_ms": 20
+        }
+      ],
+      "window_ms": 9000,
+      "poll_ms": 20,
+      "observe_source": "Control arm: the same 35 dummy strikes without Slimy 705998 learned; no 704347 tick may land over 9000 ms. Reference search 2026-11-30: ~/CoaServer/reference coabuildhub spells_master_index; ~/Projects/coa-log-history coa-history spell and raw-log tick intervals (scratch log_intervals.py).",
+      "control": true
+    },
+    {
+      "spell": 706001,
+      "name": "Slimy Stingers (Beetle Slime ticks every 2 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $t1 sec",
+      "quote_spell": 704347,
+      "amplitude": [
+        704347,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 704347,
+      "on": "dummy",
+      "trigger_spell": 573062,
+      "trigger_target": "dummy",
+      "learn": [
+        706001
+      ],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 803183,
+          "target": "caster",
+          "wait_ms": 1600
+        }
+      ],
+      "window_ms": 9000,
+      "poll_ms": 20,
+      "observe_source": "Slimy Stingers 706001 pulls Beetle Slime 704347 (@s:704347:0@): Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ms ($t1 = 2 sec), DurationIndex 31 (8000 ms). Route: the 706001 proc (AscensionVenomancerEvents.cpp:94, damage by 803193/803199) casts 704347 at each target struck (:243). Real Beetle Form 803183 cast, then 250 Rage set and Carapace Crash 573062 cast (8 yd radius, dummy at 3 yd); 704347 hits on the dummy polled every 20 ms over 9000 ms. Live: see Slimy 705998 (median 2011 ms)."
+    },
+    {
+      "spell": 706001,
+      "name": "Slimy Stingers (control: no tick without the talent)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "every $t1 sec",
+      "quote_spell": 704347,
+      "amplitude": [
+        704347,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 704347,
+      "on": "dummy",
+      "trigger_spell": 573062,
+      "trigger_target": "dummy",
+      "learn": [],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 803183,
+          "target": "caster",
+          "wait_ms": 1600
+        }
+      ],
+      "window_ms": 9000,
+      "poll_ms": 20,
+      "observe_source": "Control arm: the same Beetle Form and Carapace Crash 573062 without Slimy Stingers 706001 learned; no 704347 tick may land over 9000 ms. Reference search 2026-11-30: ~/CoaServer/reference coabuildhub spells_master_index; ~/Projects/coa-log-history coa-history spell and raw-log tick intervals (scratch log_intervals.py).",
+      "control": true
+    },
+    {
+      "spell": 805238,
+      "name": "Mycelial Ring (the ring ticks every 1 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $681291t1 sec",
+      "quote_spell": 681056,
+      "amplitude": [
+        681291,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 681291,
+      "on": "dummy",
+      "trigger_spell": 681056,
+      "trigger_target": "caster",
+      "learn": [
+        805238
+      ],
+      "window_ms": 5000,
+      "poll_ms": 10,
+      "observe_source": "Mycelial Ring 805238 teaches 681056 (AscensionVenomancer.cpp:410) and pulls its tooltip (@s:681056:0@): \"every $681291t1 sec\" is Mycelial Ring 681291 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, EffectAmplitude 1000 ms, DurationIndex 1 (10000 ms). Route: a 681056 cast casts 681291 at the caster's position (AscensionVenomancerAbilities.cpp:353-357). 681056 cast at the caster; the 681291 hits on the dummy (3 yd, inside the ring) polled every 10 ms over 5000 ms; the control is the read of none before the cast (the talent only teaches the spell). Live logs: 681291 SPELL_AURA_APPLIED 30 events in 1 log, no periodic damage event logged (2026-08-02-18.28.55), so no live tick interval."
+    },
+    {
+      "spell": 800878,
+      "name": "Ambush Predator (Burrow cooldown cut every 1 sec while Skulk is active)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $T2 sec",
+      "amplitude": [
+        800878,
+        1
+      ],
+      "stream": "cooldown_modify",
+      "event_spell": 806154,
+      "trigger_spell": 806154,
+      "trigger_target": "caster",
+      "learn": [
+        800878
+      ],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 800841,
+          "target": "caster",
+          "wait_ms": 1600
+        }
+      ],
+      "window_ms": 5000,
+      "poll_ms": 10,
+      "observe_source": "Ambush Predator 800878 Effect[1] aura 23 made PERIODIC_DUMMY (AscensionVenomancerContracts.cpp:199-202), EffectAmplitude 1000 ms ($T2 = 1 sec). Route: each tick, with Skulk 800843 on the player, Reduce(player, Burrow 806154, |802825 m1| = 1000) (AscensionVenomancerAuras.cpp:241-245) calls ModifySpellCooldown, which sends SMSG_MODIFY_COOLDOWN (Player.cpp:12035) counted per spell by spell_cooldown_modify_count. Real Spider Form 800841 cast, then Burrow 806154 cast at the caster: its apply casts Skulk with 800878 known in Spider Form (AscensionVenomancerAuras.cpp:76-83) and starts its 300 s cooldown. The Burrow cooldown-modify packets are polled every 10 ms over 5000 ms; the passive ticks out of phase with the cast, so a first packet inside the first poll is anchored at the start stamp. Live logs: 802825 and 800878 0 events (dummy aura, no log line)."
+    },
+    {
+      "spell": 800878,
+      "name": "Ambush Predator (control: no tick without the talent)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "every $T2 sec",
+      "amplitude": [
+        800878,
+        1
+      ],
+      "stream": "cooldown_modify",
+      "event_spell": 806154,
+      "trigger_spell": 806154,
+      "trigger_target": "caster",
+      "learn": [],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 800841,
+          "target": "caster",
+          "wait_ms": 1600
+        }
+      ],
+      "window_ms": 5000,
+      "poll_ms": 10,
+      "observe_source": "Control arm: the same Spider Form and Burrow 806154 without Ambush Predator 800878 learned (no Skulk, no periodic); no Burrow cooldown-modify packet over 5000 ms. Reference search 2026-11-30: ~/CoaServer/reference coabuildhub spells_master_index; ~/Projects/coa-log-history coa-history spell and raw-log tick intervals (scratch log_intervals.py).",
+      "control": true
+    },
+    {
+      "spell": 681047,
+      "name": "Ritual Healing (Shadra's Prayer restores power every 9 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Every $502946t3 sec,",
+      "amplitude": [
+        502946,
+        2
+      ],
+      "stream": "spell_energize",
+      "event_spell": 800874,
+      "on": "caster",
+      "power": 0,
+      "events": 2,
+      "trigger_spell": 502947,
+      "trigger_target": "caster",
+      "learn": [
+        681047
+      ],
+      "window_ms": 22000,
+      "poll_ms": 100,
+      "observe_source": "Ritual Healing 681047 names Shadra's Prayer 502946 Effect[2] (aura 23, EffectAmplitude 8999 ms, $502946t3 = 9 sec); the rank cast, 502947 (level 58, the reference level 60), has the same Effect[2] 8999 ms, DurationIndex 106 (24000 ms: two ticks, so one gap is judged). Route: the Shadra's Prayer slot 2 tick with 681047 known energizes the target with 800874 per power it has (AscensionVenomancerAuras.cpp:290-310); the mana energize (power 0) is counted. Cast at the caster (2000 ms cast); the energizes are polled every 100 ms over 22000 ms. Live logs: 800874 SPELL_ENERGIZE 123 events in 2 logs; raw 2026-07-13-04.55.37 gaps 9000 ms x17 (two powers per tick at one stamp). coabuildhub text: 'Every 9 sec'."
+    },
+    {
+      "spell": 681047,
+      "name": "Ritual Healing (control: no tick without the talent)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "Every $502946t3 sec,",
+      "amplitude": [
+        502946,
+        2
+      ],
+      "stream": "spell_energize",
+      "event_spell": 800874,
+      "on": "caster",
+      "power": 0,
+      "events": 2,
+      "trigger_spell": 502947,
+      "trigger_target": "caster",
+      "learn": [],
+      "window_ms": 22000,
+      "poll_ms": 100,
+      "observe_source": "Control arm: the same Shadra's Prayer 502947 cast at the caster without Ritual Healing 681047 learned; no 800874 energize over 22000 ms. Reference search 2026-11-30: ~/CoaServer/reference coabuildhub spells_master_index; ~/Projects/coa-log-history coa-history spell and raw-log tick intervals (scratch log_intervals.py).",
+      "control": true
     }
   ],
   "player_observations": [],
