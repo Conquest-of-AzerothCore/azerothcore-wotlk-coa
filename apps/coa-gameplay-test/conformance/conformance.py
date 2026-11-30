@@ -16,7 +16,8 @@ from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spell
 from compare import (ALERTS_FILE, LEVERS_FILE, REPORT_FILE, STATUSES, SUPERSEDED_BY, VERDICTS_FILE, BuildMismatch,
                      ScenarioDrift, evaluate, literal_values, write_levers, write_outputs)
 from coverage import (COVERAGE_FILE, EvidenceError, clause_coverage, clause_coverage_lines, fragment_entries,
-                      load_clauses, load_consumption, write_coverage, write_fragment)
+                      load_clauses, load_consumption, require_generated_metric_evidence, write_coverage,
+                      write_fragment)
 from diff import IMPACT_FILE, diff_directories, write_impact
 from expiry import EXPIRY_KIND, behaviour_expiry, trigger_expiry
 from extra_spells import REPOSITORY, UPDATES_ROOT, ExtraSpellsError, audit_extra_spells
@@ -244,6 +245,7 @@ def add_behaviour(writer: ManifestWriter, entry: dict):
     class_file = (writer.class_file if option_weapon_set(entry)
                   else for_entry(writer.class_file, entry['spell'], entry.get('weapon_set')))
     scenario, expectations = behaviour_scenario(class_file, entry)
+    require_generated_metric_evidence(expectations)
     scenario = refreshed_skill_stats(worn_weapon_set(scenario, entry), entry, class_file)
     key = scenario_key(class_file['name'], 'behaviour', entry['spell'], entry.get('kind', ''),
                         entry.get('variant', ''))
