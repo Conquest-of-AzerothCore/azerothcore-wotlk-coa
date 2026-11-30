@@ -427,7 +427,7 @@ INSERT INTO `creature_text` (`CreatureID`, `GroupID`, `ID`, `Text`, `Type`, `Lan
 (256294, 0, 1, 'Not horrible, but not great. Take a breath and try again.', 12, 0, 100, 0, 0, 0, 0, 0, 'Archdruid Taldren Featherroot'),
 (610222, 0, 0, 'At last, I''m free from that cursed stone prison! Those wretched naga thought they could contain my power by binding me to the very element I command.', 12, 0, 100, 0, 0, 0, 0, 0, 'Llori');
 
--- Quest items: QC questItem1 of each carrier; 80% chances are estimates (stock Darkshore collection drops).
+-- Quest items: QC questItem1 of each carrier; the 40% and 50% chances are estimates (stock Darkshore collection drops).
 DELETE FROM `creature_loot_template` WHERE (`Entry`, `Item`) IN ((2338, 10297), (2339, 10297), (2183, 70157), (2182, 70207), (2181, 70243), (2169, 355116), (2171, 355116));
 INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
 (2338, 10297, 0, 40, 1, 1, 0, 1, 1, 'Twilight Disciple - Twilight Miscellany'),
