@@ -16,7 +16,8 @@ from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spell
 from compare import (ALERTS_FILE, LEVERS_FILE, REPORT_FILE, STATUSES, SUPERSEDED_BY, VERDICTS_FILE, BuildMismatch,
                      ScenarioDrift, evaluate, literal_values, write_levers, write_outputs)
 from coverage import (COVERAGE_FILE, EvidenceError, clause_coverage, clause_coverage_lines, fragment_entries,
-                      load_clauses, load_consumption, write_coverage, write_fragment)
+                      load_clauses, load_consumption, require_generated_metric_evidence, write_coverage,
+                      write_fragment)
 from diff import IMPACT_FILE, diff_directories, write_impact
 from expiry import EXPIRY_KIND, behaviour_expiry, trigger_expiry
 from extra_spells import REPOSITORY, UPDATES_ROOT, ExtraSpellsError, audit_extra_spells
@@ -225,11 +226,27 @@ def worn_weapon_set(scenario: dict | None, entry: dict) -> dict | None:
                                     f'set (its weapon_set field), not its spell\'s set.'}
 
 
+def refreshed_skill_stats(scenario: dict | None, entry: dict, class_file: dict) -> dict | None:
+    if entry.get('refresh_stats') is None or scenario is None:
+        return scenario
+    if entry['refresh_stats'] is not True:
+        raise ValueError(f'{entry["spell"]} refresh_stats is true or absent, not {entry["refresh_stats"]!r}')
+    lines = set(class_file.get('skill_lines', []))
+    steps = [{**step, 'refresh_stats': True} if step['action'] == 'set_skill' and step['skill'] in lines else step
+             for step in scenario['steps']]
+    if steps == scenario['steps']:
+        raise ValueError(f'{entry["spell"]} refresh_stats has no base set_skill step to refresh')
+    return {**scenario, 'steps': steps,
+            'contract': f'{scenario["contract"]} Each base set_skill step recomputes the caster\'s stats '
+                        f'(refresh_stats), so ratings that depend on the weapon skill follow the set skill.'}
+
+
 def add_behaviour(writer: ManifestWriter, entry: dict):
     class_file = (writer.class_file if option_weapon_set(entry)
                   else for_entry(writer.class_file, entry['spell'], entry.get('weapon_set')))
     scenario, expectations = behaviour_scenario(class_file, entry)
-    scenario = worn_weapon_set(scenario, entry)
+    require_generated_metric_evidence(expectations)
+    scenario = refreshed_skill_stats(worn_weapon_set(scenario, entry), entry, class_file)
     key = scenario_key(class_file['name'], 'behaviour', entry['spell'], entry.get('kind', ''),
                         entry.get('variant', ''))
     parts = int(entry.get('parts', 1))
@@ -246,7 +263,7 @@ def add_behaviour(writer: ManifestWriter, entry: dict):
     if expiry:
         writer.add(scenario_key(class_file['name'], EXPIRY_KIND, entry['spell'], entry.get('kind', ''),
                                 entry.get('variant', '')), EXPIRY_KIND, None, entry['spell'], expiry[1],
-                   worn_weapon_set(expiry[0], entry), name=entry['name'])
+                   refreshed_skill_stats(worn_weapon_set(expiry[0], entry), entry, class_file), name=entry['name'])
 
 
 def target_gate_entries(class_file: dict, spell_ids: list[int] | None) -> list[dict]:

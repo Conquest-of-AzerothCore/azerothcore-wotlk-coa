@@ -464,7 +464,7 @@ struct NativePowerGainRule
     std::uint32_t AmountSpellId = 0;
 };
 
-inline constexpr std::array<NativePowerGainRule, 14> NativePowerGainRules =
+inline constexpr std::array<NativePowerGainRule, 15> NativePowerGainRules =
 {{
     {19, 0, 0, 3, 10, ResourceGainEvent::PeriodicDamageTick, 301253},
     {23, 704355, 704355, 6, 200,
@@ -492,7 +492,9 @@ inline constexpr std::array<NativePowerGainRule, 14> NativePowerGainRules =
     {30, 801624, 801624, 6, 200,
         ResourceGainEvent::FirstSuccessfulHostileTarget, 0, 0, 359504},
     {30, 802422, 802428, 6, 200,
-        ResourceGainEvent::FirstSuccessfulHostileTarget, 0, 0, 359504}
+        ResourceGainEvent::FirstSuccessfulHostileTarget, 0, 0, 359504},
+    {30, 504014, 504014, 6, 200,
+        ResourceGainEvent::FirstSuccessfulHostileTarget}
 }};
 
 struct ResourceCostRule
