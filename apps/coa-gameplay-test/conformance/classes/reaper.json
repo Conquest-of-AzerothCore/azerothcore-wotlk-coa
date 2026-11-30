@@ -3868,6 +3868,54 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "705403 Effect[0] aura 42 PROC_TRIGGER_SPELL 500363 and Effect[1] aura 42 PROC_TRIGGER_SPELL 680338 (680338 Effect[0] 183 delayed trigger of 500363); spell_proc 705403 Chance 40; AscensionReaperTalentProcs.h:38 limits it to Soulrend/Requiem ranks (572342 among them). 3 Reaped Souls and Soul Infusion set (precondition fixtures, Soulrend's CasterAuraSpell 803031), roll forced: one Soulrend consumes the souls; 2000 ms later 0 souls without the talent and 1 (the tooltip's 'a Reaped Soul') with it."
+    },
+    {
+      "spell": 705403,
+      "kind": "flat_chance_rate",
+      "variant": "refund_rate",
+      "label_suffix": "refund_rate",
+      "name": "Soulstorm (40% refund per Soulrend hit)",
+      "quote": "Requiem and Soulrend now have a $h% chance to refund a Reaped Soul.",
+      "chance_pct": 40,
+      "talents": [
+        705403
+      ],
+      "trigger_spell": 572342,
+      "trigger_target": "dummy",
+      "cast_power": 1000,
+      "cast_wait_ms": 1600,
+      "attempt_auras": [
+        {
+          "spell": 500363,
+          "stacks": 3,
+          "source": "3 Reaped Souls before every Soulrend (precondition fixture): Soulrend consumes them (lot D shape)"
+        },
+        {
+          "spell": 803031,
+          "stacks": 1,
+          "source": "Soul Infusion 803031 before every Soulrend (precondition fixture): Soulrend 572342's CasterAuraSpell; cost reason: the Reaper earns it only through Soul Infusion procs between casts"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 572342,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 680338
+      },
+      "events_per_proc": 1,
+      "cycles": 163,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Soulrend 572342 Effect[0] school damage and Effect[2] weapon damage on TARGET_UNIT_TARGET_ENEMY (no radius, no chain) at the stream's own dummy by id; 500363 and 680338 land on the caster (TARGET_UNIT_CASTER); Spell.dbc."
+      },
+      "observe_source": "$h = 40 (705403 ProcChance 40; spell_proc 705403 Chance 40, SpellTypeMask 1, SpellPhaseMask 2; AscensionReaperTalentProcs.h:38 Soulrend/Requiem ranks). Each proc triggers both 42 effects: 500363 and 680338 (the delayed 500363); events: 680338 casts, cast by nothing else. refund_forced shows one soul per proc. 20 parts x 8 streams x 163 cycles = 26080 trials (>= 25978 flip-proof trials for 40%, 20 parts). Unlearned arm: 0 casts of 680338."
     }
   ],
   "player_observations": [],
