@@ -1,0 +1,320 @@
+{
+ "schema": 1,
+ "name": "Ruin: Doomrend on a Ruin target grants Ruinous Frenzy",
+ "contract": "Ruin 805198 (text of 805199): \"Using Doomrend on a target afflicted by Ruin will increase your haste by $524692s1% for $524692d.\" Ruinous Frenzy 524692 Effect[0] SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 (+15%), DurationIndex 28 (5 s). Live logs (coa-history, 7 logs): 1219 of 1227 Doomrend hits on a target carrying the caster's Ruin are followed within 300 ms by 524692 applied or refreshed, 0 of 1012 Doomrend hits without it. Control: Doomrend 567532 on a dummy without Ruin leaves the 3800 ms polearm swing and no 524692. Treatment: Murder 504622 marks the dummy with Ruin 805199, then Doomrend gives 524692 and a 3800 / 1.15 = 3304 ms swing.",
+ "timeout_ms": 90000,
+ "players": [
+  {
+   "id": "caster",
+   "race": 1,
+   "class": 30,
+   "level": 60,
+   "spell_hit_rating": 10000,
+   "melee_hit_rating": 10000,
+   "expertise_rating": 10000
+  }
+ ],
+ "creatures": [
+  {
+   "id": "dummy",
+   "owner": "caster",
+   "entry": 36,
+   "level": 60,
+   "health": 50000000,
+   "distance": 3,
+   "stationary": true,
+   "min_level_armor": true
+  }
+ ],
+ "steps": [
+  {
+   "action": "wait",
+   "label": "Let the world settle",
+   "ms": 5000
+  },
+  {
+   "action": "add_item",
+   "actor": "caster",
+   "item": 15811
+  },
+  {
+   "action": "equip",
+   "actor": "caster",
+   "item": 15811,
+   "slot": 15
+  },
+  {
+   "action": "set_skill",
+   "actor": "caster",
+   "skill": 106,
+   "value": 300,
+   "maximum": 300
+  },
+  {
+   "action": "set_skill",
+   "actor": "caster",
+   "skill": 107,
+   "value": 300,
+   "maximum": 300
+  },
+  {
+   "action": "set_skill",
+   "actor": "caster",
+   "skill": 108,
+   "value": 300,
+   "maximum": 300
+  },
+  {
+   "action": "set_skill",
+   "actor": "caster",
+   "skill": 229,
+   "value": 300,
+   "maximum": 300
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 567532
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 504622
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 805198
+  },
+  {
+   "action": "wait",
+   "ms": 500
+  },
+  {
+   "action": "assert",
+   "label": "Polearm swing time before any Doomrend",
+   "actor": "caster",
+   "metric": "attack_time_ms",
+   "hand": 0,
+   "min": 3790,
+   "max": 3810
+  },
+  {
+   "action": "assert",
+   "label": "Control target carries no Ruin",
+   "actor": "dummy",
+   "metric": "aura",
+   "spell": 805199,
+   "equals": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 803031,
+   "stacks": 1
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 500363,
+   "stacks": 3
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 823764,
+   "stacks": 1
+  },
+  {
+   "action": "set_power",
+   "actor": "caster",
+   "power": 6,
+   "value": 300
+  },
+  {
+   "action": "reset_cooldown",
+   "actor": "caster",
+   "spell": 567532
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 567532,
+   "target": "dummy",
+   "save_as": "control_doomrend"
+  },
+  {
+   "action": "cast",
+   "actor": "caster",
+   "spell": 567532,
+   "target": "dummy"
+  },
+  {
+   "action": "wait",
+   "ms": 500
+  },
+  {
+   "action": "assert",
+   "label": "Control Doomrend landed",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 567532,
+   "target": "dummy",
+   "relative_to": "control_doomrend",
+   "min": 1
+  },
+  {
+   "action": "assert",
+   "label": "Doomrend on a target without Ruin grants no Ruinous Frenzy",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 524692,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "Swing time unchanged without Ruin",
+   "actor": "caster",
+   "metric": "attack_time_ms",
+   "hand": 0,
+   "min": 3790,
+   "max": 3810
+  },
+  {
+   "action": "wait",
+   "label": "Clear the global cooldown",
+   "ms": 1600
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 803031,
+   "stacks": 1
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 500363,
+   "stacks": 3
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 823764,
+   "stacks": 1
+  },
+  {
+   "action": "set_power",
+   "actor": "caster",
+   "power": 6,
+   "value": 300
+  },
+  {
+   "action": "reset_cooldown",
+   "actor": "caster",
+   "spell": 504622
+  },
+  {
+   "action": "cast",
+   "actor": "caster",
+   "spell": 504622,
+   "target": "dummy"
+  },
+  {
+   "action": "wait",
+   "ms": 1600
+  },
+  {
+   "action": "assert",
+   "label": "Murder marks the target with Ruin",
+   "actor": "dummy",
+   "metric": "aura",
+   "spell": 805199,
+   "equals": 1
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 803031,
+   "stacks": 1
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 500363,
+   "stacks": 3
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 823764,
+   "stacks": 1
+  },
+  {
+   "action": "set_power",
+   "actor": "caster",
+   "power": 6,
+   "value": 300
+  },
+  {
+   "action": "reset_cooldown",
+   "actor": "caster",
+   "spell": 567532
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 567532,
+   "target": "dummy",
+   "save_as": "ruin_doomrend"
+  },
+  {
+   "action": "cast",
+   "actor": "caster",
+   "spell": 567532,
+   "target": "dummy"
+  },
+  {
+   "action": "wait",
+   "ms": 500
+  },
+  {
+   "action": "assert",
+   "label": "Doomrend on the Ruin target landed",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 567532,
+   "target": "dummy",
+   "relative_to": "ruin_doomrend",
+   "min": 1
+  },
+  {
+   "action": "assert",
+   "label": "Doomrend on a Ruin target grants Ruinous Frenzy",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 524692,
+   "equals": 1
+  },
+  {
+   "action": "assert",
+   "label": "Ruinous Frenzy is +15% melee haste",
+   "actor": "caster",
+   "metric": "aura_amount",
+   "spell": 524692,
+   "effect": 0,
+   "equals": 15
+  },
+  {
+   "action": "assert",
+   "label": "Swing time 3800 / 1.15",
+   "actor": "caster",
+   "metric": "attack_time_ms",
+   "hand": 0,
+   "min": 3294,
+   "max": 3314
+  }
+ ]
+}
