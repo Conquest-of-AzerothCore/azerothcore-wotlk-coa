@@ -538,7 +538,7 @@ namespace AscensionBattlegroundBracketsPolicy
     inline float StatTermBudget(StatTermKind kind, std::uint32_t level)
     {
         static constexpr std::array<float, 6> AttackPowerValues = { 75.0f, 122.5f, 168.5f, 250.0f, 383.5f, 700.5f };
-        static constexpr std::array<float, 6> SpellPowerValues = { 19.0f, 45.0f, 67.5f, 102.5f, 255.0f, 388.0f };
+        static constexpr std::array<float, 6> SpellPowerValues = { 19.0f, 45.5f, 67.5f, 102.5f, 255.0f, 388.0f };
         static constexpr std::array<float, 6> WeaponValues = { 9.79f, 14.0f, 23.12f, 28.86f, 41.9f, 47.6f };
         switch (kind)
         {

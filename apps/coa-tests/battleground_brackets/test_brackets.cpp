@@ -498,9 +498,9 @@ static void CapsTheTuningLiftWithMaxLiftLevels()
 static void InterpolatesStatTermBudgets()
 {
     CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 10), 19.0f, 0.001f));
-    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 11), 24.2f, 0.001f));
-    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 13), 34.6f, 0.001f));
-    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 15), 45.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 11), 24.3f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 13), 34.9f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 15), 45.5f, 0.001f));
     CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 24), 83.0556f, 0.001f));
     CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 49), 293.0f, 0.001f));
     CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 59), 388.0f, 0.001f));
@@ -526,11 +526,11 @@ static LevelValues const NeutralStatLevel = { 100, 0, { 20, 20, 20, 20, 20 } };
 
 static void ComputesStatTermFactors()
 {
-    CHECK(Near(StatTermFactor(102.5f / 45.0f, 1.8597f), 1.2248f, 0.001f));
+    CHECK(Near(StatTermFactor(102.5f / 45.5f, 1.8597f), 1.2113f, 0.001f));
 
     StatTermFactors const fifteen = ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 15, 59, 7.276f);
-    CHECK(Near(fifteen.spellPower, 1.1850f, 0.001f));
-    CHECK(Near(fifteen.healingPower, 1.1850f, 0.001f));
+    CHECK(Near(fifteen.spellPower, 1.1720f, 0.001f));
+    CHECK(Near(fifteen.healingPower, 1.1720f, 0.001f));
     CHECK(Near(fifteen.attackPower, 0.7859f, 0.001f));
     CHECK(Near(fifteen.rangedAttackPower, 0.7859f, 0.001f));
     CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 20, 59, 5.494f).weapon, 0.3747f, 0.001f));
