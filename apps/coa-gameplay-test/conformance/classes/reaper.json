@@ -19998,6 +19998,63 @@
         "slot": 4,
         "rejected_before": false
       }
+    },
+    {
+      "spell": 500484,
+      "kind": "metric_delta",
+      "name": "Spectral Scythe (the Scythes sweep the Soul Strike target)",
+      "variant": "follows_strike",
+      "label_suffix": "follows_strike",
+      "quote": "Striking enemies with Soul Strike causes the Spectral Scythe to attack that enemy",
+      "trigger_spell": 500646,
+      "target": "dummy",
+      "setup_casts": [
+        500484
+      ],
+      "setup_wait_ms": 4000,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500489,
+        "caster_entry": 250305,
+        "target": "far"
+      },
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "required_aura_stacks": {
+        "spell": 500363,
+        "stacks": 3
+      },
+      "after_setup_reads": [
+        {
+          "spell": 500363,
+          "expected": 0
+        }
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 10000,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "far_target": {
+        "dx": -45,
+        "moves": [
+          -20,
+          -20,
+          -2
+        ]
+      },
+      "observe_source": "Reaper ADR 0019 (SendAscensionReaperScythesToSoulStrikeTarget, AscensionReaperSpectralScythe.cpp:98-114, called from AscensionReaperSoulStrike.cpp: every living Scythe 250305 of a 500484 cast AttackStart()s the Soul Strike target). Layout ADR 1428 far_target (catalog pair reaper-spectral-scythe-follows-soul-strike[-control]): dummy A at 3 yd, far creature B at dx -45 on ground (at 22 yd a Scythe aggroes B on sight, lot C diag-01). Both phases cast 500484 at A with 3 Reaped Souls (required_aura_stacks; Effect[0] 28 SUMMON 250305, one per soul, DurationIndex 18 = 20000 ms), Reaped Soul read consumed after the setup cast, then wait 4000 ms (Scythes on A). Control (before phase, no Soul Strike): Scythe Sweep 500489 hits on B = 0. Treatment: the caster relocates -20, -20, -2 and Soul Strikes B (500646 RangeIndex 2 melee, 400 Runic Power, Effect[0] 31 + Effect[1] 121 at TARGET_UNIT_TARGET_ENEMY); within 10000 ms at least 1 Sweep (500489 Effect[0] 2 SCHOOL_DAMAGE, ON_NEXT_SWING, RangeIndex 2) from caster_entry 250305 lands on B. Expected time: 42 yd at Scythe speed_run 1.14286 x 7 = 8.0 yd/s about 5.3 s, BaseAttackTime 2000 ms: first Sweep near 7.3 s < 10 s. expire_ms 21000 > 20000 so the control Scythes are gone before the treatment. References: coa-history log 86 (lot C M-r9-3) 161 Soul Strike hits, 4 on a unit other than the last swing target, one with Scythes out (already sweeping it): live silent; owner trust order then DBC/tooltip."
     }
   ],
   "player_observations": [],
