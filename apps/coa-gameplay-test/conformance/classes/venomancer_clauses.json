@@ -820,7 +820,9 @@
       },
       {
         "claim": "Summon a Fungarian to attack an enemy",
-        "labels": []
+        "labels": [
+          "504344 behaviour_metric_delta fungarian_attacks"
+        ]
       },
       {
         "claim": "and instantly apply Debilitating Venom to your target.",
@@ -1229,7 +1231,9 @@
   {
     "spell": 504855,
     "clause": "When you kill an enemy that yields experience or honor they now spawn a Mushroom beneath them.",
-    "labels": [],
+    "labels": [
+      "504855 behaviour_metric_delta kill_mushroom"
+    ],
     "kind": "claim"
   },
   {
@@ -1244,7 +1248,9 @@
     "claims": [
       {
         "claim": "Drop a Mushroom near the target",
-        "labels": []
+        "labels": [
+          "504855 behaviour_metric_delta kill_mushroom"
+        ]
       },
       {
         "claim": "that explodes after 2 sec",
@@ -2010,7 +2016,9 @@
     "claims": [
       {
         "claim": "Casting Serpent's Fang now spawns a Mushroom below the target",
-        "labels": []
+        "labels": [
+          "680763 behaviour_metric_delta mushroom_below"
+        ]
       },
       {
         "claim": "that will explode after 2 sec",
@@ -4708,7 +4716,9 @@
     "claims": [
       {
         "claim": "and drop a Mushroom",
-        "labels": []
+        "labels": [
+          "800910 behaviour_metric_delta mushroom_drop"
+        ]
       },
       {
         "claim": "that will explode after 2 sec,",
@@ -5229,7 +5239,9 @@
       },
       {
         "claim": "and then attacked by Spiderlings.",
-        "labels": []
+        "labels": [
+          "803525 behaviour_metric_delta spiderlings_attack"
+        ]
       }
     ],
     "kind": "claim"
@@ -6025,7 +6037,9 @@
   {
     "spell": 804989,
     "clause": "Fungal Assailant now spawns 3 Mushrooms below the target.",
-    "labels": [],
+    "labels": [
+      "804989 behaviour_metric_delta three_mushrooms"
+    ],
     "kind": "claim"
   },
   {
@@ -6034,7 +6048,9 @@
     "claims": [
       {
         "claim": "Drop a Mushroom near the target",
-        "labels": []
+        "labels": [
+          "804989 behaviour_metric_delta three_mushrooms"
+        ]
       },
       {
         "claim": "that explodes after 2 sec,",
