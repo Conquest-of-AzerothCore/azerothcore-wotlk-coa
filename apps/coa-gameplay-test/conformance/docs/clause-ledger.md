@@ -306,7 +306,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   `spell_done_crit_chance` does with the crit words (ADR 0691), `spell_taken_crit_chance`, the target-side
   chance with the attacker's conditional rules, the same way (ADR 0800), and `spell_hit_bonus_taken`, the target's
   `SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE` modifier queried by `Unit::MagicSpellHitResult`, with the hit-chance words
-  and a real learned contrast (ADR 1290). `spell_done_crit_chance_scripted`, the done
+  ("hit chance", "chance to hit", "chance for allies to hit", "chance for spells to hit", ADR 1392) and a real learned
+  contrast (ADR 1290). `spell_done_crit_chance_scripted`, the done
   chance passed through the CoA crit hook (`ScriptMgr::OnSpellCritChance`), takes the same row and crit words plus a
   partner gate (`coverage.PARTNERED_CONTRASTS`, ADR 1188): its learned verdict is behaviour only when the ledger row's
   conformant learned verdicts of the metric hold a non-zero expected gain and, unless every row of the spell joined is

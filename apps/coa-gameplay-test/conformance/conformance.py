@@ -10,7 +10,8 @@ import sys
 import time
 from typing import Sequence
 
-from behaviours import behaviour_entries, behaviour_scenario, hit_ratio_entry_label, pooled_pilot_size, sized_behaviour
+from behaviours import (behaviour_entries, behaviour_scenario, generated_trial_ceiling, hit_ratio_entry_label,
+                        pooled_pilot_size, sized_behaviour)
 from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells, ranks_above_level
 from compare import (ALERTS_FILE, LEVERS_FILE, REPORT_FILE, STATUSES, SUPERSEDED_BY, VERDICTS_FILE, BuildMismatch,
                      ScenarioDrift, evaluate, literal_values, write_levers, write_outputs)
@@ -707,6 +708,15 @@ def pooled_pilot_sizes(class_file: dict, entries: list[dict], trials: dict[str, 
     return sizes
 
 
+def generated_trial_ceilings(class_file: dict, entries: list[dict]) -> dict[str, int]:
+    ceilings = {}
+    for entry in entries:
+        ceiling = generated_trial_ceiling(for_entry(class_file, entry['spell'], entry.get('weapon_set')), entry)
+        if ceiling is not None:
+            ceilings[hit_ratio_entry_label(entry)] = ceiling
+    return ceilings
+
+
 def prove_command(args) -> int:
     from prove import SUMMARY_FILE, ProveSpec, is_under, prove
     from pilot import hit_ratio_pilot, sizable_labels, trial_floors
@@ -732,7 +742,8 @@ def prove_command(args) -> int:
     out = Path(args.out).resolve()
     spec = ProveSpec(out, args.worktree, args.runs, args.build, args.timeout_ms, db_workers=args.db_workers)
     rows, enrich, annotate = ledger_hooks(args.clauses) if args.clauses else (None, None, None)
-    pilot = hit_ratio_pilot(sizable_labels(sized), make_pilot, make, floors=trial_floors(sized))
+    pilot = hit_ratio_pilot(sizable_labels(sized), make_pilot, make, floors=trial_floors(sized),
+                            ceilings=generated_trial_ceilings(load_class_file(args.class_id), sized))
     code = prove(spec, make, rows, enrich, annotate, pilot=pilot)
     print(f'{out / SUMMARY_FILE}: exit {code}')
     return code

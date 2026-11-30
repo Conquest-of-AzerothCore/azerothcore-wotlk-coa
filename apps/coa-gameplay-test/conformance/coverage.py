@@ -527,7 +527,7 @@ STATE_PROMISES = {
     'spell_done_crit_chance': CRIT_WORDS,
     'spell_done_crit_chance_scripted': CRIT_WORDS,
     'spell_taken_crit_chance': CRIT_WORDS,
-    'spell_hit_bonus_taken': r'hit chance|chance (?:for allies )?to hit',
+    'spell_hit_bonus_taken': r'hit chance|chance (?:for (?:allies|spells) )?to hit',
     'critical_block_chance': r'critical block',
     'owned_creature_spell_hit_chance': r'hit chance|chance to hit',
     'alive': r'\bdie\b|death|dead', 'can_attack': r'\battack',
