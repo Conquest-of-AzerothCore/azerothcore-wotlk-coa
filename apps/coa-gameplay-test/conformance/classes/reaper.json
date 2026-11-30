@@ -3526,6 +3526,113 @@
         4
       ],
       "observe_source": "Decimate 500523 (taught by the Decimation counter); the Reaper resource contract gives 805077 Soul Fragment 1 stack and triggers 359019 per hit (AscensionCustomResourceData.h:377-379); 359019 ENERGIZE Runic Power 50 raw = 5 ($/10;359019s1). The counter 573289 is set at 6 stacks (precondition fixture: reaper_decimation_casts::OnSpellCheckCast refuses Decimate below CalcMaxAuraStacks). cast_in_before false: no Decimate in the before phase. Three enemies hit: the tooltip states 1 Soul Fragment (per cast) against Runic Power 'per enemy hit': 805077 reads 1."
+    },
+    {
+      "spell": 504309,
+      "name": "Siphon Anima (heals 5% of the Soul Strike damage after a Scythe)",
+      "kind": "metric_delta",
+      "variant": "heal_share",
+      "label_suffix": "heal_share",
+      "quote": "When you summon a Spectral Scythe, you now heal for $572768s1% of your damage dealt for $572768d.",
+      "trigger_spell": 500646,
+      "gate_spell": 504309,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        500484
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 504306,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 13,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 500646,
+          "target": "dummy"
+        },
+        "ratio": 0.05,
+        "tolerance": 0.006,
+        "least": 170,
+        "source": "tooltip of 504309 'heal for $572768s1% of your damage dealt', 572768 Effect[0] BasePoints 4 + 1 = 5; one truncation per hit loses under 1 point, under 0.006 of a hit above 170 (prove-22: 0.0489, 0.0480)"
+      },
+      "wait_ms": 1000,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "504309 Effect[0] aura 42 PROC_TRIGGER_SPELL 572768 on a Spectral Scythe cast (AscensionReaperTalentProcs.h:22: 500484, 500576, 561293); 572768 DurationIndex 1 = 10000 ms ($572768d), Effect[0] aura 354 BasePoints 4 + 1 = 5 ($572768s1); aura_ascension_reaper_siphon_anima (AscensionReaperTalentProcs.cpp:259-275) casts 504306 on the caster for damage x 5 / 100 of each damaging hit the caster deals. 504306 SPELL_ATTR2_CANT_CRIT, SPELL_ATTR3_IGNORE_CASTER_MODIFIERS; the reference character has no known auras. Each phase: 3 Reaped Souls set, one real Spectral Scythe on the caster, then a Soul Strike at the dummy; 504309 learned between the phases. The 504306 heal gained over the after phase divided by the Soul Strike damage dealt over it: 0.05 within 0.006."
+    },
+    {
+      "spell": 504309,
+      "name": "Siphon Anima (window on at 9580 ms)",
+      "kind": "metric_delta",
+      "variant": "window_held",
+      "label_suffix": "window_held",
+      "quote": "When you summon a Spectral Scythe, you now heal for $572768s1% of your damage dealt for $572768d.",
+      "trigger_spell": 500484,
+      "gate_spell": 504309,
+      "target": "caster",
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 572768
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9580,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "504309 Effect[0] aura 42 PROC_TRIGGER_SPELL 572768 on a Spectral Scythe cast (AscensionReaperTalentProcs.h:22: 500484, 500576, 561293); 572768 DurationIndex 1 = 10000 ms ($572768d), Effect[0] aura 354 BasePoints 4 + 1 = 5 ($572768s1); aura_ascension_reaper_siphon_anima (AscensionReaperTalentProcs.cpp:259-275) casts 504306 on the caster for damage x 5 / 100 of each damaging hit the caster deals. 504306 SPELL_ATTR2_CANT_CRIT, SPELL_ATTR3_IGNORE_CASTER_MODIFIERS; the reference character has no known auras. 572768 on the caster 9580 ms after a real Spectral Scythe with the talent, absent without."
+    },
+    {
+      "spell": 504309,
+      "name": "Siphon Anima (window gone at 10400 ms)",
+      "kind": "metric_delta",
+      "variant": "window_gone",
+      "label_suffix": "window_gone",
+      "quote": "When you summon a Spectral Scythe, you now heal for $572768s1% of your damage dealt for $572768d.",
+      "trigger_spell": 500484,
+      "gate_spell": 504309,
+      "target": "caster",
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 572768
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 10400,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "504309 Effect[0] aura 42 PROC_TRIGGER_SPELL 572768 on a Spectral Scythe cast (AscensionReaperTalentProcs.h:22: 500484, 500576, 561293); 572768 DurationIndex 1 = 10000 ms ($572768d), Effect[0] aura 354 BasePoints 4 + 1 = 5 ($572768s1); aura_ascension_reaper_siphon_anima (AscensionReaperTalentProcs.cpp:259-275) casts 504306 on the caster for damage x 5 / 100 of each damaging hit the caster deals. 504306 SPELL_ATTR2_CANT_CRIT, SPELL_ATTR3_IGNORE_CASTER_MODIFIERS; the reference character has no known auras. 572768 gone 10400 ms after the Scythe: (9580, 10400] ms against 10000."
     }
   ],
   "player_observations": [],
