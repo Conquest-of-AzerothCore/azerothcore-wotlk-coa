@@ -214,12 +214,13 @@
     "clause": "Reduces the damage taken by party and raid members by $s1%.",
     "labels": [
       "300969 effect_value e0 #0",
-      "300969 behaviour_party_stat_ratio party_damage_taken"
+      "300969 behaviour_party_stat_ratio party_damage_taken",
+      "300969 behaviour_hit_ratio party_taken"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-40"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 300969,
@@ -318,7 +319,8 @@
       "301986 effect_value e0 #0",
       "301986 behaviour_metric_delta scythe_modifier",
       "301986 behaviour_metric_delta scythe_modifier_held",
-      "301986 behaviour_metric_delta scythe_modifier_gone"
+      "301986 behaviour_metric_delta scythe_modifier_gone",
+      "301986 behaviour_hit_ratio soul_strike_scythe"
     ],
     "kind": "claim",
     "evidence": "data",
@@ -434,9 +436,13 @@
     "clause": "Eradicate an enemy with your scythe, dealing $s2% Weapon Damage plus $s1.",
     "labels": [
       "500434 effect_value e1 #0",
-      "500434 effect_value e0 #1"
+      "500434 effect_value e0 #1",
+      "500434 behaviour_hit_ratio ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 500434,
@@ -576,7 +582,8 @@
     "labels": [
       "301986 behaviour_metric_delta scythe_modifier",
       "301986 behaviour_metric_delta scythe_modifier_held",
-      "301986 behaviour_metric_delta scythe_modifier_gone"
+      "301986 behaviour_metric_delta scythe_modifier_gone",
+      "301986 behaviour_hit_ratio soul_strike_scythe"
     ],
     "kind": "claim",
     "evidence": "data",
@@ -1167,23 +1174,26 @@
     "clause": "Increases all damage dealt by party and raid members by $s1%.",
     "labels": [
       "520371 effect_value e0 #0",
-      "520371 behaviour_party_stat_ratio"
+      "520371 behaviour_party_stat_ratio",
+      "520371 behaviour_hit_ratio party_damage"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 520371,
     "clause": "Does not stack with similar effects.",
     "labels": [
-      "520371 behaviour_group_stack_cap"
+      "520371 behaviour_group_stack_cap",
+      "520371 behaviour_hit_ratio partner_alone",
+      "520371 behaviour_hit_ratio stack_cap"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-09"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 520862,
@@ -1224,7 +1234,9 @@
     "spell": 524735,
     "clause": "Strike enemies around you, dealing ${$m1+0}% Weapon Damage and generating Runic Power.",
     "labels": [
-      "524735 effect_value 505170e0 #0"
+      "524735 effect_value 505170e0 #0",
+      "524735 behaviour_hit_ratio thresh_per_cast",
+      "524735 behaviour_hit_ratio thresh_per_cast mean_ratio"
     ],
     "kind": "claim"
   },
@@ -1269,12 +1281,14 @@
     "labels": [
       "524735 spell_duration 525304 #2",
       "524735 effect_value 525304e0 #3",
-      "524735 behaviour_metric_delta reliquary_cooldown"
+      "524735 behaviour_metric_delta reliquary_cooldown",
+      "524735 behaviour_metric_delta reliquary_cut_early",
+      "524735 behaviour_metric_delta reliquary_cut_late"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-32"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 524939,
@@ -1319,10 +1333,11 @@
       "560422 behaviour_metric_delta rite_power",
       "560422 effect_value e1 #0"
     ],
+    "effectiveness_of": 578129,
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-08"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 560434,
@@ -1516,10 +1531,11 @@
       "561082 behaviour_metric_delta ghost_speed",
       "803997 behaviour_metric_delta ghost_speed_control"
     ],
+    "promise_of": "Movement speed increased by $561093s1% while dead.",
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-29"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 561083,
@@ -1793,12 +1809,14 @@
     "clause": "Reduces the cooldown of Deathstalker, Soulstone Lure, and Soul Shear by $s1%.",
     "labels": [
       "561342 behaviour_metric_delta deathstalker_cooldown",
-      "561342 effect_value e0 #0"
+      "561342 effect_value e0 #0",
+      "561342 behaviour_metric_delta deathstalker_cut_early",
+      "561342 behaviour_metric_delta deathstalker_cut_late"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-05"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 561358,
@@ -2318,9 +2336,11 @@
         "claim": "All raid and party members pass through a rite",
         "labels": [
           "578130 behaviour_metric_delta party_member",
-          "578130 behaviour_metric_delta raid_member"
+          "578130 behaviour_metric_delta raid_member",
+          "578130 behaviour_metric_delta party_aura",
+          "578130 behaviour_metric_delta raid_aura"
         ],
-        "evidence": "data"
+        "evidence": "behaviour"
       },
       {
         "claim": "increasing their Strength by $s2",
@@ -2332,14 +2352,15 @@
       {
         "claim": "for $d",
         "labels": [
-          "578130 behaviour_metric_delta duration"
+          "578130 behaviour_metric_delta duration",
+          "578130 behaviour_metric_delta lasts"
         ],
-        "evidence": "data"
+        "evidence": "behaviour"
       }
     ],
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-11"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 680298,
@@ -2350,9 +2371,11 @@
         "claim": "Perform a resolving rite upon all allies",
         "labels": [
           "680298 behaviour_metric_delta party_member",
-          "680298 behaviour_metric_delta raid_member"
+          "680298 behaviour_metric_delta raid_member",
+          "680298 behaviour_metric_delta party_aura",
+          "680298 behaviour_metric_delta raid_aura"
         ],
-        "evidence": "data"
+        "evidence": "behaviour"
       },
       {
         "claim": "increasing their Stamina by $s1",
@@ -2364,14 +2387,15 @@
       {
         "claim": "for $d",
         "labels": [
-          "680298 behaviour_metric_delta duration"
+          "680298 behaviour_metric_delta duration",
+          "680298 behaviour_metric_delta lasts"
         ],
-        "evidence": "data"
+        "evidence": "behaviour"
       }
     ],
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "prove-11"
+    "source_prove": "close2/prove-01"
   },
   {
     "spell": 680337,
