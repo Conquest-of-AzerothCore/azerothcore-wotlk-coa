@@ -1918,9 +1918,10 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 30,
       "expected_source": "Sinister Litany 805185 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 49 + 1 = +50% ($805185s3); 805185 has no DurationIndex and Ghost 705426 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) +10000 ms ($/1000;s2 = 10 sec) on its class mask. Non-critical Soulrend 572342 hits (small roll variance) after a Sinister Litany cast, which also grants the 3 Reaped Souls and Soul Infusion Soulrend needs (Underwalk 800797 for form 30, 823764 against resists): x1.0 without the talent (the tooltip of 805185 states no damage bonus), x1.5 with it. Ghost 705427 (ExcludeCasterAuraSpell of 805185) is removed before each treatment trial.",
-      "min_trials": 60
+      "min_trials": 30,
+      "parts": 2
     },
     {
       "spell": 560419,
@@ -2254,7 +2255,7 @@
       "trigger_spell": 504622,
       "gate_spell": 561108,
       "target": "dummy",
-      "dummy_distance": 17.5,
+      "dummy_distance": 19.5,
       "cast_power": 1000,
       "metric": "cast_failure",
       "fields": {
@@ -2264,7 +2265,7 @@
       "expected": 0,
       "wait_ms": 500,
       "expire_ms": 1600,
-      "observe_source": "561108 Effect[0] aura 107 SPELLMOD_RANGE (MiscValue 5), BasePoints 4 + 1 = +5 yd ($s1, the 'and Soul Shock by $s1 yds' value the Murder branch shares), mask word 1 0x08000040 holds Murder 504622 and Soul Shock 803989. Murder RangeIndex 11 = 15 yd: at 17.5 yd refused (SPELL_FAILED_OUT_OF_RANGE 97) without the talent, accepted (0) with 20 yd. 805708 is not known, so the Murder branch applies."
+      "observe_source": "561108 Effect[0] aura 107 SPELLMOD_RANGE (MiscValue 5), BasePoints 4 + 1 = +5 yd ($s1, the 'and Soul Shock by $s1 yds' value the Murder branch shares), mask word 1 0x08000040 holds Murder 504622 and Soul Shock 803989. Murder RangeIndex 11 = 15 yd: at 19.5 yd refused (SPELL_FAILED_OUT_OF_RANGE 97) without the talent, accepted (0) with 20 yd (prove-06 at 17.5 yd was accepted without the talent: the range check adds the combat reach). 805708 is not known, so the Murder branch applies."
     },
     {
       "spell": 561108,
@@ -2318,6 +2319,331 @@
       ],
       "poll_ms": 1,
       "observe_source": "Deathwind 502994 Effect[0] aura 53 SPELL_AURA_PERIODIC_LEECH, EffectAmplitude[0] 2000 ms ($T1 = 2 sec), DurationIndex 1 = 10000 ms, area at the dummy's position (radius index 14, 8 yd). Polls 502994 hits on the dummy over [500, 9500] ms; 823764 keeps the Frost ticks from being resisted."
+    },
+    {
+      "spell": 800845,
+      "name": "Limbo (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Rip out of your mortal shell for $805872d,",
+      "expected_ms": 6000,
+      "applied_aura": 800845,
+      "target": "caster",
+      "cast_spell": 800845,
+      "cast_target": "caster",
+      "observe_source": "Limbo 800845 Effect[2] aura 39 (school immunity) with DurationIndex 32 = 6000 ms, the same as 805872 DurationIndex 32 ($805872d = 6000 ms)."
+    },
+    {
+      "spell": 500481,
+      "name": "Tormented Souls (a direct hit removes 1 stack)",
+      "kind": "metric_delta",
+      "variant": "stack_per_hit",
+      "label_suffix": "stack_per_hit",
+      "quote": "removing 1 stack.",
+      "trigger_spell": 500483,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500481
+      },
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 92559,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "aura_ascension_reaper_tormented_souls::Consume (AscensionReaperTormentedSouls.cpp:80-95) removes one stack of 500481 per damaging proc on the owner. 3 Reaped Souls give 3 stacks (souls entry); one Void Zone 92559 strike (1000 Physical) 500 ms after the cast leaves 2."
+    },
+    {
+      "spell": 500481,
+      "name": "Tormented Souls (heal per stack removed)",
+      "kind": "metric_delta",
+      "variant": "heal_per_hit",
+      "label_suffix": "heal_per_hit",
+      "quote": "and heals you for ${$500482m1+$500482ppl1+$AP*.058+$STA*.24},",
+      "trigger_spell": 500483,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500482
+      },
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 92559,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500
+      },
+      "before_expected": 0,
+      "expected": 77.05,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 from SpellLevel 10 (0.5 x 50 = 25 at level 60), attack power 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. One Void Zone 92559 strike 500 ms after the cast (3 stacks) triggers one 500482 heal; the uncast before phase reads 0."
+    },
+    {
+      "spell": 500481,
+      "name": "Tormented Souls (direct damage taken -10%)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "Reduces all direct damage you take by $s1%",
+      "strike_spell": 92559,
+      "caster_health_pct": 50,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              500481,
+              1
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "Tormented Souls buff 500481 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127, BasePoints -11 + 1 = -10% ($s1 = 10). Void Zone 92559 (1000 Physical, direct, no miss or crit) strikes the caster held at 50% of 100000 health; the treatment arm sets 500481 before every trial (each strike removes the stack): x0.9."
+    },
+    {
+      "spell": 500481,
+      "name": "Tormented Souls (lasts 20 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "expected_ms": 20000,
+      "applied_aura": 500481,
+      "target": "caster",
+      "cast_spell": 500483,
+      "cast_target": "caster",
+      "observe_source": "Tormented Souls 500483 triggers the buff 500481 (DurationIndex 18 = 20000 ms; the tooltip text of 500481, included in 500483's by @s:500481:0@); the cast needs Reaped Soul 500363 (CasterAuraSpell)."
+    },
+    {
+      "spell": 500646,
+      "name": "Soul Strike (heals 10% of missing health)",
+      "kind": "metric_delta",
+      "variant": "missing_health_heal",
+      "label_suffix": "missing_health_heal",
+      "quote": "plus $500574s1% of your missing health.",
+      "trigger_spell": 500646,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "caster_health": [
+        50000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500574
+      },
+      "before_expected": 0,
+      "expected": 5000,
+      "tolerance": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soul Strike heal 500574 Effect[0] 136 SPELL_EFFECT_HEAL_PCT, BasePoints 9 + 1 = 10% ($500574s1), EffectMiscValueB 1 (the missing-health base). The caster is held at 50000 of 100000 health: 10% of the 50000 missing = 5000 after one Soul Strike at the dummy; the uncast before phase reads 0."
+    },
+    {
+      "spell": 705427,
+      "name": "Ghost (stealth kept through damage taken)",
+      "kind": "metric_delta",
+      "variant": "kept_through_damage",
+      "label_suffix": "kept_through_damage",
+      "quote": "Enter an enhanced stealth mode that does not break on damage dealt or taken.",
+      "trigger_spell": 805185,
+      "gate_spell": 705426,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 705427
+      },
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 92559,
+        "health": 50000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 300
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 3500,
+      "observe_source": "Ghost 705427 (aura 16 stealth + aura 275, DurationIndex 27 = 3000 ms, granted by Sinister Litany 805185 with 705426 learned): a Void Zone 92559 strike (1000 Physical) lands 300 ms after the cast and 705427 still reads 1 at 1000 ms; without the talent there is no 705427 (0). Damage dealt is not exercised here."
+    },
+    {
+      "spell": 805203,
+      "name": "Mawborn (disarm duration -20%)",
+      "kind": "duration_ratio",
+      "quote": "Reduces the duration of disarm and incapacitate effects against you by $s1%.",
+      "expected_ratio": 0.8,
+      "vehicle_spell": 301235,
+      "striker_entry": 36,
+      "observe_source": "Mawborn 805203 Effect[0] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 3 (MECHANIC_DISARM), BasePoints -21 + 1 = -20% ($s1); Effect[1] and Effect[2] the same for MiscValue 14 (knockout) and 30 (sapped). The striker's disarm 301235 (the Templar Finesse vehicle) lands on the caster before and after the learn: its duration x0.8. The incapacitate mechanics have no vehicle here."
+    },
+    {
+      "spell": 578129,
+      "name": "Rite of Power (ally Strength +77)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "increasing their Strength by $s2 for $d.",
+      "trigger_spell": 578129,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "expected_gain": 77,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Rite of Power 578129 Effect[1] aura 29 SPELL_AURA_MOD_STAT MiscValue 0 (Strength), BasePoints 76 + 1 = +77 ($s2), TARGET_UNIT_TARGET_ALLY, DurationIndex 30. Cast at the grouped ally: its Strength gains 77 over the uncast before phase."
+    },
+    {
+      "spell": 803314,
+      "name": "Rite of Resolve (ally Stamina +54)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "increasing their Stamina by $s1 for $d.",
+      "trigger_spell": 803314,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 0,
+      "expected": 54,
+      "expected_gain": 54,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Rite of Resolve 803314 Effect[0] aura 29 SPELL_AURA_MOD_STAT MiscValue 2 (Stamina), BasePoints 53 + 1 = +54 ($s1), TARGET_UNIT_TARGET_ALLY, DurationIndex 30; Stances form 28 with SPELL_ATTR2_ALLOW_WHILE_NOT_SHAPESHIFTED. Cast at the grouped ally: its Stamina gains 54."
+    },
+    {
+      "spell": 575841,
+      "name": "Rite of Perseverance (ally resistances +20)",
+      "kind": "metric_delta",
+      "variant": "resistance",
+      "label_suffix": "resistance",
+      "quote": "increasing their resistances by $s3 for $d.",
+      "trigger_spell": 575841,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Rite of Perseverance 575841 Effect[2] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE MiscValue 126 (every magic school), BasePoints 19 + 1 = +20 ($s3), TARGET_UNIT_TARGET_ALLY. Cast at the grouped ally: its Shadow resistance gains 20."
+    },
+    {
+      "spell": 560422,
+      "name": "Burial Rites (Rite of Power +20%)",
+      "kind": "metric_delta",
+      "variant": "rite_power",
+      "label_suffix": "rite_power",
+      "quote": "Increases the effectiveness of your Rites by $s2%.",
+      "trigger_spell": 578129,
+      "gate_spell": 560422,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 0,
+      "expected": 15.4,
+      "expected_gain": 15.4,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burial Rites 560422 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 19 + 1 = +20% ($s2), mask word 1 0x80000 = the Rites (SpellFamilyFlags[1] 524288). Rite of Power cast at the grouped ally in both phases: +77 Strength without the talent, 77 x 1.2 = 92.4 with it (gain 15.4; the aura amount is an integer, so 92 and a gain of 15 sit inside 0.5)."
     }
   ],
   "player_observations": [],
