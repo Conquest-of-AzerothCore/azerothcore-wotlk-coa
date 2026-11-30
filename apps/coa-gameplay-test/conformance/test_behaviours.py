@@ -15239,5 +15239,38 @@ class HitRatioMeleeRangedRatingTests(unittest.TestCase):
                 self.assertEqual(scenario['players'][0][rating], 0)
 
 
+
+SOULROT_TALENT, DEATHCHASER, SOULROT_DISPEL_DAMAGE, CURSE_DISPEL = 805196, 805190, 805089, 475
+
+
+def soulrot_dispel_entry(**changes) -> dict:
+    return {'spell': SOULROT_TALENT, 'kind': 'metric_delta',
+            'quote': 'Damage dealt by Deathchaser now applies Soulrot.',
+            'name': 'Soulrot (dispeller damage)', 'variant': 'dispeller_damage', 'label_suffix': 'dispeller_damage',
+            'trigger_spell': DEATHCHASER, 'target': TARGET, 'measure_actor': CASTER, 'metric': 'spell_damage_total',
+            'fields': {'spell': SOULROT_DISPEL_DAMAGE, 'target': TARGET}, 'before_expected': 0, 'expected': 1,
+            'wait_ms': 1500, 'target_casts': [CURSE_DISPEL], 'enemy_cast_wait_ms': 500, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class TargetCastsDispelTests(unittest.TestCase):
+    def test_the_dummy_dispels_itself_after_each_trigger_before_the_reading(self):
+        scenario, _ = behaviour_scenario(for_entry(load_class_file(30), SOULROT_TALENT, 'Soul'),
+                                         soulrot_dispel_entry())
+        run.validate(scenario)
+        steps = scenario['steps']
+        dispel = {'action': 'cast', 'actor': TARGET, 'spell': CURSE_DISPEL, 'target': TARGET}
+        dispels = [index for index, step in enumerate(steps) if step == dispel]
+        triggers = [index for index, step in enumerate(steps)
+                    if step['action'] == 'cast' and step['spell'] == DEATHCHASER]
+        labels = [step.get('label') for step in steps]
+        reads = [labels.index(f'{SOULROT_TALENT} spell_damage_total {moment}') for moment in ('before', 'after')]
+        self.assertEqual(len(dispels), 2)
+        for trigger, cast, read in zip(triggers, dispels, reads):
+            self.assertLess(trigger, cast)
+            self.assertLess(cast, read)
+            self.assertEqual(steps[cast + 1], {'action': 'wait', 'ms': 500})
+
+
 if __name__ == '__main__':
     unittest.main()

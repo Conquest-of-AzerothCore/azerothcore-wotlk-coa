@@ -319,6 +319,12 @@ cured by Cure Disease 528); `target_health_pct` sets the trigger target's health
 (the Skeletal Rogue's Command below 35%).
 `target_casts` (ADR 0385) has the dummy cast spells at itself after each trigger cast (Plague of Undeath cured by the
 dummy's own Cure Disease 528), `helper_casts` a second enemy player of the enemy's faction cast them at the enemy.
+A dispel among the `target_casts` makes the dummy the dispeller of the caster's debuff: the harness casts a creature's
+spell triggered, and `Spell::CheckCast` skips its "nothing to dispel" refusal for a triggered cast, so the control
+phase's dispel with no debuff is not refused. Reaper Soulrot 805196 (claim 338, G-39 note g39-338: the debuff 804660,
+Dispel 2, deals 805089 to its dispeller through an `AfterDispel` hook on any dispeller,
+AscensionReaperTalentProcs.cpp:221-241) reads `spell_damage_total` of 805089 from the caster to the dummy after the
+dummy's curse dispel 475 (Effect[0] 38, misc 2); no option is needed (`TargetCastsDispelTests`).
 
 ### Health-threshold ratio scenarios (`behaviour_ratio`, `kind: "health_ratio"`)
 
