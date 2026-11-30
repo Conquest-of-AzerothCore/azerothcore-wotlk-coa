@@ -1288,6 +1288,55 @@
       "observe_source": "The clause is in Thresh 505170's text embedded in 524735 (@s:505170:0@). Bloodshatter dummy 525299 DurationIndex 1 = 10000 ms: a real Thresh 505170 applies it; present 9600 ms after the cast and gone at the expiry read about 10300 ms (G-19 band 500 ms). The uncast before phase reads 0. Reap 573303 is learned too: ReplaceReap only replaces known Reap ranks (AscensionReaperRedshade.cpp:48-53), and prove-03 read 573303 in both phases without it."
     },
     {
+      "spell": 504014,
+      "name": "Soulslam (generates 20 Runic Power)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "Generates 20 Runic Power.",
+      "trigger_spell": 504014,
+      "target": "dummy",
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Text 'Generates 20 Runic Power.' (streamed row, text_source align_to_server, rev_20261018_81, #8147) = 200 Runic Power raw (shown /10). Soulslam 504014 (CasterAuraSpell 803031; costs nothing) has no energize effect in Spell.dbc (Effect[0] stun aura, Effect[1] school damage); no gain rule for 504014 was found in AscensionCustomResourceData.h, so this read is the first evidence of where the 200 comes from. Soul Infusion, 3 Reaped Souls and 823764 set at each phase start; Runic Power held at 0 at the phase start with regeneration off: 0 uncast, 200 1500 ms after one real Soulslam.",
+      "phase_power_in_uncast_before": true
+    },
+    {
       "spell": 805205,
       "name": "Darkrend Scythe (bleed stacks 5 times)",
       "kind": "metric_delta",
@@ -2215,6 +2264,52 @@
       "parts": 4
     },
     {
+      "spell": 805198,
+      "name": "Ruin (Doomrend on a Ruin target: haste +15%)",
+      "kind": "metric_delta",
+      "variant": "frenzy_haste",
+      "label_suffix": "frenzy_haste",
+      "quote": "@s:805199:0@",
+      "trigger_spell": 567532,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        504622
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3800,
+      "expected": 3304.3478,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "observe_source": "Ruinous Frenzy 524692 (named in the embedded Ruin text: haste $524692s1% for $524692d) Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 14 + 1 = +15%, DurationIndex 28 = 5000 ms. Each phase: a real Murder (which applies Ruin only with 805198 learned), then Doomrend 567532 1600 ms later (Soul Infusion and 3 Reaped Souls set at the phase start). Main-hand attack time of the polearm: 3800 ms without the talent, 3800 / 1.15 = 3304.35 ms with it (tolerance 1 ms). No cast_power: Doomrend costs no Runic Power (prove-06: a 300 power fixture on its own power type failed 'Power fixture exceeds maximum'); the Murder setup cast gets its own fixture."
+    },
+    {
       "spell": 805205,
       "name": "Darkrend Scythe (additional applications do not refresh)",
       "kind": "last_application_expiry",
@@ -2467,6 +2562,48 @@
       "wait_ms": 1500,
       "expire_ms": 11000,
       "observe_source": "801335 Effect[1] aura 107 SPELLMOD_EFFECT3 (MiscValue 23), BasePoints 14 + 1 = +15 on mask word 1 0x20000000 = Deathwind 502994, whose Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER (BasePoints -1, no die: 0) masks Crow's Harvest (EffectSpellClassMask[6] 0x00200000). One Deathwind at the dummy: the Effect[2] amount on the dummy reads 0 without the talent and 15 with it. The hit-ratio design was dropped: casting Deathwind before every trial overlapped several clouds, and Crow's Harvest read +50.7% / +50.4% (prove-06), about 1.15^3: each overlapping cloud's aura stacks (observation in progress.md)."
+    },
+    {
+      "spell": 524735,
+      "name": "Redshade (Bloodshatter attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "bloodshatter_ap",
+      "label_suffix": "bloodshatter_ap",
+      "quote": "@s:505170:0@",
+      "expected": 1.4281,
+      "observe_spell": 505326,
+      "control": {
+        "auras": [
+          [
+            525299,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            525299,
+            1
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "void_on_cast_failure": true,
+      "expected_source": "Bloodshatter 505326 (embedded through Thresh) '${$m1+0+$AP*.2} Shadow damage': Effect[0] SCHOOL_DAMAGE BasePoints 328 + DieSides 101 = 329..429 (mean 379) plus 0.2 x attack power. The reference attack power is 394 (class file reference_stats): control mean 379 + 78.8 = 457.8. The treatment arm adds Attack Power 980 35785 (aura 99 +980, a fixture: the subject is the AP term of 505326): 379 + 0.2 x 1374 = 653.8. Expected non-critical ratio 653.8 / 457.8 = 1.4281 (bonus +42.8%, band 2.14 points); a hit without the AP term reads 1.0. 525299 (CasterAuraSpell) and 823764 (no resist) are set before every trial in both arms. Group C AP-contrast of triage alert 94 (M-r1-16 c)."
     },
     {
       "spell": 567532,
