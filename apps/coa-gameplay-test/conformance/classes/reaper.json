@@ -4913,7 +4913,7 @@
         800797
       ],
       "setup_target": "caster",
-      "setup_wait_ms": 1600,
+      "setup_wait_ms": 2500,
       "cast_in_before": false,
       "phase_auras": [
         [
@@ -4933,7 +4933,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Deathstalker 804054 Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 SPELL_AURA_DETECT_STEALTH, EffectMiscValue 0, DurationIndex 8 = 15000 ms). Aura 228 does not add to m_stealthDetect (HandleNoImmediateEffect, SpellAuraEffects.cpp:298); WorldObject::CanDetectStealthOf (Object.cpp) returns true for every stealth type the observer has aura 228 with that misc value, once the target is in its front half and beyond combat reach. Lurker (ADR 1410, lot B G-7): a second level-60 creature 40 yd along x from the caster (the side the caster faces its dummy) sets Stealth 1784 on itself (Effect[1] aura 16, EffectBasePoints 4 + 1 + 4 per level above BaseLevel 1 = 241 at level 60). Without Deathstalker the caster's detection is 30 + 5 x (60 - 1) + 5 (player base) - 241 = 89 points = 26.7 yd + its combat reach, short of 40 yd: can_detect 0 before. After Deathstalker at the dummy (the charge moves the caster toward +x, the lurker stays in front), 807775's aura 228 misc 0 detects stealth type 0: can_detect 1. The Deathstalker target stays the dummy (SpellInfo::CheckTarget refuses an undetected target). Setup: real Underwalk 800797 first (Stances form 30, Soul set); 823764 on the caster against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs; nothing beyond the tooltip and the DBC.",
+      "observe_source": "Deathstalker 804054 Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 SPELL_AURA_DETECT_STEALTH, EffectMiscValue 0, DurationIndex 8 = 15000 ms). Aura 228 does not add to m_stealthDetect (HandleNoImmediateEffect, SpellAuraEffects.cpp:298); WorldObject::CanDetectStealthOf (Object.cpp) returns true for every stealth type the observer has aura 228 with that misc value, once the target is in its front half and beyond combat reach. Lurker (ADR 1410, lot B G-7): a second level-60 creature 40 yd along x from the caster (the side the caster faces its dummy) sets Stealth 1784 on itself (Effect[1] aura 16, EffectBasePoints 4 + 1 + 4 per level above BaseLevel 1 = 241 at level 60). Without Deathstalker the caster's detection is 30 + 5 x (60 - 1) + 5 (player base) - 241 = 89 points = 26.7 yd + its combat reach, short of 40 yd: can_detect 0 before. After Deathstalker at the dummy (the charge moves the caster toward +x, the lurker stays in front), 807775's aura 228 misc 0 detects stealth type 0: can_detect 1. The Deathstalker target stays the dummy (SpellInfo::CheckTarget refuses an undetected target). Design 2 (author 6): the harness can_detect is CanSeeOrDetect with distanceCheck false, so a player observer that still has the lurker at client is answered true when the stealth check fails (Object.cpp CanDetect checkClient branch); the lurker is spawned visible, so the before phase sets 1784, casts the real Underwalk 800797 (infinite, Stances form 30, Soul set) and waits 2500 ms (visibility notify delay at most 1000 ms, Object.cpp AddToNotify) before reading, and the after phase keeps that Underwalk (setup_only_before); 823764 on the caster against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs; nothing beyond the tooltip and the DBC.",
       "lurker": {
         "distance": 40,
         "observer": "caster",
@@ -4943,7 +4943,9 @@
             1
           ]
         ]
-      }
+      },
+      "setup_in_before": true,
+      "setup_only_before": true
     },
     {
       "spell": 803997,
@@ -5109,7 +5111,16 @@
           572213
         ]
       },
-      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage), spell_proc row 572213 (ProcFlags 69972, chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:180-198): the proc needs a critical, non-periodic damage hit of the Gravesite owner on an enemy that has 804722 (victim->HasAura(SPELL_GRAVESITE_AREA), any caster). A Reaper with 572213 who casts Endbringer 800922 casts 804722 (OnSpellCast, :139-142; Effect[1] 27 persistent area aura, ImplicitTarget 18/16 enemies in the area, DurationIndex 8). The caster learns 572213 at the start (gate_timing start) and never casts Endbringer. Before: Murder 504622 (DmgClass 1, Shadow) at the dummy with forced spell crit, no Gravesite anywhere: 0 hits of 300979. After: a grouped ally Reaper (ally_setup_casts, ADR 1409) with 572213 casts Endbringer at the shared spawn (dummy 3 yd away, inside the area), then the caster's forced-crit Murder: 1 hit of 300979 from the caster. Precision 1209023 (Effect[0] aura 54 +8% melee hit, Effect[1] aura 55 +8% spell hit) on the caster in both phases lifts the 4% equal-level spell miss to a 100% hit chance (forced condition). 823764 on the caster against resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code."
+      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage), spell_proc row 572213 (ProcFlags 69972, chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:180-198): the proc needs a critical, non-periodic damage hit of the Gravesite owner on an enemy that has 804722 (victim->HasAura(SPELL_GRAVESITE_AREA), any caster). A Reaper with 572213 who casts Endbringer 800922 casts 804722 (OnSpellCast, :139-142; Effect[1] 27 persistent area aura, ImplicitTarget 18/16 enemies in the area, DurationIndex 8). The caster learns 572213 at the start (gate_timing start) and never casts Endbringer. Before: Murder 504622 (DmgClass 1, Shadow) at the dummy with forced spell crit, no Gravesite anywhere: 0 hits of 300979. After: a grouped ally Reaper (ally_setup_casts, ADR 1409) with 572213 casts Endbringer at the shared spawn (dummy 3 yd away, inside the area), then the caster's forced-crit Murder: 1 hit of 300979 from the caster. Precision 1209023 (Effect[0] aura 54 +8% melee hit, Effect[1] aura 55 +8% spell hit) on the caster in both phases lifts the 4% equal-level spell miss to a 100% hit chance (forced condition). 823764 on the caster against resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code. Design 2 (author 6): the before phase makes no cast (0 by construction; the no-Gravesite control is the own_gravesite entry's before phase), and 804722 on the dummy (any caster, as the proc check reads it) is judged present right before the caster's Murder, so a missing area and a missing proc are told apart.",
+      "before_trigger_reads": [
+        {
+          "spell": 804722,
+          "expected": 1,
+          "actor": "dummy",
+          "after_target_casts": true
+        }
+      ],
+      "trigger_only_after": true
     },
     {
       "spell": 805196,
@@ -5227,6 +5238,73 @@
         ]
       ],
       "observe_source": "Soul Generator 520056 (Effect[0] aura 108, Effect[1] aura 42 -> 359019). Resource rules (AscensionCustomResourceData.h:403-410, ResourceGainRule fields :98-110): Murder 504622 gains 1 Reaped Soul 500363 on FirstSuccessfulHostileTarget with RequiredAuraSpellId 706731 (Soul Collector, granted to class 30 at level 1: AscensionCustomClassData.h:755, AscensionLiveBaselineData.h:301; checked with player->HasAura in AscensionCompat.cpp:3464) and 1 more on FirstCriticalDamagingHit with RequiredAuraSpellId 520056. Each phase sets 500363 to 1 stack, then Murder at the dummy with a forced spell crit (504622 DmgClass 1, Shadow; cost 300 Runic Power paid by the fixture). Before (520056 not learned): 1 + 1 (Soul Collector) = 2 stacks. After (520056 learned): 1 + 1 + 1 = 3 stacks. Incorrect test corrected: lot B prove-20 stated 1 / 2 without the class-30 Soul Collector grant (read 2 / 3). 3 stacks would convert to Soul Infusion, so the base stays at 1. Precision 1209023 (+8% melee and spell hit) on the caster forces the hit; 823764 against resists. Reference search 2026-11-30: coa-history Soul Generator: 0 events in 186 logs."
+    },
+    {
+      "spell": 572213,
+      "kind": "metric_delta",
+      "name": "Gravesite (own Gravesite: critical Murder sends the Apparition)",
+      "variant": "own_gravesite",
+      "label_suffix": "own_gravesite",
+      "quote": "Direct critical strikes made against enemies within a Gravesite now deals ${$300979m1*$<scalingbp>+$AP*0.36} Shadow damage.",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "gate_timing": "start",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 300979,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "force_crit": "spell",
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        800922
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1000,
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1209023,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage, DmgClass 2), spell_proc row 572213 (ProcFlags 69972, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, Chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:178-199): a critical, non-periodic damage hit of the Gravesite owner on an enemy carrying 804722. The caster's own non-triggered Endbringer 800922 casts 804722 when it has 572213 (OnSpellCast :139-142; 804722 Effect[1] 27 persistent area aura, A 18 / B 16 enemies, radius index 13 = 10 yd, DurationIndex 8). The caster learns 572213 at the start (gate_timing start). Before: forced-crit Murder 504622 at the dummy (3 yd) with no Gravesite: 0 hits of 300979. After: the caster casts Endbringer (setup, after phase only), then the forced-crit Murder (804722 reaching the dummy in this geometry is the endbringer_marks entry): 1 hit of 300979. Positive control for claim 143 (ally Gravesite). Forced spell crit as in 520056 murder_crit_soul (prove-21: the Murder crit soul read 2 -> 3 both runs under the same fixture). Precision 1209023 (+8% melee and spell hit) and 823764 on the caster in both phases against misses and resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code."
+    },
+    {
+      "spell": 572213,
+      "kind": "metric_delta",
+      "name": "Gravesite (Endbringer marks a Gravesite on nearby enemies)",
+      "variant": "endbringer_marks",
+      "label_suffix": "endbringer_marks",
+      "quote": "Casting Endbringer now marks the ground beneath you as your Gravesite for $804722d.",
+      "trigger_spell": 800922,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804722
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Gravesite 572213: a non-triggered Endbringer 800922 cast by a Reaper who has 572213 casts 804722 on itself (AscensionReaperSecondary.cpp:139-142); 804722 Effect[1] 27 persistent area aura (aura 4) at the caster's position, B 16 enemies in radius index 13 = 10 yd, DurationIndex 8. The dummy stands 3 yd away. Before (572213 unknown): Endbringer leaves no 804722 on the dummy (0). After (572213 learned between phases): 804722 present on the dummy 1000 ms after the cast (1). The duration $804722d is the data label 572213 spell_duration 804722 #0. Reference search 2026-11-30: coa-history Gravesite / 804722: nothing found beyond the tooltip, the DBC and the code."
     }
   ],
   "player_observations": [],
