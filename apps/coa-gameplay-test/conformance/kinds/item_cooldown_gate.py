@@ -19,7 +19,11 @@ ITEM_COOLDOWN_GATE_LABEL_ARMS = {
     'combat': (('combat_start', ('combat',)), ('first', GATE_USE), ('in_combat', ('cast_failure',)),
                ('combat_end', ('combat',)), ('after_combat', ('cast_failure',)),
                ('after_combat_early', ('cast_failure',)), ('after_combat_ready', ('cast_failure',))),
+    'talent': (('control_first', GATE_USE), ('control_reduced', GATE_USE), ('first', GATE_USE), ('early', GATE_USE),
+               ('ready', GATE_USE)),
 }
+ITEM_USERS = (ALLY, CASTER)
+TALENT_ITEM_COUNT = 4
 
 
 @dataclass(frozen=True)
@@ -36,6 +40,9 @@ class ItemCooldownGateSpec:
     read_ms: int = 500
     label_suffix: str = ''
     combat_kill_spell: int | None = None
+    user: str = ALLY
+    talent: int | None = None
+    base_cooldown_ms: int | None = None
 
 
 ITEM_COOLDOWN_GATE_ARMS = ('first', 'early', 'ready')
@@ -50,7 +57,19 @@ def item_cooldown_gate_spec(entry: dict) -> ItemCooldownGateSpec:
     spec = ItemCooldownGateSpec(entry['spell'], entry['name'], entry['quote'], entry['item'], entry['item_spell'],
                                 int(entry['cooldown_ms']), entry.get('shared_item'), entry.get('shared_spell'),
                                 int(entry.get('margin_ms', COST_GATE_MARGIN_MS)), 500, entry.get('label_suffix', ''),
-                                entry.get('combat_kill_spell'))
+                                entry.get('combat_kill_spell'), entry.get('user', ALLY), entry.get('talent'),
+                                None if entry.get('base_cooldown_ms') is None else int(entry['base_cooldown_ms']))
+    if spec.user not in ITEM_USERS:
+        raise ValueError(f'{spec.spell} item_cooldown_gate user is {ALLY!r} or {CASTER!r}, not {spec.user!r}')
+    if (spec.talent is None) != (spec.base_cooldown_ms is None):
+        raise ValueError(f'{spec.spell} item_cooldown_gate names a talent and the base cooldown it shortens together')
+    if spec.talent is not None and (spec.user != CASTER or spec.shared_item is not None
+                                    or spec.combat_kill_spell is not None
+                                    or spec.base_cooldown_ms <= spec.cooldown_ms + spec.margin_ms + spec.read_ms):
+        raise ValueError(f'{spec.spell} item_cooldown_gate with a talent needs the caster as the user, no shared item '
+                         f'or combat, and a base cooldown beyond the shortened one plus its margin')
+    if spec.user == CASTER and spec.talent is None:
+        raise ValueError(f'{spec.spell} item_cooldown_gate on the caster needs the talent that changes the cooldown')
     if (spec.shared_item is None) != (spec.shared_spell is None):
         raise ValueError(f'{spec.spell} item_cooldown_gate names a shared item and its spell together')
     if spec.combat_kill_spell is not None and (spec.shared_item is None or not spec.label_suffix):
@@ -65,6 +84,8 @@ def item_cooldown_gate_scenario(class_file: dict, spec: ItemCooldownGateSpec) ->
     entry = behaviour_entry(records, spec.spell, spec.name, 'item_cooldown_gate', spec.quote, float(spec.cooldown_ms))
     rule = prose_rule(entry.quote, spec.spell)
     model = {'kind': 'item_cooldown_gate', 'quote': entry.quote, 'cooldown_ms': spec.cooldown_ms}
+    if spec.talent is not None:
+        return item_cooldown_gate_talent(class_file, spec, rule, model)
     steps = base_steps(class_file) + [{'action': 'group', 'actor': CASTER, 'target': ALLY},
                                       {'action': 'add_item', 'actor': ALLY, 'item': spec.item, 'count': 3}]
     if spec.shared_item is not None:
@@ -155,6 +176,54 @@ def item_cooldown_gate_combat(class_file: dict, records: Records, spec: ItemCool
     return scenario, expectations
 
 
+def item_cooldown_gate_talent(class_file: dict, spec: ItemCooldownGateSpec, rule: str,
+                              model: dict) -> tuple[dict, list[Expectation]]:
+    expectations = []
+
+    def attempt(arm: str, refused: bool, completed: int) -> list[dict]:
+        reads = []
+        for metric, expected in (('cast_failure', SPELL_FAILED_NOT_READY if refused else NO_CAST_FAILURE),
+                                 ('spell_go_count', completed)):
+            label = item_cooldown_gate_label(spec, arm, metric)
+            expectations.append(Expectation(label, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.item_spell, None,
+                                            str(expected), rule, {**model, 'arm': arm, 'item': spec.item}))
+            reads.append(measurement(label, CASTER, metric, spell=spec.item_spell))
+        return ([{'action': 'use_item', 'actor': CASTER, 'item': spec.item, 'spell': spec.item_spell},
+                 {'action': 'wait', 'label': f'{arm} read', 'ms': spec.read_ms}] + reads)
+
+    shortened_ms = spec.cooldown_ms + spec.margin_ms
+    early_ms = spec.cooldown_ms - spec.margin_ms
+    steps = base_steps(class_file) + [{'action': 'add_item', 'actor': CASTER, 'item': spec.item,
+                                       'count': TALENT_ITEM_COUNT}]
+    steps += attempt('control_first', False, 1)
+    steps += [{'action': 'wait', 'label': 'past the shortened cooldown, without the talent',
+               'ms': shortened_ms - spec.read_ms}]
+    steps += attempt('control_reduced', True, 1)
+    steps += [{'action': 'wait', 'label': 'past the base cooldown',
+               'ms': spec.base_cooldown_ms - spec.cooldown_ms - spec.read_ms}]
+    steps += [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent}]
+    steps += attempt('first', False, 2)
+    steps += [{'action': 'wait', 'label': 'until just before the shortened cooldown ends',
+               'ms': early_ms - spec.read_ms}]
+    steps += attempt('early', True, 2)
+    steps += [{'action': 'wait', 'label': 'until just after the shortened cooldown ends',
+               'ms': 2 * spec.margin_ms - spec.read_ms}]
+    steps += attempt('ready', False, 3)
+    scenario = {
+        'schema': 1,
+        'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour item cooldown gate talent',
+        'contract': f'The caster uses item {spec.item} (its spell {spec.item_spell}) through the real item-use '
+                    f'handler. Control, before {spec.talent} is learned: accepted, then refused {shortened_ms} ms '
+                    f'later (the {spec.base_cooldown_ms} ms base cooldown still runs). '
+                    f'{spec.base_cooldown_ms + spec.margin_ms} ms '
+                    f'after the first use {spec.talent} is learned (a real learn); then accepted, refused {early_ms} '
+                    f'ms later and accepted again {shortened_ms} ms after that use, proving the "{spec.quote}" clause.',
+        'players': [player_fixture(class_file)],
+        'steps': steps,
+        'timeout_ms': waited_ms(steps) + TIMEOUT_MARGIN_MS}
+    return scenario, expectations
+
+
 def scenario(class_file: dict, entry: dict) -> tuple[dict, list[Expectation]]:
     return item_cooldown_gate_scenario(class_file, item_cooldown_gate_spec(entry))
 
@@ -164,6 +233,7 @@ def label(entry: dict) -> list[str]:
             + (f" {entry['label_suffix']}" if entry.get('label_suffix') else '')
             + f" {arm} {metric}"
             for arm, metrics in ITEM_COOLDOWN_GATE_LABEL_ARMS[
+                'talent' if entry.get('talent') else
                 'combat' if entry.get('combat_kill_spell') else
                 'shared' if entry.get('shared_item') else 'plain']
             for metric in metrics]

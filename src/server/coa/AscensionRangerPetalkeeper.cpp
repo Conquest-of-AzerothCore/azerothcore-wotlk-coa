@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "Creature.h"
 #include "EventMap.h"
+#include "Log.h"
 #include "Map.h"
 #include "MotionMaster.h"
 #include "Player.h"
@@ -256,6 +257,25 @@ class aura_ascension_ranger_endurance : public AuraScript
         OnEffectProc += AuraEffectProcFn(aura_ascension_ranger_endurance::Heal, EFFECT_0, SPELL_AURA_PROC_TRIGGER_SPELL);
     }
 };
+
+class ranger_petalkeeper_contracts : public GlobalScript
+{
+public:
+    ranger_petalkeeper_contracts() : GlobalScript("ranger_petalkeeper_contracts",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (!info || info->Id != SPELL_PETALS)
+            return;
+        if (info->SpellFamilyName == 27 && !info->AttributesEx6 &&
+            info->Effects[EFFECT_0].TargetA.GetTarget() == TARGET_UNIT_TARGET_ALLY &&
+            info->Effects[EFFECT_1].TargetA.GetTarget() == TARGET_UNIT_TARGET_ALLY)
+            info->AttributesEx6 |= SPELL_ATTR6_CAN_TARGET_UNTARGETABLE | SPELL_ATTR6_CAN_ASSIST_IMMUNE_PC;
+        else
+            LOG_ERROR("coa", "Skipped unexpected Petals record {}", info->Id);
+    }
+};
 }
 
 void AddSC_AscensionRangerPetalkeeper()
@@ -266,4 +286,5 @@ void AddSC_AscensionRangerPetalkeeper()
     RegisterSpellScript(aura_ascension_ranger_red_dream);
     RegisterSpellScript(aura_ascension_ranger_endurance);
     new ranger_petalkeeper_casts();
+    new ranger_petalkeeper_contracts();
 }

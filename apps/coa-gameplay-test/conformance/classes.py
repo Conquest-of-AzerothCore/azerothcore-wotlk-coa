@@ -72,6 +72,11 @@ def progression_chains(dbc: DataSet, header: Path, class_id: int | None = None) 
     return {**triggered_chains(dbc, chains), **chains}
 
 
+def ranks_above_level(dbc_dir: Path, class_id: int, progression_header: Path, level: int) -> frozenset[int]:
+    chains = progression_chains(dataset(dbc_dir), progression_header, class_id)
+    return frozenset(rank for chain in chains.values() for rank, required_level in chain if required_level > level)
+
+
 def class_type_ids(dataset: DataSet, class_id: int) -> set[int]:
     types = {identity for identity, fields in table_rows(dataset, 'CharacterAdvancementClassTypes',
                                                          ['ClassID', 'CustomClass'])

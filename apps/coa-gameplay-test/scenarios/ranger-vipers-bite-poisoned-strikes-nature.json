@@ -1,0 +1,1594 @@
+{
+  "schema": 1,
+  "name": "Ranger Viper's Bite strikes deal Nature damage to a Poisoned target (803104, 803105)",
+  "contract": "Ranger ADR 0041 regression (owner Q-r29-1 engine_hook, mentor decision M-r46). Viper's Bite 803104 reads \"If the target is poisoned, each strike deals Nature damage instead of Physical damage.\" Its strike 803105 (weapon percent damage 110%, SchoolMask Physical) turns Nature in spell_ascension_ranger_vipers_bite_strike when the strike comes from the 803104 aura and the target is Poisoned, through Spell::SetSpellSchoolMask in BeforeCast. A level-60 Ranger with the dual-dagger set (weapon damage 61.7 to 78.7 at 291 attack power, no weapon percent modifier read) and 823764 (no Nature resist) casts 803104 fifteen times at each of two dummies that both carry Lesser Armor 673 at amount 5000 (armor 5528, so a Physical strike keeps 5500 / 11028 of its damage); Quel'dorei Poison 586212 (a real Ranger poison, Dispel 4) is removed and set again on the first dummy before each cast, the second stays clean. Mean damage of a plain strike (class tuning 887009 included): 70.2 x 1.1 x 0.8 = 61.8 for a Nature strike, 30.8 for a Physical one. The Poisoned dummy reads a plain-strike mean in [57, 66] (Nature, armor ignored); the clean dummy in [28.5, 33.5] (Physical, the control). Before the fix both read about 31 (measured ratio -0.25% and -0.53% against +100.5% expected). Diagnostic reads (independent of the fix): main-hand damage 61.717 to 78.717 = weapon 28.46 to 45.46 plus 291 / 14 x 1.6, so the weapon TOTAL_PCT is 1.0; spell_damage_done at base 1000 reads 800 for the strike (Physical) and 800 for Neurotoxin Arrow 570244 (Nature, no coefficient), so no school-specific done modifier separates the two.",
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_poisoned",
+      "owner": "ranger",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": 1.5,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_clean",
+      "owner": "ranger",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": -1.5,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranger",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranger",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranger",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranger",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ranger",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the class tuning 887009 is active",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 887009,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_clean",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_clean"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 673,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 0,
+      "target": "d_poisoned",
+      "caster": "ranger"
+    },
+    {
+      "action": "set_aura",
+      "actor": "ranger",
+      "spell": 586212,
+      "stacks": 1,
+      "target": "d_poisoned",
+      "caster": "ranger",
+      "effect": 0,
+      "amount": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ranger",
+      "spell": 803104
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 803104,
+      "target": "d_poisoned"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "wait",
+      "label": "Let the last strikes land",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Poisoned dummy took every strike",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 803105,
+      "target": "d_poisoned",
+      "equals": 60,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the clean dummy took every strike",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 803105,
+      "target": "d_clean",
+      "equals": 60,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 803105,
+      "target": "d_poisoned",
+      "critical": false,
+      "save_as": "plain_d_poisoned"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 803105,
+      "target": "d_clean",
+      "critical": false,
+      "save_as": "plain_d_clean"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: most strikes were not critical",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 803105,
+      "target": "d_poisoned",
+      "critical": false,
+      "min": 42.0,
+      "max": 60
+    },
+    {
+      "action": "assert",
+      "label": "Viper's Bite strikes deal Nature damage to the Poisoned dummy: a plain strike deals about 62",
+      "actor": "ranger",
+      "metric": "spell_damage_total",
+      "spell": 803105,
+      "target": "d_poisoned",
+      "critical": false,
+      "ratio_to": "plain_d_poisoned",
+      "min": 57,
+      "max": 66
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the clean dummy keeps Physical strikes behind its armor: a plain strike deals about 31",
+      "actor": "ranger",
+      "metric": "spell_damage_total",
+      "spell": 803105,
+      "target": "d_clean",
+      "critical": false,
+      "ratio_to": "plain_d_clean",
+      "min": 28.5,
+      "max": 33.5
+    }
+  ]
+}
