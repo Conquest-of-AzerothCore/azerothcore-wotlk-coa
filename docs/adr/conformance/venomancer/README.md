@@ -10,3 +10,4 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0001](0001-venomancer-base-data-and-extra-spells.md) | Venomancer base data and extra_spells | accepted |
 | [0002](0002-venomancer-weapon-sets.md) | Venomancer weapon sets | accepted |
 | [0003](0003-venomancer-single-level-curve.md) | Venomancer base values take the level curve once | accepted |
+| [0004](0004-venomancer-spindlebind-spell-power-coefficient.md) | Spindlebind takes its 40% spell power coefficient | accepted |
