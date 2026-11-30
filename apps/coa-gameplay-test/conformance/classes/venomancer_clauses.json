@@ -403,16 +403,22 @@
       {
         "claim": "Increases your damage by $s1%",
         "labels": [
-          "503850 effect_value e0 #0"
+          "503850 effect_value e0 #0",
+          "503850 behaviour_hit_ratio damage_below35"
         ]
       },
       {
         "claim": "and healing by $s1%",
-        "labels": []
+        "labels": [
+          "503850 behaviour_hit_ratio healing_below35"
+        ]
       },
       {
         "claim": "against targets below 35% health",
-        "labels": []
+        "labels": [
+          "503850 behaviour_hit_ratio healing_below35",
+          "503850 behaviour_hit_ratio healing_above35"
+        ]
       }
     ],
     "kind": "claim"
@@ -730,7 +736,9 @@
       },
       {
         "claim": "Wrap your target in a cocoon, stunning them",
-        "labels": []
+        "labels": [
+          "504335 behaviour_metric_delta stun_aura"
+        ]
       }
     ],
     "kind": "claim"
@@ -844,15 +852,22 @@
       },
       {
         "claim": "granting you immunity to all silence effects",
-        "labels": []
+        "labels": [
+          "504347 behaviour_metric_delta silence_immune"
+        ]
       },
       {
         "claim": "granting you immunity to all interrupt effects",
-        "labels": []
+        "labels": [
+          "504347 behaviour_metric_delta interrupt_immune",
+          "504347 behaviour_metric_delta interrupt_control"
+        ]
       },
       {
         "claim": "and allowing you to cast your spells while moving",
-        "labels": []
+        "labels": [
+          "504347 behaviour_metric_delta moving_cast"
+        ]
       }
     ],
     "kind": "claim"
@@ -1701,7 +1716,9 @@
       },
       {
         "claim": "and mana regeneration rate by $s1%",
-        "labels": []
+        "labels": [
+          "578320 behaviour_metric_delta mana_regen"
+        ]
       }
     ],
     "kind": "claim"
@@ -1754,13 +1771,18 @@
   {
     "spell": 630872,
     "clause": "Clear your currently active Venoms.",
-    "labels": [],
+    "labels": [
+      "630872 behaviour_metric_delta clear"
+    ],
     "kind": "claim"
   },
   {
     "spell": 630872,
     "clause": "Can be used in any form.",
-    "labels": [],
+    "labels": [
+      "630872 behaviour_metric_delta spider",
+      "630872 behaviour_metric_delta beetle"
+    ],
     "kind": "claim"
   },
   {
@@ -2368,7 +2390,11 @@
   {
     "spell": 705961,
     "clause": "Can only occur once every 30 sec per school of magic.",
-    "labels": [],
+    "labels": [
+      "705961 behaviour_metric_delta icd_blocked",
+      "705961 behaviour_metric_delta icd_reopen",
+      "705961 behaviour_metric_delta icd_school"
+    ],
     "kind": "claim"
   },
   {
@@ -2383,9 +2409,13 @@
     "spell": 705966,
     "clause": "Increases your total armor by $s1%.",
     "labels": [
+      "705966 behaviour_metric_delta armor"
+    ],
+    "kind": "claim",
+    "dropped_labels": [
       "705966 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "A DoEffectCalcAmount hook sets the aura amount after CalcValue, so effect_value reads CalcValue and measures nothing the aura applies (verdict not_measured); the armor entry reads the live caster armor, 118 before and 141 after the real learn (ratio 1.1949, engine rounding of 118 x 1.2 = 141.6, band 1.19 to 1.21)."
   },
   {
     "spell": 705966,
@@ -3790,20 +3820,35 @@
       {
         "claim": "increasing your movement speed by $s1%",
         "labels": [
-          "800841 effect_value e0 #0",
-          "800841 aura_amount e0 #0"
+          "800841 aura_amount e0 #0",
+          "800841 behaviour_metric_delta speed"
         ]
       },
       {
         "claim": "Shapeshift into Spider Form, allowing the use of abilities that require this form",
-        "labels": []
+        "labels": [
+          "800841 behaviour_metric_delta form",
+          "800848 behaviour_cast_gate caster_aura_blocked",
+          "800848 behaviour_cast_gate caster_aura_allowed"
+        ]
       },
       {
         "claim": "and making you immune to polymorph effects.",
-        "labels": []
+        "labels": [
+          "800841 immunity polymorph 800841 cast",
+          "800841 immunity polymorph 800841 applied",
+          "800841 immunity polymorph 13323 without",
+          "800841 immunity polymorph 13323 with",
+          "800841 immunity polymorph 13323 control",
+          "800841 immunity polymorph 800841 expired"
+        ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "800841 effect_value e0 #0"
+    ],
+    "reason": "A DoEffectCalcAmount hook sets the aura amount after CalcValue, so effect_value reads CalcValue and measures nothing the aura applies (verdict not_measured); the speed entry reads the live run speed rate, 1 before and 1.2 after a real Spider Form cast."
   },
   {
     "spell": 800843,
@@ -3852,7 +3897,9 @@
   {
     "spell": 800848,
     "clause": "Skitter forward a long distance.",
-    "labels": [],
+    "labels": [
+      "800848 behaviour_metric_delta distance"
+    ],
     "kind": "claim"
   },
   {
@@ -3867,7 +3914,10 @@
       },
       {
         "claim": "Can be used 3 times before triggering a cooldown.",
-        "labels": []
+        "labels": [
+          "800848 behaviour_metric_delta third_use",
+          "800848 behaviour_metric_delta fourth_use"
+        ]
       }
     ],
     "kind": "claim"
@@ -3875,7 +3925,10 @@
   {
     "spell": 800848,
     "clause": "Usable while Skulking.",
-    "labels": [],
+    "labels": [
+      "800848 behaviour_metric_delta skulk_kept",
+      "800848 behaviour_metric_delta skulk_control"
+    ],
     "kind": "claim"
   },
   {
@@ -4094,7 +4147,10 @@
       },
       {
         "claim": "Emit webs at all enemies behind you, rooting them",
-        "labels": []
+        "labels": [
+          "502895 behaviour_metric_delta root_behind",
+          "502895 behaviour_metric_delta root_front"
+        ]
       }
     ],
     "kind": "claim"
@@ -4103,14 +4159,21 @@
     "spell": 502895,
     "clause": "and inflicting ${$m1+0+$spn*0.4} Nature damage.",
     "labels": [
+      "502895 behaviour_metric_delta damage_sp0",
+      "502895 behaviour_metric_delta damage_sp"
+    ],
+    "kind": "claim",
+    "dropped_labels": [
       "502895 effect_value e0 #1"
     ],
-    "kind": "claim"
+    "reason": "effect_value e0 #1 read 330 CalcValue rolls (mean 448.03) and needs 331, more than the value scenario holds (status measured); the damage entries read the real hit instead: 417 at 0 spell power (roll range 392 to 500) and 448 at 5000 spell power, where the tooltip's $spn*0.4 gives 2392 to 2500."
   },
   {
     "spell": 800892,
     "clause": "Harden your carapace, reducing damage taken by 45%,",
-    "labels": [],
+    "labels": [
+      "800892 behaviour_metric_delta reduction"
+    ],
     "kind": "claim"
   },
   {
@@ -4132,13 +4195,17 @@
   {
     "spell": 800892,
     "clause": "Taking Physical Damage during this time will cause it to decay faster.",
-    "labels": [],
+    "labels": [
+      "800892 behaviour_metric_delta physical_decay"
+    ],
     "kind": "claim"
   },
   {
     "spell": 800892,
     "clause": "Leaving Beetle Form will cancel this effect.",
-    "labels": [],
+    "labels": [
+      "800892 behaviour_metric_delta leave_beetle"
+    ],
     "kind": "claim"
   },
   {
@@ -5201,8 +5268,8 @@
       {
         "claim": "Increases your movement speed by $s1%",
         "labels": [
-          "804962 effect_value e0 #0",
-          "804962 aura_amount e0 #0"
+          "804962 aura_amount e0 #0",
+          "804962 behaviour_metric_delta speed"
         ]
       },
       {
@@ -5212,18 +5279,27 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "804962 effect_value e0 #0"
+    ],
+    "reason": "A DoEffectCalcAmount hook sets the aura amount after CalcValue, so effect_value reads CalcValue and measures nothing the aura applies (verdict not_measured); the speed entry reads the live run speed rate, 1 before and 1.6 after a real Celerity cast."
   },
   {
     "spell": 804962,
     "clause": "Leaving Spider Form will cancel this effect.",
-    "labels": [],
+    "labels": [
+      "804962 behaviour_metric_delta leave_spider"
+    ],
     "kind": "claim"
   },
   {
     "spell": 804962,
     "clause": "Usable while Skulking.",
-    "labels": [],
+    "labels": [
+      "804962 behaviour_metric_delta skulk_kept",
+      "804962 behaviour_metric_delta skulk_control"
+    ],
     "kind": "claim"
   },
   {
@@ -5339,7 +5415,9 @@
       },
       {
         "claim": "or Energy.",
-        "labels": []
+        "labels": [
+          "804968 behaviour_metric_delta energy"
+        ]
       }
     ],
     "kind": "claim"
@@ -5347,7 +5425,10 @@
   {
     "spell": 804968,
     "clause": "Usable while Skulking.",
-    "labels": [],
+    "labels": [
+      "804968 behaviour_metric_delta skulk_kept",
+      "804968 behaviour_metric_delta skulk_control"
+    ],
     "kind": "claim"
   },
   {
@@ -5819,7 +5900,10 @@
       },
       {
         "claim": "Taunts an enemy target to attack you",
-        "labels": []
+        "labels": [
+          "805097 aggro_redirect primary after",
+          "805097 aggro_redirect extra1 after"
+        ]
       }
     ],
     "kind": "claim"
@@ -5827,7 +5911,9 @@
   {
     "spell": 805097,
     "clause": "If the target is tauntable and not currently targeting you, you trigger your current Venoms.",
-    "labels": [],
+    "labels": [
+      "805097 behaviour_metric_delta venoms"
+    ],
     "kind": "claim"
   },
   {
