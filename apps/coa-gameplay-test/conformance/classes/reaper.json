@@ -2766,6 +2766,54 @@
       "observe_source": "705416 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 29 + 1 = +30% ($s1), mask word 0 0x10000 = 560361 (SpellFamilyFlags[0] 65536). Doomrend 567532 Effect[2] 142 SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE 560361 with $m3 = 430 (EffectBasePoints[2] 429 + 1); 560361 Effect[0] aura 301 SPELL_AURA_SCHOOL_HEAL_ABSORB (MiscValue 127, DurationIndex 28 = 5000 ms) on the target. Soul Infusion, 3 Reaped Souls and 823764 set at each phase start. Absorb amount 430 without the talent, 430 x 1.3 = 559 with it. Triage K: the c0 passive probe read the wrong target (M-r1-16 a: probe the Doomrend absorb)."
     },
     {
+      "spell": 524735,
+      "name": "Redshade (Bloodshatter: next Reliquary 25% shorter cooldown)",
+      "kind": "metric_delta",
+      "variant": "reliquary_cooldown",
+      "label_suffix": "reliquary_cooldown",
+      "quote": "@s:505170:0@",
+      "trigger_spell": 500631,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        505326
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          525299,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500631
+      },
+      "before_expected": 19925,
+      "expected": 14925,
+      "tolerance": 100,
+      "wait_ms": 50,
+      "expire_ms": 2000,
+      "observe_source": "Bloodshatter 505326 Effect[1] 64 triggers Shattered Blood 525304 (DurationIndex 1 = 10000 ms = $525304d; Effect[0] aura 108 SPELLMOD_COOLDOWN (MiscValue 11), BasePoints -26 + 1 = -25% ($525304s1), mask word 0 0x20 = Reliquary of the Lost 500631). Reliquary (RecoveryTime 20000, CasterAuraSpell 500363) is cast 1600 ms after a real Bloodshatter in the after phase only: its cooldown read 50 ms after the cast is about 19925 ms without the buff and 15000 - 75 = 14925 ms with it (tolerance 100 ms: the step overhead is about 75 ms). Fixtures: 525299 (Bloodshatter's CasterAuraSpell), one Reaped Soul (Reliquary's), 823764. The trigger is cast with the dummy as its explicit target (Reliquary affects the caster: TARGET_UNIT_CASTER), so the dummy exists for the Bloodshatter setup cast. Fixture fix (M-r3-10, prove-12): with expire_ms 500 the after-phase Bloodshatter setup cast came 500 ms after the before-phase Reliquary and failed SPELL_FAILED_NOT_READY 67 (global cooldown); expire_ms 2000.",
+      "void_on_cast_failure": true
+    },
+    {
       "spell": 578130,
       "name": "Greater Rite of Power (Strength +77)",
       "kind": "metric_delta",
@@ -3416,6 +3464,37 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "reaper_secondary_hits (AscensionReaperSecondary.cpp:126-171): a Murder cast with 5+ Crimson Thirst 807416 stacks heals through 807545 for damage x 807417 Effect[0] (BasePoints 49 + 1 = 50, $807417s1). Murder 504622 at the dummy: with no stack no heal (0), with 5 stacks heal / damage 0.50. Caster held at 1000 of 100000 health. prove-12: after_auras run before phase_auras, so a 4-stack phase aura overwrote the 5 stacks (incorrect test)."
+    },
+    {
+      "spell": 707707,
+      "kind": "metric_delta",
+      "name": "Red Wake (a direct crit grants an extra Soul Fragment)",
+      "variant": "crit_fragment",
+      "label_suffix": "crit_fragment",
+      "quote": "Direct damage critical strikes now generate an additional Soul Fragment.",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "force_crit": "melee",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707707 Effect[0] aura 42 PROC_TRIGGER_SPELL 805077 (proc rule AscensionReaperTalentProcs.h:45). A forced-crit Reap 573303 (gain rule FirstSuccessfulDamagingHit: 1 Fragment, AscensionCustomResourceData.h:365) at the dummy from 0 Fragments: 1 without the talent, 2 with it. Fragments cleared (set_aura 0) at each phase start: prove-12 carried the before phase's Fragment into the after phase (1 + 1 + 1 = 3 converted to a Reaped Soul, read 0).",
+      "phase_auras": [
+        [
+          805077,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
