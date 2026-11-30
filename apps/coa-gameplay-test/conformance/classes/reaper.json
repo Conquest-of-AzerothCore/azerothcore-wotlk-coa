@@ -206,6 +206,11 @@
       "spell": 807084,
       "name": "Improved Ghost Form",
       "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 807735,
+      "name": "Dominion",
+      "citation": "AscensionCustomClassData.h:768 ClassSpells L14; trainer_spell L14 (rev_20260923_05_coa_class_trainer_core.sql:3416); Domination SkillLine 108 (SPELL_ATTR0_DO_NOT_LOG); db.exil.es export skill_line_ability.csv id 24786, line 108 (2026-09-13); mentor ruling M-r1-13"
     }
   ],
   "excluded_extra_spells": [
@@ -213,11 +218,6 @@
       "spell": 552011,
       "name": "Resilient Constitution",
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1); its tooltip is class-neutral and the Reaper kit listing does not hold it; Necromancer owner ruling Q-n1 covers Necromancer only"
-    },
-    {
-      "spell": 807735,
-      "name": "Dominion",
-      "reason": "Trainer-taught threat spell (ClassSpells L14, trainer_spell L14); the Reaper kit's only Dominion entry carries the text of talent 803999 (Soul Infusion armor), which CharacterAdvancement.dbc already holds, so no kit listing, log event or owner ruling names this spell"
     }
   ],
   "disabled_foreign_effects": [],
