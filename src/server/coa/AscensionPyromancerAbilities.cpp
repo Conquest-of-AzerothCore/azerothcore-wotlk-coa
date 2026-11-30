@@ -17,6 +17,7 @@
 namespace
 {
 using namespace AscensionPyromancer;
+constexpr float DragonLeapMaxClimb = 3.0f;
 constexpr uint32 selected[] = {802168, 520927, 573284, 520823, 524707, 806783, 707478};
 bool Select(uint32 id, SpellInfo const* info)
 {
@@ -82,8 +83,17 @@ class pyromancer_spells : public AllSpellScript
     pyromancer_spells()
         : AllSpellScript("pyromancer_spells", {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_CAST,
                                                ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CRIT_CHANCE,
-                                               ALLSPELLHOOK_ON_INTERRUPT_DURATION})
+                                               ALLSPELLHOOK_ON_INTERRUPT_DURATION, ALLSPELLHOOK_ON_SPELL_CHECK_CAST})
     {
+    }
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        Unit* caster = spell->GetCaster();
+        if (result != SPELL_CAST_OK || !caster || !caster->IsPlayer() || !spell->m_targets.HasDst() ||
+            !Named(spell->GetSpellInfo(), 806611))
+            return;
+        if (spell->m_targets.GetDstPos()->GetPositionZ() - caster->GetPositionZ() > DragonLeapMaxClimb)
+            result = SPELL_FAILED_NOPATH;
     }
     void OnSpellInterruptDuration(Spell* spell, Unit*, int32& duration) override
     {
@@ -323,6 +333,24 @@ class pyromancer_spells : public AllSpellScript
         return owner && (target->GetEntry() == 50258 || target->GetEntry() == 50359);
     }
 };
+class pyromancer_dragon_leap_arc : public GlobalScript
+{
+  public:
+    pyromancer_dragon_leap_arc() : GlobalScript("pyromancer_dragon_leap_arc", {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR})
+    {
+    }
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (!info || info->Id != 806611)
+            return;
+        if (SpellInfo const* rankTwo = sSpellMgr->GetSpellInfo(807615))
+        {
+            info->Effects[EFFECT_1].MiscValue = rankTwo->Effects[EFFECT_1].MiscValue;
+            info->Effects[EFFECT_1].MiscValueB = rankTwo->Effects[EFFECT_1].MiscValueB;
+        }
+    }
+};
+
 class spell_ascension_pyromancer_resource : public SpellScript
 {
     PrepareSpellScript(spell_ascension_pyromancer_resource);
@@ -500,6 +528,7 @@ class spell_ascension_pyromancer_pillar_of_flame : public SpellScript
 void AddSC_AscensionPyromancerAbilities()
 {
     new pyromancer_spells();
+    new pyromancer_dragon_leap_arc();
     RegisterSpellScript(spell_ascension_pyromancer_resource);
     RegisterSpellScript(spell_ascension_pyromancer_ability);
     RegisterSpellScript(spell_ascension_pyromancer_pillar_of_flame);

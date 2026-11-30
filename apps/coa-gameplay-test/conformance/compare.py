@@ -4863,23 +4863,122 @@ def behaviour_internal_cooldown_verdict(base: Verdict, run: Run, model: dict) ->
                                f'always an alert')
 
 
+def aggro_redirect_taunt_check(verdict: Verdict, run: Run, taunt: dict,
+                               expected_mask: list[bool]) -> Verdict:
+    cast_t = run.values.get(taunt['cast_time_label'])
+    cast_after_label = taunt.get('cast_after_time_label', taunt['cast_time_label'])
+    cast_after_t = run.values.get(cast_after_label)
+    before_t = run.values.get(taunt['before_time_label'])
+    after_t = run.values.get(taunt['after_time_label'])
+    for label, value in ((taunt['cast_time_label'], cast_t), (cast_after_label, cast_after_t),
+                         (taunt['before_time_label'], before_t), (taunt['after_time_label'], after_t)):
+        if value is None:
+            return replace(verdict, status='unmeasured', explanation=missing_measurement(run, label))
+    duration_ms = float(taunt['duration_ms'])
+    cast_time_ms = float(taunt.get('cast_time_ms', 0))
+    before_elapsed = float(before_t) - float(cast_after_t) - cast_time_ms
+    after_elapsed = float(after_t) - float(cast_t) - cast_time_ms
+    if not (duration_ms * 0.90 < before_elapsed < duration_ms and duration_ms < after_elapsed < duration_ms * 1.10):
+        return replace(verdict, status='unmeasured',
+                       explanation=f'{verdict.explanation}; taunt_aura {taunt["aura"]} probe timing out of ±10% '
+                                   f'window around {duration_ms:g} ms: before={before_elapsed:g} ms, '
+                                   f'after={after_elapsed:g} ms')
+    before_labels = (taunt['before_aura_labels'] if 'before_aura_labels' in taunt
+                     else [taunt['before_aura_label']])
+    after_labels = (taunt['after_aura_labels'] if 'after_aura_labels' in taunt
+                    else [taunt['after_aura_label']])
+    before_vals = []
+    after_vals = []
+    for label in before_labels:
+        value = run.values.get(label)
+        if value is None:
+            return replace(verdict, status='unmeasured', explanation=missing_measurement(run, label))
+        before_vals.append(float(value))
+    for label in after_labels:
+        value = run.values.get(label)
+        if value is None:
+            return replace(verdict, status='unmeasured', explanation=missing_measurement(run, label))
+        after_vals.append(float(value))
+    before_ok = all(abs(value - (1.0 if want else 0.0)) <= FLOAT_EPSILON
+                    for value, want in zip(before_vals, expected_mask))
+    after_ok = all(abs(value) <= FLOAT_EPSILON for value in after_vals)
+    note = (f'taunt_aura {taunt["aura"]} ({duration_ms:g} ms) at {before_elapsed:g} ms='
+            f'{[int(v) for v in before_vals]} (expected {[int(w) for w in expected_mask]}), '
+            f'at {after_elapsed:g} ms={[int(v) for v in after_vals]} (expected 0)')
+    return replace(verdict, status=verdict.status if (before_ok and after_ok) else 'alert',
+                   explanation=f'{verdict.explanation}; {note}')
+
+
 def behaviour_aggro_redirect_verdict(base: Verdict, run: Run, expectation: Expectation) -> Verdict:
+    model = expectation.model or {}
+    if 'max_redirected' in model:
+        before_labels = model['before_labels']
+        after_labels = model['after_labels']
+        after_ally_labels = model['after_ally_labels']
+        before_vals = []
+        for label in before_labels:
+            value = run.values.get(label)
+            if value is None:
+                return replace(base, status='unmeasured', explanation=missing_measurement(run, label))
+            before_vals.append(float(value))
+        if not all(abs(value - 1.0) <= FLOAT_EPSILON for value in before_vals):
+            return replace(base, status='unmeasured',
+                           explanation=f'aggro_redirect precondition failed: before victim==ally readings '
+                                       f'{[int(v) for v in before_vals]} were not all 1')
+        after_vals = []
+        after_ally_vals = []
+        for label in after_labels:
+            value = run.values.get(label)
+            if value is None:
+                return replace(base, status='unmeasured', explanation=missing_measurement(run, label))
+            after_vals.append(float(value))
+        for label in after_ally_labels:
+            value = run.values.get(label)
+            if value is None:
+                return replace(base, status='unmeasured', explanation=missing_measurement(run, label))
+            after_ally_vals.append(float(value))
+        cap = int(model['max_redirected'])
+        total = int(model['total_targets'])
+        redirected = sum(1 for value in after_vals if abs(value - 1.0) <= FLOAT_EPSILON)
+        kept = sum(1 for value in after_ally_vals if abs(value - 1.0) <= FLOAT_EPSILON)
+        clean_split = all(abs(a + b - 1.0) <= FLOAT_EPSILON and a in (0.0, 1.0) and b in (0.0, 1.0)
+                          for a, b in zip(after_vals, after_ally_vals))
+        status = 'ok' if clean_split and redirected == cap and kept == total - cap else 'alert'
+        verdict = replace(base, status=status, measured=float(redirected), expected=float(cap),
+                          low=float(cap), high=float(cap),
+                          explanation=f'{redirected}/{total} dummies redirected to caster, {kept}/{total} kept on '
+                                      f'ally (expected {cap} redirected and {total - cap} kept on ally)')
+        for placement in model.get('placements', ()):
+            distance = run.values.get(placement['distance_label'])
+            if distance is None:
+                return replace(base, status='unmeasured',
+                               explanation=missing_measurement(run, placement['distance_label']))
+            if abs(distance - placement['distance']) > placement['placement_yd']:
+                verdict = replace(verdict, status='alert',
+                                  explanation=f'{verdict.explanation}; {placement["distance_label"]}={distance:g} yd, '
+                                              f'placed {placement["distance"]:g} yd')
+        if 'taunt_duration' in model:
+            expected_mask = [abs(value - 1.0) <= FLOAT_EPSILON for value in after_vals]
+            verdict = aggro_redirect_taunt_check(verdict, run, model['taunt_duration'], expected_mask)
+        return verdict
     measured = run.values.get(expectation.label)
     if measured is None:
-        return replace(base, explanation=missing_measurement(run, expectation.label))
+        return replace(base, status='unmeasured', explanation=missing_measurement(run, expectation.label))
     expected = float(expectation.displayed)
     verdict = exact(base, float(measured), expected,
                     'victim (Unit::GetVictim() == caster) compared exactly to whether the clause redirects it')
-    label = expectation.model.get('distance_label')
-    if label is None:
-        return verdict
-    distance = run.values.get(label)
-    if distance is None:
-        return replace(base, explanation=missing_measurement(run, label))
-    placed = abs(distance - expectation.model['distance']) <= expectation.model['placement_yd']
-    explanation = (f'{verdict.explanation}; distance to the caster before the cast {distance:g} yd, placed '
-                   f'{expectation.model["distance"]:g} yd (within {expectation.model["placement_yd"]:g} required)')
-    return replace(verdict, status=verdict.status if placed else 'alert', explanation=explanation)
+    label = model.get('distance_label')
+    if label is not None:
+        distance = run.values.get(label)
+        if distance is None:
+            return replace(base, status='unmeasured', explanation=missing_measurement(run, label))
+        placed = abs(distance - model['distance']) <= model['placement_yd']
+        explanation = (f'{verdict.explanation}; distance to the caster before the cast {distance:g} yd, placed '
+                       f'{model["distance"]:g} yd (within {model["placement_yd"]:g} required)')
+        verdict = replace(verdict, status=verdict.status if placed else 'alert', explanation=explanation)
+    if 'taunt_duration' in model:
+        verdict = aggro_redirect_taunt_check(verdict, run, model['taunt_duration'], [expected == 1.0])
+    return verdict
 
 
 def behaviour_cast_applies_aura_verdict(base: Verdict, run: Run, model: dict) -> Verdict:

@@ -26,7 +26,8 @@ TOKENS = (TRIGGER, SETUP, START, END, WAIT)
 CREATURE_MELEE_METRICS = ('pet_melee_hits', 'pet_melee_swings')
 TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', 'owned_creature_spell_cast_count',
                  *CREATURE_MELEE_METRICS)
-EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count')
+EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count',
+                 'spell_cooldown_modify_count')
 OWNED_METRICS = ('owned_creature_spell_cast_count', *CREATURE_MELEE_METRICS)
 ENTRY_ONLY_METRICS = ('owned_creature_summon_count', *CREATURE_MELEE_METRICS)
 TARGETS = (TARGET, CASTER)

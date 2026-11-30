@@ -848,5 +848,82 @@ class CastAppliesAuraDummyEntryTest(unittest.TestCase):
                 self.assertEqual(judge_behaviour(base, reads, expectation).status, status)
 
 
+PRIMALIST_FIXTURE = {
+    'class_id': 31, 'name': 'Primalist', 'race': 1, 'level': 60,
+    'weapon': {'item': 2533, 'slot': 15, 'subclass': 5, 'min_damage': 84.53, 'max_damage': 119.41,
+               'speed_ms': 3300, 'inventory_type': 17, 'normalized_speed': 3.3, 'skill_line': 160},
+    'skill_lines': [110, 112, 114, 160, 496],
+    'ratings': {'spell_hit_rating': 10000, 'melee_hit_rating': 10000, 'expertise_rating': 10000},
+    'reference_stats': {'attack_power': 126.0, 'ranged_attack_power': 47.0,
+                        'spell_power 1': 0.0, 'spell_power 2': 0.0, 'spell_power 3': 0.0,
+                        'spell_power 4': 0.0, 'spell_power 5': 0.0, 'spell_power 6': 0.0,
+                        'stat 0': 73.0, 'stat 1': 57.0, 'stat 2': 75.0, 'stat 3': 100.0, 'stat 4': 108.0,
+                        'skill 110': 300.0, 'skill 112': 300.0, 'skill 114': 300.0, 'skill 160': 300.0,
+                        'skill 496': 300.0},
+}
+THROAT_CLAMP = 500764
+
+
+def throat_clamp_entry(**extra) -> dict:
+    return {'spell': THROAT_CLAMP, 'name': 'Throat Clamp (school lockout)', 'kind': 'school_lockout',
+            'label_suffix': 'lockout', 'quote': 'preventing any spell in that school from being cast for $d.',
+            'interrupt_spell': 500811, 'cast_spell': THROAT_CLAMP, 'channel_spell': 12051,
+            'cast_power': 2000, 'tamed_pet': {'entry': 1188, 'level': 19}, **extra}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class SchoolLockoutTamedPetTests(unittest.TestCase):
+    def test_tamed_pet_prepends_tame_steps_and_requires_ready_label(self):
+        scenario, [expectation] = school_lockout_scenario(PRIMALIST_FIXTURE, throat_clamp_entry())
+        run.validate(scenario)
+        self.assertEqual([creature['id'] for creature in scenario['creatures']], ['dummy', 'spirit'])
+        actions = [(step['action'], step.get('spell')) for step in scenario['steps']]
+        tame_idx = actions.index(('cast', 574301))
+        interrupt_idx = actions.index(('cast', THROAT_CLAMP))
+        self.assertLess(tame_idx, interrupt_idx)
+        arm = expectation.model['arms'][0]
+        self.assertIn([f'{THROAT_CLAMP} tamed_pet ready', 1188.0], arm['requires'])
+        self.assertIn('Tamed beast 1188', scenario['contract'])
+
+    def test_school_lockout_with_tamed_pet_judges_ok_alert_and_unmeasured_on_bad_pet(self):
+        scenario, [expectation] = school_lockout_scenario(PRIMALIST_FIXTURE, throat_clamp_entry())
+        arm = expectation.model['arms'][0]
+
+        def make_run(lockout_end_ms: float, ready_val: float = 1188.0) -> Run:
+            clock, acted, steps, found = 0.0, None, [], {}
+            for index, step in enumerate(scenario['steps']):
+                clock += CLOCK_STEP_MS if index else 0.0
+                label = step.get('label', step['action'])
+                elapsed = float(step['ms']) if step['action'] == 'wait' else 0.0
+                if label == arm['act_label']:
+                    acted = clock
+                clock += elapsed
+                steps.append({'index': str(index), 'action': step['action'], 'label': label,
+                              'elapsed_ms': str(elapsed)})
+                if label in (arm['before_label'], arm['after_label']):
+                    found[label] = 1.0 if acted is not None and clock < acted + lockout_end_ms else 0.0
+            for req, val in arm['requires']:
+                found[req] = ready_val if req.endswith('tamed_pet ready') else val
+            return Run('lockout-pet', 'passed', '', found, steps, float(CLOCK_STEP_MS))
+
+        self.assertEqual(travelling_verdict(expectation, make_run(3000.0)).status, 'ok')
+        self.assertEqual(travelling_verdict(expectation, make_run(2700.0)).status, 'alert')
+        self.assertEqual(travelling_verdict(expectation, make_run(3300.0)).status, 'alert')
+        self.assertEqual(travelling_verdict(expectation, make_run(3000.0, ready_val=0.0)).status, 'unmeasured')
+
+    def test_school_lockout_refuses_non_alive_or_metric_delta_pet_options(self):
+        from expiry import school_lockout_spec
+        for bad in (
+            {'tamed_pet': {'initial_state': 'dead'}},
+            {'tamed_pet': {'initial_state': 'dismissed'}},
+            {'tamed_pet': {'target_pet': True}},
+            {'tamed_pet': {'pet_attack_ms': 1000}},
+            {'tamed_pet': {'pet_casts': [{'spell': 585, 'delay_ms': 0}]}},
+            {'cast_power': -1},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                school_lockout_spec(throat_clamp_entry(**bad))
+
+
 if __name__ == '__main__':
     unittest.main()

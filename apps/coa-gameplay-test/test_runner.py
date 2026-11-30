@@ -115,6 +115,27 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(owner=owner), self.assertRaisesRegex(ValueError, 'earlier player'):
                 run.validate(self.scenario)
 
+    def test_a_scenario_admits_sixteen_creatures(self):
+        creature = self.scenario['creatures'][0]
+        for count, valid in ((16, True), (17, False)):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['creatures'] = [creature] + [{**creature, 'id': f'target{index}'} for index in range(1, count)]
+            with self.subTest(count=count):
+                if valid:
+                    self.assertIs(run.validate(scenario), scenario)
+                else:
+                    with self.assertRaises(ValueError):
+                        run.validate(scenario)
+
+    def test_spell_cooldown_modify_count_reads_one_spell(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'spell_cooldown_modify_count',
+                                  'spell': 116, 'equals': 0})
+        self.assertIs(run.validate(scenario), scenario)
+        del scenario['steps'][-1]['spell']
+        with self.assertRaises(ValueError):
+            run.validate(scenario)
+
     def test_nearby_creature_count_filters_require_valid_scope_and_ranges(self):
         for filters in ({}, {'min_level': 16, 'max_level': 17}, {'min_home_distance': 1}, {'spell': 210866}):
             scenario = copy.deepcopy(self.scenario)

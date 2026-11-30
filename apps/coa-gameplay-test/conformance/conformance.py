@@ -210,15 +210,23 @@ def add_passive(writer: ManifestWriter, spell: ClassSpell):
                expectations, scenario)
 
 
+OPTION_WEAPON_SET_KINDS = ('metric_delta', 'effectiveness_delta')
+
+
+def option_weapon_set(entry: dict) -> bool:
+    return entry.get('kind') in OPTION_WEAPON_SET_KINDS and entry.get('weapon_set') is not None
+
+
 def worn_weapon_set(scenario: dict | None, entry: dict) -> dict | None:
-    if scenario is None or 'weapon_set' not in entry:
+    if scenario is None or 'weapon_set' not in entry or option_weapon_set(entry):
         return scenario
     return {**scenario, 'contract': f'{scenario["contract"]} The entry starts from the {entry["weapon_set"]} weapon '
                                     f'set (its weapon_set field), not its spell\'s set.'}
 
 
 def add_behaviour(writer: ManifestWriter, entry: dict):
-    class_file = for_entry(writer.class_file, entry['spell'], entry.get('weapon_set'))
+    class_file = (writer.class_file if option_weapon_set(entry)
+                  else for_entry(writer.class_file, entry['spell'], entry.get('weapon_set')))
     scenario, expectations = behaviour_scenario(class_file, entry)
     scenario = worn_weapon_set(scenario, entry)
     key = scenario_key(class_file['name'], 'behaviour', entry['spell'], entry.get('kind', ''),
