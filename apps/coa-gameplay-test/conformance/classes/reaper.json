@@ -20634,6 +20634,641 @@
         ]
       },
       "observe_source": "Reaper ADR 0019 (SendAscensionReaperScythesToSoulStrikeTarget, AscensionReaperSpectralScythe.cpp:98-114, called from AscensionReaperSoulStrike.cpp: every living Scythe 250305 of a 500484 cast AttackStart()s the Soul Strike target). Layout ADR 1428 far_target (catalog pair reaper-spectral-scythe-follows-soul-strike[-control]): dummy A at 3 yd, far creature B at dx -45 on ground (at 22 yd a Scythe aggroes B on sight, lot C diag-01). Both phases cast 500484 at A with 3 Reaped Souls (required_aura_stacks; Effect[0] 28 SUMMON 250305, one per soul, DurationIndex 18 = 20000 ms), Reaped Soul read consumed after the setup cast, then wait 4000 ms (Scythes on A). Control (before phase, no Soul Strike): Scythe Sweep 500489 hits on B = 0. Treatment: the caster relocates -20, -20, -2 and Soul Strikes B (500646 RangeIndex 2 melee, 400 Runic Power, Effect[0] 31 + Effect[1] 121 at TARGET_UNIT_TARGET_ENEMY); within 10000 ms at least 1 Sweep (500489 Effect[0] 2 SCHOOL_DAMAGE, ON_NEXT_SWING, RangeIndex 2) from caster_entry 250305 lands on B. Expected time: 42 yd at Scythe speed_run 1.14286 x 7 = 8.0 yd/s about 5.3 s, BaseAttackTime 2000 ms: first Sweep near 7.3 s < 10 s. expire_ms 21000 > 20000 so the control Scythes are gone before the treatment. References: coa-history log 86 (lot C M-r9-3) 161 Soul Strike hits, 4 on a unit other than the last swing target, one with Scythes out (already sweeping it): live silent; owner trust order then DBC/tooltip."
+    },
+    {
+      "spell": 300969,
+      "name": "Ethereal Guard (a grouped party member takes 3% less damage)",
+      "kind": "taken_hit",
+      "variant": "party_taken",
+      "label_suffix": "party_taken",
+      "judge": "damage_ratio",
+      "struck": "ally",
+      "expected": 0.97,
+      "quote": "Reduces the damage taken by party and raid members by $s1%.",
+      "strike_spell": 92559,
+      "trials": 6,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            300969
+          ]
+        }
+      ],
+      "expected_source": "Ethereal Guard 300969 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -4 + DieSides 1 = -3% ($s1), EffectRadiusIndex 287 (server DBC set). A passive stationary striker (creature 36) casts Void Zone 92559 (1000 Physical, DmgClass 0: no miss, no crit; the ally's armor applies the same in both arms) at the ally grouped with the Reaper (taken_hit struck ally with the damage_ratio judge, ADR 1115, the Bloodmage 800766 party_damage_taken shape): control without 300969, treatment with 300969 learned by the Reaper (a real learn), whose raid aura reaches the ally: 0.97 of the control damage. Claim 16's taken_alone reads the same 0.97 on the Reaper itself. Reference search 2026-11-30: coa-history 'Ethereal Guard' 0 events (passive)."
+    },
+    {
+      "spell": 520371,
+      "name": "Death's Presence (a grouped party member deals 3% more damage)",
+      "kind": "hit_ratio",
+      "variant": "party_damage",
+      "label_suffix": "party_damage",
+      "quote": "Increases all damage dealt by party and raid members by $s1%.",
+      "expected": 1.03,
+      "observe_spell": 707592,
+      "caster": "ally",
+      "target": "dummy",
+      "ally_distance": 5,
+      "cast_wait_ms": 1600,
+      "control": {},
+      "treatment": {
+        "learn": [
+          520371
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "expected_source": "Death's Presence 520371 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID (EffectRadiusIndex 287), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 + DieSides 1 = +3% ($s1) (server DBC set); no Reaper code names it. A grouped ally player 5 yd away casts Glacial Impact 707592 (Frost, fixed BasePoints 112 + 1 and 2 per level, no die) at the dummy: control with the Reaper not knowing 520371, treatment with it learned by the Reaper (a real learn), whose raid aura reaches the ally: 1.03. 823764 (aura 123 -9999 target resistance) on the casting ally before every cast in both arms (cast_unit_auras, a precondition fixture, ADR 0494) removes partial resists. Same shape and spell group 2000184 as Necromancer Corpse Wagon 503738 party and Witch Doctor Dark Loa's Blessing 560545 party. Non-critical hits. Reference search 2026-11-30: coa-history \"Death's Presence\" 0 events (passive)."
+    },
+    {
+      "spell": 520371,
+      "name": "Death's Presence (partner alone on the grouped ally)",
+      "kind": "hit_ratio",
+      "variant": "partner_alone",
+      "label_suffix": "partner_alone",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.03,
+      "observe_spell": 707592,
+      "caster": "ally",
+      "target": "dummy",
+      "ally_distance": 5,
+      "cast_wait_ms": 1600,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            300944,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "expected_source": "The partner alone, so the stack_cap arm has two working sources: Runic Power 300944 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 79, MiscValue 127, BasePoints 2 + 1 = +3%, set on the Reaper (a precondition fixture). The grouped ally 5 yd away casts Glacial Impact 707592 at the dummy as in party_damage: 1.03."
+    },
+    {
+      "spell": 520371,
+      "name": "Death's Presence (stack cap with Runic Power on the grouped ally)",
+      "kind": "hit_ratio",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.03,
+      "observe_spell": 707592,
+      "caster": "ally",
+      "target": "dummy",
+      "ally_distance": 5,
+      "cast_wait_ms": 1600,
+      "control": {},
+      "treatment": {
+        "learn": [
+          520371
+        ],
+        "auras": [
+          [
+            300944,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 10,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "expected_source": "520371 learned by the Reaper together with Runic Power 300944 set on it: both +3% raid aura 79 at effect 0, both in spell_group 2000184 with stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT (data/sql/updates/pending_db_world/rev_20260922_27_raid_damage_percent_group.sql; Unit::GetHighestExclusiveSameEffectSpellGroupValue): the ally's Glacial Impact grows by the single 3%, 1.03; summed it would read 1.0609, outside the band (1.01-1.05). Sun Cleric March of the Valkyr 560534 stack_cap precedent."
+    },
+    {
+      "spell": 301986,
+      "kind": "hit_ratio",
+      "name": "Spirit Culling (Soul Strike damage +20% under one Scythe stack, pooled)",
+      "variant": "soul_strike_scythe",
+      "label_suffix": "soul_strike_scythe",
+      "quote": "For the duration of Spectral Scythe, the damage of Soul Strike is increased by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 500646,
+      "learn": [
+        301986
+      ],
+      "control": {
+        "auras": [
+          [
+            500363,
+            3
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500363,
+            3
+          ],
+          [
+            500484,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "cast_power": 1000,
+      "parts": 11,
+      "expected_source": "301986 Effect[0] SPELLMOD_EFFECT2 +20 on Spectral Scythe 500484's Effect[1] aura 108 (SPELLMOD_DAMAGE on Soul Strike 500646): +20% Soul Strike damage while one Scythe aura is on the caster. M-r3-11: prove-09 cast a real Scythe before every trial and 500484 StackAmount 3 stacked the modifier (+49.6% / +36.7%), an incorrect test. The real cast is proven once per arm by scythe_modifier (1000 -> 1200, held 19580 ms, gone 20400 ms); the damage arm sets the Scythe aura at exactly one stack before every treatment trial (precondition fixture, set_aura replaces the stack count), 301986 learned in both arms. 3 Reaped Souls set before every trial in both arms: at the cap Soul Strike gains no soul, so no harvest talent runs (HandleAscensionReaperResource, AscensionReaperTalents.cpp:646-664) and Spirit Culling's 10% Scythe 500576 proc cannot touch either arm. Non-critical Soul Strike hits, ratio 1.2 in the band (1.18-1.22). Lot C prove-16 measured +20.9% / +18.4% at 166 trials per arm, 1607 per arm needed: pooled over 11 parts (ADR 0195; G-20 step 2), mentor M-r12-6: close2 prove-01 at 10 parts (1660 per arm) read +20.12% / +20.23% (99% +19.11..+21.14, +19.20..+21.25), insufficient_trials, 1748 per arm needed."
+    },
+    {
+      "spell": 500434,
+      "name": "Slaughter (damage, +1000 attack power through the normalized weapon roll)",
+      "kind": "hit_ratio",
+      "variant": "ap",
+      "label_suffix": "ap",
+      "quote": "Eradicate an enemy with your scythe, dealing $s2% Weapon Damage plus $s1.",
+      "expected": 1.5513,
+      "observe_spell": 500434,
+      "cast_power": 1000,
+      "control": {
+        "auras": [],
+        "target_health_pct": 20
+      },
+      "treatment": {
+        "auras": [
+          [
+            10031,
+            1
+          ]
+        ],
+        "target_health_pct": 20
+      },
+      "critical": false,
+      "trials": 40,
+      "expected_source": "Slaughter 500434 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 241 + 1 = 242 ($s1), Effect[1] 31 WEAPON_PERCENT_DAMAGE 149 + 1 = 150% ($s2), DBC order 121 then 31 (500434 is not in weapon_percent_before_flat), so Spell::EffectWeaponDmg multiplies (roll + 242) by 1.5. Harvest polearm 15811 (77.24-108.2, mean 92.72, normalized speed 3.3) plus attack power / 14 x 3.3: reference 394 -> 185.59; QA Test +1000 attack power 10031 in the treatment arm only (1394) -> 421.31. (185.59 + 242) x 1.5 = 641.39 against (421.31 + 242) x 1.5 = 994.97: ratio 1.5513. The tooltip order (roll x 1.5 + 242) gives 1.6795 and no attack power in the roll 1.0, both outside the band (+55.13% +- 2.76 points: 1.5237-1.5789). Physical: the dummy's armor and every percent modifier cancel in the ratio (the c0 hit_mean +2.7% residual cancels too). TargetAuraState 13 (below 35% health): each arm sets the dummy to 20% health before every trial with a 500 ms settle (hit_ratio arm target_health_pct, ADR 0362), so the Unit::Update aura-state refresh lands before the cast. 200 Runic Power cost: cast_power 1000. Dreadwake 503531 ap precedent. Non-critical hits only. Reference search 2026-11-30: coa-history Slaughter 500434 7963 hits over 17 logs (gear-dependent, no expected value)."
+    },
+    {
+      "spell": 524735,
+      "name": "Redshade (Thresh per-hit damage over Murder at 1374 attack power)",
+      "kind": "hit_ratio",
+      "variant": "thresh_per_cast",
+      "label_suffix": "thresh_per_cast",
+      "quote": "@s:505170:0@",
+      "expected": 2.3322,
+      "observe_spell": 505170,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            525058,
+            1
+          ],
+          [
+            525299,
+            0
+          ],
+          [
+            805077,
+            0
+          ],
+          [
+            500363,
+            0
+          ],
+          [
+            504034,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ],
+          [
+            525058,
+            1
+          ],
+          [
+            525299,
+            0
+          ],
+          [
+            805077,
+            0
+          ],
+          [
+            500363,
+            0
+          ],
+          [
+            504034,
+            0
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "mean_ratio": {
+        "of": "805708 behaviour_hit_ratio murder_per_cast",
+        "arm": "treatment",
+        "expected": 0.5917,
+        "per_cast": {
+          "hits": 1,
+          "of_hits": 1,
+          "source": "Thresh 505170 Effect[0] one WEAPON_PERCENT_DAMAGE on the single dummy in its area (TargetA 22, TargetB 15), one hit per cast; Murder 504622 one SCHOOL_DAMAGE effect, one hit per cast",
+          "shared_auras": [
+            [
+              823764,
+              1
+            ],
+            [
+              35785,
+              1
+            ]
+          ]
+        }
+      },
+      "expected_source": "Thresh 505170 Effect[0] 31 WEAPON_PERCENT_DAMAGE BasePoints 109 + 1 = 110% (${$m1+0}), no NORMALIZED_WEAPON_DMG effect, so the roll is not normalized: Harvest polearm 15811 (77.24-108.2, mean 92.72, speed 3.8 s) + AP x 3.8 / 14. Own ratio (AP 394 control, AP 1374 with Attack Power 980 35785): (92.72 + 1374 x 3.8 / 14) / (92.72 + 394 x 3.8 / 14) = 465.663 / 199.663 = 2.3322 (armor and percent modifiers cancel). mean_ratio (ADR 1423, the claim 349 part 4 shape, design-349-part4.md): treatment per-hit 1.1 x 465.663 x 0.912409 (dummy 36 armor 528 at level 60, mitigation.armor_reduction 0.08759) = 467.36 over Murder 504622 treatment 542.5 + 0.18 x 1374 = 789.82: 0.5917 (band -40.83% +- 2.04 points: 0.5713-0.6121); 100% weapon damage would read 0.5379 and 120% 0.6455, both outside. Arms set the Thresh state 525058 (the transform aura a real Reap leaves, thresh_fragment precedent) and clear Soul Fragments 805077, Reaped Soul 500363 and Spectral Affinity 504034 before every trial (shudder_per_cast fixture); 823764 touches only magic schools (Thresh is Physical). Non-critical hits. Reference search 2026-11-30: coa-history Thresh 505170 2254 hits / 1170 casts over 10 logs (gear-dependent, no expected value). Bloodshatter state 525299 removed before every trial (set_aura 0): AscensionReaperSpellContracts.cpp:91-95 gives Thresh CasterAuraSpell 525058 and ExcludeCasterAuraSpell 525299, and each Thresh cast leaves 525299 (Effect[1] trigger), so close2 prove-01 refused 204 casts with SPELL_FAILED_CASTER_AURASTATE (incorrect test, fixed)."
+    },
+    {
+      "spell": 524735,
+      "name": "Redshade (Shattered Blood cuts the Reliquary cooldown: attempt 1000 ms before 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "reliquary_cut_early",
+      "label_suffix": "reliquary_cut_early",
+      "quote": "@s:505170:0@",
+      "trigger_spell": 500631,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        505326
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          525299,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500631,
+          "target": "dummy",
+          "delay_ms": 14000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500631
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "expected_source": "Shattered Blood 525304 (DurationIndex 1 = 10000 ms, $525304d) Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -26 + 1 = -25% ($525304s1) on mask word 0 bit 32 (Reliquary of the Lost 500631, RecoveryTime 20000): 20000 x 0.75 = 15000 ms. The reliquary_cooldown entry reads 19925 -> 14925 (readback). Here the cut is read through casts (after_trigger_casts reset_cooldown false, ADR 1161, the Witch Doctor 705844 next_cut_early shape): each phase casts a real Reliquary at the dummy (cooldown reset first), then a second attempt 14000 ms later with the cooldown left running and its CasterAuraSpell Reaped Soul 500363 set first (precondition fixture). Control phase (no Bloodshatter setup, so no Shattered Blood): the 20000 ms cooldown refuses the attempt: 1 completed cast. Treatment (Redshade learned, a real Bloodshatter 505326 grants Shattered Blood before the Reliquary): the cooldown is 15000 ms and the attempt comes 1000 ms before its end and is refused: 1 + 1 = 2. Read: completed casts of 500631 (spell_cast_count, cumulative). With reliquary_cut_late the cut lies in (14000, 16000] ms."
+    },
+    {
+      "spell": 524735,
+      "name": "Redshade (Shattered Blood cuts the Reliquary cooldown: attempt 1000 ms after 15000 ms)",
+      "kind": "metric_delta",
+      "variant": "reliquary_cut_late",
+      "label_suffix": "reliquary_cut_late",
+      "quote": "@s:505170:0@",
+      "trigger_spell": 500631,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        505326
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          525299,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500631,
+          "target": "dummy",
+          "delay_ms": 16000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500631
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "expected_source": "As reliquary_cut_early, with the second attempt 16000 ms after the first cast: control (20000 ms cooldown) refused, 1; treatment (15000 ms) 1000 ms after its end, completed: 1 + 2 = 3. A server without the cut reads 2, an uncut control 1."
+    },
+    {
+      "spell": 561342,
+      "name": "Into The Shadow Realm (Deathstalker cooldown 25% shorter: attempt 1000 ms before 67500 ms)",
+      "kind": "metric_delta",
+      "variant": "deathstalker_cut_early",
+      "label_suffix": "deathstalker_cut_early",
+      "quote": "Reduces the cooldown of Deathstalker, Soulstone Lure, and Soul Shear by $s1%.",
+      "trigger_spell": 804054,
+      "gate_spell": 561342,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 804054,
+          "target": "dummy",
+          "delay_ms": 66500,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 804054
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "expected_source": "Into The Shadow Realm 561342 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -26 + 1 = -25% ($s1), mask word 2 bit 4 (Deathstalker 804054, RecoveryTime 90000): 90000 x 0.75 = 67500 ms. The deathstalker_cooldown entry reads 89500 -> 67000 500 ms after the cast (readback). Here the cut is read through casts (after_trigger_casts reset_cooldown false, ADR 1161, the Witch Doctor 705844 next_cut shape): each phase (Underwalk 800797 form set first, the precondition Deathstalker needs) casts a real Deathstalker at the dummy 10 yd away (cooldown reset first), then a second attempt 66500 ms later with the cooldown left running. Control (561342 not known): the 90000 ms cooldown refuses it: 1 completed cast. Treatment (561342 learned between the phases): the cooldown is 67500 ms and the attempt comes 1000 ms before its end and is refused: 1 + 1 = 2. Read: completed casts of 804054 (spell_cast_count, cumulative). With deathstalker_cut_late the cut lies in (66500, 68500] ms. Reference search 2026-11-30: coa-history 'Deathstalker' 0 events."
+    },
+    {
+      "spell": 561342,
+      "name": "Into The Shadow Realm (Deathstalker cooldown 25% shorter: attempt 1000 ms after 67500 ms)",
+      "kind": "metric_delta",
+      "variant": "deathstalker_cut_late",
+      "label_suffix": "deathstalker_cut_late",
+      "quote": "Reduces the cooldown of Deathstalker, Soulstone Lure, and Soul Shear by $s1%.",
+      "trigger_spell": 804054,
+      "gate_spell": 561342,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 804054,
+          "target": "dummy",
+          "delay_ms": 68500,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 804054
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 2000,
+      "expected_source": "As deathstalker_cut_early, with the second attempt 68500 ms after the first cast: control (90000 ms cooldown) refused, 1; treatment (67500 ms) 1000 ms after its end, completed: 1 + 2 = 3. A server without the cut reads 2, an uncut control 1."
+    },
+    {
+      "spell": 578130,
+      "kind": "metric_delta",
+      "name": "Greater Rite of Power (the aura reaches a party member)",
+      "variant": "party_aura",
+      "label_suffix": "party_aura",
+      "quote": "All raid and party members pass through a rite",
+      "trigger_spell": 578130,
+      "target": "caster",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 578130,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_source": "Greater Rite of Power 578130 Effect[1] aura 29 SPELL_AURA_MOD_STAT (Strength) BasePoints 76 + 1 = 77 ($s2), EffectImplicitTargetA 56 TARGET_UNIT_CASTER_AREA_RAID (radius index 12), DurationIndex 30 = 1800000 ms. No cast before (control): the grouped party ally holds no 578130 aura of the Reaper; a real cast on the caster: it does (1). party_member reads its Strength 84 -> 161."
+    },
+    {
+      "spell": 578130,
+      "kind": "metric_delta",
+      "name": "Greater Rite of Power (the aura reaches a raid member outside the caster's subgroup)",
+      "variant": "raid_aura",
+      "label_suffix": "raid_aura",
+      "quote": "All raid and party members pass through a rite",
+      "trigger_spell": 578130,
+      "target": "caster",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "ally5",
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "TARGET_UNIT_CASTER_AREA_RAID 56 maps to TARGET_CHECK_RAID (SpellInfo.cpp:273); WorldObjectSpellTargetCheck TARGET_CHECK_RAID admits a unit only if _referer->IsInRaidWith(unitTarget) (Spell.cpp:9420-9428), so raid members outside the caster's subgroup are selected; no script filter"
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 578130,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_source": "As party_aura, read on ally5 (raid subgroup 2, outside the caster's party): 0 without a cast, 1 after a real cast. raid_member reads its Strength 84 -> 161."
+    },
+    {
+      "spell": 578130,
+      "kind": "metric_delta",
+      "name": "Greater Rite of Power (aura lasts 1799500 ms, gone at 1800500 ms)",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "for $d",
+      "trigger_spell": 578130,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1799500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "metric": "aura",
+      "fields": {
+        "spell": 578130,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_source": "Greater Rite of Power 578130 DurationIndex 30 = 1800000 ms ($d, 30 min) (server DBC set). No cast before (control): no aura. A real cast on the caster: the aura is present 1799500 ms after the cast and gone 1000 ms later: it ends in (1799500, 1800500] ms, inside 5% of the stated 30 min. Necromancer Chill of the Tomb 572176 lasts precedent; the duration entry reads aura_duration_ms 1799000 at 1000 ms (readback)."
+    },
+    {
+      "spell": 680298,
+      "kind": "metric_delta",
+      "name": "Greater Rite of Resolve (the aura reaches a party member)",
+      "variant": "party_aura",
+      "label_suffix": "party_aura",
+      "quote": "Perform a resolving rite upon all allies",
+      "trigger_spell": 680298,
+      "target": "caster",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 680298,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_source": "Greater Rite of Resolve 680298 Effect[0] aura 29 SPELL_AURA_MOD_STAT MiscValue 2 (Stamina) BasePoints 53 + 1 = 54 ($s1), EffectImplicitTargetA 56 TARGET_UNIT_CASTER_AREA_RAID (radius index 10), DurationIndex 30 = 1800000 ms. No cast before (control): the grouped party ally holds no 680298 aura of the Reaper; a real cast on the caster: it does (1). party_member reads its Stamina 80 -> 134."
+    },
+    {
+      "spell": 680298,
+      "kind": "metric_delta",
+      "name": "Greater Rite of Resolve (the aura reaches a raid member outside the caster's subgroup)",
+      "variant": "raid_aura",
+      "label_suffix": "raid_aura",
+      "quote": "Perform a resolving rite upon all allies",
+      "trigger_spell": 680298,
+      "target": "caster",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "ally5",
+      "ally_arm": {
+        "allies": 5,
+        "reach_source": "TARGET_UNIT_CASTER_AREA_RAID 56 maps to TARGET_CHECK_RAID (SpellInfo.cpp:273); WorldObjectSpellTargetCheck TARGET_CHECK_RAID admits a unit only if _referer->IsInRaidWith(unitTarget) (Spell.cpp:9420-9428), so raid members outside the caster's subgroup are selected; no script filter"
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 680298,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_source": "As party_aura, read on ally5 (raid subgroup 2, outside the caster's party): 0 without a cast, 1 after a real cast. raid_member reads its Stamina 80 -> 134."
+    },
+    {
+      "spell": 680298,
+      "kind": "metric_delta",
+      "name": "Greater Rite of Resolve (aura lasts 1799500 ms, gone at 1800500 ms)",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "for $d",
+      "trigger_spell": 680298,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1799500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "metric": "aura",
+      "fields": {
+        "spell": 680298,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_source": "Greater Rite of Resolve 680298 DurationIndex 30 = 1800000 ms ($d, 30 min) (server DBC set). No cast before (control): no aura. A real cast on the caster: present 1799500 ms after the cast and gone 1000 ms later: it ends in (1799500, 1800500] ms, inside 5% of the stated 30 min. Necromancer Chill of the Tomb 572176 lasts precedent."
     }
   ],
   "player_observations": [],
