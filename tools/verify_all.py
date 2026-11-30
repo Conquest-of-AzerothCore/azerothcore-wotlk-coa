@@ -1175,9 +1175,33 @@ def interrupted_records(context, records, current, printed):
         report_line(name, records[name], printed)
 
 
+def worldserver_count(proc=Path('/proc')):
+    if not proc.is_dir():
+        return None
+    count = 0
+    for entry in proc.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            if (entry / 'comm').read_text(encoding='utf-8').strip() == 'worldserver':
+                count += 1
+        except OSError:
+            continue
+    return count
+
+
+def machine_state():
+    try:
+        load = [round(value, 2) for value in os.getloadavg()]
+    except (OSError, AttributeError):
+        load = None
+    return {'load_average': load, 'worldservers': worldserver_count(), 'cpus': os.cpu_count()}
+
+
 def run(context):
     context.output.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
+    machine_start = machine_state()
     records = {}
     printed = set()
     current = None
@@ -1195,10 +1219,12 @@ def run(context):
         STOPPING.set()
         stop_active()
         interrupted_records(context, records, current, printed)
+    machine_end = machine_state()
     stages = {name: records.get(name, plain_record(context, name, 'skipped', {})) for name in STAGES}
     status = overall_status(records)
     report = {'schema': 1, 'status': status, 'stages': stages, 'settings': settings_report(context.settings),
-              'output': str(context.output), 'seconds': round(time.monotonic() - started, 3)}
+              'output': str(context.output), 'seconds': round(time.monotonic() - started, 3),
+              'machine': {'start': machine_start, 'end': machine_end}}
     path = context.output / 'report.json'
     path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(f'VERIFY ALL: {status.upper()} {path}', flush=True)

@@ -1101,10 +1101,26 @@ class ReportTests(WorkspaceTest):
                 self.assertEqual(stdout.splitlines()[-1],
                                  f"VERIFY ALL: {label} {workspace.base / 'result' / 'report.json'}")
                 self.assertEqual(len(stdout.splitlines()), len(verify_all.STAGES) + 1)
-                self.assertEqual(set(report), {'schema', 'status', 'stages', 'settings', 'output', 'seconds'})
+                self.assertEqual(set(report), {'schema', 'status', 'stages', 'settings', 'output', 'seconds', 'machine'})
                 for stage in report['stages'].values():
                     self.assertEqual(set(stage), {'status', 'seconds', 'summary', 'log'})
                 self.assertNotIn(SECRET, json.dumps(report) + stdout)
+
+    def test_report_records_machine_state_at_start_and_end(self):
+        states = [{'load_average': [1.0, 2.0, 3.0], 'worldservers': 1, 'cpus': 32},
+                  {'load_average': [4.0, 5.0, 6.0], 'worldservers': 0, 'cpus': 32}]
+        workspace = self.workspace()
+        with patch.object(verify_all, 'machine_state', side_effect=states):
+            _, _, report = self.run_with(workspace, {name: 'passed' for name in verify_all.STAGES})
+        self.assertEqual(report['machine'], {'start': states[0], 'end': states[1]})
+
+    def test_worldserver_count_reads_process_names(self):
+        proc = Path(tempfile.mkdtemp())
+        for pid, name in (('101', 'worldserver'), ('102', 'mysqld'), ('103', 'worldserver')):
+            write(proc / pid / 'comm', name + '\n')
+        write(proc / 'self' / 'comm', 'worldserver\n')
+        self.assertEqual(verify_all.worldserver_count(proc), 2)
+        self.assertIsNone(verify_all.worldserver_count(proc / 'missing'))
 
     def test_skipped_stages_do_not_affect_the_result(self):
         workspace = self.workspace()
