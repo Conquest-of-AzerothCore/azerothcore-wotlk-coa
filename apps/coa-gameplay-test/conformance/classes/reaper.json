@@ -233,7 +233,321 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 301213,
+      "name": "Dominator (Soul Strike cost)",
+      "kind": "cost_gate",
+      "variant": "soul_strike",
+      "label_suffix": "soul_strike",
+      "quote": "Reduces the Runic Power cost of Soul Strike by $/10s;s1.",
+      "gated_spell": 500646,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "observe_source": "301213 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_COST (MiscValue 14), BasePoints -101 + DieSides 1 = -100 ($/10s;s1 = 10 Runic Power) on EffectSpellClassMask[1] 0x800, which Soul Strike 500646 carries (SpellFamilyFlags[1] 2048). Soul Strike costs 400 Runic Power (PowerType 6, ManaCost 400; 40 shown), 300 with the talent. Arms: 300 without the talent refused, with it through, 299 with it refused."
+    },
+    {
+      "spell": 573041,
+      "name": "Behemoth (Stamina +20%)",
+      "kind": "metric_delta",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "Increases your Stamina by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 573041,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 80,
+      "expected": 96,
+      "expected_gain": 16,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573041 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 2 (Stamina), BasePoints 19 + 1 = 20 ($s1). Reference Stamina 80 (reaper.json reference_stats 'stat 2'); with the talent learned between the phases 80 x 1.2f = 96 (G-26 truncation gives 96). Greatness 60235 is the harmless timed self-cast in both phases."
+    },
+    {
+      "spell": 573041,
+      "name": "Behemoth (armor penetration rating 10% of Strength)",
+      "kind": "metric_delta",
+      "variant": "arp_rating",
+      "label_suffix": "arp_rating",
+      "quote": "and your Armor penetration by $s2% of your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 573041,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 24
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "expected_gain": 8,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "573041 Effect[1] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 16777216 (1<<24 CR_ARMOR_PENETRATION), MiscValueB 0 (Strength), BasePoints 9 + 1 = 10 ($s2). Player::UpdateRating adds int32(CalculatePct(GetStat(STAT_STRENGTH), 10)) (PlayerUpdates.cpp:670-673): reference Strength 84 gives int32(8.4) = 8 rating; 0 before the talent is learned."
+    },
+    {
+      "spell": 680337,
+      "name": "Bolstered Form (aura present at 14580 ms)",
+      "kind": "metric_delta",
+      "variant": "form_held",
+      "label_suffix": "form_held",
+      "quote": "Assume a bolstered form for $d,",
+      "trigger_spell": 680337,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680337
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14580,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          14560,
+          14700
+        ]
+      },
+      "observe_source": "680337 DurationIndex 8 = 15000 ms ($d). Before phase: no cast, aura absent. After phase: one real Bolstered Form cast, the aura still on the caster 14580 ms later (the form_gone arm brackets the end)."
+    },
+    {
+      "spell": 680337,
+      "name": "Bolstered Form (aura absent at 15400 ms)",
+      "kind": "metric_delta",
+      "variant": "form_gone",
+      "label_suffix": "form_gone",
+      "quote": "Assume a bolstered form for $d,",
+      "trigger_spell": 680337,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680337
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          15380,
+          15500
+        ]
+      },
+      "observe_source": "680337 DurationIndex 8 = 15000 ms ($d): the aura of one real cast is gone 15400 ms after it (present at 14580 ms in the form_held arm), so it ends inside (14580, 15400] ms against 15000."
+    },
+    {
+      "spell": 680337,
+      "name": "Bolstered Form (Runic Power generated)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "generating $/10;359505s1 Runic Power,",
+      "trigger_spell": 680337,
+      "cast_in_before": false,
+      "target": "caster",
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 300,
+      "expected_gain": 300,
+      "tolerance": 0.0001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "680337 Effect[1] 64 SPELL_EFFECT_TRIGGER_SPELL 359505 (Energize Runic Power +30: Effect[0] 30 SPELL_EFFECT_ENERGIZE, MiscValue 6, BasePoints 299 + 1 = 300 raw = 30 shown, the $/10;359505s1). Runic Power set to 0, regeneration off; phase_power_in_uncast_before sets it in the uncast before phase too (0), after phase one real Bolstered Form cast: 300 raw.",
+      "phase_power_in_uncast_before": true
+    },
+    {
+      "spell": 680337,
+      "name": "Bolstered Form (armor +30%)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "increasing your Armor and your parry chance by $s3%.",
+      "trigger_spell": 60235,
+      "setup_casts": [
+        680337
+      ],
+      "setup_only_after": true,
+      "target": "caster",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 274,
+      "expected": 356,
+      "expected_gain": 82,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "680337 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT, MiscValue 1 (armor), BasePoints 29 + 1 = 30 (the tooltip prints $s3, Effect[2]'s 30, for both). HandleModResistancePercent sets the armor TOTAL_PCT multiplier (SpellAuraEffects.cpp:4367-4386) and Player::UpdateArmor multiplies the total by it (StatSystem.cpp:405-407): the reference character's armor, 274 in the control arm of prove-01 (character state, both runs), becomes int32(274 x 1.3f) = 356. Own-cast contrast: Bolstered Form known in both phases, cast only in the after phase (setup_only_after), Greatness 60235 the timed self-cast."
+    },
+    {
+      "spell": 680337,
+      "name": "Bolstered Form (parry chance +30%)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "increasing your Armor and your parry chance by $s3%.",
+      "trigger_spell": 60235,
+      "setup_casts": [
+        680337
+      ],
+      "setup_only_after": true,
+      "target": "caster",
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 35,
+      "expected_gain": 30,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "680337 Effect[2] aura 47 SPELL_AURA_MOD_PARRY_PERCENT, BasePoints 29 + 1 = 30 ($s3). Player::UpdateParryPercentage adds the aura total to the nondiminishing part (StatSystem.cpp:944). Own-cast contrast: Bolstered Form known in both phases, cast only in the after phase (setup_only_after), Greatness 60235 the timed self-cast."
+    },
+    {
+      "spell": 706793,
+      "name": "Well of Eternity (Spectral Scythe present at 29580 ms)",
+      "kind": "metric_delta",
+      "variant": "scythe_held",
+      "label_suffix": "scythe_held",
+      "quote": "Increases the duration of your Spectral Scythes by $/1000;s1 sec.",
+      "trigger_spell": 500484,
+      "gate_spell": 706793,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 250305
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 29580,
+      "expire_ms": 500,
+      "observe_source": "Spectral Scythe 500484 Effect[0] 28 SPELL_EFFECT_SUMMON entry 250305, DurationIndex 18 = 20000 ms; the script sets the summon count to the Reaped Soul 500363 stacks, at least 1 (AscensionReaperSpectralScythe.cpp:19-24); 500484 needs CasterAuraSpell 500363 (precondition fixture). 706793 Effect[0] aura 107 SPELLMOD_DURATION (MiscValue 1) +10000 ($/1000;s1 = 10) on EffectSpellClassMask[0] 0x20000 (500484 SpellFamilyFlags[0] 131072). 29580 ms after the cast: no Scythe without the talent (ended at 20000 ms), one with it (30000 ms)."
+    },
+    {
+      "spell": 706793,
+      "name": "Well of Eternity (Spectral Scythe gone at 30400 ms)",
+      "kind": "metric_delta",
+      "variant": "scythe_gone",
+      "label_suffix": "scythe_gone",
+      "quote": "Increases the duration of your Spectral Scythes by $/1000;s1 sec.",
+      "trigger_spell": 500484,
+      "gate_spell": 706793,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 250305
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 30400,
+      "expire_ms": 500,
+      "observe_source": "With 706793 learned the Scythe of one Spectral Scythe 500484 cast is gone 30400 ms after it (present at 29580 ms, scythe_held arm): it ends in (29580, 30400] ms against 20000 + 10000 = 30000 ms."
+    },
+    {
+      "spell": 300565,
+      "name": "Soulsight (party critical strike chance)",
+      "kind": "party_stat_ratio",
+      "quote": "Increases critical strike chance of all party and raid members by $s1%.",
+      "expected": 3,
+      "relation": "additive",
+      "metric": "melee_crit_chance_refreshed",
+      "radius_reason": "300565 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 + 1 = 3 ($s1), EffectRadiusIndex 12; no distance token in the tooltip. The grouped, non-caster ally's melee crit percentage (melee_crit_chance_refreshed) is read before and after the caster learns 300565 and must rise by 3 points (relation additive)."
+    },
+    {
+      "spell": 300565,
+      "name": "Soulsight group stack cap",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300958,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.0001,
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "observe_source": "spell_group 2000181 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, test world DB) lists Soulsight 300565 and Chilling Presence 300958; both Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 (+3%). Soulsight's Effect[1] is a proc trigger (aura 42, 805077), no crit. The caster's refreshed melee crit chance reads the baseline, +3 with 300565 alone and still +3, not +6, with 300958 learned too (fixture only)."
+    },
+    {
+      "spell": 300889,
+      "name": "Blood Harvester (party critical strike chance)",
+      "kind": "party_stat_ratio",
+      "quote": "Increases critical strike chance of all party and raid members by $s1%.",
+      "expected": 3,
+      "relation": "additive",
+      "metric": "melee_crit_chance_refreshed",
+      "radius_reason": "300889 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 + 1 = 3 ($s1), EffectRadiusIndex 12; no distance token in the tooltip. The grouped, non-caster ally's melee crit percentage (melee_crit_chance_refreshed) is read before and after the caster learns 300889 and must rise by 3 points (relation additive)."
+    },
+    {
+      "spell": 300889,
+      "name": "Blood Harvester group stack cap",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300958,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.0001,
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "observe_source": "spell_group 2000181 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, test world DB) lists Blood Harvester 300889 and Chilling Presence 300958; both Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 (+3%). The caster's refreshed melee crit chance reads the baseline, +3 with 300889 alone and still +3, not +6, with 300958 learned too (fixture only)."
+    },
+    {
+      "spell": 300969,
+      "name": "Ethereal Guard (melee haste +10%: 3800 -> 3454.5 ms)",
+      "kind": "metric_delta",
+      "variant": "melee_haste",
+      "label_suffix": "melee_haste",
+      "quote": "In addition, increases your melee haste by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300969,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3800,
+      "expected": 3454.545,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300969 Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 9 + 1 = 10 ($s2). The Domination polearm 15811 swings every 3800 ms; with the talent learned between the phases 3800 / 1.10 = 3454.5 ms. Greatness 60235 is the harmless timed self-cast in both phases."
+    },
+    {
+      "spell": 300969,
+      "name": "Ethereal Guard group stack cap (with Voidwarding 560002)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 560002,
+      "partner_effect": 0,
+      "tolerance": 0.5,
+      "metric": "spell_damage_taken",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "observe_source": "300969 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (MiscValue 127), BasePoints -4 + 1 = -5 (). Voidwarding 560002 Effect[0] is the same area aura 87 at -5% (Cultist), a member of spell_group 2000185 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, rev_20260909_10_raid_damage_reduction_group.sql) with Charmed Plating 300974; the test world DB lists no group for 300969. The caster's SpellDamageBonusTaken of a 1000 Fireball 133 from the dummy reads 1000 with neither, 950 with 300969 alone and must stay 950 (strongest -5%), not about 902 (summed), with 560002 learned too (fixture only)."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
