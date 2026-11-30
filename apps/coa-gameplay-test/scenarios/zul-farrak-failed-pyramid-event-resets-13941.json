@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "name": "Zul'Farrak: a failed pyramid event resets so it can be done again (#13941)",
+  "contract": "#13941: when Sergeant Bly (7604) died during the pyramid event, #9833 opened the End Door (146084), so a group that failed the stairs skipped the event, Sezz'ziz, Nekrum and two quests. Maintainer decision: a failed event must be repeated. While the event runs (cages opened, trolls not all dead), the death of Bly or Weegli Blastfuse (7607), or a group with nobody alive in the instance once the waves have started, resets it: the troll waves despawn, Bly, Raven, Oro, Weegli and Murta return to their cages alive, the cages close and the End Door stays shut. Opening the cages starts the event again. Bly's or Weegli's death after the waves keeps #9833's behaviour. Covered here: Bly's death right after the cages open; in this harness the crew does not walk to the stairs, so the waves and the wipe path are not reached.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 1,
+    "x": -6801.0,
+    "y": -2890.0,
+    "z": 8.9
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 46,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "label": "p stands at the troll cages in Zul'Farrak",
+      "actor": "p",
+      "map": 209,
+      "x": 1885.0,
+      "y": 1290.0,
+      "z": 48.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zul'Farrak on Normal",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Sergeant Bly waits at his cage",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 7604,
+      "min_home_distance": 5,
+      "equals": 0
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "p opens the cages: the pyramid event starts",
+      "actor": "p",
+      "entry": 141070
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the cage is open",
+      "actor": "p",
+      "metric": "nearby_gameobject_state",
+      "entry": 141070,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Bly is sent towards the stairs",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 7604,
+      "min_home_distance": 5,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "select_nearby",
+      "actor": "p",
+      "entry": 7604,
+      "radius": 60
+    },
+    {
+      "action": "command",
+      "label": "Sergeant Bly dies before the trolls are beaten",
+      "actor": "p",
+      "command": ".die"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sergeant Bly is alive again",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 7604,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "... back at his cage",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 7604,
+      "min_home_distance": 5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "... and the cage is closed again",
+      "actor": "p",
+      "metric": "nearby_gameobject_state",
+      "entry": 141070,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "p goes to the End Door",
+      "actor": "p",
+      "map": 209,
+      "x": 1856.0,
+      "y": 1146.0,
+      "z": 15.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the End Door stays shut after the failed event",
+      "actor": "p",
+      "metric": "nearby_gameobject_state",
+      "entry": 146084,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "p returns to the cages to try again",
+      "actor": "p",
+      "map": 209,
+      "x": 1885.0,
+      "y": 1290.0,
+      "z": 48.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "p opens the cages again",
+      "actor": "p",
+      "entry": 141070
+    },
+    {
+      "action": "assert",
+      "label": "The event starts again: the cage opens",
+      "actor": "p",
+      "metric": "nearby_gameobject_state",
+      "entry": 141070,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "... and Bly is sent towards the stairs again",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 7604,
+      "min_home_distance": 5,
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}
