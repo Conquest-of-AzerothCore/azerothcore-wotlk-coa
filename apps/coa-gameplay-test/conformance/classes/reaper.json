@@ -6712,16 +6712,16 @@
       "consumer": 32247,
       "control_spell": 32247,
       "chance_pct": 25,
-      "trials": 50,
-      "control_trials": 50,
-      "parts": 6,
+      "trials": 150,
+      "control_trials": 150,
+      "parts": 124,
       "taken_hit_consumer": {
         "striker_entry": 36,
         "spell": 32247,
         "interval_ms": 1000,
         "striker_untriggered": true
       },
-      "observe_source": "Harnessed Life 705406 Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS BasePoints -26 + 1 = -25 ($s1 25) on the Tormented Souls buff 500481 (class mask word 2 0x800); spell_proc 500481 Chance 100, ProcFlags 139944 (taken melee, ranged and spell damage of every class, SpellTypeMask 1 damage, SpellPhaseMask 2 hit; rev_20260928_24); aura_ascension_reaper_tormented_souls::Consume heals with 500482 and removes one stack (AscensionReaperTormentedSouls.cpp:85-94). Taken-hit consumer (ADR 1418): striker creature 36, the class file's striker (Soul Slip 500286 proc entry), stationary and passive at 3 yd, casts 32247 at the caster: Effect[0] 2 SCHOOL_DAMAGE BasePoints 999 + 1 = 1000, SPELL_ATTR3_ALWAYS_HIT (lands every time), DmgClass 0 -> PROC_FLAG_TAKEN_SPELL_NONE_DMG_CLASS_NEG 0x2000, inside 139944; the Primalist lethal-strike precedent. Caster at its 10000 health fixture before each strike (1000 damage never kills). Control: strikes before 705406 is learned keep the one stack in no trial (proc 100%). Treatment: 705406 learned, the stack is kept at 25% (proc 75%). G-20 step 1 (M-r9-5b): 300 trials per arm over 6 parts, interval stated; the band needs about 18,576. ADR 1422: the strike is cast untriggered (striker_untriggered true), since a triggered 32247 cannot proc 500481 (spell_proc AttributesMask 0, SpellAuras.cpp:2250-2256), and each refill removes then sets the aura so every trial starts its full 20000 ms duration."
+      "observe_source": "Harnessed Life 705406 Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS BasePoints -26 + 1 = -25 ($s1 25) on the Tormented Souls buff 500481 (class mask word 2 0x800); spell_proc 500481 Chance 100, ProcFlags 139944 (taken melee, ranged and spell damage of every class, SpellTypeMask 1 damage, SpellPhaseMask 2 hit; rev_20260928_24); aura_ascension_reaper_tormented_souls::Consume heals with 500482 and removes one stack (AscensionReaperTormentedSouls.cpp:85-94). Taken-hit consumer (ADR 1418): striker creature 36, the class file's striker (Soul Slip 500286 proc entry), stationary and passive at 3 yd, casts 32247 at the caster: Effect[0] 2 SCHOOL_DAMAGE BasePoints 999 + 1 = 1000, SPELL_ATTR3_ALWAYS_HIT (lands every time), DmgClass 0 -> PROC_FLAG_TAKEN_SPELL_NONE_DMG_CLASS_NEG 0x2000, inside 139944; the Primalist lethal-strike precedent. Caster at its 10000 health fixture before each strike (1000 damage never kills). Control: strikes before 705406 is learned keep the one stack in no trial (proc 100%). Treatment: 705406 learned, the stack is kept at 25% (proc 75%). G-20 step 1 (M-r9-5b): 300 trials per arm over 6 parts, interval stated; the band needs about 18,576. ADR 1422: the strike is cast untriggered (striker_untriggered true), since a triggered 32247 cannot proc 500481 (spell_proc AttributesMask 0, SpellAuras.cpp:2250-2256), and each refill removes then sets the aura so every trial starts its full 20000 ms duration. G-20 step 2 (pooled): step 1 prove-50 read control 0/300 kept both runs, treatment 72/300 (24.0%, 99% 18.3-30.9) and 64/300 (21.3%, 15.9-28.0); 18,576 trials per arm for 0.1% residual per pair: 124 parts of 150 + 150 = 18,600 per arm (about 2,180 steps per part, under the 10,000-step cap; timeout under the 600,000 ms schema-1 cap)."
     }
   ],
   "player_observations": [],
