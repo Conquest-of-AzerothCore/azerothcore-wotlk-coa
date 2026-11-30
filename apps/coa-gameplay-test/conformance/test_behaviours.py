@@ -14893,6 +14893,34 @@ class CostGateTargetAurasTests(unittest.TestCase):
                 behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(**changes))
 
 
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CostGateLocationTests(unittest.TestCase):
+    OUTSIDE_SANCTUARY = {'map': 0, 'x': -9617.06, 'y': -288.949, 'z': 57.3053, 'o': 0}
+
+    def test_the_scenario_starts_at_the_stated_location(self):
+        scenario, _ = behaviour_scenario(load_fixture_class_file(19),
+                                         rooted_titanstrike_entry(location=self.OUTSIDE_SANCTUARY))
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        self.assertEqual(scenario['location'], {key: float(value) if key != 'map' else value
+                                                for key, value in self.OUTSIDE_SANCTUARY.items()})
+        self.assertIn('The scenario starts on map 0 at (-9617.06, -288.949, 57.3053).', scenario['contract'])
+
+    def test_without_the_option_the_steps_and_readings_match(self):
+        plain, plain_expectations = behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry())
+        placed, placed_expectations = behaviour_scenario(load_fixture_class_file(19),
+                                                         rooted_titanstrike_entry(location=self.OUTSIDE_SANCTUARY))
+        self.assertNotIn('location', plain)
+        self.assertEqual(plain_expectations, placed_expectations)
+        self.assertEqual(plain['steps'], placed['steps'])
+
+    def test_a_location_names_a_map_and_finite_coordinates(self):
+        for location in ({'map': 0, 'x': 1, 'y': 2, 'z': 3}, {**self.OUTSIDE_SANCTUARY, 'map': -1},
+                         {**self.OUTSIDE_SANCTUARY, 'x': float('nan')}, {**self.OUTSIDE_SANCTUARY, 'zone': 12}):
+            with self.subTest(location=location), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(19), rooted_titanstrike_entry(location=location))
+
+
 DEFENSE_OF_THE_ANCIENTS = 705094
 BLOOD_CURSED_ARMOR = 685028
 
@@ -15209,6 +15237,39 @@ class HitRatioMeleeRangedRatingTests(unittest.TestCase):
                 scenario, _ = behaviour_scenario(class_file, entry)
                 run.validate(scenario, run.SIMULATED_CLOCK)
                 self.assertEqual(scenario['players'][0][rating], 0)
+
+
+
+SOULROT_TALENT, DEATHCHASER, SOULROT_DISPEL_DAMAGE, CURSE_DISPEL = 805196, 805190, 805089, 475
+
+
+def soulrot_dispel_entry(**changes) -> dict:
+    return {'spell': SOULROT_TALENT, 'kind': 'metric_delta',
+            'quote': 'Damage dealt by Deathchaser now applies Soulrot.',
+            'name': 'Soulrot (dispeller damage)', 'variant': 'dispeller_damage', 'label_suffix': 'dispeller_damage',
+            'trigger_spell': DEATHCHASER, 'target': TARGET, 'measure_actor': CASTER, 'metric': 'spell_damage_total',
+            'fields': {'spell': SOULROT_DISPEL_DAMAGE, 'target': TARGET}, 'before_expected': 0, 'expected': 1,
+            'wait_ms': 1500, 'target_casts': [CURSE_DISPEL], 'enemy_cast_wait_ms': 500, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class TargetCastsDispelTests(unittest.TestCase):
+    def test_the_dummy_dispels_itself_after_each_trigger_before_the_reading(self):
+        scenario, _ = behaviour_scenario(for_entry(load_class_file(30), SOULROT_TALENT, 'Soul'),
+                                         soulrot_dispel_entry())
+        run.validate(scenario)
+        steps = scenario['steps']
+        dispel = {'action': 'cast', 'actor': TARGET, 'spell': CURSE_DISPEL, 'target': TARGET}
+        dispels = [index for index, step in enumerate(steps) if step == dispel]
+        triggers = [index for index, step in enumerate(steps)
+                    if step['action'] == 'cast' and step['spell'] == DEATHCHASER]
+        labels = [step.get('label') for step in steps]
+        reads = [labels.index(f'{SOULROT_TALENT} spell_damage_total {moment}') for moment in ('before', 'after')]
+        self.assertEqual(len(dispels), 2)
+        for trigger, cast, read in zip(triggers, dispels, reads):
+            self.assertLess(trigger, cast)
+            self.assertLess(cast, read)
+            self.assertEqual(steps[cast + 1], {'action': 'wait', 'ms': 500})
 
 
 if __name__ == '__main__':

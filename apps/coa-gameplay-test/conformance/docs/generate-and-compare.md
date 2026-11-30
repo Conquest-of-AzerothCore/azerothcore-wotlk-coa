@@ -326,6 +326,16 @@ record; ADR 1393), so a long `cast_wait_ms` entry no longer stops the sized gene
 not fit one scenario (its `trial_limit` below 20) pilots ceil(20 / limit) parts of ceil(20 / parts) trials, pooled
 like the judged parts (ADR 1372, `conformance.pooled_pilot_sizes`); the judged runs keep the entry's own parts.
 
+The pilot sizes `hit_ratio` entries only (`pilot.sizable_labels`), including the `rate` modes; a rate kind that
+needs its 99% interval inside the band (proc `band` entries, `flat_chance_rate`, `stack_chance_rate`,
+`aura_keep_rate`, `cooldown_reset_rate`) is sized when it is generated (`procs.band_trials_needed`,
+`stack_chance_rate.flip_proof_trials`), never by the pilot. The pilot's 0.8 is a share of half the band, so its target
+half-width is 0.4 of the band, tighter than `band_trials_needed`'s half of the band (the bonus band and `rate_band`
+are the same rule: the larger of 5% and 2 points). The `hit_ratio` judge (`bonus.bonus_status`) passes a reading
+inside the band once the half-width is at most half the band, so a server at the exact rate fails it only when the
+sized interval widens past that limit. The often cited 48% belongs to a half-width of 0.8 of the whole band under an
+interval-inside judge, a rule no sizing uses (Reaper mentor check M-r7-8, 2026-11-30).
+
 ### Server mutants and K3 consumption
 
 ```sh

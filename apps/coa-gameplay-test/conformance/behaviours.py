@@ -4495,6 +4495,7 @@ class CostGateSpec:
     relocate_before_attempt: float | None = None
     rooted_dummy: bool = False
     target_auras: tuple[tuple[int, int], ...] = ()
+    location: dict | None = None
 
 
 COST_GATE_DUMMY_ROOT = 42716
@@ -4969,6 +4970,9 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
         scenario['contract'] += (f' Before every cast of {spec.gated_spell}, the dummy sets the auras '
                                  f'{[list(aura) for aura in spec.target_auras]} (spell, stacks) on itself, so a '
                                  f'cast that needs something on its target to remove is not refused for its absence.')
+    if spec.location is not None:
+        from metric_delta_options import location
+        location.fixtures(class_file, spec, spec.location, scenario)
     if spec.area_dummies:
         from metric_delta_options import area_dummies
         area_dummies.fixtures(class_file, spec, spec.area_dummies, scenario)
@@ -5002,7 +5006,14 @@ def cost_gate_spec(entry: dict) -> CostGateSpec:
                         cost_gate_extra_reads(entry), entry.get('only_arm'), cost_gate_priming_reads(entry),
                         cost_gate_area_dummies(entry), cost_gate_priming_arm_states(entry),
                         cost_gate_relocate_before_attempt(entry), cost_gate_rooted_dummy(entry),
-                        cost_gate_target_auras(entry))
+                        cost_gate_target_auras(entry), cost_gate_location(entry))
+
+
+def cost_gate_location(entry: dict) -> dict | None:
+    if entry.get('location') is None:
+        return None
+    from metric_delta_options import location
+    return location.parse(entry['location'])
 
 
 def cost_gate_target_auras(entry: dict) -> tuple[tuple[int, int], ...]:
