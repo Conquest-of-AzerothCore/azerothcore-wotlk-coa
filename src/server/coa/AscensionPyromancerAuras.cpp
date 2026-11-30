@@ -44,6 +44,8 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
             if (AuraEffect* periodic = GetEffect(EFFECT_0))
                 if (GetEffect(EFFECT_1) && GetEffect(EFFECT_1)->GetAmount() > 0)
                     periodic->SetCritChance(100);
+        if (Named(GetSpellInfo(), BlazeRoot))
+            SyncBlazeHealingReduction(player, GetTarget(), GetAura());
         if (GetTarget() != player)
             return;
         if (id == 524707 && (mode & AURA_EFFECT_HANDLE_REAPPLY))
@@ -102,6 +104,8 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
         bool expired = GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_EXPIRE;
         if (id == 680842)
             GetTarget()->RemoveAurasDueToSpell(503807, player->GetGUID());
+        if (Named(GetSpellInfo(), BlazeRoot))
+            GetTarget()->RemoveAurasDueToSpell(BlazeHealingReduction, player->GetGUID());
         if (id == 807944 && expired && !player->HasAura(706860))
             HealArea(player, 806742);
         if (GetTarget() != player)
