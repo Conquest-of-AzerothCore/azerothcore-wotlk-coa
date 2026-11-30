@@ -854,6 +854,8 @@ whose log reports (true) or lacks (false) a blocked amount; periodic damage is n
 with the log's resisted amount; periodic damage always reads unresisted. `periodic` keeps only the periodic aura
 ticks (true) or only the direct hits (false) of the spell. Values accumulate
 throughout the scenario; use snapshots and `relative_to` around a cast.
+`spell_damage_min` and `spell_damage_max` read the smallest and largest hit in the same filtered sample.
+A named `target` filters by its recorded GUID, so the hit can still be counted after the target despawns.
 `caster_entry` (in place of `entry`, `pet` and `caster`) counts every caster of that creature entry from the recorded
 events, as the `owned_creature_*` metrics resolve it, without a live creature (a creature another unit summoned, alive
 or not): it reads 0 when none has cast, so a control arm without the summon is observable. The `spell_heal_*` metrics
@@ -874,6 +876,9 @@ penetration modifiers. It applies no damage.
 periodic healing logs, counting positive heals, summing healing including overhealing, or summing effective
 healing. They accept the same caster/critical filters; `target_pet: true` selects the current pet of a player
 `target`. Absorbed healing is excluded. These metrics avoid confusing normal regeneration with spell healing.
+`spell_heal_min` and `spell_heal_max` read the smallest and largest heal including overhealing with the same
+filters. The damage and heal extrema return zero when no events match; assert the count separately when the
+sample must be nonempty.
 `spell_heal_absorb_total` sums the absorbed amount that native direct and periodic healing logs of `spell` report
 (the third field of `SMSG_SPELLHEALLOG` and of a periodic heal `SMSG_PERIODICAURALOG`), including a heal that a
 heal absorb (aura 301) took whole and that the other healing metrics therefore do not see. Unlike

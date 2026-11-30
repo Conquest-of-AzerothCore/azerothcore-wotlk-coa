@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Battleground rank catch-up lowers an above-top rank and leaves a below-top one alone for the Sun Cleric direct heal Illumination",
-  "contract": "3 Alliance Human Sun Clerics (s15 level 15, s24 level 24, s29 level 29) and a level 29 Human Necromancer (rcpt) enter a Warsong Gulch of the 10-29 bracket against 4 level 29 Undead Necromancers and each Sun Cleric heals rcpt with Illumination at 1 health ten times. Only CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop is on (battleground_rank_catch_up lower_above_top true): a factor K below 1 is applied and a factor above 1 is not. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): for a lifted player the base points of a registered rank-chain SPELL_EFFECT_HEAL effect, after the per-level points and the die roll, are multiplied by K = mean(top rank at 29) / (mean(own rank) x R) and rounded; R is the output ratio, the mean of a rank is its base points plus int(effective level x points per level) plus (die sides + 1) / 2, and the own rank is the higher of the player's best rank at its level and the cast rank. s15 (level 15) casts Illumination 502422 (DBC: bp 182, die 26, 12.75 per level, levels 12/12/17): R = 1.7343 (bare health at level 29 over level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 221-246, K = 1.2804 (above 1); in this state K is not applied, so effect 0 is 221-246 and each non-critical heal is round(trunc(value x 0.7840) x R) with 0.7840 = 0.8 (Dampening 74411) x 0.98 (Sun Cleric class aura 887015 effect 2, -2 percent at the caster's own level, not lifted), 300-333; scaled_output of 1000 is 1734 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 221-246. s24 (level 24) casts Illumination 502424 (DBC: bp 436, die 50, 11.57 per level, levels 24/24/29): R = 1.2206 (bare health at level 29 over level 24, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 437-486, K = 0.9205 (below 1); in this state K is applied, so effect 0 is 402-447 and each non-critical heal is round(trunc(value x 0.7600) x R) with 0.7600 = 0.8 (Dampening 74411) x 0.95 (Sun Cleric class aura 887015 effect 2, -5 percent at the caster's own level, not lifted), 372-414; scaled_output of 1000 is 1221 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 437-486. s29 (level 29, the bracket top, not lifted, ratio 1) casts Illumination 502424 (DBC: bp 436, die 50, 11.57 per level, levels 24/24/29): effect 0 is 494-543 in every state and each non-critical heal is trunc(value x 0.7440) with 0.7440 = 0.8 (Dampening 74411) x 0.93 (Sun Cleric class aura 887015 effect 2 at level 29), 367-403. Healing factors: the Sun Cleric class tuning aura 887015 (CoA Aura - Sun Cleric Class, effect 2 aura 136 MOD_HEALING_DONE_PERCENT, base points -1 with die 1 and -0.4 per level from level 10) is read on every caster with aura_amount, and the healing done pipeline for a base of 1000 (spell_healing_done, SpellHealingBonusDone) is asserted to equal 1000 x 0.8 x (1 + that amount / 100), so the lifted caster keeps its own-level 887015 amount while the top caster has the level 29 amount (-7 percent): with the base part raised to the top rank the lifted heal is the top heal times (1 + own amount / 100) / 0.93, which is not 1 and is not a defect of the catch-up. Healing power and spell power of the school are asserted 0 (no gear, no talents), so the Sun Cleric coefficient term 1.05 x healing power is 0 and the effect value read is the whole base amount; the healing taken pipeline of rcpt for a base of 1000 is asserted 1000 (no healing taken modifier). Each burst also asserts that all ten casts landed (the count of the spell without the critical filter reaches exactly 10, waited for up to 5000 ms before the burst is averaged, as the last cast can still be in flight), so a rejected, missed or lost cast fails the scenario. The s24 windows of the lowered (402-447) and unlowered (437-486) states overlap in 437-447, so for s24 that distinction is probabilistic: s24 reads effect 0 twenty times, and a server in the wrong state passes all twenty only if every die roll lands in the overlap, at most (12 / 50)^20, below 1e-12. No other probabilistic assertion can fail a correct server: the die roll is covered by the per-roll minimum and maximum (every single read and every average lies within them, never a mean); crits are removed by the critical false filter and the average is asserted only when at least one non-critical heal landed, the sole failure being all ten casts critting, which has probability at most (crit chance / 100)^10 with the Holy crit chance asserted at most 20 percent, so at most 1.0e-07; a heal cannot miss or be resisted; spell power and healing power are asserted 0 before the match; rcpt is set to 1 health before every cast and the heal total counts overhealing; regeneration is off; mana is refilled and the cooldown reset before every cast.",
+  "contract": "3 Alliance Human Sun Clerics (s15 level 15, s24 level 24, s29 level 29) and a level 29 Human Necromancer (rcpt) enter a Warsong Gulch of the 10-29 bracket against 4 level 29 Undead Necromancers and each Sun Cleric heals rcpt with Illumination at 1 health ten times. Only CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop is on (battleground_rank_catch_up lower_above_top true): a factor K below 1 is applied and a factor above 1 is not. Rule (SpellEffectInfo::CalcValue via AscensionBattlegroundCombat::RankCatchUpBasePoints): for a lifted player the base points of a registered rank-chain SPELL_EFFECT_HEAL effect, after the per-level points and the die roll, are multiplied by K = mean(top rank at 29) / (mean(own rank) x R) and rounded; R is the output ratio, the mean of a rank is its base points plus int(effective level x points per level) plus (die sides + 1) / 2, and the own rank is the higher of the player's best rank at its level and the cast rank. s15 (level 15) casts Illumination 502422 (DBC: bp 182, die 26, 12.75 per level, levels 12/12/17): R = 1.7343 (bare health at level 29 over level 15, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 221-246, K = 1.2804 (above 1); in this state K is not applied, so effect 0 is 221-246 and each non-critical heal is round(trunc(value x 0.7840) x R) with 0.7840 = 0.8 (Dampening 74411) x 0.98 (Sun Cleric class aura 887015 effect 2, -2 percent at the caster's own level, not lifted), 300-333; scaled_output of 1000 is 1734 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 221-246. s24 (level 24) casts Illumination 502424 (DBC: bp 436, die 50, 11.57 per level, levels 24/24/29): R = 1.2206 (bare health at level 29 over level 24, BaseHP plus PlayerStaminaHealth from player_class_stats), own effect 437-486, K = 0.9205 (below 1); in this state K is applied, so effect 0 is 402-447 and each non-critical heal is round(trunc(value x 0.7600) x R) with 0.7600 = 0.8 (Dampening 74411) x 0.95 (Sun Cleric class aura 887015 effect 2, -5 percent at the caster's own level, not lifted), 372-414; scaled_output of 1000 is 1221 in every state. Outside the battleground, and after leaving it, effect 0 is the own value 437-486. s29 (level 29, the bracket top, not lifted, ratio 1) casts Illumination 502424 (DBC: bp 436, die 50, 11.57 per level, levels 24/24/29): effect 0 is 494-543 in every state and each non-critical heal is trunc(value x 0.7440) with 0.7440 = 0.8 (Dampening 74411) x 0.93 (Sun Cleric class aura 887015 effect 2 at level 29), 367-403. Healing factors: the Sun Cleric class tuning aura 887015 (CoA Aura - Sun Cleric Class, effect 2 aura 136 MOD_HEALING_DONE_PERCENT, base points -1 with die 1 and -0.4 per level from level 10) is read on every caster with aura_amount, and the healing done pipeline for a base of 1000 (spell_healing_done, SpellHealingBonusDone) is asserted to equal 1000 x 0.8 x (1 + that amount / 100), so the lifted caster keeps its own-level 887015 amount while the top caster has the level 29 amount (-7 percent): with the base part raised to the top rank the lifted heal is the top heal times (1 + own amount / 100) / 0.93, which is not 1 and is not a defect of the catch-up. Healing power and spell power of the school are asserted 0 (no gear, no talents), so the Sun Cleric coefficient term 1.05 x healing power is 0 and the effect value read is the whole base amount; the healing taken pipeline of rcpt for a base of 1000 is asserted 1000 (no healing taken modifier). Each burst also asserts that all ten casts landed (the count of the spell without the critical filter reaches exactly 10, waited for up to 5000 ms before measuring the burst, as the last cast can still be in flight), so a rejected, missed or lost cast fails the scenario. The s24 windows of the lowered (402-447) and unlowered (437-486) states overlap in 437-447, so for s24 that distinction is probabilistic: s24 reads effect 0 twenty times in the match and twenty times after leaving; a server in the wrong state passes the corresponding twenty reads only if every die roll lands in the overlap, at most (12 / 50)^20, below 1e-12. The die roll is covered by the per-roll minimum and maximum (every single read lies within them); the minimum and maximum use the same critical false filter as the nonempty sample check, the sole failure being all ten casts critting, which has probability at most (crit chance / 100)^10 with the Holy crit chance asserted at most 20 percent, so at most 1.0e-07; a heal cannot miss or be resisted; spell power and healing power are asserted 0 before the match; rcpt is set to 1 health before every cast and the heal amounts include overhealing; regeneration is off; mana is refilled and the cooldown reset before every cast.",
   "timeout_ms": 300000,
   "location": {
     "map": 0,
@@ -1829,15 +1829,6 @@
       "within_ms": 5000
     },
     {
-      "action": "snapshot",
-      "actor": "s15",
-      "metric": "spell_heal_count",
-      "save_as": "s15_502422_heals",
-      "spell": 502422,
-      "target": "rcpt",
-      "critical": false
-    },
-    {
       "action": "assert",
       "label": "At least one non-critical s15 Illumination heal landed on rcpt",
       "actor": "s15",
@@ -1849,11 +1840,19 @@
     },
     {
       "action": "assert",
-      "label": "Each non-critical s15 Illumination 502422 heal averages 300-333",
+      "label": "Smallest non-critical s15 Illumination 502422 heal is at least 300",
       "actor": "s15",
-      "metric": "spell_heal_total",
-      "ratio_to": "s15_502422_heals",
+      "metric": "spell_heal_min",
       "min": 300,
+      "spell": 502422,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical s15 Illumination 502422 heal is at most 333",
+      "actor": "s15",
+      "metric": "spell_heal_max",
       "max": 333,
       "spell": 502422,
       "target": "rcpt",
@@ -2160,15 +2159,6 @@
       "within_ms": 5000
     },
     {
-      "action": "snapshot",
-      "actor": "s24",
-      "metric": "spell_heal_count",
-      "save_as": "s24_502424_heals",
-      "spell": 502424,
-      "target": "rcpt",
-      "critical": false
-    },
-    {
       "action": "assert",
       "label": "At least one non-critical s24 Illumination heal landed on rcpt",
       "actor": "s24",
@@ -2180,11 +2170,19 @@
     },
     {
       "action": "assert",
-      "label": "Each non-critical s24 Illumination 502424 heal averages 372-414",
+      "label": "Smallest non-critical s24 Illumination 502424 heal is at least 372",
       "actor": "s24",
-      "metric": "spell_heal_total",
-      "ratio_to": "s24_502424_heals",
+      "metric": "spell_heal_min",
       "min": 372,
+      "spell": 502424,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical s24 Illumination 502424 heal is at most 414",
+      "actor": "s24",
+      "metric": "spell_heal_max",
       "max": 414,
       "spell": 502424,
       "target": "rcpt",
@@ -2491,15 +2489,6 @@
       "within_ms": 5000
     },
     {
-      "action": "snapshot",
-      "actor": "s29",
-      "metric": "spell_heal_count",
-      "save_as": "s29_502424_heals",
-      "spell": 502424,
-      "target": "rcpt",
-      "critical": false
-    },
-    {
       "action": "assert",
       "label": "At least one non-critical s29 Illumination heal landed on rcpt",
       "actor": "s29",
@@ -2511,11 +2500,19 @@
     },
     {
       "action": "assert",
-      "label": "Each non-critical s29 Illumination 502424 heal averages 367-403",
+      "label": "Smallest non-critical s29 Illumination 502424 heal is at least 367",
       "actor": "s29",
-      "metric": "spell_heal_total",
-      "ratio_to": "s29_502424_heals",
+      "metric": "spell_heal_min",
       "min": 367,
+      "spell": 502424,
+      "target": "rcpt",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Largest non-critical s29 Illumination 502424 heal is at most 403",
+      "actor": "s29",
+      "metric": "spell_heal_max",
       "max": 403,
       "spell": 502424,
       "target": "rcpt",
@@ -2585,7 +2582,197 @@
     },
     {
       "action": "assert",
-      "label": "After leaving, s24 Illumination 502424 effect 0 is the own-level 437-486",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 1 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 2 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 3 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 4 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 5 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 6 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 7 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 8 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 9 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 10 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 11 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 12 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 13 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 14 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 15 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 16 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 17 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 18 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 19 is within 437-486",
+      "actor": "s24",
+      "metric": "spell_effect_value",
+      "spell": 502424,
+      "effect": 0,
+      "min": 437,
+      "max": 486
+    },
+    {
+      "action": "assert",
+      "label": "After leaving, s24 Illumination 502424 effect 0 read 20 is within 437-486",
       "actor": "s24",
       "metric": "spell_effect_value",
       "spell": 502424,

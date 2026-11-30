@@ -1874,6 +1874,26 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 run.validate(invalid)
 
+    def test_spell_combat_extrema_require_spell_and_support_event_filters(self):
+        for kind in ('damage', 'heal'):
+            for bound in ('min', 'max'):
+                with self.subTest(kind=kind, bound=bound):
+                    scenario = copy.deepcopy(self.scenario)
+                    assertion = {'action': 'assert', 'actor': 'caster', 'target': 'target',
+                                 'metric': f'spell_{kind}_{bound}', 'spell': 116, 'critical': False, bound: 1}
+                    scenario['steps'].append(assertion)
+                    self.assertIs(run.validate(scenario), scenario)
+                    assertion['resisted'] = False
+                    if kind == 'damage':
+                        self.assertIs(run.validate(scenario), scenario)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'resisted only filters spell damage events'):
+                            run.validate(scenario)
+                    assertion.pop('resisted')
+                    assertion.pop('spell')
+                    with self.assertRaisesRegex(ValueError, 'metric needs spell'):
+                        run.validate(scenario)
+
     def test_caster_entry_filters_spell_damage_and_healing(self):
         for metric in ('spell_damage_count', 'spell_damage_total', 'spell_heal_count', 'spell_heal_total'):
             scenario = copy.deepcopy(self.scenario)
