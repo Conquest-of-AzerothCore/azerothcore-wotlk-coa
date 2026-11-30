@@ -497,6 +497,16 @@ class EvidenceStatusTest(unittest.TestCase):
                                                         contrast=LEARNED_CONTRAST, status='alert')])[0],
                          [UNPROVEN])
 
+    def test_a_stun_read_is_a_state_that_unable_to_move_promises(self):
+        label = '1 behaviour_metric_delta stunned'
+        self.assertEqual(METRIC_EVIDENCE['stunned'], STATE)
+        promised = claim('but unable to move', label)
+        unpromised = claim('becoming immune to all physical attacks', label)
+        learned = [judged(label, BEHAVIOUR_METRIC_DELTA, 'stunned', contrast=LEARNED_CONTRAST)]
+        self.assertEqual(evidence_of([promised], learned)[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([unpromised], learned)[0], [DATA])
+        self.assertEqual(evidence_of([promised], [judged(label, BEHAVIOUR_METRIC_DELTA, 'stunned')])[0], [DATA])
+
     def test_a_spell_replacement_read_is_a_state_that_the_last_tonic_promises(self):
         label = '1 behaviour_metric_delta last_witchblood'
         metric = 'temporary_spell_replacement'
@@ -1117,7 +1127,7 @@ class EvidenceTablesTest(unittest.TestCase):
         words = STATE_PROMISES['forced_forward']
         for text in ('For 4 sec, you roll forward at 100% increased movement speed',
                      'forces you forward across the ground', 'forced to move forward',
-                     'forcing the target forward', 'target moves forward'):
+                     'forcing the target forward', 'target moves forward', 'and forcing players to move.'):
             with self.subTest(text=text):
                 self.assertRegex(text, rf'(?i)\b(?:{words})\b')
         for text in ('Increases movement speed by 50%.', 'Leaps to a target location.', 'Deals 200 Physical damage.',
