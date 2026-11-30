@@ -3989,6 +3989,312 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "705406 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints -26 + 1 = -25 ($s1 25) on class mask word 2 0x800, which the Tormented Souls buff 500481 carries (SpellFamilyFlags[2] 2048). The buff consumes a stack in its proc (aura_ascension_reaper_tormented_souls::Consume, AscensionReaperTormentedSouls.cpp:86-94; spell_proc 500481 Chance 100, ProcFlags 139944 taken damage), whose chance the proc system passes through SPELLMOD_CHANCE_OF_SUCCESS: the caster's modifier on a base of 100 for 500481 reads 100 without the talent and 75 with it (a 25% chance that a hit taken neither consumes nor heals). Readback only (data): the per-hit rate needs a hit-taken consumer that aura_keep_rate does not have (tool gap)."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight 300560 (Brigandine Vest (mail) armor contribution +20%)",
+      "kind": "metric_delta",
+      "variant": "mail_armor",
+      "label_suffix": "mail_armor",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300560,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 2423,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 274,
+      "expected": 322,
+      "expected_gain": 48,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300560 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 19 + 1 = 20 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the mask's subclasses (StatSystem.cpp:379-392). Brigandine Vest (mail) 2423 in the chest slot, in both phases. The fixture's armor by subclass is asserted by the fixture entries 300560 fixture_<item>_sub<n> (equipment state, not a claim): leather 0, mail 242, plate 0 (the worn armor is level-scaled by LocalLevelScaling::WornArmorFor, Player.cpp:7354, so item_template armor does not apply: prove-06 held the entry on that; the starter gear in slots 3, 6 and 7 carries 14 mail armor, prove-33 equipment read). Expected gain int(242 x 0.20) = 48 armor with the talent learned between the phases. Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight 300560 (Platemail Armor (plate) armor contribution +20%)",
+      "kind": "metric_delta",
+      "variant": "plate_armor",
+      "label_suffix": "plate_armor",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300560,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 8094,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 274,
+      "expected": 357,
+      "expected_gain": 83,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300560 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 19 + 1 = 20 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the mask's subclasses (StatSystem.cpp:379-392). Platemail Armor (plate) 8094 in the chest slot, in both phases. The fixture's armor by subclass is asserted by the fixture entries 300560 fixture_<item>_sub<n> (equipment state, not a claim): leather 0, mail 14, plate 401 (the worn armor is level-scaled by LocalLevelScaling::WornArmorFor, Player.cpp:7354, so item_template armor does not apply: prove-06 held the entry on that; the starter gear in slots 3, 6 and 7 carries 14 mail armor, prove-33 equipment read). Expected gain int(415 x 0.20) = 83 armor with the talent learned between the phases. Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight 300560 (Cured Leather Armor (leather, control) armor contribution +20%)",
+      "kind": "metric_delta",
+      "variant": "leather_control",
+      "label_suffix": "leather_control",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300560,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 274,
+      "expected": 276,
+      "expected_gain": 2,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300560 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 19 + 1 = 20 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the mask's subclasses (StatSystem.cpp:379-392). Cured Leather Armor (leather, control) 236 in the chest slot, in both phases. The fixture's armor by subclass is asserted by the fixture entries 300560 fixture_<item>_sub<n> (equipment state, not a claim): leather 68, mail 14, plate 0 (the worn armor is level-scaled by LocalLevelScaling::WornArmorFor, Player.cpp:7354, so item_template armor does not apply: prove-06 held the entry on that; the starter gear in slots 3, 6 and 7 carries 14 mail armor, prove-33 equipment read). Expected gain int(14 x 0.20) = 2 armor with the talent learned between the phases (the leather 68 is outside the mask; only the starter mail 14 moves). Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 301352,
+      "name": "Dreadknight 301352 (Brigandine Vest (mail) armor contribution +40%)",
+      "kind": "metric_delta",
+      "variant": "mail_armor",
+      "label_suffix": "mail_armor",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 301352,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 2423,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 274,
+      "expected": 370,
+      "expected_gain": 96,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301352 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 39 + 1 = 40 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the mask's subclasses (StatSystem.cpp:379-392). Brigandine Vest (mail) 2423 in the chest slot, in both phases. The fixture's armor by subclass is asserted by the fixture entries 300560 fixture_<item>_sub<n> (equipment state, not a claim): leather 0, mail 242, plate 0 (the worn armor is level-scaled by LocalLevelScaling::WornArmorFor, Player.cpp:7354, so item_template armor does not apply: prove-06 held the entry on that; the starter gear in slots 3, 6 and 7 carries 14 mail armor, prove-33 equipment read). Expected gain int(242 x 0.40) = 96 armor with the talent learned between the phases. Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 301352,
+      "name": "Dreadknight 301352 (Platemail Armor (plate) armor contribution +40%)",
+      "kind": "metric_delta",
+      "variant": "plate_armor",
+      "label_suffix": "plate_armor",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 301352,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 8094,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 274,
+      "expected": 440,
+      "expected_gain": 166,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301352 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 39 + 1 = 40 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the mask's subclasses (StatSystem.cpp:379-392). Platemail Armor (plate) 8094 in the chest slot, in both phases. The fixture's armor by subclass is asserted by the fixture entries 300560 fixture_<item>_sub<n> (equipment state, not a claim): leather 0, mail 14, plate 401 (the worn armor is level-scaled by LocalLevelScaling::WornArmorFor, Player.cpp:7354, so item_template armor does not apply: prove-06 held the entry on that; the starter gear in slots 3, 6 and 7 carries 14 mail armor, prove-33 equipment read). Expected gain int(415 x 0.40) = 166 armor with the talent learned between the phases. Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 301352,
+      "name": "Dreadknight 301352 (Cured Leather Armor (leather, control) armor contribution +40%)",
+      "kind": "metric_delta",
+      "variant": "leather_control",
+      "label_suffix": "leather_control",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 301352,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 274,
+      "expected": 279,
+      "expected_gain": 5,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301352 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 39 + 1 = 40 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the mask's subclasses (StatSystem.cpp:379-392). Cured Leather Armor (leather, control) 236 in the chest slot, in both phases. The fixture's armor by subclass is asserted by the fixture entries 300560 fixture_<item>_sub<n> (equipment state, not a claim): leather 68, mail 14, plate 0 (the worn armor is level-scaled by LocalLevelScaling::WornArmorFor, Player.cpp:7354, so item_template armor does not apply: prove-06 held the entry on that; the starter gear in slots 3, 6 and 7 carries 14 mail armor, prove-33 equipment read). Expected gain int(14 x 0.40) = 5 armor with the talent learned between the phases (the leather 68 is outside the mask; only the starter mail 14 moves). Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight fixture (mail chest 2423: armor of subclass 3)",
+      "kind": "metric_delta",
+      "variant": "fixture_mail_sub3",
+      "label_suffix": "fixture_mail_sub3",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_in_before": true,
+      "shield_after_learn": {
+        "item": 2423,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 3
+      },
+      "before_expected": 242,
+      "expected": 242,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Fixture state, not a claim: Player::GetItemArmorBySubclass(3) with item 2423 in the chest slot and the reference starter gear (slots 3, 6 and 7, 14 mail armor) reads 242 in both phases; the worn armor is level-scaled by LocalLevelScaling::WornArmorFor (Player.cpp:7354), not item_template armor (equipment read prove-33). The Dreadknight 300560/301352 armor entries take their expected gains from these values."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight fixture (mail chest 2423: armor of subclass 4)",
+      "kind": "metric_delta",
+      "variant": "fixture_mail_sub4",
+      "label_suffix": "fixture_mail_sub4",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_in_before": true,
+      "shield_after_learn": {
+        "item": 2423,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 4
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Fixture state, not a claim: Player::GetItemArmorBySubclass(4) with item 2423 in the chest slot and the reference starter gear (slots 3, 6 and 7, 14 mail armor) reads 0 in both phases; the worn armor is level-scaled by LocalLevelScaling::WornArmorFor (Player.cpp:7354), not item_template armor (equipment read prove-33). The Dreadknight 300560/301352 armor entries take their expected gains from these values."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight fixture (plate chest 8094: armor of subclass 3)",
+      "kind": "metric_delta",
+      "variant": "fixture_plate_sub3",
+      "label_suffix": "fixture_plate_sub3",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_in_before": true,
+      "shield_after_learn": {
+        "item": 8094,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 3
+      },
+      "before_expected": 14,
+      "expected": 14,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Fixture state, not a claim: Player::GetItemArmorBySubclass(3) with item 8094 in the chest slot and the reference starter gear (slots 3, 6 and 7, 14 mail armor) reads 14 in both phases; the worn armor is level-scaled by LocalLevelScaling::WornArmorFor (Player.cpp:7354), not item_template armor (equipment read prove-33). The Dreadknight 300560/301352 armor entries take their expected gains from these values."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight fixture (plate chest 8094: armor of subclass 4)",
+      "kind": "metric_delta",
+      "variant": "fixture_plate_sub4",
+      "label_suffix": "fixture_plate_sub4",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_in_before": true,
+      "shield_after_learn": {
+        "item": 8094,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 4
+      },
+      "before_expected": 401,
+      "expected": 401,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Fixture state, not a claim: Player::GetItemArmorBySubclass(4) with item 8094 in the chest slot and the reference starter gear (slots 3, 6 and 7, 14 mail armor) reads 401 in both phases; the worn armor is level-scaled by LocalLevelScaling::WornArmorFor (Player.cpp:7354), not item_template armor (equipment read prove-33). The Dreadknight 300560/301352 armor entries take their expected gains from these values."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight fixture (leather chest 236: armor of subclass 2)",
+      "kind": "metric_delta",
+      "variant": "fixture_leather_sub2",
+      "label_suffix": "fixture_leather_sub2",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_in_before": true,
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 2
+      },
+      "before_expected": 68,
+      "expected": 68,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Fixture state, not a claim: Player::GetItemArmorBySubclass(2) with item 236 in the chest slot and the reference starter gear (slots 3, 6 and 7, 14 mail armor) reads 68 in both phases; the worn armor is level-scaled by LocalLevelScaling::WornArmorFor (Player.cpp:7354), not item_template armor (equipment read prove-33). The Dreadknight 300560/301352 armor entries take their expected gains from these values."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight fixture (leather chest 236: armor of subclass 3)",
+      "kind": "metric_delta",
+      "variant": "fixture_leather_sub3",
+      "label_suffix": "fixture_leather_sub3",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_in_before": true,
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "item_armor_by_subclass",
+      "fields": {
+        "subclass": 3
+      },
+      "before_expected": 14,
+      "expected": 14,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Fixture state, not a claim: Player::GetItemArmorBySubclass(3) with item 236 in the chest slot and the reference starter gear (slots 3, 6 and 7, 14 mail armor) reads 14 in both phases; the worn armor is level-scaled by LocalLevelScaling::WornArmorFor (Player.cpp:7354), not item_template armor (equipment read prove-33). The Dreadknight 300560/301352 armor entries take their expected gains from these values."
     }
   ],
   "player_observations": [],
