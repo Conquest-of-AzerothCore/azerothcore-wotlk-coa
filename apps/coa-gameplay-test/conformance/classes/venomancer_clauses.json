@@ -13,19 +13,22 @@
       {
         "claim": "Direct damage dealt now has a $h% chance to reset the cooldown of Serpent's Fang",
         "labels": [
-          "92142 effect_value #0"
+          "92142 proc_rate"
         ]
       },
       {
         "claim": "and grant you Rot Lich",
-        "labels": []
+        "labels": [
+          "92142 proc_rate"
+        ]
       },
       {
         "claim": "and allies Replenishment.",
         "labels": []
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B7: the proc_rate entry measures the 20% chance per direct damage hit and counts each Rot Lich 706032 grant; the Serpent's Fang cooldown reset and the Replenishment of allies are not observed (no existing kind: the cooldown spell is itself a direct damage proc trigger)."
   },
   {
     "spell": 92142,
@@ -633,7 +636,11 @@
       },
       {
         "claim": "and causing your Mycosis to trigger no cooldown",
-        "labels": []
+        "labels": [
+          "503923 cost_gate 804986 no_cooldown without",
+          "503923 cost_gate 804986 no_cooldown with",
+          "503923 cost_gate 804986 no_cooldown with cooldown"
+        ]
       },
       {
         "claim": "and be free of cost",
@@ -959,7 +966,9 @@
   {
     "spell": 504356,
     "clause": "Casting Shadra's Aid on an ally now also casts it on yourself.",
-    "labels": [],
+    "labels": [
+      "504356 behaviour_metric_delta self_cast"
+    ],
     "kind": "claim"
   },
   {
@@ -1094,12 +1103,16 @@
       {
         "claim": "Your Serpent's Fang now increases the healing of Alkahest by $504737s2%",
         "labels": [
-          "504736 effect_value 504737e1 #0"
+          "504736 behaviour_metric_delta grants",
+          "504736 behaviour_metric_delta amount"
         ]
       },
       {
         "claim": "your next 2 Alkahests",
-        "labels": []
+        "labels": [
+          "504736 behaviour_metric_delta after_first",
+          "504736 behaviour_metric_delta after_second"
+        ]
       }
     ],
     "kind": "claim"
@@ -1639,7 +1652,9 @@
   {
     "spell": 573307,
     "clause": "Damage dealt by your Wilt now applies Lethargy to affected enemies.",
-    "labels": [],
+    "labels": [
+      "573307 behaviour_metric_delta applies"
+    ],
     "kind": "claim"
   },
   {
@@ -2194,7 +2209,10 @@
       },
       {
         "claim": "Casting Green Salve now resets the cooldown of Serpent's Fang",
-        "labels": []
+        "labels": [
+          "681320 cost_gate 800946 fang_reset without",
+          "681320 cost_gate 800946 fang_reset with"
+        ]
       },
       {
         "claim": "and removes the cost of your next Serpent's Fang",
@@ -2876,7 +2894,9 @@
   {
     "spell": 706012,
     "clause": "Your Wilt now strikes an additional nearby enemy.",
-    "labels": [],
+    "labels": [
+      "706012 behaviour_metric_delta extra_target"
+    ],
     "kind": "claim"
   },
   {
@@ -2915,7 +2935,8 @@
       {
         "claim": "Allows all critical heals to increase periodic healing the target receives from you by $706017s1%",
         "labels": [
-          "706016 effect_value 706017e0 #0"
+          "706016 behaviour_metric_delta grants",
+          "706016 behaviour_metric_delta amount"
         ]
       },
       {
@@ -2965,7 +2986,6 @@
       {
         "claim": "Increases your critical healing done by $s1%",
         "labels": [
-          "706021 effect_value e0 #0",
           "706021 aura_amount e0 #0"
         ]
       },
@@ -2977,7 +2997,9 @@
       },
       {
         "claim": "Increases your critical strike chance by $s1%",
-        "labels": []
+        "labels": [
+          "706021 behaviour_metric_delta crit_chance"
+        ]
       }
     ],
     "kind": "claim"
@@ -2994,7 +3016,9 @@
       },
       {
         "claim": "but consumes all stacks of Mycelial Healing on all nearby allies.",
-        "labels": []
+        "labels": [
+          "706021 behaviour_metric_delta consumes"
+        ]
       }
     ],
     "kind": "claim"
@@ -3425,7 +3449,9 @@
   {
     "spell": 706945,
     "clause": "Your Serpent's Fang now refreshes a charge of Alkahest.",
-    "labels": [],
+    "labels": [
+      "706945 behaviour_metric_delta charge_back"
+    ],
     "kind": "claim"
   },
   {
@@ -6816,7 +6842,8 @@
       {
         "claim": "All effective healing done now increases your periodic healing done to an ally by $806454s1%",
         "labels": [
-          "806449 effect_value 806454e0 #0"
+          "806449 behaviour_metric_delta grants",
+          "806449 behaviour_metric_delta amount"
         ]
       },
       {
