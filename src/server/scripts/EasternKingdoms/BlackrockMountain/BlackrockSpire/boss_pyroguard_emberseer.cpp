@@ -20,6 +20,8 @@
 #include "Player.h"
 #include "ScriptedCreature.h"
 #include "Spell.h"
+#include "SpellInfo.h"
+#include "SpellMgr.h"
 #include "blackrock_spire.h"
 
 enum Text
@@ -134,6 +136,20 @@ struct boss_pyroguard_emberseer : public BossAI
         events.ScheduleEvent(EVENT_PYROBLAST,  14s);
         events.ScheduleEvent(EVENT_IMMOLATION,  3s);
         events.ScheduleEvent(EVENT_FIERCE_BLOW, 8s, 10s);
+    }
+
+    void CastAroundSelf(uint32 spellId, bool triggered)
+    {
+        SpellInfo const* spell = sSpellMgr->GetSpellInfo(spellId);
+        float const radius = spell ? spell->Effects[EFFECT_0].CalcRadius(me) : 0.0f;
+        if (radius <= 0.0f)
+        {
+            DoCastAOE(spellId, triggered);
+            return;
+        }
+        int32 const radiusMod = int32((radius + me->GetCombatReach()) / radius * 10000.0f);
+        me->CastCustomSpell(spellId, SPELLVALUE_RADIUS_MOD, radiusMod, nullptr,
+            triggered ? TRIGGERED_FULL_MASK : TRIGGERED_NONE);
     }
 
     void OnSpellFailed(SpellInfo const* spell) override
@@ -290,7 +306,7 @@ struct boss_pyroguard_emberseer : public BossAI
             switch (eventId)
             {
                 case EVENT_FIRENOVA:
-                    DoCastAOE(SPELL_FIRENOVA);
+                    CastAroundSelf(SPELL_FIRENOVA, false);
                     events.ScheduleEvent(EVENT_FIRENOVA, 8s, 10s);
                     break;
                 case EVENT_FLAMEBUFFET:
@@ -302,7 +318,7 @@ struct boss_pyroguard_emberseer : public BossAI
                     events.ScheduleEvent(EVENT_PYROBLAST, 15s);
                     break;
                 case EVENT_IMMOLATION:
-                    DoCastAOE(SPELL_IMMOLATION, true);
+                    CastAroundSelf(SPELL_IMMOLATION, true);
                     events.ScheduleEvent(EVENT_IMMOLATION, 3s);
                     break;
                 case EVENT_FIERCE_BLOW:

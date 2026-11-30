@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "name": "Pyroguard Emberseer's Fire Nova and Immolation reach the players around him (#14319)",
+  "contract": "#14319: Pyroguard Emberseer's Fire Nova did not hit the players around him. He grows to more than twice his size (object scale 2.16 when he breaks free, 2.71 later in the fight), so his own combat reach is 3 to 4 yards, while Fire Nova (2102830) has a 10-yard and Immolation (2102825) a 4-yard radius around his centre: Immolation never reached a player in melee range. On Ascension, Immolation hits 5 to 11 players and Fire Nova 7 to 13 players of a 15-player group per cast (nine combat logs, August 2026). Both now reach their radius past his combat reach. Covered here: Immolation hits a player 6 yards from his centre, Fire Nova one 13 yards away, and Fire Nova still misses a player 19 yards away.",
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "side",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "group",
+      "actor": "hero",
+      "target": "side"
+    },
+    {
+      "action": "teleport",
+      "label": "The hero enters Upper Blackrock Spire at the Blackrock Altar",
+      "actor": "hero",
+      "map": 229,
+      "x": 144.445,
+      "y": -278.5,
+      "z": 91.55,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_phase",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Upper Blackrock Spire",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 229
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "Use the Blackrock Altar",
+      "actor": "hero",
+      "entry": 175706
+    },
+    {
+      "action": "wait",
+      "ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the ritual completes and casts Emberseer Start",
+      "actor": "hero",
+      "metric": "spell_cast_count",
+      "spell": 16533,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 2000000,
+      "maximum": 2000000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 10316,
+      "kill": true,
+      "label": "Kill the Blackhand Incarcerators"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 10316,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 10316,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 10316,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 10316,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 10316,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 10316,
+      "kill": true
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 2000000,
+      "maximum": 2000000
+    },
+    {
+      "action": "assert",
+      "label": "Emberseer breaks free and casts Flame Buffet",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "entry": 9816,
+      "spell": 2102188,
+      "min": 1,
+      "within_ms": 120000
+    },
+    {
+      "action": "teleport",
+      "label": "The hero's group member joins the same instance",
+      "actor": "side",
+      "map": 229,
+      "x": 144.445,
+      "y": -278.5,
+      "z": 91.55,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_phase",
+      "actor": "side",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "side",
+      "value": 2000000,
+      "maximum": 2000000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 2000000,
+      "maximum": 2000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Emberseer has grown to about twice his size",
+      "actor": "hero",
+      "metric": "nearby_creature_scale",
+      "entry": 9816,
+      "min": 2.0
+    },
+    {
+      "action": "relocate_to_creature",
+      "label": "The group member stands in melee range, 6 yards from Emberseer's centre",
+      "actor": "side",
+      "entry": 9816,
+      "radius": 60
+    },
+    {
+      "action": "relocate",
+      "actor": "side",
+      "dx": 6.0
+    },
+    {
+      "action": "snapshot",
+      "save_as": "immolation_at_6",
+      "actor": "side",
+      "metric": "spell_damage_count",
+      "caster_entry": 9816,
+      "spell": 2102825,
+      "target": "side"
+    },
+    {
+      "action": "wait",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the group member is still about 6 yards from Emberseer",
+      "actor": "side",
+      "metric": "nearest_creature_distance",
+      "entry": 9816,
+      "min": 5,
+      "max": 7
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Immolation reaches the group member in melee range (its 4-yard radius ended inside Emberseer's own reach)",
+      "actor": "side",
+      "metric": "spell_damage_count",
+      "caster_entry": 9816,
+      "spell": 2102825,
+      "target": "side",
+      "relative_to": "immolation_at_6",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "label": "The group member stands 13 yards from Emberseer's centre",
+      "actor": "side",
+      "entry": 9816,
+      "radius": 60
+    },
+    {
+      "action": "relocate",
+      "actor": "side",
+      "dx": 13.0
+    },
+    {
+      "action": "snapshot",
+      "save_as": "nova_at_13",
+      "actor": "side",
+      "metric": "spell_damage_count",
+      "caster_entry": 9816,
+      "spell": 2102830,
+      "target": "side"
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the group member is still about 13 yards from Emberseer",
+      "actor": "side",
+      "metric": "nearest_creature_distance",
+      "entry": 9816,
+      "min": 12,
+      "max": 14
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Fire Nova reaches the group member 13 yards from Emberseer's centre (its 10-yard radius did not)",
+      "actor": "side",
+      "metric": "spell_damage_count",
+      "caster_entry": 9816,
+      "spell": 2102830,
+      "target": "side",
+      "relative_to": "nova_at_13",
+      "min": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "label": "The group member stands 19 yards from Emberseer's centre",
+      "actor": "side",
+      "entry": 9816,
+      "radius": 60
+    },
+    {
+      "action": "relocate",
+      "actor": "side",
+      "dx": 19.0
+    },
+    {
+      "action": "snapshot",
+      "save_as": "nova_at_19",
+      "actor": "side",
+      "metric": "spell_damage_count",
+      "caster_entry": 9816,
+      "spell": 2102830,
+      "target": "side"
+    },
+    {
+      "action": "snapshot",
+      "save_as": "novas_at_19",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "entry": 9816,
+      "spell": 2102830
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Emberseer cast Fire Nova while the group member stood 19 yards away",
+      "actor": "hero",
+      "metric": "spell_go_count",
+      "entry": 9816,
+      "spell": 2102830,
+      "relative_to": "novas_at_19",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Fire Nova still ends, it does not reach 19 yards",
+      "actor": "side",
+      "metric": "spell_damage_count",
+      "caster_entry": 9816,
+      "spell": 2102830,
+      "target": "side",
+      "relative_to": "nova_at_19",
+      "equals": 0
+    }
+  ]
+}
