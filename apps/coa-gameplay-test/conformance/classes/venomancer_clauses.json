@@ -462,19 +462,20 @@
       {
         "claim": "dealing ${$503857m1*$<scalingbp>+$sps*0.2} Shadow damage",
         "labels": [
-          "503851 effect_value 503857e0 #2"
+          "503851 behaviour_metric_delta burst_base",
+          "503851 behaviour_metric_delta burst_sp"
         ]
       },
       {
         "claim": "to $503857i enemies",
         "labels": [
-          "503851 effect_value #3"
+          "503851 behaviour_fixed_count"
         ]
       },
       {
         "claim": "within $503857a yds.",
         "labels": [
-          "503851 effect_radius 503857e0 #4"
+          "503851 behaviour_fixed_count"
         ]
       }
     ],
@@ -796,7 +797,7 @@
     "spell": 578310,
     "clause": "Bless an ally with Shadra's grace, healing them for ${$m1+0+$bh*0.314397}",
     "labels": [
-      "578310 effect_value #1"
+      "578310 effect_value e0 #0"
     ],
     "kind": "claim"
   },
@@ -804,7 +805,7 @@
     "spell": 578310,
     "clause": "and extending the duration of Shadra's Prayer on them by $/1000;s2 sec.",
     "labels": [
-      "578310 effect_value e1 #0"
+      "578310 effect_value e1 #1"
     ],
     "kind": "claim"
   },
@@ -1807,9 +1808,10 @@
     "spell": 630868,
     "clause": "Activate Rejuvenating Venom for $d,",
     "labels": [
-      "630868 aura_duration_ms #0"
+      "630868 behaviour_metric_delta duration_remaining"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "C-token-2: the activation has a 1000 ms cast time and lasts 7200000 ms, above the 3600000 ms accelerated cap, so the remaining duration of the applied aura is read after a real cast (data class, as 805731 duration_remaining)."
   },
   {
     "spell": 630868,
@@ -1836,7 +1838,8 @@
       {
         "claim": "for ${$630869m1*$<scalingbp>+$bh*0.092}",
         "labels": [
-          "630868 effect_value 630869e0 #3"
+          "630868 behaviour_metric_delta heal_base",
+          "630868 behaviour_metric_delta heal_bh"
         ]
       }
     ],
@@ -1845,7 +1848,10 @@
   {
     "spell": 630868,
     "clause": "You can have a maximum of 2 unique Venoms active at a time.",
-    "labels": [],
+    "labels": [
+      "630868 behaviour_metric_delta cap_blocked",
+      "630868 behaviour_metric_delta cap_allowed"
+    ],
     "kind": "claim"
   },
   {
@@ -4170,7 +4176,8 @@
     "spell": 502947,
     "clause": "Bring the glory of Shadra to an ally, healing them for ${$m2+0+$BH*0.263078},",
     "labels": [
-      "502947 effect_value e1 #0"
+      "502947 behaviour_metric_delta direct_base",
+      "502947 behaviour_metric_delta direct_bh"
     ],
     "kind": "claim"
   },
@@ -4181,20 +4188,20 @@
       {
         "claim": "every $804088t1 sec",
         "labels": [
-          "502947 aura_amplitude_ms #2"
+          "502947 behaviour_metric_delta tick_period"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "502947 aura_duration_ms #3"
+          "502947 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "plus ${$m1+0+$bh*0.131086}",
         "labels": [
-          "502947 effect_value e0 #1",
-          "502947 aura_amount e0 #1"
+          "502947 behaviour_metric_delta tick2_base",
+          "502947 behaviour_metric_delta tick2_bh"
         ]
       }
     ],
@@ -4203,9 +4210,7 @@
   {
     "spell": 572901,
     "clause": "$?a800841[][]Requires Spider Form",
-    "labels": [
-      "572901 effect_value #6"
-    ],
+    "labels": [],
     "kind": "claim"
   },
   {
@@ -4544,19 +4549,20 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "502957 aura_amplitude_ms #2"
+          "502957 aura_amplitude_ms #3"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "502957 aura_duration_ms #3"
+          "502957 aura_duration_ms #4"
         ]
       },
       {
         "claim": "healing them for ${$m1+0+$bh*0.15}",
         "labels": [
-          "502957 effect_value #7"
+          "502957 effect_value e0 #2",
+          "502957 aura_amount e0 #2"
         ]
       }
     ],
@@ -4566,7 +4572,7 @@
     "spell": 502957,
     "clause": "After $/1000;S2 sec,",
     "labels": [
-      "502957 effect_value e1 #4"
+      "502957 effect_value e1 #5"
     ],
     "kind": "claim"
   },
@@ -4577,19 +4583,19 @@
       {
         "claim": "up to $803545i allies",
         "labels": [
-          "502957 effect_value #5"
+          "502957 effect_value #6"
         ]
       },
       {
         "claim": "within $803545a1 yds",
         "labels": [
-          "502957 effect_radius 803545e0 #6"
+          "502957 effect_radius 803545e0 #7"
         ]
       },
       {
         "claim": "are healed for an additional ${$803545m1+$803545ppl1+$BH*.33}.",
         "labels": [
-          "502957 effect_value #8"
+          "502957 effect_value 803545e0 #8"
         ]
       }
     ],
@@ -4602,20 +4608,20 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "502973 aura_amplitude_ms #1"
+          "502973 behaviour_metric_delta tick_period"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "502973 aura_duration_ms #2"
+          "502973 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Envelop an ally with a restorative balm, healing them for ${$m1+0+$BH*0.251685}",
         "labels": [
-          "502973 effect_value e0 #0",
-          "502973 aura_amount e0 #0"
+          "502973 behaviour_metric_delta tick2_base",
+          "502973 behaviour_metric_delta tick2_bh"
         ]
       }
     ],
@@ -4634,7 +4640,7 @@
       {
         "claim": "Rapidly heal an ally for $o1",
         "labels": [
-          "502981 effect_value #2"
+          "502981 behaviour_metric_delta tick_total"
         ]
       }
     ],
@@ -4643,14 +4649,26 @@
   {
     "spell": 502981,
     "clause": "$?s705957[After $t2 sec,][At the end of the duration,] this will seek another nearby ally with the lowest health",
-    "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "$?s705957[After $t2 sec,][At the end of the duration,] this will seek another nearby ally",
+        "labels": [
+          "502981 behaviour_metric_delta seek_end"
+        ]
+      },
+      {
+        "claim": "with the lowest health",
+        "labels": []
+      }
+    ]
   },
   {
     "spell": 502981,
     "clause": "and heal them for ${$803529m1+$803529ppl1+$BH*0.244572}.",
     "labels": [
-      "502981 effect_value 803529e0 #1"
+      "502981 behaviour_metric_delta seek_base",
+      "502981 behaviour_metric_delta seek_bh"
     ],
     "kind": "claim"
   },
@@ -4757,9 +4775,7 @@
   {
     "spell": 800921,
     "clause": "$?a520890[][]Requires Skulking",
-    "labels": [
-      "800921 effect_value #3"
-    ],
+    "labels": [],
     "kind": "claim"
   },
   {
@@ -4841,7 +4857,8 @@
     "spell": 801152,
     "clause": "Envelop an ally in an emerald veil, healing them for ${$m1+0+$BH*0.95}",
     "labels": [
-      "801152 effect_value e0 #0"
+      "801152 behaviour_metric_delta heal_base",
+      "801152 behaviour_metric_delta heal_bh"
     ],
     "kind": "claim"
   },
@@ -4849,8 +4866,8 @@
     "spell": 801152,
     "clause": "and shielding them, absorbing up to ${$m2+0+$SPN*0.95} damage.",
     "labels": [
-      "801152 effect_value e1 #1",
-      "801152 aura_amount e1 #1"
+      "801152 behaviour_metric_delta absorb_sp0",
+      "801152 behaviour_metric_delta absorb_sp"
     ],
     "kind": "claim"
   },
@@ -4858,7 +4875,7 @@
     "spell": 801152,
     "clause": "Lasts $d.",
     "labels": [
-      "801152 aura_duration_ms #2"
+      "801152 behaviour_metric_delta duration"
     ],
     "kind": "claim"
   },
@@ -4943,7 +4960,9 @@
       },
       {
         "claim": "While active, you are immune to polymorph effects",
-        "labels": []
+        "labels": [
+          "803183 behaviour_metric_delta polymorph_aura"
+        ]
       }
     ],
     "kind": "claim"
@@ -5446,9 +5465,7 @@
   {
     "spell": 573342,
     "clause": "$?a800841[][]Requires Spider Form",
-    "labels": [
-      "573342 effect_value #6"
-    ],
+    "labels": [],
     "kind": "claim"
   },
   {
@@ -5608,7 +5625,8 @@
       {
         "claim": "Heal a random ally for ${$630869m1*$<scalingbp>+$bh*0.092}",
         "labels": [
-          "804963 effect_value 630869e0 #3"
+          "804963 behaviour_metric_delta heal_base",
+          "804963 behaviour_metric_delta heal_bh"
         ]
       }
     ],
@@ -5747,9 +5765,7 @@
   {
     "spell": 807605,
     "clause": "$?a800841[][]Requires Spider Form",
-    "labels": [
-      "807605 effect_value #6"
-    ],
+    "labels": [],
     "kind": "claim"
   },
   {
@@ -6263,7 +6279,7 @@
       {
         "claim": "when attacking an enemy past $b yds",
         "labels": [
-          "805104 effect_value #7"
+          "805104 effect_value #8"
         ]
       }
     ],
@@ -6301,13 +6317,13 @@
       {
         "claim": "for $d,",
         "labels": [
-          "805104 spell_duration 570208 #4"
+          "805104 spell_duration 570208 #5"
         ]
       },
       {
         "claim": "Create an $a yd cloud of poison at a location",
         "labels": [
-          "805104 effect_value #8"
+          "805104 effect_radius 570208e0 #4"
         ]
       }
     ],
@@ -6320,13 +6336,13 @@
       {
         "claim": "to $i enemies within it",
         "labels": [
-          "805104 effect_value #5"
+          "805104 effect_value #6"
         ]
       },
       {
         "claim": "every $t1 sec",
         "labels": [
-          "805104 aura_amplitude_ms #6"
+          "805104 aura_amplitude_ms #7"
         ]
       },
       {

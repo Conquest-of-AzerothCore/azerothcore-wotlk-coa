@@ -9850,6 +9850,1321 @@
       "radius": 10.0,
       "cast_spell": 503172,
       "radius_reason": "Claw Strike 503172 (level 60 rank) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE on TARGET_UNIT_TARGET_ENEMY with EffectChainTarget[0] 3 ($x, effect 1 by the ADR 1396 first_effect and chain_targets reads): Spell::SearchChainTargets counts the primary among the chain targets, so a cast strikes the target and 2 more; DmgClass 2 (melee) jumps 10 yd (Spell.cpp:2219-2221). CasterAuraSpell 803183 Beetle Form is set before each cast. Three candidates stand within 10 yd of the primary (headroom 1) and one beyond: exactly 2 of the 3 are hit, so a server that chains to 3 more ($x read as additional enemies) or to none is seen. Live evidence (raw combat logs of coa-history, 2026-11-30): distinct targets per Claw Strike timestamp and caster: 1 target 2320, 2 targets 915, 3 targets 826, never 4. ~/CoaServer/reference: skill_line_ability.csv row only."
+    },
+    {
+      "spell": 502947,
+      "name": "Shadra's Prayer (direct heal at 0 healing power: [362, 410])",
+      "kind": "metric_delta",
+      "variant": "direct_base",
+      "label_suffix": "direct_base",
+      "quote": "Bring the glory of Shadra to an ally, healing them for ${$m2+0+$BH*0.263078},",
+      "trigger_spell": 502947,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502947,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 386,
+      "after_at_least": 362,
+      "after_at_most": 410,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Prayer 502947 (level 60 rank of 800870, BaseLevel 58, MaxLevel 64, cast 2000 ms, CastingTimeIndex 5, 25% base mana) Effect[1] SPELL_EFFECT_HEAL BasePoints 355, DieSides 49, RealPointsPerLevel 3.27949 ($m2): at level 60 int(2 x 3.27949) = 6, so the direct heal rolls 355 + 6 + [1..49] = [362, 410]. Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 0.51111, Amplitude 3000 ms, DurationIndex 106 = 24000 ms ($m1): 54 + int(2 x 0.51111) + 1 = 56 per tick. AscensionVenomancerData.h:63-64 rows {502947, 0, healing 0.131086} and {502947, 1, healing 0.263078} add the coefficient times the caster's healing power (AscensionVenomancerContracts.cpp:392-401), the tooltip's $bh and $BH terms. The fixture's healing power is 0, and the bh arms set 20000 (player_spell_power with hit_arm, the Primalist 502808 pattern): direct +int(20000 x 0.263078) = +5261, tick +int(20000 x 0.131086) = +2621. Precondition 984954 (aura 57, -1000% spell crit) prevents critical heals. The ally stands at 500 of 200000 health, so no heal is overheal. Reference search 2026-11-30: coa-history spell 502947: 21 SPELL_HEAL (min 369, max 804, mean 511, 2 crits) and 92 SPELL_PERIODIC_HEAL (min 47, max 142, mean 108) events in 9 logs; installed /srv/coa/server-data/dbc and pending_db_world govern. Arm direct_base: one real cast at the grouped ally, read 500 ms after the cast completes (2500 ms from the cast start), before the first tick (5000 ms): the direct heal only, [362, 410] (midpoint 386; excludes 0, a 10% error at 347/425 and a doubled heal 724). The before phase withholds the cast: control 0."
+    },
+    {
+      "spell": 502947,
+      "name": "Shadra's Prayer (direct heal at +20000 healing power: [5622, 5672])",
+      "kind": "metric_delta",
+      "variant": "direct_bh",
+      "label_suffix": "direct_bh",
+      "quote": "Bring the glory of Shadra to an ally, healing them for ${$m2+0+$BH*0.263078},",
+      "trigger_spell": 502947,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502947,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 5647,
+      "after_at_least": 5622,
+      "after_at_most": 5672,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Prayer 502947 (level 60 rank of 800870, BaseLevel 58, MaxLevel 64, cast 2000 ms, CastingTimeIndex 5, 25% base mana) Effect[1] SPELL_EFFECT_HEAL BasePoints 355, DieSides 49, RealPointsPerLevel 3.27949 ($m2): at level 60 int(2 x 3.27949) = 6, so the direct heal rolls 355 + 6 + [1..49] = [362, 410]. Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 0.51111, Amplitude 3000 ms, DurationIndex 106 = 24000 ms ($m1): 54 + int(2 x 0.51111) + 1 = 56 per tick. AscensionVenomancerData.h:63-64 rows {502947, 0, healing 0.131086} and {502947, 1, healing 0.263078} add the coefficient times the caster's healing power (AscensionVenomancerContracts.cpp:392-401), the tooltip's $bh and $BH terms. The fixture's healing power is 0, and the bh arms set 20000 (player_spell_power with hit_arm, the Primalist 502808 pattern): direct +int(20000 x 0.263078) = +5261, tick +int(20000 x 0.131086) = +2621. Precondition 984954 (aura 57, -1000% spell crit) prevents critical heals. The ally stands at 500 of 200000 health, so no heal is overheal. Reference search 2026-11-30: coa-history spell 502947: 21 SPELL_HEAL (min 369, max 804, mean 511, 2 crits) and 92 SPELL_PERIODIC_HEAL (min 47, max 142, mean 108) events in 9 logs; installed /srv/coa/server-data/dbc and pending_db_world govern. Arm direct_bh: the same read at healing power 20000: [362, 410] + 5261 = [5623, 5671] (band 5622 to 5672; excludes the unscaled [362, 410], the half coefficient at about 3000 and a doubled term at about 10900). Control 0."
+    },
+    {
+      "spell": 502947,
+      "name": "Shadra's Prayer (direct heal plus two ticks at 0 healing power: [474, 522])",
+      "kind": "metric_delta",
+      "variant": "tick2_base",
+      "label_suffix": "tick2_base",
+      "quote": "plus ${$m1+0+$bh*0.131086} every $804088t1 sec for $d.",
+      "trigger_spell": 502947,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502947,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 498,
+      "after_at_least": 474,
+      "after_at_most": 522,
+      "wait_ms": 8500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Prayer 502947 (level 60 rank of 800870, BaseLevel 58, MaxLevel 64, cast 2000 ms, CastingTimeIndex 5, 25% base mana) Effect[1] SPELL_EFFECT_HEAL BasePoints 355, DieSides 49, RealPointsPerLevel 3.27949 ($m2): at level 60 int(2 x 3.27949) = 6, so the direct heal rolls 355 + 6 + [1..49] = [362, 410]. Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 0.51111, Amplitude 3000 ms, DurationIndex 106 = 24000 ms ($m1): 54 + int(2 x 0.51111) + 1 = 56 per tick. AscensionVenomancerData.h:63-64 rows {502947, 0, healing 0.131086} and {502947, 1, healing 0.263078} add the coefficient times the caster's healing power (AscensionVenomancerContracts.cpp:392-401), the tooltip's $bh and $BH terms. The fixture's healing power is 0, and the bh arms set 20000 (player_spell_power with hit_arm, the Primalist 502808 pattern): direct +int(20000 x 0.263078) = +5261, tick +int(20000 x 0.131086) = +2621. Precondition 984954 (aura 57, -1000% spell crit) prevents critical heals. The ally stands at 500 of 200000 health, so no heal is overheal. Reference search 2026-11-30: coa-history spell 502947: 21 SPELL_HEAL (min 369, max 804, mean 511, 2 crits) and 92 SPELL_PERIODIC_HEAL (min 47, max 142, mean 108) events in 9 logs; installed /srv/coa/server-data/dbc and pending_db_world govern. Arm tick2_base: read 6500 ms after the cast completes (8500 ms from the cast start): the direct heal and the ticks at 5000 and 8000 ms (the third is at 11000 ms): [362, 410] + 2 x 56 = [474, 522] (midpoint 498; excludes a missing tick pair (362 to 410) and a third tick (530 to 578)). Control 0."
+    },
+    {
+      "spell": 502947,
+      "name": "Shadra's Prayer (direct heal plus two ticks at +20000 healing power: [10976, 11026])",
+      "kind": "metric_delta",
+      "variant": "tick2_bh",
+      "label_suffix": "tick2_bh",
+      "quote": "plus ${$m1+0+$bh*0.131086} every $804088t1 sec for $d.",
+      "trigger_spell": 502947,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502947,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 11001,
+      "after_at_least": 10976,
+      "after_at_most": 11026,
+      "wait_ms": 8500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Prayer 502947 (level 60 rank of 800870, BaseLevel 58, MaxLevel 64, cast 2000 ms, CastingTimeIndex 5, 25% base mana) Effect[1] SPELL_EFFECT_HEAL BasePoints 355, DieSides 49, RealPointsPerLevel 3.27949 ($m2): at level 60 int(2 x 3.27949) = 6, so the direct heal rolls 355 + 6 + [1..49] = [362, 410]. Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 54, DieSides 1, RealPointsPerLevel 0.51111, Amplitude 3000 ms, DurationIndex 106 = 24000 ms ($m1): 54 + int(2 x 0.51111) + 1 = 56 per tick. AscensionVenomancerData.h:63-64 rows {502947, 0, healing 0.131086} and {502947, 1, healing 0.263078} add the coefficient times the caster's healing power (AscensionVenomancerContracts.cpp:392-401), the tooltip's $bh and $BH terms. The fixture's healing power is 0, and the bh arms set 20000 (player_spell_power with hit_arm, the Primalist 502808 pattern): direct +int(20000 x 0.263078) = +5261, tick +int(20000 x 0.131086) = +2621. Precondition 984954 (aura 57, -1000% spell crit) prevents critical heals. The ally stands at 500 of 200000 health, so no heal is overheal. Reference search 2026-11-30: coa-history spell 502947: 21 SPELL_HEAL (min 369, max 804, mean 511, 2 crits) and 92 SPELL_PERIODIC_HEAL (min 47, max 142, mean 108) events in 9 logs; installed /srv/coa/server-data/dbc and pending_db_world govern. Arm tick2_bh: the same read at healing power 20000: ([362, 410] + 5261) + 2 x (56 + 2621) = [10977, 11025] (band 10976 to 11026; excludes ticks without the bh term (about 5750), half the tick coefficient (about 8300) and a third tick (13700)). Control 0."
+    },
+    {
+      "spell": 502947,
+      "name": "Shadra's Prayer (heals every 3 sec: median interval between heal events 3000 ms)",
+      "kind": "metric_delta",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $804088t1 sec",
+      "trigger_spell": 502947,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 3000,
+      "wait_ms": 11500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_heal",
+        "spell": 502947,
+        "target": "ally",
+        "since_spell": 502947
+      },
+      "expected": 3000,
+      "tolerance": 250,
+      "observe_source": "Shadra's Prayer 502947 (cast 2000 ms) Effect[0] SPELL_AURA_PERIODIC_HEAL, EffectAmplitude 3000 ms, DurationIndex 106 = 24000 ms. The shown $804088t1 is the Amplitude of Shadra's Prayer 804088 Effect[0], also 3000 ms. One real cast at the grouped ally (the ally stands at 500 of 200000 health); the caster's heal events of 502947 on the ally since that cast are the direct heal (2000 ms) and the ticks at 5000, 8000 and 11000 ms read 11500 ms after the cast start: three intervals of 3000 ms, median 3000 +- 250 ms (excludes 2700 and 3300, 10% off on both sides). The same figure is read before and after the learn of the spell (both phases cast it): the claim concerns the effect, not a talent. Reference search 2026-11-30: coa-history spell 502947: 21 SPELL_HEAL and 92 SPELL_PERIODIC_HEAL events in 9 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502947,
+      "name": "Shadra's Prayer (the heal over time lasts 24 sec: held at 22.2 s, gone at 25.8 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d.",
+      "trigger_spell": 502947,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 24200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 502947,
+        "caster": "caster"
+      },
+      "expected": 1,
+      "expiry_wait_ms": 3600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          24150,
+          24450
+        ],
+        "expired": [
+          27750,
+          28050
+        ]
+      },
+      "observe_source": "Shadra's Prayer 502947 (cast 2000 ms) Effect[0] SPELL_AURA_PERIODIC_HEAL, EffectAmplitude 3000 ms, DurationIndex 106 = 24000 ms. The shown $804088t1 is the Amplitude of Shadra's Prayer 804088 Effect[0], also 3000 ms. The aura is read on the ally 22200 ms after it is applied (cast 2000 ms plus 22200 ms, game time window 24150-24450) and 3600 ms later (gone by 25800 ms after application), so an aura 10% shorter (21600 ms) or longer (26400 ms) fails; absent before the cast. Reference search 2026-11-30: coa-history spell 502947: 12 SPELL_AURA_APPLIED / 12 SPELL_AURA_REMOVED in 9 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502973,
+      "name": "Shadra's Balm (two ticks at 0 healing power: 380)",
+      "kind": "metric_delta",
+      "variant": "tick2_base",
+      "label_suffix": "tick2_base",
+      "quote": "Envelop an ally with a restorative balm, healing them for ${$m1+0+$BH*0.251685} every $t1 sec for $d.",
+      "trigger_spell": 502973,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502973,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 380,
+      "after_at_least": 380,
+      "after_at_most": 380,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Balm 502973 (level 60 rank of 800901, BaseLevel 60, MaxLevel 66, instant cast, 18% base mana) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 189, DieSides 1, RealPointsPerLevel 0.85333 ($m1), EffectAmplitude 3000 ms ($t1), DurationIndex 86 = 21000 ms ($d). At level 60 (no level above BaseLevel) the tick is 189 + 1 = 190. AscensionVenomancerData.h:77 row {502973, 0, healing 0.251685} adds the coefficient times the caster's healing power (AscensionVenomancerContracts.cpp:392-401), the tooltip's $BH term: at healing power 20000 (player_spell_power with hit_arm, the Primalist 502808 pattern) +int(20000 x 0.251685) = +5033. Precondition 984954 (aura 57, -1000% spell crit) prevents critical ticks. The ally stands at 500 of 200000 health. Arm tick2_base: read 6500 ms after the instant cast: the ticks at 3000 and 6000 ms (the third is at 9000 ms): 2 x 190 = 380 (excludes one tick (190), three ticks (570) and a missing term). Control 0 (the before phase withholds the cast). Reference search 2026-11-30: coa-history spell 502973: 18 SPELL_PERIODIC_HEAL events (min 293, max 483, mean 379, 7 crits) in 1 log; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502973,
+      "name": "Shadra's Balm (two ticks at +20000 healing power: 10446)",
+      "kind": "metric_delta",
+      "variant": "tick2_bh",
+      "label_suffix": "tick2_bh",
+      "quote": "Envelop an ally with a restorative balm, healing them for ${$m1+0+$BH*0.251685} every $t1 sec for $d.",
+      "trigger_spell": 502973,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502973,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 10446,
+      "after_at_least": 10444,
+      "after_at_most": 10448,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Balm 502973 (level 60 rank of 800901, BaseLevel 60, MaxLevel 66, instant cast, 18% base mana) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 189, DieSides 1, RealPointsPerLevel 0.85333 ($m1), EffectAmplitude 3000 ms ($t1), DurationIndex 86 = 21000 ms ($d). At level 60 (no level above BaseLevel) the tick is 189 + 1 = 190. AscensionVenomancerData.h:77 row {502973, 0, healing 0.251685} adds the coefficient times the caster's healing power (AscensionVenomancerContracts.cpp:392-401), the tooltip's $BH term: at healing power 20000 (player_spell_power with hit_arm, the Primalist 502808 pattern) +int(20000 x 0.251685) = +5033. Precondition 984954 (aura 57, -1000% spell crit) prevents critical ticks. The ally stands at 500 of 200000 health. Arm tick2_bh: the same read at healing power 20000: 2 x (190 + 5033) = 10446 (band 10444 to 10448; excludes the ticks without the bh term (380), half the coefficient (about 5400) and a third tick (15700)). Control 0."
+    },
+    {
+      "spell": 502973,
+      "name": "Shadra's Balm (heals every 3 sec: median interval between ticks 3000 ms)",
+      "kind": "metric_delta",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $t1 sec",
+      "trigger_spell": 502973,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 3000,
+      "wait_ms": 12500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_heal",
+        "spell": 502973,
+        "target": "ally",
+        "since_spell": 502973
+      },
+      "expected": 3000,
+      "tolerance": 250,
+      "observe_source": "Shadra's Balm 502973 (level 60 rank of 800901, BaseLevel 60, MaxLevel 66, instant cast, 18% base mana) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 189, DieSides 1, RealPointsPerLevel 0.85333 ($m1), EffectAmplitude 3000 ms ($t1), DurationIndex 86 = 21000 ms ($d). At level 60 (no level above BaseLevel) the tick is 189 + 1 = 190. AscensionVenomancerData.h:77 row {502973, 0, healing 0.251685} adds the coefficient times the caster's healing power (AscensionVenomancerContracts.cpp:392-401), the tooltip's $BH term: at healing power 20000 (player_spell_power with hit_arm, the Primalist 502808 pattern) +int(20000 x 0.251685) = +5033. Precondition 984954 (aura 57, -1000% spell crit) prevents critical ticks. The ally stands at 500 of 200000 health. Read 12500 ms after the cast: ticks at 3000, 6000, 9000 and 12000 ms, three intervals of 3000 ms, median 3000 +- 250 ms (excludes 2700 and 3300). The same figure is read before and after the learn of the spell (both phases cast it): the claim concerns the effect, not a talent. Reference search 2026-11-30: coa-history spell 502973: 18 SPELL_PERIODIC_HEAL events in 1 log; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502973,
+      "name": "Shadra's Balm (the heal over time lasts 21 sec: held at 19.8 s, gone at 22.2 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d.",
+      "trigger_spell": 502973,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 19800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 502973,
+        "caster": "caster"
+      },
+      "expected": 1,
+      "expiry_wait_ms": 2400,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          19750,
+          20050
+        ],
+        "expired": [
+          22150,
+          22450
+        ]
+      },
+      "observe_source": "Shadra's Balm 502973 (level 60 rank of 800901, BaseLevel 60, MaxLevel 66, instant cast, 18% base mana) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 189, DieSides 1, RealPointsPerLevel 0.85333 ($m1), EffectAmplitude 3000 ms ($t1), DurationIndex 86 = 21000 ms ($d). At level 60 (no level above BaseLevel) the tick is 189 + 1 = 190. AscensionVenomancerData.h:77 row {502973, 0, healing 0.251685} adds the coefficient times the caster's healing power (AscensionVenomancerContracts.cpp:392-401), the tooltip's $BH term: at healing power 20000 (player_spell_power with hit_arm, the Primalist 502808 pattern) +int(20000 x 0.251685) = +5033. Precondition 984954 (aura 57, -1000% spell crit) prevents critical ticks. The ally stands at 500 of 200000 health. The aura is read on the ally 19800 ms after the cast (game time window 19750-20050) and 2400 ms later (gone by 22200 ms), so an aura 10% shorter (18900 ms) or longer (23100 ms) fails; absent before the cast. Reference search 2026-11-30: coa-history spell 502973: 2 SPELL_AURA_APPLIED / 2 SPELL_AURA_REMOVED in 1 log; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 801152,
+      "name": "Emerald Veil (heal at 0 healing power: [1326, 1475])",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "Envelop an ally in an emerald veil, healing them for ${$m1+0+$BH*0.95}",
+      "trigger_spell": 801152,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801152,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1400,
+      "after_at_least": 1326,
+      "after_at_most": 1475,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Emerald Veil 801152 (level 60 rank of 800926, BaseLevel 54, MaxLevel 60, cast 2500 ms CastingTimeIndex 20, 39% base mana) Effect[0] SPELL_EFFECT_HEAL BasePoints 1295, DieSides 150, RealPointsPerLevel 5 ($m1): int(6 x 5) = 30 at level 60, so the heal rolls 1295 + 30 + [1..150] = [1326, 1475]. Effect[1] SPELL_AURA_SCHOOL_ABSORB BasePoints 375, DieSides 1, RealPointsPerLevel 3 ($m2), MiscValue 127: 375 + int(6 x 3) + 1 = 394. DurationIndex 18 = 20000 ms ($d). AscensionVenomancerData.h:199-200 rows {801152, 0, healing 0.95} and {801152, 1, sp 0.95, school Nature}: the heal adds 0.95 x healing power (the tooltip's $BH), the absorb 0.95 x Nature spell power ($SPN), AscensionVenomancerContracts.cpp:392-401. The fixture's healing power and spell power are 0; player_spell_power sets them for the +arms (hit_arm, the Primalist 502808 pattern). Precondition 984954 prevents critical heals. The ally stands at 500 of 200000 health. Arm heal_base: one real cast at the grouped ally, read 500 ms after the cast completes (3000 ms): [1326, 1475] (midpoint 1400; excludes 0, a 10% error at 1260 and 1620 and a doubled heal 2800). Control 0. Reference search 2026-11-30: coa-history spell 801152: 17 SPELL_HEAL events (min 1573, max 2829, mean 1991, 3 crits) in 8 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 801152,
+      "name": "Emerald Veil (heal at +20000 healing power: [20326, 20475])",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "Envelop an ally in an emerald veil, healing them for ${$m1+0+$BH*0.95}",
+      "trigger_spell": 801152,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 801152,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 20400,
+      "after_at_least": 20326,
+      "after_at_most": 20475,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Emerald Veil 801152 (level 60 rank of 800926, BaseLevel 54, MaxLevel 60, cast 2500 ms CastingTimeIndex 20, 39% base mana) Effect[0] SPELL_EFFECT_HEAL BasePoints 1295, DieSides 150, RealPointsPerLevel 5 ($m1): int(6 x 5) = 30 at level 60, so the heal rolls 1295 + 30 + [1..150] = [1326, 1475]. Effect[1] SPELL_AURA_SCHOOL_ABSORB BasePoints 375, DieSides 1, RealPointsPerLevel 3 ($m2), MiscValue 127: 375 + int(6 x 3) + 1 = 394. DurationIndex 18 = 20000 ms ($d). AscensionVenomancerData.h:199-200 rows {801152, 0, healing 0.95} and {801152, 1, sp 0.95, school Nature}: the heal adds 0.95 x healing power (the tooltip's $BH), the absorb 0.95 x Nature spell power ($SPN), AscensionVenomancerContracts.cpp:392-401. The fixture's healing power and spell power are 0; player_spell_power sets them for the +arms (hit_arm, the Primalist 502808 pattern). Precondition 984954 prevents critical heals. The ally stands at 500 of 200000 health. Arm heal_bh: the same read at healing power 20000: [1326, 1475] + int(20000 x 0.95) = +19000 = [20326, 20475] (excludes the unscaled heal and a half coefficient at about 10900). Control 0."
+    },
+    {
+      "spell": 801152,
+      "name": "Emerald Veil (absorb at 0 spell power: 394)",
+      "kind": "metric_delta",
+      "variant": "absorb_sp0",
+      "label_suffix": "absorb_sp0",
+      "quote": "and shielding them, absorbing up to ${$m2+0+$SPN*0.95} damage.",
+      "trigger_spell": 801152,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801152,
+        "effect": 1
+      },
+      "expected": 394,
+      "after_at_least": 392,
+      "after_at_most": 396,
+      "observe_source": "Emerald Veil 801152 (level 60 rank of 800926, BaseLevel 54, MaxLevel 60, cast 2500 ms CastingTimeIndex 20, 39% base mana) Effect[0] SPELL_EFFECT_HEAL BasePoints 1295, DieSides 150, RealPointsPerLevel 5 ($m1): int(6 x 5) = 30 at level 60, so the heal rolls 1295 + 30 + [1..150] = [1326, 1475]. Effect[1] SPELL_AURA_SCHOOL_ABSORB BasePoints 375, DieSides 1, RealPointsPerLevel 3 ($m2), MiscValue 127: 375 + int(6 x 3) + 1 = 394. DurationIndex 18 = 20000 ms ($d). AscensionVenomancerData.h:199-200 rows {801152, 0, healing 0.95} and {801152, 1, sp 0.95, school Nature}: the heal adds 0.95 x healing power (the tooltip's $BH), the absorb 0.95 x Nature spell power ($SPN), AscensionVenomancerContracts.cpp:392-401. The fixture's healing power and spell power are 0; player_spell_power sets them for the +arms (hit_arm, the Primalist 502808 pattern). Precondition 984954 prevents critical heals. The ally stands at 500 of 200000 health. Arm absorb_sp0: the absorb aura (effect 1) is read on the ally 1000 ms after the cast completes (3500 ms): 394 + int(0.95 x 0) = 394 (band 392 to 396; excludes 0 before the cast, the term missing and a doubled term). "
+    },
+    {
+      "spell": 801152,
+      "name": "Emerald Veil (absorb at 5000 spell power: 5144)",
+      "kind": "metric_delta",
+      "variant": "absorb_sp",
+      "label_suffix": "absorb_sp",
+      "quote": "and shielding them, absorbing up to ${$m2+0+$SPN*0.95} damage.",
+      "trigger_spell": 801152,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801152,
+        "effect": 1
+      },
+      "expected": 5144,
+      "after_at_least": 5142,
+      "after_at_most": 5146,
+      "player_spell_power": 5000,
+      "observe_source": "Emerald Veil 801152 (level 60 rank of 800926, BaseLevel 54, MaxLevel 60, cast 2500 ms CastingTimeIndex 20, 39% base mana) Effect[0] SPELL_EFFECT_HEAL BasePoints 1295, DieSides 150, RealPointsPerLevel 5 ($m1): int(6 x 5) = 30 at level 60, so the heal rolls 1295 + 30 + [1..150] = [1326, 1475]. Effect[1] SPELL_AURA_SCHOOL_ABSORB BasePoints 375, DieSides 1, RealPointsPerLevel 3 ($m2), MiscValue 127: 375 + int(6 x 3) + 1 = 394. DurationIndex 18 = 20000 ms ($d). AscensionVenomancerData.h:199-200 rows {801152, 0, healing 0.95} and {801152, 1, sp 0.95, school Nature}: the heal adds 0.95 x healing power (the tooltip's $BH), the absorb 0.95 x Nature spell power ($SPN), AscensionVenomancerContracts.cpp:392-401. The fixture's healing power and spell power are 0; player_spell_power sets them for the +arms (hit_arm, the Primalist 502808 pattern). Precondition 984954 prevents critical heals. The ally stands at 500 of 200000 health. Arm absorb_sp: the absorb aura (effect 1) is read on the ally 1000 ms after the cast completes (3500 ms): 394 + int(0.95 x 5000) = 5144 (band 5142 to 5146; excludes 0 before the cast, the term missing and a doubled term). "
+    },
+    {
+      "spell": 801152,
+      "name": "Emerald Veil (lasts 20 sec: held at 18.8 s, gone at 21.2 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 801152,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 21300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 801152,
+        "caster": "caster"
+      },
+      "expected": 1,
+      "expiry_wait_ms": 2400,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          21250,
+          21550
+        ],
+        "expired": [
+          23650,
+          23950
+        ]
+      },
+      "observe_source": "Emerald Veil 801152 (level 60 rank of 800926, BaseLevel 54, MaxLevel 60, cast 2500 ms CastingTimeIndex 20, 39% base mana) Effect[0] SPELL_EFFECT_HEAL BasePoints 1295, DieSides 150, RealPointsPerLevel 5 ($m1): int(6 x 5) = 30 at level 60, so the heal rolls 1295 + 30 + [1..150] = [1326, 1475]. Effect[1] SPELL_AURA_SCHOOL_ABSORB BasePoints 375, DieSides 1, RealPointsPerLevel 3 ($m2), MiscValue 127: 375 + int(6 x 3) + 1 = 394. DurationIndex 18 = 20000 ms ($d). AscensionVenomancerData.h:199-200 rows {801152, 0, healing 0.95} and {801152, 1, sp 0.95, school Nature}: the heal adds 0.95 x healing power (the tooltip's $BH), the absorb 0.95 x Nature spell power ($SPN), AscensionVenomancerContracts.cpp:392-401. The fixture's healing power and spell power are 0; player_spell_power sets them for the +arms (hit_arm, the Primalist 502808 pattern). Precondition 984954 prevents critical heals. The ally stands at 500 of 200000 health. The veil aura is read on the ally 18800 ms after the cast completes (cast 2500 ms plus 18800 ms, game time window 21250-21550) and 2400 ms later (gone by 21200 ms after application), so a veil 10% shorter (18000 ms) or longer (22000 ms) fails; absent before the cast. Reference search 2026-11-30: coa-history spell 801152: 17 SPELL_AURA_APPLIED / 17 SPELL_AURA_REMOVED in 8 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502981,
+      "name": "Green Salve (heals over its duration: six ticks at 0 healing power, [312, 354])",
+      "kind": "metric_delta",
+      "variant": "tick_total",
+      "label_suffix": "tick_total",
+      "quote": "Rapidly heal an ally for $o1 over $d.",
+      "trigger_spell": 502981,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502981,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 333,
+      "after_at_least": 312,
+      "after_at_most": 354,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Green Salve 502981 (level 60 rank of 800902, BaseLevel 58, MaxLevel 64, instant cast, 15% base mana, category cooldown 10000 ms) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 51, DieSides 8, RealPointsPerLevel 0.46667, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms: $o1 is the whole run, six ticks each 51 + int(2 x 0.46667) + [1..8] = [52, 59], so [312, 354] over $d. Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, EffectAmplitude 5999 ms ($t2), triggers the seeking heal 803529 (Effect[0] SPELL_EFFECT_HEAL BasePoints 12, DieSides 1, RealPointsPerLevel 0, TargetA ally, TargetB TARGET_UNIT_DEST_AREA_ALLY radius index 13 = 10 yd, MaxAffectedTargets 1). The ledger's seeking heal reading is the DBC value 13 ($803529m1 + $803529ppl1, ppl 0). Precondition 984954 prevents critical heals. One real cast at the grouped ally, read 6500 ms later: the six ticks at 1000 ms to 6000 ms: [312, 354] (midpoint 333; excludes 0, five ticks [260, 295], seven ticks [364, 413]). Control 0. Reference search 2026-11-30: coa-history spell 502981: only SPELL_CAST_FAILED rows (the periodic heal is logged under 803529 and the aura rows); 803529: 713 SPELL_HEAL events in 17 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502981,
+      "name": "Green Salve (the seeking heal on the lowest-health nearby ally at 0 healing power: 13)",
+      "kind": "metric_delta",
+      "variant": "seek_base",
+      "label_suffix": "seek_base",
+      "quote": "and heal them for ${$803529m1+$803529ppl1+$BH*0.244572}.",
+      "trigger_spell": 502981,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            500,
+            200000
+          ],
+          "ally2": [
+            300,
+            200000
+          ]
+        }
+      },
+      "before_expected": 0,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 803529,
+        "target": "ally2"
+      },
+      "expected": 13,
+      "after_at_least": 13,
+      "after_at_most": 13,
+      "observe_source": "Green Salve 502981 (level 60 rank of 800902, BaseLevel 58, MaxLevel 64, instant cast, 15% base mana, category cooldown 10000 ms) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 51, DieSides 8, RealPointsPerLevel 0.46667, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms: $o1 is the whole run, six ticks each 51 + int(2 x 0.46667) + [1..8] = [52, 59], so [312, 354] over $d. Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, EffectAmplitude 5999 ms ($t2), triggers the seeking heal 803529 (Effect[0] SPELL_EFFECT_HEAL BasePoints 12, DieSides 1, RealPointsPerLevel 0, TargetA ally, TargetB TARGET_UNIT_DEST_AREA_ALLY radius index 13 = 10 yd, MaxAffectedTargets 1). The ledger's seeking heal reading is the DBC value 13 ($803529m1 + $803529ppl1, ppl 0). Precondition 984954 prevents critical heals. Arm seek_base: Green Salve is cast at ally; ally2 stands at the lowest health, so the seek heal 803529 (at 5999 ms) lands on it; read 6700 ms after the cast: tooltip value 13 + int(0.244572 x 0) = 13 (the table row is {502981, 1, healing 0.244572} and {800902, 1, ...}). Control 0. Reference search 2026-11-30: coa-history spell 803529: 713 SPELL_HEAL events (min 69, max 993, mean 231, 171 crits) in 17 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502981,
+      "name": "Green Salve (the seeking heal on the lowest-health nearby ally at +20000 healing power: 4904)",
+      "kind": "metric_delta",
+      "variant": "seek_bh",
+      "label_suffix": "seek_bh",
+      "quote": "and heal them for ${$803529m1+$803529ppl1+$BH*0.244572}.",
+      "trigger_spell": 502981,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            500,
+            200000
+          ],
+          "ally2": [
+            300,
+            200000
+          ]
+        }
+      },
+      "before_expected": 0,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 803529,
+        "target": "ally2"
+      },
+      "expected": 4904,
+      "after_at_least": 4904,
+      "after_at_most": 4904,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "Green Salve 502981 (level 60 rank of 800902, BaseLevel 58, MaxLevel 64, instant cast, 15% base mana, category cooldown 10000 ms) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 51, DieSides 8, RealPointsPerLevel 0.46667, EffectAmplitude 1000 ms, DurationIndex 32 = 6000 ms: $o1 is the whole run, six ticks each 51 + int(2 x 0.46667) + [1..8] = [52, 59], so [312, 354] over $d. Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, EffectAmplitude 5999 ms ($t2), triggers the seeking heal 803529 (Effect[0] SPELL_EFFECT_HEAL BasePoints 12, DieSides 1, RealPointsPerLevel 0, TargetA ally, TargetB TARGET_UNIT_DEST_AREA_ALLY radius index 13 = 10 yd, MaxAffectedTargets 1). The ledger's seeking heal reading is the DBC value 13 ($803529m1 + $803529ppl1, ppl 0). Precondition 984954 prevents critical heals. Arm seek_bh: Green Salve is cast at ally; ally2 stands at the lowest health, so the seek heal 803529 (at 5999 ms) lands on it; read 6700 ms after the cast: tooltip value 13 + int(0.244572 x 20000) = 4904 (the table row is {502981, 1, healing 0.244572} and {800902, 1, ...}). Control 0. Reference search 2026-11-30: coa-history spell 803529: 713 SPELL_HEAL events (min 69, max 993, mean 231, 171 crits) in 17 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 502981,
+      "name": "Green Salve (without Book of Shadra the seek heal comes at the end of the duration: first heal on the other ally at 5999 ms)",
+      "kind": "metric_delta",
+      "variant": "seek_end",
+      "label_suffix": "seek_end",
+      "quote": "this will seek another nearby ally with the lowest health",
+      "trigger_spell": 502981,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            1000,
+            200000
+          ],
+          "ally2": [
+            1000,
+            200000
+          ]
+        }
+      },
+      "before_expected": 5999,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "event_first_ms",
+      "fields": {
+        "stream": "spell_heal",
+        "spell": 803529,
+        "target": "ally2",
+        "since_spell": 502981
+      },
+      "expected": 5999,
+      "tolerance": 250,
+      "observe_source": "Green Salve 502981 (level 60 rank of 800902, instant cast) Effect[1] SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE, EffectAmplitude 5999 ms ($t2), DurationIndex 32 = 6000 ms ($d), triggers the seeking heal 803529 (TargetA ally, TargetB TARGET_UNIT_DEST_AREA_ALLY radius index 13 = 10 yd, MaxAffectedTargets 1). AscensionVenomancerAuras.cpp:311-325: without Book of Shadra 705957 the seek happens once, at the end of the duration. Green Salve is cast at ally; the first seeking heal 803529 on ally2 (the other grouped ally) is read 6700 ms after the cast: 5999 +- 250 ms (excludes a seek at the tick of 3000 or 9000 ms, 10% off on both sides is 5400 and 6600). Same figure before and after the learn (the claim concerns the effect). Reference search 2026-11-30: coa-history spell 803529: 713 SPELL_HEAL events in 17 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 630868,
+      "name": "Rejuvenating Venom (the helper heals over 6 sec at 0 healing power: [198, 213])",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "heal a random ally within $630869a1 yds of your target for ${$630869m1*$<scalingbp>+$bh*0.092} over $630869d.",
+      "trigger_spell": 630869,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 630869,
+        "target": "ally"
+      },
+      "expected": 205,
+      "after_at_least": 198,
+      "after_at_most": 213,
+      "observe_source": "Rejuvenating Venom helper 630869 (BaseLevel 14, DurationIndex 32 = 6000 ms, instant) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 66, DieSides 6, Amplitude 2000 ms, TargetA TARGET_UNIT_DEST_AREA_ALLY radius index 10, MaxAffectedTargets 1 ($630869m1 = 66 + [1..6] = [67, 72]). $<scalingbp> is the SpellDescriptionVariables formula 182 named by 630869: at level 60 the server scales the base by 0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 3600 = 0.98743 (AscensionVenomancerVenomPayloads.cpp:73-91, ScalePeriodicBaseValue), so a tick is [66.16, 71.09], truncated [66, 71]. AscensionVenomancerData.h:164 row {630869, 0, healing 0.092} adds 0.092 x healing power (the tooltip's $bh): at 20000 +int(20000 x 0.092) = +1840. Three ticks (2000, 4000 and 6000 ms) make the total over $630869d. The proc that normally casts 630869 (20% on a cast, $h) is not exercised here: the helper is cast directly at the grouped ally, the Contagion 503857 pattern; precondition 984954 prevents critical heals. Arm heal_base: one real cast of 630869 at the grouped ally, read 6700 ms later with the grouped ally standing 35 yd from the caster (ally_offsets; the helper's TARGET_UNIT_DEST_AREA_ALLY with MaxAffectedTargets 1 picks one random ally within its radius index 10 = 30 yd of the ally, so the caster at 35 yd is no candidate and the ally takes every heal; the cast range index 5 reaches it): three ticks of [66, 71] = [198, 213] (excludes 0, two or four ticks and a missing term). Control 0. Reference search 2026-11-30: coa-history spell 630869: 9991 SPELL_PERIODIC_HEAL events (min 0, max 369, mean 124, 462 crits) in 61 logs; installed /srv/coa/server-data/dbc and pending_db_world govern.",
+      "ally_offsets": {
+        "ally": 35
+      }
+    },
+    {
+      "spell": 630868,
+      "name": "Rejuvenating Venom (the helper heals over 6 sec at +20000 healing power: [5718, 5733])",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "heal a random ally within $630869a1 yds of your target for ${$630869m1*$<scalingbp>+$bh*0.092} over $630869d.",
+      "trigger_spell": 630869,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 630869,
+        "target": "ally"
+      },
+      "expected": 5725,
+      "after_at_least": 5718,
+      "after_at_most": 5733,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "Rejuvenating Venom helper 630869 (BaseLevel 14, DurationIndex 32 = 6000 ms, instant) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 66, DieSides 6, Amplitude 2000 ms, TargetA TARGET_UNIT_DEST_AREA_ALLY radius index 10, MaxAffectedTargets 1 ($630869m1 = 66 + [1..6] = [67, 72]). $<scalingbp> is the SpellDescriptionVariables formula 182 named by 630869: at level 60 the server scales the base by 0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 3600 = 0.98743 (AscensionVenomancerVenomPayloads.cpp:73-91, ScalePeriodicBaseValue), so a tick is [66.16, 71.09], truncated [66, 71]. AscensionVenomancerData.h:164 row {630869, 0, healing 0.092} adds 0.092 x healing power (the tooltip's $bh): at 20000 +int(20000 x 0.092) = +1840. Three ticks (2000, 4000 and 6000 ms) make the total over $630869d. The proc that normally casts 630869 (20% on a cast, $h) is not exercised here: the helper is cast directly at the grouped ally, the Contagion 503857 pattern; precondition 984954 prevents critical heals. Arm heal_bh: one real cast of 630869 at the grouped ally, read 6700 ms later with the grouped ally standing 35 yd from the caster (ally_offsets; the helper's TARGET_UNIT_DEST_AREA_ALLY with MaxAffectedTargets 1 picks one random ally within its radius index 10 = 30 yd of the ally, so the caster at 35 yd is no candidate and the ally takes every heal; the cast range index 5 reaches it): three ticks of [66, 71] + 1840 = [5718, 5733] (excludes 0, two or four ticks and a missing term). Control 0. Reference search 2026-11-30: coa-history spell 630869: 9991 SPELL_PERIODIC_HEAL events (min 0, max 369, mean 124, 462 crits) in 61 logs; installed /srv/coa/server-data/dbc and pending_db_world govern.",
+      "ally_offsets": {
+        "ally": 35
+      }
+    },
+    {
+      "spell": 630868,
+      "name": "Rejuvenating Venom (activation lasts $d, 2 h: remaining duration read)",
+      "kind": "metric_delta",
+      "variant": "duration_remaining",
+      "label_suffix": "duration_remaining",
+      "quote": "Activate Rejuvenating Venom for $d,",
+      "trigger_spell": 630868,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 630868
+      },
+      "expected": 7200000,
+      "after_at_least": 7195000,
+      "after_at_most": 7200000,
+      "tolerance": 0,
+      "observe_source": "630868 DurationIndex 367 = 7200000 ms ($d, SpellDuration.dbc), cast time index 4 = 1000 ms, Effect[0] aura 42 proc trigger on the caster. A real cast of 630868 at the caster: the aura is absent before it (0) and its remaining duration reads between 7195000 and 7200000 ms 1500 ms after it (expected less the steps elapsed since the cast). This is a readback of the applied aura, not an expiry pair: the expiry scenario of a 7200000 ms aura exceeds hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms), as for the other Venoms (805731 duration_remaining). Reference search 2026-11-30: coa-history spell 630868: 5 SPELL_CAST_START, 5 SPELL_AURA_APPLIED in 4 logs; installed /srv/coa/server-data/dbc and pending_db_world govern."
+    },
+    {
+      "spell": 503851,
+      "name": "Contagion (the burst reaches the target and 7 more enemies within 8 yd)",
+      "kind": "fixed_count",
+      "variant": "burst",
+      "quote": "to $503857i enemies within $503857a yds.",
+      "expected": 7,
+      "radius": 8.0,
+      "cast_spell": 503857,
+      "target_rank": 503857,
+      "learn": [
+        503851
+      ],
+      "radius_reason": "Contagion burst 503857 (cast at the first dummy directly, as Templar Lightkeeper 560835 casts 561277: the proc path is the 30% $h of 503851, not exercised here) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, TargetA TARGET_UNIT_DEST_AREA_ENEMY and TargetB DEST_ENEMY, EffectRadiusIndex 14 (8 yd, the $503857a token) and MaxAffectedTargets 8 ($503857i): a cast must strike the dummy and 7 more inside 8 yd of it (8 enemies in all, $503857i: the count includes the primary, as for Claw Strike 503172 and Lightkeeper 560835) and never the extra dummies beyond that count (9 are offered inside the radius, one more stands beyond it). AscensionVenomancerEvents.cpp:157-171 casts 503857 at the target and nearby enemies within Radius(503857) up to MaxAffectedTargets. Reference search 2026-11-30: coa-history spell 503851 and 503857: 0 events in 186 logs; installed /srv/coa/server-data/dbc governs."
+    },
+    {
+      "spell": 503851,
+      "name": "Contagion (burst damage at spell power 0: [88, 93])",
+      "kind": "metric_delta",
+      "variant": "burst_base",
+      "label_suffix": "burst_base",
+      "quote": "dealing ${$503857m1*$<scalingbp>+$sps*0.2} Shadow damage",
+      "trigger_spell": 503857,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 503857,
+        "target": "dummy"
+      },
+      "expected": 90,
+      "after_at_least": 88,
+      "after_at_most": 93,
+      "observe_source": "Contagion burst 503857 (BaseLevel 33, instant) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 91, DieSides 1 ($503857m1 = 92), Shadow, MaxAffectedTargets 8. $<scalingbp> resolves to the SpellDescriptionVariables formula 182 named by 503857: 0.98743 at level 60 (0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 3600), so the tooltip is 92 x 0.98743 = 90.84 + 0.2 x spell power. AscensionVenomancerData.h:102 row {503857, 0, sp 0.2, school Shadow}. The burst is cast at the dummy directly (the proc 30% $h is not exercised); precondition 984954 prevents critical hits and the no-resist aura 823764 (set by the harness, as for Protogenesis 707620) keeps the partial resist roll from lowering the hit (without it the first exploratory run read 63 and 72 at spell power 0 and 3272 and 3681 at 20000: partial resists of the level 60 caster against the dummy); the caster's spell hit rating is 10000. Arm burst_base: one real cast of 503857 at the dummy, read 1500 ms later: 90.84 + 0.2 x 0 = 90.84, band [88, 93] (excludes 0, the missing term and a doubled hit). Control 0. Reference search 2026-11-30: coa-history spell 503851 / 503857: 0 events in 186 logs; installed /srv/coa/server-data/dbc governs."
+    },
+    {
+      "spell": 503851,
+      "name": "Contagion (burst damage at spell power 20000: [3886, 4296])",
+      "kind": "metric_delta",
+      "variant": "burst_sp",
+      "label_suffix": "burst_sp",
+      "quote": "dealing ${$503857m1*$<scalingbp>+$sps*0.2} Shadow damage",
+      "trigger_spell": 503857,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 503857,
+        "target": "dummy"
+      },
+      "expected": 4091,
+      "after_at_least": 3886,
+      "after_at_most": 4296,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "Contagion burst 503857 (BaseLevel 33, instant) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 91, DieSides 1 ($503857m1 = 92), Shadow, MaxAffectedTargets 8. $<scalingbp> resolves to the SpellDescriptionVariables formula 182 named by 503857: 0.98743 at level 60 (0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 3600), so the tooltip is 92 x 0.98743 = 90.84 + 0.2 x spell power. AscensionVenomancerData.h:102 row {503857, 0, sp 0.2, school Shadow}. The burst is cast at the dummy directly (the proc 30% $h is not exercised); precondition 984954 prevents critical hits and the no-resist aura 823764 (set by the harness, as for Protogenesis 707620) keeps the partial resist roll from lowering the hit (without it the first exploratory run read 63 and 72 at spell power 0 and 3272 and 3681 at 20000: partial resists of the level 60 caster against the dummy); the caster's spell hit rating is 10000. Arm burst_sp: one real cast of 503857 at the dummy, read 1500 ms later: 90.84 + 0.2 x 20000 = 4090.84, band [3886, 4296] (excludes 0, the missing term and a doubled hit). Control 0. Reference search 2026-11-30: coa-history spell 503851 / 503857: 0 events in 186 logs; installed /srv/coa/server-data/dbc governs."
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (the Rejuvenating Venom 630869 it casts (the helper heals over 6 sec at 0 healing power: [198, 213])",
+      "kind": "metric_delta",
+      "variant": "heal_base",
+      "label_suffix": "heal_base",
+      "quote": "causing all damage taken to cast",
+      "trigger_spell": 630869,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 630869,
+        "target": "ally"
+      },
+      "expected": 205,
+      "after_at_least": 198,
+      "after_at_most": 213,
+      "observe_source": "Rejuvenating Venom helper 630869 (BaseLevel 14, DurationIndex 32 = 6000 ms, instant) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 66, DieSides 6, Amplitude 2000 ms, TargetA TARGET_UNIT_DEST_AREA_ALLY radius index 10, MaxAffectedTargets 1 ($630869m1 = 66 + [1..6] = [67, 72]). $<scalingbp> is the SpellDescriptionVariables formula 182 named by 630869: at level 60 the server scales the base by 0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 3600 = 0.98743 (AscensionVenomancerVenomPayloads.cpp:73-91, ScalePeriodicBaseValue), so a tick is [66.16, 71.09], truncated [66, 71]. AscensionVenomancerData.h:164 row {630869, 0, healing 0.092} adds 0.092 x healing power (the tooltip's $bh): at 20000 +int(20000 x 0.092) = +1840. Three ticks (2000, 4000 and 6000 ms) make the total over $630869d. Lifeblood 804963 Effect[0] aura 42 PROC_TRIGGER_SPELL casts the same helper 630869 whenever the caster takes damage (the heal arms are the helper's value; the trigger on damage taken is not exercised here): the helper is cast directly at the grouped ally, the Contagion 503857 pattern; precondition 984954 prevents critical heals. Arm heal_base: one real cast of 630869 at the grouped ally, read 6700 ms later with the grouped ally standing 35 yd from the caster (ally_offsets; the helper's TARGET_UNIT_DEST_AREA_ALLY with MaxAffectedTargets 1 picks one random ally within its radius index 10 = 30 yd of the ally, so the caster at 35 yd is no candidate and the ally takes every heal; the cast range index 5 reaches it): three ticks of [66, 71] = [198, 213] (excludes 0, two or four ticks and a missing term). Control 0. Reference search 2026-11-30: coa-history spell 630869: 9991 SPELL_PERIODIC_HEAL events (min 0, max 369, mean 124, 462 crits) in 61 logs; installed /srv/coa/server-data/dbc and pending_db_world govern.",
+      "ally_offsets": {
+        "ally": 35
+      }
+    },
+    {
+      "spell": 804963,
+      "name": "Lifeblood (the Rejuvenating Venom 630869 it casts (the helper heals over 6 sec at +20000 healing power: [5718, 5733])",
+      "kind": "metric_delta",
+      "variant": "heal_bh",
+      "label_suffix": "heal_bh",
+      "quote": "causing all damage taken to cast",
+      "trigger_spell": 630869,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          500,
+          200000
+        ]
+      },
+      "before_expected": 0,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 630869,
+        "target": "ally"
+      },
+      "expected": 5725,
+      "after_at_least": 5718,
+      "after_at_most": 5733,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "Rejuvenating Venom helper 630869 (BaseLevel 14, DurationIndex 32 = 6000 ms, instant) Effect[0] SPELL_AURA_PERIODIC_HEAL BasePoints 66, DieSides 6, Amplitude 2000 ms, TargetA TARGET_UNIT_DEST_AREA_ALLY radius index 10, MaxAffectedTargets 1 ($630869m1 = 66 + [1..6] = [67, 72]). $<scalingbp> is the SpellDescriptionVariables formula 182 named by 630869: at level 60 the server scales the base by 0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 3600 = 0.98743 (AscensionVenomancerVenomPayloads.cpp:73-91, ScalePeriodicBaseValue), so a tick is [66.16, 71.09], truncated [66, 71]. AscensionVenomancerData.h:164 row {630869, 0, healing 0.092} adds 0.092 x healing power (the tooltip's $bh): at 20000 +int(20000 x 0.092) = +1840. Three ticks (2000, 4000 and 6000 ms) make the total over $630869d. Lifeblood 804963 Effect[0] aura 42 PROC_TRIGGER_SPELL casts the same helper 630869 whenever the caster takes damage (the heal arms are the helper's value; the trigger on damage taken is not exercised here): the helper is cast directly at the grouped ally, the Contagion 503857 pattern; precondition 984954 prevents critical heals. Arm heal_bh: one real cast of 630869 at the grouped ally, read 6700 ms later with the grouped ally standing 35 yd from the caster (ally_offsets; the helper's TARGET_UNIT_DEST_AREA_ALLY with MaxAffectedTargets 1 picks one random ally within its radius index 10 = 30 yd of the ally, so the caster at 35 yd is no candidate and the ally takes every heal; the cast range index 5 reaches it): three ticks of [66, 71] + 1840 = [5718, 5733] (excludes 0, two or four ticks and a missing term). Control 0. Reference search 2026-11-30: coa-history spell 630869: 9991 SPELL_PERIODIC_HEAL events (min 0, max 369, mean 124, 462 crits) in 61 logs; installed /srv/coa/server-data/dbc and pending_db_world govern.",
+      "ally_offsets": {
+        "ally": 35
+      }
+    },
+    {
+      "spell": 630868,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 630868,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 630868
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Rejuvenating Venom (a third Venom is refused with two active)",
+      "variant": "cap_blocked",
+      "label_suffix": "cap_blocked",
+      "setup_casts": [
+        805731,
+        805775
+      ],
+      "expected": 0,
+      "observe_source": "AscensionVenomancerVenoms.cpp:CheckSelection refuses an activation with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW when the player already owns two other Venoms (MAX_UNIQUE_VENOMS 2). Arm: 805731 and 805775 are cast for real (1000 ms cast, 304 mana each), then 630868 is cast: its aura reads 0. Control entry cap_allowed: with one other Venom active the same cast gives the aura (1), so the refusal is the cap and not a failed cast. Reference search 2026-11-30 (coa-history spell, 186 logs): 630868: 5 casts and 5 aura applications in 4 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 630868,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 630868,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 630868
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Rejuvenating Venom (a second Venom is accepted with one active)",
+      "variant": "cap_allowed",
+      "label_suffix": "cap_allowed",
+      "setup_casts": [
+        805731
+      ],
+      "expected": 1,
+      "observe_source": "Control of cap_blocked: 805731 is cast for real, then 630868: its aura reads 1 (two unique Venoms are allowed). Reference search 2026-11-30 (coa-history spell, 186 logs): 630868: 5 casts and 5 aura applications in 4 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803183,
+      "name": "Beetle Form (the cast shapeshifts the caster)",
+      "kind": "metric_delta",
+      "variant": "form",
+      "label_suffix": "form",
+      "quote": "Shapeshift into Beetle Form",
+      "trigger_spell": 803183,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 803183
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "A real Beetle Form 803183 cast puts the form aura 803183 (Effect[1] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 53) on the caster: 0 before, 1 after (mana set to 1500 for the 25 + 30% cost). The ability gate of the form (CasterAuraSpell 803183 on Claw Strike 503172 and the other Beetle abilities) is proven by the abilities' own entries. Reference search 2026-11-30: coa-history spell 803183: 465 SPELL_CAST_SUCCESS and 465 SPELL_AURA_APPLIED in 90 logs; installed /srv/coa/server-data/dbc governs."
+    },
+    {
+      "spell": 803183,
+      "name": "Beetle Form (a Polymorph does not land)",
+      "kind": "metric_delta",
+      "variant": "polymorph_aura",
+      "label_suffix": "polymorph_aura",
+      "quote": "While active, you are immune to polymorph effects",
+      "trigger_spell": 630872,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "setup_casts": [
+        803183
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 13323
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1600,
+      "expire_ms": 25000,
+      "strike": {
+        "spell": 13323,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1000
+      },
+      "observe_source": "Beetle Form 803183 \"you are immune to polymorph effects\". AscensionVenomancerAuras.cpp:35 and :241 (the form set 800841, 803183, 804980, 800912) applies IMMUNITY_MECHANIC MECHANIC_POLYMORPH while the form is up. Polymorph 13323 (Mechanic 17, a creature cast) is cast at the caster by a striker 1000 ms after a no-effect Remove Venoms 630872 cast without the form (before phase, control: aura 13323 reads 1) and with a real Beetle Form cast first (after phase: reads 0). Same layout as Weaver Form 804980 polymorph_aura. Reference search 2026-11-30: coa-history spell 803183: 465 casts in 90 logs; installed /srv/coa/server-data/dbc governs."
     }
   ],
   "player_observations": [],
