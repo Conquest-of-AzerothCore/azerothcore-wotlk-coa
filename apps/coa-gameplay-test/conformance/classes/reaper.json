@@ -16412,6 +16412,62 @@
       "kind": "metric_delta",
       "trigger_spell": 561376,
       "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 562313
+      },
+      "before_expected": 0,
+      "name": "Soulstone Lure (two taunt applications 9.5 sec after the lure)",
+      "variant": "lure_period_2",
+      "label_suffix": "lure_period_2",
+      "expected": 2,
+      "wait_ms": 9500,
+      "observe_source": "Expected written before the run (M-r12-2, second design of the period). Soulstone Lure 561376 (CastingTimeIndex 1, Speed 0) summons the lure 557911, whose LureAI::IsSummonedBy (AscensionReaperSpellContracts.cpp:176-189) casts 561826 on it at once: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313, EffectAmplitude 5000 ms ($561826t1 = 5 sec), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (a tick at apply), so 562313 (instant, taunt MOD_TAUNT + ATTACK_ME on area enemies within 10 yd, DurationIndex 27 = 3000 ms) lands on the dummy at L, L + P, L + 2P after the lure cast. aura_apply_count of 562313 on the dummy counts every Unit::_ApplyAura and every stack/refresh application (CoAGameplayTest.cpp AuraApplyCounter, OnAuraApply at Unit.cpp:5542 and :5683), so each tick counts; the 3000 ms taunt is gone before the next tick anyway (lure_taunt_gone). L lies under 500 ms (lure_taunt reads the taunt at 500 ms) and is a few world ticks here (instant cast, no missile); the simulated clock steps at most 25 ms (lot C prove-49 result.json max_step_ms 25), so a read lags its wait by at most 25 ms. The pair 2 at 9500 ms and 3 at 10900 ms brackets the period: 2 at 9500 needs L + 2P > 9500, P > 4550 with L <= 400; 3 at 10900 needs L + 2P <= 10925, P <= 5463; [4550, 5463] lies inside the 10% bracket [4500, 5500] around 5000 (ADR 1390 (b)), and a 4500 ms or 5500 ms period fails one of the two reads. Real Underwalk 800797 first (561376 needs stealth and form 30), dummy 36 (passive, never attacks the lure, so no horror). Control: no lure cast in the before phase, 0. Reference search 2026-11-30: coa-history Soulstone Lure and 562313: 0 events in 186 logs; nothing found beyond the tooltip and Spell.dbc. This read: 2 applications (ticks at L and L + P) at 9500 ms."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 562313
+      },
+      "before_expected": 0,
+      "name": "Soulstone Lure (three taunt applications 10.9 sec after the lure)",
+      "variant": "lure_period_3",
+      "label_suffix": "lure_period_3",
+      "expected": 3,
+      "wait_ms": 10900,
+      "observe_source": "Expected written before the run (M-r12-2, second design of the period). Soulstone Lure 561376 (CastingTimeIndex 1, Speed 0) summons the lure 557911, whose LureAI::IsSummonedBy (AscensionReaperSpellContracts.cpp:176-189) casts 561826 on it at once: Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313, EffectAmplitude 5000 ms ($561826t1 = 5 sec), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (a tick at apply), so 562313 (instant, taunt MOD_TAUNT + ATTACK_ME on area enemies within 10 yd, DurationIndex 27 = 3000 ms) lands on the dummy at L, L + P, L + 2P after the lure cast. aura_apply_count of 562313 on the dummy counts every Unit::_ApplyAura and every stack/refresh application (CoAGameplayTest.cpp AuraApplyCounter, OnAuraApply at Unit.cpp:5542 and :5683), so each tick counts; the 3000 ms taunt is gone before the next tick anyway (lure_taunt_gone). L lies under 500 ms (lure_taunt reads the taunt at 500 ms) and is a few world ticks here (instant cast, no missile); the simulated clock steps at most 25 ms (lot C prove-49 result.json max_step_ms 25), so a read lags its wait by at most 25 ms. The pair 2 at 9500 ms and 3 at 10900 ms brackets the period: 2 at 9500 needs L + 2P > 9500, P > 4550 with L <= 400; 3 at 10900 needs L + 2P <= 10925, P <= 5463; [4550, 5463] lies inside the 10% bracket [4500, 5500] around 5000 (ADR 1390 (b)), and a 4500 ms or 5500 ms period fails one of the two reads. Real Underwalk 800797 first (561376 needs stealth and form 30), dummy 36 (passive, never attacks the lure, so no horror). Control: no lure cast in the before phase, 0. Reference search 2026-11-30: coa-history Soulstone Lure and 562313: 0 events in 186 logs; nothing found beyond the tooltip and Spell.dbc. This read: 3 applications (ticks at L, L + P and L + 2P) at 10900 ms."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
       "measure_actor": "caster",
       "cast_in_before": false,
       "setup_casts": [
@@ -21061,6 +21117,14 @@
         "807740 behaviour_expiry lockout"
       ],
       "arithmetic": "$d = 807740 DurationIndex 27 = SpellDuration 3000 ms (server DBC set 4e4ed9ba): lockout reads the Arcane school prohibited 2876..2926 ms after the interrupt and free 3026..3126 ms after it, an end inside 2876..3126 ms (lot A prove-27)"
+    },
+    {
+      "label": "561376 effect_value #3",
+      "checked_by": [
+        "561376 behaviour_metric_delta lure_period_2",
+        "561376 behaviour_metric_delta lure_period_3"
+      ],
+      "arithmetic": "$/1000;561826t1 = 561826 EffectAmplitude[0] 5000 ms / 1000 = 5 sec (server DBC set 4e4ed9ba); lure_period_2 reads 2 taunt applications on the dummy at 9500 ms and lure_period_3 reads 3 at 10900 ms after the lure (first tick at apply, SPELL_ATTR5_EXTRA_INITIAL_PERIOD): 4550 < P <= 5463 ms, inside the 10% bracket [4500, 5500] (ADR 1390 (b))"
     }
   ]
 }

@@ -1831,7 +1831,9 @@
       "561376 behaviour_metric_delta lure_taunt_gone",
       "561376 behaviour_metric_delta lure_taunt_again",
       "561376 behaviour_metric_delta lure_held",
-      "561376 behaviour_metric_delta lure_gone"
+      "561376 behaviour_metric_delta lure_gone",
+      "561376 behaviour_metric_delta lure_period_2",
+      "561376 behaviour_metric_delta lure_period_3"
     ],
     "kind": "claim",
     "evidence": "behaviour",
