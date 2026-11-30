@@ -9,7 +9,7 @@ from procs import Z_99, band_trials_needed, rate_band, wilson_interval
 from profile import (CASTER, DBC_DIR, base_steps, measurement, off_hand_steps, off_hand_weapon, one_hand_main,
                      player_fixture)
 from tooltip import Records
-from values import CAST_MARGIN_MS, Expectation, TARGET, armed_for, dataset
+from values import CAST_MARGIN_MS, Expectation, TARGET, armed_for, dataset, fixture_health_step
 
 KIND = 'aura_keep_rate'
 ORDER = 43
@@ -17,6 +17,18 @@ MAXIMUM_STEPS = 10000
 CONTROL = 'control'
 TREATMENT = 'treatment'
 KEEP_METRIC = 'aura'
+TAKEN_HIT_FIELD = 'taken_hit_consumer'
+TAKEN_HIT_KEYS = frozenset({'striker_entry', 'spell', 'interval_ms'})
+STRIKER = 'striker'
+MINIMUM_STRIKE_INTERVAL_MS = 500
+LANDED_METRIC = 'spell_damage_count'
+
+
+@dataclass(frozen=True)
+class TakenHit:
+    striker_entry: int
+    spell: int
+    interval_ms: int
 
 
 @dataclass(frozen=True)
@@ -37,6 +49,7 @@ class AuraKeepRateSpec:
     label_suffix: str = 'keep_rate'
     aura_stacks: int = 1
     treatment_setup_casts: tuple[int, ...] = ()
+    taken_hit: TakenHit | None = None
 
 
 def aura_keep_rate_spec(entry: dict) -> AuraKeepRateSpec:
@@ -47,11 +60,23 @@ def aura_keep_rate_spec(entry: dict) -> AuraKeepRateSpec:
                             tuple(int(spell) for spell in entry.get('learn', ())),
                             None if entry.get('off_hand_item') is None else int(entry['off_hand_item']),
                             int(entry.get('parts', 1)), entry.get('label_suffix', 'keep_rate'),
-                            int(entry.get('aura_stacks', 1)), treatment_setup_casts(entry))
+                            int(entry.get('aura_stacks', 1)), treatment_setup_casts(entry),
+                            taken_hit_consumer(entry))
     if spec.aura_stacks < 1:
         raise ValueError(f'{spec.spell} {KIND} sets aura_stacks of at least 1')
     if not 0 < spec.chance_pct < 100 or spec.trials < 1 or spec.control_trials < 1:
         raise ValueError(f'{spec.spell} {KIND} needs a keep chance below 100%, trials and control trials')
+    if spec.taken_hit is not None:
+        if spec.treatment_setup_casts or spec.off_hand_item is not None or spec.aura_stacks != 1:
+            raise ValueError(f'{spec.spell} {KIND} {TAKEN_HIT_FIELD} takes no treatment_setup_casts or off_hand_item '
+                             f'and one stack, so that a consumed stack reads the aura absent')
+        if not spec.consumer == spec.control_spell == spec.taken_hit.spell:
+            raise ValueError(f'{spec.spell} {KIND} {TAKEN_HIT_FIELD} makes the strike {spec.taken_hit.spell} the '
+                             f'consumer and the control, so consumer and control_spell name it')
+        if spec.spell in spec.learn:
+            raise ValueError(f'{spec.spell} {KIND} {TAKEN_HIT_FIELD} learns {spec.spell} after the control arm, so '
+                             f'learn must not list it')
+        return spec
     if spec.treatment_setup_casts and spec.control_spell != spec.consumer:
         raise ValueError(f'{spec.spell} {KIND} treatment_setup_casts makes the control the consumer {spec.consumer} '
                          f'without them, so control_spell is the consumer')
@@ -68,6 +93,18 @@ def treatment_setup_casts(entry: dict) -> tuple[int, ...]:
             or len(set(raw)) != len(raw):
         raise ValueError(f'{entry["spell"]} {KIND} treatment_setup_casts is a list of distinct spell ids, not {raw!r}')
     return tuple(raw)
+
+
+def taken_hit_consumer(entry: dict) -> TakenHit | None:
+    raw = entry.get(TAKEN_HIT_FIELD)
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != TAKEN_HIT_KEYS \
+            or any(type(raw[key]) is not int or raw[key] < 1 for key in TAKEN_HIT_KEYS) \
+            or raw['interval_ms'] < MINIMUM_STRIKE_INTERVAL_MS:
+        raise ValueError(f'{entry["spell"]} {KIND} {TAKEN_HIT_FIELD} is {{"striker_entry": creature entry, "spell": '
+                         f'strike spell, "interval_ms": at least {MINIMUM_STRIKE_INTERVAL_MS}}}, not {raw!r}')
+    return TakenHit(raw['striker_entry'], raw['spell'], raw['interval_ms'])
 
 
 def residual_failure(chance: float, trials: int) -> float | None:
@@ -95,6 +132,18 @@ def setup_sentence(records: Records, spec: AuraKeepRateSpec) -> str:
             f'{CAST_MARGIN_MS} ms before the shortest of their durations; they are never set by a fixture. Each '
             f'treatment trial reads them on the caster before its cast, and a trial without one is no trial. The '
             f'control is the consumer without them: no control cast may keep {spec.aura}.')
+
+
+def taken_hit_sentence(spec: AuraKeepRateSpec) -> str:
+    if spec.taken_hit is None:
+        return ''
+    strike = spec.taken_hit
+    return (f' Taken-hit consumer: a stationary passive {STRIKER} (entry {strike.striker_entry}) casts {strike.spell} '
+            f'at the caster in every trial of both arms, the caster at full health of the fixture before it and '
+            f'{spec.aura} refilled to {spec.aura_stacks} stack(s); {spec.aura} is read {strike.interval_ms} ms later '
+            f'with the cumulative landed hits of {strike.spell} on the caster, and a trial whose strike did not land '
+            f'exactly once is no trial. The control arm strikes before {spec.spell} is learned and must keep '
+            f'{spec.aura} in no trial; {spec.spell} is learned between the arms.')
 
 
 def fixture_sentence(spec: AuraKeepRateSpec) -> str:
@@ -139,6 +188,38 @@ def treatment_steps(records: Records, spec: AuraKeepRateSpec) -> list[dict]:
     return steps
 
 
+def landed_label(prefix: str, arm: str, trial: int) -> str:
+    return keep_label(prefix, arm, trial, 'landed')
+
+
+def landed_step(spec: AuraKeepRateSpec, arm: str, trial: int) -> dict:
+    return measurement(landed_label(label_prefix(spec.spell, spec.label_suffix), arm, trial), CASTER, LANDED_METRIC,
+                       spell=spec.taken_hit.spell, target=CASTER, caster=STRIKER)
+
+
+def taken_hit_trial_steps(spec: AuraKeepRateSpec, arm: str, trial: int) -> list[dict]:
+    fixtures = [] if arm == TREATMENT else [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks}
+                                            for aura, stacks in spec.control_auras]
+    prefix = label_prefix(spec.spell, spec.label_suffix)
+    return ([fixture_health_step(CASTER, 100)] + fixtures
+            + [{'action': 'set_aura', 'actor': CASTER, 'spell': spec.aura, 'stacks': spec.aura_stacks},
+               {'action': 'cast', 'actor': STRIKER, 'spell': spec.taken_hit.spell, 'target': CASTER},
+               {'action': 'wait', 'ms': spec.taken_hit.interval_ms},
+               measurement(keep_label(prefix, arm, trial, 'aura'), CASTER, KEEP_METRIC, spell=spec.aura),
+               landed_step(spec, arm, trial)])
+
+
+def taken_hit_arm_steps(spec: AuraKeepRateSpec, arm: str, trials: int) -> list[dict]:
+    return [landed_step(spec, arm, 0)] + [step for trial in range(1, trials + 1)
+                                           for step in taken_hit_trial_steps(spec, arm, trial)]
+
+
+def striker_fixture(class_file: dict, spec: AuraKeepRateSpec) -> dict:
+    from behaviours import STRIKER_DISTANCE, STRIKER_HEALTH
+    return {'id': STRIKER, 'owner': CASTER, 'entry': spec.taken_hit.striker_entry, 'level': class_file['level'],
+            'health': STRIKER_HEALTH, 'distance': STRIKER_DISTANCE, 'reaction': 0, 'stationary': True}
+
+
 def trial_steps(records: Records, spec: AuraKeepRateSpec, arm: str, trial: int) -> list[dict]:
     spell = spec.consumer if arm == TREATMENT else spec.control_spell
     fixtures = [] if arm == TREATMENT else [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': stacks}
@@ -155,7 +236,7 @@ def aura_keep_rate_scenario(class_file: dict, spec: AuraKeepRateSpec) -> tuple[d
     entry = behaviour_entry(records, spec.spell, spec.name, KIND, spec.quote, spec.chance_pct)
     equip = []
     if spec.off_hand_item is None:
-        class_file = armed_for(class_file, records, spec.consumer)
+        class_file = class_file if spec.taken_hit else armed_for(class_file, records, spec.consumer)
     else:
         off_hand_weapon(class_file, spec.off_hand_item)
         class_file = one_hand_main(class_file)
@@ -164,11 +245,18 @@ def aura_keep_rate_scenario(class_file: dict, spec: AuraKeepRateSpec) -> tuple[d
         equip = off_hand_steps(spec.off_hand_item)
     learned = ((*spec.learn, spec.consumer, spec.control_spell) if not spec.treatment_setup_casts
                else tuple(dict.fromkeys((*spec.learn, spec.consumer, *spec.treatment_setup_casts))))
+    if spec.taken_hit is not None:
+        learned = tuple(dict.fromkeys(spec.learn))
     steps = base_steps(class_file) + equip + [{'action': 'learn', 'actor': CASTER, 'spell': spell}
                                               for spell in learned]
-    for trial in range(1, spec.control_trials + 1):
-        steps += trial_steps(records, spec, CONTROL, trial)
-    steps += treatment_steps(records, spec)
+    if spec.taken_hit is not None:
+        steps += (taken_hit_arm_steps(spec, CONTROL, spec.control_trials)
+                  + [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell}]
+                  + taken_hit_arm_steps(spec, TREATMENT, spec.trials))
+    else:
+        for trial in range(1, spec.control_trials + 1):
+            steps += trial_steps(records, spec, CONTROL, trial)
+        steps += treatment_steps(records, spec)
     if len(steps) > MAXIMUM_STEPS:
         raise ValueError(f'{spec.spell} {KIND} needs {len(steps)} steps, more than {MAXIMUM_STEPS}')
     scenario = {
@@ -180,9 +268,9 @@ def aura_keep_rate_scenario(class_file: dict, spec: AuraKeepRateSpec) -> tuple[d
                      f'{spec.consumer} at the dummy keep it with {spec.chance_pct:g}% chance. A cast that failed is '
                      f'no trial. Pooled over the parts, the kept share must hold {spec.chance_pct:g}% in a Wilson '
                      f'99% interval inside the G-20 band.' + fixture_sentence(spec) + setup_sentence(records, spec)
-                     + sizing_sentence(spec)),
+                     + taken_hit_sentence(spec) + sizing_sentence(spec)),
         'players': [player_fixture(class_file)],
-        'creatures': [creature_fixture(class_file)],
+        'creatures': [creature_fixture(class_file)] + ([striker_fixture(class_file, spec)] if spec.taken_hit else []),
         'steps': steps}
     model = {'kind': KIND, 'metric': KEEP_METRIC, 'quote': entry.quote, 'chance_pct': spec.chance_pct,
              'minimum_trials': band_trials_needed(spec.chance_pct / 100),
@@ -190,13 +278,40 @@ def aura_keep_rate_scenario(class_file: dict, spec: AuraKeepRateSpec) -> tuple[d
              'arms': {CONTROL: spec.control_trials, TREATMENT: spec.trials}}
     if spec.treatment_setup_casts:
         model['setup_casts'] = list(spec.treatment_setup_casts)
+    if spec.taken_hit is not None:
+        model[TAKEN_HIT_FIELD] = {'striker': STRIKER, 'striker_entry': spec.taken_hit.striker_entry,
+                                  'spell': spec.taken_hit.spell, 'interval_ms': spec.taken_hit.interval_ms}
     expectation = Expectation(label_prefix(spec.spell, spec.label_suffix), BEHAVIOUR_METRIC_DELTA,
                               spec.spell, spec.consumer, None, f'{spec.chance_pct:g}%',
                               prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps)), [expectation]
 
 
+def counted_taken_hits(run: Run, model: dict) -> tuple[dict, str | None]:
+    counts = {CONTROL: [0, 0, 0, 0], TREATMENT: [0, 0, 0, 0]}
+    for arm, count in model['arms'].items():
+        start = landed_label(model['prefix'], arm, 0)
+        if run.values.get(start) is None:
+            return counts, missing_measurement(run, start)
+        landed = run.values[start]
+        for trial in range(1, count + 1):
+            aura, hits = keep_label(model['prefix'], arm, trial, 'aura'), landed_label(model['prefix'], arm, trial)
+            for read in (aura, hits):
+                if run.values.get(read) is None:
+                    return counts, missing_measurement(run, read)
+            tally = counts[arm]
+            added, landed = run.values[hits] - landed, run.values[hits]
+            if added != 1:
+                tally[2] += 1
+                continue
+            tally[0] += 1
+            tally[1] += run.values[aura] != 0
+    return counts, None
+
+
 def counted_trials(run: Run, model: dict) -> tuple[dict, str | None]:
+    if model.get(TAKEN_HIT_FIELD):
+        return counted_taken_hits(run, model)
     counts = {CONTROL: [0, 0, 0, 0], TREATMENT: [0, 0, 0, 0]}
     for arm, count in model['arms'].items():
         for trial in range(1, count + 1):
@@ -229,7 +344,13 @@ def keep_rate_verdict(base: Verdict, runs: list[Run], model: dict) -> Verdict:
     detail = {'control_trials': control[0], 'control_kept': control[1], 'control_failed': control[2],
               'trials': treatment[0], 'kept': treatment[1], 'failed': treatment[2], 'parts': len(runs)}
     setup = model.get('setup_casts')
-    if setup:
+    if model.get(TAKEN_HIT_FIELD):
+        if control[0] == 0 or control[1] != 0:
+            return replace(base, status='unmeasured' if control[0] == 0 else 'alert', detail=detail,
+                           explanation=f'control before {base.spell_id} is learned: {control[1]} of {control[0]} '
+                                       f'landed strikes kept the aura ({control[2]} strikes not landed once); no '
+                                       f'control strike may keep it')
+    elif setup:
         detail['setup_absent'] = treatment[3]
         if control[0] == 0 or control[1] != 0:
             return replace(base, status='unmeasured' if control[0] == 0 else 'alert', detail=detail,
