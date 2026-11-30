@@ -292,6 +292,7 @@ void ApplyContracts(SpellInfo* info)
 namespace
 {
 using namespace AscensionTemplar;
+thread_local SpellInfo const* DivineTrampleFrame = nullptr;
 float Mitigation(Player* player, Unit* attacker, uint32 school)
 {
     float factor = 1.0f;
@@ -377,13 +378,19 @@ class templar_scaling : public UnitScript
             return;
         CancelStockEffectRealPointsPerLevel(caster, info, index, value);
         if (info->Id == 527269 && index == 0)
+        {
+            DivineTrampleFrame = info;
             value = float(Amount(527270, 2, player));
+            DivineTrampleFrame = nullptr;
+        }
         if (info->Id == 803160 && index == 0)
             value = float(Amount(player->HasAura(803844) ? 803844 : 803159, 0, player));
         for (auto const& row : TemplarCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
-                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                bool const trample = DivineTrampleFrame && info->Id == 527270 && index == EFFECT_2;
+                AscensionBattlegroundCombat::StatTermReader const terms(player, trample ? DivineTrampleFrame : info,
+                                                                        trample ? uint8(EFFECT_0) : index);
                 float power = float(row.heal ? terms.HealingPower(SpellSchoolMask(row.school))
                                              : terms.SpellPower(SpellSchoolMask(row.school)));
                 value += row.ap * terms.AttackPower(BASE_ATTACK) + row.sp * std::max(0.0f, power) +
