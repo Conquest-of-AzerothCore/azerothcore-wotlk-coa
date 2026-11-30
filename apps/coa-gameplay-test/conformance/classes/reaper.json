@@ -5679,6 +5679,40 @@
         803995
       ],
       "observe_source": "M-r6-9 (b), ADR 1412; Sizing: 38 parts of 280 casts = 10,640 (one scenario holds about 290 casts at 1.8 s each under the 540 s cap) (the band needs 10,618, M-r7-8); control 4 casts per part (152). G-20 step 1 (prove-19, 300 per arm): 149/300 and 164/300 kept, control 0/300. Harvest Time 803995 Effect[1] aura 107 BasePoints -51 + 1 = -50: HarvestTimePreserves (AscensionCompat.cpp:3920-3931) keeps Soul Infusion with roll abs(803995 Effect[1]) = 50% for a CasterAuraSpell 803031 consumer. Harvest Time is cast for real (DurationIndex 8 = 15000 ms, recast when it would end; cooldown reset by the harness); Soul Infusion 803031 is the fixture aura; consumer Doomrend 567532 (CasterAuraSpell 803031, no power cost). Control: Doomrend without Harvest Time keeps Soul Infusion in no cast (ConsumeReaperSouls, AscensionCompat.cpp:3990-3995)."
+    },
+    {
+      "spell": 807740,
+      "name": "Siphon Essence (leech attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "leech_ap",
+      "label_suffix": "leech_ap",
+      "quote": "Attempt to drain an enemies vitals, leeching ${$m2+0+$AP*0.310294} health,",
+      "expected": 2.6639,
+      "observe_spell": 807740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "Siphon Essence 807740 (Shadow, DmgClass magic, BaseLevel 56): Effect[1] HEALTH_LEECH BasePoints 59 + DieSides 2 = 60..61 (mean 60.5), RealPointsPerLevel 0, plus 0.310294 x attack power (tooltip; spell_bonus_data 806125 ap_bonus 0.310294, rev_20261130_10, first-rank lookup SpellMgr.cpp:1031-1044). Reference AP 394, treatment +980 (35785): (60.5 + 0.310294 x 1374) / (60.5 + 0.310294 x 394) = 486.84 / 182.76 = 2.6639. 823764 removes Shadow resists in both arms; non-crit hits only."
     }
   ],
   "player_observations": [],
