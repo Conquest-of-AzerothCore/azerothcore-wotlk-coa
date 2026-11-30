@@ -375,12 +375,11 @@ public:
         }
         if (!player || !info || info->SpellFamilyName != 35 || Derived(info) || !std::isfinite(value))
             return;
-        for (uint32 curved : {503929,504543,503925,503857,705985,570208,707234,807342,807611})
-            if (info->Id == curved && (index == 0 || (info->Id == 707234 && index == 1)))
-            {
-                double level = player->GetLevel();
-                value *= float(.0267291844060354 + .0048541098014737 * level + .0001859597762293 * level * level);
-            }
+        if (info->Id == 807342 && index == EFFECT_0)
+        {
+            double level = player->GetLevel();
+            value *= float(.0267291844060354 + .0048541098014737 * level + .0001859597762293 * level * level);
+        }
         for (auto const& row : VenomancerCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
