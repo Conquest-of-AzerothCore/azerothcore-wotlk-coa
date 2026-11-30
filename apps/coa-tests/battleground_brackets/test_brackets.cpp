@@ -495,6 +495,93 @@ static void CapsTheTuningLiftWithMaxLiftLevels()
         LevelScaledPointsDelta(15, 20, 10, 10, 60, -0.56f));
 }
 
+static void InterpolatesStatTermBudgets()
+{
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 10), 19.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 11), 24.2f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 13), 34.6f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 15), 45.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 24), 83.0556f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 49), 293.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 59), 388.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 60), 388.0f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::SpellPower, 5), 19.0f, 0.001f));
+    CHECK(StatTermBudget(StatTermKind::HealingPower, 24) == StatTermBudget(StatTermKind::SpellPower, 24));
+    CHECK(Near(StatTermBudget(StatTermKind::AttackPower, 11), 84.5f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::AttackPower, 24), 204.7222f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::AttackPower, 49), 474.0714f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::AttackPower, 59), 700.5f, 0.001f));
+    CHECK(StatTermBudget(StatTermKind::RangedAttackPower, 49) == StatTermBudget(StatTermKind::AttackPower, 49));
+    CHECK(Near(StatTermBudget(StatTermKind::Weapon, 24), 25.6711f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::Weapon, 10), 9.79f, 0.001f));
+    CHECK(Near(StatTermBudget(StatTermKind::Weapon, 59), 47.6f, 0.001f));
+
+    for (StatTermKind kind : { StatTermKind::AttackPower, StatTermKind::RangedAttackPower, StatTermKind::SpellPower,
+             StatTermKind::HealingPower, StatTermKind::Weapon })
+        for (std::uint32_t level = 10; level < 59; ++level)
+            CHECK(StatTermBudget(kind, level) < StatTermBudget(kind, level + 1));
+}
+
+static LevelValues const NeutralStatLevel = { 100, 0, { 20, 20, 20, 20, 20 } };
+
+static void ComputesStatTermFactors()
+{
+    CHECK(Near(StatTermFactor(102.5f / 45.0f, 1.8597f), 1.2248f, 0.001f));
+
+    StatTermFactors const fifteen = ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 15, 59, 7.276f);
+    CHECK(Near(fifteen.spellPower, 1.1850f, 0.001f));
+    CHECK(Near(fifteen.healingPower, 1.1850f, 0.001f));
+    CHECK(Near(fifteen.attackPower, 0.7859f, 0.001f));
+    CHECK(Near(fifteen.rangedAttackPower, 0.7859f, 0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 20, 59, 5.494f).weapon, 0.3747f, 0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 10, 59, 9.821f).spellPower, 2.0793f,
+        0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 45, 59, 1.631f).attackPower, 1.1199f,
+        0.001f));
+}
+
+static bool AllStatTermFactorsAreOne(StatTermFactors const& factors)
+{
+    if (factors.attackPower != 1.0f || factors.rangedAttackPower != 1.0f || factors.spellPower != 1.0f
+        || factors.healingPower != 1.0f || factors.weapon != 1.0f)
+        return false;
+    for (float stat : factors.stats)
+        if (stat != 1.0f)
+            return false;
+    return true;
+}
+
+static void StatTermFactorsAreNeutralWithoutALift()
+{
+    float const nan = std::numeric_limits<float>::quiet_NaN();
+    float const inf = std::numeric_limits<float>::infinity();
+    CHECK(StatTermFactor(2.5f, 1.0f) == 2.5f);
+    for (float bad : { nan, inf, -inf, 0.0f, -1.0f })
+    {
+        CHECK(StatTermFactor(2.5f, bad) == 1.0f);
+        CHECK(StatTermFactor(bad, 2.5f) == 1.0f);
+    }
+    CHECK(StatTermFactor(std::numeric_limits<float>::max(), 1e-30f) == 1.0f);
+
+    CHECK(AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 29, 29, 2.0f)));
+    CHECK(AllStatTermFactorsAreOne(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 45, 29, 2.0f)));
+
+    LevelValues own = NeutralStatLevel;
+    own.stats[3] = 0;
+    LevelValues lifted = NeutralStatLevel;
+    lifted.stats[3] = 80;
+    CHECK(ComputeStatTermFactors(own, lifted, 15, 29, 2.0f).stats[3] == 1.0f);
+}
+
+static void PrimaryStatFactorsFollowTheLevelTables()
+{
+    LevelValues lifted = NeutralStatLevel;
+    lifted.stats[2] = 60;
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, lifted, 15, 29, 2.0f).stats[2], 1.5f, 0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, NeutralStatLevel, 15, 29, 2.0f).stats[2], 0.5f, 0.001f));
+    CHECK(Near(ComputeStatTermFactors(NeutralStatLevel, lifted, 15, 29, 1.0f).stats[2], 3.0f, 0.001f));
+}
+
 int main()
 {
     ParsesDefaultRanges();
@@ -522,5 +609,9 @@ int main()
     SelectsOnlyPlayerFacingLevelScaledEffects();
     ComputesClassTuningLiftDeltas();
     CapsTheTuningLiftWithMaxLiftLevels();
+    InterpolatesStatTermBudgets();
+    ComputesStatTermFactors();
+    StatTermFactorsAreNeutralWithoutALift();
+    PrimaryStatFactorsFollowTheLevelTables();
     std::cout << "Battleground wide bracket policy checks passed\n";
 }
