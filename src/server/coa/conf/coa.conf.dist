@@ -520,20 +520,20 @@ CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel = 0
 #                     bonuses, stat terms that feed an aura amount, an absorb, a health leech or a
 #                     resource effect, stat terms computed by individual spell handlers, a flat bonus
 #                     that another spell passes to a weapon strike, spells whose amount is copied from
-#                     another spell, weapon damage that a shapeshift form
-#                     replaces with a level-based value, the base damage of a disarmed main hand, the
-#                     ammunition damage of classes that use ammunition and the other spells the output
-#                     ratio does not scale (such as the Templar spells it leaves out on purpose). The
-#                     player's stats, health, auto-attacks (melee swings and the ranged attacks that
-#                     repeat by themselves, such as Auto Shot and Wand), absorbs, periodic effects, the
-#                     damage and heals of pets, guardians and totems, tooltips and the character sheet
-#                     are not changed. The level they are lifted to is the bracket top, or at most
-#                     MaxLiftLevels above their own level when that key is set. This key is meant to be
-#                     enabled together with CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel:
-#                     measured with both on, a lifted Sun Cleric's Solar Prayer heals 0.995 to 1.005 of
-#                     what the same class heals at the bracket top (lifted from levels 10 to 45 to 59),
-#                     against 1.059 to 1.229 with this key on and that key off. Applies on startup and
-#                     .reload config, from the next spell on.
+#                     another spell, weapon damage that a shapeshift form replaces with a level-based
+#                     value, the base damage of a disarmed main hand, the ammunition damage of classes
+#                     that use ammunition and the other spells the output ratio does not scale (such as
+#                     the Templar spells it leaves out on purpose). The player's stats, health,
+#                     auto-attacks (melee swings and the ranged attacks that repeat by themselves, such as
+#                     Auto Shot and Wand), absorbs, periodic effects, the damage and heals of pets,
+#                     guardians and totems, tooltips and the character sheet are not changed. The level
+#                     they are lifted to is the bracket top, or at most MaxLiftLevels above their own
+#                     level when that key is set. This key is meant to be enabled together with
+#                     CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel: measured with both on, a
+#                     lifted Sun Cleric's Solar Prayer heals 0.995 to 1.005 of what the same class heals
+#                     at the bracket top (lifted from levels 10 to 45 to 59), against 1.059 to 1.229 with
+#                     this key on and that key off. Applies on startup and .reload config, from the next
+#                     spell on.
 #        Default:     0 - (Disabled, the output ratio multiplies the own-level values)
 #                     1 - (Enabled)
 
