@@ -20600,5 +20600,147 @@
     "807740": "Harvest",
     "807888": "Harvest",
     "807889": "Soul"
-  }
+  },
+  "value_links": [
+    {
+      "label": "300565 effect_value #1",
+      "checked_by": [
+        "300565 behaviour_metric_delta fragment_rate"
+      ],
+      "arithmetic": "$h = 300565 ProcChance 15 (server DBC set 4e4ed9ba); fragment_rate measures the Soul Fragment 805077 casts per landed Soul Strike, 0 events unlearned, its 99% interval inside the band [0.13, 0.17] (lot C prove-27: 0.1536)"
+    },
+    {
+      "label": "301193 effect_value #0",
+      "checked_by": [
+        "301193 proc_rate"
+      ],
+      "arithmetic": "$h = 301193 ProcChance 8 (server DBC set 4e4ed9ba); 301193 proc_rate measures the extra Soul Bolt 500618 casts per Reliquary of the Lost cast, 0 events without the talent, its 99% interval inside the band [0.06, 0.10] (lot B prove-34: 0.0800)"
+    },
+    {
+      "label": "301986 effect_value #1",
+      "checked_by": [
+        "301986 behaviour_metric_delta scythe_rate"
+      ],
+      "arithmetic": "$h = 301986 ProcChance 10 (server DBC set 4e4ed9ba); scythe_rate measures the Spectral Scythe 500576 casts per Reaped Soul generated, 0 events unlearned, its 99% interval inside the band [0.08, 0.12] (lot C prove-28: 0.1010)"
+    },
+    {
+      "label": "500286 effect_value #0",
+      "checked_by": [
+        "500286 proc_rate avoided"
+      ],
+      "arithmetic": "$h = 500286 ProcChance 50 (server DBC set 4e4ed9ba); 500286 proc_rate avoided measures the Soul Fragment 805077 casts per dodged or parried swing (spell_proc Chance 50 agrees), its 99% interval inside the band [0.475, 0.525] (lot C prove-30: 0.5012)"
+    },
+    {
+      "label": "561127 effect_value #1",
+      "checked_by": [
+        "561127 proc_rate"
+      ],
+      "arithmetic": "$h = 561127 ProcChance 8 (server DBC set 4e4ed9ba); 561127 proc_rate measures the 705964 casts per dual-wield melee hit, its 99% interval inside the band [0.06, 0.10] (lot B prove-29: 0.0814)"
+    },
+    {
+      "label": "561340 effect_value #1",
+      "checked_by": [
+        "561340 proc_rate"
+      ],
+      "arithmetic": "$h = 561340 ProcChance 15 (server DBC set 4e4ed9ba); 561340 proc_rate measures the 705964 casts per dual-wield melee hit, its 99% interval inside the band [0.13, 0.17] (lot B prove-29: 0.1555)"
+    },
+    {
+      "label": "573039 effect_value #0",
+      "checked_by": [
+        "573039 behaviour_metric_delta proc_rate"
+      ],
+      "arithmetic": "$h = 573039 ProcChance 5 (server DBC set 4e4ed9ba); proc_rate measures the Extinction grants per direct Physical hit, 0 events unlearned, its 99% interval inside the band [0.03, 0.07] (lot A prove-32: 0.0431)"
+    },
+    {
+      "label": "705403 effect_value #0",
+      "checked_by": [
+        "705403 behaviour_metric_delta refund_rate"
+      ],
+      "arithmetic": "$h = 705403 ProcChance 40 (server DBC set 4e4ed9ba); refund_rate measures the Reaped Soul refunds per Soulrend, 0 events unlearned, its 99% interval inside the band [0.38, 0.42] (lot C prove-28: 0.3967)"
+    },
+    {
+      "label": "705414 effect_value #0",
+      "checked_by": [
+        "705414 proc_rate"
+      ],
+      "arithmetic": "$h = 705414 ProcChance 20 (server DBC set 4e4ed9ba); 705414 proc_rate measures the free repeat casts of Slaughter 500434 per player Slaughter cast, its 99% interval inside the band [0.18, 0.22] (lot A prove-32: 0.2045)"
+    },
+    {
+      "label": "301213 effect_value #0",
+      "checked_by": [
+        "301213 cost_gate 500646 soul_strike without",
+        "301213 cost_gate 500646 soul_strike with",
+        "301213 cost_gate 500646 soul_strike beyond"
+      ],
+      "arithmetic": "$/10s;s1 = (301213 Effect[0] aura 107 SPELLMOD_COST EffectBasePoints -101 + DieSides 1 = -100) / 10 = 10 Runic Power off Soul Strike 500646 (ManaCost 400, 40 shown; server DBC set 4e4ed9ba); the cost gate discriminates the 100 exactly: 300 Runic Power refused without the talent, accepted with it, 299 refused with it (lot C prove-01)"
+    },
+    {
+      "label": "504014 effect_value #0",
+      "checked_by": [
+        "504014 behaviour_metric_delta damage_base",
+        "504014 behaviour_metric_delta damage_ap"
+      ],
+      "arithmetic": "${$AP*0.342}: 504014 Effect[1] SCHOOL_DAMAGE base 2 (EffectBasePoints 1 + DieSides 1, server DBC set 4e4ed9ba) plus int(0.342 x AP): 136 at the reference AP 394 (damage_base, 134..138) and 3556 at AP 10394 (damage_ap, 3552..3560), so the AP slope is (3556 - 136) / 10000 = 0.342 (lot A prove-18)"
+    },
+    {
+      "label": "524939 effect_value #0",
+      "checked_by": [
+        "524939 behaviour_metric_delta str_amount",
+        "524939 behaviour_metric_delta soul_strike_value"
+      ],
+      "arithmetic": "${$STR*0.3} at the reference Strength 84 = 25.2 -> int 25 (aura_ascension_reaper_jailers_will_helper::Calculate, AscensionReaperTalentProcs.cpp:105-109): str_amount reads the 578264 SPELLMOD_EFFECT2 amount 25 exactly (0.25 gives 21, 0.35 gives 29) and soul_strike_value Soul Strike effect 1 at 157 without and 182 with the talent (lot C prove-16)"
+    },
+    {
+      "label": "561376 aura_duration_ms #0",
+      "checked_by": [
+        "561376 behaviour_metric_delta lure_held",
+        "561376 behaviour_metric_delta lure_gone"
+      ],
+      "arithmetic": "$d = 561376 DurationIndex 8 = SpellDuration 15000 ms (server DBC set 4e4ed9ba), the summon duration of the lure 557911: lure_held reads it present at 14580 ms and lure_gone absent at 15400 ms after the cast, an end bracketed within 3% (lot C prove-49)"
+    },
+    {
+      "label": "573425 aura_duration_ms #0",
+      "checked_by": [
+        "573425 behaviour_metric_delta visage_lifetime",
+        "573425 behaviour_metric_delta visage_gone"
+      ],
+      "arithmetic": "$d = 573425 DurationIndex 1 = SpellDuration 10000 ms (server DBC set 4e4ed9ba), the summon duration of Uncanny Likeness 840000: present at 9509 ms (window 9450..9900) and gone at 10509 ms (window 10450..10900) of game time after the cast (lot B prove-27)"
+    },
+    {
+      "label": "704193 effect_value #3",
+      "checked_by": [
+        "500523 behaviour_metric_delta cone_cap"
+      ],
+      "arithmetic": "$i of the embedded Decimate text (704193 Description @s:500523:0@; the sibling labels read 500523e0/e1) = 500523 MaxAffectedTargets 10 (server DBC set 4e4ed9ba; 704193 has 0): cone_cap counts exactly 10 Decimate hits over the primary and 11 area dummies inside the cone (lot C prove-50)"
+    },
+    {
+      "label": "804053 effect_value #0",
+      "checked_by": [
+        "804053 behaviour_metric_delta speed"
+      ],
+      "arithmetic": "$560362s3 = 560362 EffectBasePoints[2] 29 + 1 = 30 (server DBC set 4e4ed9ba; the reader stops at 560362 Effect[2] 0), the same +30 the server applies through 560591 Effect[2] aura 31 MOD_INCREASE_SPEED BasePoints 29 (AscensionReaperTalents.cpp:612-642): speed reads run_speed_rate 1.04 = 1.3 x 0.8 in Underwalk exactly (0.8 without the talent, claim 256; lot B prove-26)"
+    },
+    {
+      "label": "805181 aura_amplitude_ms #2",
+      "checked_by": [
+        "805181 behaviour_metric_delta heal_ticks",
+        "805181 spell_duration 805182 #3"
+      ],
+      "arithmetic": "$805182t1 = 805182 EffectAmplitude[0] 2000 ms over DurationIndex 1 = 10000 ms, AttributesEx5 0 (server DBC set 4e4ed9ba): heal_ticks counts exactly 5 heals of 805183 (a 2500 ms period gives 4, 1667 ms gives 6) with the duration read by 805181 spell_duration 805182 #3 (lot C prove-39)"
+    },
+    {
+      "label": "805716 effect_value #1",
+      "checked_by": [
+        "805716 behaviour_metric_delta shield_cap"
+      ],
+      "arithmetic": "$i = 805716 MaxAffectedTargets 8 (server DBC set 4e4ed9ba; Spell.cpp:1414 keeps at most that many): shield_cap reads exactly 8 shields over the caster and nine grouped allies inside 20 yd (lot C prove-45)"
+    },
+    {
+      "label": "807740 aura_duration_ms #1",
+      "checked_by": [
+        "807740 behaviour_expiry lockout"
+      ],
+      "arithmetic": "$d = 807740 DurationIndex 27 = SpellDuration 3000 ms (server DBC set 4e4ed9ba): lockout reads the Arcane school prohibited 2876..2926 ms after the interrupt and free 3026..3126 ms after it, an end inside 2876..3126 ms (lot A prove-27)"
+    }
+  ]
 }
