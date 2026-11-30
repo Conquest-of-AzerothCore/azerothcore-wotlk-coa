@@ -228,7 +228,57 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 500286,
+      "name": "Soul Slip",
+      "tooltip": "Avoiding attacks now has a $h% chance to harvest a Soul Fragment from the attacker.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "avoided",
+        "striker_entry": 36,
+        "swing_ms": 500,
+        "dodge": 100,
+        "parry": 0,
+        "strikers": 10,
+        "striker_auras": [
+          42716,
+          62531,
+          2116852
+        ],
+        "pause_before_reads": true
+      },
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "min_parts": 10,
+      "trigger_text": "Avoiding attacks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805077,
+      "events_per_proc": 1,
+      "proc_spell_source": "EffectTriggerSpell[0] of 500286 (Effect[0] aura 42 PROC_TRIGGER_SPELL 805077 Soul Fragment, on the caster).",
+      "handler": "spell_proc 500286: ProcFlags 40 (taken melee auto attack and melee-class spell), SpellTypeMask 7, SpellPhaseMask 2, HitMask 48 (dodge and parry), Chance 50, no cooldown; AscensionReaperTalentProcs.h:21 lists 500286 with no spell filter. Ten stationary strikers (creature 36, Self Root Forever 42716, Molten 62531, Enrage 2116852) swing at the caster with dodge 100 and parry 0 (precondition fixtures, the Cultist Void Reaver shape). Residual: the parry half of HitMask 48 is not rate-tested here. Sized for residual_target 0.001 per pair: 80772 trials (8078 attempts of 10 swings).",
+      "dbc": {
+        "500286": {
+          "ProcChance": 50,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "500286": {
+          "ProcFlags": 40,
+          "Chance": 50,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "sized_attempts": 8078
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
