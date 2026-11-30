@@ -3721,6 +3721,153 @@
         "ally2": 22
       },
       "observe_source": "805716 Effect[1] aura 69 SCHOOL_ABSORB, TargetA 22 TARGET_SRC_CASTER, TargetB 30 TARGET_UNIT_SRC_AREA_ALLY (TARGET_CHECK_ALLY: any valid assist target, Spell.cpp:9400-9404, not only the party), EffectRadiusIndex 9 = SpellRadius 9 20 yd ($a2), MaxAffectedTargets 8 ($i, the area selection keeps at most that many, Spell.cpp:1414). Ally2 at 22 yd (10% beyond 20 yd, more than a player's object size past the edge) never holds the shield; the ally at 18 yd does (shield_radius_in)."
+    },
+    {
+      "spell": 300565,
+      "kind": "flat_chance_rate",
+      "variant": "fragment_rate",
+      "label_suffix": "fragment_rate",
+      "name": "Soulsight (15% Soul Fragment per Soul Strike hit)",
+      "quote": "In addition, dealing direct damage now has a $h% chance to generate a Soul Fragment.",
+      "chance_pct": 15,
+      "talents": [
+        300565
+      ],
+      "trigger_spell": 500646,
+      "trigger_target": "dummy",
+      "cast_power": 1000,
+      "cast_wait_ms": 1600,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 500646,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 805077
+      },
+      "events_per_proc": 1,
+      "cycles": 87,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Soul Strike 500646 is a single-target melee strike (TARGET_UNIT_TARGET_ENEMY, no radius, no chain) cast at the stream's own dummy by id; Soul Fragment 805077, Reaped Soul 500363 and the Scythe 500576 cast land on the caster itself (TARGET_UNIT_CASTER); Spell.dbc."
+      },
+      "observe_source": "$h = 15 (300565 ProcChance 15, Effect[1] aura 42 PROC_TRIGGER_SPELL 805077 Soul Fragment; spell_proc 300565 ProcFlags 69652, SpellTypeMask 1 damage, SpellPhaseMask 2, Chance 15; AscensionReaperTalentProcs.h:19 no spell filter). Trials: landed Soul Strike 500646 hits (a direct damage spell that generates no Soul Fragment itself, AscensionCustomResourceData.h:346 gives it a Reaped Soul); events: 805077 casts. 20 parts x 8 streams x 87 cycles = 13920 trials (>= 13801 flip-proof trials for 15%, 20 parts, G-19 band). The unlearned arm reads 0 casts. Reference search: coa-history not searched for a rate (expected value is the DBC chance)."
+    },
+    {
+      "spell": 300565,
+      "name": "Soulsight (forced roll: a Soul Strike hit gives a Soul Fragment)",
+      "kind": "metric_delta",
+      "variant": "fragment_forced",
+      "label_suffix": "fragment_forced",
+      "quote": "In addition, dealing direct damage now has a $h% chance to generate a Soul Fragment.",
+      "trigger_spell": 500646,
+      "gate_spell": 300565,
+      "target": "dummy",
+      "forced_roll": 300565,
+      "phase_auras": [
+        [
+          805077,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The proc's effect with its roll forced (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 300565): one Soul Strike gives 0 Soul Fragments without the talent and 1 with it; the rate is fragment_rate."
+    },
+    {
+      "spell": 301986,
+      "kind": "flat_chance_rate",
+      "variant": "scythe_rate",
+      "label_suffix": "scythe_rate",
+      "name": "Spirit Culling (10% Scythe per Reaped Soul generated)",
+      "quote": "In addition, generating a Reaped Soul now has a $h% chance to summon a Spectral Scythe to fight alongside you for 10 sec.",
+      "chance_pct": 10,
+      "talents": [
+        301986
+      ],
+      "trigger_spell": 500646,
+      "trigger_target": "dummy",
+      "cast_power": 1000,
+      "cast_wait_ms": 1600,
+      "attempt_auras": [
+        {
+          "spell": 500363,
+          "stacks": 0,
+          "source": "Reaped Soul 500363 removed before every Soul Strike (precondition fixture): each landed Soul Strike then raises the stacks from 0 to 1, one soul generated, one ApplySpiritCulling roll (HandleAscensionReaperResource, AscensionReaperTalents.cpp:646-664; ApplyHarvestedSoulTalents runs only when the stacks rise)"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 500646,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 500576
+      },
+      "events_per_proc": 1,
+      "cycles": 61,
+      "unlearned_cycles": 4,
+      "trials_per_cycle": 1,
+      "parts": 20,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "Soul Strike 500646 is a single-target melee strike (TARGET_UNIT_TARGET_ENEMY, no radius, no chain) cast at the stream's own dummy by id; Soul Fragment 805077, Reaped Soul 500363 and the Scythe 500576 cast land on the caster itself (TARGET_UNIT_CASTER); Spell.dbc."
+      },
+      "observe_source": "$h = 10 (301986 ProcChance 10); ApplySpiritCulling (AscensionReaperTalents.cpp:147-153) casts 500576 when RollTalent (roll_chance_i(ProcChance), :98-102) succeeds, once per Reaped Soul gain. Soul Strike 500646 generates one Reaped Soul per landed hit (AscensionCustomResourceData.h:346). 20 parts x 8 streams x 61 cycles = 9760 trials (>= 9742 for 10%, 20 parts). Unlearned arm: 0 casts of 500576."
+    },
+    {
+      "spell": 705403,
+      "name": "Soulstorm (forced roll: Soulrend refunds one Reaped Soul)",
+      "kind": "metric_delta",
+      "variant": "refund_forced",
+      "label_suffix": "refund_forced",
+      "quote": "Requiem and Soulrend now have a $h% chance to refund a Reaped Soul.",
+      "trigger_spell": 572342,
+      "gate_spell": 705403,
+      "target": "dummy",
+      "forced_roll": 705403,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705403 Effect[0] aura 42 PROC_TRIGGER_SPELL 500363 and Effect[1] aura 42 PROC_TRIGGER_SPELL 680338 (680338 Effect[0] 183 delayed trigger of 500363); spell_proc 705403 Chance 40; AscensionReaperTalentProcs.h:38 limits it to Soulrend/Requiem ranks (572342 among them). 3 Reaped Souls and Soul Infusion set (precondition fixtures, Soulrend's CasterAuraSpell 803031), roll forced: one Soulrend consumes the souls; 2000 ms later 0 souls without the talent and 1 (the tooltip's 'a Reaped Soul') with it."
     }
   ],
   "player_observations": [],
