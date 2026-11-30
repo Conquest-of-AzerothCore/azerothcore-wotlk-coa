@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "name": "Reaper Doomrend, Darkrend Scythe and Blood Frenzy attack power terms",
+  "contract": "Reaper ADR 0003 addendum 3 regression. Tooltips: Doomrend ${$m1+0+$AP*.35} (every rank, 800172 to 567532), Darkrend Scythe bleed 704256 ${...+$AP*0.085} per tick, Blood Frenzy tick 530295 ${...+$AP*.36} and end hit 530296 ${...+$AP*.45}. spell_bonus_data rows: ap_bonus 0.35 on 567532 and its first rank 800172 (lower ranks through the first-rank fallback, probed on rank 6 567531), ap_dot_bonus 0.085 on 704256, ap_bonus 0.36 on 530295 and 0.45 on 530296. Two level-60 Reapers with polearm 15811: base (attack power 394) and ap (fixture Test Blessing of Might 619740, aura 99, amount 5000: attack power 5394). The spell_damage_done probe runs Unit::SpellDamageBonusDone on a 1000 base at each arm's dummy (Effect[0], periodic for the bleed): 1000 + int32(coefficient x attack power), done multiplier 1.0 as the Requiem probe read. Before the rows every probe read 1000. Real hits are proven by the conformance hit_ratio entries 567532 ap_term, 805205 bleed_ap and 707899 tick_ap/end_ap.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "base",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ap",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_base",
+      "owner": "base",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": 0.75,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_ap",
+      "owner": "ap",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": -0.75,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "base",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "base",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "base attack power 394",
+      "actor": "base",
+      "metric": "attack_power",
+      "min": 393.5,
+      "max": 394.5
+    },
+    {
+      "action": "assert",
+      "label": "base: Doomrend (level-60 rank) 567532 adds 0.35 x 394 attack power: 1137",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 567532,
+      "effect": 0,
+      "target": "dummy_base",
+      "min": 1136,
+      "max": 1138
+    },
+    {
+      "action": "assert",
+      "label": "base: Doomrend rank 6 (first-rank row 800172) 567531 adds 0.35 x 394 attack power: 1137",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 567531,
+      "effect": 0,
+      "target": "dummy_base",
+      "min": 1136,
+      "max": 1138
+    },
+    {
+      "action": "assert",
+      "label": "base: Doomrend rank 1 800172 adds 0.35 x 394 attack power: 1137",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 800172,
+      "effect": 0,
+      "target": "dummy_base",
+      "min": 1136,
+      "max": 1138
+    },
+    {
+      "action": "assert",
+      "label": "base: Darkrend Scythe bleed per tick 704256 adds 0.085 x 394 attack power: 1033",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 704256,
+      "effect": 0,
+      "target": "dummy_base",
+      "min": 1032,
+      "max": 1034,
+      "periodic": true
+    },
+    {
+      "action": "assert",
+      "label": "base: Blood Frenzy tick 530295 adds 0.36 x 394 attack power: 1141",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 530295,
+      "effect": 0,
+      "target": "dummy_base",
+      "min": 1140,
+      "max": 1142
+    },
+    {
+      "action": "assert",
+      "label": "base: Blood Frenzy end damage 530296 adds 0.45 x 394 attack power: 1177",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 530296,
+      "effect": 0,
+      "target": "dummy_base",
+      "min": 1176,
+      "max": 1178
+    },
+    {
+      "action": "add_item",
+      "actor": "ap",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "actor": "ap",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 619740,
+      "stacks": 1,
+      "amount": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ap attack power 5394",
+      "actor": "ap",
+      "metric": "attack_power",
+      "min": 5393.5,
+      "max": 5394.5
+    },
+    {
+      "action": "assert",
+      "label": "ap: Doomrend (level-60 rank) 567532 adds 0.35 x 5394 attack power: 2887",
+      "actor": "ap",
+      "metric": "spell_damage_done",
+      "spell": 567532,
+      "effect": 0,
+      "target": "dummy_ap",
+      "min": 2886,
+      "max": 2888
+    },
+    {
+      "action": "assert",
+      "label": "ap: Doomrend rank 6 (first-rank row 800172) 567531 adds 0.35 x 5394 attack power: 2887",
+      "actor": "ap",
+      "metric": "spell_damage_done",
+      "spell": 567531,
+      "effect": 0,
+      "target": "dummy_ap",
+      "min": 2886,
+      "max": 2888
+    },
+    {
+      "action": "assert",
+      "label": "ap: Doomrend rank 1 800172 adds 0.35 x 5394 attack power: 2887",
+      "actor": "ap",
+      "metric": "spell_damage_done",
+      "spell": 800172,
+      "effect": 0,
+      "target": "dummy_ap",
+      "min": 2886,
+      "max": 2888
+    },
+    {
+      "action": "assert",
+      "label": "ap: Darkrend Scythe bleed per tick 704256 adds 0.085 x 5394 attack power: 1458",
+      "actor": "ap",
+      "metric": "spell_damage_done",
+      "spell": 704256,
+      "effect": 0,
+      "target": "dummy_ap",
+      "min": 1457,
+      "max": 1459,
+      "periodic": true
+    },
+    {
+      "action": "assert",
+      "label": "ap: Blood Frenzy tick 530295 adds 0.36 x 5394 attack power: 2941",
+      "actor": "ap",
+      "metric": "spell_damage_done",
+      "spell": 530295,
+      "effect": 0,
+      "target": "dummy_ap",
+      "min": 2940,
+      "max": 2942
+    },
+    {
+      "action": "assert",
+      "label": "ap: Blood Frenzy end damage 530296 adds 0.45 x 5394 attack power: 3427",
+      "actor": "ap",
+      "metric": "spell_damage_done",
+      "spell": 530296,
+      "effect": 0,
+      "target": "dummy_ap",
+      "min": 3426,
+      "max": 3428
+    }
+  ]
+}

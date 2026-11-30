@@ -5,6 +5,7 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
 #include <iterator>
 
 namespace
@@ -19,7 +20,7 @@ constexpr uint32 BOLT_INTERVAL_MS = 2500;
 class ReliquaryBolts : public BasicEvent
 {
 public:
-    ReliquaryBolts(Unit* caster, uint32 index) : _caster(caster), _index(index) { }
+    ReliquaryBolts(Unit* caster, uint32 index, uint32 count) : _caster(caster), _index(index), _count(count) { }
 
     bool Execute(uint64, uint32) override
     {
@@ -28,14 +29,16 @@ public:
 
         _caster->CastSpell(_caster, SPELL_ATTACK_BOLTS[_index], true);
 
-        if (++_index < std::size(SPELL_ATTACK_BOLTS))
-            _caster->m_Events.AddEventAtOffset(new ReliquaryBolts(_caster, _index), Milliseconds(BOLT_INTERVAL_MS));
+        if (++_index < _count)
+            _caster->m_Events.AddEventAtOffset(new ReliquaryBolts(_caster, _index, _count),
+                Milliseconds(BOLT_INTERVAL_MS));
         return true;
     }
 
 private:
     Unit* _caster;
     uint32 _index;
+    uint32 _count;
 };
 
 class spell_reaper_reliquary_of_the_lost : public SpellScript
@@ -54,7 +57,9 @@ class spell_reaper_reliquary_of_the_lost : public SpellScript
     void Launch()
     {
         Unit* caster = GetCaster();
-        caster->m_Events.AddEventAtOffset(new ReliquaryBolts(caster, 0), 0ms);
+        uint32 const bolts = std::min<uint32>(_souls, std::size(SPELL_ATTACK_BOLTS));
+        if (bolts)
+            caster->m_Events.AddEventAtOffset(new ReliquaryBolts(caster, 0, bolts), 0ms);
 
         for (uint8 index = 0; index < std::size(SPELL_VISUAL_BOLTS) && index < _souls; ++index)
             caster->CastSpell(caster, SPELL_VISUAL_BOLTS[index], true);

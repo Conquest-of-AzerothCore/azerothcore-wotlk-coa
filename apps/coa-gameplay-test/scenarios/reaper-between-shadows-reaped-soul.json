@@ -1,0 +1,134 @@
+{
+ "schema": 1,
+ "name": "Between Shadows: Spectre Stride generates one Reaped Soul",
+ "contract": "Between Shadows 560412: \"Casting Spectre Stride now generates 1 Reaped Soul.\" (literal 1). 560412 Effect[0] SPELL_AURA_PROC_TRIGGER_SPELL -> 504390 \"+1 Reaped Souls\" (TRIGGER_SPELL 500363), driven by spell_proc 560412 and spell_ascension_reaper_talent_proc. Spectre Stride 802426 (Underwalk 800797 set, dummy at 15 yd) leaves Reaped Soul 500363 at 0 without the talent and at exactly 1 with it, the single grant being one 560412 proc.",
+ "timeout_ms": 90000,
+ "players": [
+  {
+   "id": "caster",
+   "race": 1,
+   "class": 30,
+   "level": 60,
+   "spell_hit_rating": 10000,
+   "melee_hit_rating": 10000,
+   "expertise_rating": 10000
+  }
+ ],
+ "creatures": [
+  {
+   "id": "dummy",
+   "owner": "caster",
+   "entry": 36,
+   "level": 60,
+   "health": 50000000,
+   "distance": 15.0,
+   "stationary": true,
+   "min_level_armor": true
+  }
+ ],
+ "steps": [
+  {
+   "action": "wait",
+   "label": "Let the world settle",
+   "ms": 5000
+  },
+  {
+   "action": "add_item",
+   "actor": "caster",
+   "item": 15811
+  },
+  {
+   "action": "equip",
+   "actor": "caster",
+   "item": 15811,
+   "slot": 15
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 802426
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 800797,
+   "stacks": 1
+  },
+  {
+   "action": "reset_cooldown",
+   "actor": "caster",
+   "spell": 802426
+  },
+  {
+   "action": "cast",
+   "actor": "caster",
+   "spell": 802426,
+   "target": "dummy"
+  },
+  {
+   "action": "wait",
+   "ms": 2000
+  },
+  {
+   "action": "assert",
+   "label": "Spectre Stride without the talent grants no Reaped Soul",
+   "actor": "caster",
+   "metric": "aura_stacks",
+   "spell": 500363,
+   "equals": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 500363,
+   "stacks": 0
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 560412
+  },
+  {
+   "action": "wait",
+   "label": "Let Spectre Stride's own effects end",
+   "ms": 1600
+  },
+  {
+   "action": "set_aura",
+   "actor": "caster",
+   "spell": 800797,
+   "stacks": 1
+  },
+  {
+   "action": "reset_cooldown",
+   "actor": "caster",
+   "spell": 802426
+  },
+  {
+   "action": "cast",
+   "actor": "caster",
+   "spell": 802426,
+   "target": "dummy"
+  },
+  {
+   "action": "wait",
+   "ms": 2000
+  },
+  {
+   "action": "assert",
+   "label": "Spectre Stride with Between Shadows grants exactly 1 Reaped Soul",
+   "actor": "caster",
+   "metric": "aura_stacks",
+   "spell": 500363,
+   "equals": 1
+  },
+  {
+   "action": "assert",
+   "label": "The grant comes from the Between Shadows proc, once",
+   "actor": "caster",
+   "metric": "spell_proc_count",
+   "spell": 560412,
+   "equals": 1
+  }
+ ]
+}

@@ -145,11 +145,16 @@ class spell_ascension_reaper_dirge_dagger : public SpellScript
         if (hand != BASE_ATTACK && hand != OFF_ATTACK)
             return;
 
-        if (Item* weapon = GetCaster()->ToPlayer()->GetWeaponForAttack(hand, true))
-        {
-            float multiplier = weapon->GetTemplate()->SubClass == ITEM_SUBCLASS_WEAPON_DAGGER ? 1.85f : 1.0f;
-            GetSpell()->SetScriptWeaponDamageMultiplier(multiplier);
-        }
+        GetSpell()->SetScriptWeaponDamageMultiplier(HasDaggerInEitherHand(GetCaster()->ToPlayer()) ? 1.85f : 1.0f);
+    }
+
+    static bool HasDaggerInEitherHand(Player const* player)
+    {
+        for (WeaponAttackType hand : {BASE_ATTACK, OFF_ATTACK})
+            if (Item const* weapon = player->GetWeaponForAttack(hand, true))
+                if (weapon->GetTemplate()->SubClass == ITEM_SUBCLASS_WEAPON_DAGGER)
+                    return true;
+        return false;
     }
 
     void Register() override
