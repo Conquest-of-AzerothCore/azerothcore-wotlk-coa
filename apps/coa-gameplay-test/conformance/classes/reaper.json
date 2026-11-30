@@ -1293,6 +1293,253 @@
       },
       "needs_dummy_target": true,
       "radius_reason": "520371 Death's Presence Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, EffectMiscValue[0] 127 (all schools), EffectBasePoints[0] 2 + 1 = 3 ($s1), EffectRadiusIndex[0] 287 (100 yd), the same shape as Sun Cleric March of the Valkyr 560534 (precedent entry copied). spell_damage_done with reference spell Murder 504622 is read on a grouped, non-caster ally before and after the learn (the reading before is the control): 1.03. Reference search 2026-11-30: coa-history 520371: 0 events in 186 logs (a passive); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561102,
+      "name": "Sepulchral Renewal (usable while stealthed)",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Usable while stealthed.",
+      "state_aura": 800797,
+      "control_spell": 805718,
+      "kept": true,
+      "observe_source": "Shape copied from lot D Veilwalk 803990 (feat/reaper-conformance-lot-d 888955710f, M-r1-5). Spell::prepare removes the AURA_INTERRUPT_FLAG_CAST auras of a spell without SPELL_ATTR1_ALLOW_WHILE_STEALTHED (0x20). Underwalk 800797 (aura 16 stealth, AuraInterruptFlags 0x1023a07 holds the cast flag 0x4) is the state; Sepulchral Renewal 561102 carries the attribute (AttributesEx 0x420), the control 805718 (lot D's control) does not. The caster sets Underwalk, casts the control (Underwalk gone), sets it again after the global cooldown and casts 561102 on itself: through, Underwalk kept (ADR 1353 reading). Reference search 2026-11-30: coa-history 561102: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 573038,
+      "name": "Shade (removes snare and root)",
+      "kind": "metric_delta",
+      "variant": "removes_movement_impairing",
+      "label_suffix": "removes_movement_impairing",
+      "quote": "Removes all movement impairing effects.",
+      "trigger_spell": 573038,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          116,
+          1,
+          "caster",
+          "dummy"
+        ],
+        [
+          122,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 root (aura 26) present in control (1) and dispelled by Shade 573038 in treatment (0)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "rooted",
+            "fields": {},
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Caster rooted state is 1 in control and 0 after 803990"
+          }
+        ]
+      },
+      "observe_source": "Shape copied from lot D Veilwalk 803990 (888955710f, M-r1-5): Frost Nova 122 (root) and Frostbolt 116 (snare), cast by the dummy, sit on the caster in the control (1, 1) and are gone 300 ms after a real Shade 573038 cast (0, 0); the rooted read follows lot D's arm. Shade's tooltip states the removal; its DBC effects are aura 56, effect 183 and aura 16, so the removal comes from the effect 183 or the Shade aura script (aura_ascension_reaper_shade, AscensionReaperSecondary.cpp:232-256), read in the run, not assumed. Reference search 2026-11-30: coa-history 573038: 1 SPELL_AURA_APPLIED in 1 log; nothing found beyond the tooltip and the DBC.",
+      "weapon_set": "Soul"
+    },
+    {
+      "spell": 803839,
+      "name": "Dirge (generates 2 Soul Fragments)",
+      "kind": "metric_delta",
+      "variant": "soul_fragment",
+      "label_suffix": "soul_fragment",
+      "quote": "Generates 2 Soul Fragments",
+      "trigger_spell": 803839,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shape copied from lot D Reap 573303 soul_fragment (888955710f, M-r1-5; start below 2 Fragment stacks): Soul Fragment 805077 stacks on the caster read 0 before (no cast) and 2 one second after a real Dirge 803839 at the dummy (Soul set, a dagger in each hand). Reference search 2026-11-30: coa-history 803839: 64 SPELL_CAST_SUCCESS in 1 log (no resource events); nothing found beyond the tooltip and the DBC.",
+      "weapon_set": "Soul"
+    },
+    {
+      "spell": 573053,
+      "name": "Deathchaser (requires Soul Infusion)",
+      "kind": "caster_aura_gate",
+      "quote": "$?a803031[][]Requires Soul Infusion",
+      "observe_source": "Shape copied from lot D Soulrend 572342 (888955710f, M-r1-5). Spell.dbc 573053 Deathchaser Rank 8 has CasterAuraSpell 803031 (Soul Infusion); caster_aura_gate attempts 573053 without Soul Infusion (refused, SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted). Text basis align_to_server confirmed (M-r1-3). Reference search 2026-11-30: coa-history Deathchaser: 137 SPELL_PERIODIC_DAMAGE in 1 log; nothing found beyond the tooltip and the DBC.",
+      "weapon_set": "Soul"
+    },
+    {
+      "spell": 573053,
+      "name": "Deathchaser (consumes 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "consumes",
+      "label_suffix": "consumes",
+      "quote": "Consumes 3 Reaped Souls",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Shape copied from lot D Soulrend 572342 consumes (888955710f, M-r1-5): with 3 Reaped Souls 500363 and Soul Infusion 803031 set on the caster (precondition fixtures), Reaped Soul stacks read 3 before (no cast) and 0 one second after a real Deathchaser 573053 at the dummy. Reference search 2026-11-30: coa-history Deathchaser: 137 SPELL_PERIODIC_DAMAGE in 1 log; nothing found beyond the tooltip and the DBC.",
+      "weapon_set": "Soul"
+    },
+    {
+      "spell": 573425,
+      "name": "Haunt (3 charges, 30 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 30 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 30000,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "observe_source": "Shape copied from lot D Veilwalk 803990 charge_recharge (888955710f, M-r1-5). SpellCharges.dbc row 573425 -> SpellChargesCategory 210 (MaxCharges 3, RecoveryTime 30000 ms). Spends the 3 charges casting Haunt, confirms the 4th cast refused at 0 charges, and brackets the recharge at 5% (28500 ms still 0, 31500 ms back to 1). Haunt carries Stances 671088640 (forms 28 and 30). Reference search 2026-11-30: coa-history 573425: 3 SPELL_SUMMON in 1 log; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 560917,
+      "kind": "hit_ratio",
+      "name": "Mark of Death (Deathchaser ticks +15%)",
+      "variant": "deathchaser",
+      "label_suffix": "deathchaser",
+      "quote": "Increases the damage dealt by Deathchaser by $s1%",
+      "expected": 1.15,
+      "observe_spell": 573053,
+      "cast_wait_ms": 1500,
+      "weapon_set": "Soul",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560917
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Mark of Death 560917 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 14 + 1 = +15% ($s1), EffectSpellClassMask word 0 1048580: bit 4 = SpellFamilyFlags[0] of every Deathchaser rank (573053 Rank 8 is the level-60 rank; bit 1048576 is the NPC Skull Bolts). Deathchaser 573053 is a periodic aura (Effect[0] aura 3 every 250 ms, DurationIndex 36 = 1000 ms) that needs Soul Infusion 803031 (CasterAuraSpell) and consumes 3 Reaped Souls 500363: both set before every trial in both arms (precondition fixtures, the shape lot D proved on Soulrend). Each trial waits 1500 ms so the four ticks land. Non-critical ticks without and with 560917: mean ratio 1.15, band 5% of the value. Attack power fixture 20000 ($AP*.08 term) and beeg spellpen 823764 in both arms. Reference search 2026-11-30: coa-history 560917: 0 events; Deathchaser 137 SPELL_PERIODIC_DAMAGE in 1 log (no talent split); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 560917,
+      "name": "Mark of Death (spell hit chance)",
+      "kind": "metric_delta",
+      "variant": "spell_hit_chance",
+      "label_suffix": "spell_hit_chance",
+      "quote": "and your hit chance by $s2%.",
+      "expected": 3,
+      "before_expected": 0,
+      "expected_gain": 3,
+      "tolerance": 0.0001,
+      "trigger_spell": 800922,
+      "target": "caster",
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "observe_source": "Mark of Death 560917 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, EffectBasePoints[1] 2 + 1 = +3 ($s2); StatSystem.cpp:1042 (m_modSpellHitChance = GetTotalAuraModifier(SPELL_AURA_MOD_SPELL_HIT_CHANCE, SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT), as the Necromancer Hoarfrost Hands 803291 entry cites). The caster's live value (state read) around a real Endbringer 800922 cast (a free self cast used only as the read point), before 560917 is learned (control) and after: gain 3. Shape copied from Necromancer 803291. Reference search 2026-11-30: coa-history 560917: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 560917,
+      "name": "Mark of Death (melee hit chance)",
+      "kind": "metric_delta",
+      "variant": "melee_hit_chance",
+      "label_suffix": "melee_hit_chance",
+      "quote": "and your hit chance by $s2%.",
+      "expected": 3,
+      "before_expected": 0,
+      "expected_gain": 3,
+      "tolerance": 0.0001,
+      "trigger_spell": 800922,
+      "target": "caster",
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "observe_source": "Mark of Death 560917 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, EffectBasePoints[1] 2 + 1 = +3 ($s2); StatSystem.cpp:1030 (m_modMeleeHitChance = GetTotalAuraModifier(SPELL_AURA_MOD_HIT_CHANCE, SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT), as the Necromancer Hoarfrost Hands 803291 entry cites). The caster's live value (state read) around a real Endbringer 800922 cast (a free self cast used only as the read point), before 560917 is learned (control) and after: gain 3. Shape copied from Necromancer 803291. Reference search 2026-11-30: coa-history 560917: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
     }
   ],
   "player_observations": [],
