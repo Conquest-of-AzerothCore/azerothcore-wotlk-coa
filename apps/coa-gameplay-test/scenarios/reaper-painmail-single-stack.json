@@ -1,0 +1,283 @@
+{
+ "schema": 1,
+ "name": "Painmail: one stack per hit, no refresh, per-stack expiry heal and cooldown cut",
+ "contract": "Painmail 801325: \"Dealing damage with Reap, Dreadwake and Soul Strike now grants a stack of Painmail for $801324d, stacking up to $801324u times. Additional applications do not refresh the effect. When Painmail stacks expire naturally, you are healed for $801324s2% of your maximum health and reduce the cooldown of Bolstered Form by $/1000;801324S3 sec for each stack.\" 801324 DurationIndex 8 (15 s), StackAmount 8, Effect[1] aura 227 every 15 s -> 805969 heal 2%, Effect[2] aura 227 -> 807380 -500 ms on Bolstered Form 680337. Soul Strike 500646 without the talent gives no stack; with it, each landed hit gives exactly one stack; a second hit 5 s after the first does not refresh, so the aura is gone 15.6 s after the first hit; its expiry heals once for 2 x 2% of maximum health and cuts Bolstered Form by 2 x 0.5 s.",
+ "timeout_ms": 90000,
+ "players": [
+  {
+   "id": "caster",
+   "race": 1,
+   "class": 30,
+   "level": 60,
+   "spell_hit_rating": 10000,
+   "melee_hit_rating": 10000,
+   "expertise_rating": 10000,
+   "allow_regeneration": false
+  }
+ ],
+ "creatures": [
+  {
+   "id": "dummy",
+   "owner": "caster",
+   "entry": 36,
+   "level": 60,
+   "health": 50000000,
+   "distance": 3,
+   "stationary": true,
+   "min_level_armor": true
+  }
+ ],
+ "steps": [
+  {
+   "action": "wait",
+   "label": "Let the world settle",
+   "ms": 5000
+  },
+  {
+   "action": "add_item",
+   "actor": "caster",
+   "item": 15811
+  },
+  {
+   "action": "equip",
+   "actor": "caster",
+   "item": 15811,
+   "slot": 15
+  },
+  {
+   "action": "set_skill",
+   "actor": "caster",
+   "skill": 106,
+   "value": 300,
+   "maximum": 300
+  },
+  {
+   "action": "set_skill",
+   "actor": "caster",
+   "skill": 107,
+   "value": 300,
+   "maximum": 300
+  },
+  {
+   "action": "set_skill",
+   "actor": "caster",
+   "skill": 108,
+   "value": 300,
+   "maximum": 300
+  },
+  {
+   "action": "set_skill",
+   "actor": "caster",
+   "skill": 229,
+   "value": 300,
+   "maximum": 300
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 500646
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 680337
+  },
+  {
+   "action": "set_power",
+   "actor": "caster",
+   "power": 6,
+   "value": 400
+  },
+  {
+   "action": "reset_cooldown",
+   "actor": "caster",
+   "spell": 500646
+  },
+  {
+   "action": "cast",
+   "actor": "caster",
+   "spell": 500646,
+   "target": "dummy",
+   "label": "Soul Strike without the talent"
+  },
+  {
+   "action": "wait",
+   "ms": 1000
+  },
+  {
+   "action": "assert",
+   "label": "No Painmail without the talent",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 801324,
+   "equals": 0
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 801325
+  },
+  {
+   "action": "reset_cooldown",
+   "actor": "caster",
+   "spell": 680337
+  },
+  {
+   "action": "cast",
+   "actor": "caster",
+   "spell": 680337,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "Clear the global cooldown",
+   "ms": 1600
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "set_power",
+   "actor": "caster",
+   "power": 6,
+   "value": 400
+  },
+  {
+   "action": "reset_cooldown",
+   "actor": "caster",
+   "spell": 500646
+  },
+  {
+   "action": "cast",
+   "actor": "caster",
+   "spell": 500646,
+   "target": "dummy",
+   "label": "First Soul Strike"
+  },
+  {
+   "action": "wait",
+   "ms": 1000
+  },
+  {
+   "action": "assert",
+   "label": "One stack per hit",
+   "actor": "caster",
+   "metric": "aura_stacks",
+   "spell": 801324,
+   "equals": 1
+  },
+  {
+   "action": "wait",
+   "ms": 4000
+  },
+  {
+   "action": "set_power",
+   "actor": "caster",
+   "power": 6,
+   "value": 400
+  },
+  {
+   "action": "reset_cooldown",
+   "actor": "caster",
+   "spell": 500646
+  },
+  {
+   "action": "cast",
+   "actor": "caster",
+   "spell": 500646,
+   "target": "dummy",
+   "label": "Second Soul Strike 5 s later"
+  },
+  {
+   "action": "wait",
+   "ms": 1000
+  },
+  {
+   "action": "assert",
+   "label": "Second hit adds one stack",
+   "actor": "caster",
+   "metric": "aura_stacks",
+   "spell": 801324,
+   "equals": 2
+  },
+  {
+   "action": "wait",
+   "ms": 8000
+  },
+  {
+   "action": "assert",
+   "label": "Painmail still up 14 s after the first hit",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 801324,
+   "equals": 1
+  },
+  {
+   "action": "assert",
+   "label": "No Painmail heal before expiry",
+   "actor": "caster",
+   "metric": "spell_heal_count",
+   "spell": 805969,
+   "target": "caster",
+   "equals": 0
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "cooldown_ms",
+   "spell": 680337,
+   "save_as": "bolstered_before"
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "max_health",
+   "save_as": "max_health"
+  },
+  {
+   "action": "wait",
+   "ms": 1600
+  },
+  {
+   "action": "assert",
+   "label": "The second hit did not refresh Painmail: gone 15.6 s after the first hit",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 801324,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "One expiry heal",
+   "actor": "caster",
+   "metric": "spell_heal_count",
+   "spell": 805969,
+   "target": "caster",
+   "equals": 1
+  },
+  {
+   "action": "assert",
+   "label": "Expiry heals 2% per stack (2 stacks)",
+   "actor": "caster",
+   "metric": "spell_heal_total",
+   "spell": 805969,
+   "target": "caster",
+   "ratio_to": "max_health",
+   "min": 0.039,
+   "max": 0.041
+  },
+  {
+   "action": "assert",
+   "label": "Expiry cuts Bolstered Form by 0.5 s per stack (1.6 s elapsed + 1 s)",
+   "actor": "caster",
+   "metric": "cooldown_ms",
+   "spell": 680337,
+   "relative_to": "bolstered_before",
+   "min": -2700,
+   "max": -2500
+  }
+ ]
+}
