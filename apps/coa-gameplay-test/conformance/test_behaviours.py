@@ -11578,6 +11578,37 @@ class ChargeRechargeSetupAndCancelTests(unittest.TestCase):
                 reaper_charge_scenario(ghostly_weapon_charge_entry(**change))
 
 
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class RefreshStatsEntryTests(unittest.TestCase):
+    def written(self, entry: dict) -> dict:
+        from conformance import ManifestWriter, add_behaviour
+        out = Path(tempfile.mkdtemp(prefix='conformance-refresh-stats-'))
+        try:
+            (out / 'scenarios').mkdir()
+            writer = ManifestWriter(load_class_file(30), out)
+            add_behaviour(writer, entry)
+            return json.loads((out / writer.entries[0]['file']).read_text(encoding='utf-8'))
+        finally:
+            shutil.rmtree(out)
+
+    def test_the_field_refreshes_stats_on_every_base_set_skill_step_after_the_equip(self):
+        scenario = self.written(haunt_charge_entry(refresh_stats=True))
+        steps = scenario['steps']
+        skills = [index for index, step in enumerate(steps) if step['action'] == 'set_skill']
+        self.assertGreaterEqual(len(skills), len(load_class_file(30)['skill_lines']))
+        self.assertTrue(all(steps[index].get('refresh_stats') is True for index in skills))
+        equips = [index for index, step in enumerate(steps) if step['action'] == 'equip']
+        self.assertLess(max(equips), min(skills))
+        self.assertIn('(refresh_stats)', scenario['contract'])
+
+    def test_without_the_field_the_written_scenario_is_unchanged_and_a_wrong_value_is_refused(self):
+        plain = self.written(haunt_charge_entry())
+        self.assertFalse(any('refresh_stats' in step for step in plain['steps']))
+        self.assertNotIn('(refresh_stats)', plain['contract'])
+        with self.assertRaises(ValueError):
+            self.written(haunt_charge_entry(refresh_stats=1))
+
+
 def r3b_entry(spell: int, kind: str, suffix: str = '') -> dict:
     return r1a_entry(spell, kind, suffix)
 
