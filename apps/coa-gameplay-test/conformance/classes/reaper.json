@@ -22507,5 +22507,17 @@
       ],
       "arithmetic": "$/1000;561826t1 = 561826 EffectAmplitude[0] 5000 ms / 1000 = 5 sec (server DBC set 4e4ed9ba); lure_period_2 reads 2 taunt applications on the dummy at 9500 ms and lure_period_3 reads 3 at 10900 ms after the lure (first tick at apply, SPELL_ATTR5_EXTRA_INITIAL_PERIOD): 4550 < P <= 5463 ms, inside the 10% bracket [4500, 5500] (ADR 1390 (b))"
     }
+  ],
+  "value_reagents": [
+    {
+      "spell": 504014,
+      "target_entry": 299,
+      "reason": "Soulslam 504014 Effect[0] applies the horror (EffectMechanic 24, $d = DurationIndex 27, 3000 ms); the default dummy 36 is immune to horror (pair final01 read aura 0, aura_duration_ms 0 in both runs), so the value cast goes to creature 299, the non-immune target of the passing behaviour entry horror."
+    },
+    {
+      "spell": 803985,
+      "distance": 5,
+      "reason": "Ghost Claw 803985 has Speed 20.0 yd/s (server DBC set 4e4ed9ba): at the default 3 yd no missile wait is made and the aura reads ran before the claw landed (pair final01: cast_failure 0, aura 0, aura_amount 0, aura_duration_ms 0 in both runs). At 5 yd (RangeIndex 3) missile_wait_ms waits for the landing, the Witch Hunter Bola Throw precedent."
+    }
   ]
 }
