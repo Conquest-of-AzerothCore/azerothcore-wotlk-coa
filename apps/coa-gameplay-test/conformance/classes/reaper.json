@@ -260,6 +260,27 @@
       "expected_source": "Reap 573303 triggers Energize Runic Power 355461 (gain rule {30, 573302, 573303, 355461, TriggerSpell, FirstSuccessfulDamagingHit}); 355461 Effect[0] ENERGIZE MiscValue 6, BasePoints 69, DieSides 61: rolls 70..130, mean 100 raw. Backswing 706790 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 49 + 1 = +50 raw ($/10;s1 = 5), mask word 2 0x8 = 355461 SpellFamilyFlags[2]: rolls 120..180, mean 150. Mean energize per event: 150 / 100 = 1.5. The energize is rolled, so the exact metric_delta power judge cannot hold it (triage K, M-r1-16 asked metric_delta power); the per-event energize mean of hit_ratio (ADR 0500) does. Dirge branch not exercised (801328 not learned)."
     },
     {
+      "spell": 805188,
+      "name": "Harvester's Scythe (Soul Strike leech +20%)",
+      "kind": "cast_leech_ratio",
+      "label_suffix": "leech",
+      "quote": "Increases the amount leeched by Soul Strike by $s1%.",
+      "cast_spell": 500646,
+      "heal_spell": 500522,
+      "expected": 1.0,
+      "auras": [
+        [
+          573293,
+          1
+        ],
+        [
+          805188,
+          1
+        ]
+      ],
+      "observe_source": "805188 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 19 + 1 = +20 ($s1), mask word 2 0x40 = Soul Strike Heal Passive 573293 (SpellFamilyFlags[2] 64), whose 80 becomes 100. Control without the auras heals nothing; with 573293 and 805188 set, the 500522 heal equals the Soul Strike damage (1.0, against 0.8 without the talent)."
+    },
+    {
       "spell": 573071,
       "name": "Withering Touch (requires Soul Infusion)",
       "kind": "caster_aura_gate",
@@ -1605,17 +1626,6 @@
     },
     {
       "spell": 803030,
-      "name": "Masochistic Rage (1 sec delay)",
-      "kind": "event_delay",
-      "quote": "After a $/1000;s1 sec delay,",
-      "expected_ms": 1000,
-      "observe_spell": 570097,
-      "trials": 3,
-      "wait_ms": 2500,
-      "observe_source": "Masochistic Rage 803030 Effect[0] 183 SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED, BasePoints 999 + 1 = 1000 ms ($/1000;s1 = 1 sec), triggers 570097 (self damage + enrage). The delay from the cast to the 570097 event is timed over 3 casts."
-    },
-    {
-      "spell": 803030,
       "name": "Masochistic Rage (damage dealt +20%)",
       "kind": "hit_ratio",
       "variant": "enrage_damage",
@@ -1673,34 +1683,7 @@
       "quote": "healing for $573293s1% of the damage dealt,",
       "heal_spell": 500522,
       "expected": 0.8,
-      "auras": [
-        [
-          573293,
-          1
-        ]
-      ],
-      "observe_source": "Soul Strike Heal Passive 573293 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 79 + 1 = 80 ($573293s1), triggers 500522. Control cast without 573293 heals nothing with 500522; with it set, the 500522 heal is 80% of the Soul Strike damage."
-    },
-    {
-      "spell": 805188,
-      "name": "Harvester's Scythe (Soul Strike leech +20%)",
-      "kind": "cast_leech_ratio",
-      "label_suffix": "leech",
-      "quote": "Increases the amount leeched by Soul Strike by $s1%.",
-      "cast_spell": 500646,
-      "heal_spell": 500522,
-      "expected": 1.0,
-      "auras": [
-        [
-          573293,
-          1
-        ],
-        [
-          805188,
-          1
-        ]
-      ],
-      "observe_source": "805188 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 19 + 1 = +20 ($s1), mask word 2 0x40 = Soul Strike Heal Passive 573293 (SpellFamilyFlags[2] 64), whose 80 becomes 100. Control without the auras heals nothing; with 573293 and 805188 set, the 500522 heal equals the Soul Strike damage (1.0, against 0.8 without the talent)."
+      "observe_source": "Soul Strike Heal Passive 573293 Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 79 + 1 = 80 ($573293s1), triggers 500522. The reference character already holds 573293 (prove-05: a control cast without it set healed 232 and 182), so one real Soul Strike is judged: the 500522 heal is 80% of its damage."
     },
     {
       "spell": 561342,
@@ -1733,6 +1716,50 @@
       "expire_ms": 2000,
       "void_on_cast_failure": true,
       "observe_source": "561342 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -26 + 1 = -25% ($s1), mask word 2 0x4 = Deathstalker 804054 and Soul Shear 520862 (SpellFamilyFlags[2] 4). Deathstalker RecoveryTime 90000 ms, form 30 (Underwalk 800797 set in each phase): cooldown read 500 ms after the cast, 89500 without the talent, 67000 with it."
+    },
+    {
+      "spell": 803030,
+      "name": "Masochistic Rage (rage_not_yet)",
+      "kind": "metric_delta",
+      "variant": "rage_not_yet",
+      "label_suffix": "rage_not_yet",
+      "quote": "After a $/1000;s1 sec delay,",
+      "trigger_spell": 803030,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570097
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "observe_source": "Masochistic Rage 803030 Effect[0] 183 SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED, BasePoints 999 + 1 = 1000 ms ($/1000;s1 = 1 sec), triggers 570097 (self damage and the +20% aura, DurationIndex 8). The event_delay kind reads the delayed hit on the dummy only, and 570097 hits the caster (prove-05: no stamp), so the delay is bracketed by two reads of the 570097 aura on the caster: 700 ms after the cast it reads 0 (0 at 700 ms, 1 at 1400 ms)."
+    },
+    {
+      "spell": 803030,
+      "name": "Masochistic Rage (rage_after_delay)",
+      "kind": "metric_delta",
+      "variant": "rage_after_delay",
+      "label_suffix": "rage_after_delay",
+      "quote": "After a $/1000;s1 sec delay,",
+      "trigger_spell": 803030,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 570097
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1400,
+      "expire_ms": 500,
+      "observe_source": "Masochistic Rage 803030 Effect[0] 183 SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED, BasePoints 999 + 1 = 1000 ms ($/1000;s1 = 1 sec), triggers 570097 (self damage and the +20% aura, DurationIndex 8). The event_delay kind reads the delayed hit on the dummy only, and 570097 hits the caster (prove-05: no stamp), so the delay is bracketed by two reads of the 570097 aura on the caster: 1400 ms after the cast it reads 1 (0 at 700 ms, 1 at 1400 ms)."
     },
     {
       "spell": 800845,
@@ -1892,7 +1919,8 @@
       },
       "critical": false,
       "trials": 20,
-      "expected_source": "Sinister Litany 805185 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 49 + 1 = +50% ($805185s3); 805185 has no DurationIndex and Ghost 705426 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) +10000 ms ($/1000;s2 = 10 sec) on its class mask. Non-critical Soulrend 572342 hits (small roll variance) after a Sinister Litany cast, which also grants the 3 Reaped Souls and Soul Infusion Soulrend needs (Underwalk 800797 for form 30, 823764 against resists): x1.0 without the talent (the tooltip of 805185 states no damage bonus), x1.5 with it. Ghost 705427 (ExcludeCasterAuraSpell of 805185) is removed before each treatment trial."
+      "expected_source": "Sinister Litany 805185 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 49 + 1 = +50% ($805185s3); 805185 has no DurationIndex and Ghost 705426 Effect[1] aura 107 SPELLMOD_DURATION (MiscValue 1) +10000 ms ($/1000;s2 = 10 sec) on its class mask. Non-critical Soulrend 572342 hits (small roll variance) after a Sinister Litany cast, which also grants the 3 Reaped Souls and Soul Infusion Soulrend needs (Underwalk 800797 for form 30, 823764 against resists): x1.0 without the talent (the tooltip of 805185 states no damage bonus), x1.5 with it. Ghost 705427 (ExcludeCasterAuraSpell of 805185) is removed before each treatment trial.",
+      "min_trials": 60
     },
     {
       "spell": 560419,
@@ -1922,10 +1950,10 @@
             ],
             "metric": "armor",
             "fields": {},
-            "before_expected": 837,
-            "expected": 837,
+            "before_expected": 859,
+            "expected": 859,
             "tolerance": 0,
-            "source": "Armor fixture: 2 x 126 Agility (reference_stats stat 1) = 252 for the naked reference character plus Dominion 804000 (aura 83 armor, 55 + 11.53 x 46 = 585 at level 60) = 837 in both phases"
+            "source": "Armor fixture state read in both phases: 859 (prove-05, both runs) = Dominion 804000 (+585) on the reference character's own 274; the claim is the AP per armor, judged on this read"
           }
         ]
       },
@@ -1937,7 +1965,7 @@
       "tolerance": 0.1,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "560419 Effect[0] aura 285 SPELL_AURA_MOD_ATTACK_POWER_OF_ARMOR, BasePoints 99 + 1 = 100 ($s1): attack power + int(armor / 100). With the armor fixture at 837 (ally_arm read in both phases) the gain is int(8.37) = 8 over the reference attack power 394. Soul Tap 807397 is the harmless self cast of each phase."
+      "observe_source": "560419 Effect[0] aura 285 SPELL_AURA_MOD_ATTACK_POWER_OF_ARMOR, BasePoints 99 + 1 = 100 ($s1): attack power + int(armor / 100). With the armor fixture at 859 (ally_arm read in both phases) the gain is int(8.59) = 8 over the reference attack power 394. Soul Tap 807397 is the harmless self cast of each phase."
     },
     {
       "spell": 561337,
@@ -1967,22 +1995,329 @@
             ],
             "metric": "armor",
             "fields": {},
-            "before_expected": 837,
-            "expected": 837,
+            "before_expected": 859,
+            "expected": 859,
             "tolerance": 0,
-            "source": "Armor fixture: 2 x 126 Agility = 252 plus Dominion 804000 585 = 837 in both phases"
+            "source": "Armor fixture state read in both phases: 859 (prove-05, both runs) = Dominion 804000 (+585) on the reference character's own 274; the claim is the AP per armor, judged on this read"
           }
         ]
       },
       "metric": "attack_power",
       "fields": {},
       "before_expected": 394,
-      "expected": 410,
-      "expected_gain": 16,
+      "expected": 411,
+      "expected_gain": 17,
       "tolerance": 0.1,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "561337 Effect[0] aura 285 SPELL_AURA_MOD_ATTACK_POWER_OF_ARMOR, BasePoints 49 + 1 = 50: attack power + int(armor / 50) = 2 per 100 armor (the tooltip literal). Armor 837 (ally_arm read): int(16.74) = 16 over 394."
+      "observe_source": "561337 Effect[0] aura 285 SPELL_AURA_MOD_ATTACK_POWER_OF_ARMOR, BasePoints 49 + 1 = 50: attack power + int(armor / 50) = 2 per 100 armor (the tooltip literal). Armor 859 (ally_arm read): int(17.18) = 17 over 394."
+    },
+    {
+      "spell": 561099,
+      "name": "From the Shadows (crit +10% after leaving Underwalk)",
+      "kind": "metric_delta",
+      "variant": "crit_after_underwalk",
+      "label_suffix": "crit_after_underwalk",
+      "quote": "Exiting Underwalk increases your critical strike chance by $561128s1% for $561128d.",
+      "trigger_spell": 805718,
+      "gate_spell": 561099,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 5500,
+      "observe_source": "AscensionReaperTalents.cpp:614-630 OnAuraRemove: when the caster's own Underwalk 800797 is removed and From the Shadows 561099 is known, it casts 561128 (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 9 + 1 = +10%, $561128s1; DurationIndex 28 = 5000 ms). Underwalk set in each phase, then Jailer's Bargain 805718 (no SPELL_ATTR1_ALLOW_WHILE_STEALTHED) ends it: melee crit chance gains 10 points with the talent; expire_ms 5500 lets 561128 end between phases."
+    },
+    {
+      "spell": 704357,
+      "name": "Ghastly Form (shield after Veilwalk)",
+      "kind": "metric_delta",
+      "variant": "shield_granted",
+      "label_suffix": "shield_granted",
+      "quote": "After using Spectre Stride, Scythe Rush, or Veilwalk you now gain a shield",
+      "trigger_spell": 803990,
+      "gate_spell": 704357,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 704358
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "observe_source": "Ghastly Form 704357 Effect[0] aura 42 triggers 704358 (aura 69 SCHOOL_ABSORB, DurationIndex 32 = 6000 ms); spell_ascension_reaper_talent_proc lists Veilwalk 803990 among its procs (AscensionReaperTalentProcs.h:35). No 704358 after Veilwalk without the talent, 704358 on the caster with it."
+    },
+    {
+      "spell": 704357,
+      "name": "Ghastly Form (shield amount)",
+      "kind": "metric_delta",
+      "variant": "shield_amount",
+      "label_suffix": "shield_amount",
+      "quote": "you now gain a shield that absorbs ${$704358m1+$704358ppl1+$AP*.2} damage for $704358d.",
+      "trigger_spell": 803990,
+      "gate_spell": 704357,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 704358,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 192.8,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "observe_source": "704358 Effect[0] aura 69, BasePoints 29 + 1 = 30 ($704358m1), RealPointsPerLevel 1.75 from SpellLevel 12: 1.75 x 48 = 84 ($704358ppl1 at level 60), plus $AP*.2 = 394 x 0.2 = 78.8: 192.8. Read 500 ms after Veilwalk with the talent; 0 without."
+    },
+    {
+      "spell": 704558,
+      "name": "Dark Passage (Limbo cooldown -1 sec on a Shadow crit)",
+      "kind": "metric_delta",
+      "variant": "limbo_cooldown",
+      "label_suffix": "limbo_cooldown",
+      "quote": "Dealing direct critical strikes with Shadow damage reduce the cooldown of Limbo by $/1000;504035s1 sec.",
+      "trigger_spell": 504622,
+      "gate_spell": 704558,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1000,
+      "force_crit": "spell",
+      "setup_casts": [
+        800845
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800845
+      },
+      "before_expected": 170000,
+      "expected": 169000,
+      "expected_gain": -1000,
+      "tolerance": 100,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Dark Passage 704558 Effect[0] aura 42 triggers 504035 (165 ASCENSION_MODIFY_COOLDOWN on 800845 Limbo, BasePoints -1001 = -1000 ms, $/1000;504035s1 = 1 sec). Limbo (RecoveryTime 180000) is cast first, then a forced-crit Murder 504622 (Shadow, direct) at the dummy; Limbo's remaining cooldown is 1000 ms lower with the talent than without (gain -1000, the before read at least 170000)."
+    },
+    {
+      "spell": 572342,
+      "name": "Soulrend (attacks ignore 20% armor)",
+      "kind": "hit_ratio",
+      "variant": "ignore_armor",
+      "label_suffix": "ignore_armor",
+      "quote": "generating Runic Power and causing your attacks to ignore $573320s1% of their Armor for $573320d.",
+      "expected": 1.111425,
+      "observe_spell": 573303,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ]
+        ],
+        "casts": [
+          572342
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "expected_source": "Soulrend 572342 Effect[1] triggers 573320 (aura 338 SPELL_AURA_ASCENSION_MOD_IGNORE_ARMOR_PCT, BasePoints 19 + 1 = 20%, $573320s1). Dummy armor 528 + 5000 (673 amount fixture) = 5528, K = 5500 at level 60 (Felsworn ADR 0008 pattern, Bane of Frailty 707903): 20% ignored leaves 4422.4; ratio (5528 + 5500) / (4422.4 + 5500) = 1.111425. Observed: non-critical Reap 573303 (Physical) hits, attack power 20000 so the weapon roll is a small share; the treatment casts a real Soulrend before each Reap (Soul Infusion and 3 Reaped Souls set in both arms)."
+    },
+    {
+      "spell": 573071,
+      "name": "Withering Touch (Magic damage taken +10%)",
+      "kind": "hit_ratio",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "quote": "and increasing their Magic damage taken by $573076s1% for $d,",
+      "expected": 1.1,
+      "observe_spell": 806147,
+      "cast_spell": 807721,
+      "cast_power": 1000,
+      "cast_wait_ms": 4500,
+      "dummy_distance": 4,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ]
+        ],
+        "casts": [
+          573071
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Withering Touch 573071 names 573076 (aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints 9 + 1 = +10%, $573076s1). Observed: Ghastly Screech 807721's end hit 806147, Shadowfrost, a fixed 360 with no roll (prove-04), on the dummy 4 yd away; the treatment casts a real Withering Touch first (Soul Infusion and 3 Reaped Souls set in both arms, 823764 against the binary and partial resists): x1.1."
+    },
+    {
+      "spell": 561108,
+      "name": "Mysterious Omen (Murder range +5 yd)",
+      "kind": "metric_delta",
+      "variant": "murder_range",
+      "label_suffix": "murder_range",
+      "quote": "Increases the range of $?s805708[Shudder Scythe is increased by $s2 yds][Murder]",
+      "trigger_spell": 504622,
+      "gate_spell": 561108,
+      "target": "dummy",
+      "dummy_distance": 17.5,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504622
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "561108 Effect[0] aura 107 SPELLMOD_RANGE (MiscValue 5), BasePoints 4 + 1 = +5 yd ($s1, the 'and Soul Shock by $s1 yds' value the Murder branch shares), mask word 1 0x08000040 holds Murder 504622 and Soul Shock 803989. Murder RangeIndex 11 = 15 yd: at 17.5 yd refused (SPELL_FAILED_OUT_OF_RANGE 97) without the talent, accepted (0) with 20 yd. 805708 is not known, so the Murder branch applies."
+    },
+    {
+      "spell": 561108,
+      "name": "Mysterious Omen (Soul Shock range +5 yd)",
+      "kind": "metric_delta",
+      "variant": "soul_shock_range",
+      "label_suffix": "soul_shock_range",
+      "quote": "and Soul Shock by $s1 yds.",
+      "trigger_spell": 803989,
+      "gate_spell": 561108,
+      "target": "dummy",
+      "target_entry": 6,
+      "dummy_distance": 17.5,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803989
+      },
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "observe_source": "561108 Effect[0] SPELLMOD_RANGE +5 yd ($s1) on mask word 1 0x08000040, which holds Soul Shock 803989 (SpellFamilyFlags[1] 134217736). Soul Shock RangeIndex 11 = 15 yd, form 30 (Underwalk 800797 set in each phase), TargetCreatureType 99 (Humanoid, Undead, Beast, Dragonkin): the dummy entry is Kobold Vermin 6, a Humanoid (Necromancer Ghoulify precedent). At 17.5 yd refused (97) without the talent, accepted (0) with 20 yd."
+    },
+    {
+      "spell": 502994,
+      "name": "Deathwind (ticks every 2 sec)",
+      "kind": "hit_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Every $T1 sec,",
+      "trigger_spell": 502994,
+      "hit_spell": 502994,
+      "expected_ms": 2000,
+      "window": [
+        500,
+        9500
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "poll_ms": 1,
+      "observe_source": "Deathwind 502994 Effect[0] aura 53 SPELL_AURA_PERIODIC_LEECH, EffectAmplitude[0] 2000 ms ($T1 = 2 sec), DurationIndex 1 = 10000 ms, area at the dummy's position (radius index 14, 8 yd). Polls 502994 hits on the dummy over [500, 9500] ms; 823764 keeps the Frost ticks from being resisted."
     }
   ],
   "player_observations": [],
