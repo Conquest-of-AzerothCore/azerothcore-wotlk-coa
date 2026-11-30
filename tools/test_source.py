@@ -74,6 +74,7 @@ class SourceSelectionTests(unittest.TestCase):
             self.assertIn(['apps/coa-gameplay-test/conformance/snapshots.py', 'check', '--class', str(class_id)],
                           commands)
         self.assertIn(['apps/coa-gameplay-test/conformance/test_snapshots.py'], commands)
+        self.assertIn(['apps/coa-gameplay-test/conformance/test_rerun.py'], commands)
         documentation = check_source.commands_for(check_source.select(['README.md']), 'HEAD')
         self.assertFalse(any('snapshots.py' in part for command in documentation for part in command))
 
@@ -82,14 +83,17 @@ class SourceSelectionTests(unittest.TestCase):
         reruns = check_source.conformance_reruns(['src/server/game/Spells/SpellEffects.cpp', 'README.md'])
         self.assertEqual(reruns['engine_files'], ['src/server/game/Spells/SpellEffects.cpp'])
         self.assertFalse(reruns['enforced'])
-        selections = {(entry['class_id'], entry['generation']): entry['commands'] for entry in reruns['classes']}
-        self.assertTrue({(19, 'all'), (19, 'stack'), (23, 'all')} <= set(selections))
-        self.assertIn('generate --class 19 --stack --out .cache/conformance/rerun-templar-stack',
-                      selections[(19, 'stack')][0])
-        self.assertIn('--stages build,gameplay --scenario .cache/conformance/rerun-necromancer-all/scenarios/*.json',
-                      selections[(23, 'all')][1])
-        self.assertIn('diff --before <count of record compare output>', selections[(23, 'all')][3])
-        self.assertIn('necromancer (23) all:', check_source.rerun_text(reruns))
+        self.assertEqual(reruns['command'], 'python -B apps/coa-gameplay-test/conformance/conformance.py rerun '
+                                            '--records <count-of-record map>')
+        self.assertTrue({(19, 'all'), (19, 'stack'), (23, 'all')}
+                        <= {(entry['class_id'], entry['generation']) for entry in reruns['classes']})
+        self.assertNotIn('commands', reruns['classes'][0])
+        text = check_source.rerun_text(reruns)
+        self.assertIn(reruns['command'], text)
+        self.assertIn('necromancer (23) all', text)
+
+    def test_rerun_invocation_names_selected_classes(self):
+        self.assertTrue(check_source.rerun_invocation([23, 19]).endswith(' --class 23 --class 19'))
 
     def test_the_rerun_listing_reaches_the_json_result_without_failing_it(self):
         output = io.StringIO()

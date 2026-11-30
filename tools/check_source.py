@@ -117,7 +117,7 @@ SUITES = {
                      [CONFORMANCE + 'test_cost.py'],
                      [CONFORMANCE + 'test_minions.py'], [CONFORMANCE + 'test_snapshots.py'],
                      [CONFORMANCE + 'test_tally.py'], [CONFORMANCE + 'test_cycle.py'],
-                     [CONFORMANCE + 'test_hit_ratio_avoided.py']],
+                     [CONFORMANCE + 'test_hit_ratio_avoided.py'], [CONFORMANCE + 'test_rerun.py']],
     },
     'world-content': {
         'paths': [CONTENT + '*.py'],
@@ -166,34 +166,29 @@ def snapshot_commands(root=ROOT):
             for entry in finished_classes(root)]
 
 
+def rerun_invocation(class_ids=()):
+    command = 'python -B ' + CONFORMANCE + 'conformance.py rerun --records <count-of-record map>'
+    return command + ''.join(f' --class {class_id}' for class_id in class_ids)
+
+
 def conformance_reruns(paths, root=ROOT):
     engine = sorted(set(paths) & set(ENGINE_FILES))
     if not engine:
         return None
-    tool = 'python -B ' + CONFORMANCE + 'conformance.py'
-    classes = []
-    for entry in finished_classes(root):
-        for name, arguments in entry['generations'].items():
-            out = f".cache/conformance/rerun-{entry['class_name']}-{name}"
-            classes.append({'class_id': entry['class_id'], 'class_name': entry['class_name'], 'generation': name,
-                            'commands': [' '.join([tool, 'generate', '--class', str(entry['class_id']), *arguments,
-                                                   '--out', out]),
-                                         'python -B tools/verify_all.py --stages build,gameplay --scenario '
-                                         f'{out}/scenarios/*.json',
-                                         f'{tool} compare --manifest {out}/manifest.json --results <verify_all output>',
-                                         f'{tool} diff --before <count of record compare output> --after {out}']})
+    classes = [{'class_id': entry['class_id'], 'class_name': entry['class_name'], 'generation': name}
+               for entry in finished_classes(root) for name in entry['generations']]
     return {'engine_files': engine, 'enforced': False,
-            'rule': 'a shared engine file changed: run every selection below and record each diff as no regression '
-                    'against the class count of record before a PR (docs/coa/class-conformance.md)',
-            'classes': classes}
+            'rule': 'a shared engine file changed: run the command below (one build and one gameplay run over every '
+                    "finished class, then compare and diff per class) and record each class's diff against its "
+                    'count of record before a PR (docs/coa/class-conformance.md)',
+            'command': rerun_invocation(), 'classes': classes}
 
 
 def rerun_text(reruns):
-    lines = ['Shared engine files changed: ' + ', '.join(reruns['engine_files']), reruns['rule'] + ':']
-    for entry in reruns['classes']:
-        lines.append(f"  {entry['class_name']} ({entry['class_id']}) {entry['generation']}:")
-        lines += ['    ' + command for command in entry['commands']]
-    return '\n'.join(lines) + '\n'
+    listing = ', '.join(f"{entry['class_name']} ({entry['class_id']}) {entry['generation']}"
+                        for entry in reruns['classes'])
+    return '\n'.join(['Shared engine files changed: ' + ', '.join(reruns['engine_files']), reruns['rule'] + ':',
+                      '  ' + reruns['command'], '  classes: ' + listing]) + '\n'
 
 
 def commands_for(selection, base, all_checks=False, allow_historical_sql=False):

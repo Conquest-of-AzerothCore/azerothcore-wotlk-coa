@@ -1173,11 +1173,13 @@ in the same commit; the owner assigns the final number at merge.
   When the diff touches a file of `ENGINE_FILES` in `tools/check_source.py` (`Unit.cpp`, `Unit.h`, `StatSystem.cpp`,
   `Spell.cpp`, `Spell.h`, `SpellEffects.cpp`, `SpellInfo.cpp`, `SpellInfo.h`, `SpellInfoCorrections.cpp`,
   `SpellMgr.cpp`, `SpellMgr.h`, `SpellScript.cpp`, `SpellAuraEffects.cpp`, `SpellAuras.cpp`), the source stage prints
-  the rerun every finished class needs and keeps it in `report.json` (source summary, `conformance_reruns`). It does
-  not fail the stage: the rule is yours to apply. Per finished class and generation: `conformance.py generate` into
-  a new directory, `verify_all.py --stages build,gameplay --scenario <dir>/scenarios/*.json`, `compare`, then
-  `diff` against the class's count of record; the PR states each diff's result. Another engine file (`Player.cpp`,
-  for example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
+  the one command that reruns every finished class and keeps it in `report.json` (source summary,
+  `conformance_reruns`, key `command`). It does not fail the stage: the rule is yours to apply. The command is
+  `python -B apps/coa-gameplay-test/conformance/conformance.py rerun --records <count-of-record map>` (ADR 1392): one
+  build and one gameplay run over every finished class and generation, then `compare` and `diff` per generation
+  against its count of record. `rerun.json` in its output directory states each generation `clean`, `review`,
+  `incomplete`, `no_record` or `error`; the PR states each diff's result. Another engine file (`Player.cpp`, for
+  example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
 - **Shared spells and fixtures** (ADR 0597). The class map flags, per spell, the other classes whose spell list holds
   it (`shared_with`), and lists the spell ids more than one class file uses (`shared_class_file_spells`). At
   019887b267: 81 Dodge, 107 Block, 6603 Auto Attack and 552011 Resilient Constitution in both Templar and Necromancer

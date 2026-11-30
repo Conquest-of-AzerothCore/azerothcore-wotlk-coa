@@ -157,4 +157,4 @@ the SHA-256 of every generated file in `snapshots/<class>.json`
 the files that differ. It needs the DBC set, so GitHub CI skips it and the local source stage is the guard; run it
 before every PR. When a difference is intended, `python -B snapshots.py write --class N` and commit the digest file
 with the change. A change to a shared engine file (`Unit.cpp`, `Spell.cpp`, ...) does not change the digests; the
-source stage then prints the gameplay rerun of every finished class (ADR 0591).
+source stage then prints the one `conformance.py rerun` command for every finished class (ADR 0591, ADR 1392).

@@ -280,8 +280,9 @@ The `conformance` suite also regenerates every finished class and compares it wi
 local source stage is mandatory before a PR. When the diff touches a shared engine file (`ENGINE_FILES` in
 `tools/check_source.py`: `Unit.cpp`, `StatSystem.cpp`, `Spell.cpp`, `SpellEffects.cpp`, `SpellAuraEffects.cpp`,
 `SpellInfo.cpp`, `SpellMgr.cpp`, ...), the source stage prints, and `report.json` keeps under the source summary's
-`conformance_reruns`, the gameplay rerun each finished class needs: generate, `--stages build,gameplay --scenario`,
-`compare`, and `diff` against the class's count of record. It does not fail the stage (ADR 0591); the rerun is still
+`conformance_reruns`, the one command that reruns every finished class: `conformance.py rerun --records <count-of-record
+map>` (ADR 1392). It does not fail the stage (ADR 0591); `rerun.json` states each generation `clean`, `review`,
+`incomplete`, `no_record` or `error`, and the rerun is still
 required ([class conformance guide](class-conformance.md#145-guards-for-finished-classes)).
 
 ## Results and exit codes
