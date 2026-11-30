@@ -1167,6 +1167,57 @@ class ExcludedTriggerCastBaselineTest(unittest.TestCase):
         self.assertEqual(verdict.status, 'alert')
         self.assertIn('1 events beyond its 19 completed player casts', verdict.explanation)
 
+RELIQUARY_OF_THE_LOST, RELIQUARY_FIRST_BOLT = 500631, 500618
+
+
+class ExcludedTriggerCastOtherEventSpellTest(unittest.TestCase):
+    PROCS = 340
+    TRIALS = 1699
+
+    def setUp(self):
+        self.workspace = Workspace()
+
+    def tearDown(self):
+        self.workspace.close()
+
+    def verdict(self, excluded: bool = True, trigger_failures: int = 0, event_failures: int = 0):
+        self.workspace.close()
+        self.workspace = Workspace()
+        model = proc_model(trigger={'action': 'cast', 'spell': RELIQUARY_OF_THE_LOST})
+        model.update({'proc_spell': RELIQUARY_FIRST_BOLT, 'part_attempts': self.TRIALS,
+                      'exclude_trigger_casts': excluded})
+        expectation = Expectation(PROC_LABEL, PROC_CHECK, SCOURGEBANE, SCOURGEBANE, None, CHANCE_TOKEN, 'rule', model)
+        completed = self.TRIALS - trigger_failures
+        self.workspace.scenario(PROC_KEY, 'proc', [expectation],
+                                steps=proc_steps(self.TRIALS, completed + self.PROCS))
+        self.workspace.cast_failures[PROC_KEY] = (
+            [{'spell': str(RELIQUARY_OF_THE_LOST), 'reason': '22'}] * trigger_failures
+            + [{'spell': str(RELIQUARY_FIRST_BOLT), 'reason': '22'}] * event_failures)
+        manifest, results = self.workspace.manifest()
+        from compare import compare
+        [verdict] = [verdict for verdict in compare(manifest, results, tooltips=chance_reader())
+                     if verdict.check == PROC_CHECK]
+        return verdict
+
+    def test_the_completed_trigger_casts_are_taken_from_the_events_of_another_spell(self):
+        verdict = self.verdict()
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.measured, self.PROCS / self.TRIALS)
+        self.assertIn(f'minus the completed player casts of {RELIQUARY_OF_THE_LOST}', verdict.explanation)
+
+    def test_only_refused_trigger_casts_lower_the_subtraction(self):
+        for trigger_failures, event_failures in ((7, 0), (0, 5), (7, 5)):
+            with self.subTest(trigger=trigger_failures, event=event_failures):
+                verdict = self.verdict(trigger_failures=trigger_failures, event_failures=event_failures)
+                self.assertEqual(verdict.status, 'ok', verdict.explanation)
+                self.assertAlmostEqual(verdict.measured, self.PROCS / self.TRIALS)
+
+    def test_without_the_exclusion_every_trigger_cast_counts_as_a_proc(self):
+        verdict = self.verdict(excluded=False)
+        self.assertEqual(verdict.status, 'alert', verdict.explanation)
+        self.assertNotIn('minus the completed player casts', verdict.explanation)
+
+
 DUSK_BLADE, DUSK_BLADE_OFF_HAND = 802258, 803502
 OFF_HAND_TRIALS = '92111 proc trials spell_damage_count 803502'
 OFF_HAND_BASELINE = '92111 proc baseline trials 803502'

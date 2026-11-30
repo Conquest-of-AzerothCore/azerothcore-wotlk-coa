@@ -19,6 +19,7 @@ TREATMENT = 'treatment'
 KEEP_METRIC = 'aura'
 TAKEN_HIT_FIELD = 'taken_hit_consumer'
 TAKEN_HIT_KEYS = frozenset({'striker_entry', 'spell', 'interval_ms'})
+TAKEN_HIT_UNTRIGGERED = 'striker_untriggered'
 STRIKER = 'striker'
 MINIMUM_STRIKE_INTERVAL_MS = 500
 LANDED_METRIC = 'spell_damage_count'
@@ -29,6 +30,7 @@ class TakenHit:
     striker_entry: int
     spell: int
     interval_ms: int
+    untriggered: bool = False
 
 
 @dataclass(frozen=True)
@@ -99,12 +101,14 @@ def taken_hit_consumer(entry: dict) -> TakenHit | None:
     raw = entry.get(TAKEN_HIT_FIELD)
     if raw is None:
         return None
-    if not isinstance(raw, dict) or set(raw) != TAKEN_HIT_KEYS \
+    if not isinstance(raw, dict) or set(raw) - {TAKEN_HIT_UNTRIGGERED} != TAKEN_HIT_KEYS \
             or any(type(raw[key]) is not int or raw[key] < 1 for key in TAKEN_HIT_KEYS) \
-            or raw['interval_ms'] < MINIMUM_STRIKE_INTERVAL_MS:
+            or raw['interval_ms'] < MINIMUM_STRIKE_INTERVAL_MS \
+            or type(raw.get(TAKEN_HIT_UNTRIGGERED, False)) is not bool:
         raise ValueError(f'{entry["spell"]} {KIND} {TAKEN_HIT_FIELD} is {{"striker_entry": creature entry, "spell": '
-                         f'strike spell, "interval_ms": at least {MINIMUM_STRIKE_INTERVAL_MS}}}, not {raw!r}')
-    return TakenHit(raw['striker_entry'], raw['spell'], raw['interval_ms'])
+                         f'strike spell, "interval_ms": at least {MINIMUM_STRIKE_INTERVAL_MS}, '
+                         f'"{TAKEN_HIT_UNTRIGGERED}"?: true or false}}, not {raw!r}')
+    return TakenHit(raw['striker_entry'], raw['spell'], raw['interval_ms'], raw.get(TAKEN_HIT_UNTRIGGERED, False))
 
 
 def residual_failure(chance: float, trials: int) -> float | None:
@@ -139,11 +143,17 @@ def taken_hit_sentence(spec: AuraKeepRateSpec) -> str:
         return ''
     strike = spec.taken_hit
     return (f' Taken-hit consumer: a stationary passive {STRIKER} (entry {strike.striker_entry}) casts {strike.spell} '
-            f'at the caster in every trial of both arms, the caster at full health of the fixture before it and '
-            f'{spec.aura} refilled to {spec.aura_stacks} stack(s); {spec.aura} is read {strike.interval_ms} ms later '
+            f'at the caster in every trial of both arms{untriggered_text(strike)}, the caster at full health of the '
+            f'fixture before it and {spec.aura} removed and set again at {spec.aura_stacks} stack(s), so every trial '
+            f'starts its full duration; {spec.aura} is read {strike.interval_ms} ms later '
             f'with the cumulative landed hits of {strike.spell} on the caster, and a trial whose strike did not land '
             f'exactly once is no trial. The control arm strikes before {spec.spell} is learned and must keep '
             f'{spec.aura} in no trial; {spec.spell} is learned between the arms.')
+
+
+def untriggered_text(strike: TakenHit) -> str:
+    return (' as an untriggered cast (TRIGGERED_NONE: a triggered strike carries TRIGGERED_DISALLOW_PROC_EVENTS and '
+            'cannot proc an aura without PROC_ATTR_TRIGGERED_CAN_PROC)' if strike.untriggered else '')
 
 
 def fixture_sentence(spec: AuraKeepRateSpec) -> str:
@@ -202,8 +212,10 @@ def taken_hit_trial_steps(spec: AuraKeepRateSpec, arm: str, trial: int) -> list[
                                             for aura, stacks in spec.control_auras]
     prefix = label_prefix(spec.spell, spec.label_suffix)
     return ([fixture_health_step(CASTER, 100)] + fixtures
-            + [{'action': 'set_aura', 'actor': CASTER, 'spell': spec.aura, 'stacks': spec.aura_stacks},
-               {'action': 'cast', 'actor': STRIKER, 'spell': spec.taken_hit.spell, 'target': CASTER},
+            + [{'action': 'set_aura', 'actor': CASTER, 'spell': spec.aura, 'stacks': 0},
+               {'action': 'set_aura', 'actor': CASTER, 'spell': spec.aura, 'stacks': spec.aura_stacks},
+               {'action': 'cast', 'actor': STRIKER, 'spell': spec.taken_hit.spell, 'target': CASTER,
+                **({'triggered': False} if spec.taken_hit.untriggered else {})},
                {'action': 'wait', 'ms': spec.taken_hit.interval_ms},
                measurement(keep_label(prefix, arm, trial, 'aura'), CASTER, KEEP_METRIC, spell=spec.aura),
                landed_step(spec, arm, trial)])
@@ -281,6 +293,8 @@ def aura_keep_rate_scenario(class_file: dict, spec: AuraKeepRateSpec) -> tuple[d
     if spec.taken_hit is not None:
         model[TAKEN_HIT_FIELD] = {'striker': STRIKER, 'striker_entry': spec.taken_hit.striker_entry,
                                   'spell': spec.taken_hit.spell, 'interval_ms': spec.taken_hit.interval_ms}
+        if spec.taken_hit.untriggered:
+            model[TAKEN_HIT_FIELD][TAKEN_HIT_UNTRIGGERED] = True
     expectation = Expectation(label_prefix(spec.spell, spec.label_suffix), BEHAVIOUR_METRIC_DELTA,
                               spec.spell, spec.consumer, None, f'{spec.chance_pct:g}%',
                               prose_rule(entry.quote, spec.spell), model)

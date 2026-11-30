@@ -20,6 +20,8 @@ A `procs` entry of the class file describes one proc aura:
 | | refreshes a charge of the trigger rank (`proc_spell`) instead of casting a spell |
 | `extra_event_terms` | further `{"metric", "spell"}` counts added to the events |
 | `events_exclude_trigger_casts` | the events count the trigger's own casts, so the completed player casts are removed |
+| | (the part's attempts less the trigger's refused casts); this holds when `proc_spell` is another spell that every |
+| | completed trigger cast casts once, and refused casts of `proc_spell` change nothing (ADR 1420) |
 | `events_per_proc` | the events in one proc |
 | `trial_readings` | readings of the trials, `{"name", "meaning", "adds", "minus_events", "trials_metric"}`, if the |
 | | text allows several; `"trials_metric": "spell_cast_count"` counts the completed trigger casts as the trials |
