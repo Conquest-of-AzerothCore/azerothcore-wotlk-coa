@@ -715,6 +715,35 @@
       "expected_source": "706785 Effect[1] aura 112 MiscValue 20001 MiscValueB 2 becomes ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 (AscensionConditionalCombatData.h:80), BasePoints 24 + 1 = 25 ($s2), Soul Bolt 500627 mask; Unit::SpellCriticalDamageBonus adds it to crit_mod and applies AddPct to the whole crit total (Unit.cpp:10764-10776): a magic crit of 1.5x becomes 1.875x, whole-hit ratio 1.25. Reliquary of the Lost 500631 (CasterAuraSpell Reaped Soul 500363, set before every cast) launches its bolts over 5000 ms (AscensionReaperReliquary.cpp:12-35); critical Soul Bolt hits at the dummy held at 15% health, spell crits forced in both arms, 823764 against partial resists."
     },
     {
+      "spell": 707908,
+      "kind": "cast_leech_ratio",
+      "name": "Essence Harvest (Ghostly Weapon Frost share 35%)",
+      "label_suffix": "essence_frost_share",
+      "quote": "Increases the additional Frost damage dealt by Ghostly Weapon by $s1%.",
+      "cast_spell": 803839,
+      "damage_spell": 801311,
+      "heal_spell": 804474,
+      "periodic_damage": true,
+      "auras": [
+        [
+          707908,
+          1
+        ],
+        [
+          803997,
+          1
+        ],
+        [
+          823764,
+          1
+        ]
+      ],
+      "wait_ms": 1000,
+      "expected": 0.35,
+      "weapon_set": "Soul",
+      "observe_source": "Ghostly Weapon 803997 Effect[0] aura 354 (EffectTriggerSpell 804474), BasePoints 24 + 1 = 25; aura_ascension_ghostly_weapon (AscensionReaperSecondary.cpp:307-347) casts the Frost hit 804474 for damage x amount / 100 on every non-periodic melee auto attack or melee-class spell hit of the caster (PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS). Trigger: Dirge 803839 (its two strikes 801311, DmgClass 2, Soul set daggers); the damage read is 801311's total, the 'heal' read is 804474's damage total on the dummy (periodic_damage form: 803997 Effect[0] triggers 804474). Control: Dirge without Ghostly Weapon, 804474 deals nothing. 823764 against Frost resists. Reference search 2026-11-30: coa-history Ghostly Weapon: 804474 319 SPELL_DAMAGE events (64..1316, mean 189) in 1 log; no per-swing pairing in the index. Essence Harvest 707908 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 9 + 1 = +10 on class mask word 2 0x40000000 (Ghostly Weapon SpellFamilyFlags[2]): Ghostly Weapon's Effect[0] amount 25 + 10 = 35 when the aura is set after 707908. Owner trust order (DBC > tooltip): the DBC flat +10 points gives 0.35; the tooltip's 'by 10%' read as a relative +10% (27.5%) is not the server value (text-align if the client means that)."
+    },
+    {
       "spell": 300791,
       "name": "Deathwail (Wraithblade Runic Power cost -50%)",
       "kind": "cost_gate",
@@ -5734,6 +5763,571 @@
         "dx": -20
       },
       "observe_source": "Deathstalker 804054 Effect[0] 64 -> 807775 on the caster (Effect[0] aura 31 MOD_INCREASE_SPEED 39 + 1 = +40, DurationIndex 8 = 15000 ms) and Effect[1] 64 -> Anxiety 807776 on the target (Effect[1] aura 226 PERIODIC_DUMMY every 500 ms, EffectRadiusIndex 9 = 20 yd: the $807776a2). No Reaper code reads the distance to the marked target (grep of 807775 / 807776 / 804054 in src/server/coa: only the damage break, AscensionReaperSecondary.cpp:128-166, and the Humanoid-only Anxiety, :349-370; no handler for 807776's aura 226), so the read decides. Setup in the before phase only (setup_only_before): real Underwalk 800797, Deathstalker at the dummy (3 yd, RangeIndex 3 = 20 yd); before read 0.8 x 1.4 = 1.12 (Underwalk's -20% slow and +40%). After phase: Jailer's Bargain 805718 (no damage, no speed effect: auras 69, 77, 77) ends Underwalk, so the after read is 1.4 with 807775, 1.0 without. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Beyond: relocate_before_trigger moves the caster 20 yd away along x before the Jailer's Bargain cast (dummy at +3 yd, so 23 yd between centres, beyond 20 yd plus both combat reaches of 1.5): the tooltip's 'while within 20 yds' gives 1.0. A 1.4 here is the 'condition never built' lead (M-r7-3 shape), for a fix note, not a test change."
+    },
+    {
+      "spell": 504012,
+      "kind": "metric_delta",
+      "name": "Soul Harvest (a generated Reaped Soul blasts the target)",
+      "variant": "on_soul",
+      "label_suffix": "on_soul",
+      "quote": "Generating Reaped Souls now triggers Soul Harvest.",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "select_dummy": true,
+      "weapon_set": "Soul",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573050,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1209023,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Soul Harvest 504012 (ProcChance 100): HandleAscensionReaperResource (AscensionReaperTalents.cpp:663-684) calls ApplyHarvestedSoulTalents when the Reaped Soul 500363 stack count rises; ApplySoulHarvest (:139-145) rolls 504012 (RollTalent) and casts Soul Harvest 573050 at the selected unit or victim within 573050's range (HostileTargetInRange :86-96). Murder 504622 gains 1 Reaped Soul through the Soul Collector rule (AscensionCustomResourceData.h:403-410; Soul Collector 706731 granted at level 1), so each phase sets 500363 to 1 stack (a set_aura does not pass the resource hook) and casts Murder at the selected dummy; 573050 hits on the dummy, read 1000 ms after the cast (Murder 312 ms travel, Speed 16): 0 without 504012, 1 with it. 823764 and 1209023 against resists and misses. Reference search 2026-11-30: coa-history Soul Harvest: 573050 no player events found by name (the name matches Soul Harvester 804312 only)."
+    },
+    {
+      "spell": 504012,
+      "kind": "cast_leech_ratio",
+      "name": "Soul Harvest (heals for 100% of the damage dealt)",
+      "label_suffix": "harvest_heal",
+      "quote": "@s:573050:0@",
+      "cast_spell": 573050,
+      "heal_spell": 573050,
+      "expected": 1.0,
+      "weapon_set": "Soul",
+      "observe_source": "Soul Harvest 573050 Effect[0] 9 SPELL_EFFECT_HEALTH_LEECH (the blast deals Shadow damage and heals the caster for it; the tooltip states 100%). One real cast of 573050 at the dummy: its spell_damage_total and its spell_heal_total on the caster are read from the same cast; the heal is judged against the damage with the reference character's heal-done modifiers folded in (Witch Hunter Noctis Blade 680615 shape). The parent's clause embeds 573050's text (@s:573050:0@), so the same cast proves it for 504012. Reference search 2026-11-30: coa-history Soul Harvest / Spiritual Reflexes: no 573050 events."
+    },
+    {
+      "spell": 705436,
+      "kind": "cast_leech_ratio",
+      "name": "Soul Harvest (heals for 100% of the damage dealt)",
+      "label_suffix": "reflexes_harvest_heal",
+      "quote": "@s:573050:0@",
+      "cast_spell": 573050,
+      "heal_spell": 573050,
+      "expected": 1.0,
+      "weapon_set": "Soul",
+      "observe_source": "Soul Harvest 573050 Effect[0] 9 SPELL_EFFECT_HEALTH_LEECH (the blast deals Shadow damage and heals the caster for it; the tooltip states 100%). One real cast of 573050 at the dummy: its spell_damage_total and its spell_heal_total on the caster are read from the same cast; the heal is judged against the damage with the reference character's heal-done modifiers folded in (Witch Hunter Noctis Blade 680615 shape). The parent's clause embeds 573050's text (@s:573050:0@), so the same cast proves it for 705436. Reference search 2026-11-30: coa-history Soul Harvest / Spiritual Reflexes: no 573050 events."
+    },
+    {
+      "spell": 803997,
+      "kind": "metric_delta",
+      "name": "Ghostly Weapon (melee hits add 25% as Frost damage)",
+      "variant": "frost_share",
+      "label_suffix": "frost_share",
+      "quote": "additional damage as Frost damage.",
+      "trigger_spell": 803839,
+      "target": "dummy",
+      "weapon_set": "Soul",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804474,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 801311,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          803997,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_attack_power": 20000,
+      "before_expected": 0,
+      "expected": 0.25,
+      "tolerance": 0.02,
+      "wait_ms": 1000,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ghostly Weapon 803997 Effect[0] aura 354 (EffectTriggerSpell 804474), BasePoints 24 + 1 = 25; aura_ascension_ghostly_weapon (AscensionReaperSecondary.cpp:307-347) casts the Frost hit 804474 for damage x amount / 100 on every non-periodic melee auto attack or melee-class spell hit of the caster (PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS). Trigger: Dirge 803839 (its two strikes 801311, DmgClass 2, Soul set daggers); read: spell_damage_total of 804474 on the dummy divided by spell_damage_total of 801311 on the dummy, as increments over the after phase (ratio_to_metric, ADR 1101); before phase: Dirge without Ghostly Weapon, 804474 deals nothing (0). The cast_leech_ratio periodic form refuses 804474 (DurationIndex 0, no SpellDuration row: tooltip.Unreadable). Wilting Touch 34640 (crit chance -75%) on the caster in both phases keeps Dirge strikes and 804474 non-critical; per-strike integer truncation stays under the 0.02 tolerance at AP 20000 (player_attack_power). 823764 against Frost resists. Reference search 2026-11-30: coa-history Ghostly Weapon: 804474 319 SPELL_DAMAGE events (64..1316, mean 189) in 1 log; no per-swing pairing in the index. Expected 0.25 (25%)."
+    },
+    {
+      "spell": 803997,
+      "kind": "metric_delta",
+      "name": "Essence Harvest (Ghostly Weapon Frost share 35%)",
+      "variant": "essence_frost_share",
+      "label_suffix": "essence_frost_share",
+      "quote": "additional damage as Frost damage.",
+      "trigger_spell": 803839,
+      "target": "dummy",
+      "weapon_set": "Soul",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804474,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 801311,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          707908,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803997,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_attack_power": 20000,
+      "before_expected": 0,
+      "expected": 0.35,
+      "tolerance": 0.02,
+      "wait_ms": 1000,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ghostly Weapon 803997 Effect[0] aura 354 (EffectTriggerSpell 804474), BasePoints 24 + 1 = 25; aura_ascension_ghostly_weapon (AscensionReaperSecondary.cpp:307-347) casts the Frost hit 804474 for damage x amount / 100 on every non-periodic melee auto attack or melee-class spell hit of the caster (PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS). Trigger: Dirge 803839 (its two strikes 801311, DmgClass 2, Soul set daggers); read: spell_damage_total of 804474 on the dummy divided by spell_damage_total of 801311 on the dummy, as increments over the after phase (ratio_to_metric, ADR 1101); before phase: Dirge without Ghostly Weapon, 804474 deals nothing (0). The cast_leech_ratio periodic form refuses 804474 (DurationIndex 0, no SpellDuration row: tooltip.Unreadable). Wilting Touch 34640 (crit chance -75%) on the caster in both phases keeps Dirge strikes and 804474 non-critical; per-strike integer truncation stays under the 0.02 tolerance at AP 20000 (player_attack_power). 823764 against Frost resists. Reference search 2026-11-30: coa-history Ghostly Weapon: 804474 319 SPELL_DAMAGE events (64..1316, mean 189) in 1 log; no per-swing pairing in the index. Essence Harvest 707908 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 9 + 1 = +10 on class mask word 2 0x40000000 (Ghostly Weapon SpellFamilyFlags[2]): Ghostly Weapon's Effect[0] amount 25 + 10 = 35 when the aura is set after 707908. Owner trust order (DBC > tooltip): the DBC flat +10 points gives 0.35; the tooltip's 'by 10%' read as a relative +10% (27.5%) is not the server value (text-align if the client means that). Entry under Ghostly Weapon 803997 (the kind needs 804474 triggered by the entry spell's DBC effect); 707908 is set as an aura with Ghostly Weapon: the label serves claim 242."
+    },
+    {
+      "spell": 705441,
+      "kind": "hit_ratio",
+      "name": "Shattered Souls (Wraithblade double damage on a Soulrend target)",
+      "variant": "wraithblade_soulrend",
+      "label_suffix": "wraithblade_soulrend",
+      "quote": "Your Wraithblade now deals double damage to enemies affected by Soulrend.",
+      "expected": 2.0,
+      "observe_spell": 806823,
+      "cast_power": 1000,
+      "weapon_set": "Soul",
+      "dummy_distance": 4,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ],
+        "casts": [
+          572342
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705441
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ],
+        "casts": [
+          572342
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Shattered Souls 705441: tooltip 'double damage to enemies affected by Soulrend' (x2.0). DBC: Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) +100 on class mask word 1 0x400; no Wraithblade rank carries word 1 bit 0x400 (805258, 806818-806824, 807166 all SpellFamilyFlags 2/0/0, coa-dbc-viewer 2026-11-30) and no code names 705441 (grep src/server/coa), so no server path for the condition is visible: the read decides. Both arms cast a real Soulrend 572342 before each Wraithblade 806823 (Soul Infusion 803031 and 3 Reaped Souls set each trial, the Weakened Souls 92146 shape; 823764 against resists although Wraithblade ignores them; AP 20000 fixture), only the treatment learns 705441. Non-critical Wraithblade hits at the dummy: ratio 2.0. A ratio near 1.0 is a 'condition never built' lead (fix note). Reference search 2026-11-30: coa-history Shattered Souls: 0 events in 186 logs."
+    },
+    {
+      "spell": 573425,
+      "kind": "metric_delta",
+      "name": "Haunt (visage lasts 10 sec)",
+      "variant": "visage_lifetime",
+      "label_suffix": "visage_lifetime",
+      "quote": "Create a visage of yourself that runs away from you to fool enemies for $d.",
+      "trigger_spell": 573425,
+      "target": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 840000
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          9450,
+          9900
+        ]
+      },
+      "observe_source": "Haunt 573425 Effect[0] 28 SUMMON MiscValue 840000 (Uncanny Likeness, npc_ascension_witch_doctor), DurationIndex 1 = 10000 ms ($d), SPELL_ATTR0_ONLY_STEALTHED: real Underwalk 800797 cast first (setup, the claim 162/163 shape). Owned 840000 count after the cast, bracket of the 10000 ms lifetime: present at about 9500 ms, gone at about 10500 ms after the cast (two entries). Reference search 2026-11-30: coa-history Haunt: only other spells named Haunt*."
+    },
+    {
+      "spell": 573425,
+      "kind": "metric_delta",
+      "name": "Haunt (visage gone after 10 sec)",
+      "variant": "visage_gone",
+      "label_suffix": "visage_gone",
+      "quote": "Create a visage of yourself that runs away from you to fool enemies for $d.",
+      "trigger_spell": 573425,
+      "target": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 840000
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          10450,
+          10900
+        ]
+      },
+      "observe_source": "Haunt 573425 Effect[0] 28 SUMMON MiscValue 840000 (Uncanny Likeness, npc_ascension_witch_doctor), DurationIndex 1 = 10000 ms ($d), SPELL_ATTR0_ONLY_STEALTHED: real Underwalk 800797 cast first (setup, the claim 162/163 shape). Owned 840000 count after the cast, bracket of the 10000 ms lifetime: present at about 9500 ms, gone at about 10500 ms after the cast (two entries). Reference search 2026-11-30: coa-history Haunt: only other spells named Haunt*."
+    },
+    {
+      "spell": 680996,
+      "kind": "metric_delta",
+      "quote": "Wraithblade now creates a spectral version of yourself for $707100d that casts Dirge and Murder on enemies.",
+      "trigger_spell": 806823,
+      "target": "dummy",
+      "select_dummy": true,
+      "weapon_set": "Soul",
+      "cast_power": 1000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "name": "The End Is Near (Spectral Reaper present at 11.5 sec)",
+      "variant": "copy_lifetime",
+      "label_suffix": "copy_lifetime",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 850000
+      },
+      "expected": 1,
+      "wait_ms": 11500,
+      "game_time": {
+        "after": [
+          11450,
+          11900
+        ]
+      },
+      "observe_source": "The End Is Near 680996 Effect[0] aura 42 -> 707100 (Effect[0] 28 SUMMON MiscValue 850000 Spectral Reaper, DurationIndex 29 = 12000 ms, $707100d); spell_ascension_reaper_talent_proc rule {680996: Wraithblade ranks 805258, 806818-806824, 807166} (AscensionReaperTalentProcs.h:32). npc_ascension_reaper_spectral_reaper (AscensionReaperTalents.cpp:495-562) attacks the owner's victim or selected unit and every 1250 ms casts, alternately starting with Dirge, the highest rank the owner knows of Dirge (801328 chain: 803839) or Murder (500376 chain: 504622) at it. Wraithblade 806823 at the selected dummy (Soul set, cast_power 1000 Runic Power for its 400 cost); 680996 learned between the phases. Reference search 2026-11-30: coa-history The End Is Near: 707100 SPELL_SUMMON 7 events in 1 log (no lifetime figure). Lifetime bracket: present at about 11500 ms after the cast."
+    },
+    {
+      "spell": 680996,
+      "kind": "metric_delta",
+      "quote": "Wraithblade now creates a spectral version of yourself for $707100d that casts Dirge and Murder on enemies.",
+      "trigger_spell": 806823,
+      "target": "dummy",
+      "select_dummy": true,
+      "weapon_set": "Soul",
+      "cast_power": 1000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "name": "The End Is Near (Spectral Reaper gone after 12 sec)",
+      "variant": "copy_gone",
+      "label_suffix": "copy_gone",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 850000
+      },
+      "expected": 0,
+      "wait_ms": 13000,
+      "game_time": {
+        "after": [
+          12950,
+          13400
+        ]
+      },
+      "observe_source": "The End Is Near 680996 Effect[0] aura 42 -> 707100 (Effect[0] 28 SUMMON MiscValue 850000 Spectral Reaper, DurationIndex 29 = 12000 ms, $707100d); spell_ascension_reaper_talent_proc rule {680996: Wraithblade ranks 805258, 806818-806824, 807166} (AscensionReaperTalentProcs.h:32). npc_ascension_reaper_spectral_reaper (AscensionReaperTalents.cpp:495-562) attacks the owner's victim or selected unit and every 1250 ms casts, alternately starting with Dirge, the highest rank the owner knows of Dirge (801328 chain: 803839) or Murder (500376 chain: 504622) at it. Wraithblade 806823 at the selected dummy (Soul set, cast_power 1000 Runic Power for its 400 cost); 680996 learned between the phases. Reference search 2026-11-30: coa-history The End Is Near: 707100 SPELL_SUMMON 7 events in 1 log (no lifetime figure). Lifetime bracket: gone at about 13000 ms after the cast (12000 ms plus the hit and spawn time)."
+    },
+    {
+      "spell": 680996,
+      "kind": "metric_delta",
+      "quote": "Wraithblade now creates a spectral version of yourself for $707100d that casts Dirge and Murder on enemies.",
+      "trigger_spell": 806823,
+      "target": "dummy",
+      "select_dummy": true,
+      "weapon_set": "Soul",
+      "cast_power": 1000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "name": "The End Is Near (the copy casts Murder)",
+      "variant": "copy_murder",
+      "label_suffix": "copy_murder",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504622,
+        "caster_entry": 850000,
+        "target": "dummy"
+      },
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 5000,
+      "observe_source": "The End Is Near 680996 Effect[0] aura 42 -> 707100 (Effect[0] 28 SUMMON MiscValue 850000 Spectral Reaper, DurationIndex 29 = 12000 ms, $707100d); spell_ascension_reaper_talent_proc rule {680996: Wraithblade ranks 805258, 806818-806824, 807166} (AscensionReaperTalentProcs.h:32). npc_ascension_reaper_spectral_reaper (AscensionReaperTalents.cpp:495-562) attacks the owner's victim or selected unit and every 1250 ms casts, alternately starting with Dirge, the highest rank the owner knows of Dirge (801328 chain: 803839) or Murder (500376 chain: 504622) at it. Wraithblade 806823 at the selected dummy (Soul set, cast_power 1000 Runic Power for its 400 cost); 680996 learned between the phases. Reference search 2026-11-30: coa-history The End Is Near: 707100 SPELL_SUMMON 7 events in 1 log (no lifetime figure). Murder 504622 hits of the Spectral Reaper on the dummy within 5000 ms: 0 without the talent, at least 1 with it."
+    },
+    {
+      "spell": 680996,
+      "kind": "metric_delta",
+      "quote": "Wraithblade now creates a spectral version of yourself for $707100d that casts Dirge and Murder on enemies.",
+      "trigger_spell": 806823,
+      "target": "dummy",
+      "select_dummy": true,
+      "weapon_set": "Soul",
+      "cast_power": 1000,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "name": "The End Is Near (the copy casts Dirge)",
+      "variant": "copy_dirge",
+      "label_suffix": "copy_dirge",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801311,
+        "caster_entry": 850000,
+        "target": "dummy"
+      },
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 5000,
+      "observe_source": "The End Is Near 680996 Effect[0] aura 42 -> 707100 (Effect[0] 28 SUMMON MiscValue 850000 Spectral Reaper, DurationIndex 29 = 12000 ms, $707100d); spell_ascension_reaper_talent_proc rule {680996: Wraithblade ranks 805258, 806818-806824, 807166} (AscensionReaperTalentProcs.h:32). npc_ascension_reaper_spectral_reaper (AscensionReaperTalents.cpp:495-562) attacks the owner's victim or selected unit and every 1250 ms casts, alternately starting with Dirge, the highest rank the owner knows of Dirge (801328 chain: 803839) or Murder (500376 chain: 504622) at it. Wraithblade 806823 at the selected dummy (Soul set, cast_power 1000 Runic Power for its 400 cost); 680996 learned between the phases. Reference search 2026-11-30: coa-history The End Is Near: 707100 SPELL_SUMMON 7 events in 1 log (no lifetime figure). Dirge strikes 801311 of the Spectral Reaper on the dummy within 5000 ms: 0 without the talent, at least 1 with it."
+    },
+    {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "name": "Soulrot (end damage with 1 stack)",
+      "variant": "end_damage_1",
+      "label_suffix": "end_damage_1",
+      "quote": "@s:804660:0@",
+      "trigger_spell": 805718,
+      "target": "dummy",
+      "weapon_set": "Soul",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804660,
+        "target": "dummy"
+      },
+      "after_auras": [
+        [
+          804660,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "tolerance": 1,
+      "expected": 115,
+      "wait_ms": 15500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soulrot 804660 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 114 + 1 = 115, EffectAmplitude 14999 with DurationIndex 8 = 15000 ms: one tick at the end of the duration; StackAmount 20. A periodic amount is multiplied by the stack count (AuraEffect::CalculateAmount), so the end damage scales with the stacks. Fixture: 804660 set on the dummy by the caster (set_aura, caster 'caster') with 1 stack(s) in the after phase only (uncast before phase: no Soulrot, 0), Soulrot 805196 learned between the phases; trigger Jailer's Bargain 805718 (no damage). spell_damage_total of 804660 on the dummy 15500 ms after: 1 x 115 = 115 (no AP or spell power term in 804660's DBC text; a total that is a constant multiple of 115 x stacks other than 1 is a modifier to name, the 1 / 4 pair still shows the scaling). 823764 against Shadow resists. Live: coa-history Soulrot 804660 SPELL_PERIODIC_DAMAGE 8 events 1710..4104 in 1 log (stack counts not paired).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "name": "Soulrot (end damage with 4 stacks)",
+      "variant": "end_damage_4",
+      "label_suffix": "end_damage_4",
+      "quote": "@s:804660:0@",
+      "trigger_spell": 805718,
+      "target": "dummy",
+      "weapon_set": "Soul",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804660,
+        "target": "dummy"
+      },
+      "after_auras": [
+        [
+          804660,
+          4,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "tolerance": 1,
+      "expected": 460,
+      "wait_ms": 15500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soulrot 804660 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 114 + 1 = 115, EffectAmplitude 14999 with DurationIndex 8 = 15000 ms: one tick at the end of the duration; StackAmount 20. A periodic amount is multiplied by the stack count (AuraEffect::CalculateAmount), so the end damage scales with the stacks. Fixture: 804660 set on the dummy by the caster (set_aura, caster 'caster') with 4 stack(s) in the after phase only (uncast before phase: no Soulrot, 0), Soulrot 805196 learned between the phases; trigger Jailer's Bargain 805718 (no damage). spell_damage_total of 804660 on the dummy 15500 ms after: 4 x 115 = 460 (no AP or spell power term in 804660's DBC text; a total that is a constant multiple of 115 x stacks other than 1 is a modifier to name, the 1 / 4 pair still shows the scaling). 823764 against Shadow resists. Live: coa-history Soulrot 804660 SPELL_PERIODIC_DAMAGE 8 events 1710..4104 in 1 log (stack counts not paired).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 803989,
+      "kind": "metric_delta",
+      "name": "Soul Shock (Soul Eater: the sap carries +25% damage taken)",
+      "variant": "soul_eater_amount",
+      "label_suffix": "soul_eater_amount",
+      "quote": "Your first attack against them causes $s2% increased damage.",
+      "trigger_spell": 803989,
+      "gate_spell": 705393,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803989,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "wait_ms": 100,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soul Shock 803989 Effect[1] aura 271 MOD_DAMAGE_FROM_CASTER (MiscValue 127, all schools) BasePoints -1 + 1 = 0 ($s2 without the talent); Soul Eater 705393 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) +25 on class mask word 1 0x8000000 (Soul Shock SpellFamilyFlags[1] 134217736): $s2 = 25 with 705393. The sap's aura breaks on the first damage (AuraInterruptFlags TAKE_DAMAGE, claim 286), so the +25% applies to the first attack only. A real Underwalk then Soul Shock at Kobold Vermin 6 (Humanoid) in both phases, 8500 ms apart (the first sap expired); aura_amount of 803989 effect 1 on the target: 0 without 705393, 25 with it learned (gate_spell). Reference search 2026-11-30: coa-history Soul Shock / Soul Eater: 0 events."
     }
   ],
   "player_observations": [],
