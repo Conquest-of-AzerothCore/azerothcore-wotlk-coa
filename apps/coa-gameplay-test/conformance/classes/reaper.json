@@ -964,6 +964,36 @@
       "expected": 0,
       "target_entry": 69,
       "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "spell": 504014,
+      "name": "Soulslam (generates 20 Runic Power)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "Generates 20 Runic Power.",
+      "trigger_spell": 504014,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "expected_gain": 200,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip 504014 'Generates 20 Runic Power.' = 200 internal Runic Power (power type 6 is stored x10). Spell.dbc 504014 has no ENERGIZE effect (Effect[0] aura 12 stun, Effect[1] SCHOOL_DAMAGE, PowerType 6, ManaCost 0, CasterAuraSpell Soul Infusion 803031, set by the required-aura step). Reaper ADR 0011 (M-r5-1, M-r3-1): the NativePowerGainRules row {30, 504014, 6, 200, FirstSuccessfulHostileTarget} in AscensionCustomResourceData.h adds it on the first enemy hit, the shape of Soulrend/Doomrend/Requiem. Caster Runic Power set to 0 in both phases, regeneration and decay off; the uncast before phase is the no-cast control (0), one real Soulslam at the dummy in the after phase reads 200. Live (coa-history, M-r5-1 control): 0 of 74 Soulslam casts have a caster energize within 300 ms, and the control spells whose tooltip names a Runic Power gain without a DBC ENERGIZE show the same 0 (Reap 5396 casts, Doomrend 3768, Soulrend 539, Withering Touch 349, Requiem 41, Dirge 80, Tormented Souls 12: only unrelated Reliquary/Soul Tap/Sacred Grove energizes, at most 1.6%); Scythe Rush (own 805339 ENERGIZE) 448/448. Such gains are not logged, so live is void for this claim."
     }
   ],
   "player_observations": [],
