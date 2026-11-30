@@ -1,0 +1,229 @@
+{
+  "class_id": 30,
+  "name": "Reaper",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 49340,
+    "slot": 15,
+    "subclass": 7,
+    "min_damage": 1.440000057220459,
+    "max_damage": 2.4000000953674316,
+    "speed_ms": 1600,
+    "inventory_type": 13,
+    "normalized_speed": 2.4
+  },
+  "skill_lines": [
+    43,
+    106,
+    107,
+    108
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000
+  },
+  "reference_stats": {},
+  "log_queries": {},
+  "alternate_weapons": [
+    {
+      "item": 72038,
+      "slot": 15,
+      "subclass": 0,
+      "min_damage": 2.3399999141693115,
+      "max_damage": 3.9000000953674316,
+      "speed_ms": 2600,
+      "inventory_type": 13,
+      "normalized_speed": 2.4,
+      "skill_line": 44
+    }
+  ],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 500357,
+      "name": "Reap",
+      "citation": "ascensionsidekick data.js coaKits Reaper Harvest kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500376,
+      "name": "Murder",
+      "citation": "ascensionsidekick data.js coaKits Reaper Harvest kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500517,
+      "name": "Soul Strike",
+      "citation": "ascensionsidekick data.js coaKits Reaper Domination kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost",
+      "citation": "ascensionsidekick data.js coaKits Reaper Domination kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 504014,
+      "name": "Soulslam",
+      "citation": "ascensionsidekick data.js coaKits Reaper Harvest kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 520046,
+      "name": "Spectral Hand",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 520047,
+      "name": "Whisper of the Lost",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 520862,
+      "name": "Soul Shear",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 561082,
+      "name": "Spirit Walker",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 561083,
+      "name": "Ghost Form",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 561289,
+      "name": "Soul Capture",
+      "citation": "ascensionsidekick data.js coaKits Reaper Domination kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 561376,
+      "name": "Soulstone Lure",
+      "citation": "ascensionsidekick data.js coaKits Reaper Domination kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 573316,
+      "name": "Soulrend",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 573425,
+      "name": "Haunt",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 575839,
+      "name": "Rite of Perseverance",
+      "citation": "ascensionsidekick data.js coaKits Reaper Domination kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 575842,
+      "name": "Greater Rite of Perseverance",
+      "citation": "ascensionsidekick data.js coaKits Reaper Domination kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 578126,
+      "name": "Rite of Power",
+      "citation": "ascensionsidekick data.js coaKits Reaper Harvest kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 578130,
+      "name": "Greater Rite of Power",
+      "citation": "ascensionsidekick data.js coaKits Reaper Harvest kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 680298,
+      "name": "Greater Rite of Resolve",
+      "citation": "ascensionsidekick data.js coaKits Reaper Harvest kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 706731,
+      "name": "Soul Collector",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800174,
+      "name": "Deathwind",
+      "citation": "ascensionsidekick data.js coaKits Reaper Domination kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800198,
+      "name": "Rite of Resolve",
+      "citation": "ascensionsidekick data.js coaKits Reaper Harvest kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800797,
+      "name": "Underwalk",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 801337,
+      "name": "Writhe",
+      "citation": "ascensionsidekick data.js coaKits Reaper Domination kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 801624,
+      "name": "Spectre Stride",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 803985,
+      "name": "Ghost Claw",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 803989,
+      "name": "Soul Shock",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 804054,
+      "name": "Deathstalker",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 807084,
+      "name": "Improved Ghost Form",
+      "citation": "ascensionsidekick data.js coaKits Reaper Soul kit, fetched 2026-09-18"
+    }
+  ],
+  "excluded_extra_spells": [
+    {
+      "spell": 552011,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1); its tooltip is class-neutral and the Reaper kit listing does not hold it; Necromancer owner ruling Q-n1 covers Necromancer only"
+    },
+    {
+      "spell": 807735,
+      "name": "Dominion",
+      "reason": "Trainer-taught threat spell (ClassSpells L14, trainer_spell L14); the Reaper kit's only Dominion entry carries the text of talent 803999 (Soul Infusion armor), which CharacterAdvancement.dbc already holds, so no kit listing, log event or owner ruling names this spell"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": []
+}
