@@ -573,6 +573,54 @@ private:
     std::unordered_map<uint32, uint32> _radius;
 };
 
+class spell_coa_krastinov_ghoulish_potion : public SpellScript
+{
+    PrepareSpellScript(spell_coa_krastinov_ghoulish_potion);
+
+    static bool HasOtherFighter(Unit* caster, WorldObject const* chosen)
+    {
+        for (ThreatReference const* ref : caster->GetThreatMgr().GetUnsortedThreatList())
+        {
+            Unit const* unit = ref->GetVictim();
+            if (!ref->IsOffline() && unit != chosen && unit->IsPlayer() && unit->IsAlive() && !unit->IsCharmed())
+                return true;
+        }
+        return false;
+    }
+
+    void FilterCharm(std::list<WorldObject*>& targets)
+    {
+        Unit* caster = GetCaster();
+        if (!caster)
+        {
+            targets.clear();
+            return;
+        }
+        Unit const* victim = caster->GetVictim();
+        targets.remove_if([victim](WorldObject* target)
+        {
+            Player const* player = target->ToPlayer();
+            return !player || player == victim || !player->IsAlive() || player->IsCharmed();
+        });
+        if (targets.empty())
+            return;
+        WorldObject* chosen = targets.front();
+        if (WorldLocation const* dest = GetExplTargetDest())
+            for (WorldObject* target : targets)
+                if (target->GetExactDist2d(dest) < chosen->GetExactDist2d(dest))
+                    chosen = target;
+        targets.clear();
+        if (HasOtherFighter(caster, chosen))
+            targets.push_back(chosen);
+    }
+
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_coa_krastinov_ghoulish_potion::FilterCharm,
+            EFFECT_1, TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
+
 class spell_coa_summon_hearty_heart : public SpellScript
 {
     PrepareSpellScript(spell_coa_summon_hearty_heart);
@@ -647,6 +695,7 @@ void AddSC_CoADungeonBossSpells()
 {
     RegisterSpellScript(spell_coa_petrifying_gaze);
     RegisterSpellScript(spell_coa_summon_hearty_heart);
+    RegisterSpellScript(spell_coa_krastinov_ghoulish_potion);
     RegisterSpellScript(spell_coa_massive_fire_nova);
     RegisterSpellScript(spell_coa_torrent_spin);
     RegisterSpellScript(spell_coa_torrent_knockback);
