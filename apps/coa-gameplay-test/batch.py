@@ -1207,6 +1207,7 @@ def run_batch(args, directory=catalog.DIRECTORY):
             case.exclusive = (world_phase or process_global or case.scenario.get('creature_scaling', False)
                               or case.scenario.get('ptr_character_copy', False)
                               or 'vanity_ownership' in case.scenario or 'two_side' in case.scenario
+                              or 'dungeon_difficulty' in case.scenario
                               or 'quest_log_size' in case.scenario or 'max_player_level' in case.scenario
                               or case.scenario.get('chat_log', False)
                               or case.scenario.get('battleground_kill_xp', False)

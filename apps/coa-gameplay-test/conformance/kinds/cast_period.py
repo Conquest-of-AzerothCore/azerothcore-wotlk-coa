@@ -251,8 +251,9 @@ def cast_period_verdict(base, run, model: dict):
     if 'gaps' in model:
         return cast_gaps_verdict(base, model, times, casts, run.values[model['start_label']])
     count = int(casts[-1])
-    if count < CAST_PERIOD_MINIMUM_CASTS or casts[0] != 0:
-        return replace(base, status='unmeasured' if casts[0] == 0 else 'alert', measured=float(count),
+    at_apply = bool(model.get('first_tick_at_apply')) and casts[0] == 1
+    if count < CAST_PERIOD_MINIMUM_CASTS or (casts[0] != 0 and not at_apply):
+        return replace(base, status='unmeasured' if casts[0] == 0 or at_apply else 'alert', measured=float(count),
                        explanation=f'{count:g} casts in the window, {casts[0]:g} at its first read: the period needs '
                                    f'at least {CAST_PERIOD_MINIMUM_CASTS} casts after a read of none')
     if any(later - earlier > 1 for earlier, later in zip(casts, casts[1:])) or casts != sorted(casts):
@@ -261,9 +262,9 @@ def cast_period_verdict(base, run, model: dict):
                                    'each cast')
     first = next(index for index, value in enumerate(casts) if value >= 1)
     last = casts.index(count)
-    low = (times[last - 1] - times[first]) / (count - 1)
-    high = (times[last] - times[first - 1]) / (count - 1)
     start = run.values[model['start_label']]
+    low = (times[last - 1] - times[first]) / (count - 1)
+    high = (times[last] - (times[first - 1] if first else start)) / (count - 1)
     if model.get('first_at_cast') and first != 1:
         return replace(base, status='alert', measured=float(count),
                        explanation=f'the first hit lies in ({times[first - 1] - start:g}, {times[first] - start:g}] '
@@ -272,7 +273,8 @@ def cast_period_verdict(base, run, model: dict):
     status = 'ok' if expected - band <= low and high <= expected + band else 'alert'
     return replace(base, status=status, measured=(low + high) / 2, expected=expected, low=expected - band,
                    high=expected + band,
-                   explanation=f'{count} casts; the first in ({times[first - 1] - start:g}, {times[first] - start:g}] '
+                   explanation=f'{count} casts; the first in ({(times[first - 1] if first else start) - start:g}, '
+                               f'{times[first] - start:g}] '
                                f'ms of game time after the command, the last in ({times[last - 1] - start:g}, '
                                f'{times[last] - start:g}]: a period between {low:.1f} and {high:.1f} ms against '
                                f'{expected:g} +- {band:g} (G-19); none in the control read before the trigger')

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "name": "Dungeon bosses on the old 30-yard default leash use 55 yards on Heroic and Mythic (#12925)",
+  "contract": "#12925: on Heroic and Mythic, 43 dungeon bosses still had the 30-yard default circle that rev_20261110_11 gave every boss nobody had measured in game, so a fear or a kite reset them. Maintainer decision: those 43 get 55 yards; bosses with a measured radius or a leash area keep theirs. Covered here: Herod (3975) and Taragaman the Hungerer (11520) follow a player past 35 yards and stay in combat; with the old 30-yard circle they reset.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000
+    },
+    {
+      "id": "p2",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p2",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "p2 stands at Herod's spawn in a Heroic Scarlet Monastery",
+      "actor": "p2",
+      "map": 189,
+      "x": 1965.0,
+      "y": -431.0,
+      "z": 6.8,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Scarlet Monastery on Heroic",
+      "actor": "p2",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "actor": "p2",
+      "as": "b3975",
+      "entry": 3975,
+      "distance": 1
+    },
+    {
+      "action": "attack",
+      "actor": "p2",
+      "target": "b3975"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Herod is in combat",
+      "actor": "b3975",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "relocate",
+      "label": "p2 backs away (first part)",
+      "actor": "p2",
+      "dx": -20.0
+    },
+    {
+      "action": "relocate",
+      "label": "p2 backs away (second part)",
+      "actor": "p2",
+      "dx": -20.0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Herod follows p2 more than 35 yards from the summon point (the old 30-yard leash sent it home)",
+      "actor": "b3975",
+      "metric": "point_distance_2d",
+      "x": 1966.0,
+      "y": -431.0,
+      "min": 36,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Herod stays in combat beyond 30 yards",
+      "actor": "b3975",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p1",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "p1 stands at Taragaman the Hungerer's spawn in a Heroic Ragefire Chasm",
+      "actor": "p1",
+      "map": 389,
+      "x": -244.743,
+      "y": 150.085,
+      "z": -18.75,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ragefire Chasm on Heroic",
+      "actor": "p1",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "b11520",
+      "entry": 11520,
+      "distance": 1
+    },
+    {
+      "action": "attack",
+      "actor": "p1",
+      "target": "b11520"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Taragaman the Hungerer is in combat",
+      "actor": "b11520",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "relocate",
+      "label": "p1 backs away (first part)",
+      "actor": "p1",
+      "dx": -20.0
+    },
+    {
+      "action": "relocate",
+      "label": "p1 backs away (second part)",
+      "actor": "p1",
+      "dx": -20.0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Taragaman the Hungerer follows p1 more than 35 yards from the summon point (the old 30-yard leash sent it home)",
+      "actor": "b11520",
+      "metric": "point_distance_2d",
+      "x": -243.743,
+      "y": 150.085,
+      "min": 36,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Taragaman the Hungerer stays in combat beyond 30 yards",
+      "actor": "b11520",
+      "metric": "combat",
+      "equals": 1
+    }
+  ]
+}

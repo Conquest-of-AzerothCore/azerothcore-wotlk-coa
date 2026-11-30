@@ -32,8 +32,7 @@
 namespace
 {
     constexpr uint32 TorrentPath = 4200001;
-    constexpr uint32 NpcTorrentWalker = 21252;
-    constexpr float TorrentWalkerSpeed = 7.0f;
+    constexpr float TorrentDummySpeed = 7.0f;
     constexpr uint32 TorrentLaps = 3;
     constexpr uint32 SpellKrastinovGhoulishPotion = 92624;
 
@@ -42,55 +41,47 @@ namespace
         PrepareAuraScript(spell_coa_torrent_spin);
 
         ReactStates _react = REACT_AGGRESSIVE;
-        ObjectGuid _walker;
 
-        static G3D::Vector3 Ground(Creature* boss, WaypointNode const& node)
+        static G3D::Vector3 Ground(Creature* dummy, WaypointNode const& node)
         {
-            float const ground = boss->GetMapHeight(node.X, node.Y, node.Z + 2.0f);
+            float const ground = dummy->GetMapHeight(node.X, node.Y, node.Z + 2.0f);
             return { node.X, node.Y, ground > INVALID_HEIGHT ? ground : node.Z };
         }
 
-        Creature* SummonWalker(Creature* boss)
+        static void WalkPath(Creature* dummy)
         {
             WaypointPath const* path = sWaypointMgr->GetPath(TorrentPath);
             if (!path || path->Nodes.size() < 2)
-                return nullptr;
+                return;
             std::vector<WaypointNode> const& nodes = path->Nodes;
             size_t const first = urand(0, nodes.size() - 1);
-            G3D::Vector3 const start = Ground(boss, nodes[first]);
-            Creature* walker = boss->SummonCreature(NpcTorrentWalker, start.x, start.y, start.z, 0.0f,
-                TEMPSUMMON_TIMED_DESPAWN, GetMaxDuration() + 2000);
-            if (!walker)
-                return nullptr;
-            walker->SetReactState(REACT_PASSIVE);
+            G3D::Vector3 const start = Ground(dummy, nodes[first]);
+            dummy->NearTeleportTo(start.x, start.y, start.z, dummy->GetOrientation());
             Movement::PointsArray points;
             points.push_back(start);
             for (size_t step = 1; step <= nodes.size() * TorrentLaps; ++step)
             {
-                G3D::Vector3 const next = Ground(boss, nodes[(first + step) % nodes.size()]);
+                G3D::Vector3 const next = Ground(dummy, nodes[(first + step) % nodes.size()]);
                 if ((next - points.back()).length() >= 0.5f)
                     points.push_back(next);
             }
-            Movement::MoveSplineInit init(walker);
+            Movement::MoveSplineInit init(dummy);
             init.MovebyPath(points);
-            init.SetVelocity(TorrentWalkerSpeed);
+            init.SetVelocity(TorrentDummySpeed);
             init.Launch();
-            return walker;
         }
 
-        void Face(Creature* boss)
+        Creature* Boss() const
         {
-            Creature* walker = ObjectAccessor::GetCreature(*boss, _walker);
-            if (!walker)
-                return;
-            boss->RemoveUnitMovementFlag(MOVEMENTFLAG_MASK_MOVING);
-            boss->SetOrientation(boss->GetAngle(walker));
+            Unit* caster = GetCaster();
+            return caster && caster != GetTarget() ? caster->ToCreature() : nullptr;
         }
 
         void Start(AuraEffect const*, AuraEffectHandleModes)
         {
-            Creature* boss = GetTarget()->ToCreature();
-            if (!boss)
+            Creature* boss = Boss();
+            Creature* dummy = GetTarget()->ToCreature();
+            if (!boss || !dummy)
                 return;
             _react = boss->GetReactState();
             boss->SetReactState(REACT_PASSIVE);
@@ -99,35 +90,16 @@ namespace
             boss->GetMotionMaster()->Clear();
             boss->StopMoving();
             boss->RemoveUnitMovementFlag(MOVEMENTFLAG_MASK_MOVING);
-            boss->SetGuidValue(UNIT_FIELD_CHANNEL_OBJECT, ObjectGuid::Empty);
-            _walker.Clear();
-            if (Creature* walker = SummonWalker(boss))
-            {
-                _walker = walker->GetGUID();
-                boss->SetTarget(_walker);
-                boss->SetGuidValue(UNIT_FIELD_CHANNEL_OBJECT, _walker);
-                boss->SetFacingToObject(walker);
-                Face(boss);
-            }
-            else
-                boss->SetTarget();
-        }
-
-        void Turn(AuraEffect const*)
-        {
-            if (Creature* boss = GetTarget()->ToCreature())
-                Face(boss);
+            WalkPath(dummy);
+            boss->SetFacingToObject(dummy);
         }
 
         void Stop(AuraEffect const*, AuraEffectHandleModes)
         {
-            Creature* boss = GetTarget()->ToCreature();
-            if (!boss)
-                return;
-            if (Creature* walker = ObjectAccessor::GetCreature(*boss, _walker))
-                walker->DespawnOrUnsummon();
-            _walker.Clear();
-            if (!boss->IsAlive())
+            if (Creature* dummy = GetTarget()->ToCreature())
+                dummy->StopMoving();
+            Creature* boss = Boss();
+            if (!boss || !boss->IsAlive())
                 return;
             boss->RemoveUnitFlag(UNIT_FLAG_PACIFIED);
             boss->SetReactState(_react);
@@ -140,8 +112,6 @@ namespace
         {
             AfterEffectApply += AuraEffectApplyFn(spell_coa_torrent_spin::Start, EFFECT_1,
                 SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
-            OnEffectPeriodic += AuraEffectPeriodicFn(spell_coa_torrent_spin::Turn, EFFECT_1,
-                SPELL_AURA_PERIODIC_TRIGGER_SPELL);
             AfterEffectRemove += AuraEffectRemoveFn(spell_coa_torrent_spin::Stop, EFFECT_1,
                 SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
         }
@@ -573,6 +543,54 @@ private:
     std::unordered_map<uint32, uint32> _radius;
 };
 
+class spell_coa_krastinov_ghoulish_potion : public SpellScript
+{
+    PrepareSpellScript(spell_coa_krastinov_ghoulish_potion);
+
+    static bool HasOtherFighter(Unit* caster, WorldObject const* chosen)
+    {
+        for (ThreatReference const* ref : caster->GetThreatMgr().GetUnsortedThreatList())
+        {
+            Unit const* unit = ref->GetVictim();
+            if (!ref->IsOffline() && unit != chosen && unit->IsPlayer() && unit->IsAlive() && !unit->IsCharmed())
+                return true;
+        }
+        return false;
+    }
+
+    void FilterCharm(std::list<WorldObject*>& targets)
+    {
+        Unit* caster = GetCaster();
+        if (!caster)
+        {
+            targets.clear();
+            return;
+        }
+        Unit const* victim = caster->GetVictim();
+        targets.remove_if([victim](WorldObject* target)
+        {
+            Player const* player = target->ToPlayer();
+            return !player || player == victim || !player->IsAlive() || player->IsCharmed();
+        });
+        if (targets.empty())
+            return;
+        WorldObject* chosen = targets.front();
+        if (WorldLocation const* dest = GetExplTargetDest())
+            for (WorldObject* target : targets)
+                if (target->GetExactDist2d(dest) < chosen->GetExactDist2d(dest))
+                    chosen = target;
+        targets.clear();
+        if (HasOtherFighter(caster, chosen))
+            targets.push_back(chosen);
+    }
+
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_coa_krastinov_ghoulish_potion::FilterCharm,
+            EFFECT_1, TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
+
 class spell_coa_summon_hearty_heart : public SpellScript
 {
     PrepareSpellScript(spell_coa_summon_hearty_heart);
@@ -647,6 +665,7 @@ void AddSC_CoADungeonBossSpells()
 {
     RegisterSpellScript(spell_coa_petrifying_gaze);
     RegisterSpellScript(spell_coa_summon_hearty_heart);
+    RegisterSpellScript(spell_coa_krastinov_ghoulish_potion);
     RegisterSpellScript(spell_coa_massive_fire_nova);
     RegisterSpellScript(spell_coa_torrent_spin);
     RegisterSpellScript(spell_coa_torrent_knockback);

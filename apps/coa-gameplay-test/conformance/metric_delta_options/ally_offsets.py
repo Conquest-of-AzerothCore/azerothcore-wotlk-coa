@@ -3,7 +3,7 @@ import math
 NAME = 'ally_offsets'
 ORDER = 26
 RELOCATE_STEP_LIMIT_YD = 20.0
-MAX_OFFSET_YD = 100.0
+MAX_OFFSET_YD = 150.0
 
 
 def parse(raw) -> tuple[tuple[str, float], ...]:

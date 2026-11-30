@@ -291,7 +291,10 @@ without that tooling it cannot run as documented. Run the generated scenarios tw
    [Stated claims](clause-ledger.md#stated-claims)), kept when every label is `ok`, `tolerated` or `closed` in every
    run, each
    with `evidence` (`behaviour` only when [clause coverage](clause-ledger.md#two-proof-statuses) gives it in every
-   run, else `data`) and the server `Spell.dbc` sha256. Without `--clauses` the fragment is empty.
+   run, else `data`) and the server `Spell.dbc` sha256. Without `--clauses` the fragment is empty. A row with
+   `promise_of` is judged with its source clause's words even when the source's own labels do not run here: the
+   source joins the judged list as a `no_claim` entry before the rows, so it gets no row of its own, and the row
+   keeps `promise_of` in the fragment (ADR 1351). The ledger's promise sources are checked when the rows are built.
 5. Writes `DIR/summary.json`: `sizing` (the pilot's trials and per-label records, null without a pilot, see
    below); per run the `coa-verify`
    command, status, stage seconds (`gameplay_seconds`), scenarios with and without a result (`missing_results`
@@ -317,7 +320,9 @@ entry is a `hit_ratio`: the pilot generates those entries at 20 trials (`generat
 verdict's `detail.sized_trials` (the trials whose 99% half-width would be 0.8 of half the owner's band, ADR 0125)
 sizes the judged runs, never below the pilot's 20 and capped at what one scenario holds (`detail.trial_limit`;
 `capped` in the record); an entry's `min_trials` floors the size (ADR 1255, `min_trials` in the record); a label
-without a pilot verdict or interval keeps its class-file trials.
+without a pilot verdict or interval keeps its class-file trials. A label whose 20 trials do not fit one scenario
+(its `trial_limit` below 20) pilots ceil(20 / limit) parts of ceil(20 / parts) trials, pooled like the judged parts
+(ADR 1372, `conformance.pooled_pilot_sizes`); the judged runs keep the entry's own parts.
 
 ### Server mutants and K3 consumption
 
@@ -596,6 +601,14 @@ from the expectation. A token's value includes its caster stat terms: Argent Bla
   (`SpellAuraEffects.cpp:6566`), whose hit labels carry the power term. The verdict keeps `full_value`,
   `power_term` and `judged_amount` in `detail.trigger_with_value`; a token without a power term at the measured
   stats is judged as before (ADR 1240, mentor D-292).
+- Periodic damage amounts (`aura_amount` of a fixed-roll effect whose `EffectApplyAuraName` is 3
+  PERIODIC_DAMAGE or 53 PERIODIC_LEECH): the expected value is the token times `(100 + percent) / 100` of every
+  `known_modifiers` damage row whose school mask meets the spell's `SchoolMask` and whose `known_aura` read is 1. The
+  server applies `SpellDamageBonusDone` to the amount when the aura is applied (`SpellAuraEffects.cpp:613-616`), and
+  `SpellPctDamageModsDone` brings in the class tuning aura (`Unit.cpp:9385`). This is the same fold a hit mean gets
+  (`hit-scenarios.md`). The verdict keeps `factor` and `modifiers` in `detail.done_damage_fold`, and its uint32
+  truncation (`Unit.cpp:9975`) lies within the deterministic margin. Other auras, absent known auras and other
+  schools are judged on the plain token (ADR 1388).
 - Counts (`max_stacks`): `measured == expected`, no tolerance.
 - Sign: the client shows `$sN`, `$mN` and `$MN` (with or without `$/N;` or a spell id) unsigned, while the
   `Spell.dbc` record is signed. The expected value of such a token takes the sign of the points it shows

@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "name": "Felsworn: Betray's Inner Demon blast hits a player who is immune to the taunt (#14050)",
+  "contract": [
+    "Betray 804220 is ATTACK_ME + MOD_TAUNT + TRIGGER_SPELL 804349 (the Inner Demon blast). Players carry",
+    "IMMUNITY_EFFECT ATTACK_ME and IMMUNITY_STATE MOD_TAUNT (PlayerStorage.cpp), and Spell.dbc gives Betray",
+    "SPELL_ATTR4_NO_PARTIAL_IMMUNITY, so Unit::IsImmunedToSpell made the whole spell IMMUNE against players and the",
+    "blast never fired. Felsworn contracts clear that attribute on 804220: the taunt effects stay immune, the trigger",
+    "lands. A dueling warrior is the target; outside Inner Demon Betray still deals no blast (control)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "f",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "attack_power": 2000
+    },
+    {
+      "id": "w",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "f",
+      "map": 0,
+      "x": -9451.3,
+      "y": 62.8,
+      "z": 55.9,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -9446.3,
+      "y": 62.8,
+      "z": 55.9,
+      "o": 3.14159
+    },
+    {
+      "action": "wait",
+      "label": "Let both arrive in Goldshire",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "w",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 7266
+    },
+    {
+      "action": "cast",
+      "label": "The Felsworn challenges the warrior to a duel",
+      "actor": "f",
+      "spell": 7266,
+      "target": "w"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the warrior is asked to duel",
+      "actor": "w",
+      "metric": "server_packets",
+      "opcode": 359,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "The warrior accepts (CMSG_DUEL_ACCEPTED)",
+      "actor": "w",
+      "opcode": 364,
+      "consumed": false,
+      "fields": [
+        {
+          "duel_arbiter": "w"
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "label": "Let the duel countdown finish",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 804220
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 804216
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Betray outside Inner Demon",
+      "actor": "f",
+      "spell": 804220,
+      "target": "w"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Inner Demon blast outside Inner Demon",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 804349,
+      "target": "w",
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "f",
+      "spell": 804220
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "Two Felfury to spend",
+      "actor": "f",
+      "spell": 800058,
+      "stacks": 2
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 804216
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Inner Demon is active",
+      "actor": "f",
+      "metric": "aura",
+      "spell": 804216,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 804220,
+      "target": "w"
+    },
+    {
+      "action": "assert",
+      "label": "Betray is cast against the dueling player",
+      "actor": "f",
+      "metric": "cast_failure",
+      "spell": 804220,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let every blast land",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Betray during Inner Demon blasts the dueling player once",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 804349,
+      "target": "w",
+      "equals": 1
+    }
+  ]
+}

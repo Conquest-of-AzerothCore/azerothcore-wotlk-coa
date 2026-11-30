@@ -33,6 +33,8 @@ LOCAL_HOSTS = {'127.0.0.1', 'localhost', '::1'}
 HOURS_PER_DAY = 24
 NATIVE_QUEST_LOG_SIZE = 25
 MAX_QUEST_LOG_SIZE = 64
+DUNGEON_DIFFICULTY_PERCENT = (5, 1100)
+DUNGEON_DIFFICULTY_FIELDS = {'health', 'physical_damage', 'magic_damage'}
 MINUTES_PER_HOUR = 60
 MINUTES_PER_DAY = HOURS_PER_DAY * MINUTES_PER_HOUR
 TIMELINE_METRICS = {'timeline_count', 'timeline_first_ms', 'timeline_interval_min_ms', 'timeline_interval_max_ms',
@@ -192,7 +194,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | {
     'ball_carried_count', 'ball_carried_quest', 'ball_turn_in_count', 'ball_turn_in_quest',
     'gossip_text',
     'stat', 'stat_exact', 'attack_power', 'ranged_attack_power', 'armor', 'item_armor_by_subclass',
-    'has_aura_state', 'weapon_damage_min',
+    'has_aura_state', 'weapon_damage_min', 'weapon_damage_max',
     'resistance',
     'attack_timer_ms',
     'attack_time_ms', 'pet_attack_time_ms', 'run_speed_rate', 'flight_speed_rate', 'display_id', 'target_entry', 'mount_display_id',
@@ -643,7 +645,7 @@ def validate(scenario, clock=REAL_CLOCK):
          {'schema', 'name', 'players', 'creatures', 'steps', 'timeout_ms', 'location', 'contract', 'hour',
           'creature_scaling', 'ptr_character_copy', 'ptr_character_copy_interruption', 'vanity_ownership',
           'two_side', 'quest_log_size', 'max_player_level', 'chat_log', 'chat_log_max_pending',
-          'battleground_kill_xp', 'economy_log'},
+          'battleground_kill_xp', 'economy_log', 'dungeon_difficulty'},
          'scenario')
     schema = scenario['schema']
     require(type(schema) is int and schema in MAX_PLAYERS, 'Unsupported scenario schema')
@@ -672,6 +674,22 @@ def validate(scenario, clock=REAL_CLOCK):
         require(isinstance(starter_items, list), 'vanity_ownership.starter_items must be a list')
         for item in starter_items:
             number(item, 'vanity_ownership.starter_items', 1, 2**32 - 1, True)
+    if 'dungeon_difficulty' in scenario:
+        difficulty = scenario['dungeon_difficulty']
+        keys(difficulty, {'heroic'}, {'heroic'}, 'dungeon_difficulty')
+        keys(difficulty['heroic'], set(), DUNGEON_DIFFICULTY_FIELDS | {'maps'}, 'dungeon_difficulty.heroic')
+        for name, value in difficulty['heroic'].items():
+            if name != 'maps':
+                number(value, f'dungeon_difficulty.heroic.{name}', *DUNGEON_DIFFICULTY_PERCENT)
+        maps = difficulty['heroic'].get('maps', {})
+        require(isinstance(maps, dict), 'dungeon_difficulty.heroic.maps: expected an object')
+        for map_id, overrides in maps.items():
+            where = f'dungeon_difficulty.heroic.maps.{map_id}'
+            require(map_id.isascii() and map_id.isdigit() and 0 < int(map_id) < 2**32,
+                    f'{where}: the key must be a map id')
+            keys(overrides, set(), DUNGEON_DIFFICULTY_FIELDS, where)
+            for name, value in overrides.items():
+                number(value, f'{where}.{name}', *DUNGEON_DIFFICULTY_PERCENT)
     if 'two_side' in scenario:
         two_side = scenario['two_side']
         keys(two_side, set(), {'trade', 'mail', 'group', 'auction'}, 'two_side')
@@ -1342,7 +1360,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(False, f'{where}: spells only applies to carried_aura_count')
             if 'periodic' in step:
                 require(metric in {'spell_damage_done', 'spell_damage_taken', 'spell_healing_done',
-                                   'spell_healing_taken', 'spell_damage_total', 'spell_damage_count'}
+                                   'spell_healing_taken', 'spell_damage_total', 'spell_damage_count',
+                                   'spell_log_count', 'spell_absorb_total', 'spell_resist_total',
+                                   'spell_damage_with_resist_total'}
                         and type(step['periodic']) is bool,
                         f'{where}: periodic requires a damage/healing calculation and a boolean')
             require(metric in METRICS, f'{where}: unknown metric')

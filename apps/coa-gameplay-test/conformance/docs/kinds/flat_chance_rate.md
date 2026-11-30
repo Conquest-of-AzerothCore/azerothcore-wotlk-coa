@@ -20,7 +20,11 @@ cycles, then `wait_ms`), `start` and `end` (the reads of one cycle, for a counte
 `entry` for the control, when the treatment's creature exists only with the talent (Viper Ward 707329).
 
 Reads: `trial` is `spell_damage_count` (with `periodic` and `target`), `spell_heal_count` (with `target`),
-`spell_cast_count` or `owned_creature_spell_cast_count` (with `entry`); `event` is `spell_cast_count`,
+`spell_cast_count`, `owned_creature_spell_cast_count` (with `entry`), or a creature's melee count read by `entry`
+alone, no `spell` (ADR 1380): `pet_melee_hits` (its landed swings: crits, glancing and plain hits) or
+`pet_melee_swings` (every swing), both recorded from the attacker state updates the caster sees
+(`CoAGameplayTest.cpp` `meleeOutcomesByAttacker`), for a chance per hit of a summoned creature (Pecking 570737,
+War Falcon 50393); `event` is `spell_cast_count`,
 `owned_creature_summon_count` (with `entry`) or `owned_creature_spell_cast_count` (with `entry`). Every cast must be
 spaced by its cast time and global cooldown (`stack_chance_rate.minimum_wait_ms`), a costed cast names its power,
 and the talents are never learned up front.
@@ -32,11 +36,29 @@ rating once per part, after the learns; a part whose bonus is missing or off the
 than the tolerance makes the verdict `unmeasured` (the fixture is not the stated arm). The entry's `chance_pct` is
 then the stated base chance plus that bonus (ADR 1048, provisional).
 
+An `attempt_auras` item (`{"spell", "stacks", "source"}`) may add `effect` (0 to 2) and `amount` (a whole number),
+together: the harness `set_aura` then sets that effect's amount before every trigger cast, so an attempt can carry a
+chosen haste (a ranged haste aura's percent, for a stated Auto Shot period). `attack_time`
+(`{"hand": 0..2, "expected_ms": n, "tolerance_ms": n}`) reads the caster's `attack_time_ms` of that hand on every
+stream at the end of the treatment arm; a part whose read is missing or off the stated period by more than the
+tolerance makes the verdict `unmeasured` (the fixture is not the stated arm), and a held period is named in the
+explanation (ADR 1373, provisional).
+
 The judge pools the parts: a Wilson interval below 10 parts, the between-part t interval from 10 parts, inside the
 G-19 band of the chance (`compare.banded_rate`). Sizing is the flip-proof rule of `stack_chance_rate` (mentor M-14):
 `cycles x trials_per_cycle x parts` must reach `arm_trials_needed(chance, 1, parts)`, unless `pilot`; the judge
 refuses fewer measured trials. The verdict states the fixtures. Its evidence metric is `flat_chance_rate`, an event
 count.
+
+`out_of_combat_control: true` (ADR 1379) turns the control into a combat contrast, for a chance the tooltip limits
+to combat ("only ... while in combat"): `talents` are learned before the control arm instead of between the arms,
+and every control trigger cast is preceded by a player `.combatstop` (`Player::CombatStop` and
+`RemoveMeFromThreatLists`; every caster gets `security` 2, as the scenarios that use the command do) and an assert
+that the caster's `combat` reads 0, so the scenario fails when the caster is still in combat. The control still
+alerts on any event, the treatment arm (in the combat its own casts keep) is judged at `chance_pct`, the control arm
+is named `out_of_combat` and a held control stamps the `condition` contrast instead of `learned`. Code reading, to
+check against a run: a cast at a hostile unit enters combat in `Spell::HandleLaunchPhase` before the
+`OnSpellCast` hook, so a hook that tests `IsInCombat` sees combat for such a cast even right after the stop.
 
 ## Streams
 

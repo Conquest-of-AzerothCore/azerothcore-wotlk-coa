@@ -8,7 +8,8 @@ PRECONDITION_ONLY_METRICS = frozenset(METRIC_EVIDENCE)
 ALLY_IDS = ('ally', *(f'ally{index}' for index in range(2, 17)))
 SCHEMA_ONE_PLAYERS = 8
 RAID_SCHEMA = 2
-RAID_SUBGROUP_TWO = ALLY_IDS[4:]
+PARTY_SIZE = 5
+OUTSIDE_PARTY = ALLY_IDS[PARTY_SIZE - 1:]
 ALLY_CAST_SETTLE_MS = 2000
 ALLY_CAST_PROOF_METRIC = 'spell_go_count'
 CASTER_SCOPED_METRICS = {'spell_heal_count', 'spell_heal_total', 'spell_effective_heal_total',
@@ -391,8 +392,8 @@ def parse(raw) -> AllyArm:
                for other, other_count, other_source in stated):
             raise ValueError(f'ally_arm ally_casts states {spell} with different SPELL_GO counts or sources')
     if 'reach_source' in raw and not stated_text(raw['reach_source']):
-        raise ValueError(f'ally_arm reach_source is text citing the code or data line that reaches raid subgroup 2, '
-                         f'not {raw["reach_source"]!r}')
+        raise ValueError(f'ally_arm reach_source is text citing the code or data line that reaches outside the '
+                         f'caster\'s party, not {raw["reach_source"]!r}')
     ally_class = raw.get('ally_class')
     if 'ally_class' in raw and (type(ally_class) is not int or ally_class not in COA_CLASSES or allies == 0):
         raise ValueError(f'ally_arm ally_class is a CoA class id {COA_CLASSES.start} to {COA_CLASSES.stop - 1} and '
@@ -550,24 +551,40 @@ def check(spec, ally):
                          f'only without after-phase-only acts: no setup_wait_ms, enemy, helper or target casts')
 
 
-def subgroup_two_units(actors, fields: dict) -> list[str]:
-    return sorted(set(RAID_SUBGROUP_TWO) & {*actors, fields.get('target')})
+def outside_party_units(actors, fields: dict) -> list[str]:
+    return sorted(set(OUTSIDE_PARTY) & {*actors, fields.get('target')})
+
+
+def raid_subgroup(unit: str) -> int:
+    return 1 + (ALLY_IDS.index(unit) + 1) // PARTY_SIZE
+
+
+def raid_subgroups_text(units) -> str:
+    subgroups = [str(subgroup) for subgroup in sorted({raid_subgroup(unit) for unit in units})]
+    if len(subgroups) == 1:
+        return f'raid subgroup {subgroups[0]}'
+    return f'raid subgroups {", ".join(subgroups[:-1])} and {subgroups[-1]}'
+
+
+def main_reach_units(spec, ally: AllyArm) -> list[str]:
+    main_actors = [spec.measure_actor, spec.target, *(ally.ally_ids if ally.sum_all_players else ())]
+    return outside_party_units(main_actors, spec.fields)
 
 
 def reach_check(spec, ally: AllyArm):
-    main_actors = [spec.measure_actor, spec.target, *(ally.ally_ids if ally.sum_all_players else ())]
-    reads = [(subgroup_two_units(main_actors, spec.fields), ally.reach_source,
+    reads = [(main_reach_units(spec, ally), ally.reach_source,
               'its main reading or cast target')]
-    reads += [(subgroup_two_units(arm.actors, arm.fields), arm.reach_source, f'arm {index}')
+    reads += [(outside_party_units(arm.actors, arm.fields), arm.reach_source, f'arm {index}')
               for index, arm in enumerate(ally.arms)]
     for units, reach, read in reads:
         if units and not reach:
-            raise ValueError(f'{spec.spell} ally_arm {read} reads {units} in raid subgroup 2, outside the caster\'s '
-                             f'party: state its reach_source, the code or data line that makes the spell reach raid '
-                             f'subgroup 2 (for example IsInRaidWith or TARGET_CHECK_ALLY), never a run\'s reading')
+            text = raid_subgroups_text(units)
+            raise ValueError(f'{spec.spell} ally_arm {read} reads {units} in {text}, outside the caster\'s party: '
+                             f'state its reach_source, the code or data line that makes the spell reach {text} (for '
+                             f'example IsInRaidWith or TARGET_CHECK_ALLY), never a run\'s reading')
         if reach and not units:
-            raise ValueError(f'{spec.spell} ally_arm {read} states a reach_source but reads no unit of raid '
-                             f'subgroup 2 {list(RAID_SUBGROUP_TWO)}')
+            raise ValueError(f'{spec.spell} ally_arm {read} states a reach_source but reads no unit outside the '
+                             f'caster\'s party {list(OUTSIDE_PARTY)}')
 
 
 def ally_cast_label(spell: int, moment: str, index: int) -> str:
@@ -871,7 +888,8 @@ def fixtures(class_file: dict, spec, ally: AllyArm, scenario: dict):
         contract += (f' The uncast before phase waits {spec.wait_ms} ms, the after phase\'s wait, before its '
                      f'reading (timed no-cast control).')
     if ally.reach_source:
-        contract += f' The main reading reaches raid subgroup 2 ({ally.reach_source}).'
+        contract += (f' The main reading reaches {raid_subgroups_text(main_reach_units(spec, ally))} '
+                     f'({ally.reach_source}).')
     for index, arm in enumerate(ally.arms):
         if arm.ratio_only:
             contract += (f' Arm {index}: {arm.metric} {arm.fields} summed over {list(arm.actors)}, read right after '
@@ -885,7 +903,8 @@ def fixtures(class_file: dict, spec, ally: AllyArm, scenario: dict):
             contract += (f' Arm {index} is a precondition: off or unread, it voids the trial (unmeasured), never '
                          f'an alert or a judgement.')
         if arm.reach_source:
-            contract += f' Arm {index} reaches raid subgroup 2 ({arm.reach_source}).'
+            contract += f' Arm {index} reaches {raid_subgroups_text(outside_party_units(arm.actors, arm.fields))} ' \
+                        f'({arm.reach_source}).'
     for ratio in ally.ratios:
         over = (f'arm {ratio.denominator}' if not isinstance(ratio.denominator, tuple)
                 else f'the sum of arms {list(ratio.denominator)}')

@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "name": "Ranger Horn of Perseverance no relay",
+  "contract": [
+    "Horn of Perseverance 800088 (Ranger, family 27) tooltip: emanate an aura for 30 sec that reduces the resource",
+    "costs of spells by 10% for party and raid members within 100 yds. Effect 0 was APPLY_AREA_AURA_PARTY with",
+    "TargetA 56 (caster area raid), so every member in range at the cast owned its own copy and spread it from",
+    "itself: an ally 150 yd away held the aura through an ally at 95 yd, and an ally kept it after leaving the",
+    "radius. The Ranger contract makes effect 0 a raid area aura on the caster (Ranger ADR 0022). Expected: the",
+    "party ally at 95 yd and ally5 (the sixth group member, so raid subgroup 2) at 95 yd hold the aura; ally2 at",
+    "150 yd, 55 yd behind the ally, does not. Control: ally2 moved to 95 yd gains it. The ally moved to 150 yd",
+    "loses it. Relocations keep the height (dz 0)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    },
+    {
+      "id": "ally2",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    },
+    {
+      "id": "ally3",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    },
+    {
+      "id": "ally4",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    },
+    {
+      "id": "ally5",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "ranger",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "ranger",
+      "target": "ally2"
+    },
+    {
+      "action": "group",
+      "actor": "ranger",
+      "target": "ally3"
+    },
+    {
+      "action": "group",
+      "actor": "ranger",
+      "target": "ally4"
+    },
+    {
+      "action": "group",
+      "actor": "ranger",
+      "target": "ally5"
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 800088
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 15.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 10.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally5",
+      "dy": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally5",
+      "dy": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally5",
+      "dy": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally5",
+      "dy": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally5",
+      "dy": 15.0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally stands 95 yd from the Ranger",
+      "actor": "ally",
+      "metric": "distance_2d",
+      "target": "ranger",
+      "min": 94.8,
+      "max": 95.2
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally2 stands 150 yd from the Ranger, 55 yd behind the ally",
+      "actor": "ally2",
+      "metric": "distance_2d",
+      "target": "ranger",
+      "min": 149.8,
+      "max": 150.2
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally5, in raid subgroup 2, stands 95 yd from the Ranger",
+      "actor": "ally5",
+      "metric": "distance_2d",
+      "target": "ranger",
+      "min": 94.8,
+      "max": 95.2
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "The Ranger sounds Horn of Perseverance",
+      "actor": "ranger",
+      "spell": 800088,
+      "target": "ranger"
+    },
+    {
+      "action": "wait",
+      "label": "Give the area aura updates time to settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The Ranger holds Horn of Perseverance",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 800088,
+      "caster": "ranger",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The party ally at 95 yd holds Horn of Perseverance",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 800088,
+      "caster": "ranger",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the subgroup-2 raid member at 95 yd holds Horn of Perseverance",
+      "actor": "ally5",
+      "metric": "aura",
+      "spell": 800088,
+      "caster": "ranger",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally2 at 150 yd does not receive the aura through the ally at 95 yd",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 800088,
+      "caster": "ranger",
+      "equals": 0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": -20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": -20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": -15.0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally2 moves to 95 yd from the Ranger",
+      "actor": "ally2",
+      "metric": "distance_2d",
+      "target": "ranger",
+      "min": 94.8,
+      "max": 95.2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ally2 at 95 yd gains the aura from the Ranger",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 800088,
+      "caster": "ranger",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 15.0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally moves to 150 yd from the Ranger",
+      "actor": "ally",
+      "metric": "distance_2d",
+      "target": "ranger",
+      "min": 149.8,
+      "max": 150.2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ally loses the aura once it leaves the radius",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 800088,
+      "caster": "ranger",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "ally2 at 95 yd keeps the aura",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 800088,
+      "caster": "ranger",
+      "equals": 1
+    }
+  ]
+}

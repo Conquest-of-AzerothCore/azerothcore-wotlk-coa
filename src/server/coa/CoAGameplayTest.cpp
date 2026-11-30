@@ -30,6 +30,7 @@
 #include "ClientDBC.h"
 #include "CoAChatLog.h"
 #include "CoACreatureScaling.h"
+#include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
 #include "CoAPtrCharacterCopy.h"
 #include "Config.h"
@@ -1272,6 +1273,7 @@ struct SpellLogEvent
     uint32 absorb = 0;
     uint32 resist = 0;
     bool critical = false;
+    bool periodic = false;
 };
 
 struct SpellHealEvent
@@ -1565,7 +1567,7 @@ void ObserveSpellDamage(Actor& actor, WorldPacket const& packet, Player* player)
         event.blocked = blocked != 0;
         event.resisted = resist != 0;
         actor.spellLogs.push_back(
-            {event.caster, event.target, event.spell, event.damage, absorb, resist, event.critical});
+            {event.caster, event.target, event.spell, event.damage, absorb, resist, event.critical, false});
     }
     else
     {
@@ -1577,12 +1579,15 @@ void ObserveSpellDamage(Actor& actor, WorldPacket const& packet, Player* player)
         response >> event.damage;
         response.read_skip<uint32>();
         response.read_skip<uint32>();
-        response.read_skip<uint32>();
-        response.read_skip<uint32>();
+        uint32 absorb;
+        uint32 resist;
+        response >> absorb >> resist;
         uint8 critical;
         response >> critical;
         event.critical = critical != 0;
         event.periodic = true;
+        actor.spellLogs.push_back(
+            {event.caster, event.target, event.spell, event.damage, absorb, resist, event.critical, true});
     }
     if (event.damage)
     {
@@ -2494,6 +2499,26 @@ public:
         Require(_timeout > 0 && _timeout <= MaximumTimeoutMs(_schema, accelerated), "Invalid scenario timeout");
         if (_scenario.get<bool>("creature_scaling", false))
             _creatureScaling.emplace();
+        if (auto difficulty = _scenario.get_child_optional("dungeon_difficulty"))
+        {
+            DungeonTuning::HeroicPercentages heroic;
+            heroic.health = difficulty->get<float>("heroic.health", heroic.health);
+            heroic.physicalDamage = difficulty->get<float>("heroic.physical_damage", heroic.physicalDamage);
+            heroic.magicDamage = difficulty->get<float>("heroic.magic_damage", heroic.magicDamage);
+            std::map<uint32, DungeonTuning::HeroicMapPercentages> heroicMaps;
+            if (auto maps = difficulty->get_child_optional("heroic.maps"))
+                for (auto const& [mapKey, node] : *maps)
+                {
+                    DungeonTuning::HeroicMapPercentages& percentages = heroicMaps[uint32(std::stoul(mapKey))];
+                    if (auto value = node.get_optional<float>("health"))
+                        percentages.health = *value;
+                    if (auto value = node.get_optional<float>("physical_damage"))
+                        percentages.physicalDamage = *value;
+                    if (auto value = node.get_optional<float>("magic_damage"))
+                        percentages.magicDamage = *value;
+                }
+            _dungeonDifficulty.emplace(heroic, heroicMaps);
+        }
         if (_scenario.get<bool>("ptr_character_copy", false))
         {
             std::string const interruption = _scenario.get<std::string>("ptr_character_copy_interruption", "");
@@ -4449,12 +4474,14 @@ private:
             Require(target != nullptr, "aura_state metric needs a target");
             return target->HasAuraState(AuraStateType(state)) ? 1.0 : 0.0;
         }
-        if (metric == "weapon_damage_min")
+        if (metric == "weapon_damage_min" || metric == "weapon_damage_max")
         {
             uint32 hand = step.get<uint32>("hand", BASE_ATTACK);
             Require(hand < MAX_ATTACK, "Invalid weapon damage hand");
-            uint16 field = hand == BASE_ATTACK ? UNIT_FIELD_MINDAMAGE :
-                (hand == OFF_ATTACK ? UNIT_FIELD_MINOFFHANDDAMAGE : UNIT_FIELD_MINRANGEDDAMAGE);
+            bool const minimum = metric == "weapon_damage_min";
+            uint16 field = hand == BASE_ATTACK ? (minimum ? UNIT_FIELD_MINDAMAGE : UNIT_FIELD_MAXDAMAGE) :
+                hand == OFF_ATTACK ? (minimum ? UNIT_FIELD_MINOFFHANDDAMAGE : UNIT_FIELD_MAXOFFHANDDAMAGE) :
+                (minimum ? UNIT_FIELD_MINRANGEDDAMAGE : UNIT_FIELD_MAXRANGEDDAMAGE);
             return unit->GetFloatValue(field);
         }
         if (metric == "resistance")
@@ -5833,10 +5860,11 @@ private:
             if (auto id = step.get_optional<std::string>("target"))
                 target = GetUnit(*id)->GetGUID();
             auto critical = step.get_optional<bool>("critical");
+            bool const periodic = step.get<bool>("periodic", false);
             uint64 value = 0;
             for (SpellLogEvent const& event : _actors.at(step.get<std::string>("actor")).spellLogs)
                 if (event.caster == caster && event.spell == spell && (!target || event.target == target) &&
-                    (!critical || event.critical == *critical))
+                    (!critical || event.critical == *critical) && event.periodic == periodic)
                 {
                     if (metric == "spell_log_count")
                         value += 1;
@@ -10254,6 +10282,7 @@ private:
     std::optional<Target> _encounterBoss;
     QueryCallbackProcessor _queries;
     std::optional<CreatureScaling::TestOverride> _creatureScaling;
+    std::optional<DungeonTuning::TestOverride> _dungeonDifficulty;
     std::optional<PtrCharacterCopy::TestOverride> _ptrCharacterCopy;
     std::optional<AscensionVanityOwnership::TestOverride> _vanityOwnership;
     std::optional<TwoSideConfig> _twoSide;
