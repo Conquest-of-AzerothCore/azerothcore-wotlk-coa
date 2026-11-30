@@ -3,6 +3,7 @@ import unittest
 from behaviours import behaviour_scenario
 from compare import judge_behaviour
 from kinds import kind_pooled_judge
+from kinds.block_extension_trials import block_extension_spec
 from profile import DBC_DIR, load_fixture_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
@@ -220,6 +221,31 @@ class CastTriggerExtensionTests(unittest.TestCase):
                         {'cast_trigger': {**trigger, 'power': -1}}, {'cast_trigger': {**trigger, 'target': 'x'}}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.generated(**changes)
+
+    def test_a_caster_health_reset_opens_every_trial_before_the_aura_is_removed(self):
+        scenario, _ = self.generated(caster_health_pct=100)
+        steps = run.validate(scenario)['steps']
+        resets = [index for index, step in enumerate(steps) if step['action'] == 'set_health']
+        removals = [index for index, step in enumerate(steps)
+                    if step['action'] == 'cancel_aura' and step['spell'] == 570097]
+        self.assertEqual(len(resets), 6)
+        self.assertEqual([index + 1 for index in resets], removals)
+        self.assertEqual({(steps[index]['actor'], steps[index]['value'], steps[index]['maximum']) for index in resets},
+                         {('caster', 10000, 10000)})
+        self.assertIn('trials sets the caster to 100% of a 10000 health fixture,', scenario['contract'])
+
+    def test_without_a_caster_health_reset_no_health_is_set(self):
+        scenario, _ = self.generated()
+        self.assertFalse(any(step['action'] == 'set_health' for step in scenario['steps']))
+        self.assertNotIn('health fixture', scenario['contract'])
+
+    def test_bad_caster_health_values_and_a_block_mode_health_reset_are_refused(self):
+        for value in (0, 101, 50.5, True, '100'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.generated(caster_health_pct=value)
+        block_entry = {key: value for key, value in PAINBRINGER.items() if key != 'cast_trigger'}
+        with self.assertRaises(ValueError):
+            block_extension_spec({**block_entry, 'shield': 231296, 'strike_spell': 2118233, 'caster_health_pct': 100})
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
