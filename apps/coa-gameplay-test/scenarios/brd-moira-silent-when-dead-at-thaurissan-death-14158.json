@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "name": "Blackrock Depths: Princess Moira mourns Emperor Thaurissan only while she is alive (#14158)",
+  "contract": [
+    "boss_emperor_dagran_thaurissan::JustDied makes Moira 8929 emote 'is visibly shaken by the death of Emperor",
+    "Thaurissan' (creature_text type 16, a monster emote) and turns her friendly. The emote belongs to a living",
+    "Moira: killed before the Emperor, she must stay silent. Each actor runs in its own instance: 'alive' kills only",
+    "the Emperor (control, one monster chat), 'dead' kills Moira first (no monster chat at the Emperor's death)."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "alive",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "dead",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "teleport",
+      "actor": "alive",
+      "map": 230,
+      "x": 1370.0,
+      "y": -831.6,
+      "z": -87.6
+    },
+    {
+      "action": "teleport",
+      "actor": "dead",
+      "map": 230,
+      "x": 1370.0,
+      "y": -831.6,
+      "z": -87.6
+    },
+    {
+      "action": "set_phase",
+      "actor": "alive",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "dead",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "alive",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dead",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Moira stands beside the Emperor",
+      "actor": "alive",
+      "metric": "nearby_creature_count",
+      "entry": 8929,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Moira stands beside the Emperor in the other instance",
+      "actor": "dead",
+      "metric": "nearby_creature_count",
+      "entry": 8929,
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill Moira first",
+      "actor": "dead",
+      "entry": 8929,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Moira is dead",
+      "actor": "dead",
+      "metric": "nearby_creature_count",
+      "entry": 8929,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "alive",
+      "metric": "monster_chat_count",
+      "save_as": "alive_chats"
+    },
+    {
+      "action": "snapshot",
+      "actor": "dead",
+      "metric": "monster_chat_count",
+      "save_as": "dead_chats"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "alive",
+      "entry": 9019,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "dead",
+      "entry": 9019,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a living Moira mourns the Emperor",
+      "actor": "alive",
+      "metric": "monster_chat_count",
+      "relative_to": "alive_chats",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "A dead Moira stays silent at the Emperor's death",
+      "actor": "dead",
+      "metric": "monster_chat_count",
+      "relative_to": "dead_chats",
+      "equals": 0
+    }
+  ]
+}
