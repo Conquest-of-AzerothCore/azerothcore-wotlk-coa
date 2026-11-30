@@ -2572,6 +2572,8 @@ Options with a module:
   in the before phase only, the after phase casts the trigger on the state they left (ADR 1403, provisional)
 - [`ghost_before_after_read`](metric_delta_options/ghost_before_after_read.md): the caster dies and releases its
   spirit after the after phase's trigger, the after reading of the ghost is the last step (ADR 1406, provisional)
+- [`after_trigger_auras`](metric_delta_options/after_trigger_auras.md): auras set right after each trigger cast, no
+  cast step, such as the caster's periodic damage on the dummy (ADR 1407, provisional)
 - [`vehicle_landed`](metric_delta_options/vehicle_landed.md): the strike spell's aura applications on the caster
   counted outside every timed interval, a phase whose strikes did not all apply is unmeasured (ADR 1231)
 - [`before_aura_absent`](metric_delta_options/before_aura_absent.md): an aura the owned creature must not hold at
