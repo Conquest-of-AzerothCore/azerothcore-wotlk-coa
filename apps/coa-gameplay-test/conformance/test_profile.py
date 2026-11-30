@@ -318,6 +318,7 @@ class EntryWeaponSetTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'is not a set of weapon_sets'):
             for_entry(load_fixture_class_file(TEMPLAR_CLASS_ID), NOCTIS_BLADE, INQUISITION)
 
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_a_generated_entry_wears_its_weapon_set_and_says_so(self):
         entry = self.witch_hunter['behaviours'][self.DARK_PENANCE_AGILITY]
         self.assertEqual(self.witch_hunter['spell_weapon_sets'][str(entry['spell'])], BLACK_KNIGHT)
@@ -330,6 +331,7 @@ class EntryWeaponSetTest(unittest.TestCase):
         self.assertNotIn('weapon_set field', chosen['contract'])
         self.assertIn(f' Per-entry weapon_set override equips {INQUISITION}.', chosen['contract'])
 
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_the_expiry_scenario_of_a_weapon_set_entry_says_so_too(self):
         entry = self.witch_hunter['behaviours'][self.BLACK_KNIGHT_AURA]
         self.assertEqual(entry['kind'], 'cast_applies_aura')
