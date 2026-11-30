@@ -5480,6 +5480,255 @@
       "expire_ms": 21000,
       "void_on_cast_failure": true,
       "observe_source": "ADR 1401 shape. 805716 Effect[0] 28 SUMMON entry 100481, DurationIndex 18 = 20000 ms. owned_creature_threat reads the dummy's threat on the caster's Warden; owned_damage_landed requires Warden damage between the readings (else unmeasured). Both phases cast the summon; the before phase's Warden expires before the after cast."
+    },
+    {
+      "spell": 500523,
+      "name": "Decimate (damage, +1000 attack power through the normalized weapon roll)",
+      "kind": "hit_ratio",
+      "variant": "ap",
+      "label_suffix": "ap",
+      "quote": "Smash the ground infront of you, dealing $s2% Weapon Damage plus ${$m1+0} Physical damage in an $a1 yd frontal cone to $i enemies.",
+      "expected": 2.1325,
+      "observe_spell": 500523,
+      "learn": [
+        500523
+      ],
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            573289,
+            6
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            573289,
+            6
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "expected_source": "Decimate 500523 Effect[0] 121 NORMALIZED_WEAPON_DMG BasePoints 21 + 1 = 22 ($m1), Effect[1] 31 WEAPON_PERCENT_DAMAGE 116 + 1 = 117% ($s2), DBC order 121 then 31, so Spell::EffectWeaponDmg multiplies the whole sum (roll + 22) by 1.17 (weapon_percent_before_flat not listed for 500523). Domination polearm 15811 (77.24-108.2, normalized speed 3.3) plus attack power / 14 x 3.3: reference 394 -> 170-201 (mean 185.5), with QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only (1394) -> 405-436 (mean 420.5): (185.5 + 22) x 1.17 = 242.8 against (420.5 + 22) x 1.17 = 517.7, ratio 2.1325 (+113.3%, band 5.7 points). The tooltip order (roll x 1.17 + 22) gives 2.153, inside the same band: the ratio proves the weapon roll with attack power, not the order. Without attack power in the roll 1.0. Armor and the percent modifiers cancel. The Reap counter 573289 is set at 6 before every trial in both arms (Decimate's enabling state, b14 precedent). Non-critical landed hits on the dummy."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "name": "Soulstone Lure (taunt on a nearby enemy at the lure's first tick)",
+      "variant": "lure_taunt",
+      "label_suffix": "lure_taunt",
+      "metric": "aura",
+      "fields": {
+        "spell": 562313
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "observe_source": "Soulstone Lure 561376 (Stances 536870912 = form 30, SPELL_ATTR0_ONLY_STEALTHED): a real Underwalk 800797 cast first (Effect[0] aura 36 shapeshift form 30, Effect[1] aura 16 stealth). 561376 Effect[0] 28 SUMMON entry 557911 at the target location, DurationIndex 8 = 15000 ms ($d), stationary (AscensionReaperSpellContracts.cpp:85-87); the lure AI casts 561826 on itself (AscensionReaperSpellContracts.cpp:164-176): Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313 every 5000 ms ($561826t1), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (0x200, a tick at apply); 562313 Effect[0] aura 11 MOD_TAUNT + Effect[1] 114 ATTACK_ME on TARGET_UNIT_SRC_AREA_ENEMY radius index 13 (10 yd), DurationIndex 27 = 3000 ms ($562313d). Read on the dummy 36 (fear/horror immune, passive: it never attacks, so no horror interferes). Before: no cast (0); 500 ms after one real lure: taunt on the dummy."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "name": "Soulstone Lure (taunt still on at 2580 ms)",
+      "variant": "lure_taunt_held",
+      "label_suffix": "lure_taunt_held",
+      "metric": "aura",
+      "fields": {
+        "spell": 562313
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2580,
+      "observe_source": "Soulstone Lure 561376 (Stances 536870912 = form 30, SPELL_ATTR0_ONLY_STEALTHED): a real Underwalk 800797 cast first (Effect[0] aura 36 shapeshift form 30, Effect[1] aura 16 stealth). 561376 Effect[0] 28 SUMMON entry 557911 at the target location, DurationIndex 8 = 15000 ms ($d), stationary (AscensionReaperSpellContracts.cpp:85-87); the lure AI casts 561826 on itself (AscensionReaperSpellContracts.cpp:164-176): Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313 every 5000 ms ($561826t1), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (0x200, a tick at apply); 562313 Effect[0] aura 11 MOD_TAUNT + Effect[1] 114 ATTACK_ME on TARGET_UNIT_SRC_AREA_ENEMY radius index 13 (10 yd), DurationIndex 27 = 3000 ms ($562313d). Read on the dummy 36 (fear/horror immune, passive: it never attacks, so no horror interferes). Present 2580 ms after the lure (3000 ms taunt from the tick at apply)."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "name": "Soulstone Lure (taunt gone at 3400 ms, before the next tick)",
+      "variant": "lure_taunt_gone",
+      "label_suffix": "lure_taunt_gone",
+      "metric": "aura",
+      "fields": {
+        "spell": 562313
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3400,
+      "observe_source": "Soulstone Lure 561376 (Stances 536870912 = form 30, SPELL_ATTR0_ONLY_STEALTHED): a real Underwalk 800797 cast first (Effect[0] aura 36 shapeshift form 30, Effect[1] aura 16 stealth). 561376 Effect[0] 28 SUMMON entry 557911 at the target location, DurationIndex 8 = 15000 ms ($d), stationary (AscensionReaperSpellContracts.cpp:85-87); the lure AI casts 561826 on itself (AscensionReaperSpellContracts.cpp:164-176): Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313 every 5000 ms ($561826t1), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (0x200, a tick at apply); 562313 Effect[0] aura 11 MOD_TAUNT + Effect[1] 114 ATTACK_ME on TARGET_UNIT_SRC_AREA_ENEMY radius index 13 (10 yd), DurationIndex 27 = 3000 ms ($562313d). Read on the dummy 36 (fear/horror immune, passive: it never attacks, so no horror interferes). Gone 3400 ms after the lure: the taunt lasts (2580, 3400] ms against 3000, and the next tick is due at 5000 ms."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "name": "Soulstone Lure (taunt again after the 5 s tick)",
+      "variant": "lure_taunt_again",
+      "label_suffix": "lure_taunt_again",
+      "metric": "aura",
+      "fields": {
+        "spell": 562313
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5600,
+      "observe_source": "Soulstone Lure 561376 (Stances 536870912 = form 30, SPELL_ATTR0_ONLY_STEALTHED): a real Underwalk 800797 cast first (Effect[0] aura 36 shapeshift form 30, Effect[1] aura 16 stealth). 561376 Effect[0] 28 SUMMON entry 557911 at the target location, DurationIndex 8 = 15000 ms ($d), stationary (AscensionReaperSpellContracts.cpp:85-87); the lure AI casts 561826 on itself (AscensionReaperSpellContracts.cpp:164-176): Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313 every 5000 ms ($561826t1), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (0x200, a tick at apply); 562313 Effect[0] aura 11 MOD_TAUNT + Effect[1] 114 ATTACK_ME on TARGET_UNIT_SRC_AREA_ENEMY radius index 13 (10 yd), DurationIndex 27 = 3000 ms ($562313d). Read on the dummy 36 (fear/horror immune, passive: it never attacks, so no horror interferes). Gone at 3400 ms (lure_taunt_gone) and present again 5600 ms after the lure: the second tick of the 5000 ms period."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "name": "Soulstone Lure (lure present at 14580 ms)",
+      "variant": "lure_held",
+      "label_suffix": "lure_held",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 557911
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14580,
+      "observe_source": "Soulstone Lure 561376 (Stances 536870912 = form 30, SPELL_ATTR0_ONLY_STEALTHED): a real Underwalk 800797 cast first (Effect[0] aura 36 shapeshift form 30, Effect[1] aura 16 stealth). 561376 Effect[0] 28 SUMMON entry 557911 at the target location, DurationIndex 8 = 15000 ms ($d), stationary (AscensionReaperSpellContracts.cpp:85-87); the lure AI casts 561826 on itself (AscensionReaperSpellContracts.cpp:164-176): Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313 every 5000 ms ($561826t1), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (0x200, a tick at apply); 562313 Effect[0] aura 11 MOD_TAUNT + Effect[1] 114 ATTACK_ME on TARGET_UNIT_SRC_AREA_ENEMY radius index 13 (10 yd), DurationIndex 27 = 3000 ms ($562313d). Read on the dummy 36 (fear/horror immune, passive: it never attacks, so no horror interferes). The lure 557911 (owner set by its AI) is there 14580 ms after the cast."
+    },
+    {
+      "spell": 561376,
+      "kind": "metric_delta",
+      "trigger_spell": 561376,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Place a deathly lure at the target location for $d that taunts nearby enemies every $/1000;561826t1 sec for $562313d.",
+      "name": "Soulstone Lure (lure gone at 15400 ms)",
+      "variant": "lure_gone",
+      "label_suffix": "lure_gone",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 557911
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 15400,
+      "observe_source": "Soulstone Lure 561376 (Stances 536870912 = form 30, SPELL_ATTR0_ONLY_STEALTHED): a real Underwalk 800797 cast first (Effect[0] aura 36 shapeshift form 30, Effect[1] aura 16 stealth). 561376 Effect[0] 28 SUMMON entry 557911 at the target location, DurationIndex 8 = 15000 ms ($d), stationary (AscensionReaperSpellContracts.cpp:85-87); the lure AI casts 561826 on itself (AscensionReaperSpellContracts.cpp:164-176): Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 562313 every 5000 ms ($561826t1), AttributesEx5 520 includes SPELL_ATTR5_EXTRA_INITIAL_PERIOD (0x200, a tick at apply); 562313 Effect[0] aura 11 MOD_TAUNT + Effect[1] 114 ATTACK_ME on TARGET_UNIT_SRC_AREA_ENEMY radius index 13 (10 yd), DurationIndex 27 = 3000 ms ($562313d). Read on the dummy 36 (fear/horror immune, passive: it never attacks, so no horror interferes). Gone 15400 ms after the cast: it lasts (14580, 15400] ms against 15000."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight (spells hit you 2% less often: taken spell hit modifier)",
+      "kind": "metric_delta",
+      "variant": "spell_hit_taken",
+      "label_suffix": "spell_hit_taken",
+      "quote": "and reduces the chance for spells to hit you by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300560,
+      "target": "caster",
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 133
+      },
+      "before_expected": 0,
+      "expected": -2,
+      "expected_gain": -2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300560 Effect[1] aura 186 SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE, MiscValue 126 (all magic schools), BasePoints -3 + 1 = -2 ($s2 = 2). The caster's total of that aura for a Fire spell (Fireball 133, school mask in 126; Unit::GetTotalAuraModifierByMiscMask, the value Unit::MagicSpellHitResult subtracts for an attacker's spell) around a harmless Greatness 60235 self-cast, before the talent is learned (control 0) and after: -2. Commit 1982706b04 accepts 'chance for spells to hit' as the promise words of this state read."
+    },
+    {
+      "spell": 301352,
+      "name": "Dreadknight (spells hit you 4% less often: taken spell hit modifier)",
+      "kind": "metric_delta",
+      "variant": "spell_hit_taken",
+      "label_suffix": "spell_hit_taken",
+      "quote": "and reduces the chance for spells to hit you by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 301352,
+      "target": "caster",
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 133
+      },
+      "before_expected": 0,
+      "expected": -4,
+      "expected_gain": -4,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301352 Effect[1] aura 186 SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE, MiscValue 126 (all magic schools), BasePoints -5 + 1 = -4 ($s2 = 4). The caster's total of that aura for a Fire spell (Fireball 133, school mask in 126; Unit::GetTotalAuraModifierByMiscMask, the value Unit::MagicSpellHitResult subtracts for an attacker's spell) around a harmless Greatness 60235 self-cast, before the talent is learned (control 0) and after: -4. Commit 1982706b04 accepts 'chance for spells to hit' as the promise words of this state read."
     }
   ],
   "player_observations": [],
