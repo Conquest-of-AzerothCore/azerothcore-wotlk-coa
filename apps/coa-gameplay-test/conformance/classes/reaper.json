@@ -512,6 +512,367 @@
       "control_spell": 805718,
       "kept": true,
       "observe_source": "Soul Tap 807397 has SPELL_ATTR1_ALLOW_WHILE_STEALTHED, so Spell::prepare does not remove the AURA_INTERRUPT_FLAG_CAST auras; Underwalk 800797 (aura 16 stealth, form 30) is the state. Control: Jailer's Bargain 805718 (self cast, no such attribute) ends Underwalk; Soul Tap is accepted and Underwalk is kept."
+    },
+    {
+      "spell": 502994,
+      "name": "Deathwind (generates 1 Reaped Soul)",
+      "kind": "metric_delta",
+      "variant": "reaped_soul",
+      "label_suffix": "reaped_soul",
+      "quote": "Generates 1 Reaped Soul",
+      "trigger_spell": 502994,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h gain rule {30, 502989, 502994, 500363, 1, AuraStacks, Cast}. Reaped Soul 500363 stacks on the caster read 0 in the uncast before phase and 1 1000 ms after one real Deathwind at the dummy's position (30 Runic Power cost covered by cast_power)."
+    },
+    {
+      "spell": 560412,
+      "name": "Between Shadows (Spectre Stride generates 1 Reaped Soul)",
+      "kind": "metric_delta",
+      "variant": "reaped_soul",
+      "label_suffix": "reaped_soul",
+      "quote": "Casting Spectre Stride now generates 1 Reaped Soul.",
+      "trigger_spell": 802426,
+      "gate_spell": 560412,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Gain rule {30, 802422, 802428, 500363, 1, AuraStacks, Cast, RequiredAura 560412} (AscensionCustomResourceData.h); Between Shadows 560412 Effect[0] aura 42 also names 504390 (+1 Reaped Souls). Spectre Stride 802426 needs form 30 (Stances 536870912), so Underwalk 800797 is set in each phase. Reaped Soul stacks read 0 after a Spectre Stride without the talent and 1 after one with it."
+    },
+    {
+      "spell": 802426,
+      "name": "Spectre Stride (generates 20 Runic Power)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "Generates $/10;359504s1 Runic Power.",
+      "trigger_spell": 802426,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "359504 Energize Runic Power +20 Effect[0] 30 ENERGIZE MiscValue 6, BasePoints 199 + 1 = 200 raw ($/10;359504s1 = 20); NativePowerGainRule {30, 802422, 802428, 6, 200, FirstSuccessfulHostileTarget, AmountSpellId 359504}. Runic Power read 0 in the uncast before phase (phase_power 0) and 200 1000 ms after one real Spectre Stride from 15 yd (Underwalk 800797 set for form 30).",
+      "phase_power_in_uncast_before": true
+    },
+    {
+      "spell": 805192,
+      "name": "Ghastly Advance R1 (Spectre Stride +5 Runic Power)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "and causes it to generate $/10;s2 more Runic Power.",
+      "trigger_spell": 802426,
+      "gate_spell": 805192,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 200,
+      "expected": 250,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "805192 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints 49 + 1 = +50 raw ($/10;s2 = 5), mask word 0 0x2000000 = 359504 SpellFamilyFlags[0]. Spectre Stride gives 200 raw through 359504 without the talent and 250 with it."
+    },
+    {
+      "spell": 807885,
+      "name": "Ghastly Advance R2 (Spectre Stride +10 Runic Power)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "and causes it to generate $/10;s2 more Runic Power.",
+      "trigger_spell": 802426,
+      "gate_spell": 807885,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 200,
+      "expected": 300,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "807885 Effect[1] aura 107 SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 99 + 1 = +100 raw ($/10;s2 = 10), mask word 0 0x2000000 = 359504. Spectre Stride gives 200 raw without the talent and 300 with it."
+    },
+    {
+      "spell": 805192,
+      "name": "Ghastly Advance R1 (Spectre Stride range +5 yd)",
+      "kind": "metric_delta",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "Increases the range of Spectre Stride by $s1 yds",
+      "trigger_spell": 802426,
+      "gate_spell": 805192,
+      "target": "dummy",
+      "dummy_distance": 29.5,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802426
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "805192 Effect[0] aura 107 SPELLMOD_RANGE (MiscValue 5), BasePoints 4 + 1 = +5 yd ($s1), mask word 1 0x80000000 = Spectre Stride. Spectre Stride 802426 RangeIndex 212 = 25 yd: at 29.5 yd it is refused (SPELL_FAILED_OUT_OF_RANGE 97) without the talent and accepted (0) with 30 yd."
+    },
+    {
+      "spell": 807885,
+      "name": "Ghastly Advance R2 (Spectre Stride range +10 yd)",
+      "kind": "metric_delta",
+      "variant": "range_extended",
+      "label_suffix": "range_extended",
+      "quote": "Increases the range of Spectre Stride by $s1 yds",
+      "trigger_spell": 802426,
+      "gate_spell": 807885,
+      "target": "dummy",
+      "dummy_distance": 34.5,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802426
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "807885 Effect[0] aura 107 SPELLMOD_RANGE (MiscValue 5), BasePoints 9 + 1 = +10 yd ($s1), mask word 1 0x80000000 = Spectre Stride. RangeIndex 212 = 25 yd: at 34.5 yd refused (97) without the talent and accepted (0) with 35 yd."
+    },
+    {
+      "spell": 807397,
+      "name": "Soul Tap (generates 50 Runic Power)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "generating 50 Runic Power.",
+      "trigger_spell": 807397,
+      "target": "caster",
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Soul Tap 807397 Effect[0] 30 ENERGIZE MiscValue 6 (Runic Power), BasePoints 499 + 1 = 500 raw = 50 Runic Power. Read 0 in the uncast before phase and 500 after one real cast.",
+      "phase_power_in_uncast_before": true
+    },
+    {
+      "spell": 803990,
+      "name": "Veilwalk (50% movement speed)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "gaining $s1% increased movement speed for $d,",
+      "trigger_spell": 803990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.5,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Veilwalk 803990 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 49 + 1 = 50 ($s1). run_speed_rate 1.0 in the uncast before phase and 1.5 500 ms after one real cast."
+    },
+    {
+      "spell": 803990,
+      "name": "Veilwalk (stacks 2 times)",
+      "kind": "metric_delta",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "stacking $u times.",
+      "trigger_spell": 803990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        803990
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803990
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Veilwalk 803990 StackAmount 2 ($u); two charges (SpellChargesCategory 153). One setup cast and the trigger cast leave 2 stacks of 803990 on the caster 500 ms after the second cast; the uncast before phase reads 0."
+    },
+    {
+      "spell": 572340,
+      "name": "Soulstrider (Veilwalk speed +25%)",
+      "kind": "metric_delta",
+      "variant": "veilwalk_speed",
+      "label_suffix": "veilwalk_speed",
+      "quote": "Increases the movement speed granted by Veilwalk by $s1%.",
+      "trigger_spell": 803990,
+      "gate_spell": 572340,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.5,
+      "expected": 1.75,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 5500,
+      "observe_source": "572340 Effect[0] aura 107 SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 24 + 1 = +25 ($s1), mask word 1 0x2 = Veilwalk 803990, whose Effect[0] aura 31 is +50%. run_speed_rate 1.5 after Veilwalk without the talent, 1.75 with it; expire_ms 5500 lets the first 5000 ms aura (DurationIndex 28) end so the stacks do not add."
+    },
+    {
+      "spell": 804671,
+      "name": "Spectre Strength R1 (Strength +5%)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Increases your Strength and Armor penetration by $s1%.",
+      "trigger_spell": 807397,
+      "gate_spell": 804671,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 84,
+      "expected": 88.2,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804671 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, BasePoints 4 + 1 = 5% ($s1). Reference Strength 84 (reference_stats stat 0); with the talent 84 x 1.05 = 88.2. Soul Tap 807397 is the harmless self cast of each phase."
+    },
+    {
+      "spell": 807886,
+      "name": "Spectre Strength R2 (Strength +10%)",
+      "kind": "metric_delta",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Increases your Strength and Armor penetration by $s1%.",
+      "trigger_spell": 807397,
+      "gate_spell": 807886,
+      "target": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 84,
+      "expected": 92.4,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807886 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, BasePoints 9 + 1 = 10% ($s1). Reference Strength 84; with the talent 84 x 1.1 = 92.4. Soul Tap 807397 is the harmless self cast of each phase."
     }
   ],
   "player_observations": [],
