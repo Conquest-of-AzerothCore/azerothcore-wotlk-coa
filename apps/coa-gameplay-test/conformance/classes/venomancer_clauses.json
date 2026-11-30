@@ -319,14 +319,17 @@
     "spell": 500219,
     "clause": "When you cast any spell you now have a $h% chance to gain Cycle of Decay.",
     "labels": [
-      "500219 effect_value #0"
+      "500219 proc_rate"
     ],
     "kind": "claim"
   },
   {
     "spell": 500219,
     "clause": "In addition, periodic damage dealt by Spore and Wilt can now critically strike.",
-    "labels": [],
+    "labels": [
+      "500219 behaviour_metric_delta periodic_crit_wilt",
+      "500219 behaviour_metric_delta periodic_crit_spore"
+    ],
     "kind": "claim"
   },
   {
@@ -347,7 +350,9 @@
       },
       {
         "claim": "Your Venom Bolt is now castable while moving",
-        "labels": []
+        "labels": [
+          "800861 behaviour_metric_delta moving_cast"
+        ]
       }
     ],
     "kind": "claim"
@@ -1228,7 +1233,9 @@
       },
       {
         "claim": "Create pustules that swell and then burst, disorienting a target enemy",
-        "labels": []
+        "labels": [
+          "504867 behaviour_metric_delta disorient"
+        ]
       }
     ],
     "kind": "claim"
@@ -1239,14 +1246,20 @@
     "claims": [
       {
         "claim": "All of your Venomancer poison effects are purged from the target",
-        "labels": []
+        "labels": [
+          "504867 behaviour_metric_delta purge",
+          "504867 behaviour_metric_delta purge_control"
+        ]
       },
       {
         "claim": "dealing damage equal to their remaining duration at the end of the duration.",
-        "labels": []
+        "labels": [
+          "504867 behaviour_metric_delta burst"
+        ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B6: the burst entry reads 'remaining duration' as the damage of the purged poisons' remaining ticks (168 = 6 ticks of 28 for a fresh Wilt); the tooltip does not say whether it means damage or seconds, so the reading is a mentor question."
   },
   {
     "spell": 504898,
@@ -1360,7 +1373,9 @@
       },
       {
         "claim": "and its spell power scaling by $s1%",
-        "labels": []
+        "labels": [
+          "560194 behaviour_hit_ratio sp_large"
+        ]
       }
     ],
     "kind": "claim"
@@ -1534,10 +1549,13 @@
       },
       {
         "claim": "and its spell power scaling by $s1%",
-        "labels": []
+        "labels": [
+          "561349 behaviour_hit_ratio sp_large"
+        ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B6 alert: Serpent's Fang at 100000 spell power with 561349 learned alone reads x1.30 against x1.69 expected (damage +30% applied, spell power scaling +30% not applied); rank 1 560194 reads x1.3224 = 1.15 x 1.15. The code reads the scaling through GetAuraEffectOfRankedSpell(560194, EFFECT_1) (AscensionVenomancerContracts.cpp:392); the cause (no rank chain from 560194 to 561349) is not proven."
   },
   {
     "spell": 570123,
@@ -3039,7 +3057,7 @@
     "spell": 706030,
     "clause": "Periodic damage dealt now has a $h% chance to reduce the cooldown of Serpent's Fang",
     "labels": [
-      "706030 effect_value #0"
+      "706030 behaviour_metric_delta proc_rate"
     ],
     "kind": "claim"
   },
@@ -3047,7 +3065,8 @@
     "spell": 706030,
     "clause": "and Fungal Assailant by 20% of the remaining cooldown.",
     "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B6: needs a new kind: the size of a random percent cooldown cut. flat_chance_rate counts the SMSG_MODIFY_COOLDOWN packets (spell_cooldown_modify_count) but no kind reads the delta of the packet, so the 20% is not proven. The chance claim above it is proven by the 706030 proc_rate entry."
   },
   {
     "spell": 706033,
@@ -3203,7 +3222,7 @@
     "spell": 706370,
     "clause": "Your Wilt now has a $h% chance when it deals damage to strike again as Shadow damage.",
     "labels": [
-      "706370 effect_value #0"
+      "706370 behaviour_metric_delta proc_rate"
     ],
     "kind": "claim"
   },
@@ -3219,11 +3238,16 @@
       },
       {
         "claim": "You now apply Fungic to enemies affected by Lethargy",
-        "labels": []
+        "labels": [
+          "706455 behaviour_metric_delta applies",
+          "706455 behaviour_metric_delta no_lethargy"
+        ]
       },
       {
         "claim": "dealing an additional 20% of the damage dealt by your Venom Bolt or Serpent's Fang as Nature damage",
-        "labels": []
+        "labels": [
+          "706455 behaviour_metric_delta damage_share"
+        ]
       }
     ],
     "kind": "claim"
@@ -3285,7 +3309,9 @@
   {
     "spell": 706940,
     "clause": "Teaches you Weaver Form.",
-    "labels": [],
+    "labels": [
+      "706940 behaviour_metric_delta teaches_weaver"
+    ],
     "kind": "claim"
   },
   {
@@ -3300,7 +3326,9 @@
       },
       {
         "claim": "Shapeshift into Weaver Form",
-        "labels": []
+        "labels": [
+          "804980 behaviour_metric_delta shapeshift"
+        ]
       }
     ],
     "kind": "claim"
@@ -3322,7 +3350,8 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B6: needs a new kind: the proc restores mana through EnergizeBySpell 681318 (not a cast) and flat_chance_rate has no spell_energize_count event; a procs entry for 804980 (cast_self_buff and then attempt_auras) cannot hold the form out of its baseline arm (events in the baseline) and a real cast of 804980 needs the talent 706940."
   },
   {
     "spell": 706940,
@@ -3330,11 +3359,16 @@
     "claims": [
       {
         "claim": "Allows your periodic effects to benefit from spell haste",
-        "labels": []
+        "labels": [
+          "804980 behaviour_metric_delta haste_ticks",
+          "804980 behaviour_metric_delta haste_ticks_control"
+        ]
       },
       {
         "claim": "and makes you immune to polymorph effects.",
-        "labels": []
+        "labels": [
+          "804980 behaviour_metric_delta polymorph_aura"
+        ]
       }
     ],
     "kind": "claim"
@@ -5526,7 +5560,9 @@
       },
       {
         "claim": "and your critical strike chance with Shadow spells by $s1%.",
-        "labels": []
+        "labels": [
+          "804975 behaviour_metric_delta shadow_crit"
+        ]
       }
     ],
     "kind": "claim"
@@ -5732,7 +5768,10 @@
       },
       {
         "claim": "against enemies above 50% health.",
-        "labels": []
+        "labels": [
+          "804984 behaviour_hit_ratio above50",
+          "804984 behaviour_hit_ratio below50"
+        ]
       }
     ],
     "kind": "claim"
@@ -5752,14 +5791,14 @@
       {
         "claim": "and applying a shield that absorbs the next ${$m2+0+$SP*2} healing done to them",
         "labels": [
-          "572156 effect_value e1 #1",
-          "572156 aura_amount e1 #1"
+          "572156 behaviour_metric_delta shield_sp0",
+          "572156 behaviour_metric_delta shield_sp"
         ]
       },
       {
         "claim": "for $d.",
         "labels": [
-          "572156 aura_duration_ms #2"
+          "572156 behaviour_metric_delta duration_expiry"
         ]
       }
     ],
@@ -5769,7 +5808,7 @@
     "spell": 572156,
     "clause": "Deals $804971s2% increased damage for each stack of Fungal Growth on the target.",
     "labels": [
-      "572156 effect_value 804971e1 #3"
+      "572156 behaviour_hit_ratio stack_damage"
     ],
     "kind": "claim"
   },
@@ -5780,13 +5819,13 @@
       {
         "claim": "Shadow and Nature damage dealt now has a $h% chance",
         "labels": [
-          "804987 effect_value #0"
+          "804987 proc_rate"
         ]
       },
       {
         "claim": "to increase periodic damage you deal to the target by $804971s1%",
         "labels": [
-          "804987 effect_value 804971e0 #1"
+          "804987 behaviour_hit_ratio stack_periodic"
         ]
       },
       {
@@ -6853,7 +6892,9 @@
       },
       {
         "claim": "and allows its periodic damage dealt to critically strike.",
-        "labels": []
+        "labels": [
+          "807601 behaviour_metric_delta periodic_crit"
+        ]
       }
     ],
     "kind": "claim"
@@ -6901,7 +6942,9 @@
       },
       {
         "claim": "and your critical strike chance with Shadow spells by $s1%.",
-        "labels": []
+        "labels": [
+          "807920 behaviour_metric_delta shadow_crit"
+        ]
       }
     ],
     "kind": "claim"
