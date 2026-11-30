@@ -129,7 +129,7 @@ class AreaDummiesPlacedTests(unittest.TestCase):
         one = {'dx': -5.0, 'dy': 0.0, 'before_expected': 1, 'expected': 0}
         for bad in (
                 {'placed': []},
-                {'placed': [{**one, 'dx': -float(i)} for i in range(1, 13)]},
+                {'placed': [{**one, 'dx': -float(i)} for i in range(1, 17)]},
                 {'placed': [one], 'extra': 1},
                 {'placed': [one], 'casts_before': []},
                 {'placed': [one], 'casts_before': [0]},

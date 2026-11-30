@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Ancient of War form and Hammer effectiveness",
-  "contract": "The twenty-second form transforms into creature 346922 with its own Ancient of War form display 111212 (client scale 0.7) rather than NPC display 1461 at client scale 3.0 (#7519), reduces movement by thirty percent, keeps native auto-attack swinging and damaging, adds twenty points of melee/spell crit to the party, and increases Hammer of Life conversion from twenty to twenty-six percent. Expiry restores all modifiers; actual damage and healing copies are checked independently. Specialization 58 grants Infused With Power 503718 (ProcChance 20): effective Hammer of Life heals apply 503719, +5% critical strike chance to the party (SPELL_AURA_MOD_CRIT_PCT, BasePoints 4) for 10000 ms. The baseline Wildclaw's Hammer of Life heal on the ally sometimes applied it just before the crit baselines were taken, so the primalist and the ally read 5 points higher there and -5 after expiry while the ungrouped outsider did not; the scenario unlearns the unrelated proc and checks the buff is absent from the baselines.",
+  "contract": "The twenty-second form transforms into creature 346922 with its own Ancient of War form display 111212 (client scale 0.7) rather than NPC display 1461 at client scale 3.0 (#7519), reduces movement by thirty percent, keeps native auto-attack swinging and damaging, adds twenty points of melee/spell crit to the party, and increases Hammer of Life conversion from twenty to twenty-six percent. Expiry restores all modifiers; actual damage and healing copies are checked independently. Specialization 58 grants Infused With Power 503718 (ProcChance 20): effective Hammer of Life heals apply 503719, +5% critical strike chance to the party (SPELL_AURA_MOD_CRIT_PCT, BasePoints 4) for 10000 ms. The baseline Wildclaw's Hammer of Life heal on the ally sometimes applied it just before the crit baselines were taken, so the primalist and the ally read 5 points higher there and -5 after expiry while the ungrouped outsider did not; the scenario unlearns the unrelated proc and checks the buff is absent from the baselines. Hammer of Life also converts the Wildclaw's triggered offhand 504240 (PROC_ATTR_TRIGGERED_CAN_PROC), so each window reads both hits and no white swing; the Nature damage copy is read with spell_damage_with_resist_total, before the dummy's linear monster magic resistance.",
   "players": [
     {
       "id": "primalist",
@@ -265,10 +265,24 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 807651,
       "target": "target",
       "save_as": "baselinecopybefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 504240,
+      "target": "target",
+      "save_as": "baselineoffhandbefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "melee_damage_count",
+      "save_as": "baselinewhitebefore"
     },
     {
       "action": "cast",
@@ -301,11 +315,27 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 807651,
       "target": "target",
       "relative_to": "baselinecopybefore",
       "save_as": "baselinecopy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 504240,
+      "target": "target",
+      "relative_to": "baselineoffhandbefore",
+      "save_as": "baselineoffhand"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "melee_damage_count",
+      "relative_to": "baselinewhitebefore",
+      "save_as": "baselinewhite"
     },
     {
       "action": "wait",
@@ -571,10 +601,24 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 807651,
       "target": "target",
       "save_as": "activecopybefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 504240,
+      "target": "target",
+      "save_as": "activeoffhandbefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "melee_damage_count",
+      "save_as": "activewhitebefore"
     },
     {
       "action": "cast",
@@ -607,11 +651,27 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 807651,
       "target": "target",
       "relative_to": "activecopybefore",
       "save_as": "activecopy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 504240,
+      "target": "target",
+      "relative_to": "activeoffhandbefore",
+      "save_as": "activeoffhand"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "melee_damage_count",
+      "relative_to": "activewhitebefore",
+      "save_as": "activewhite"
     },
     {
       "action": "wait",
@@ -746,10 +806,24 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 807651,
       "target": "target",
       "save_as": "expiredcopybefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 504240,
+      "target": "target",
+      "save_as": "expiredoffhandbefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "melee_damage_count",
+      "save_as": "expiredwhitebefore"
     },
     {
       "action": "cast",
@@ -782,11 +856,27 @@
     {
       "action": "snapshot",
       "actor": "primalist",
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_with_resist_total",
       "spell": 807651,
       "target": "target",
       "relative_to": "expiredcopybefore",
       "save_as": "expiredcopy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 504240,
+      "target": "target",
+      "relative_to": "expiredoffhandbefore",
+      "save_as": "expiredoffhand"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "melee_damage_count",
+      "relative_to": "expiredwhitebefore",
+      "save_as": "expiredwhite"
     },
     {
       "action": "wait",

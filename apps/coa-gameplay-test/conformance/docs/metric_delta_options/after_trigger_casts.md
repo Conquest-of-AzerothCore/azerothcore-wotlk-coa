@@ -15,6 +15,17 @@ trigger: `cast_in_before` true and no `trigger_only_after`), so the two phases d
 `reset_cooldown: false` leaves the spell's cooldown running, so a second cast of the same spell is an attempt that the
 cooldown the first one started may refuse. Both default to the behaviour above.
 
+Per cast (ADR 1387, provisional): `relocate_dx` (a nonzero number of yards, at most 20, the bound `run.py`
+`validate` puts on a relocate offset) moves the caster along x with the harness `relocate` step after the delay,
+before the cast, so a cast can be made from another side of the dummy than the trigger (in front after a trigger from
+behind); `set_power` (`{"power": type, "value": n}`) sets the caster's power before the cast, a precondition fixture
+for a cast whose cost the trigger's spent power would refuse. Both need `in_before: true`, so the control phase makes
+the same cast with the same move and power. After the last cast of each phase one relocate step moves the caster back
+by the sum of its moves (at most 20 yd), so both phases cast the trigger from the same place. `set_power` is refused
+for a claim about mana, cost or a resource (the `refill_power_after_setup_casts` rule), and `relocate_dx` for a claim
+about range, distance, position or movement (its quote, or a distance, movement, speed or root metric). Absent, the
+steps and the contract are unchanged.
+
 Named points: `after_trigger_steps` (the casts) and `fixtures` (the caster aura fixtures).
 
 Witch Doctor: Mojo Beam 501117 `potion_in_channel`, `potion_keeps_beam`, `splash_in_channel` and `splash_keeps_beam`
@@ -23,3 +34,8 @@ Witch Doctor: Mojo Beam 501117 `potion_in_channel`, `potion_keeps_beam`, `splash
 Witch Doctor (ADR 1161): Overflowing Juju 705844 `next_cut_early` and `next_cut_late` (a Bad Juju after a forced
 proc, then a second attempt 4300 and 5500 ms after its cast ends, both phases), A Price To Pay 705948 `stalker_cut`
 (a Spirit Glaive after Spirit Eclipse with 5 Spirits, both phases).
+
+Ranger (ADR 1387): Highwayman 707744 `one_attack_left` and `two_attacks_spent` (one or two forced critical Wild
+Strikes 501732 from in front of the dummy after the granting strike from behind, `relocate_dx` 3.5 and focus set to
+100 before each, in both phases: the haste aura 704545 is still there after one and gone after two, inside its
+5000 ms).

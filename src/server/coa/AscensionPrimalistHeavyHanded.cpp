@@ -22,6 +22,7 @@ public:
             return;
 
         info->Effects[EFFECT_0].TargetB = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+        info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_MOD_RESISTANCE_PCT;
         info->Effects[EFFECT_1].Effect = 0;
         info->Effects[EFFECT_1].ApplyAuraName = SPELL_AURA_NONE;
     }

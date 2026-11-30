@@ -1,16 +1,25 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "MotionMaster.h"
 #include "Pet.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "SpellInfo.h"
 #include "SpellScript.h"
+
+#include <algorithm>
+#include <array>
 
 namespace
 {
 enum RylaksBiteSpells : uint32
 {
-    RylaksBiteCharge = 707293
+    RylaksBiteCharge = 707293,
+    RylaksBiteRankWithLevelScaling = 706494,
+    SpiritBeastMaster = 92148
 };
+
+constexpr std::array<uint32, 7> RylaksBiteRanks = {706342, 707910, 706490, 706491, 706492, 706493, 706494};
 
 class spell_ascension_rylaks_bite : public SpellScript
 {
@@ -35,9 +44,62 @@ class spell_ascension_rylaks_bite : public SpellScript
         OnCast += SpellCastFn(spell_ascension_rylaks_bite::Rush);
     }
 };
+
+class spell_ascension_primal_rush_pet : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_primal_rush_pet);
+
+    bool Load() override
+    {
+        return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_WILDWALKER;
+    }
+
+    void RushPet(SpellEffIndex)
+    {
+        Player* player = GetCaster()->ToPlayer();
+        WorldLocation const* destination = GetHitDest();
+        Pet* pet = player->GetPet();
+        if (!destination || !pet || !pet->IsAlive() || !pet->IsInWorld() || !player->HasSpell(SpiritBeastMaster) ||
+            pet->HasUnitState(UNIT_STATE_ROOT) || pet->HasUnitState(UNIT_STATE_STUNNED))
+            return;
+
+        Position position = destination->GetPosition();
+        if (!pet->IsWithinLOS(position.GetPositionX(), position.GetPositionY(), position.GetPositionZ()))
+            position = pet->GetFirstCollisionPosition(pet->GetDistance(position), pet->GetRelativeAngle(&position));
+        pet->GetMotionMaster()->MoveCharge(position.GetPositionX(), position.GetPositionY(), position.GetPositionZ());
+    }
+
+    void Register() override
+    {
+        OnEffectLaunch += SpellEffectFn(spell_ascension_primal_rush_pet::RushPet, EFFECT_1,
+            SPELL_EFFECT_CHARGE_DEST);
+    }
+};
+
+class primalist_rylaks_bite_metadata : public GlobalScript
+{
+public:
+    primalist_rylaks_bite_metadata() : GlobalScript("primalist_rylaks_bite_metadata",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info->SpellFamilyName != 37 ||
+            std::find(RylaksBiteRanks.begin(), RylaksBiteRanks.end(), info->Id) == RylaksBiteRanks.end() ||
+            info->Effects[EFFECT_0].Effect != SPELL_EFFECT_NORMALIZED_WEAPON_DMG ||
+            info->Effects[EFFECT_1].Effect != SPELL_EFFECT_WEAPON_PERCENT_DAMAGE)
+            return;
+
+        info->AscensionFlatAfterWeaponPercent = true;
+        if (info->Id == RylaksBiteRankWithLevelScaling)
+            info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
+    }
+};
 }
 
 void AddSC_AscensionPrimalistRylaksBite()
 {
+    new primalist_rylaks_bite_metadata();
     RegisterSpellScript(spell_ascension_rylaks_bite);
+    RegisterSpellScript(spell_ascension_primal_rush_pet);
 }

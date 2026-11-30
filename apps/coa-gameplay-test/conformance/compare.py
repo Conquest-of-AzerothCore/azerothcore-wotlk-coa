@@ -41,7 +41,9 @@ from bonus import (RELATIVE_BAND, Bonus, band_excluded_text, band_status, bonus_
                    bonus_status, bonus_text, delta_of, delta_text,
                    per_event_sample, sized_trials)
 import control_excluded
+import hit_ratio_amounts
 import hit_ratio_avoided
+import hit_ratio_mean_ratio
 import hit_ratio_versus
 import hit_ratio_void
 from expiry import BEHAVIOUR_EXPIRY, EXPIRY_KIND, combined_status, expiry_readings, fixture_note
@@ -117,6 +119,8 @@ BASE_ROLL_ONLY = 'base_roll_only'
 POWER_TERM_LABEL = 'power_term_label'
 TRIGGER_WITH_VALUE = 'trigger_with_value'
 TRIGGER_WITH_VALUE_CHECKS = ('effect_value', 'aura_amount')
+DONE_DAMAGE_AURAS = {3: 'SPELL_AURA_PERIODIC_DAMAGE', 53: 'SPELL_AURA_PERIODIC_LEECH'}
+DONE_DAMAGE_FOLD = 'done_damage_fold'
 PERIODIC_TRIGGER_SPELL_WITH_VALUE = 227
 TRIGGER_SPELL_WITH_VALUE_EFFECT = 142
 CONTRAST_LABEL = 'contrast_label'
@@ -1032,7 +1036,8 @@ def token_drift(expectation: Expectation, tokens: Tokens | None) -> str | None:
 
 
 def judge_token(base: Verdict, expectation: Expectation, run: Run, measured: float, tokens: Tokens,
-                tooltips: TooltipSource, name: str, class_file: dict | None = None) -> Verdict:
+                tooltips: TooltipSource, name: str, class_file: dict | None = None,
+                known_modifiers: list[dict] = ()) -> Verdict:
     index = int(ORDINAL.search(expectation.label).group(1))
     token = tokens.readout.values[index]
     if expectation.check == 'aura_duration_ms':
@@ -1068,21 +1073,71 @@ def judge_token(base: Verdict, expectation: Expectation, run: Run, measured: flo
     expected = undivided(token) / ticks if ticks else undivided(token)
     per_tick = (f', divided by its {ticks:g} ticks: {undivided(token):g} over the application, {expected:g} per '
                 'tick' if ticks else '')
+    fold = done_damage_fold(expectation, run, tooltips, effect, known_modifiers)
+    if fold is not None:
+        expected *= fold.factor
+        per_tick += fold.text
+
+    def folded(verdict: Verdict) -> Verdict:
+        if fold is None:
+            return verdict
+        return replace(verdict, detail={**(verdict.detail or {}), DONE_DAMAGE_FOLD: {
+            'factor': fold.factor, 'modifiers': fold.labels}})
+
     plain = PLAIN_TOKEN.fullmatch(token.text)
     if plain:
         points = displayed_points(tooltips, plain, token.spell_id or expectation.rank_id)
         why = (f'{token.text} is shown unsigned; the expected value takes the sign of its Spell.dbc points '
                f'{points}{per_tick}')
         signed = expected * plain_sign(points)
-        return (judge_fixed_per_level(base, expectation, run, measured, tokens, tooltips, index, signed, why)
-                or deterministic(base, measured, measured, signed, why, ticks or 1))
+        return folded(judge_fixed_per_level(base, expectation, run, measured, tokens, tooltips, index, signed, why)
+                      or deterministic(base, measured, measured, signed, why, ticks or 1))
     if measured * expected < 0:
         return replace(base, status='ambiguous_tooltip', measured=measured, expected=expected,
                        explanation=f'{token.text} evaluates to {expected:g}, the measured value has the opposite sign',
                        detail={'question': sign_question(base, name, token.text, measured, expected)})
     why = f'{token.text} read with the measured stats{per_tick}'
-    return (judge_fixed_per_level(base, expectation, run, measured, tokens, tooltips, index, expected, why)
-            or deterministic(base, measured, measured, expected, why, ticks or 1))
+    terms = (modelled_bonus(tooltips, *effect, token.text, tokens.caster)
+             if expectation.check == 'effect_value' and effect is not None and not ticks else None)
+    if isinstance(terms, NotModelled):
+        return replace(base, status=NOT_MEASURED, measured=measured,
+                       explanation=f'{token.text}: {terms.reason}', detail={BONUS_DATA: terms.reason})
+    if terms:
+        judged = measured + terms.total
+        why += f'; {terms.text()}'
+        verdict = (judge_fixed_per_level(base, expectation, run, judged, tokens, tooltips, index, expected, why)
+                   or deterministic(base, measured, judged, expected, why))
+        return replace(verdict, detail={**(verdict.detail or {}), BONUS_DATA: terms.detail()})
+    return folded(judge_fixed_per_level(base, expectation, run, measured, tokens, tooltips, index, expected, why)
+                  or deterministic(base, measured, measured, expected, why, ticks or 1))
+
+
+@dataclass(frozen=True)
+class DoneDamageFold:
+    factor: float
+    text: str
+    labels: list[str]
+
+
+def done_damage_fold(expectation: Expectation, run: Run, tooltips: TooltipSource, effect: tuple[int, int] | None,
+                     known_modifiers) -> DoneDamageFold | None:
+    if expectation.check != 'aura_amount' or effect is None:
+        return None
+    spell_id, index = effect
+    aura = tooltips.spell_field(spell_id, f'EffectApplyAuraName[{index}]')
+    if aura not in DONE_DAMAGE_AURAS:
+        return None
+    school = tooltips.spell_field(spell_id, 'SchoolMask')
+    rows = [row for row in known_modifiers if row['applies_to'] == 'damage' and row['school_mask'] & school
+            and run.values.get(known_aura_label(row['spell_id']), 0) > 0]
+    if not rows:
+        return None
+    factor = math.prod((100 + row['percent']) / 100 for row in rows)
+    named = ', '.join(f'{known_label(row)} {row["percent"]:+d}%' for row in rows)
+    return DoneDamageFold(factor, f'; times {factor:g} for the known aura modifiers measured on the character '
+                                  f'({named}): SpellDamageBonusDone multiplies a {DONE_DAMAGE_AURAS[aura]} amount '
+                                  f'by them when the aura is applied (SpellAuraEffects.cpp:613-616, Unit.cpp:9385 '
+                                  f'and 9975)', [known_label(row) for row in rows])
 
 
 def base_roll_entry(tooltips: TooltipSource, spell_id: int, effect: int) -> dict | None:
@@ -4386,6 +4441,35 @@ def behaviour_oath_consumption_removal_verdict(base: Verdict, run: Run, model: d
     return verdict
 
 
+def timed_internal_cooldown_gate_verdict(base: Verdict, run: Run, model: dict,
+                                        counts: tuple[float, float, float]) -> Verdict:
+    times = [run.values.get(label) for label in model['time_labels']]
+    missing = next((label for label, value in zip(model['time_labels'], times) if value is None), None)
+    if missing:
+        return replace(base, explanation=missing_measurement(run, missing))
+    after1, after2, after3 = counts
+    icd, band = float(model['internal_cooldown_ms']), float(model['band'])
+    low, high = icd * (1 - band), icd * (1 + band)
+    refused_ms, answered_ms = times[1] - times[0], times[2] - times[0]
+    bracket = (f'second kill {refused_ms:g} ms and third kill {answered_ms:g} ms after the first (game time), '
+               f'G-19 band [{low:g}, {high:g}] ms of the {icd:g} ms internal cooldown ({model["quote"]!r})')
+    judged = replace(base, measured=after3 - after2, expected=1.0, low=1.0, high=1.0)
+    if after1 != 1:
+        return replace(judged, status='alert', measured=after1,
+                       explanation=f'the first kill fired {after1:g} times, not once; {bracket}')
+    if after2 != after1:
+        status = 'alert' if refused_ms < low else 'unmeasured'
+        return replace(judged, status=status, measured=after2 - after1, expected=0.0, low=0.0, high=0.0,
+                       explanation=f'the second kill fired {after2 - after1:+g} times; {bracket}')
+    if after3 - after2 != 1:
+        status = 'alert' if after3 - after2 > 1 or answered_ms > high else 'unmeasured'
+        return replace(judged, status=status, explanation=f'the third kill fired {after3 - after2:+g} times; '
+                                                          f'{bracket}')
+    status = 'ok' if refused_ms >= low and answered_ms <= high else 'unmeasured'
+    return replace(judged, status=status, explanation=f'the second kill was refused and the third fired once, so the '
+                                                      f'gate lies in ({refused_ms:g}, {answered_ms:g}] ms; {bracket}')
+
+
 def behaviour_internal_cooldown_gate_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
     labels = ('after1_label', 'after2_label', 'after3_label')
     values = {label: run.values.get(model[label]) for label in labels}
@@ -4405,6 +4489,8 @@ def behaviour_internal_cooldown_gate_verdict(base: Verdict, run: Run, model: dic
             return replace(base, status='alert', measured=after1, expected=1.0, low=1.0, high=1.0,
                            explanation=f'{fixture}: the first cast fired {after1:g} times, not once '
                                        f'({model["quote"]!r})')
+    if 'time_labels' in model:
+        return timed_internal_cooldown_gate_verdict(base, run, model, (after1, after2, after3))
     blocked_delta = after2 - after1
     if blocked_delta != 0:
         return replace(base, status='alert', measured=blocked_delta, expected=0.0, low=0.0, high=0.0,
@@ -4777,23 +4863,122 @@ def behaviour_internal_cooldown_verdict(base: Verdict, run: Run, model: dict) ->
                                f'always an alert')
 
 
+def aggro_redirect_taunt_check(verdict: Verdict, run: Run, taunt: dict,
+                               expected_mask: list[bool]) -> Verdict:
+    cast_t = run.values.get(taunt['cast_time_label'])
+    cast_after_label = taunt.get('cast_after_time_label', taunt['cast_time_label'])
+    cast_after_t = run.values.get(cast_after_label)
+    before_t = run.values.get(taunt['before_time_label'])
+    after_t = run.values.get(taunt['after_time_label'])
+    for label, value in ((taunt['cast_time_label'], cast_t), (cast_after_label, cast_after_t),
+                         (taunt['before_time_label'], before_t), (taunt['after_time_label'], after_t)):
+        if value is None:
+            return replace(verdict, status='unmeasured', explanation=missing_measurement(run, label))
+    duration_ms = float(taunt['duration_ms'])
+    cast_time_ms = float(taunt.get('cast_time_ms', 0))
+    before_elapsed = float(before_t) - float(cast_after_t) - cast_time_ms
+    after_elapsed = float(after_t) - float(cast_t) - cast_time_ms
+    if not (duration_ms * 0.90 < before_elapsed < duration_ms and duration_ms < after_elapsed < duration_ms * 1.10):
+        return replace(verdict, status='unmeasured',
+                       explanation=f'{verdict.explanation}; taunt_aura {taunt["aura"]} probe timing out of ±10% '
+                                   f'window around {duration_ms:g} ms: before={before_elapsed:g} ms, '
+                                   f'after={after_elapsed:g} ms')
+    before_labels = (taunt['before_aura_labels'] if 'before_aura_labels' in taunt
+                     else [taunt['before_aura_label']])
+    after_labels = (taunt['after_aura_labels'] if 'after_aura_labels' in taunt
+                    else [taunt['after_aura_label']])
+    before_vals = []
+    after_vals = []
+    for label in before_labels:
+        value = run.values.get(label)
+        if value is None:
+            return replace(verdict, status='unmeasured', explanation=missing_measurement(run, label))
+        before_vals.append(float(value))
+    for label in after_labels:
+        value = run.values.get(label)
+        if value is None:
+            return replace(verdict, status='unmeasured', explanation=missing_measurement(run, label))
+        after_vals.append(float(value))
+    before_ok = all(abs(value - (1.0 if want else 0.0)) <= FLOAT_EPSILON
+                    for value, want in zip(before_vals, expected_mask))
+    after_ok = all(abs(value) <= FLOAT_EPSILON for value in after_vals)
+    note = (f'taunt_aura {taunt["aura"]} ({duration_ms:g} ms) at {before_elapsed:g} ms='
+            f'{[int(v) for v in before_vals]} (expected {[int(w) for w in expected_mask]}), '
+            f'at {after_elapsed:g} ms={[int(v) for v in after_vals]} (expected 0)')
+    return replace(verdict, status=verdict.status if (before_ok and after_ok) else 'alert',
+                   explanation=f'{verdict.explanation}; {note}')
+
+
 def behaviour_aggro_redirect_verdict(base: Verdict, run: Run, expectation: Expectation) -> Verdict:
+    model = expectation.model or {}
+    if 'max_redirected' in model:
+        before_labels = model['before_labels']
+        after_labels = model['after_labels']
+        after_ally_labels = model['after_ally_labels']
+        before_vals = []
+        for label in before_labels:
+            value = run.values.get(label)
+            if value is None:
+                return replace(base, status='unmeasured', explanation=missing_measurement(run, label))
+            before_vals.append(float(value))
+        if not all(abs(value - 1.0) <= FLOAT_EPSILON for value in before_vals):
+            return replace(base, status='unmeasured',
+                           explanation=f'aggro_redirect precondition failed: before victim==ally readings '
+                                       f'{[int(v) for v in before_vals]} were not all 1')
+        after_vals = []
+        after_ally_vals = []
+        for label in after_labels:
+            value = run.values.get(label)
+            if value is None:
+                return replace(base, status='unmeasured', explanation=missing_measurement(run, label))
+            after_vals.append(float(value))
+        for label in after_ally_labels:
+            value = run.values.get(label)
+            if value is None:
+                return replace(base, status='unmeasured', explanation=missing_measurement(run, label))
+            after_ally_vals.append(float(value))
+        cap = int(model['max_redirected'])
+        total = int(model['total_targets'])
+        redirected = sum(1 for value in after_vals if abs(value - 1.0) <= FLOAT_EPSILON)
+        kept = sum(1 for value in after_ally_vals if abs(value - 1.0) <= FLOAT_EPSILON)
+        clean_split = all(abs(a + b - 1.0) <= FLOAT_EPSILON and a in (0.0, 1.0) and b in (0.0, 1.0)
+                          for a, b in zip(after_vals, after_ally_vals))
+        status = 'ok' if clean_split and redirected == cap and kept == total - cap else 'alert'
+        verdict = replace(base, status=status, measured=float(redirected), expected=float(cap),
+                          low=float(cap), high=float(cap),
+                          explanation=f'{redirected}/{total} dummies redirected to caster, {kept}/{total} kept on '
+                                      f'ally (expected {cap} redirected and {total - cap} kept on ally)')
+        for placement in model.get('placements', ()):
+            distance = run.values.get(placement['distance_label'])
+            if distance is None:
+                return replace(base, status='unmeasured',
+                               explanation=missing_measurement(run, placement['distance_label']))
+            if abs(distance - placement['distance']) > placement['placement_yd']:
+                verdict = replace(verdict, status='alert',
+                                  explanation=f'{verdict.explanation}; {placement["distance_label"]}={distance:g} yd, '
+                                              f'placed {placement["distance"]:g} yd')
+        if 'taunt_duration' in model:
+            expected_mask = [abs(value - 1.0) <= FLOAT_EPSILON for value in after_vals]
+            verdict = aggro_redirect_taunt_check(verdict, run, model['taunt_duration'], expected_mask)
+        return verdict
     measured = run.values.get(expectation.label)
     if measured is None:
-        return replace(base, explanation=missing_measurement(run, expectation.label))
+        return replace(base, status='unmeasured', explanation=missing_measurement(run, expectation.label))
     expected = float(expectation.displayed)
     verdict = exact(base, float(measured), expected,
                     'victim (Unit::GetVictim() == caster) compared exactly to whether the clause redirects it')
-    label = expectation.model.get('distance_label')
-    if label is None:
-        return verdict
-    distance = run.values.get(label)
-    if distance is None:
-        return replace(base, explanation=missing_measurement(run, label))
-    placed = abs(distance - expectation.model['distance']) <= expectation.model['placement_yd']
-    explanation = (f'{verdict.explanation}; distance to the caster before the cast {distance:g} yd, placed '
-                   f'{expectation.model["distance"]:g} yd (within {expectation.model["placement_yd"]:g} required)')
-    return replace(verdict, status=verdict.status if placed else 'alert', explanation=explanation)
+    label = model.get('distance_label')
+    if label is not None:
+        distance = run.values.get(label)
+        if distance is None:
+            return replace(base, status='unmeasured', explanation=missing_measurement(run, label))
+        placed = abs(distance - model['distance']) <= model['placement_yd']
+        explanation = (f'{verdict.explanation}; distance to the caster before the cast {distance:g} yd, placed '
+                       f'{model["distance"]:g} yd (within {model["placement_yd"]:g} required)')
+        verdict = replace(verdict, status=verdict.status if placed else 'alert', explanation=explanation)
+    if 'taunt_duration' in model:
+        verdict = aggro_redirect_taunt_check(verdict, run, model['taunt_duration'], [expected == 1.0])
+    return verdict
 
 
 def behaviour_cast_applies_aura_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
@@ -4977,6 +5162,10 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
         absent = hit_ratio_avoided.void(runs, model[hit_ratio_avoided.NAME])
         if absent:
             return replace(base, status='unmeasured', explanation=f'not judged: the run is void, {absent}')
+    if model.get(hit_ratio_amounts.NAME):
+        absent = hit_ratio_amounts.absent(runs, model[hit_ratio_amounts.NAME])
+        if absent:
+            return replace(base, status='unmeasured', explanation=f'not judged: {absent}')
     scale = 100.0 if model.get('rate') else 1.0
     between_parts = len(runs) >= MINIMUM_BETWEEN_PARTS and bool(model.get('rate'))
     series = {}
@@ -5098,6 +5287,8 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
         beyond += f' (per-cast interval: the between-part t interval needs {MINIMUM_BETWEEN_PARTS} parts)'
     if model.get('rate'):
         beyond += f'; the {model["rate"]} rate is in percent of the counted events'
+    if model.get(hit_ratio_amounts.NAME):
+        beyond += hit_ratio_amounts.held(model[hit_ratio_amounts.NAME], len(runs))
     ratio = f', ratio {treatment.mean / control.mean:.5g}' if control.mean else ''
     if stated and flat is None:
         ratio += (f', read as the stated bonus on the parts {stated["parts"]} '
@@ -6141,7 +6332,7 @@ def judge_expectation(manifest: dict, entry: dict, run: Run | None, expectation:
         return judge_gap_closer_distance(base, measured, float(expectation.displayed), rule)
     if check in TOKEN_CHECKS and rule.startswith(READ_RULE):
         verdict = judge_token(base, expectation, run, measured, tokens, tooltips, entry['spell_name'],
-                              manifest['class_file'])
+                              manifest['class_file'], manifest.get('known_modifiers', []))
         if check == 'effect_value':
             return calc_amount_verdict(replace(verdict, detail={**(verdict.detail or {}), 'scope': EFFECT_VALUE_SCOPE}),
                                        run, expectation)
@@ -6183,7 +6374,7 @@ LINKED_VERDICT_REFERENCE = re.compile(r'"([^"]+)" \(status \w+\)')
 VALUE_LINK = 'value_link'
 LINKED_FROM = 'linked_from'
 RULE_PREFIXES = (CLOSED, UNMODELLED, UNMEASURABLE, GENERIC, UNREADABLE, AMBIGUOUS_TOOLTIP)
-VALUE_LINK_STATUSES = frozenset({'unmodelled', NOT_MEASURED, 'ambiguous_tooltip'})
+VALUE_LINK_STATUSES = frozenset({'unmodelled', NOT_MEASURED, 'ambiguous_tooltip', 'unreadable'})
 
 
 def apply_value_links(verdicts: list[Verdict], class_file: dict | None) -> list[Verdict]:
@@ -6295,11 +6486,17 @@ def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource 
     hit_slots: dict[str, int] = {}
     label_runs: dict[str, list[Run]] = {}
     pooled: dict[str, list[ProcPart]] = {}
+    ratio_parts: dict[str, list[ProcPart]] = {}
+    models: dict[str, dict] = {}
     for entry in manifest['scenarios']:
         run = runs.get(entry['key'])
+        for data in entry['expectations']:
+            models.setdefault(data['label'], data.get('model') or {})
         if entry.get('file') and run is None:
             for data in entry['expectations']:
-                if pooled_parts(data['check'], data.get('model')):
+                if hit_ratio_mean_ratio.NAME in (data.get('model') or {}):
+                    ratio_parts.setdefault(data['label'], []).append((entry, None, Expectation(**data)))
+                elif pooled_parts(data['check'], data.get('model')):
                     pooled.setdefault(data['label'], []).append((entry, None, Expectation(**data)))
             continue
         tokens = read_tokens(manifest['class_file'], entry, run, tooltips) if run and entry['kind'] == 'value' else None
@@ -6317,6 +6514,11 @@ def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource 
                                        SELF_TRIGGER_CHECK, GATE_ABSENCE_CHECK, COOLDOWN_GATE_CHECK,
                                        PROC_ENERGIZE_CHECK) and run is not None:
                 trigger_parts.setdefault(expectation.label, []).append((entry, run, expectation))
+            elif hit_ratio_mean_ratio.NAME in (expectation.model or {}):
+                if expectation.label not in hit_slots:
+                    hit_slots[expectation.label] = len(verdicts)
+                    verdicts.append(None)
+                ratio_parts.setdefault(expectation.label, []).append((entry, run, expectation))
             elif pooled_parts(expectation.check, expectation.model):
                 if expectation.label not in hit_slots:
                     hit_slots[expectation.label] = len(verdicts)
@@ -6329,10 +6531,18 @@ def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource 
                 hit_parts.setdefault(expectation.label, []).append((entry, run, expectation))
             else:
                 verdicts.append(judge(manifest, entry, run, expectation, tokens, tooltips, hit_model))
-    for label in pooled:
+    for label in [*pooled, *ratio_parts]:
         if label not in hit_slots:
             hit_slots[label] = len(verdicts)
             verdicts.append(None)
+    for label, parts in ratio_parts.items():
+        _, _, expectation = parts[0]
+        base = Verdict(label, 'alert', None, None, None, None, '', ' + '.join(entry['key'] for entry, _, _ in parts),
+                       expectation.spell_id, expectation.rank_id, expectation.check)
+        partner = expectation.model[hit_ratio_mean_ratio.NAME]['of']
+        verdict = hit_ratio_mean_ratio.judge(base, [run for _, run, _ in parts if run is not None], expectation.model,
+                                             label_runs.get(partner, []), models.get(partner), missing_measurement)
+        verdicts[hit_slots[label]] = replace(verdict, detail={**(verdict.detail or {}), **observed(expectation)})
     for label, parts in pooled.items():
         first_entry, _, expectation = parts[0]
         base = Verdict(label, 'alert', None, None, None, None, '',

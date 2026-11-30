@@ -19,7 +19,7 @@ int main()
     SpellInfo info;
     info.SpellFamilyName = 27;
     info.SpellFamilyFlags[1] = 1;
-    for (int i = 0; i < 3; ++i)
+    for (int i = 0; i < 4; ++i)
     {
         casts.OnSpellCast(&spell, &player, &info, false);
         assert(player.GetTemporarySpellReplacement(500074) == 500074);
@@ -27,7 +27,7 @@ int main()
     }
     spell.triggered = true;
     casts.OnSpellCast(&spell, &player, &info, false);
-    assert(player.GetAura(573248, player.guid)->stacks == 3);
+    assert(player.GetAura(573248, player.guid)->stacks == 4);
     spell.triggered = false;
     casts.OnSpellCast(&spell, &player, &info, false);
     assert(!player.HasAura(573248));

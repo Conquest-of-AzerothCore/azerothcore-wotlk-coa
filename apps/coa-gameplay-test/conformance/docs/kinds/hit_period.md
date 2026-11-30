@@ -20,3 +20,17 @@ cast and gives that pair to the judge as its first read, for an effect that tick
 2 x `expected_ms` + band and 3 x `expected_ms` - 2 x band (G-19), so it holds three ticks when the first lands at the
 cast and two (unmeasured) when it lands one period late. The model carries `first_at_cast`: the first hit must
 lie in (start, first poll], else the judge alerts, so a late first tick cannot pass when the clock overruns the window.
+
+`dummy_distance` (ADR 1354, absent by default): the dummy stands that many yards away (above 0, up to the
+`metric_delta` limit) instead of 3 yd, and the contract names it, for a trigger with a minimum range that refuses the
+melee placement with `SPELL_FAILED_TOO_CLOSE` (Ranger Toxic Dart 807330 at 10 yd). A travelling trigger lands after
+its flight, so `read_at_cast` does not fit it.
+
+`first_tick_at_apply` (ADR 1360, provisional; absent by default): `true` accepts a first read of one hit, for a trigger
+whose first tick lands at the aura apply (`SPELL_ATTR5_EXTRA_INITIAL_PERIOD`: Ranger Serrated Shot 575836), which can
+fall just before or just after the first poll, so the same scenario read `ok` in one run and an alert in the next. The
+control read still has to be none; a first read of two or more hits alerts. The option is refused for a hit
+spell whose `AttributesEx5` lacks 0x200, read from the DBC records. With the first tick already seen at the first
+read, the first tick lies in (start stamp, first poll], and the period bracket uses the start stamp as its lower
+anchor. The window rule of `read_at_cast` applies (start 0, three ticks when the first lands at the apply and two,
+`unmeasured`, when it lands a period late), and the two options exclude each other.

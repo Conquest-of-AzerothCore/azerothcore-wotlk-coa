@@ -2,8 +2,10 @@
 #include "AscensionRangerTalents.h"
 #include "CellImpl.h"
 #include "Creature.h"
+#include "DBCStructure.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
+#include "Log.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -23,6 +25,7 @@ namespace
 enum RangerTalentSpells : uint32
 {
     SPELL_LIGHT_ARROWS = 681292,
+    SPELL_CORROSIVE_SHOT_TALENT = 572372,
     SPELL_HIGHWAYMAN_TRIGGER = 705063,
     SPELL_KNOCKOUT_INCAPACITATE = 706762,
     SPELL_STONEMASONS_SECRET = 524654,
@@ -30,9 +33,8 @@ enum RangerTalentSpells : uint32
     SPELL_DIRTY_BLADES_HIT = 520571,
     SPELL_ADVANTAGE = 804329,
     SPELL_EXTEND_DIRTY_BLADES = 524653,
-    SPELL_SNATCH = 803115,
-    SPELL_SNATCH_DISARM = 803123,
     SPELL_HORN_OF_WAR = 800086,
+    SPELL_HORN_OF_PERSEVERANCE = 800088,
     SPELL_PHOENIX_PLUMES = 705074,
     SPELL_PHOENIX_PLUMES_WAR_FALCON = 520558,
     SPELL_SWIFTSHOT = 705028,
@@ -47,7 +49,11 @@ enum RangerTalentSpells : uint32
     SPELL_BARBED_QUILLS = 800077,
     SPELL_BARBED_QUILLS_BLEED = 801472,
     SPELL_BARBED_QUILLS_SPREAD = 560965,
-    SPELL_BARBED_QUILLS_EXTEND = 561161
+    SPELL_BARBED_QUILLS_EXTEND = 561161,
+    SPELL_RAPID_STRIKES = 560341,
+    SPELL_RAPID_STRIKE = 560342,
+    SPELL_SKYDIVER = 800684,
+    SPELL_BACKSTEP = 800685
 };
 
 enum RangerTalentRankChains : uint32
@@ -78,6 +84,7 @@ constexpr std::array<WingmanCompanion, 3> WingmanCompanions =
 }};
 
 constexpr uint8 RANGER_ADVANTAGE_MAX_STACKS = 5;
+constexpr uint32 SPELL_RADIUS_100_YARDS = 12;
 constexpr int32 WINGMAN_REFRESH_MS = 500;
 
 template <typename Visitor>
@@ -267,6 +274,35 @@ class spell_ascension_ranger_light_arrows : public SpellScript
     }
 };
 
+class spell_ascension_ranger_corrosive_shot : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_ranger_corrosive_shot);
+
+    bool Validate(SpellInfo const*) override { return ValidateSpellInfo({SPELL_CORROSIVE_SHOT_TALENT}); }
+    bool Load() override { return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_RANGER; }
+
+    void Damage()
+    {
+        Unit* target = GetHitUnit();
+        if (!target || GetHitDamage() <= 0 || !target->HasAuraState(AURA_STATE_ASCENSION_POISONED))
+            return;
+
+        AuraEffect const* talent = GetCaster()->GetAuraEffect(SPELL_CORROSIVE_SHOT_TALENT, EFFECT_0);
+        if (!talent || talent->GetAuraType() != SPELL_AURA_OVERRIDE_CLASS_SCRIPTS ||
+            talent->GetMiscValueB() != AURA_STATE_ASCENSION_POISONED || !talent->IsAffectedOnSpell(GetSpellInfo()))
+            return;
+
+        int32 const bonus = std::max(0, talent->GetAmount());
+        SetHitDamage(int32(std::min<int64>(int64(GetHitDamage()) * (int64(100) + bonus) / 100,
+            std::numeric_limits<int32>::max())));
+    }
+
+    void Register() override
+    {
+        OnHit += SpellHitFn(spell_ascension_ranger_corrosive_shot::Damage);
+    }
+};
+
 class spell_ascension_ranger_knockout : public SpellScript
 {
     PrepareSpellScript(spell_ascension_ranger_knockout);
@@ -434,6 +470,52 @@ class aura_ascension_ranger_dirty_blades : public AuraScript
     }
 };
 
+class aura_ascension_ranger_rapid_strikes : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_ranger_rapid_strikes);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo->Id == SPELL_RAPID_STRIKES &&
+            spellInfo->Effects[EFFECT_0].IsAura(AuraType(354)) &&
+            spellInfo->Effects[EFFECT_0].TriggerSpell == SPELL_RAPID_STRIKE &&
+            ValidateSpellInfo({SPELL_RAPID_STRIKE});
+    }
+
+    bool Load() override
+    {
+        Unit* ranger = GetUnitOwner();
+        return ranger && ranger->IsPlayer() && ranger->getClass() == CLASS_RANGER && GetCaster() == ranger;
+    }
+
+    bool CheckProc(ProcEventInfo& event)
+    {
+        DamageInfo const* damage = event.GetDamageInfo();
+        Unit* victim = event.GetActionTarget();
+        return event.GetActor() == GetTarget() && victim && GetTarget()->IsValidAttackTarget(victim) &&
+            damage && damage->GetDamage() > 0 &&
+            (event.GetTypeMask() & (PROC_FLAG_DONE_MELEE_AUTO_ATTACK | PROC_FLAG_DONE_RANGED_AUTO_ATTACK)) &&
+            (event.GetHitMask() & (PROC_HIT_NORMAL | PROC_HIT_CRITICAL | PROC_HIT_ABSORB));
+    }
+
+    void Strike(AuraEffect const* effect, ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        uint64 const amount = uint64(event.GetDamageInfo()->GetDamage()) *
+            uint64(std::max(effect->GetAmount(), 0)) / 100;
+        if (amount)
+            GetTarget()->CastCustomSpell(SPELL_RAPID_STRIKE, SPELLVALUE_BASE_POINT0,
+                int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())), event.GetActionTarget(),
+                true, nullptr, effect);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_ranger_rapid_strikes::CheckProc);
+        OnEffectProc += AuraEffectProcFn(aura_ascension_ranger_rapid_strikes::Strike, EFFECT_0, AuraType(354));
+    }
+};
+
 class spell_ascension_ranger_dirty_blades : public SpellScript
 {
     PrepareSpellScript(spell_ascension_ranger_dirty_blades);
@@ -531,6 +613,30 @@ public:
         player->CastSpell(target, SPELL_SWIFTSHOT_VULNERABILITY, true);
     }
 };
+
+void ApplyHornOfPerseveranceRaidAura(SpellInfo* info)
+{
+    SpellEffectInfo& costAura = info->Effects[EFFECT_0];
+    if (info->SpellFamilyName == 27 && costAura.Effect == SPELL_EFFECT_APPLY_AREA_AURA_PARTY &&
+        costAura.ApplyAuraName == SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT &&
+        costAura.TargetA.GetTarget() == TARGET_UNIT_CASTER_AREA_RAID && costAura.RadiusEntry &&
+        costAura.RadiusEntry->ID == SPELL_RADIUS_100_YARDS)
+    {
+        costAura.Effect = SPELL_EFFECT_APPLY_AREA_AURA_RAID;
+        costAura.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+        costAura.TargetB = SpellImplicitTargetInfo();
+    }
+    else
+        LOG_ERROR("coa", "Skipped unexpected Horn of Perseverance record {}", info->Id);
+}
+
+void ApplySkydiverSingleUse(SpellInfo* info)
+{
+    if (info->SpellFamilyName == 27 && info->ProcCharges == 0)
+        info->ProcCharges = 1;
+    else
+        LOG_ERROR("coa", "Skipped unexpected Skydiver record {}", info->Id);
+}
 }
 
 void HandleAscensionRangerStonemason(Spell* spell, Player* player)
@@ -554,6 +660,15 @@ void HandleAscensionRangerPhoenixPlumes(Spell* spell, Player* player)
         player->CastSpell(target, SPELL_PHOENIX_PLUMES_WAR_FALCON, true);
 }
 
+void HandleAscensionRangerBackstepReset(Spell* spell, Player* player)
+{
+    SpellInfo const* skydiver = sSpellMgr->GetSpellInfo(SPELL_SKYDIVER);
+    if (sSpellMgr->GetFirstSpellInChain(spell->GetSpellInfo()->Id) != CHAIN_SKULLPIERCER || !skydiver ||
+        !HasFullAdvantage(player) || spell->GetScriptValue(SPELL_SKYDIVER) != skydiver->StackAmount)
+        return;
+    player->RemoveSpellCooldown(SPELL_BACKSTEP, true);
+}
+
 void ApplyAscensionRangerTalentContracts(SpellInfo* info)
 {
     if (info->Id == SPELL_DIRTY_BLADES_HIT && info->SpellFamilyName == 27)
@@ -563,22 +678,25 @@ void ApplyAscensionRangerTalentContracts(SpellInfo* info)
     }
     if (info->Id == SPELL_KNOCKOUT_INCAPACITATE && info->SpellFamilyName == 27)
         info->AuraInterruptFlags |= AURA_INTERRUPT_FLAG_TAKE_DAMAGE;
-    if (info->Id == SPELL_SNATCH_DISARM && info->SpellFamilyName == 27)
-        if (SpellInfo const* parent = sSpellMgr->GetSpellInfo(SPELL_SNATCH))
-            info->DurationEntry = parent->DurationEntry;
     if (info->Id == SPELL_HORN_OF_WAR && info->SpellFamilyName == 27)
         info->Effects[EFFECT_1].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+    if (info->Id == SPELL_HORN_OF_PERSEVERANCE)
+        ApplyHornOfPerseveranceRaidAura(info);
+    if (info->Id == SPELL_SKYDIVER)
+        ApplySkydiverSingleUse(info);
 }
 
 void AddSC_AscensionRangerTalents()
 {
     RegisterSpellScript(spell_ascension_ranger_light_arrows);
+    RegisterSpellScript(spell_ascension_ranger_corrosive_shot);
     RegisterSpellScript(spell_ascension_ranger_knockout);
     RegisterSpellScript(aura_ascension_ranger_wingman);
     RegisterSpellScript(aura_ascension_ranger_highwayman);
     RegisterSpellScript(spell_ascension_ranger_frenzy);
     RegisterSpellScript(aura_ascension_ranger_dirty_blades);
     RegisterSpellScript(spell_ascension_ranger_dirty_blades);
+    RegisterSpellScript(aura_ascension_ranger_rapid_strikes);
     RegisterSpellScript(aura_ascension_ranger_guidance);
     RegisterSpellScript(aura_ascension_ranger_barbed_quills);
     new ranger_wingman_companions();

@@ -120,3 +120,97 @@ another spell is in progress is retried. Ascension spell effect 174 deals a perc
 
 Instance doors on these maps open without a key or lockpicking. Scripted doors keep opening through their
 events. `CoA.BossProbe.Enable` (default off) logs boss spell damage before multipliers for tuning.
+
+## Heroic difficulty setting
+
+`CoA.DungeonDifficulty.Heroic.Health`, `.PhysicalDamage` and `.MagicDamage` in `coa.conf` scale the health,
+physical damage and magic damage of creatures in every Heroic 5-man dungeon, in percent of the values above
+(default 100, range 5-1100). Normal, Mythic, Mythic+, raids, the open world, pets, totems and creatures owned or
+summoned by players are not affected. A spell counts as physical when its school includes Physical. Damage follows
+a `.reload config` at once; health is applied when a creature spawns, so creatures already alive keep theirs until
+they respawn. The setting works whatever `CoA.DungeonTuning.Enable` says, and the per-instance `.mythic damage` and
+`.mythic health` test tuning multiplies on top of it. The defaults keep the values calibrated from Ascension live;
+raising them is a deliberate deviation for a realm that finds Heroic too easy. The `heroic-difficulty-*` gameplay
+scenarios check the default and a configured realm (`dungeon_difficulty` scenario key).
+
+`CoA.DungeonDifficulty.Heroic.MapHealth`, `.MapPhysicalDamage` and `.MapMagicDamage` set a value per dungeon, as
+`mapId:percent` entries in the notation of `CoA.CreatureScaling.MapHealth` (`"34:150 36:120"`, separated by
+spaces and/or `;`). An entry replaces the global value of that kind for that map, it does not multiply it; a kind without an entry
+keeps the global value. They default to empty and share the range 5-1100. Only plain numbers count: a malformed
+entry, or one that is not above 0, is logged as an error at load and ignored. A `.reload config` replaces the
+overrides like the global values: damage at once, health for creatures spawned afterwards. While no override is
+configured, a Heroic hit takes no lock and does no lookup.
+
+These 55 non-raid instance maps of `Map.dbc` have a Heroic row in the server's `MapDifficulty.dbc` and a Heroic
+row in `LFGDungeons.dbc` (data set `/srv/coa/server-data/dbc`, read 2026-11-30):
+
+| Map id | Dungeon |
+| --- | --- |
+| 33 | Shadowfang Keep |
+| 34 | Stormwind Stockade |
+| 36 | Deadmines |
+| 43 | Wailing Caverns |
+| 47 | Razorfen Kraul |
+| 48 | Blackfathom Deeps |
+| 70 | Uldaman |
+| 90 | Gnomeregan |
+| 109 | Sunken Temple |
+| 129 | Razorfen Downs |
+| 189 | Scarlet Monastery |
+| 209 | Zul'Farrak |
+| 229 | Blackrock Spire |
+| 230 | Blackrock Depths |
+| 269 | Opening of the Dark Portal |
+| 289 | Scholomance |
+| 329 | Stratholme |
+| 349 | Maraudon |
+| 389 | Ragefire Chasm |
+| 429 | Dire Maul |
+| 540 | Hellfire Citadel: The Shattered Halls |
+| 542 | Hellfire Citadel: The Blood Furnace |
+| 543 | Hellfire Citadel: Ramparts |
+| 545 | Coilfang: The Steamvault |
+| 546 | Coilfang: The Underbog |
+| 547 | Coilfang: The Slave Pens |
+| 552 | Tempest Keep: The Arcatraz |
+| 553 | Tempest Keep: The Botanica |
+| 554 | Tempest Keep: The Mechanar |
+| 555 | Auchindoun: Shadow Labyrinth |
+| 556 | Auchindoun: Sethekk Halls |
+| 557 | Auchindoun: Mana-Tombs |
+| 558 | Auchindoun: Auchenai Crypts |
+| 560 | The Escape From Durnholde |
+| 574 | Utgarde Keep |
+| 575 | Utgarde Pinnacle |
+| 576 | The Nexus |
+| 578 | The Oculus |
+| 585 | Magister's Terrace |
+| 595 | The Culling of Stratholme |
+| 599 | Halls of Stone |
+| 600 | Drak'Tharon Keep |
+| 601 | Azjol-Nerub |
+| 602 | Halls of Lightning |
+| 604 | Gundrak |
+| 608 | Violet Hold |
+| 619 | Ahn'kahet: The Old Kingdom |
+| 632 | The Forge of Souls |
+| 645 | Blackrock Caverns |
+| 650 | Trial of the Champion |
+| 658 | Pit of Saron |
+| 668 | Halls of Reflection |
+| 936 | Vaults of the Inquisition |
+| 937 | Road to De Other Side |
+| 1912 | TorWatha |
+
+Notes on the table:
+
+- Map 229 also holds Upper Blackrock Spire, whose Heroic row allows 15 players.
+- The Heroic rows of maps 553 and 554 list 0 players; their `Map.dbc` row says 5.
+- Names are the `Map.dbc` English names. Several maps hold more than one `LFGDungeons.dbc` entry (wings,
+  such as Scarlet Monastery or Dire Maul), and all of them share the map id.
+- 115 non-raid instance maps in all have a Heroic `MapDifficulty.dbc` row. The 55 above are those with a Heroic
+  `LFGDungeons.dbc` entry, minus map 908 (The Frozen Reach, a 15-player row). The other 59 have no such entry and
+  are not listed: map 598 (Sunwell Fix, Unused), development and test maps, one-player maps and open-world zone
+  instances (666, 820, 821, 922, 933, 934, 938-941, 960, 961, 970-972 and the ids from 1760 to 1807 among them). The
+  setting and the overrides still apply to them if they are entered on Heroic, because the code tests only the map
+  type and the difficulty.

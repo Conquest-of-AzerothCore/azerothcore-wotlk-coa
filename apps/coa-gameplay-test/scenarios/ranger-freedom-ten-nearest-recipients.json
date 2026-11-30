@@ -1,0 +1,610 @@
+{
+  "schema": 2,
+  "name": "Ranger Freedom frees the caster and its nine nearest allies, 10 in all (520628)",
+  "contract": "Ranger ADR 0031 regression (mentor decision 16, M-r24-3). Freedom 520628 \"Free up to $i nearby allies within $a1 yds of you for $d\": MaxAffectedTargets 10, Effects 0-2 SPELL_EFFECT_APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER, RadiusIndex 18 (15 yd), 8000 ms. The area aura target map ignored MaxAffectedTargets and freed all 12 (tool lane tool15). aura_ascension_ranger_freedom_recipients keeps the caster and the 9 grouped units nearest to it, ties broken by GUID. Level-60 Ranger caster and 11 Ranger allies in one raid, ally k relocated k yd along X (1 to 11 yd, all inside 15 yd; each distance asserted). One cast: the caster and ally..ally9 hold Freedom, ally10 (10 yd) and ally11 (11 yd) do not, 0.5 s after the cast and again 3 s after it (five more 500 ms target map refreshes keep the same set). The old code reads all 12, so the case fails deterministically without the script.",
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally2",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally3",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally4",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally5",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally6",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally7",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally8",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally9",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally10",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ally11",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally2",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally3",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally4",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally5",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally6",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally7",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally8",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally9",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally10",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally11",
+      "raid": true
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 1.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 2.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally3",
+      "dx": 3.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally4",
+      "dx": 4.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally5",
+      "dx": 5.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally6",
+      "dx": 6.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally7",
+      "dx": 7.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally8",
+      "dx": 8.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally9",
+      "dx": 9.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally10",
+      "dx": 10.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally11",
+      "dx": 11.0
+    },
+    {
+      "action": "wait",
+      "label": "layout settle",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ally stands 1 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally",
+      "min": 0.5,
+      "max": 1.5
+    },
+    {
+      "action": "assert",
+      "label": "ally2 stands 2 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally2",
+      "min": 1.5,
+      "max": 2.5
+    },
+    {
+      "action": "assert",
+      "label": "ally3 stands 3 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally3",
+      "min": 2.5,
+      "max": 3.5
+    },
+    {
+      "action": "assert",
+      "label": "ally4 stands 4 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally4",
+      "min": 3.5,
+      "max": 4.5
+    },
+    {
+      "action": "assert",
+      "label": "ally5 stands 5 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally5",
+      "min": 4.5,
+      "max": 5.5
+    },
+    {
+      "action": "assert",
+      "label": "ally6 stands 6 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally6",
+      "min": 5.5,
+      "max": 6.5
+    },
+    {
+      "action": "assert",
+      "label": "ally7 stands 7 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally7",
+      "min": 6.5,
+      "max": 7.5
+    },
+    {
+      "action": "assert",
+      "label": "ally8 stands 8 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally8",
+      "min": 7.5,
+      "max": 8.5
+    },
+    {
+      "action": "assert",
+      "label": "ally9 stands 9 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally9",
+      "min": 8.5,
+      "max": 9.5
+    },
+    {
+      "action": "assert",
+      "label": "ally10 stands 10 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally10",
+      "min": 9.5,
+      "max": 10.5
+    },
+    {
+      "action": "assert",
+      "label": "ally11 stands 11 yd from the caster",
+      "actor": "caster",
+      "metric": "distance",
+      "target": "ally11",
+      "min": 10.5,
+      "max": 11.5
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 520628
+    },
+    {
+      "action": "assert",
+      "label": "no Freedom before the cast",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 520628,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: caster holds Freedom",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally at 1 yd holds Freedom",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally2 at 2 yd holds Freedom",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally3 at 3 yd holds Freedom",
+      "actor": "ally3",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally4 at 4 yd holds Freedom",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally5 at 5 yd holds Freedom",
+      "actor": "ally5",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally6 at 6 yd holds Freedom",
+      "actor": "ally6",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally7 at 7 yd holds Freedom",
+      "actor": "ally7",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally8 at 8 yd holds Freedom",
+      "actor": "ally8",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally9 at 9 yd holds Freedom",
+      "actor": "ally9",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally10 at 10 yd lacks Freedom",
+      "actor": "ally10",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "0.5 s: ally11 at 11 yd lacks Freedom",
+      "actor": "ally11",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "wait",
+      "label": "five more target map refreshes",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "3 s: caster holds Freedom",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally at 1 yd holds Freedom",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally2 at 2 yd holds Freedom",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally3 at 3 yd holds Freedom",
+      "actor": "ally3",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally4 at 4 yd holds Freedom",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally5 at 5 yd holds Freedom",
+      "actor": "ally5",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally6 at 6 yd holds Freedom",
+      "actor": "ally6",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally7 at 7 yd holds Freedom",
+      "actor": "ally7",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally8 at 8 yd holds Freedom",
+      "actor": "ally8",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally9 at 9 yd holds Freedom",
+      "actor": "ally9",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally10 at 10 yd lacks Freedom",
+      "actor": "ally10",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "3 s: ally11 at 11 yd lacks Freedom",
+      "actor": "ally11",
+      "metric": "aura",
+      "spell": 520628,
+      "min": 0,
+      "max": 0
+    }
+  ]
+}

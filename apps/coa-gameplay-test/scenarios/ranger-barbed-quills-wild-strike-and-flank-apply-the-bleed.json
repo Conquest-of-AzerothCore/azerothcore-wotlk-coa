@@ -1,0 +1,747 @@
+{
+  "schema": 1,
+  "name": "Ranger Barbed Quills Wild Strike and Flank apply the bleed (800077 -> 801472)",
+  "contract": "Barbed Quills 800077 reads 'Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed for $801472o1 Physical damage over $801472d, stacking $801472u times.' Its spell_proc row (SpellFamilyMask1 131332 = 256 Wild Strike, 131072 Flank, 4 Quills) was in rev_1790862132324374664.sql, but rev_20260921_40_ranger_dead_procs.sql sorts after it and replaced it with a Quills-only row, so Wild Strike and Flank never applied 801472. rev_20261129_01_ranger_barbed_quills_proc_row.sql restores the row (Ranger ADR 0039). Four level-60 Rangers on the Daggers set each cast one ability at their own level-60 dummy 3 yd away: ws_talent (Wild Strike 501732, 800077 learned) and fl_talent (Flank 582530 with the Elude 801345 form fixture, 800077 learned) end with one stack of the caster's 801472 lasting at most 9 s; ws_plain and fl_plain (the same casts without 800077) end with none. Every cast is asserted accepted and to have dealt damage.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "ws_talent",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "fl_talent",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ws_plain",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "fl_plain",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_ws_talent",
+      "owner": "ws_talent",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_fl_talent",
+      "owner": "fl_talent",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3,
+      "dy": 2,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_ws_plain",
+      "owner": "ws_plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3,
+      "dy": -2,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "d_fl_plain",
+      "owner": "fl_plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3,
+      "dy": 4,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "ws_talent",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ws_talent",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "ws_talent",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ws_talent",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "ws_talent",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "ws_talent",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_talent",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_talent",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_talent",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_talent",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_talent",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_talent",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_talent",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ws_talent",
+      "spell": 501732
+    },
+    {
+      "action": "learn",
+      "actor": "ws_talent",
+      "spell": 800077
+    },
+    {
+      "action": "add_item",
+      "actor": "fl_talent",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "fl_talent",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "fl_talent",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "fl_talent",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "fl_talent",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "fl_talent",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_talent",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_talent",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_talent",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_talent",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_talent",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_talent",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_talent",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "fl_talent",
+      "spell": 582530
+    },
+    {
+      "action": "learn",
+      "actor": "fl_talent",
+      "spell": 800077
+    },
+    {
+      "action": "add_item",
+      "actor": "ws_plain",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ws_plain",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "ws_plain",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ws_plain",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "ws_plain",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "ws_plain",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_plain",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_plain",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_plain",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_plain",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_plain",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_plain",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ws_plain",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ws_plain",
+      "spell": 501732
+    },
+    {
+      "action": "add_item",
+      "actor": "fl_plain",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "fl_plain",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "fl_plain",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "fl_plain",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "fl_plain",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "fl_plain",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_plain",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_plain",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_plain",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_plain",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_plain",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_plain",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "fl_plain",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "fl_plain",
+      "spell": 582530
+    },
+    {
+      "action": "wait",
+      "label": "let the learned spells settle",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ws_talent has Barbed Quills",
+      "actor": "ws_talent",
+      "metric": "aura",
+      "spell": 800077,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "ws_talent bleed absent before",
+      "actor": "d_ws_talent",
+      "metric": "aura",
+      "spell": 801472,
+      "caster": "ws_talent",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "ws_talent",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ws_talent",
+      "spell": 501732
+    },
+    {
+      "action": "cast",
+      "actor": "ws_talent",
+      "spell": 501732,
+      "target": "d_ws_talent"
+    },
+    {
+      "action": "assert",
+      "label": "ws_talent cast accepted",
+      "actor": "ws_talent",
+      "metric": "cast_failure",
+      "spell": 501732,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ws_talent landed damage",
+      "actor": "ws_talent",
+      "metric": "spell_damage_count",
+      "spell": 501732,
+      "target": "d_ws_talent",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "fl_talent has Barbed Quills",
+      "actor": "fl_talent",
+      "metric": "aura",
+      "spell": 800077,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "fl_talent bleed absent before",
+      "actor": "d_fl_talent",
+      "metric": "aura",
+      "spell": 801472,
+      "caster": "fl_talent",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fl_talent",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "fl_talent",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fl_talent",
+      "spell": 582530
+    },
+    {
+      "action": "cast",
+      "actor": "fl_talent",
+      "spell": 582530,
+      "target": "d_fl_talent"
+    },
+    {
+      "action": "assert",
+      "label": "fl_talent cast accepted",
+      "actor": "fl_talent",
+      "metric": "cast_failure",
+      "spell": 582530,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "fl_talent landed damage",
+      "actor": "fl_talent",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "d_fl_talent",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "ws_plain bleed absent before",
+      "actor": "d_ws_plain",
+      "metric": "aura",
+      "spell": 801472,
+      "caster": "ws_plain",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "ws_plain",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ws_plain",
+      "spell": 501732
+    },
+    {
+      "action": "cast",
+      "actor": "ws_plain",
+      "spell": 501732,
+      "target": "d_ws_plain"
+    },
+    {
+      "action": "assert",
+      "label": "ws_plain cast accepted",
+      "actor": "ws_plain",
+      "metric": "cast_failure",
+      "spell": 501732,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "ws_plain landed damage",
+      "actor": "ws_plain",
+      "metric": "spell_damage_count",
+      "spell": 501732,
+      "target": "d_ws_plain",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "fl_plain bleed absent before",
+      "actor": "d_fl_plain",
+      "metric": "aura",
+      "spell": 801472,
+      "caster": "fl_plain",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fl_plain",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "fl_plain",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fl_plain",
+      "spell": 582530
+    },
+    {
+      "action": "cast",
+      "actor": "fl_plain",
+      "spell": 582530,
+      "target": "d_fl_plain"
+    },
+    {
+      "action": "assert",
+      "label": "fl_plain cast accepted",
+      "actor": "fl_plain",
+      "metric": "cast_failure",
+      "spell": 582530,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "fl_plain landed damage",
+      "actor": "fl_plain",
+      "metric": "spell_damage_count",
+      "spell": 582530,
+      "target": "d_fl_plain",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "let the bleed proc land",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "ws_talent bleed applied",
+      "actor": "d_ws_talent",
+      "metric": "aura",
+      "spell": 801472,
+      "caster": "ws_talent",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "ws_talent bleed stacks",
+      "actor": "d_ws_talent",
+      "metric": "aura_stacks",
+      "spell": 801472,
+      "caster": "ws_talent",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "ws_talent bleed lasts nine seconds",
+      "actor": "d_ws_talent",
+      "metric": "aura_duration_ms",
+      "spell": 801472,
+      "caster": "ws_talent",
+      "min": 7000,
+      "max": 9000
+    },
+    {
+      "action": "assert",
+      "label": "fl_talent bleed applied",
+      "actor": "d_fl_talent",
+      "metric": "aura",
+      "spell": 801472,
+      "caster": "fl_talent",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "fl_talent bleed stacks",
+      "actor": "d_fl_talent",
+      "metric": "aura_stacks",
+      "spell": 801472,
+      "caster": "fl_talent",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "fl_talent bleed lasts nine seconds",
+      "actor": "d_fl_talent",
+      "metric": "aura_duration_ms",
+      "spell": 801472,
+      "caster": "fl_talent",
+      "min": 7000,
+      "max": 9000
+    },
+    {
+      "action": "assert",
+      "label": "ws_plain no bleed without the talent",
+      "actor": "d_ws_plain",
+      "metric": "aura",
+      "spell": 801472,
+      "caster": "ws_plain",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "fl_plain no bleed without the talent",
+      "actor": "d_fl_plain",
+      "metric": "aura",
+      "spell": 801472,
+      "caster": "fl_plain",
+      "equals": 0
+    }
+  ]
+}

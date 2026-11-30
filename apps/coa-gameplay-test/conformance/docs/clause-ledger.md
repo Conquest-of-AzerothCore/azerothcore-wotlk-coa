@@ -277,7 +277,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   observed metric, which `compare`
   stamps into the verdict's `detail.metric` from the expectation model. `coverage.METRIC_EVIDENCE` is closed too:
   `event` (hits, heals, energizes, casts, procs, auras on a unit including `water_walk`, which reads
-  `HasAuraType(SPELL_AURA_WATER_WALK)`, owned creatures, timeline events, the event times of ADR 0119) is behaviour;
+  `HasAuraType(SPELL_AURA_WATER_WALK)`, owned creatures, timeline events, the event times of ADR 0119, the server
+  packet reads `server_packets`, `server_packet_u32` and `server_packet_float`, ADR 1384) is behaviour;
   `readback` (spell definitions, live aura values, cooldowns and the in-process damage, healing and crit probes such
   as `spell_damage_done`, `aoe_damage_taken`, `spell_damage_taken` or `melee_damage_taken`) is data. An internal
   damage read is behaviour only when its value comes from a damage event applied in the run (the amount a unit lost,
@@ -293,7 +294,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   `stat_gain` verdict gets it from its judge under attribution reads and names its read, ADR 0258), and the clause
   text names the stat (`coverage.STATE_PROMISES`, for example `armor` needs "armor", `spell_power` "spell power" or
   "spell damage"; `max_power` takes the power names of `passives.POWER_NAMES` and `combat_rating` "rating" or a
-  `passives.RATING_NAMES` phrase such as "armor penetration", ADR 0190). A `stat_exact` read in a learned or
+  `passives.RATING_NAMES` phrase such as "armor penetration", ADR 0190; `loot_count`, the unlooted items of the
+  caster's open loot window, "pocket" or "loot", ADR 1378). A `stat_exact` read in a learned or
   own-cast `behaviour_metric_delta` contrast also counts as behaviour for a clause naming `primary attributes`
   (`coverage.PRIMARY_ATTRIBUTES_WORDS`, ADR 1304), only when the claim's own conformant `stat_exact` verdicts cover
   all five primary attributes (`0..4`: Strength, Agility, Stamina, Intellect, Spirit) via stamped `detail.stat`; a

@@ -1,0 +1,1357 @@
+{
+  "schema": 1,
+  "name": "Ranger Serrated Shot power coefficient arms (500073)",
+  "contract": "Ranger ADR 0003 positive control (Serrated Shot 500073, first rank, level 60): the tooltip names ranged attack power x 0.25, carried by spell_bonus_data ap_dot_bonus. Three arms, each with its own level-60 dummy 36: base (Daggers set), rap (fixture QA Test +1000 RaP 300114 by harness set_aura, Effect[0] aura 124) and ap (fixture Test Blessing of Might 619740 by harness set_aura, Effect[0] aura 99). Samples are non-critical Physical bleed tick hits read per cast. check_ranger_power_coefficients.py judges the stated-stat slope inside the G-19 band around coefficient x m (m = base probe / (1000 + coefficient x base stat), times the armor read for a Physical direct hit), its 99% half-width at most 0.8 of half the band, and the other-stat control slope interval holding 0. Already working before ADR 0003: slope 0.2000 (pair 20261127-162923/-163256 on rev 1c5cf3880b1b).",
+  "timeout_ms": 600000,
+  "players": [
+    {
+      "id": "base",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "rap",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ap",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_base",
+      "owner": "base",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 15.0,
+      "dy": 0.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_rap",
+      "owner": "rap",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 0.0,
+      "dy": 15.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_ap",
+      "owner": "ap",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 0.0,
+      "dy": -15.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "base",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "base",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "base",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "base",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "base",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "base",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "base",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "base",
+      "spell": 500073
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "base attack_power",
+      "actor": "base",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base ranged_attack_power",
+      "actor": "base",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base aura 887009",
+      "actor": "base",
+      "metric": "aura",
+      "spell": 887009,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "dummy_base armor",
+      "actor": "dummy_base",
+      "metric": "armor",
+      "equals": 528
+    },
+    {
+      "action": "assert",
+      "label": "base first_rank_spell 500073",
+      "actor": "base",
+      "metric": "first_rank_spell",
+      "spell": 500073,
+      "equals": 500073
+    },
+    {
+      "action": "assert",
+      "label": "base knows_spell 500073",
+      "actor": "base",
+      "metric": "knows_spell",
+      "spell": 500073,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "base probe spell_damage_done 500073",
+      "actor": "base",
+      "metric": "spell_damage_done",
+      "spell": 500073,
+      "target": "dummy_base",
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base probe armor_reduced_damage 500073",
+      "actor": "base",
+      "metric": "armor_reduced_damage",
+      "spell": 500073,
+      "target": "dummy_base",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "rap",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "rap",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "rap",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "rap",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "rap",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "rap",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "rap",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "rap",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "rap",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "rap",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "rap",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "rap",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "rap",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "rap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 300114,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "rap attack_power",
+      "actor": "rap",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap ranged_attack_power",
+      "actor": "rap",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap aura 887009",
+      "actor": "rap",
+      "metric": "aura",
+      "spell": 887009,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "dummy_rap armor",
+      "actor": "dummy_rap",
+      "metric": "armor",
+      "equals": 528
+    },
+    {
+      "action": "assert",
+      "label": "rap first_rank_spell 500073",
+      "actor": "rap",
+      "metric": "first_rank_spell",
+      "spell": 500073,
+      "equals": 500073
+    },
+    {
+      "action": "assert",
+      "label": "rap knows_spell 500073",
+      "actor": "rap",
+      "metric": "knows_spell",
+      "spell": 500073,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "rap probe spell_damage_done 500073",
+      "actor": "rap",
+      "metric": "spell_damage_done",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap probe armor_reduced_damage 500073",
+      "actor": "rap",
+      "metric": "armor_reduced_damage",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 804329,
+      "stacks": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "ap",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ap",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "ap",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "ap",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "ap",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "ap",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "ap",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "ap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 619740,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "ap attack_power",
+      "actor": "ap",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap ranged_attack_power",
+      "actor": "ap",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap aura 887009",
+      "actor": "ap",
+      "metric": "aura",
+      "spell": 887009,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "dummy_ap armor",
+      "actor": "dummy_ap",
+      "metric": "armor",
+      "equals": 528
+    },
+    {
+      "action": "assert",
+      "label": "ap first_rank_spell 500073",
+      "actor": "ap",
+      "metric": "first_rank_spell",
+      "spell": 500073,
+      "equals": 500073
+    },
+    {
+      "action": "assert",
+      "label": "ap knows_spell 500073",
+      "actor": "ap",
+      "metric": "knows_spell",
+      "spell": 500073,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "ap probe spell_damage_done 500073",
+      "actor": "ap",
+      "metric": "spell_damage_done",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap probe armor_reduced_damage 500073",
+      "actor": "ap",
+      "metric": "armor_reduced_damage",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 500073,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 total #0",
+      "actor": "base",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 count #0",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "rap",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "rap",
+      "spell": 500073,
+      "target": "dummy_rap"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 total #0",
+      "actor": "rap",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 count #0",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ap",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 500073,
+      "target": "dummy_ap"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 total #0",
+      "actor": "ap",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 count #0",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 500073,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 total #1",
+      "actor": "base",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 count #1",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "rap",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "rap",
+      "spell": 500073,
+      "target": "dummy_rap"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 total #1",
+      "actor": "rap",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 count #1",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ap",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 500073,
+      "target": "dummy_ap"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 total #1",
+      "actor": "ap",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 count #1",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 500073,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 total #2",
+      "actor": "base",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 count #2",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "rap",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "rap",
+      "spell": 500073,
+      "target": "dummy_rap"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 total #2",
+      "actor": "rap",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 count #2",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ap",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 500073,
+      "target": "dummy_ap"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 total #2",
+      "actor": "ap",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 count #2",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "base",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "base",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "base",
+      "spell": 500073,
+      "target": "dummy_base"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 total #3",
+      "actor": "base",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 count #3",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_base",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "rap",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "rap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "rap",
+      "spell": 500073,
+      "target": "dummy_rap"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 total #3",
+      "actor": "rap",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 count #3",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "ap",
+      "power": 2,
+      "value": 25
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ap",
+      "spell": 500073
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "ap",
+      "spell": 500073,
+      "target": "dummy_ap"
+    },
+    {
+      "action": "wait",
+      "ms": 9500
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 total #3",
+      "actor": "ap",
+      "metric": "spell_damage_total",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 count #3",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "critical": false,
+      "periodic": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 cast_count",
+      "actor": "base",
+      "metric": "spell_cast_count",
+      "spell": 500073,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 cast_count",
+      "actor": "rap",
+      "metric": "spell_cast_count",
+      "spell": 500073,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 cast_count",
+      "actor": "ap",
+      "metric": "spell_cast_count",
+      "spell": 500073,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "wait",
+      "label": "drain",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "base attack_power end",
+      "actor": "base",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base ranged_attack_power end",
+      "actor": "base",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap attack_power end",
+      "actor": "rap",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap ranged_attack_power end",
+      "actor": "rap",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap attack_power end",
+      "actor": "ap",
+      "metric": "attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap ranged_attack_power end",
+      "actor": "ap",
+      "metric": "ranged_attack_power",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 critical count",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_base",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "base 500073 resisted count",
+      "actor": "base",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_base",
+      "resisted": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 critical count",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "rap 500073 resisted count",
+      "actor": "rap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_rap",
+      "resisted": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 critical count",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "ap 500073 resisted count",
+      "actor": "ap",
+      "metric": "spell_damage_count",
+      "spell": 500073,
+      "target": "dummy_ap",
+      "resisted": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    }
+  ]
+}

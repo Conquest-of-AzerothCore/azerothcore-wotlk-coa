@@ -120,6 +120,13 @@ class SourceSelectionTests(unittest.TestCase):
         result = check_source.select([path], mechanic_sources=[path])
         self.assertEqual(result['checks'], ['mechanics'])
 
+    def test_class_buff_audit_changes_run_its_tests(self):
+        for path in ['tools/coa_class_buffs.py', 'tools/test_coa_class_buffs.py',
+                     'data/sql/updates/pending_db_world/rev_20261201_00_later.sql']:
+            with self.subTest(path=path):
+                self.assertIn('class-buffs', check_source.select([path])['checks'])
+        self.assertEqual(check_source.SUITES['class-buffs']['commands'], [['tools/test_coa_class_buffs.py']])
+
     def test_test_selection_changes_run_all_fast_suites(self):
         for path in check_source.CONTROL_FILES:
             result = check_source.select([path])
@@ -181,6 +188,51 @@ class SourceSelectionTests(unittest.TestCase):
         with patch.object(check_source.subprocess, 'run', side_effect=run):
             result = check_source.execute([['slow.py'], ['fast.py']], jobs=2)
         self.assertEqual([entry['command'][-1] for entry in result], ['slow.py', 'fast.py'])
+
+    def test_heavy_commands_get_the_longer_timeout_and_the_others_keep_the_default(self):
+        heavy = [check_source.CONFORMANCE + 'test_kinds.py'], [check_source.CONFORMANCE + 'test_coverage.py'], \
+            [check_source.CONFORMANCE + 'snapshots.py', 'check', '--class', '14']
+        light = [['tools/test_source.py'], [check_source.CONFORMANCE + 'test_behaviours.py']]
+        with patch.object(check_source.subprocess, 'run',
+                          return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            check_source.execute([*heavy, *light], jobs=1)
+        timeouts = [call.kwargs['timeout'] for call in run.call_args_list]
+        self.assertEqual(timeouts, [240, 240, 240, 120, 120])
+
+    def test_every_snapshot_check_command_is_heavy(self):
+        commands = check_source.snapshot_commands()
+        self.assertTrue(commands)
+        self.assertTrue(all(check_source.is_heavy(command) for command in commands))
+
+    def test_heavy_commands_run_up_to_the_heavy_limit_while_light_ones_keep_running(self):
+        lock = threading.Lock()
+        state = {'heavy': 0, 'peak': 0}
+
+        def run(command, **_kwargs):
+            if command[2].endswith('test_kinds.py'):
+                with lock:
+                    state['heavy'] += 1
+                    state['peak'] = max(state['peak'], state['heavy'])
+                time.sleep(0.05)
+                with lock:
+                    state['heavy'] -= 1
+            return subprocess.CompletedProcess(command, 0, '', '')
+
+        heavy = [[check_source.CONFORMANCE + 'test_kinds.py'] for _ in range(6)]
+        with patch.object(check_source.subprocess, 'run', side_effect=run):
+            result = check_source.execute([*heavy, ['light.py']], jobs=7, heavy_jobs=2)
+        self.assertEqual(state['peak'], 2)
+        self.assertEqual([entry['status'] for entry in result], ['passed'] * 7)
+
+    def test_heavy_limit_defaults_and_is_a_command_line_option(self):
+        self.assertEqual(check_source.HEAVY_JOBS, 6)
+        with patch.object(check_source, 'changed_paths', return_value=[]), \
+                patch.object(check_source, 'reviewed_sources', return_value=set()), \
+                patch.object(check_source, 'execute', return_value=[]) as execute, \
+                redirect_stdout(io.StringIO()):
+            check_source.main([])
+            check_source.main(['--heavy-jobs', '3'])
+        self.assertEqual([call.kwargs['heavy_jobs'] for call in execute.call_args_list], [6, 3])
 
 
 if __name__ == '__main__':

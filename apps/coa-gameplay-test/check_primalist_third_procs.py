@@ -48,7 +48,8 @@ def main():
         pvp_tuning_level = min(80, 60) - 10
         pvp_damage_percent = -11 + int(pvp_tuning_level * -.4) + 1
         outgoing_tick = base_tick * (100 + pvp_damage_percent) // 100
-        expected_damage = 6 * (outgoing_tick * 90 // 100)
+        resilient_constitution_percent = 50
+        expected_damage = 6 * (outgoing_tick * (10000 - resilient_constitution_percent * 100) // 10000)
         assert values['six_tick_damage'] == expected_damage, (values['six_tick_damage'], expected_damage)
         assert all(values['break_initial_'+str(i)] == 1 for i in range(30))
         breaks = sum(values['break_after_'+str(i)] == 0 for i in range(30))

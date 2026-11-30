@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "name": "Ranger Whipvine Arrow roots a player for 8 s and a creature for 40 s (806342)",
+  "contract": "Ranger ADR 0035 regression (mentor decision 23, M-r31-3). Whipvine Arrow 806342 \"rooting them for $d (8 sec vs players)\": DurationIndex 64 = 40000 ms, Effect[0] aura 26 SPELL_AURA_MOD_ROOT with EffectMechanic 7 (root, DIMINISHING_CONTROLLED_ROOT, a duration-limited group), cast time 1700 ms, Speed 25. GetDiminishingReturnsLimitDuration returns 8000 ms for 806342, which Unit::ApplyDiminishingToDuration applies to a player target of a player caster before diminishing returns. Level-60 Ranger with one Advantage 804329 stack (the target script clears the target list without it) and 823764 set before each cast, PvP on for both players. Arm 1: the caster stands 15 yd from an enemy player (race 2, level 60); the root lands about 2.75 s after the cast (read from the remaining duration and game time 3 s after it), has 7000 to 8000 ms left then, is still present at 3 + 7.35 s (about 7.6 s after it lands) and gone at 3 + 8.13 s (about 8.4 s after it lands); the old 10 s limit kept it past that read. Arm 2, control: Kobold Vermin 6 (a Humanoid creature without the all-diminish flag) 15 yd from the caster and from the enemy player (outside the 10 yd extra-target radius) keeps the full 40 s: 39000 to 40000 ms left 3 s after the cast, present with 30600 to 32000 ms left about 8.4 s after the root lands. Game time stamps around each read record the timing.",
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 2,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 6,
+      "level": 60,
+      "health": 50000000,
+      "distance": 15.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "timeout_ms": 120000,
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "pvp",
+      "actor": "caster",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "enemy",
+      "enabled": true
+    },
+    {
+      "action": "wait",
+      "label": "pvp settle",
+      "ms": 500
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 806342
+    },
+    {
+      "action": "wait",
+      "label": "learn settle",
+      "ms": 500
+    },
+    {
+      "action": "relocate",
+      "actor": "caster",
+      "dx": -15.0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806342
+    },
+    {
+      "action": "assert",
+      "label": "Game time at the cast on the enemy player",
+      "actor": "caster",
+      "metric": "game_time_ms",
+      "min": 0,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806342,
+      "target": "enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Game time 3 s after the cast on the enemy player",
+      "actor": "caster",
+      "metric": "game_time_ms",
+      "min": 0,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "Whipvine Arrow roots the enemy player",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 806342,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The root on the enemy player is limited to 8 s",
+      "actor": "enemy",
+      "metric": "aura_duration_ms",
+      "spell": 806342,
+      "caster": "caster",
+      "min": 7000,
+      "max": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 7350
+    },
+    {
+      "action": "assert",
+      "label": "Game time when the enemy player must still be rooted",
+      "actor": "caster",
+      "metric": "game_time_ms",
+      "min": 0,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "The enemy player is still rooted 7.6 s after the root lands",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 806342,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 780
+    },
+    {
+      "action": "assert",
+      "label": "Game time when the root on the enemy player must be gone",
+      "actor": "caster",
+      "metric": "game_time_ms",
+      "min": 0,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "The root on the enemy player is gone 8.4 s after it lands",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 806342,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "relocate",
+      "actor": "caster",
+      "dx": 15.0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 806342
+    },
+    {
+      "action": "assert",
+      "label": "Game time at the cast on the creature",
+      "actor": "caster",
+      "metric": "game_time_ms",
+      "min": 0,
+      "max": 1000000000000000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 806342,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Game time 3 s after the cast on the creature",
+      "actor": "caster",
+      "metric": "game_time_ms",
+      "min": 0,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "Whipvine Arrow roots the creature",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 806342,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The root on the creature keeps its 40 s duration",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 806342,
+      "caster": "caster",
+      "min": 39000,
+      "max": 40000
+    },
+    {
+      "action": "wait",
+      "ms": 8150
+    },
+    {
+      "action": "assert",
+      "label": "Game time when the creature must still be rooted",
+      "actor": "caster",
+      "metric": "game_time_ms",
+      "min": 0,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "The creature is still rooted 8.4 s after the root lands",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 806342,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The creature root has about 31.6 s left 8.4 s after it lands",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 806342,
+      "caster": "caster",
+      "min": 30600,
+      "max": 32000
+    }
+  ]
+}
