@@ -22291,6 +22291,10 @@
       "bound": "low",
       "caster_auras": [
         [
+          525299,
+          0
+        ],
+        [
           525058,
           1
         ]
@@ -22299,7 +22303,7 @@
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Thresh 505170 (embedded in Redshade 524735 by @s:505170:0@; no ENERGIZE effect) grants Runic Power through 355461, server rule {30, 505170, 505170, 355461, TriggerSpell}; its CasterAuraSpell 525058 is set before each cast. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at least 70, the bottom of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Thresh 505170 (embedded in Redshade 524735 by @s:505170:0@; no ENERGIZE effect) grants Runic Power through 355461, server rule {30, 505170, 505170, 355461, TriggerSpell}; its CasterAuraSpell 525058 is set and the Bloodshatter transform 525299 removed before each cast: AscensionReaperSpellContracts.cpp:91-95 gives Thresh ExcludeCasterAuraSpell 525299, which a Thresh applies, so without the removal 17 of 20 casts failed SPELL_FAILED_CASTER_AURASTATE 22 (focused run 20261130-220920: 3 single events, unmeasured; an incorrect test, not a defect). Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at least 70, the bottom of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
     },
     {
       "spell": 524735,
@@ -22313,6 +22317,10 @@
       "bound": "high",
       "caster_auras": [
         [
+          525299,
+          0
+        ],
+        [
           525058,
           1
         ]
@@ -22321,7 +22329,7 @@
       "casts": 20,
       "minimum_events": 10,
       "polls_per_cast": 6,
-      "observe_source": "Thresh 505170 (embedded in Redshade 524735 by @s:505170:0@; no ENERGIZE effect) grants Runic Power through 355461, server rule {30, 505170, 505170, 355461, TriggerSpell}; its CasterAuraSpell 525058 is set before each cast. Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at most 130, the top of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
+      "observe_source": "Thresh 505170 (embedded in Redshade 524735 by @s:505170:0@; no ENERGIZE effect) grants Runic Power through 355461, server rule {30, 505170, 505170, 355461, TriggerSpell}; its CasterAuraSpell 525058 is set and the Bloodshatter transform 525299 removed before each cast: AscensionReaperSpellContracts.cpp:91-95 gives Thresh ExcludeCasterAuraSpell 525299, which a Thresh applies, so without the removal 17 of 20 casts failed SPELL_FAILED_CASTER_AURASTATE 22 (focused run 20261130-220920: 3 single events, unmeasured; an incorrect test, not a defect). Energize Runic Power 355461 (Effect[0] 30 ENERGIZE MiscValue 6, EffectBasePoints 69 + EffectDieSides 61: 70..130 raw, 7..13 Runic Power). Runic Power 0 before each cast, 6 polls of 250 ms per cast (past the 1250 ms GCD); every single 355461 event after 20 real casts must be at most 130, the top of the DBC roll, at least 10 events; the opposite bound is the paired entry. Expected written before the run from the DBC. Reference search 2026-11-30: coa-history holds 0 SPELL_ENERGIZE events of 355461 in 186 logs (positive control: 525081 Energize +5 Focus, 37,658 player events), so no live amount exists; Spell.dbc governs."
     },
     {
       "spell": 524735,
