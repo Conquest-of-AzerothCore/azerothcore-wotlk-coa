@@ -4508,7 +4508,7 @@
           }
         ]
       },
-      "observe_source": "Deathstalker 804054 (Stances form 30: real Underwalk 800797 cast first, Soul set) Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 stealth detection 170, DurationIndex 8 = 15000 ms, AuraInterruptFlags 0) and Effect[1] 64 Anxiety 807776 on the target. No Reaper script, spell_script_names or spell_proc row names 804054, 807775 or 807776 (grep and SELECT 2026-11-30), so no damage-break path is visible in the code: the read decides. Setup in the before phase only (setup_only_before, ADR 1403, M-r5-9 a): Underwalk on the caster, Deathstalker at the dummy; the after phase casts its trigger on the state the before phase left (lot B prove-13 was void: the after phase's Underwalk was refused in combat); 823764 against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Before: 807775 on the caster after the setup (1). After: Murder 504622 at the dummy (Shadow damage), 807775 gone 500 ms later (0).",
+      "observe_source": "Deathstalker 804054 (Stances form 30: real Underwalk 800797 cast first, Soul set) Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 stealth detection 170, DurationIndex 8 = 15000 ms, AuraInterruptFlags 0) and Effect[1] 64 Anxiety 807776 on the target. No Reaper script, spell_script_names or spell_proc row names 804054, 807775 or 807776 (grep and SELECT 2026-11-30), so no damage-break path is visible in the code: the read decides. Setup in the before phase only (setup_only_before, ADR 1403, M-r5-9 a): Underwalk on the caster, Deathstalker at the dummy; the after phase casts its trigger on the state the before phase left (lot B prove-13 was void: the after phase's Underwalk was refused in combat); 823764 against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Before: 807775 on the caster after the setup (1). After: Murder 504622 at the dummy (Shadow damage), 807775 gone 500 ms later (0). ADR 0015 (fix 210cf6b4fa, reaper_deathstalker_break in AscensionReaperSecondary.cpp): on the Reaper's first damage dealt to another unit the server removes 807775 from the caster and 804054 from the marked target; Anxiety 807776 stays.",
       "setup_only_before": true
     },
     {
@@ -4550,8 +4550,167 @@
       "trigger_spell": 805718,
       "target": "dummy",
       "expected": 1,
-      "observe_source": "Deathstalker 804054 (Stances form 30: real Underwalk 800797 cast first, Soul set) Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 stealth detection 170, DurationIndex 8 = 15000 ms, AuraInterruptFlags 0) and Effect[1] 64 Anxiety 807776 on the target. No Reaper script, spell_script_names or spell_proc row names 804054, 807775 or 807776 (grep and SELECT 2026-11-30), so no damage-break path is visible in the code: the read decides. Setup in the before phase only (setup_only_before, ADR 1403, M-r5-9 a): Underwalk on the caster, Deathstalker at the dummy; the after phase casts its trigger on the state the before phase left (lot B prove-13 was void: the after phase's Underwalk was refused in combat); 823764 against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Control that tells a damage break from a stealth loss (Murder also ends Underwalk): Jailer's Bargain 805718 cast on the caster ends Underwalk without damage; 807775 is still on the caster 500 ms later (1). A 0 here means the speed follows Underwalk, not damage. Jailer's Bargain's effects target the caster (self aura), so it is sent with the dummy as explicit target only to keep the dummy fixture the Deathstalker setup needs.",
+      "observe_source": "Deathstalker 804054 (Stances form 30: real Underwalk 800797 cast first, Soul set) Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 stealth detection 170, DurationIndex 8 = 15000 ms, AuraInterruptFlags 0) and Effect[1] 64 Anxiety 807776 on the target. No Reaper script, spell_script_names or spell_proc row names 804054, 807775 or 807776 (grep and SELECT 2026-11-30), so no damage-break path is visible in the code: the read decides. Setup in the before phase only (setup_only_before, ADR 1403, M-r5-9 a): Underwalk on the caster, Deathstalker at the dummy; the after phase casts its trigger on the state the before phase left (lot B prove-13 was void: the after phase's Underwalk was refused in combat); 823764 against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Control that tells a damage break from a stealth loss (Murder also ends Underwalk): Jailer's Bargain 805718 cast on the caster ends Underwalk without damage; 807775 is still on the caster 500 ms later (1). A 0 here means the speed follows Underwalk, not damage. Jailer's Bargain's effects target the caster (self aura), so it is sent with the dummy as explicit target only to keep the dummy fixture the Deathstalker setup needs. ADR 0015 (fix 210cf6b4fa, reaper_deathstalker_break in AscensionReaperSecondary.cpp): on the Reaper's first damage dealt to another unit the server removes 807775 from the caster and 804054 from the marked target; Anxiety 807776 stays.",
       "setup_only_before": true
+    },
+    {
+      "spell": 804054,
+      "kind": "metric_delta",
+      "quote": "Dealing damage will break the effect.",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        804054
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Deathstalker (Anxiety stays on the target after the damage)",
+      "variant": "anxiety_kept",
+      "label_suffix": "anxiety_kept",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "expected": 1,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 504622,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Murder 504622 hits the dummy once in the after phase (0 before)."
+          }
+        ]
+      },
+      "observe_source": "Deathstalker 804054 (Stances form 30: real Underwalk 800797 cast first, Soul set) Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 stealth detection 170, DurationIndex 8 = 15000 ms, AuraInterruptFlags 0) and Effect[1] 64 Anxiety 807776 on the target. No Reaper script, spell_script_names or spell_proc row names 804054, 807775 or 807776 (grep and SELECT 2026-11-30), so no damage-break path is visible in the code: the read decides. Setup in the before phase only (setup_only_before, ADR 1403, M-r5-9 a): Underwalk on the caster, Deathstalker at the dummy; the after phase casts its trigger on the state the before phase left (lot B prove-13 was void: the after phase's Underwalk was refused in combat); 823764 against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs.  ADR 0015 (fix 210cf6b4fa, reaper_deathstalker_break in AscensionReaperSecondary.cpp): on the Reaper's first damage dealt to another unit the server removes 807775 from the caster and 804054 from the marked target; Anxiety 807776 stays. Anxiety part (M-r7-3 '807776 untouched'): target Humanoid Kobold Vermin 6 (Anxiety applies to Humanoids only, claim 311), 807776 read on the target with the player as caster: present after the setup (1), still present 500 ms after the Murder hit (1).",
+      "setup_only_before": true,
+      "target_entry": 6
+    },
+    {
+      "spell": 804054,
+      "kind": "metric_delta",
+      "quote": "Dealing damage will break the effect.",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        804054
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 807775
+      },
+      "before_expected": 1,
+      "wait_ms": 12200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Deathstalker (speed lasts its 15 sec without damage)",
+      "variant": "duration_kept",
+      "label_suffix": "duration_kept",
+      "trigger_spell": 805718,
+      "target": "dummy",
+      "expected": 1,
+      "observe_source": "Deathstalker 804054 (Stances form 30: real Underwalk 800797 cast first, Soul set) Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 stealth detection 170, DurationIndex 8 = 15000 ms, AuraInterruptFlags 0) and Effect[1] 64 Anxiety 807776 on the target. No Reaper script, spell_script_names or spell_proc row names 804054, 807775 or 807776 (grep and SELECT 2026-11-30), so no damage-break path is visible in the code: the read decides. Setup in the before phase only (setup_only_before, ADR 1403, M-r5-9 a): Underwalk on the caster, Deathstalker at the dummy; the after phase casts its trigger on the state the before phase left (lot B prove-13 was void: the after phase's Underwalk was refused in combat); 823764 against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Control that tells a damage break from a stealth loss (Murder also ends Underwalk): Jailer's Bargain 805718 cast on the caster ends Underwalk without damage; 807775 is still on the caster 500 ms later (1). A 0 here means the speed follows Underwalk, not damage. Jailer's Bargain's effects target the caster (self aura), so it is sent with the dummy as explicit target only to keep the dummy fixture the Deathstalker setup needs. ADR 0015 (fix 210cf6b4fa, reaper_deathstalker_break in AscensionReaperSecondary.cpp): on the Reaper's first damage dealt to another unit the server removes 807775 from the caster and 804054 from the marked target; Anxiety 807776 stays. Duration control (M-r7-3 'control without damage keeps 807775 ~15000 ms'): no damage in the after phase (Jailer's Bargain 805718 only); 807775 DurationIndex 8 = 15000 ms. Deathstalker is cast in the before phase; the generated steps put 1600 ms (setup wait) + 500 ms (expire_ms) between that cast and the trigger, so the read at trigger + 12200 ms is at about 14300 ms of the aura: present (1). Its pair duration_ends reads at trigger + 13500 ms, about 15600 ms of the aura: gone (0); the Soulrot 334 bracket (14300 / 15600). expiry_wait_ms needs gate_timing start, which setup_only_before refuses, so the bracket is two entries. game_time windows judge the trigger-relative waits in game time.",
+      "setup_only_before": true,
+      "game_time": {
+        "after": [
+          12150,
+          12700
+        ]
+      }
+    },
+    {
+      "spell": 804054,
+      "kind": "metric_delta",
+      "quote": "Dealing damage will break the effect.",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        804054
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 807775
+      },
+      "before_expected": 1,
+      "wait_ms": 13500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Deathstalker (speed gone after 15 sec without damage)",
+      "variant": "duration_ends",
+      "label_suffix": "duration_ends",
+      "trigger_spell": 805718,
+      "target": "dummy",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 (Stances form 30: real Underwalk 800797 cast first, Soul set) Effect[0] 64 triggers 807775 on the caster (Effect[0] aura 31 +40% speed, Effect[1] aura 228 stealth detection 170, DurationIndex 8 = 15000 ms, AuraInterruptFlags 0) and Effect[1] 64 Anxiety 807776 on the target. No Reaper script, spell_script_names or spell_proc row names 804054, 807775 or 807776 (grep and SELECT 2026-11-30), so no damage-break path is visible in the code: the read decides. Setup in the before phase only (setup_only_before, ADR 1403, M-r5-9 a): Underwalk on the caster, Deathstalker at the dummy; the after phase casts its trigger on the state the before phase left (lot B prove-13 was void: the after phase's Underwalk was refused in combat); 823764 against resists. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Control that tells a damage break from a stealth loss (Murder also ends Underwalk): Jailer's Bargain 805718 cast on the caster ends Underwalk without damage; 807775 is still on the caster 500 ms later (1). A 0 here means the speed follows Underwalk, not damage. Jailer's Bargain's effects target the caster (self aura), so it is sent with the dummy as explicit target only to keep the dummy fixture the Deathstalker setup needs. ADR 0015 (fix 210cf6b4fa, reaper_deathstalker_break in AscensionReaperSecondary.cpp): on the Reaper's first damage dealt to another unit the server removes 807775 from the caster and 804054 from the marked target; Anxiety 807776 stays. Duration control (M-r7-3 'control without damage keeps 807775 ~15000 ms'): no damage in the after phase (Jailer's Bargain 805718 only); 807775 DurationIndex 8 = 15000 ms. Deathstalker is cast in the before phase; the generated steps put 1600 ms (setup wait) + 500 ms (expire_ms) between that cast and the trigger, so the read at trigger + 12200 ms is at about 14300 ms of the aura: present (1). Its pair duration_ends reads at trigger + 13500 ms, about 15600 ms of the aura: gone (0); the Soulrot 334 bracket (14300 / 15600). expiry_wait_ms needs gate_timing start, which setup_only_before refuses, so the bracket is two entries. game_time windows judge the trigger-relative waits in game time.",
+      "setup_only_before": true,
+      "game_time": {
+        "after": [
+          13450,
+          14000
+        ]
+      }
     },
     {
       "spell": 712484,
@@ -5116,7 +5275,7 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 1000,
+      "wait_ms": 3000,
       "expire_ms": 500,
       "force_crit": "spell",
       "void_on_cast_failure": true,
@@ -5142,7 +5301,7 @@
           572213
         ]
       },
-      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage), spell_proc row 572213 (ProcFlags 69972, chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:180-198): the proc needs a critical, non-periodic damage hit of the Gravesite owner on an enemy that has 804722 (victim->HasAura(SPELL_GRAVESITE_AREA), any caster). A Reaper with 572213 who casts Endbringer 800922 casts 804722 (OnSpellCast, :139-142; Effect[1] 27 persistent area aura, ImplicitTarget 18/16 enemies in the area, DurationIndex 8). The caster learns 572213 at the start (gate_timing start) and never casts Endbringer. Before: Murder 504622 (DmgClass 1, Shadow) at the dummy with forced spell crit, no Gravesite anywhere: 0 hits of 300979. After: a grouped ally Reaper (ally_setup_casts, ADR 1409) with 572213 casts Endbringer at the shared spawn (dummy 3 yd away, inside the area), then the caster's forced-crit Murder: 1 hit of 300979 from the caster. Precision 1209023 (Effect[0] aura 54 +8% melee hit, Effect[1] aura 55 +8% spell hit) on the caster in both phases lifts the 4% equal-level spell miss to a 100% hit chance (forced condition). 823764 on the caster against resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code. Design 2 (author 6): the before phase makes no cast (0 by construction; the no-Gravesite control is the own_gravesite entry's before phase), and 804722 on the dummy (any caster, as the proc check reads it) is judged present right before the caster's Murder, so a missing area and a missing proc are told apart.",
+      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage), spell_proc row 572213 (ProcFlags 69972, chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:180-198): the proc needs a critical, non-periodic damage hit of the Gravesite owner on an enemy that has 804722 (victim->HasAura(SPELL_GRAVESITE_AREA), any caster). A Reaper with 572213 who casts Endbringer 800922 casts 804722 (OnSpellCast, :139-142; Effect[1] 27 persistent area aura, ImplicitTarget 18/16 enemies in the area, DurationIndex 8). The caster learns 572213 at the start (gate_timing start) and never casts Endbringer. Before: Murder 504622 (DmgClass 1, Shadow) at the dummy with forced spell crit, no Gravesite anywhere: 0 hits of 300979. After: a grouped ally Reaper (ally_setup_casts, ADR 1409) with 572213 casts Endbringer at the shared spawn (dummy 3 yd away, inside the area), then the caster's forced-crit Murder: 1 hit of 300979 from the caster. Precision 1209023 (Effect[0] aura 54 +8% melee hit, Effect[1] aura 55 +8% spell hit) on the caster in both phases lifts the 4% equal-level spell miss to a 100% hit chance (forced condition). 823764 on the caster against resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code. Design 2 (author 6): the before phase makes no cast (0 by construction; the no-Gravesite control is the own_gravesite entry's before phase), and 804722 on the dummy (any caster, as the proc check reads it) is judged present right before the caster's Murder, so a missing area and a missing proc are told apart. M-r8-1 read window: Murder 504622 Speed 16.0 and Gravesite 300979 Speed 3.0 (Spell.dbc); Spell.cpp:2480-2488 floors the travel distance at 5 yd (dummy at 3 yd), so Murder lands 5/16 = 312 ms after its cast and the 300979 it sends lands 5/3 = 1667 ms later, about 1980 ms after the Murder cast. The earlier reads at wait_ms 1000 came before the Apparition could land (incorrect test, not a third design); wait_ms 3000 reads after it.",
       "before_trigger_reads": [
         {
           "spell": 804722,
@@ -5220,12 +5379,16 @@
         [
           705424,
           1
+        ],
+        [
+          823764,
+          1
         ]
       ],
       "wait_ms": 5500,
       "expected": 1.25,
       "weapon_set": "Soul",
-      "observe_source": "Anima Ambusher 705424 Effect[0] aura 354 EffectBasePoints 24 + 1 = 25, EffectTriggerSpell 705425; Anima Ambush 705425 Effect[0] aura 3 periodic damage, EffectAmplitude 1000, DurationIndex 28 = 5000 ms. spell_ascension_reaper_anima_ambusher on 803742 (AscensionReaperAnimaAmbusher.cpp:21-35, rev_20260928_21_reaper_anima_ambusher.sql) casts 705425 with base point = 25% of the Spectre Stride hit after it lands. Tooltip: (5000 x 1000 / 1000 ms) ... = 5 ticks x 25% = 125% of the hit: expected 1.25 (ADR 1404, M-r5-9 b). Spectre Stride hit 803742 cast without (control) and with 705424 (auras); 705425's spell_damage_total on the dummy over wait_ms 5500 against the hit. Reference search 2026-11-30: coa-history Anima Ambusher: 0 events in 186 logs."
+      "observe_source": "Anima Ambusher 705424 Effect[0] aura 354 EffectBasePoints 24 + 1 = 25, EffectTriggerSpell 705425; Anima Ambush 705425 Effect[0] aura 3 periodic damage, EffectAmplitude 1000, DurationIndex 28 = 5000 ms. spell_ascension_reaper_anima_ambusher on 803742 (AscensionReaperAnimaAmbusher.cpp:21-35, rev_20260928_21_reaper_anima_ambusher.sql) casts 705425 with base point = 25% of the Spectre Stride hit after it lands. Tooltip: (5000 x 1000 / 1000 ms) ... = 5 ticks x 25% = 125% of the hit: expected 1.25 (ADR 1404, M-r5-9 b). Spectre Stride hit 803742 cast without (control) and with 705424 (auras); 705425's spell_damage_total on the dummy over wait_ms 5500 against the hit. Reference search 2026-11-30: coa-history Anima Ambusher: 0 events in 186 logs. M-r8-2: 823764 (forced hit) set with the talent; the kind's control cast has no aura list (its 705425 read must be 0 anyway, it is not part of the ratio), so the forced hit for both arms is in the count entry anima_ticks (metric_delta)."
     },
     {
       "spell": 520056,
@@ -5289,7 +5452,7 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 1000,
+      "wait_ms": 3000,
       "expire_ms": 500,
       "force_crit": "spell",
       "void_on_cast_failure": true,
@@ -5313,7 +5476,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage, DmgClass 2), spell_proc row 572213 (ProcFlags 69972, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, Chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:178-199): a critical, non-periodic damage hit of the Gravesite owner on an enemy carrying 804722. The caster's own non-triggered Endbringer 800922 casts 804722 when it has 572213 (OnSpellCast :139-142; 804722 Effect[1] 27 persistent area aura, A 18 / B 16 enemies, radius index 13 = 10 yd, DurationIndex 8). The caster learns 572213 at the start (gate_timing start). Before: forced-crit Murder 504622 at the dummy (3 yd) with no Gravesite: 0 hits of 300979. After: the caster casts Endbringer (setup, after phase only), then the forced-crit Murder (804722 reaching the dummy in this geometry is the endbringer_marks entry): 1 hit of 300979. Positive control for claim 143 (ally Gravesite). Forced spell crit as in 520056 murder_crit_soul (prove-21: the Murder crit soul read 2 -> 3 both runs under the same fixture). Precision 1209023 (+8% melee and spell hit) and 823764 on the caster in both phases against misses and resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code. Design check (author 6, after prove-22 read 0 / 0): the passive aura 572213 is judged present on the caster before the trigger cast.",
+      "observe_source": "Gravesite 572213 Effect[0] aura 42 PROC_TRIGGER_SPELL 300979 (Effect[0] 2 school damage, DmgClass 2), spell_proc row 572213 (ProcFlags 69972, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2 critical, Chance 100) and aura_ascension_gravesite (AscensionReaperSecondary.cpp:178-199): a critical, non-periodic damage hit of the Gravesite owner on an enemy carrying 804722. The caster's own non-triggered Endbringer 800922 casts 804722 when it has 572213 (OnSpellCast :139-142; 804722 Effect[1] 27 persistent area aura, A 18 / B 16 enemies, radius index 13 = 10 yd, DurationIndex 8). The caster learns 572213 at the start (gate_timing start). Before: forced-crit Murder 504622 at the dummy (3 yd) with no Gravesite: 0 hits of 300979. After: the caster casts Endbringer (setup, after phase only), then the forced-crit Murder (804722 reaching the dummy in this geometry is the endbringer_marks entry): 1 hit of 300979. Positive control for claim 143 (ally Gravesite). Forced spell crit as in 520056 murder_crit_soul (prove-21: the Murder crit soul read 2 -> 3 both runs under the same fixture). Precision 1209023 (+8% melee and spell hit) and 823764 on the caster in both phases against misses and resists. Reference search 2026-11-30: coa-history Gravesite: 300979 hits in the logs give no Gravesite owner; nothing beyond the tooltip, the DBC and the code. Design check (author 6, after prove-22 read 0 / 0): the passive aura 572213 is judged present on the caster before the trigger cast. M-r8-1 read window: Murder 504622 Speed 16.0 and Gravesite 300979 Speed 3.0 (Spell.dbc); Spell.cpp:2480-2488 floors the travel distance at 5 yd (dummy at 3 yd), so Murder lands 5/16 = 312 ms after its cast and the 300979 it sends lands 5/3 = 1667 ms later, about 1980 ms after the Murder cast. The earlier reads at wait_ms 1000 came before the Apparition could land (incorrect test, not a third design); wait_ms 3000 reads after it.",
       "before_trigger_reads": [
         {
           "spell": 572213,
@@ -5343,6 +5506,38 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Gravesite 572213: a non-triggered Endbringer 800922 cast by a Reaper who has 572213 casts 804722 on itself (AscensionReaperSecondary.cpp:139-142); 804722 Effect[1] 27 persistent area aura (aura 4) at the caster's position, B 16 enemies in radius index 13 = 10 yd, DurationIndex 8. The dummy stands 3 yd away. Before (572213 unknown): Endbringer leaves no 804722 on the dummy (0). After (572213 learned between phases): 804722 present on the dummy 1000 ms after the cast (1). The duration $804722d is the data label 572213 spell_duration 804722 #0. Reference search 2026-11-30: coa-history Gravesite / 804722: nothing found beyond the tooltip, the DBC and the code."
+    },
+    {
+      "spell": 705424,
+      "kind": "metric_delta",
+      "name": "Anima Ambusher (the extra damage ticks 5 times)",
+      "variant": "anima_ticks",
+      "label_suffix": "anima_ticks",
+      "quote": "Spectre Stride now deals an additional ${($705425d*1000/$705425T1)*($m1)}% of its damage dealt over $705425d.",
+      "trigger_spell": 803742,
+      "target": "dummy",
+      "weapon_set": "Soul",
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 705425,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "M-r8-2: 705425 DurationIndex 28 = 5000 ms, Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 1000 ms: $705425d*1000/$705425T1 = 5 ticks (DBC and text agree). Spectre Stride 803742 cast at the dummy (as the cast_leech_ratio entry anima_ambush casts it), forced hit 823764 on the caster in both phases; count of 705425 damage events on the dummy 6000 ms after the cast: 0 without 705424 learned, 5 with it. A count of 4 is the lost-tick lead (fix-note-anima-ambusher.md). Reference search 2026-11-30: coa-history Anima Ambusher: 0 events in 186 logs."
     }
   ],
   "player_observations": [],
