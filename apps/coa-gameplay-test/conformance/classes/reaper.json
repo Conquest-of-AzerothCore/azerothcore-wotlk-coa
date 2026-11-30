@@ -228,7 +228,55 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 705414,
+      "name": "Crimson Death",
+      "tooltip": "Your |cffffffffSlaughter|r now has a $h% chance to cast an additional time free of cost.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 500434
+      },
+      "trigger_text": "Your Slaughter",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 500434,
+      "events_per_proc": 1,
+      "events_exclude_trigger_casts": true,
+      "trial_readings": [
+        {
+          "name": "player Slaughter casts",
+          "meaning": "each completed player Slaughter rolls the chance once; its repeat is a triggered cast of the same rank and never rolls again (SpellAuras.cpp:2245), so the trials are the Slaughter casts less the repeats",
+          "trials_metric": "spell_cast_count",
+          "minus_events": true
+        }
+      ],
+      "target_state_before_trials": {
+        "wait_ms": 1600
+      },
+      "proc_spell_source": "Casts of 500434 beyond the completed player Slaughter casts: spell_ascension_reaper_talent_proc::RepeatSlaughter (AscensionReaperTalentProcs.cpp:145-150) recasts the triggering rank (source->Id) at the action target with TRIGGERED_FULL_MASK; CheckProc limits 705414 to the seven Slaughter ranks (AscensionReaperTalentProcs.h:39). spell_cast_count counts triggered casts too (CoAGameplayTest.cpp:831-853). Owner trust order (2026-11-30): live logs first; coa-history search by name was done for claim 198 by earlier authors (M-r7-7: no defect), the expected chance is the DBC value.",
+      "handler": "spell_ascension_reaper_talent_proc (spell_script_names rev_20260920_17): CheckProc (AscensionReaperTalentProcs.h:39 rule: Slaughter ranks 500373, 500429-500434), OnEffectProc RepeatSlaughter (AscensionReaperTalentProcs.cpp:145-150, :170-171). spell_proc row: rev_20260920_17 inserts (705414, ProcFlags 69652, SpellTypeMask 7, SpellPhaseMask 1, Chance 100), rev_20260921_20 sets ProcFlags 87060, rev_20260927_18 and rev_20260927_99 set SpellPhaseMask 2 (hit) and Chance 20. Slaughter 500434 has TargetAuraState 13 (below 35% health): target_state_before_trials holds the dummy at 30% (ADR 1415).",
+      "dbc": {
+        "705414": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "705414": {
+          "ProcFlags": 87060,
+          "Chance": 20,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
@@ -4596,6 +4644,26 @@
         "source": "Reap 573303 strikes its target only (EffectImplicitTargetA 6, no radius); 520501 and 560414 are caster-only (TargetA 1); 8 streams stand 100/7 = 14.3 yd apart; streams are ungrouped."
       },
       "observe_source": "$500611s1 = 10 (500611 Effect[0] BasePoints 9 + 1). spell_ascension_reaper_extinction::CheckProc rolls 5 + 10 x the stacks of Reaped Soul 500363 (AscensionCompat.cpp:11272-11296, ChancePerSoul 10): one stack held before every Reap gives 15%. Paired with proc_rate (0 stacks, 5%), the two rates separate the per-soul +10 from a flat chance."
+    },
+    {
+      "spell": 573039,
+      "name": "Extinction (the granted buff 560414 lasts 10 sec)",
+      "kind": "last_application_expiry",
+      "variant": "extinction_duration",
+      "label_suffix": "extinction_duration",
+      "quote": "for $560414d.",
+      "gate_spell": 573039,
+      "trigger_spell": 573303,
+      "aura": 560414,
+      "expected_ms": 10000,
+      "control_window_ms": 500,
+      "window_ms": 12000,
+      "poll_ms": 50,
+      "caster": true,
+      "feed": {
+        "every_ms": 1600
+      },
+      "observe_source": "Expected 10000 ms: Spell.dbc 560414 DurationIndex 1 (SpellDuration.dbc row 1: Duration 10000, MaxDuration 10000, server set /srv/coa/server-data/dbc) = $560414d 10 sec. Grant route earned for real (no forcing: spell_ascension_reaper_extinction::CheckProc rolls roll_chance_i(5 + 10 x Reaped Souls) itself, AscensionCompat.cpp:11285-11296, so a SPELLMOD_CHANCE_OF_SUCCESS mutant cannot reach it): 573039 (spell_proc rev_20260920_11: ProcFlags 20, SchoolMask 1, SpellPhaseMask 2) triggers the Stack Adder 520501 (Effect[0] 175 on the caster, EffectTriggerSpell 560414). Reap 573303 (Physical, DmgClass 2, no cost, StartRecoveryTime 1250) is fed every 1600 ms until 560414 is on the caster (max_casts from ProcChance 5); Reap never consumes 560414 (its own proc 561113 is limited to the Slaughter ranks, spell_ascension_reaper_extinction_buff, AscensionCompat.cpp:11305-11320). Control arm without 573039: no application."
     },
     {
       "spell": 500481,
