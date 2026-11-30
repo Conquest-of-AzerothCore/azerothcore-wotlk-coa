@@ -5,6 +5,10 @@
 #ifndef COA_DUNGEON_TUNING_H
 #define COA_DUNGEON_TUNING_H
 
+#include <cstdint>
+#include <map>
+#include <optional>
+
 namespace DungeonTuning
 {
 struct HeroicPercentages
@@ -14,10 +18,18 @@ struct HeroicPercentages
     float magicDamage = 100.0f;
 };
 
+struct HeroicMapPercentages
+{
+    std::optional<float> health;
+    std::optional<float> physicalDamage;
+    std::optional<float> magicDamage;
+};
+
 class TestOverride
 {
 public:
-    explicit TestOverride(HeroicPercentages const& heroic);
+    explicit TestOverride(HeroicPercentages const& heroic,
+        std::map<std::uint32_t, HeroicMapPercentages> const& maps = {});
     ~TestOverride();
     TestOverride(TestOverride const&) = delete;
     TestOverride& operator=(TestOverride const&) = delete;

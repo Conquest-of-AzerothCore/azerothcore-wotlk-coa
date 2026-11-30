@@ -677,9 +677,19 @@ def validate(scenario, clock=REAL_CLOCK):
     if 'dungeon_difficulty' in scenario:
         difficulty = scenario['dungeon_difficulty']
         keys(difficulty, {'heroic'}, {'heroic'}, 'dungeon_difficulty')
-        keys(difficulty['heroic'], set(), DUNGEON_DIFFICULTY_FIELDS, 'dungeon_difficulty.heroic')
+        keys(difficulty['heroic'], set(), DUNGEON_DIFFICULTY_FIELDS | {'maps'}, 'dungeon_difficulty.heroic')
         for name, value in difficulty['heroic'].items():
-            number(value, f'dungeon_difficulty.heroic.{name}', *DUNGEON_DIFFICULTY_PERCENT)
+            if name != 'maps':
+                number(value, f'dungeon_difficulty.heroic.{name}', *DUNGEON_DIFFICULTY_PERCENT)
+        maps = difficulty['heroic'].get('maps', {})
+        require(isinstance(maps, dict), 'dungeon_difficulty.heroic.maps: expected an object')
+        for map_id, overrides in maps.items():
+            where = f'dungeon_difficulty.heroic.maps.{map_id}'
+            require(map_id.isascii() and map_id.isdigit() and 0 < int(map_id) < 2**32,
+                    f'{where}: the key must be a map id')
+            keys(overrides, set(), DUNGEON_DIFFICULTY_FIELDS, where)
+            for name, value in overrides.items():
+                number(value, f'{where}.{name}', *DUNGEON_DIFFICULTY_PERCENT)
     if 'two_side' in scenario:
         two_side = scenario['two_side']
         keys(two_side, set(), {'trade', 'mail', 'group', 'auction'}, 'two_side')

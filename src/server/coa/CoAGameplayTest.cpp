@@ -2501,7 +2501,19 @@ public:
             heroic.health = difficulty->get<float>("heroic.health", heroic.health);
             heroic.physicalDamage = difficulty->get<float>("heroic.physical_damage", heroic.physicalDamage);
             heroic.magicDamage = difficulty->get<float>("heroic.magic_damage", heroic.magicDamage);
-            _dungeonDifficulty.emplace(heroic);
+            std::map<uint32, DungeonTuning::HeroicMapPercentages> heroicMaps;
+            if (auto maps = difficulty->get_child_optional("heroic.maps"))
+                for (auto const& [mapKey, node] : *maps)
+                {
+                    DungeonTuning::HeroicMapPercentages& percentages = heroicMaps[uint32(std::stoul(mapKey))];
+                    if (auto value = node.get_optional<float>("health"))
+                        percentages.health = *value;
+                    if (auto value = node.get_optional<float>("physical_damage"))
+                        percentages.physicalDamage = *value;
+                    if (auto value = node.get_optional<float>("magic_damage"))
+                        percentages.magicDamage = *value;
+                }
+            _dungeonDifficulty.emplace(heroic, heroicMaps);
         }
         if (_scenario.get<bool>("ptr_character_copy", false))
         {

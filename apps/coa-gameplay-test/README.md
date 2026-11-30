@@ -394,7 +394,10 @@ for that case, whatever the module config says, and restores the configured stat
 runs such a case exclusively because the setting is process-global. Optional
 `dungeon_difficulty: {"heroic": {"health": 150, "physical_damage": 200, "magic_damage": 50}}` replaces the
 `CoA.DungeonDifficulty.Heroic.*` percentages for that case (an omitted field is 100, each 5-1100) and is likewise
-run exclusively; a creature summoned by a player is never scaled, so summon a measured creature with `unowned`.
+run exclusively. `"maps": {"34": {"health": 150, "physical_damage": 200, "magic_damage": 50}}` inside `heroic`
+replaces the `CoA.DungeonDifficulty.Heroic.Map*` overrides, one object per map id with each field optional (an omitted
+one falls back to the global value). A creature summoned by a player is never scaled, so summon a measured creature
+with `unowned`.
 Optional
 `vanity_ownership: {"unlock_all": false, "starter_items": [98457]}` replaces `CoA.UnlockAllVanity` and
 `CoA.StarterVanityItems` for that case in the same way, and is likewise run exclusively. Optional
