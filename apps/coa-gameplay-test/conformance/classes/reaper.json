@@ -2611,11 +2611,11 @@
       },
       "before_expected": 0,
       "expected": 77.05,
-      "tolerance": 1,
+      "tolerance": 1.5,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 over SpellLevel 10 (25 at level 60), AP 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. One proc heals once; 984954 (aura 57 spell crit -1000) on the caster keeps the heal from critting (precondition fixture, Necromancer 705746 shape). Tormented Souls 500481 spell_proc (rev_20260928_24) ProcFlags 139944, AttributesMask 0: without PROC_ATTR_TRIGGERED_CAN_PROC a triggered strike cannot proc it (SpellAuras.cpp:2250-2257 returns 0 for spell->IsTriggered()); the harness creature cast defaults to TRIGGERED_FULL_MASK (CoAGameplayTest.cpp:8567), which is why the prove-07/08 strikes never consumed a stack. dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, DmgClass 1 magic, PROC_FLAG_TAKEN_SPELL_MAGIC_DMG_CLASS_NEG) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape)."
+      "observe_source": "Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 over SpellLevel 10 (25 at level 60), AP 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. Reaper ADR 0008 (M-r4-3): aura_ascension_reaper_tormented_souls casts 500482 with base points m1 + 0.24 x Stamina = lround(29.2) = 29; the engine adds the per-level 25 (SpellInfo.cpp:481-497, also to custom base points) and the spell_bonus_data AP row 0.058 as int32(22.852) = 22 (Unit.cpp:10999-11001): engine read 76. Tolerance 1.5 covers only those two engine roundings (lround +-0.5, AP truncation up to -1); the pre-fix 146 (50 + 0.5 x level counted twice, lot D prove-10) lies far outside. One proc heals once; 984954 (aura 57 spell crit -1000) on the caster keeps the heal from critting (precondition fixture, Necromancer 705746 shape). dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, magic) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape). No-stack control: the before phase casts no 500483, so no 500481 stack exists when the same Light of the Naaru lands: 0. Reference search 2026-11-30: coa-history 'Tormented Soul' (500482) range recorded in Reaper ADR 0008 as information only."
     },
     {
       "spell": 504622,
@@ -3280,6 +3280,1106 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "M-r4-6 cause-first diagnostic, not a claim label. Cured Leather Armor 236 (item_template class 4 subclass 2, ItemLevel 22, armor 150, ArmorDamageModifier 0) has no ItemStat.dbc ladder row, so NativeItemScaling::IsScalingItem is false and no stored level is assigned (AssignLevel is reached only from loot and quest rewards; harness add_item stores none): InstanceTemplate returns the authored template and WornArmor (AscensionNativeItemScaling.cpp:256-267) returns AuthoredRebornArmor = ItemAddon.dbc rec 236 field 43 RebornArmor 68 for class 30 (WearsRebornArmor, AscensionItemLadder.cpp:129-132; Server.log: reborn armor loaded). Player.cpp:7354 then adds 68 to m_itemArmorBySubclass[2] (BASE_VALUE). Expected 68 in both phases; prove-10 armor reads imply 60."
+    },
+    {
+      "spell": 500481,
+      "name": "Tormented Souls (heal per stack removed, +1000 attack power)",
+      "kind": "metric_delta",
+      "variant": "heal_per_hit_ap",
+      "label_suffix": "heal_per_hit_ap",
+      "quote": "and heals you for ${$500482m1+$500482ppl1+$AP*.058+$STA*.24},",
+      "trigger_spell": 500483,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 41394,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 500
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500482
+      },
+      "before_expected": 0,
+      "expected": 135.05,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP contrast arm of heal_per_hit (M-r4-3): QA Test +1000 Melee and Ranged AP 10031 (aura 99 and 124, BasePoints 999 + 1) on the caster in both phases: AP 1394. Tooltip at that AP: 10 + 25 + 1394 x 0.058 (80.852) + 80 x 0.24 (19.2) = 135.05; engine read 29 + 25 + int32(80.852) = 134. The step from heal_per_hit (76 to 134, 58) is 1000 x 0.058: the AP row is the engine's (spell_bonus_data 500482, Unit.cpp:10999-11001), the script adds no AP term. Tolerance 1.5 as heal_per_hit (two engine roundings). Tooltip ${$500482m1+$500482ppl1+$AP*.058+$STA*.24}: 500482 Effect[0] HEAL BasePoints 9 + 1 = 10, RealPointsPerLevel 0.5 over SpellLevel 10 (25 at level 60), AP 394 x 0.058 = 22.852, Stamina 80 (reference_stats stat 2) x 0.24 = 19.2: 77.05. Reaper ADR 0008 (M-r4-3): aura_ascension_reaper_tormented_souls casts 500482 with base points m1 + 0.24 x Stamina = lround(29.2) = 29; the engine adds the per-level 25 (SpellInfo.cpp:481-497, also to custom base points) and the spell_bonus_data AP row 0.058 as int32(22.852) = 22 (Unit.cpp:10999-11001): engine read 76. Tolerance 1.5 covers only those two engine roundings (lround +-0.5, AP truncation up to -1); the pre-fix 146 (50 + 0.5 x level counted twice, lot D prove-10) lies far outside. One proc heals once; 984954 (aura 57 spell crit -1000) on the caster keeps the heal from critting (precondition fixture, Necromancer 705746 shape). dummy_casts_at_caster casts Light of the Naaru 41394 (1100 Holy, magic) untriggered from the dummy at the caster 500 ms after a real Tormented Souls 500483 cast on 3 Reaped Souls (3 stacks); 803393 on the dummy (aura 333 +100% hit chance) removes the spell miss roll (precondition fixture, Thick Pelt 704626 shape). No-stack control: the before phase casts no 500483, so no 500481 stack exists when the same Light of the Naaru lands: 0. Reference search 2026-11-30: coa-history 'Tormented Soul' (500482) range recorded in Reaper ADR 0008 as information only."
+    },
+    {
+      "spell": 803839,
+      "kind": "hit_ratio",
+      "name": "Dirge (Weapon Damage, +1000 attack power, Swords set)",
+      "variant": "dirge_swords",
+      "label_suffix": "dirge_swords",
+      "quote": "Strike the enemy with both weapons, dealing $s1% (${$m2*1.85}% if a dagger is equipped) Weapon Damage as Shadowfrost Damage with each, and generates Runic Power.",
+      "expected": 2.8727,
+      "observe_spell": 801311,
+      "cast_spell": 803839,
+      "weapon_set": "Swords",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp casts it with the main hand for Effect[0] and the off hand for Effect[1]). Reaper ADR 0009 (M-r4-1, M-r1-12, Ranger Q-r1-3): spell_ascension_reaper_dirge_dagger sets the 1.85 factor on both strikes when a dagger is in either hand. Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Per-hand weapon reads (item_template, class file weapon_sets): Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0): W 87.729. Rune Sword 15216 was set aside: PvE Power 48 (ItemAddon, on-equip 101648) scales damage to creatures, a hidden bias (Ranger M-r5-4; Reaper ADR 0002). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled; the pooled mean assumes one hit per hand per cast. Band G-19, never widened; pilot sizing (guide 3.5). Control: $s1% Weapon Damage on two swords (no dagger: factor 1.0 on both strikes). +1000 attack power gives +164.286 per hand at 2300 ms: (87.729 + 164.286) / 87.729 = 2.8727; the percent and the dummy's mitigation cancel. Its control-arm per-hit mean (87.729 x the dummy's factor) is the denominator of every mean_ratio below. Sized to 4 parts of 60 trials (240 per arm) after lot B prove-08.",
+      "trials": 60,
+      "parts": 4
+    },
+    {
+      "spell": 803839,
+      "kind": "hit_ratio",
+      "name": "Dirge (dagger factor, Rondel in both hands against the Swords set)",
+      "variant": "dirge_rondel",
+      "label_suffix": "dirge_rondel",
+      "quote": "Strike the enemy with both weapons, dealing $s1% (${$m2*1.85}% if a dagger is equipped) Weapon Damage as Shadowfrost Damage with each, and generates Runic Power.",
+      "expected": 2.3939,
+      "observe_spell": 801311,
+      "cast_spell": 803839,
+      "weapon_set": "Soul",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp casts it with the main hand for Effect[0] and the off hand for Effect[1]). Reaper ADR 0009 (M-r4-1, M-r1-12, Ranger Q-r1-3): spell_ascension_reaper_dirge_dagger sets the 1.85 factor on both strikes when a dagger is in either hand. Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Per-hand weapon reads (item_template, class file weapon_sets): Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0): W 87.729. Rune Sword 15216 was set aside: PvE Power 48 (ItemAddon, on-equip 101648) scales damage to creatures, a hidden bias (Ranger M-r5-4; Reaper ADR 0002). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled; the pooled mean assumes one hit per hand per cast. Band G-19, never widened; pilot sizing (guide 3.5). Positive control: Rondel in both hands. AP contrast (81.989 + 114.286) / 81.989 = 2.3939. mean_ratio against the dirge_swords control arm: 1.85 x 81.989 / 87.729 = 1.7290 with the factor (0.9346 without it). Sized to 2 parts of 60 trials (120 per arm) after lot B prove-06.",
+      "mean_ratio": {
+        "of": "803839 behaviour_hit_ratio dirge_swords",
+        "arm": "control",
+        "expected": 1.729
+      },
+      "trials": 60,
+      "parts": 2
+    },
+    {
+      "spell": 803839,
+      "kind": "hit_ratio",
+      "name": "Dirge (dagger main hand, sword off hand: both strikes x1.85)",
+      "variant": "dirge_mixed",
+      "label_suffix": "dirge_mixed",
+      "quote": "Strike the enemy with both weapons, dealing $s1% (${$m2*1.85}% if a dagger is equipped) Weapon Damage as Shadowfrost Damage with each, and generates Runic Power.",
+      "expected": 2.6414,
+      "observe_spell": 801311,
+      "cast_spell": 803839,
+      "weapon_set": "Mixed",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp casts it with the main hand for Effect[0] and the off hand for Effect[1]). Reaper ADR 0009 (M-r4-1, M-r1-12, Ranger Q-r1-3): spell_ascension_reaper_dirge_dagger sets the 1.85 factor on both strikes when a dagger is in either hand. Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Per-hand weapon reads (item_template, class file weapon_sets): Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0): W 87.729. Rune Sword 15216 was set aside: PvE Power 48 (ItemAddon, on-equip 101648) scales damage to creatures, a hidden bias (Ranger M-r5-4; Reaper ADR 0002). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled; the pooled mean assumes one hit per hand per cast. Band G-19, never widened; pilot sizing (guide 3.5). Rondel main hand, Scimitar off hand: both strikes x1.85. AP contrast (1.85 x (81.989 + 114.286) + 1.85 x (87.729 + 164.286)) / (1.85 x (81.989 + 87.729)) = 2.6414. mean_ratio against the dirge_swords control arm: 1.85 x (81.989 + 87.729) / (2 x 87.729) = 1.7895; the pre-fix per-hand script (sword strike at 1.0) read 1.3728 and 1.3690 (lot B prove-06, model 1.3645). Sized to 2 parts of 60 trials (120 per arm).",
+      "mean_ratio": {
+        "of": "803839 behaviour_hit_ratio dirge_swords",
+        "arm": "control",
+        "expected": 1.7895
+      },
+      "trials": 60,
+      "parts": 2
+    },
+    {
+      "spell": 803839,
+      "kind": "hit_ratio",
+      "name": "Dirge (sword main hand, dagger off hand: both strikes x1.85)",
+      "variant": "dirge_mixed_reversed",
+      "label_suffix": "dirge_mixed_reversed",
+      "quote": "Strike the enemy with both weapons, dealing $s1% (${$m2*1.85}% if a dagger is equipped) Weapon Damage as Shadowfrost Damage with each, and generates Runic Power.",
+      "expected": 2.6414,
+      "observe_spell": 801311,
+      "cast_spell": 803839,
+      "weapon_set": "MixedReversed",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Dirge 803839 Effect[0] and Effect[1] 142 TRIGGER_SPELL_WITH_VALUE 801311, EffectBasePoints 99 + 1 = 100 ($s1%); the strike 801311 is one 31 WEAPON_PERCENT_DAMAGE effect per hand (AscensionReaperDirge.cpp casts it with the main hand for Effect[0] and the off hand for Effect[1]). Reaper ADR 0009 (M-r4-1, M-r1-12, Ranger Q-r1-3): spell_ascension_reaper_dirge_dagger sets the 1.85 factor on both strikes when a dagger is in either hand. Dirge is Shadowfrost, not physical, so Unit::CalculateDamage runs with addTotalPct false (SpellEffects.cpp:4733, Unit.cpp:3639-3660) and the off-hand TOTAL_PCT 0.5 (Unit.cpp:599) is not applied: each hand strikes for its own W = weapon mean + attack power / 14 x weapon speed (StatSystem.cpp:727-764). Reference attack power 394 (class file reference_stats). Per-hand weapon reads (item_template, class file weapon_sets): Rondel 2534 (dagger, 28.46-45.46, 1600 ms): W 81.989; Scimitar 2027 (one-hand sword, 17.25-28.75, 2300 ms, Quality 1, no stats, no spell, RandomProperty 0, ItemAddon PvE/PvP Power 0): W 87.729. Rune Sword 15216 was set aside: PvE Power 48 (ItemAddon, on-equip 101648) scales damage to creatures, a hidden bias (Ranger M-r5-4; Reaper ADR 0002). QA Test +1000 attack power 10031 in the treatment arm only; beeg spellpen 823764 in both arms (Shadowfrost partial resists). Non-critical 801311 hits of both hands pooled; the pooled mean assumes one hit per hand per cast. Band G-19, never widened; pilot sizing (guide 3.5). Scimitar main hand, Rondel off hand (the reversed Mixed set): both strikes x1.85, the main-hand sword strike included. AP contrast (1.85 x (87.729 + 164.286) + 1.85 x (81.989 + 114.286)) / (1.85 x (87.729 + 81.989)) = 2.6414. mean_ratio against the dirge_swords control arm: 1.85 x (87.729 + 81.989) / (2 x 87.729) = 1.7895; a dagger factor read from the strike's own hand only would give 1.3645. Sized to 2 parts of 60 trials.",
+      "mean_ratio": {
+        "of": "803839 behaviour_hit_ratio dirge_swords",
+        "arm": "control",
+        "expected": 1.7895
+      },
+      "trials": 60,
+      "parts": 2
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 1)",
+      "variant": "anxiety_humanoid_1",
+      "label_suffix": "anxiety_humanoid_1",
+      "expected": 1,
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 2)",
+      "variant": "anxiety_humanoid_2",
+      "label_suffix": "anxiety_humanoid_2",
+      "expected": 1,
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 3)",
+      "variant": "anxiety_humanoid_3",
+      "label_suffix": "anxiety_humanoid_3",
+      "expected": 1,
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 4)",
+      "variant": "anxiety_humanoid_4",
+      "label_suffix": "anxiety_humanoid_4",
+      "expected": 1,
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a humanoid target, trial 5)",
+      "variant": "anxiety_humanoid_5",
+      "label_suffix": "anxiety_humanoid_5",
+      "expected": 1,
+      "target_entry": 6,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Humanoid Kobold Vermin 6 (control), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), present 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 1)",
+      "variant": "anxiety_mechanical_1",
+      "label_suffix": "anxiety_mechanical_1",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 2)",
+      "variant": "anxiety_mechanical_2",
+      "label_suffix": "anxiety_mechanical_2",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 3)",
+      "variant": "anxiety_mechanical_3",
+      "label_suffix": "anxiety_mechanical_3",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 4)",
+      "variant": "anxiety_mechanical_4",
+      "label_suffix": "anxiety_mechanical_4",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a mechanical target, trial 5)",
+      "variant": "anxiety_mechanical_5",
+      "label_suffix": "anxiety_mechanical_5",
+      "expected": 0,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Mechanical dummy 36, one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 1)",
+      "variant": "anxiety_beast_1",
+      "label_suffix": "anxiety_beast_1",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 2)",
+      "variant": "anxiety_beast_2",
+      "label_suffix": "anxiety_beast_2",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 3)",
+      "variant": "anxiety_beast_3",
+      "label_suffix": "anxiety_beast_3",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 4)",
+      "variant": "anxiety_beast_4",
+      "label_suffix": "anxiety_beast_4",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Stalking a Humanoid will apply Anxiety to them.",
+      "trigger_spell": 804054,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "metric": "aura",
+      "fields": {
+        "spell": 807776,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804054,
+      "name": "Deathstalker (Anxiety on a beast target, trial 5)",
+      "variant": "anxiety_beast_5",
+      "label_suffix": "anxiety_beast_5",
+      "expected": 0,
+      "target_entry": 69,
+      "observe_source": "Deathstalker 804054 Effect[1] 64 triggers Anxiety 807776 on the target (Effect[0] aura 54 MOD_HIT_CHANCE -25, DurationIndex 8 = 15000 ms); Stances 536870912 (form 30): the caster enters Underwalk 800797 with a real cast first (Soul set worn, M-r1-16 b). Reference search 2026-11-30: coa-history 804054 and 807776: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. M-r2-11: target Beast Timber Wolf 69 (Ranger Blackjack fixture), one of 5 independent scenarios per target (a fresh target, so no Anxiety to remove between trials); 807776 read on the target with the player as caster: absent before (no cast), absent 500 ms after Deathstalker ('Stalking a Humanoid will apply Anxiety'). One attributed presence on a non-Humanoid is a defect (fix-note-deathstalker-anxiety.md). Reaper ADR 0010 (M-r4-2): spell_ascension_reaper_deathstalker prevents 804054 Effect[1] (trigger 807776) at launch on a creature target whose creature_template type is not Humanoid (7); players are never gated. Pre-fix lot B prove-09 read Anxiety on Mechanical 36 and Beast 69 in 9 of 10 trials each. A Humanoid trial can read 0 through the 12% binary resist of a level-60 creature (Nature, no damage effect; triage 'Flips'): the standard is at least 1 of 5 Humanoid trials per run (residual 0.12^5 = 2.5e-5)."
+    },
+    {
+      "spell": 504014,
+      "name": "Soulslam (generates 20 Runic Power)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "Generates 20 Runic Power.",
+      "trigger_spell": 504014,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 200,
+      "expected_gain": 200,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip 504014 'Generates 20 Runic Power.' = 200 internal Runic Power (power type 6 is stored x10). Spell.dbc 504014 has no ENERGIZE effect (Effect[0] aura 12 stun, Effect[1] SCHOOL_DAMAGE, PowerType 6, ManaCost 0, CasterAuraSpell Soul Infusion 803031, set by the required-aura step). Reaper ADR 0011 (M-r5-1, M-r3-1): the NativePowerGainRules row {30, 504014, 6, 200, FirstSuccessfulHostileTarget} in AscensionCustomResourceData.h adds it on the first enemy hit, the shape of Soulrend/Doomrend/Requiem. Caster Runic Power set to 0 in both phases, regeneration and decay off; the uncast before phase is the no-cast control (0), one real Soulslam at the dummy in the after phase reads 200. Live (coa-history, M-r5-1 control): 0 of 74 Soulslam casts have a caster energize within 300 ms, and the control spells whose tooltip names a Runic Power gain without a DBC ENERGIZE show the same 0 (Reap 5396 casts, Doomrend 3768, Soulrend 539, Withering Touch 349, Requiem 41, Dirge 80, Tormented Souls 12: only unrelated Reliquary/Soul Tap/Sacred Grove energizes, at most 1.6%); Scythe Rush (own 805339 ENERGIZE) 448/448. Such gains are not logged, so live is void for this claim."
+    },
+    {
+      "spell": 805205,
+      "name": "Darkrend Scythe (additional applications do not refresh)",
+      "kind": "last_application_expiry",
+      "label_suffix": "no_refresh",
+      "quote": "Additional applications do not refresh the duration.",
+      "gate_spell": 805205,
+      "trigger_spell": 504537,
+      "aura": 704256,
+      "expected_ms": 10000,
+      "control_window_ms": 500,
+      "window_ms": 11500,
+      "poll_ms": 50,
+      "repeat": {
+        "count": 3,
+        "every_ms": 1600
+      },
+      "no_refresh": true,
+      "observe_source": "Darkrend Scythe 805205 Effect[0] aura 42 (ProcChance 100) triggers the bleed 704256 (DurationIndex 1 = 10000 ms, StackAmount 5) on Crow's Harvest and Doomrend damage. Crow's Harvest 504537 cast 3 times 1600 ms apart at the dummy (Witch Hunter 560226 no_refresh shape): without the talent no application; with it exactly one application is counted while the stacks rise to 3, and the bleed ends about 10000 ms after the first application (G-19 band), not after the last. trigger_power 1000 covers the three 300 Runic Power casts (prove-06 saw one application: stacks reached 1). Reaper ADR 0012 (M-r5-7): aura_ascension_reaper_darkrend_scythe (AscensionReaperSecondary.cpp) handles the 805205 proc: an existing 704256 of the caster gains a stack through Aura::SetStackAmount (no RefreshTimers, ADR 0006 shape), otherwise the bleed is cast; pre-fix prove-12 read 3 stacks at 10600 ms.",
+      "trigger_power": 1000
+    },
+    {
+      "spell": 805205,
+      "kind": "metric_delta",
+      "name": "Darkrend Scythe (applications at 0, +2, +4 s end 10 s after the first)",
+      "variant": "first_expiry",
+      "label_suffix": "first_expiry",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 504537,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 300,
+      "setup_casts": [
+        504537,
+        504537
+      ],
+      "setup_wait_ms": 2000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704256
+      },
+      "before_expected": 3,
+      "expected": 3,
+      "after_expiry_expected": 0,
+      "wait_ms": 5400,
+      "expiry_wait_ms": 1200,
+      "tolerance": 0,
+      "expire_ms": 11000,
+      "observe_source": "M-r3-9. Darkrend Scythe 805205 Effect[0] aura 42 triggers the bleed 704256 (StackAmount 5, DurationIndex 1 = 10000 ms) from Crow's Harvest damage. Crow's Harvest 504537 at 0, +2000 and +4000 ms at the dummy: talent known from the start (Haunter _ends shape): uncast before phase 0 stacks; after the casts 3 stacks 5400 ms after the third cast (9400 ms after the first) and 0 at 10600 ms after the first: the bleed ends 10 s after the first application. A refresh would keep it until 14000 ms. Live (coa-history raw, logs 2026-08-16 and 2026-08-30): 527 bleeds with 2+ applications end about 10 s after the first application, 0-9 s after the last (scratch/darkrend-live.txt). Stock refreshing-aura control not built (no castable stock stacking aura found in the time box). The before phase also casts (gate_timing start): its read at 9400 ms is the presence read (3); the after phase repeats the casts and reads presence and the 10600 ms expiry. Reaper ADR 0012 (M-r5-7): aura_ascension_reaper_darkrend_scythe (AscensionReaperSecondary.cpp) handles the 805205 proc: an existing 704256 of the caster gains a stack through Aura::SetStackAmount (no RefreshTimers, ADR 0006 shape), otherwise the bleed is cast; pre-fix prove-12 read 3 stacks at 10600 ms.",
+      "gate_timing": "start",
+      "cast_in_before": false
+    },
+    {
+      "spell": 567532,
+      "name": "Doomrend (attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "ap_term",
+      "label_suffix": "ap_term",
+      "quote": "Rend an enemy dealing $s2% Weapon Damage plus ${$m1+0+$AP*.35},",
+      "expected": 1.84771,
+      "observe_spell": 567532,
+      "control": {
+        "auras": [
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803031,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "Doomrend 567532 (Physical, DmgClass melee): Effect[0] SCHOOL_DAMAGE BasePoints 407 + DieSides 38 = 408..445 (mean 426.5) plus 0.35 x attack power (tooltip ${$m1+0+$AP*.35}); Effect[1] WEAPON_PERCENT_DAMAGE 140% ($s2) of the non-normalized main hand (no NORMALIZED_WEAPON_DMG effect): polearm 15811 77.24-108.2 (mean 92.72) + AP x 3.8 / 14. Reference AP 394: 564.4 + 1.4 x 199.663 = 843.93. Treatment adds Attack Power 980 35785 (fixture, aura 99): AP 1374, 907.4 + 1.4 x 465.663 = 1559.33. Expected non-critical ratio 1559.33 / 843.93 = 1.84771; armor and other multipliers are common to both arms. Without the 0.35 AP term the ratio is 1078.43 / 706.03 = 1.5275. Soul Infusion 803031 (CasterAuraSpell) set before every trial. Group C AP contrast of triage alert 248 (M-r1-16 c, Doomrend first). Reaper ADR 0003 addendum 3 (M-r6-1): spell_bonus_data ap_bonus 0.35 on 567532 and on the first rank 800172; pre-fix pair prove-15 read 1.5192 / 1.5244."
+    },
+    {
+      "spell": 805205,
+      "name": "Darkrend Scythe (bleed attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "bleed_ap",
+      "label_suffix": "bleed_ap",
+      "quote": "Damage dealt by Doomrend and Crow's Harvest now applies a bleed, dealing ${$704256m1*$<scalingbp>+$AP*0.085} Physical damage every $704256t1 sec for $704256d,",
+      "expected": 1.933,
+      "observe_spell": 704256,
+      "cast_spell": 567532,
+      "cast_wait_ms": 10500,
+      "learn": [
+        805205
+      ],
+      "control": {
+        "auras": [
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803031,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Darkrend Scythe bleed 704256 (aura 3 PERIODIC_DAMAGE, Amplitude 2000, DurationIndex 1 = 10000 ms, mechanic 15 bleed): per tick ${$704256m1*$<scalingbp>+$AP*0.085}, the c0 model's tick at AP 394 is 89.28 (roll 56..57 x scalingbp 0.9875 = 55.79, plus 0.085 x 394 = 33.49). Treatment adds Attack Power 980 35785 (fixture): 55.79 + 0.085 x 1374 = 172.58. Expected tick ratio 172.58 / 89.28 = 1.933; a tick without the AP term reads 1.0. 805205 learned in both arms; each trial casts Doomrend 567532 (Soul Infusion 803031 set before it) at the dummy, whose hit applies one stack (spell_proc rev_20260917_70), and waits 10500 ms so the stack expires before the next trial. Group C AP contrast of triage alert 344 (M-r1-16 c). Reaper ADR 0003 addendum 3 (M-r6-1): ap_dot_bonus 0.085 on 704256; pre-fix prove-15 read 0.9982 / 0.9991."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (tick attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "tick_ap",
+      "label_suffix": "tick_ap",
+      "quote": "@s:803039:0@",
+      "expected": 2.135,
+      "observe_spell": 530295,
+      "cast_spell": 803039,
+      "cast_wait_ms": 8000,
+      "learn": [
+        803039
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Blood Frenzy 803039 (embedded via 707899) Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 999 ms (EffectAmplitude[0]) casts the tick 530295 (Effect[0] SCHOOL_DAMAGE BasePoints 164 + DieSides 1, RealPointsPerLevel 4 over BaseLevel 59: 169 at level 60) with the tooltip term $AP*.36 (M-r6-2: the tooltip $m1 reads 803039 e0 and is a text artifact; base 169 every 999 ms is the DBC value, text-align). Reference attack power 394: 169 + 0.36 x 394 = 310.84; with Attack Power 980 35785 (fixture) 169 + 0.36 x 1374 = 663.64. Expected tick ratio 663.64 / 310.84 = 2.135 (replaces 3.4699). Reaper ADR 0003 addendum 3: ap_bonus 0.36 on 530295 (direct damage of a triggered spell). Pre-fix prove-15 read 1.0 / 1.0. 803039 is cast directly at the dummy (fixture: the Harvest Time proc route is proven by claim 151); 823764 against Shadow partial resists. Group C AP contrast of triage alert 240."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (end hit attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "end_ap",
+      "label_suffix": "end_ap",
+      "quote": "@s:803039:0@",
+      "expected": 1.695,
+      "observe_spell": 530296,
+      "cast_spell": 803039,
+      "cast_wait_ms": 8000,
+      "learn": [
+        803039
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Blood Frenzy end hit 530296: tooltip ${$530296m1+$530296ppl1+$AP*.45}, Effect[0] BasePoints 456 + 1 = 457, RealPointsPerLevel 0: 457 + 0.45 x 394 = 634.3 at the reference attack power, 457 + 0.45 x 1374 = 1075.3 with Attack Power 980 35785 (fixture). Expected ratio 1.695 (M-r6-1, M-r6-2). Reaper ADR 0003 addendum 3: ap_bonus 0.45 on 530296. Pre-fix prove-15 read 1.0 / 1.0. 803039 Effect[1] PERIODIC_TRIGGER_SPELL 530296 with Amplitude 7499 inside DurationIndex 792 = 7500 ms; 803039 cast directly at the dummy (fixture, see tick_ap), 823764 against partial resists. Group C AP contrast of triage alert 241."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (3 Soul Bolt hits from 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "bolts_three_souls",
+      "label_suffix": "bolts_three_souls",
+      "quote": "Store Reaped Souls in your weapon and transform their energy into Soul Bolts.",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (1 Soul Bolt hit from 1 Reaped Soul)",
+      "kind": "metric_delta",
+      "variant": "bolts_one_soul",
+      "label_suffix": "bolts_one_soul",
+      "quote": "Store Reaped Souls in your weapon and transform their energy into Soul Bolts.",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (2 Soul Bolt hits from 2 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "bolts_two_souls",
+      "label_suffix": "bolts_two_souls",
+      "quote": "Store Reaped Souls in your weapon and transform their energy into Soul Bolts.",
+      "trigger_spell": 500631,
+      "cast_in_before": false,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+    },
+    {
+      "spell": 803998,
+      "kind": "hit_ratio",
+      "name": "Ghostly Magic R1 (Reliquary Soul Bolts +10%)",
+      "variant": "reliquary",
+      "label_suffix": "reliquary",
+      "quote": "Increases the damage of Reap, Dirge, and Reliquary of the Lost by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 500627,
+      "cast_spell": 500631,
+      "cast_wait_ms": 5500,
+      "dummy_distance": 8,
+      "weapon_set": "Soul",
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          803998
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "expected_source": "Ghostly Magic 803998 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 0 SPELLMOD_DAMAGE, EffectBasePoints[1] 9 + 1 = +10% on word 0 8388608 = SpellFamilyFlags[0] of Soul Bolt Damage 500627, the hit of Reliquary of the Lost 500631 (Effect[1] aura 23 periodic trigger 500629 every 50 ms, bolts launched over 5 sec). Reliquary needs Reaped Soul 500363 (CasterAuraSpell): 3 stacks set before every trial in both arms (precondition fixture). Each trial casts Reliquary with the dummy 8 yd ahead and waits 5500 ms. Non-critical 500627 hits without and with 803998: mean ratio 1.1, band 5%. Attack power fixture 20000 ($AP*.4 term) and 823764 in both arms. Reference search 2026-11-30: coa-history 500631: 2199 SPELL_ENERGIZE in 20 logs; nothing found beyond the tooltip and the DBC. Gap G-3 closed: the prove pilot caps the kept trials at the one-scenario limit (ADR 1393). Trials 20 per arm: the prove pilot of fix lane 5 prove-01 (ok both runs at 20); 60 trials do not fit one scenario.",
+      "trials": 20
+    },
+    {
+      "spell": 706785,
+      "name": "Unbound (Soul Bolt crit damage +25% below 20% health)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Your Reliquary of the Lost is now guaranteed to critically strike for $s2% increased damage on enemies below 20% health.",
+      "expected": 1.25,
+      "observe_spell": 500627,
+      "cast_spell": 500631,
+      "cast_wait_ms": 5600,
+      "critical": true,
+      "force_crit": "spell",
+      "control": {
+        "auras": [
+          [
+            500363,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "auras": [
+          [
+            500363,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706785
+        ],
+        "target_health_pct": 15
+      },
+      "trials": 12,
+      "void_on_cast_failure": true,
+      "expected_source": "706785 Effect[1] aura 112 MiscValue 20001 MiscValueB 2 becomes ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 (AscensionConditionalCombatData.h:80), BasePoints 24 + 1 = 25 ($s2), Soul Bolt 500627 mask; Unit::SpellCriticalDamageBonus adds it to crit_mod and applies AddPct to the whole crit total (Unit.cpp:10764-10776): a magic crit of 1.5x becomes 1.875x, whole-hit ratio 1.25. Reliquary of the Lost 500631 (CasterAuraSpell Reaped Soul 500363, set before every cast) launches its bolts over 5000 ms (AscensionReaperReliquary.cpp:12-35); critical Soul Bolt hits at the dummy held at 15% health, spell crits forced in both arms, 823764 against partial resists."
     }
   ],
   "player_observations": [],
@@ -3347,6 +4447,81 @@
         "skill_line": 229
       },
       "off_hand": null,
+      "ranged": null
+    },
+    "Swords": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": {
+        "item": 2027,
+        "slot": 16,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "ranged": null
+    },
+    "Mixed": {
+      "main_hand": {
+        "item": 2534,
+        "slot": 15,
+        "subclass": 15,
+        "min_damage": 28.46,
+        "max_damage": 45.46,
+        "speed_ms": 1600,
+        "inventory_type": 13,
+        "normalized_speed": 1.7,
+        "skill_line": 173
+      },
+      "off_hand": {
+        "item": 2027,
+        "slot": 16,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "ranged": null
+    },
+    "MixedReversed": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": {
+        "item": 2534,
+        "slot": 16,
+        "subclass": 15,
+        "min_damage": 28.46,
+        "max_damage": 45.46,
+        "speed_ms": 1600,
+        "inventory_type": 13,
+        "normalized_speed": 1.7,
+        "skill_line": 173
+      },
       "ranged": null
     }
   },

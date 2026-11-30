@@ -45,6 +45,7 @@ enum ReaperTalentSpells : uint32
     SPELL_SOUL_HARVEST = 573050,
     SPELL_SPIRIT_CULLING = 301986,
     SPELL_SPECTRAL_SCYTHE = 500576,
+    SPELL_SPECTRAL_SCYTHE_SUMMON = 500484,
     SPELL_FATESEALER = 705442,
     SPELL_FATESEALER_PROTECTION = 705443,
     SPELL_EATER_OF_SOULS = 805181,
@@ -591,6 +592,23 @@ public:
     }
 };
 
+class reaper_spectral_threat_redirect : public PlayerScript
+{
+public:
+    reaper_spectral_threat_redirect() : PlayerScript("reaper_spectral_threat_redirect",
+        {PLAYERHOOK_ON_AFTER_GUARDIAN_INIT_STATS_FOR_LEVEL}) { }
+
+    void OnPlayerAfterGuardianInitStatsForLevel(Player* player, Guardian* guardian) override
+    {
+        if (!player || player->getClass() != CLASS_REAPER || !guardian)
+            return;
+        if (guardian->GetEntry() == NPC_SPECTRAL_WARDEN)
+            guardian->GetThreatMgr().RegisterRedirectThreat(SPELL_SPECTRAL_WARDEN, player->GetGUID(), 100);
+        else if (guardian->GetEntry() == NPC_SPECTRAL_SCYTHE)
+            guardian->GetThreatMgr().RegisterRedirectThreat(SPELL_SPECTRAL_SCYTHE_SUMMON, player->GetGUID(), 100);
+    }
+};
+
 class reaper_talent_events : public UnitScript
 {
 public:
@@ -700,5 +718,6 @@ void AddSC_AscensionReaperTalents()
     RegisterCreatureAI(npc_ascension_reaper_spectral_warden);
     RegisterCreatureAI(npc_ascension_reaper_spectral_reaper);
     new reaper_spectral_guardian_stats();
+    new reaper_spectral_threat_redirect();
     new reaper_talent_events();
 }
