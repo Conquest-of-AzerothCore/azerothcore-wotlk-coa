@@ -25,7 +25,25 @@
     "melee_hit_rating": 10000,
     "expertise_rating": 10000
   },
-  "reference_stats": {},
+  "reference_stats": {
+    "attack_power": 394.0,
+    "ranged_attack_power": 176.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 84.0,
+    "stat 1": 126.0,
+    "stat 2": 80.0,
+    "stat 3": 33.0,
+    "stat 4": 51.0,
+    "skill 106": 300.0,
+    "skill 107": 300.0,
+    "skill 108": 300.0,
+    "skill 229": 300.0
+  },
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [
