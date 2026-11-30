@@ -22135,6 +22135,13 @@
         800797
       ],
       "reason": "Deathstalker 804054 Stances 0x20000000 (form 30) and SPELL_ATTR0_ONLY_STEALTHED: the pair final01 value cast failed SPELL_FAILED_ONLY_SHAPESHIFT (94) without the form. Underwalk 800797 (Effect[0] aura 36 MOD_SHAPESHIFT MiscValue 30, Effect[1] aura 16 MOD_STEALTH; server DBC set 4e4ed9ba) is set on the caster before the cast, the precondition the behaviour entries make with a real Underwalk cast."
+    },
+    {
+      "spell": 803985,
+      "auras": [
+        823764
+      ],
+      "reason": "Ghost Claw 803985 is a Shadow aura-only spell (SchoolMask 32, DmgClass magic) whose slow the level-60 dummy can resist outright (Unit::MagicSpellHitResult binary resist): the postpair rerun 20261130-203333 read the claw cast (cooldown 14232) but no aura after the 750 ms missile wait, while 20261130-203037 read it landed. beeg spellpen 823764 (Effect[0] target resistance -9999) is set on the caster before the cast, as every Ghost Claw behaviour entry does (phase_auras [823764, 1, caster, caster]); the 10000 spell hit rating already removes the miss roll."
     }
   ],
   "hit_casts": [],
