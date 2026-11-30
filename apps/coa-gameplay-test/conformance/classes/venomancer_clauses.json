@@ -127,7 +127,7 @@
       {
         "claim": "and increases your Physical Damage taken $s1%",
         "labels": [
-          "92144 effect_value 805095e0 #2"
+          "92144 behaviour_hit_ratio stack_damage"
         ]
       },
       {
@@ -1422,13 +1422,14 @@
       {
         "claim": "every $t1 sec",
         "labels": [
-          "560247 aura_amplitude_ms #1"
+          "560247 behaviour_metric_delta period_low",
+          "560247 behaviour_metric_delta period_high"
         ]
       },
       {
         "claim": "for $d",
         "labels": [
-          "560247 aura_duration_ms #2"
+          "560247 behaviour_metric_delta duration"
         ]
       }
     ],
@@ -1488,7 +1489,11 @@
       },
       {
         "claim": "to make your next Hivebreak free of cost",
-        "labels": []
+        "labels": [
+          "560264 cost_gate 572038 free_next without",
+          "560264 cost_gate 572038 free_next with",
+          "560264 cost_gate 572038 free_next with aura"
+        ]
       }
     ],
     "kind": "claim"
@@ -1881,7 +1886,8 @@
     "clause": "Give your allies spider pheromones, increasing their Agility by $s1.",
     "labels": [
       "680312 effect_value e0 #0",
-      "680312 aura_amount e0 #0"
+      "680312 aura_amount e0 #0",
+      "680312 behaviour_metric_delta agility"
     ],
     "kind": "claim"
   },
@@ -1896,7 +1902,15 @@
   {
     "spell": 680312,
     "clause": "Can be used in any form.",
-    "labels": [],
+    "labels": [
+      "680312 behaviour_metric_delta form_spider",
+      "680312 behaviour_metric_delta form_beetle",
+      "680312 behaviour_metric_delta form_weaver",
+      "680312 behaviour_metric_delta form_vizier",
+      "680312 cast_state control",
+      "680312 cast_state state",
+      "680312 cast_state allowed"
+    ],
     "kind": "claim"
   },
   {
@@ -2144,14 +2158,18 @@
     "spell": 681443,
     "clause": "Increases the Nature Resistance of all party and raid members by ${$m3}.",
     "labels": [
-      "681443 effect_value e2 #0"
+      "681443 effect_value e2 #0",
+      "681443 behaviour_metric_delta ally_resist"
     ],
     "kind": "claim"
   },
   {
     "spell": 681443,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "681443 behaviour_metric_delta no_stack",
+      "681443 behaviour_group_stack_cap"
+    ],
     "kind": "claim"
   },
   {
@@ -2459,7 +2477,12 @@
     "spell": 705970,
     "clause": "Increases all primary attributes by $s1% while in Beetle Form.",
     "labels": [
-      "705970 effect_value e0 #0"
+      "705970 behaviour_metric_delta stat_0",
+      "705970 behaviour_metric_delta stat_1",
+      "705970 behaviour_metric_delta stat_2",
+      "705970 behaviour_metric_delta stat_3",
+      "705970 behaviour_metric_delta stat_4",
+      "705970 behaviour_metric_delta stat_0_outside"
     ],
     "kind": "claim"
   },
@@ -2467,7 +2490,8 @@
     "spell": 705970,
     "clause": "In addition, increases your hit rating by $s2% of all primary attributes.",
     "labels": [
-      "705970 effect_value e1 #1"
+      "705970 behaviour_metric_delta hit_intellect",
+      "705970 behaviour_metric_delta hit_spirit"
     ],
     "kind": "claim"
   },
@@ -4834,7 +4858,9 @@
       },
       {
         "claim": "Clears Exposed Flesh stacks",
-        "labels": []
+        "labels": [
+          "803197 behaviour_metric_delta stacks_cleared"
+        ]
       }
     ],
     "kind": "claim"
@@ -4843,7 +4869,7 @@
     "spell": 803197,
     "clause": "and an additional $/1000;805095s2 sec per stack.",
     "labels": [
-      "803197 effect_value 805095e1 #2"
+      "803197 behaviour_metric_delta stack_duration"
     ],
     "kind": "claim"
   },
@@ -4894,7 +4920,7 @@
     "spell": 803210,
     "clause": "Reduces all damage taken by $s2%,",
     "labels": [
-      "803210 effect_value e1 #0"
+      "803210 behaviour_hit_ratio reduction"
     ],
     "kind": "claim"
   },
@@ -5044,7 +5070,8 @@
     "clause": "Increase the friendly target's armor by ${$m1+0}",
     "labels": [
       "803655 effect_value e0 #0",
-      "803655 aura_amount e0 #0"
+      "803655 aura_amount e0 #0",
+      "803655 behaviour_metric_delta armor"
     ],
     "kind": "claim"
   },
@@ -5056,7 +5083,8 @@
         "claim": "and all primary stats by $s2: Strength",
         "labels": [
           "803655 effect_value e1 #1",
-          "803655 aura_amount e1 #1"
+          "803655 aura_amount e1 #1",
+          "803655 behaviour_metric_delta stat_0"
         ]
       },
       {
@@ -5067,19 +5095,27 @@
       },
       {
         "claim": "and all primary stats by $s2: Agility",
-        "labels": []
+        "labels": [
+          "803655 behaviour_metric_delta stat_1"
+        ]
       },
       {
         "claim": "and all primary stats by $s2: Stamina",
-        "labels": []
+        "labels": [
+          "803655 behaviour_metric_delta stat_2"
+        ]
       },
       {
         "claim": "and all primary stats by $s2: Intellect",
-        "labels": []
+        "labels": [
+          "803655 behaviour_metric_delta stat_3"
+        ]
       },
       {
         "claim": "and all primary stats by $s2: Spirit",
-        "labels": []
+        "labels": [
+          "803655 behaviour_metric_delta stat_4"
+        ]
       }
     ],
     "kind": "claim"
@@ -5097,7 +5133,8 @@
     "clause": "Increase all nearby party and raid member's armor by ${$m1+0}",
     "labels": [
       "803657 effect_value e0 #0",
-      "803657 aura_amount e0 #0"
+      "803657 aura_amount e0 #0",
+      "803657 behaviour_metric_delta armor"
     ],
     "kind": "claim"
   },
@@ -5109,7 +5146,8 @@
         "claim": "and all primary stats by $s2: Strength",
         "labels": [
           "803657 effect_value e1 #1",
-          "803657 aura_amount e1 #1"
+          "803657 aura_amount e1 #1",
+          "803657 behaviour_metric_delta stat_0"
         ]
       },
       {
@@ -5120,19 +5158,27 @@
       },
       {
         "claim": "and all primary stats by $s2: Agility",
-        "labels": []
+        "labels": [
+          "803657 behaviour_metric_delta stat_1"
+        ]
       },
       {
         "claim": "and all primary stats by $s2: Stamina",
-        "labels": []
+        "labels": [
+          "803657 behaviour_metric_delta stat_2"
+        ]
       },
       {
         "claim": "and all primary stats by $s2: Intellect",
-        "labels": []
+        "labels": [
+          "803657 behaviour_metric_delta stat_3"
+        ]
       },
       {
         "claim": "and all primary stats by $s2: Spirit",
-        "labels": []
+        "labels": [
+          "803657 behaviour_metric_delta stat_4"
+        ]
       }
     ],
     "kind": "claim"
@@ -5829,16 +5875,21 @@
       {
         "claim": "for $d,",
         "labels": [
-          "807598 aura_duration_ms #0"
+          "807598 behaviour_metric_delta duration"
         ]
       },
       {
         "claim": "Clears Exposed Flesh stacks",
-        "labels": []
+        "labels": [
+          "807598 behaviour_metric_delta stacks_cleared"
+        ]
       },
       {
         "claim": "to poison nearby enemies",
-        "labels": []
+        "labels": [
+          "807598 behaviour_metric_delta poison_near",
+          "807598 behaviour_metric_delta poison_far"
+        ]
       }
     ],
     "kind": "claim"
@@ -5847,7 +5898,7 @@
     "spell": 807598,
     "clause": "and an additional $/1000;805095s2 sec per cleared stack,",
     "labels": [
-      "807598 effect_value 805095e1 #1"
+      "807598 behaviour_metric_delta stack_duration"
     ],
     "kind": "claim"
   },
@@ -5859,13 +5910,14 @@
         "claim": "dealing ${$m1+0+$spn*0.1+$AP*0.05} Nature damage",
         "labels": [
           "807598 effect_value e0 #2",
-          "807598 aura_amount e0 #2"
+          "807598 behaviour_metric_delta damage"
         ]
       },
       {
         "claim": "every $t1 sec.",
         "labels": [
-          "807598 aura_amplitude_ms #3"
+          "807598 behaviour_metric_delta period_low",
+          "807598 behaviour_metric_delta period_high"
         ]
       }
     ],
@@ -5883,7 +5935,9 @@
       },
       {
         "claim": "Inject an enemy with nullifying toxin, interrupting them",
-        "labels": []
+        "labels": [
+          "805096 behaviour_metric_delta interrupt_stops_cast"
+        ]
       }
     ],
     "kind": "claim"
@@ -6505,21 +6559,25 @@
   {
     "spell": 805931,
     "clause": "3 Charges,",
-    "labels": [],
+    "labels": [
+      "805931 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
     "spell": 805931,
     "clause": "20 sec recharge",
-    "labels": [],
+    "labels": [
+      "805931 behaviour_charge_recharge"
+    ],
     "kind": "claim"
   },
   {
     "spell": 805931,
     "clause": "Regenerate your carapace, reducing your Physical damage taken by $s1%",
     "labels": [
-      "805931 effect_value e0 #0",
-      "805931 aura_amount e0 #0"
+      "805931 aura_amount e0 #0",
+      "805931 effect_value e0 #0"
     ],
     "kind": "claim"
   },

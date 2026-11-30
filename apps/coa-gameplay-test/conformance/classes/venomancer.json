@@ -3058,6 +3058,1376 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Runed Carapace 705961 keeps a 30 s timer per school of the hit (AscensionVenomancerEvents.cpp:226-233; Holy helper 503990, Fire helper 503989). In both phases the dummy hits the caster with a Holy Light of the Naaru 41394 300 ms after the cast point, which starts the Holy timer (still running in the second phase); in the second phase only, the striker hits it with a Fire spell 35916 (Molten Armor, 75 Fire) 3 s after the cast: the Fire helper 503989 (Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN, MiscValue 4 fire) is applied (0 before, 1 after) while the Holy timer runs, so the cooldown is per school. Paired with icd_blocked and icd_reopen. Reference search 2026-11-30: coa-history spell 705961 and 503989: 0 events in 186 logs (a passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Runed Carapace 29-87-0-6 \"Can only occur once every 30 sec per school of magic.\"; expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 680312,
+      "name": "Greater Spider Pheromones (Agility +77 on an ally)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "increasing their Agility by $s1.",
+      "trigger_spell": 680312,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "expected_gain": 77,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680312 Effect[0] aura 29 SPELL_AURA_MOD_STAT, MiscValue 1 (Agility), BasePoints 76 + 1 = +77 ($s1), Effect[0] 6 on TARGET_UNIT_CASTER_AREA_RAID (target 56, radius index 23), DurationIndex 30 (1800000 ms); no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc. The grouped ally's Agility is read before and after one real cast at the caster. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 680312 / Greater Spider Pheromones; the installed Spell.dbc governs."
+    },
+    {
+      "spell": 680312,
+      "name": "Greater Spider Pheromones (cast in Spider Form: Agility +77 on an ally)",
+      "kind": "metric_delta",
+      "variant": "form_spider",
+      "label_suffix": "form_spider",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 680312,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "setup_casts": [
+        800841
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "expected_gain": 77,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680312 Effect[0] aura 29 SPELL_AURA_MOD_STAT, MiscValue 1 (Agility), BasePoints 76 + 1 = +77 ($s1), Effect[0] 6 on TARGET_UNIT_CASTER_AREA_RAID (target 56, radius index 23), DurationIndex 30 (1800000 ms); no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc. The grouped ally's Agility is read before and after one real cast at the caster. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 680312 / Greater Spider Pheromones; the installed Spell.dbc governs. The caster casts Spider Form 800841 for real before the treatment cast; the buff must still land on the ally (gain 77), not be refused."
+    },
+    {
+      "spell": 680312,
+      "name": "Greater Spider Pheromones (cast in Beetle Form: Agility +77 on an ally)",
+      "kind": "metric_delta",
+      "variant": "form_beetle",
+      "label_suffix": "form_beetle",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 680312,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "expected_gain": 77,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680312 Effect[0] aura 29 SPELL_AURA_MOD_STAT, MiscValue 1 (Agility), BasePoints 76 + 1 = +77 ($s1), Effect[0] 6 on TARGET_UNIT_CASTER_AREA_RAID (target 56, radius index 23), DurationIndex 30 (1800000 ms); no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc. The grouped ally's Agility is read before and after one real cast at the caster. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 680312 / Greater Spider Pheromones; the installed Spell.dbc governs. The caster casts Beetle Form 803183 for real before the treatment cast; the buff must still land on the ally (gain 77), not be refused."
+    },
+    {
+      "spell": 680312,
+      "name": "Greater Spider Pheromones (cast in Weaver Form: Agility +77 on an ally)",
+      "kind": "metric_delta",
+      "variant": "form_weaver",
+      "label_suffix": "form_weaver",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 680312,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "setup_casts": [
+        804980
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "expected_gain": 77,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680312 Effect[0] aura 29 SPELL_AURA_MOD_STAT, MiscValue 1 (Agility), BasePoints 76 + 1 = +77 ($s1), Effect[0] 6 on TARGET_UNIT_CASTER_AREA_RAID (target 56, radius index 23), DurationIndex 30 (1800000 ms); no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc. The grouped ally's Agility is read before and after one real cast at the caster. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 680312 / Greater Spider Pheromones; the installed Spell.dbc governs. The caster casts Weaver Form 804980 for real before the treatment cast; the buff must still land on the ally (gain 77), not be refused. The form needs its specialization spell 706940 (a talent grant) learned first.",
+      "learn": [
+        706940
+      ]
+    },
+    {
+      "spell": 680312,
+      "name": "Greater Spider Pheromones (cast in Vizier Form: Agility +77 on an ally)",
+      "kind": "metric_delta",
+      "variant": "form_vizier",
+      "label_suffix": "form_vizier",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 680312,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "setup_casts": [
+        800912
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "expected_gain": 77,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680312 Effect[0] aura 29 SPELL_AURA_MOD_STAT, MiscValue 1 (Agility), BasePoints 76 + 1 = +77 ($s1), Effect[0] 6 on TARGET_UNIT_CASTER_AREA_RAID (target 56, radius index 23), DurationIndex 30 (1800000 ms); no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc. The grouped ally's Agility is read before and after one real cast at the caster. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 680312 / Greater Spider Pheromones; the installed Spell.dbc governs. The caster casts Vizier Form 800912 for real before the treatment cast; the buff must still land on the ally (gain 77), not be refused. The form needs its specialization spell 504798 (a talent grant) learned first.",
+      "learn": [
+        504798
+      ]
+    },
+    {
+      "spell": 681443,
+      "name": "Shadra's Boon (ally Nature resistance +60)",
+      "kind": "metric_delta",
+      "variant": "ally_resist",
+      "label_suffix": "ally_resist",
+      "quote": "Increases the Nature Resistance of all party and raid members by ${$m3}.",
+      "trigger_spell": 60235,
+      "gate_spell": 681443,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "681443 Effect[2] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER, aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE, MiscValue 8 (Nature), radius index 23; ${$m3} = 60 at the reference level (packet). The passive is learned between the phases (60235 Greatness is the harmless timed self-cast in both phases, the Ranger Defense of the Ancients 705094 shape). Reference search 2026-11-30: ~/CoaServer/reference and coa-history grep for 681443 / Shadra's Boon; the installed Spell.dbc governs. The grouped ally's Nature resistance (school 3) before the learn (control) and after."
+    },
+    {
+      "spell": 681443,
+      "name": "Shadra's Boon (does not stack with Nature Resistance 10596)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 681443,
+      "learn": [
+        10596
+      ],
+      "target": "caster",
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "expected_gain": 30,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "681443 Effect[2] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER, aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE, MiscValue 8 (Nature), radius index 23; ${$m3} = 60 at the reference level (packet). The passive is learned between the phases (60235 Greatness is the harmless timed self-cast in both phases, the Ranger Defense of the Ancients 705094 shape). Reference search 2026-11-30: ~/CoaServer/reference and coa-history grep for 681443 / Shadra's Boon; the installed Spell.dbc governs. Nature Resistance 10596 is the passive Effect[0] 65 area aura, the same aura 143 with MiscValue 8, BasePoints 29 + 1 = +30; it is learned before both phases so the caster reads base + 30 in the before phase; the exclusive aura type keeps the highest amount (Unit::GetMaxPositiveAuraModifierByMiscMask), so after Shadra's Boon the caster reads +60 (gain 30); a stacked reading would gain 60 (+90 total)."
+    },
+    {
+      "spell": 681443,
+      "name": "Shadra's Boon (group stack cap with Nature Resistance 10596)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 2,
+      "partner": 10596,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.01,
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "wait_ms": 1500,
+      "observe_source": "681443 Effect[2] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER, aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE, MiscValue 8 (Nature), radius index 23; ${$m3} = 60 at the reference level (packet). The passive is learned between the phases (60235 Greatness is the harmless timed self-cast in both phases, the Ranger Defense of the Ancients 705094 shape). Reference search 2026-11-30: ~/CoaServer/reference and coa-history grep for 681443 / Shadra's Boon; the installed Spell.dbc governs. Nature Resistance 10596 is the passive Effect[0] 65 area aura, the same aura 143 with MiscValue 8, BasePoints 29 + 1 = +30 (Ranger Wild Blessing 681539 no_stack entry). The exclusive aura type keeps the highest amount (Unit::GetMaxPositiveAuraModifierByMiscMask), so the combined Nature resistance after both are learned stays at the baseline + 60, not + 90 (relation additive)."
+    },
+    {
+      "spell": 803197,
+      "name": "Regrow Exoskeleton (clears the Exposed Flesh stacks)",
+      "kind": "metric_delta",
+      "variant": "stacks_cleared",
+      "label_suffix": "stacks_cleared",
+      "quote": "Clears Exposed Flesh stacks",
+      "trigger_spell": 803197,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "phase_auras": [
+        [
+          805095,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805095
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803197 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, BasePoints -21 + 1 = -20 ($s1), DurationIndex 28 = 5000 ms ($d), CasterAuraSpell 803183 (Beetle Form); Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms ($/1000;805095s2 = 1 sec per stack), StackAmount 10. AscensionVenomancerAbilities.cpp:117-123 counts and clears the Exposed Flesh stacks at the cast, :393-397 adds 1000 ms per cleared stack to the aura's duration. Five stacks of Exposed Flesh are set on the caster as a precondition fixture (the clause's subject is the clearing, not how the stacks are gained) in both phases; the before phase withholds the cast (control, 5 stacks), the after phase casts Regrow Exoskeleton in Beetle Form (a real Beetle Form cast): 0 stacks. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 803197,
+      "name": "Regrow Exoskeleton (5 Exposed Flesh stacks: the aura lasts 5 s + 5 x 1 s, held at 9.4 s and gone by 10.5 s)",
+      "kind": "metric_delta",
+      "variant": "stack_duration",
+      "label_suffix": "stack_duration",
+      "quote": "and an additional $/1000;805095s2 sec per stack.",
+      "trigger_spell": 803197,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "phase_auras": [
+        [
+          805095,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803197
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9300,
+          9700
+        ],
+        "expired": [
+          10400,
+          10900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "803197 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, BasePoints -21 + 1 = -20 ($s1), DurationIndex 28 = 5000 ms ($d), CasterAuraSpell 803183 (Beetle Form); Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms ($/1000;805095s2 = 1 sec per stack), StackAmount 10. AscensionVenomancerAbilities.cpp:117-123 counts and clears the Exposed Flesh stacks at the cast, :393-397 adds 1000 ms per cleared stack to the aura's duration. With 5 stacks set as a precondition fixture the aura lasts 5000 + 5 x 1000 = 10000 ms: it is on the caster when read 9300 to 9700 ms after the cast (game time; 9000 ms is 10% under) and gone when read 10400 to 10900 ms after it (11000 ms is 10% over), so neither the unextended 5000 ms nor a doubled extension passes. The before phase withholds the cast (control: absent). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 807598,
+      "name": "Expulsion (no stacks: the poison lasts 5 s, held at 4.6 s and gone by 5.5 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d,",
+      "trigger_spell": 807598,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "metric": "aura",
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 807598,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 4600,
+      "expiry_wait_ms": 900,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          4500,
+          4900
+        ],
+        "expired": [
+          5400,
+          5900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ($t1 = 1 sec), BasePoints 73, DieSides 2, DurationIndex 28 = 5000 ms ($d), TARGET_SRC_CASTER + TARGET_UNIT_SRC_AREA_ENEMY (radius index 14), CasterAuraSpell 803183 (Beetle Form), AscensionVenomancerData.h:237 coefficients 0.10 spell power and 0.05 attack power; Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack. 0 stacks of Exposed Flesh set as a precondition fixture: the poison lasts 5000 ms and is on the dummy 3 yd away when read 4500 to 4900 ms after the cast (game time, 4500 ms is 10% under) and gone when read 5400 to 5900 ms after it (5500 ms is 10% over). The before phase withholds the cast (control: absent). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs. Beetle Form 803183 (the spell's CasterAuraSpell) is cast for real before the treatment cast and the rage is refilled after it (refill_power_after_setup_casts): the harness's own Beetle Form fixture set after the power resets the caster's rage to 0 and the cast is refused with SPELL_FAILED_NO_POWER (85), measured in the first attempts.",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      }
+    },
+    {
+      "spell": 807598,
+      "name": "Expulsion (5 cleared stacks: 5 s + 5 x 1 s, held at 9.4 s and gone by 10.5 s)",
+      "kind": "metric_delta",
+      "variant": "stack_duration",
+      "label_suffix": "stack_duration",
+      "quote": "and an additional $/1000;805095s2 sec per cleared stack,",
+      "trigger_spell": 807598,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "metric": "aura",
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 807598,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9300,
+          9700
+        ],
+        "expired": [
+          10400,
+          10900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ($t1 = 1 sec), BasePoints 73, DieSides 2, DurationIndex 28 = 5000 ms ($d), TARGET_SRC_CASTER + TARGET_UNIT_SRC_AREA_ENEMY (radius index 14), CasterAuraSpell 803183 (Beetle Form), AscensionVenomancerData.h:237 coefficients 0.10 spell power and 0.05 attack power; Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack. 5 stacks of Exposed Flesh set as a precondition fixture: the poison lasts 10000 ms and is on the dummy 3 yd away when read 9300 to 9700 ms after the cast (game time, 9000 ms is 10% under) and gone when read 10400 to 10900 ms after it (11000 ms is 10% over). The before phase withholds the cast (control: absent). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs. Beetle Form 803183 (the spell's CasterAuraSpell) is cast for real before the treatment cast and the rage is refilled after it (refill_power_after_setup_casts): the harness's own Beetle Form fixture set after the power resets the caster's rage to 0 and the cast is refused with SPELL_FAILED_NO_POWER (85), measured in the first attempts.",
+      "phase_auras": [
+        [
+          805095,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      }
+    },
+    {
+      "spell": 807598,
+      "name": "Expulsion (clears the Exposed Flesh stacks)",
+      "kind": "metric_delta",
+      "variant": "stacks_cleared",
+      "label_suffix": "stacks_cleared",
+      "quote": "Clears Exposed Flesh stacks",
+      "trigger_spell": 807598,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "phase_auras": [
+        [
+          805095,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805095
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ($t1 = 1 sec), BasePoints 73, DieSides 2, DurationIndex 28 = 5000 ms ($d), TARGET_SRC_CASTER + TARGET_UNIT_SRC_AREA_ENEMY (radius index 14), CasterAuraSpell 803183 (Beetle Form), AscensionVenomancerData.h:237 coefficients 0.10 spell power and 0.05 attack power; Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack. Five stacks set as a precondition fixture in both phases; the before phase withholds the cast (control: 5 stacks), the after phase casts Expulsion in Beetle Form: 0 stacks. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs. Beetle Form 803183 (the spell's CasterAuraSpell) is cast for real before the treatment cast and the rage is refilled after it (refill_power_after_setup_casts): the harness's own Beetle Form fixture set after the power resets the caster's rage to 0 and the cast is refused with SPELL_FAILED_NO_POWER (85), measured in the first attempts.",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      }
+    },
+    {
+      "spell": 807598,
+      "name": "Expulsion (poisons the dummy 3 yd away)",
+      "kind": "metric_delta",
+      "variant": "poison_near",
+      "label_suffix": "poison_near",
+      "quote": "to poison nearby enemies",
+      "trigger_spell": 807598,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "metric": "aura",
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 807598,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ($t1 = 1 sec), BasePoints 73, DieSides 2, DurationIndex 28 = 5000 ms ($d), TARGET_SRC_CASTER + TARGET_UNIT_SRC_AREA_ENEMY (radius index 14), CasterAuraSpell 803183 (Beetle Form), AscensionVenomancerData.h:237 coefficients 0.10 spell power and 0.05 attack power; Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack. The dummy stands 3 yd from the caster (inside the radius): the poison is on it 1500 ms after the cast; the before phase withholds the cast (control: absent). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs. Beetle Form 803183 (the spell's CasterAuraSpell) is cast for real before the treatment cast and the rage is refilled after it (refill_power_after_setup_casts): the harness's own Beetle Form fixture set after the power resets the caster's rage to 0 and the cast is refused with SPELL_FAILED_NO_POWER (85), measured in the first attempts.",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      }
+    },
+    {
+      "spell": 807598,
+      "name": "Expulsion (does not poison the dummy 20 yd away)",
+      "kind": "metric_delta",
+      "variant": "poison_far",
+      "label_suffix": "poison_far",
+      "quote": "to poison nearby enemies",
+      "trigger_spell": 807598,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "dummy_distance": 20,
+      "cast_power": 1000,
+      "metric": "aura",
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 807598,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ($t1 = 1 sec), BasePoints 73, DieSides 2, DurationIndex 28 = 5000 ms ($d), TARGET_SRC_CASTER + TARGET_UNIT_SRC_AREA_ENEMY (radius index 14), CasterAuraSpell 803183 (Beetle Form), AscensionVenomancerData.h:237 coefficients 0.10 spell power and 0.05 attack power; Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack. SpellRadius index 14 = 8 yd (SpellRadius.dbc), about 11.9 yd with the combat reaches of caster and dummy and the player area leeway (Spell.cpp:9437-9442, :1398-1402, as measured for Cultist 804056); the dummy stands 20 yd away, beyond it: no poison 1500 ms after the cast, where the near dummy of poison_near is poisoned. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs. Beetle Form 803183 (the spell's CasterAuraSpell) is cast for real before the treatment cast and the rage is refilled after it (refill_power_after_setup_casts): the harness's own Beetle Form fixture set after the power resets the caster's rage to 0 and the cast is refused with SPELL_FAILED_NO_POWER (85), measured in the first attempts.",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      }
+    },
+    {
+      "spell": 560247,
+      "name": "Locust Swarm (the aura lasts 10 s: held at 9.4 s and gone by 10.5 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d.",
+      "trigger_spell": 560247,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 560247
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 9400,
+      "expiry_wait_ms": 1100,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9300,
+          9700
+        ],
+        "expired": [
+          10400,
+          10900
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560247 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL (704271 Locust, a health leech), EffectAmplitude 2000 ($t1 = 2 sec), DurationIndex 1 = 10000 ms ($d), CasterAuraSpell 803183 (Beetle Form), cooldown 30 s. One real cast: the aura is on the caster when read 9300 to 9700 ms after the cast (game time; 9000 ms is 10% under) and gone when read 10400 to 10900 ms after it (11000 ms is 10% over). Control (before): no cast, absent. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs. Beetle Form 803183 (the spell's CasterAuraSpell) is cast for real before the treatment cast and the rage is refilled after it (refill_power_after_setup_casts): the harness's own Beetle Form fixture set after the power resets the caster's rage to 0 and the cast is refused with SPELL_FAILED_NO_POWER (85), measured in the first attempts.",
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      }
+    },
+    {
+      "spell": 705970,
+      "name": "Magic Shell (Strength +15% in Beetle Form)",
+      "kind": "metric_delta",
+      "variant": "stat_0",
+      "label_suffix": "stat_0",
+      "quote": "Increases all primary attributes by $s1% while in Beetle Form.",
+      "trigger_spell": 803183,
+      "cast_in_before": false,
+      "gate_spell": 705970,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 40.0,
+      "expected": 46.0,
+      "expected_ratio": 1.15,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705970 AscensionVenomancerContracts.cpp:107-112 rewrites Effect[0] to SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE 15 (all stats, $s1 = 15) and Effect[1] to SPELL_AURA_MOD_RATING 3 on MiscValue 224 (hit melee, ranged, spell; $s2 = 3); AscensionVenomancerAuras.cpp:146-154 sets Effect[0] to 0 outside Beetle Form and Effect[1] to int(sum of all five primary stats x 3 / 100) (mentor ruling Q6: all five attributes, G-1). Live unrounded stat_exact for stat 0 (Strength) in Beetle Form before (control) and after a real learn of 705970: ratio 1.15 within 0.003 (excludes 1.0 and 1.30). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 705970,
+      "name": "Magic Shell (Agility +15% in Beetle Form)",
+      "kind": "metric_delta",
+      "variant": "stat_1",
+      "label_suffix": "stat_1",
+      "quote": "Increases all primary attributes by $s1% while in Beetle Form.",
+      "trigger_spell": 803183,
+      "cast_in_before": false,
+      "gate_spell": 705970,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 40.0,
+      "expected": 46.0,
+      "expected_ratio": 1.15,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705970 AscensionVenomancerContracts.cpp:107-112 rewrites Effect[0] to SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE 15 (all stats, $s1 = 15) and Effect[1] to SPELL_AURA_MOD_RATING 3 on MiscValue 224 (hit melee, ranged, spell; $s2 = 3); AscensionVenomancerAuras.cpp:146-154 sets Effect[0] to 0 outside Beetle Form and Effect[1] to int(sum of all five primary stats x 3 / 100) (mentor ruling Q6: all five attributes, G-1). Live unrounded stat_exact for stat 1 (Agility) in Beetle Form before (control) and after a real learn of 705970: ratio 1.15 within 0.003 (excludes 1.0 and 1.30). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 705970,
+      "name": "Magic Shell (Stamina +15% in Beetle Form)",
+      "kind": "metric_delta",
+      "variant": "stat_2",
+      "label_suffix": "stat_2",
+      "quote": "Increases all primary attributes by $s1% while in Beetle Form.",
+      "trigger_spell": 803183,
+      "cast_in_before": false,
+      "gate_spell": 705970,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 40.0,
+      "expected": 46.0,
+      "expected_ratio": 1.15,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705970 AscensionVenomancerContracts.cpp:107-112 rewrites Effect[0] to SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE 15 (all stats, $s1 = 15) and Effect[1] to SPELL_AURA_MOD_RATING 3 on MiscValue 224 (hit melee, ranged, spell; $s2 = 3); AscensionVenomancerAuras.cpp:146-154 sets Effect[0] to 0 outside Beetle Form and Effect[1] to int(sum of all five primary stats x 3 / 100) (mentor ruling Q6: all five attributes, G-1). Live unrounded stat_exact for stat 2 (Stamina) in Beetle Form before (control) and after a real learn of 705970: ratio 1.15 within 0.003 (excludes 1.0 and 1.30). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 705970,
+      "name": "Magic Shell (Intellect +15% in Beetle Form)",
+      "kind": "metric_delta",
+      "variant": "stat_3",
+      "label_suffix": "stat_3",
+      "quote": "Increases all primary attributes by $s1% while in Beetle Form.",
+      "trigger_spell": 803183,
+      "cast_in_before": false,
+      "gate_spell": 705970,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 40.0,
+      "expected": 46.0,
+      "expected_ratio": 1.15,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705970 AscensionVenomancerContracts.cpp:107-112 rewrites Effect[0] to SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE 15 (all stats, $s1 = 15) and Effect[1] to SPELL_AURA_MOD_RATING 3 on MiscValue 224 (hit melee, ranged, spell; $s2 = 3); AscensionVenomancerAuras.cpp:146-154 sets Effect[0] to 0 outside Beetle Form and Effect[1] to int(sum of all five primary stats x 3 / 100) (mentor ruling Q6: all five attributes, G-1). Live unrounded stat_exact for stat 3 (Intellect) in Beetle Form before (control) and after a real learn of 705970: ratio 1.15 within 0.003 (excludes 1.0 and 1.30). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 705970,
+      "name": "Magic Shell (Spirit +15% in Beetle Form)",
+      "kind": "metric_delta",
+      "variant": "stat_4",
+      "label_suffix": "stat_4",
+      "quote": "Increases all primary attributes by $s1% while in Beetle Form.",
+      "trigger_spell": 803183,
+      "cast_in_before": false,
+      "gate_spell": 705970,
+      "target": "caster",
+      "setup_casts": [
+        803183
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 40.0,
+      "expected": 46.0,
+      "expected_ratio": 1.15,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705970 AscensionVenomancerContracts.cpp:107-112 rewrites Effect[0] to SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE 15 (all stats, $s1 = 15) and Effect[1] to SPELL_AURA_MOD_RATING 3 on MiscValue 224 (hit melee, ranged, spell; $s2 = 3); AscensionVenomancerAuras.cpp:146-154 sets Effect[0] to 0 outside Beetle Form and Effect[1] to int(sum of all five primary stats x 3 / 100) (mentor ruling Q6: all five attributes, G-1). Live unrounded stat_exact for stat 4 (Spirit) in Beetle Form before (control) and after a real learn of 705970: ratio 1.15 within 0.003 (excludes 1.0 and 1.30). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 705970,
+      "name": "Magic Shell (Strength outside Beetle Form: no change)",
+      "kind": "metric_delta",
+      "variant": "stat_0_outside",
+      "label_suffix": "stat_0_outside",
+      "quote": "Increases all primary attributes by $s1% while in Beetle Form.",
+      "trigger_spell": 60235,
+      "gate_spell": 705970,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 40.0,
+      "expected": 40.0,
+      "expected_ratio": 1.0,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705970 AscensionVenomancerContracts.cpp:107-112 rewrites Effect[0] to SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE 15 (all stats, $s1 = 15) and Effect[1] to SPELL_AURA_MOD_RATING 3 on MiscValue 224 (hit melee, ranged, spell; $s2 = 3); AscensionVenomancerAuras.cpp:146-154 sets Effect[0] to 0 outside Beetle Form and Effect[1] to int(sum of all five primary stats x 3 / 100) (mentor ruling Q6: all five attributes, G-1). Control: with no Beetle Form the Strength ratio after the learn stays 1.0 (within 0.003, excludes 1.15). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 705970,
+      "name": "Magic Shell (hit rating 5 gains 3% of all primary attributes with Intellect +300)",
+      "kind": "metric_delta",
+      "variant": "hit_intellect",
+      "label_suffix": "hit_intellect",
+      "quote": "In addition, increases your hit rating by $s2% of all primary attributes.",
+      "trigger_spell": 60234,
+      "gate_spell": 705970,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 5
+      },
+      "before_expected": 0,
+      "expected": 21,
+      "expected_gain": 21,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705970 AscensionVenomancerContracts.cpp:107-112 rewrites Effect[0] to SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE 15 (all stats, $s1 = 15) and Effect[1] to SPELL_AURA_MOD_RATING 3 on MiscValue 224 (hit melee, ranged, spell; $s2 = 3); AscensionVenomancerAuras.cpp:146-154 sets Effect[0] to 0 outside Beetle Form and Effect[1] to int(sum of all five primary stats x 3 / 100) (mentor ruling Q6: all five attributes, G-1). Greatness 60234 adds 300 Intellect (a stat outside Strength and Agility) before both reads; outside Beetle Form the five reference stats (85, 53, 98, 93, 103) plus 300 sum to 732, 3% = 21.96, int 21; rating 5 is read before and after a real learn of 705970: gain 21 within 1 (a Strength and Agility only reading would gain 4, no gain 0). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 705970,
+      "name": "Magic Shell (hit rating 7 gains 3% of all primary attributes with Spirit +300)",
+      "kind": "metric_delta",
+      "variant": "hit_spirit",
+      "label_suffix": "hit_spirit",
+      "quote": "In addition, increases your hit rating by $s2% of all primary attributes.",
+      "trigger_spell": 60235,
+      "gate_spell": 705970,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 7
+      },
+      "before_expected": 0,
+      "expected": 21,
+      "expected_gain": 21,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705970 AscensionVenomancerContracts.cpp:107-112 rewrites Effect[0] to SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE 15 (all stats, $s1 = 15) and Effect[1] to SPELL_AURA_MOD_RATING 3 on MiscValue 224 (hit melee, ranged, spell; $s2 = 3); AscensionVenomancerAuras.cpp:146-154 sets Effect[0] to 0 outside Beetle Form and Effect[1] to int(sum of all five primary stats x 3 / 100) (mentor ruling Q6: all five attributes, G-1). Greatness 60235 adds 300 Spirit (a stat outside Strength and Agility) before both reads; outside Beetle Form the five reference stats (85, 53, 98, 93, 103) plus 300 sum to 732, 3% = 21.96, int 21; rating 7 is read before and after a real learn of 705970: gain 21 within 1 (a Strength and Agility only reading would gain 4, no gain 0). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 560247,
+      "name": "Locust Swarm (3 ticks by 7700 ms: period 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "period_low",
+      "label_suffix": "period_low",
+      "quote": "every $t1 sec",
+      "trigger_spell": 560247,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 704271,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 7700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560247 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL (704271 Locust, a health leech), EffectAmplitude 2000 ($t1 = 2 sec), DurationIndex 1 = 10000 ms ($d), CasterAuraSpell 803183 (Beetle Form), cooldown 30 s. The first tick lands one period (2000 ms) after the cast (no SPELL_ATTR5_EXTRA_INITIAL_PERIOD in Spell.dbc); with a period of 2000 ms the ticks of 704271 on the dummy 3 yd away number 3 when read 7700 ms after the cast, and a period 5% off reads 4. The before phase withholds the cast (control: 0). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the rage refilled after it, since the harness's own Beetle fixture set after the power resets the caster's rage to 0 (SPELL_FAILED_NO_POWER 85, measured in the first attempts). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 560247,
+      "name": "Locust Swarm (4 ticks by 8300 ms: period 2000 ms)",
+      "kind": "metric_delta",
+      "variant": "period_high",
+      "label_suffix": "period_high",
+      "quote": "every $t1 sec",
+      "trigger_spell": 560247,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 704271,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 8300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560247 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL (704271 Locust, a health leech), EffectAmplitude 2000 ($t1 = 2 sec), DurationIndex 1 = 10000 ms ($d), CasterAuraSpell 803183 (Beetle Form), cooldown 30 s. The first tick lands one period (2000 ms) after the cast (no SPELL_ATTR5_EXTRA_INITIAL_PERIOD in Spell.dbc); with a period of 2000 ms the ticks of 704271 on the dummy 3 yd away number 4 when read 8300 ms after the cast, and a period 5% off reads 3. The before phase withholds the cast (control: 0). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the rage refilled after it, since the harness's own Beetle fixture set after the power resets the caster's rage to 0 (SPELL_FAILED_NO_POWER 85, measured in the first attempts). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 807598,
+      "name": "Expulsion (3 ticks by 3800 ms: period 1000 ms)",
+      "kind": "metric_delta",
+      "variant": "period_low",
+      "label_suffix": "period_low",
+      "quote": "every $t1 sec.",
+      "trigger_spell": 807598,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807598,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ($t1 = 1 sec), BasePoints 73, DieSides 2, DurationIndex 28 = 5000 ms ($d), TARGET_SRC_CASTER + TARGET_UNIT_SRC_AREA_ENEMY (radius index 14), CasterAuraSpell 803183 (Beetle Form), AscensionVenomancerData.h:237 coefficients 0.10 spell power and 0.05 attack power; Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack. The first tick lands one period (1000 ms) after the cast (no SPELL_ATTR5_EXTRA_INITIAL_PERIOD in Spell.dbc); with a period of 1000 ms the ticks of 807598 on the dummy 3 yd away number 3 when read 3800 ms after the cast, and a period 5% off reads 4. The before phase withholds the cast (control: 0). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the rage refilled after it, since the harness's own Beetle fixture set after the power resets the caster's rage to 0 (SPELL_FAILED_NO_POWER 85, measured in the first attempts). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 807598,
+      "name": "Expulsion (4 ticks by 4200 ms: period 1000 ms)",
+      "kind": "metric_delta",
+      "variant": "period_high",
+      "label_suffix": "period_high",
+      "quote": "every $t1 sec.",
+      "trigger_spell": 807598,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807598,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 1000 ($t1 = 1 sec), BasePoints 73, DieSides 2, DurationIndex 28 = 5000 ms ($d), TARGET_SRC_CASTER + TARGET_UNIT_SRC_AREA_ENEMY (radius index 14), CasterAuraSpell 803183 (Beetle Form), AscensionVenomancerData.h:237 coefficients 0.10 spell power and 0.05 attack power; Exposed Flesh 805095 Effect[1] BasePoints 999 + 1 = 1000 ms per stack. The first tick lands one period (1000 ms) after the cast (no SPELL_ATTR5_EXTRA_INITIAL_PERIOD in Spell.dbc); with a period of 1000 ms the ticks of 807598 on the dummy 3 yd away number 4 when read 4200 ms after the cast, and a period 5% off reads 3. The before phase withholds the cast (control: 0). Beetle Form 803183 (CasterAuraSpell) is cast for real before the treatment cast and the rage refilled after it, since the harness's own Beetle fixture set after the power resets the caster's rage to 0 (SPELL_FAILED_NO_POWER 85, measured in the first attempts). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 680312,
+      "name": "Greater Spider Pheromones (usable in any form: Beetle Form held)",
+      "kind": "cast_state",
+      "quote": "Can be used in any form.",
+      "state_aura": 803183,
+      "control_spell": 800841,
+      "blocked_result": 68,
+      "observe_source": "680312 has no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc; the control spell Spider Form 800841 carries SPELL_ATTR0_NOT_SHAPESHIFTED and is refused with SPELL_FAILED_NOT_SHAPESHIFT (68) while the caster holds a form (a first run refused its second cast in Spider Form with 68). Beetle Form 803183 is the state aura set through the harness (applied by the dummy); the control is refused (68), the state stays on (1) and 680312 goes through (0). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 805096,
+      "name": "Nullifying Toxin (interrupts the enemy's cast)",
+      "kind": "metric_delta",
+      "variant": "interrupt_stops_cast",
+      "label_suffix": "interrupt_stops_cast",
+      "quote": "Inject an enemy with nullifying toxin, interrupting them",
+      "trigger_spell": 805096,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "target_casts_before": [
+        12051
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805096 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST on TARGET_UNIT_TARGET_ENEMY, EffectMechanic 26, DurationIndex 27 = 3000 ms, RecoveryTime 16000 ms (Spell.dbc). The dummy channels Evocation 12051 (8 s, interruptible Arcane channel) before each phase: without casting 805096 (control, cast_in_before false) casting reads 1; after casting 805096 it reads 0 (the Cultist Crushing Dissonance 804056 interrupt_stops_cast shape). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 92144,
+      "name": "Exposed Flesh (5 stacks: Physical damage taken +15%)",
+      "kind": "taken_hit",
+      "variant": "stack_damage",
+      "label_suffix": "stack_damage",
+      "judge": "damage_ratio",
+      "expected": 1.15,
+      "quote": "Hostile attacks against you now have a $805098h% chance to grant a stack of Exposed Flesh.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 500,
+      "learn": [
+        92144
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              805095,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              805095,
+              5
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Exposed Flesh 805095 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 1 (Physical), BasePoints 2 + 1 = +3% ($s1) per stack, StackAmount 10 (Spell.dbc); AscensionVenomancerContracts.cpp:74 only drops its Effect[2]. Void Zone 92559 (1000 Physical, DmgClass 0, neither misses nor crits) strikes the caster once per trial with no stacks (control) and with 5 stacks set as a precondition fixture (the clause's subject is the damage the stacks add, not how they are gained): 1000 and 1150, ratio 1.15 (a stack-blind +3% would read 1.03). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 805931,
+      "name": "Carapace Regeneration (3 charges, 20 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 20 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 20000,
+      "target": "caster",
+      "observe_source": "805931 has StackAmount 3 and CasterAuraSpell 803183 in Spell.dbc; its charges come from SpellCharges.dbc and SpellChargesCategory.dbc (read by the harness: max charges 3, recovery 20000 ms, see the report). Spends all 3 charges, confirms the 4th cast refused at 0 and brackets the recharge at 5% (19000 ms still 0, 21000 ms back to 1), excluding 10% off (18000 and 22000 ms) on both sides. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 560264,
+      "name": "Deadly Sting (the aura makes the next Hivebreak free)",
+      "kind": "cost_gate",
+      "variant": "free_next",
+      "label_suffix": "free_next",
+      "quote": "make your next Hivebreak within $560265d free of cost",
+      "gated_spell": 572038,
+      "resource": "power",
+      "reduction": 200,
+      "target": "dummy",
+      "talent_aura": 560265,
+      "cast_auras": [
+        {
+          "spell": 572038,
+          "auras": [
+            803183
+          ],
+          "reason": "Hivebreak 572038 needs Beetle Form 803183 on the caster (CasterAuraSpell); precondition fixture set before every cast, the subject is the cost effect of 560265"
+        }
+      ],
+      "observe_source": "Deadly Sting 560265 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -101 + 1 = -100% on the Hivebreak mask; Hivebreak 572038 costs 200 rage units (Spell.dbc ManaCost 200, PowerType 1). The caster's rage is set to 0 (the reduced cost): the cast is refused without 560265 (control), goes through with it set, and the aura is consumed by that cast so the next attempt is refused (the Ranger Highlander 707534 ready_free shape). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 803210,
+      "name": "Regenerative Properties (damage taken -5% with the exoskeleton intact)",
+      "kind": "taken_hit",
+      "variant": "reduction",
+      "label_suffix": "reduction",
+      "judge": "damage_ratio",
+      "health_loss": true,
+      "expected": 0.95,
+      "quote": "Reduces all damage taken by $s2%,",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 500,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            803210
+          ],
+          "auras": [
+            [
+              803211,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            803210
+          ],
+          "auras": [
+            [
+              803211,
+              0
+            ]
+          ]
+        }
+      ],
+      "observe_source": "803210 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -6 + 1 = -5% ($s2), made a dummy by AscensionVenomancerContracts.cpp:184-185; the reduction is applied by OnDamage (AscensionVenomancerContracts.cpp:465-468) while 803211 (the shattered state) is absent. Void Zone 92559 (1000 Physical, DmgClass 0) strikes the caster once per trial with 803210 unlearned (control, 1000) and learned (treatment); the shattered aura 803211 is removed before every trial so a shatter (10% per hit) in an earlier trial cannot remove the reduction: ratio 0.95. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 807598,
+      "name": "Expulsion (five ticks deal 5 x 85.9 Nature damage)",
+      "kind": "metric_delta",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "every $t1 sec.",
+      "trigger_spell": 807598,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807598,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 429.5,
+      "tolerance": 21.5,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 73, DieSides 2 ($m1 = 74 to 75, the token reads 74), EffectAmplitude 1000 ms, DurationIndex 28 = 5000 ms: five ticks; ${$m1+0+$spn*0.1+$AP*0.05} = 74 + 0.05 x 238 (reference attack power) + 0.1 x 0 (Nature spell power) = 85.9 per tick (AscensionVenomancerData.h:237 holds the coefficients 0.10 and 0.05). The caster's spell_damage_total of 807598 on the dummy 3 yd away, read 5600 ms after one real cast (before phase: no cast, 0), is 5 x 85.9 = 429.5 within 5% (21.5); one tick fewer reads about 344, a doubled value about 860. Beetle Form 803183 is cast for real before the treatment cast and the rage refilled after it (the harness's own Beetle fixture set after the power resets the rage to 0, SPELL_FAILED_NO_POWER 85). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+    },
+    {
+      "spell": 803655,
+      "name": "Beetle Pheromones (Strength +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_0",
+      "label_suffix": "stat_0",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803655,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803655 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 21 TARGET_UNIT_TARGET_ALLY. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803655/Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803655,
+      "name": "Beetle Pheromones (Agility +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_1",
+      "label_suffix": "stat_1",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803655,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803655 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 21 TARGET_UNIT_TARGET_ALLY. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803655/Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803655,
+      "name": "Beetle Pheromones (Stamina +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_2",
+      "label_suffix": "stat_2",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803655,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803655 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 21 TARGET_UNIT_TARGET_ALLY. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803655/Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803655,
+      "name": "Beetle Pheromones (Intellect +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_3",
+      "label_suffix": "stat_3",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803655,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803655 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 21 TARGET_UNIT_TARGET_ALLY. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803655/Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803655,
+      "name": "Beetle Pheromones (Spirit +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_4",
+      "label_suffix": "stat_4",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803655,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803655 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 21 TARGET_UNIT_TARGET_ALLY. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803655/Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803655,
+      "name": "Beetle Pheromones (armor +309 on an ally)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "Increase the friendly target's armor by ${$m1+0}",
+      "trigger_spell": 803655,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 309,
+      "expected_gain": 309,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803655 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 21 TARGET_UNIT_TARGET_ALLY. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803655/Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape). The ally's armor gains 285 from the aura plus 2 per Agility point (Player::UpdateArmor adds GetStat(STAT_AGILITY) * 2, StatSystem.cpp:394) on the +12 Agility of effect 1: 285 + 24 = 309."
+    },
+    {
+      "spell": 803657,
+      "name": "Greater Beetle Pheromones (Strength +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_0",
+      "label_suffix": "stat_0",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803657,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803657 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 23. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803657/Greater Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803657,
+      "name": "Greater Beetle Pheromones (Agility +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_1",
+      "label_suffix": "stat_1",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803657,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803657 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 23. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803657/Greater Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803657,
+      "name": "Greater Beetle Pheromones (Stamina +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_2",
+      "label_suffix": "stat_2",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803657,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803657 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 23. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803657/Greater Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803657,
+      "name": "Greater Beetle Pheromones (Intellect +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_3",
+      "label_suffix": "stat_3",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803657,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803657 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 23. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803657/Greater Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803657,
+      "name": "Greater Beetle Pheromones (Spirit +12 on an ally)",
+      "kind": "metric_delta",
+      "variant": "stat_4",
+      "label_suffix": "stat_4",
+      "quote": "and all primary stats by $s2",
+      "trigger_spell": 803657,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "stat",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "expected_gain": 12,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803657 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 23. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803657/Greater Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape)."
+    },
+    {
+      "spell": 803657,
+      "name": "Greater Beetle Pheromones (armor +309 on an ally)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "Increase all nearby party and raid member's armor by ${$m1+0}",
+      "trigger_spell": 803657,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 309,
+      "expected_gain": 309,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803657 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE, MiscValue 1 (Physical), BasePoints 284 + 1 = +285 (${$m1+0}); Effect[1] aura 29 SPELL_AURA_MOD_STAT, MiscValue -1 (all primary stats), BasePoints 11 + 1 = +12 ($s2); DurationIndex 30 (1800000 ms); Effect[0] and [1] target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 23. A grouped ally player is the cast target (ADR 0212); the ally's stat is read before and after one real cast. Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for 803657/Greater Beetle Pheromones: see report.md; the installed Spell.dbc governs (Ranger twin 523493/523513 has the same effect values and a proven entry shape). The ally's armor gains 285 from the aura plus 2 per Agility point (Player::UpdateArmor adds GetStat(STAT_AGILITY) * 2, StatSystem.cpp:394) on the +12 Agility of effect 1: 285 + 24 = 309."
     }
   ],
   "player_observations": [],
