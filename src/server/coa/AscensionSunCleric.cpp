@@ -346,7 +346,7 @@ static bool IsBoss(Unit const* target)
 {
     Creature const* creature = target->ToCreature();
     return creature && !creature->GetOwnerGUID().IsPlayer() && (creature->IsDungeonBoss() ||
-        sObjectMgr->IsRaidEncounterKillCredit(creature->GetEntry()) ||
+        creature->isWorldBoss() || sObjectMgr->IsRaidEncounterKillCredit(creature->GetEntry()) ||
         creature->GetCreatureTemplate()->rank == CREATURE_ELITE_WORLDBOSS);
 }
 void Eclipse(Player* player, Unit* target, uint32 amount)
