@@ -3388,6 +3388,29 @@
     },
     {
       "spell": 560434,
+      "name": "Spirit Chaser (Reap critical share +10 points, pooled)",
+      "kind": "hit_ratio",
+      "variant": "reap_crit_rate_pooled",
+      "label_suffix": "reap_crit_rate_pooled",
+      "quote": "Increases the critical strike chance and critical damage of Reap, Deathchaser, and Wraithblade by $s1%.",
+      "expected": 1.0,
+      "observe_spell": 573303,
+      "control": {},
+      "treatment": {
+        "learn": [
+          560434
+        ]
+      },
+      "rate": "critical",
+      "expected_points": 10,
+      "trials": 120,
+      "parts": 120,
+      "refresh_stats": true,
+      "void_on_cast_failure": true,
+      "expected_source": "Spirit Chaser 560434 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE (MiscValue 7) BasePoints 9 + 1 = +10, Effect[1] aura 108 SPELLMOD_CRIT_DAMAGE_BONUS (MiscValue 15) BasePoints 14 + 1 = +15 (the tooltip says $s1 = 10 for both: owner question Q-r2-1, M-r2-10), class masks word 1 = 1 = Reap 573303 SpellFamilyFlags[1]. Reap 573303 DmgClass 2 (melee), physical. M-r1-16 a: probe Reap, not the periodic Deathchaser. Reference search 2026-11-30: coa-history 560434: see progress; nothing found beyond the tooltip and the DBC. Critical share of Reap hits without the talent (control) and with 560434 learned: +10 points, the 5%-or-2-points band. refresh_stats (ADR 1402, M-r5-4): the base set_skill steps refresh the stats, so the control's Reap crit share is the recomputed base (~7.53%, M-r6-4) instead of the clamped 0 of prove-09. Pooled proof (G-20 step 2, M-r7-8; ADR 0195 parts): lot B prove-19's 300-trial crit_rate step read 'measured' (+7.33 / +8.33 points) and asked about 3,061-3,543 hits per arm; 30 parts of 120 trials give 3,600 per arm. Lot B prove-20 at 30 parts (4,980 hits per arm) read +10.36 (99% +8.44..+12.29) and +11.61 (+9.77..+13.44), not judged: half-width 1.92 / 1.84 above 1 (half the band), the verdict asking 112 / 102 parts; 120 parts (~19,900 hits per arm). 30 parts took 52-64 s of gameplay per run."
+    },
+    {
+      "spell": 560434,
       "kind": "hit_ratio",
       "name": "Spirit Chaser (Reap critical damage, forced crits)",
       "variant": "reap_crit_damage",
@@ -5161,6 +5184,49 @@
       "expected": 1.25,
       "weapon_set": "Soul",
       "observe_source": "Anima Ambusher 705424 Effect[0] aura 354 EffectBasePoints 24 + 1 = 25, EffectTriggerSpell 705425; Anima Ambush 705425 Effect[0] aura 3 periodic damage, EffectAmplitude 1000, DurationIndex 28 = 5000 ms. spell_ascension_reaper_anima_ambusher on 803742 (AscensionReaperAnimaAmbusher.cpp:21-35, rev_20260928_21_reaper_anima_ambusher.sql) casts 705425 with base point = 25% of the Spectre Stride hit after it lands. Tooltip: (5000 x 1000 / 1000 ms) ... = 5 ticks x 25% = 125% of the hit: expected 1.25 (ADR 1404, M-r5-9 b). Spectre Stride hit 803742 cast without (control) and with 705424 (auras); 705425's spell_damage_total on the dummy over wait_ms 5500 against the hit. Reference search 2026-11-30: coa-history Anima Ambusher: 0 events in 186 logs."
+    },
+    {
+      "spell": 520056,
+      "kind": "metric_delta",
+      "name": "Soul Generator (Murder crit generates 1 additional Reaped Soul)",
+      "variant": "murder_crit_soul",
+      "label_suffix": "murder_crit_soul",
+      "quote": "Critical strikes with Murder now generate 1 additional Reaped Soul.",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "force_crit": "spell",
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1209023,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Soul Generator 520056 (Effect[0] aura 108, Effect[1] aura 42 -> 359019). Resource rules (AscensionCustomResourceData.h:403-410, ResourceGainRule fields :98-110): Murder 504622 gains 1 Reaped Soul 500363 on FirstSuccessfulHostileTarget with RequiredAuraSpellId 706731 (Soul Collector, granted to class 30 at level 1: AscensionCustomClassData.h:755, AscensionLiveBaselineData.h:301; checked with player->HasAura in AscensionCompat.cpp:3464) and 1 more on FirstCriticalDamagingHit with RequiredAuraSpellId 520056. Each phase sets 500363 to 1 stack, then Murder at the dummy with a forced spell crit (504622 DmgClass 1, Shadow; cost 300 Runic Power paid by the fixture). Before (520056 not learned): 1 + 1 (Soul Collector) = 2 stacks. After (520056 learned): 1 + 1 + 1 = 3 stacks. Incorrect test corrected: lot B prove-20 stated 1 / 2 without the class-30 Soul Collector grant (read 2 / 3). 3 stacks would convert to Soul Infusion, so the base stays at 1. Precision 1209023 (+8% melee and spell hit) on the caster forces the hit; 823764 against resists. Reference search 2026-11-30: coa-history Soul Generator: 0 events in 186 logs."
     }
   ],
   "player_observations": [],
