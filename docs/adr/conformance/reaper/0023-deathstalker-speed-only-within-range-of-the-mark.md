@@ -1,4 +1,4 @@
-# 0019. Deathstalker speed only within range of the mark
+# 0023. Deathstalker speed only within range of the mark
 
 - Status: accepted (mentor M-r10-1, 2026-11-30)
 - Date: 2026-11-30

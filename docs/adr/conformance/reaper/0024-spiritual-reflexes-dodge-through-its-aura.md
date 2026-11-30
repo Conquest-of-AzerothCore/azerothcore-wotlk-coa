@@ -1,4 +1,4 @@
-# 0020. Spiritual Reflexes grants its dodge through its aura
+# 0024. Spiritual Reflexes grants its dodge through its aura
 
 - Status: accepted (mentor M-r10-4, 2026-11-30)
 - Date: 2026-11-30

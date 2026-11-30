@@ -1,4 +1,4 @@
-# 0018. The Jailer's Call scales with attack power
+# 0022. The Jailer's Call scales with attack power
 
 - Status: accepted (mentor M-r10-2, 2026-11-30)
 - Date: 2026-11-30
