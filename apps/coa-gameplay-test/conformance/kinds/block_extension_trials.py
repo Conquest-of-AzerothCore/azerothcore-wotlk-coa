@@ -308,7 +308,8 @@ def cast_trigger_spec(entry: dict) -> tuple[BlockExtensionSpec, CastTrigger]:
     unknown = set(entry) - CAST_TRIGGER_ENTRY_KEYS
     if unknown:
         raise ValueError(f'{entry["spell"]} {KIND} with {CAST_TRIGGER} does not take {sorted(unknown)}')
-    spec = block_extension_spec({**entry, 'shield': 0, 'strike_spell': 0})
+    spec = block_extension_spec({**{key: value for key, value in entry.items() if key != CAST_TRIGGER},
+                                 'shield': 0, 'strike_spell': 0})
     return spec, cast_trigger_of(spec.spell, entry[CAST_TRIGGER])
 
 

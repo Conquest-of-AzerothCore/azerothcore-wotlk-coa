@@ -59,7 +59,7 @@ class FarTargetTests(unittest.TestCase):
             scenario_of(scythe_entry(target='caster'))
 
     def test_a_far_target_has_short_moves_toward_it_that_end_within_reach(self):
-        for raw in ({'dx': -45, 'moves': [-25, -18]}, {'dx': -45, 'moves': [-20, -20]},
+        for raw in ({'dx': -45, 'moves': [-25, -18]}, {'dx': -45, 'moves': [-20, -15]},
                     {'dx': -45, 'moves': [20, 20, 2]}, {'dx': -45, 'moves': []}, {'dx': 0, 'moves': [-2]},
                     {'dx': -120, 'moves': [-20]}, {'dx': -45, 'moves': [-20, -20, -2], 'entry': 0},
                     {'dx': -45}, {'dx': True, 'moves': [-1]}, {'dx': -45, 'moves': [-20, -20, -2], 'dy': 1}):
