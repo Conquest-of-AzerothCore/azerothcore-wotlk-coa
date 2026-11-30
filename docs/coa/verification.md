@@ -446,6 +446,10 @@ A simulated verdict can differ from a real-clock one for these reasons:
   its result, fails the batch. With one case running on a server that has not returned a result yet, it fails
   only that case. A real-pace retry is available only through the explicit diagnostic option. See
   [Server failures](#server-failures).
+- Simulated-only engine shortcuts: on the simulated clock, non-player objects on a map's update list that share
+  no phase with a lane or its actors are not updated (`CoAGameplayTest.FreezeUnseenWorld`, on by default), and
+  each map clears its marked-cells bitset only on the 30 s update-list recheck instead of on every update. Neither
+  shortcut runs on the real clock ([ADR 1394](../adr/1394-simulated-clock-tick-cuts-stay-behind-the-test-mode.md)).
 
 ### Accelerated verdicts and optional diagnostics
 
