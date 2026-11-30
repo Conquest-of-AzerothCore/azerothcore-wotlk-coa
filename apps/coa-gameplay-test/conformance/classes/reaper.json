@@ -394,6 +394,59 @@
       },
       "internal_cooldown_ms": 0,
       "sized_attempts": 8078
+    },
+    {
+      "aura": 301193,
+      "name": "Beyond Death",
+      "tooltip": "Dealing damage with |cFFFFFFFFReliquary of the Lost|r now has a $h% chance to launch an additional |cFFFFFFFFSoul Bolt|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 500631,
+        "target": "self"
+      },
+      "trigger_text": "Reliquary of the Lost",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 500618,
+      "events_per_proc": 1,
+      "events_exclude_trigger_casts": true,
+      "trial_casts": true,
+      "attempt_auras": [
+        {
+          "spell": 500363,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Reliquary of the Lost 500631 launches one Soul Bolt per Reaped Soul 500363 stack held at its cast (spell_reaper_reliquary_of_the_lost RememberSouls / Launch, AscensionReaperReliquary.cpp:50-66: no soul, no bolt and no 500618 cast); one stack before every cast keeps exactly one bolt, one 500618 cast and one landed 500627 hit per completed cast (the 500619/500620 bolts of a 2-3 soul cast are left out)"
+        },
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: beeg spellpen 823764 on the caster removes the binary resist of the Shadow Soul Bolt 500627 on the level-60 dummy, so every natural bolt lands and rolls"
+        }
+      ],
+      "proc_spell_source": "Tooltip 'launch an additional Soul Bolt': the proc casts the bolt 500618 (spell_proc 301193 with spell_script_names spell_ascension_reaper_talent_proc; the proc's 500618 missile is replaced by a direct 500627 hit by spell_reaper_beyond_death_bolt, AscensionReaperReliquary.cpp:85-98). A completed Reliquary cast with one Reaped Soul casts 500618 once itself (ReliquaryBolts, :21-41), so events_exclude_trigger_casts removes one 500618 per completed cast (ADR 1420, compare.player_casts for another event spell; tool lane b04204c3cb).",
+      "handler": "spell_ascension_reaper_talent_proc CheckProc (AscensionReaperTalentProcs.cpp:122-142) accepts only Soul Bolt 500627 for 301193 (Rules {301193, {500627}}, AscensionReaperTalentProcs.h:20); spell_proc 301193 (rev_20260926_16 / rev_1790304941011984869): ProcFlags 69652, SpellTypeMask 1, SpellPhaseMask 2, AttributesMask 2 (TRIGGERED_CAN_PROC), Chance 8, no Cooldown: one roll per landed 500627 hit. Trials are the completed Reliquary casts (trial_casts): each carries exactly one natural 500627 hit that rolls. The proc's own 500627 is cast with the talent as triggeredByAura (AscensionReaperReliquary.cpp:92) and SpellAuras.cpp:2244-2245 refuses a proc from an effect the aura itself triggered, so a proc-born hit does not roll and is not a trial; were it to roll, the rate per cast would be p/(1-p) = 8.7%, still inside the G-19 band (6-10%). Reference search 2026-11-30: coa-history Beyond Death: 0 events in 186 logs (G-9 note). Trigger target self (ADR 1425, G-12): Reliquary 500631 is a self cast (Effect[0]/[1] 6 with EffectImplicitTargetA 1); its bolts 500618 are cast by the caster on itself (ReliquaryBolts, AscensionReaperReliquary.cpp:21-41) and their missile picks the dummy. Risks (tool1 batch 6): a proc-born 500627 cannot roll (triggeredByAura, SpellAuras.cpp:2244-2245), trials are the completed casts; one Reaped Soul per cast keeps one natural bolt (no 500619/500620).",
+      "dbc": {
+        "301193": {
+          "ProcChance": 8,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "301193": {
+          "ProcFlags": 69652,
+          "Chance": 8,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "sized_attempts": 13377
     }
   ],
   "triggers": [],
@@ -9569,8 +9622,11 @@
         800797,
         823764
       ],
-      "observe_source": "Anxiety 807776 Effect[0] aura 54 SPELL_AURA_MOD_HIT_CHANCE BasePoints -26 + 1 = -25 ($s1 = 25), DurationIndex 8 = 15000 ms, applied by Deathstalker 804054 Effect[1] to every creature type (Reaper ADR 0020, owner Q-r7-2, claim 311). One aggressive Kobold Vermin 6 (Humanoid, class level) melees the caster (Deathstalker marks one target, so one attacker carries Anxiety); every 8000 ms cycle the treatment arm sets Underwalk 800797 (Deathstalker's form 30 Stances) and 823764 (no resist of Anxiety) on the caster right before the Deathstalker cast at the attacker and cancels them after (caster_auras, ADR 1386). Sun Cleric Sun Down 572752 shape (attacker_miss_share, ADR 1189). G-20 step 1 (M-r7-8): 600000 ms per arm at the Kobold's 2000 ms swing, about 300 swings per arm, interval stated; the 2-point band needs a 99% half-width of 1 point, about 17,000 swings per arm at a 5% control and 30% treatment share (2.576^2 x (0.0475 + 0.21) / 0.01^2), so the full count is sized from this step's wall time. Reference search 2026-11-30: coa-history Anxiety: 0 events in 186 logs. one_sided_clamp (ADR 1419, mentor M-r10-5): a rise of 25 points from a ~5% control is judged against the 60% end only (prove-29 was unmeasured under the two-sided rule). G-20 full count (closing author, prove-32 pilot both runs: control 227 swings / 8 misses, treatment aura read 0 once at cycle 38 of 75 in both runs: one Deathstalker refresh did not land and the 8000 ms cycle let the earlier 15000 ms Anxiety lapse before the read -> unmeasured): cycle 7000 ms, so two cycles (14000 ms) stay inside one Anxiety, 250 cycles per arm (1750000 ms, under the 3600000 ms accelerated scenario cap), 27 parts pooled: about 660 swings per arm per part at the pilot's 0.378 swings/s, about 17,900 per arm, the 99% half-width of 1 point at a 3.5% control and ~28.5% treatment share (2.576^2 x (0.034 + 0.204) / 0.01^2 = 15,800).",
-      "one_sided_clamp": true
+      "observe_source": "Anxiety 807776 Effect[0] aura 54 SPELL_AURA_MOD_HIT_CHANCE BasePoints -26 + 1 = -25 ($s1 = 25), DurationIndex 8 = 15000 ms, applied by Deathstalker 804054 Effect[1] to every creature type (Reaper ADR 0020, owner Q-r7-2, claim 311). One aggressive Kobold Vermin 6 (Humanoid, class level) melees the caster (Deathstalker marks one target, so one attacker carries Anxiety); every 8000 ms cycle the treatment arm sets Underwalk 800797 (Deathstalker's form 30 Stances) and 823764 (no resist of Anxiety) on the caster right before the Deathstalker cast at the attacker and cancels them after (caster_auras, ADR 1386). Sun Cleric Sun Down 572752 shape (attacker_miss_share, ADR 1189). G-20 step 1 (M-r7-8): 600000 ms per arm at the Kobold's 2000 ms swing, about 300 swings per arm, interval stated; the 2-point band needs a 99% half-width of 1 point, about 17,000 swings per arm at a 5% control and 30% treatment share (2.576^2 x (0.0475 + 0.21) / 0.01^2), so the full count is sized from this step's wall time. Reference search 2026-11-30: coa-history Anxiety: 0 events in 186 logs. one_sided_clamp (ADR 1419, mentor M-r10-5): a rise of 25 points from a ~5% control is judged against the 60% end only (prove-29 was unmeasured under the two-sided rule). G-20 full count (closing author, prove-32 pilot both runs: control 227 swings / 8 misses, treatment aura read 0 once at cycle 38 of 75 in both runs: one Deathstalker refresh did not land and the 8000 ms cycle let the earlier 15000 ms Anxiety lapse before the read -> unmeasured): cycle 7000 ms, so two cycles (14000 ms) stay inside one Anxiety, 250 cycles per arm (1750000 ms, under the 3600000 ms accelerated scenario cap), 27 parts pooled: about 660 swings per arm per part at the pilot's 0.378 swings/s, about 17,900 per arm, the 99% half-width of 1 point at a 3.5% control and ~28.5% treatment share (2.576^2 x (0.034 + 0.204) / 0.01^2 = 15,800). clear_auras [807776] (ADR 1427, G-14): prove-33 read the treatment aura 0 at 84 / 1516 of 6777 cycle ends (a Deathstalker recast on a target still carrying Anxiety did not reliably keep it), so Anxiety is removed from the attacker right before every treatment cast; the fresh cast then applies a full 15000 ms Anxiety that outlasts the 7000 ms cycle. Expected +25 points (DBC BasePoints -26 + 1), unchanged.",
+      "one_sided_clamp": true,
+      "clear_auras": [
+        807776
+      ]
     },
     {
       "spell": 712484,
@@ -19998,6 +20054,112 @@
         "slot": 4,
         "rejected_before": false
       }
+    },
+    {
+      "spell": 705436,
+      "kind": "metric_delta",
+      "quote": "your chance to dodge attacks is increased by $707454s1% and dodging an attack unleashes Soul Harvest on the target.",
+      "trigger_spell": 805718,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "name": "Spiritual Reflexes (one Soul Harvest per dodge below 35% health)",
+      "variant": "harvest_on_dodge",
+      "label_suffix": "harvest_on_dodge",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573050
+      },
+      "phase_auras": [
+        [
+          10020,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 300000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true
+      },
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "melee_attacks_taken",
+        "fields": {
+          "target": "striker",
+          "victim_state": 2
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "tolerance": 0.1,
+      "wait_ms": 30000,
+      "observe_source": "Spiritual Reflexes 705436: 'dodging an attack unleashes Soul Harvest on the target'. aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp) CheckProc: the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it, PROC_HIT_DODGE and a valid attacker; the proc casts Soul Harvest 573050 at the attacker (spell_proc 705436 ProcFlags 40 taken melee auto attack and taken melee-class spell, HitMask 16 dodge, Chance 100). 707454's own aura 42 has ProcFlags 0 and no spell_proc row, so it never procs (ADR 0024, one path). Design 3 (design 2 was void in prove-32: the aggressive striker engaged at spawn and the weapon equip was refused in combat; now the striker is defensive and melees the caster only after its strike in each phase, strike.attack_after, ADR 1426, mentor/tool lane G-13; reading window 30000 ms, about 15 dodges, so one Soul Harvest still in flight at the read stays inside the 0.1 tolerance). Design 2 (design 1 counted Soul Harvest after three Strike 11976 spell strikes and read 0 in prove-30 with no read of whether they were dodged): the striker (creature 36, defensive) opens with one Light of the Naaru 41394 at the caster (Holy, magic: no melee proc, sets the combat) and then melees it; QA Test 100% Dodge 10020 and spellpen 823764 on the caster in both phases (precondition fixtures), caster held at 30% of 1,000,000 health with regeneration off (Soul Harvest heals 100% of its damage, so a 10000 health pool would cross 35% after a few procs). Reading: Soul Harvest 573050 damage hits divided by the dodged swings of the striker at the caster (melee_attacks_taken victim_state 2, SMSG_ATTACKERSTATEUPDATE) over the after phase (ratio_to_metric increments), 30000 ms per phase at its 2000 ms swing (about 15 dodges): 1.0 with the talent (one Soul Harvest per dodge; tolerance 0.1 covers one Soul Harvest still in flight at the read, Speed 10 over 3 yd), 0 without it (before phase)."
+    },
+    {
+      "spell": 705436,
+      "kind": "metric_delta",
+      "quote": "your chance to dodge attacks is increased by $707454s1% and dodging an attack unleashes Soul Harvest on the target.",
+      "trigger_spell": 805718,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "name": "Spiritual Reflexes (no Soul Harvest on a dodge at 50% health)",
+      "variant": "harvest_on_dodge_above_35",
+      "label_suffix": "harvest_on_dodge_above_35",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573050
+      },
+      "phase_auras": [
+        [
+          10020,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 500000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true
+      },
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "melee_attacks_taken",
+        "fields": {
+          "target": "striker",
+          "victim_state": 2
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 30000,
+      "observe_source": "Spiritual Reflexes 705436: 'dodging an attack unleashes Soul Harvest on the target'. aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp) CheckProc: the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it, PROC_HIT_DODGE and a valid attacker; the proc casts Soul Harvest 573050 at the attacker (spell_proc 705436 ProcFlags 40 taken melee auto attack and taken melee-class spell, HitMask 16 dodge, Chance 100). 707454's own aura 42 has ProcFlags 0 and no spell_proc row, so it never procs (ADR 0024, one path). Design 3 (design 2 was void in prove-32: the aggressive striker engaged at spawn and the weapon equip was refused in combat; now the striker is defensive and melees the caster only after its strike in each phase, strike.attack_after, ADR 1426, mentor/tool lane G-13; reading window 30000 ms, about 15 dodges, so one Soul Harvest still in flight at the read stays inside the 0.1 tolerance). Design 2 (design 1 counted Soul Harvest after three Strike 11976 spell strikes and read 0 in prove-30 with no read of whether they were dodged): the striker (creature 36, defensive) opens with one Light of the Naaru 41394 at the caster (Holy, magic: no melee proc, sets the combat) and then melees it; QA Test 100% Dodge 10020 and spellpen 823764 on the caster in both phases (precondition fixtures), caster held at 50% of 1,000,000 health with regeneration off (Soul Harvest heals 100% of its damage, so a 10000 health pool would cross 35% after a few procs). Reading: Soul Harvest 573050 damage hits divided by the dodged swings of the striker at the caster (melee_attacks_taken victim_state 2, SMSG_ATTACKERSTATEUPDATE) over the after phase (ratio_to_metric increments), 30000 ms per phase at its 2000 ms swing (about 15 dodges): 0 with and without the talent (control: no Soul Harvest above 35%)."
     }
   ],
   "player_observations": [],
