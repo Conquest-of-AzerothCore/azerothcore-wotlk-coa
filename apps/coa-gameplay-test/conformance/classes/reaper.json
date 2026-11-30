@@ -2764,6 +2764,122 @@
       "expire_ms": 6000,
       "void_on_cast_failure": true,
       "observe_source": "705416 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_EFFECT1 (MiscValue 3), BasePoints 29 + 1 = +30% ($s1), mask word 0 0x10000 = 560361 (SpellFamilyFlags[0] 65536). Doomrend 567532 Effect[2] 142 SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE 560361 with $m3 = 430 (EffectBasePoints[2] 429 + 1); 560361 Effect[0] aura 301 SPELL_AURA_SCHOOL_HEAL_ABSORB (MiscValue 127, DurationIndex 28 = 5000 ms) on the target. Soul Infusion, 3 Reaped Souls and 823764 set at each phase start. Absorb amount 430 without the talent, 430 x 1.3 = 559 with it. Triage K: the c0 passive probe read the wrong target (M-r1-16 a: probe the Doomrend absorb)."
+    },
+    {
+      "spell": 578130,
+      "name": "Greater Rite of Power (Strength +77)",
+      "kind": "metric_delta",
+      "variant": "caster_stat",
+      "label_suffix": "caster_stat",
+      "quote": "All raid and party members pass through a rite, increasing their Strength by $s2 for $d.",
+      "trigger_spell": 578130,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 84,
+      "expected": 161,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "578130 Effect[1] aura 29 SPELL_AURA_MOD_STAT (MiscValue 0, Strength), BasePoints 76 + 1 = 77 ($s2), TARGET_UNIT_CASTER_AREA_RAID (the caster is one of the raid and party members). The caster's stat 0 reads the reference 84 (class file reference_stats) uncast and 161 1000 ms after a real cast. The party member arm (an ally in the group) is not built here."
+    },
+    {
+      "spell": 680298,
+      "name": "Greater Rite of Resolve (Stamina +54)",
+      "kind": "metric_delta",
+      "variant": "caster_stat",
+      "label_suffix": "caster_stat",
+      "quote": "Perform a resolving rite upon all allies, increasing their Stamina by $s1 for $d.",
+      "trigger_spell": 680298,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 80,
+      "expected": 134,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "680298 Effect[0] aura 29 SPELL_AURA_MOD_STAT (MiscValue 2, Stamina), BasePoints 53 + 1 = 54 ($s1), TARGET_UNIT_CASTER_AREA_RAID (the caster is one of the raid and party members). The caster's stat 2 reads the reference 80 (class file reference_stats) uncast and 134 1000 ms after a real cast. The party member arm (an ally in the group) is not built here."
+    },
+    {
+      "spell": 704552,
+      "name": "Blood Knight (a Doomrend crit refunds a Reaped Soul)",
+      "kind": "metric_delta",
+      "variant": "crit_refund",
+      "label_suffix": "crit_refund",
+      "quote": "Critical strikes with Doomrend now refund a Reaped Soul.",
+      "trigger_spell": 567532,
+      "gate_spell": 704552,
+      "target": "dummy",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionClassContracts26To32Data.h:79 {30, 567531, 567532, 500363, 1, FirstCriticalDamagingHit, AuraStacks, 704552, 100}: a critical Doomrend hit grants one Reaped Soul while Blood Knight 704552 is known. Forced melee crits; Soul Infusion and 3 Reaped Souls set at each phase start (Doomrend consumes them, lot D shape): 0 Reaped Souls after the cast without the talent, 1 with it (Cultist Twilight's Call 301180 crit shape)."
+    },
+    {
+      "spell": 504537,
+      "kind": "metric_delta",
+      "trigger_spell": 504537,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 300,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "quote": "Damage dealt harvests a Soul Fragment, up to a maximum of 3.",
+      "name": "Crow's Harvest (Two dummies struck: 2 Fragments (no conversion))",
+      "variant": "two_targets_fragments",
+      "label_suffix": "two_targets_fragments",
+      "area_dummies": [
+        3
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "observe_source": "Crow's Harvest 504537 Effect[2] 64 TRIGGER_SPELL 504660 per target struck (TARGET_UNIT_CONE_ENEMY_54); 504660 Effect[1] triggers Soul Fragment 805077 on the caster. Three Fragments convert to one Reaped Soul 500363 at once (AscensionCompat.cpp:4081-4091, REAPER_SOUL_FRAGMENT_COST 3). Starting at 0 Fragments (M-r1-5). Two dummies struck: 2 Fragments (no conversion). Diagnostic for prove-07: four struck targets gave 2 Fragments and no Reaped Soul."
     }
   ],
   "player_observations": [],
