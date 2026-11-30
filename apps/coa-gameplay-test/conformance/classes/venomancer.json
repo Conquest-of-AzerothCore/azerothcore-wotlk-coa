@@ -278,12 +278,1418 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 805731,
+      "name": "Debilitating Venom",
+      "tooltip": "Activate |cffffffffDebilitating Venom|r for $d, giving your casts a $h% chance to inject a target and enemies around them with a crippling venom that slows their movement speed by $805895s1% for $805895d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805895,
+      "events_per_proc": 1,
+      "proc_spell_source": "805731 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805895 (Debilitating Venom helper 805895 (slow aura 33)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805731: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 30 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 805895; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805731: 2 casts and 2 aura applications in 2 logs; 805895: 3 applications and removals in 3 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805731": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805731": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 805775,
+      "name": "Adrenal Venom",
+      "tooltip": "Activate |cffffffffAdrenal Venom|r for $d, giving your casts a $h% chance to increase your haste by $805894s1% for $805894d, stacking $805894u times.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805894,
+      "events_per_proc": 1,
+      "proc_spell_source": "805775 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805894 (Adrenal Venom helper 805894 (haste aura 192)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805775: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 25 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 805894; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805775: 13 applications and 16 removals in 10-11 logs; 805894: 584 stack applications and 1418 refreshes in 19-21 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805775": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805775": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 805776,
+      "name": "Blight Venom",
+      "tooltip": "Activate |cffffffffBlight Venom|r for $d, giving your harmful spells and abilities a $h% chance to poison an enemy dealing ${($805896d*1000/$805896T1)*($805896m1*$<scalingbp>+$SP*.18)} Shadow Damage over $805896d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805896,
+      "events_per_proc": 1,
+      "proc_spell_source": "805776 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805896 (Blight Venom helper 805896 (periodic damage aura 3)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805776: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 30 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 805896; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805776: 52 cast starts and 51 applications in 32 logs; 805896: 193196 periodic damage events in 88 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805776": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805776": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 805777,
+      "name": "Nullifying Venom",
+      "tooltip": "Activate |cffffffffNullifying Venom|r for $d, giving your casts a $h% chance to reduce an enemy's casting speed by $805897s1% for $805897d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805897,
+      "events_per_proc": 1,
+      "proc_spell_source": "805777 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 805897 (Nullifying Venom helper 805897 (casting speed aura 65)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805777: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 30 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 805897; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805777: 4 removals and 3 failed casts in 3-4 logs; 805897: 152 refreshes and 136 removals in 6-12 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805777": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805777": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 805778,
+      "name": "Weakening Venom",
+      "tooltip": "Activate |cffffffffWeakening Venom|r for $d, giving your casts a $h% chance to deal ${$706000m2+$706000ppl2+$SP*.125} Shadow damage and reduce an enemy's attack power by ${-($706000ppl1+$706000m1)} for $706000d.\r\n\r\nYou can have a maximum of 2 unique |cffffffffVenoms|r active at a time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "trial_casts": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "your casts",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 706000,
+      "events_per_proc": 1,
+      "proc_spell_source": "805778 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 706000 (Weakening Venom helper 706000 (attack power aura 344 + school damage)); Spell.dbc.",
+      "handler": "spell_proc row rev_20260916_50_venomancer_venom_activation_procs.sql (805778: ProcFlags 87312, SpellTypeMask 7, SpellPhaseMask 1 CAST, Chance 0 after rev_20260919_20_coa_proc_chance_parity.sql so the DBC ProcChance 35 governs) with aura_ascension_venomancer_venom_proc (AscensionVenomancerVenomProcs.cpp:CheckCast, Trigger: a non-triggered cast of the owner at cast phase casts the helper 706000; the roll is the core ProcChance roll, so a completed trigger cast is one trial whether it hits or not). The trigger is Venom Fang 502903 (instant, 35 Energy, hostile). The activation is cast for real before the trials (cast_self_buff, 2 h duration). Reference search 2026-11-30 (coa-history spell, 186 logs): 805778: 43 casts and 43 applications in 30 logs; 706000: 20569 damage events and 14762 refreshes in 79-81 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "805778": {
+          "ProcChance": 35,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805778": {
+          "SchoolMask": 0,
+          "SpellFamilyName": 0,
+          "SpellFamilyMask0": 0,
+          "SpellFamilyMask1": 0,
+          "SpellFamilyMask2": 0,
+          "ProcFlags": 87312,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 1,
+          "HitMask": 0,
+          "AttributesMask": 0,
+          "DisableEffectsMask": 0,
+          "Chance": 0,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 705993,
+      "name": "Tome of Ahn'kahet",
+      "tooltip": "Damage and effective healing done now has an $h% chance to grant |cffffffffTome of Ahn'kahet|r for $504341d.@s:504341:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Damage and effective healing done",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 504341,
+      "events_per_proc": 1,
+      "proc_spell_source": "705993 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL; the script casts 504341 on the owner (AscensionVenomancerEvents.cpp:238, Cast(player,player,504341)); Spell.dbc.",
+      "handler": "rev_20260910_14_venomancer_completion.sql:5 (705993: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 set by rev_20261003_10_coa_script_rolled_proc_chance.sql so the script roll is the only one and aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:73-93: Check case 705993 passes a damage or effective healing event of the owner that is not a Venomancer copy and rolls Chance(player, 705993), roll_chance_i of the DBC ProcChance, which ignores spell mods). Trigger: Venom Fang 502903 (instant, hostile); each landed damage event of it on the dummy is one trial. Reference search 2026-11-30 (coa-history spell, 186 logs): 705993: 0 events (passive); 504341: 7607 applications and 7608 removals in 77 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "705993": {
+          "ProcChance": 8,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "705993": {
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "Chance": 100,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 503856,
+      "name": "Avatar of Shadra",
+      "tooltip": "Damage and healing done now has a $h% chance to apply |cffffffffCurse of Shadra|r for $504377d.\r\n\r\nDealing damage or healing with |cffffffffSerpent's Fang|r, |cffffffffClaw Strike|r, or |cffffffffVenom Fang|r on an enemy that is cursed will deal damage or heal them for an additional $504792s1% of the value and heal you for ${$504376m1+$504376ppl1}.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Damage and healing done",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 504377,
+      "events_per_proc": 1,
+      "proc_spell_source": "503856 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 504377 (Curse of Shadra); the script casts 504377 on a damage event and 504802 on a healing event (AscensionVenomancerEvents.cpp:175, Cast(player,target,healing ? 504802 : 504377)); Spell.dbc.",
+      "handler": "rev_20260910_14_venomancer_completion.sql:5 (503856: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 set by rev_20261003_10_coa_script_rolled_proc_chance.sql so the script roll is the only one and aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:73: Check case 503856 passes a damage or healing event of the owner that is not a Venomancer copy and rolls Chance(player, 503856), roll_chance_i of the DBC ProcChance). Trigger: Venom Fang 502903; each landed damage event of it on the dummy is one trial (the healing half is not read here). Reference search 2026-11-30 (coa-history spell, 186 logs): 503856: 0 events (passive); 504377: 0 events; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "503856": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "503856": {
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "Chance": 100,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 300855,
+      "name": "Envenomed Weapons",
+      "tooltip": "Envenoms the weapons of all nearby allies for $d, giving them a $h% chance to launch a jet of poison at their target whenever they deal damage, dealing ${$803178m1+$803178ppl1+$spn*0.1+$AP*0.1} Nature damage.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 502903
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "whenever they deal damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 803178,
+      "events_per_proc": 1,
+      "proc_spell_source": "300855 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 803178 (Envenomed Weapons jet); the script casts 803178 from the aura owner at the damaged target (AscensionVenomancerEvents.cpp:136-139, Cast(GetTarget(),target,EnvenomedJet)); Spell.dbc.",
+      "handler": "rev_20260910_14_venomancer_completion.sql:5 (300855: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 set by rev_20261003_10_coa_script_rolled_proc_chance.sql so the script roll is the only one and aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:30-34: Check for EnvenomedWeapons passes a damage event of the aura owner that is not a Venomancer copy and not 803178, and rolls roll_chance_i(ProcChance) itself). The aura is cast for real on the caster before the trials (cast_self_buff, 30 min, party-area targets include the caster). Trigger: Venom Fang 502903; each landed damage event of it on the dummy is one trial. Reference search 2026-11-30 (coa-history spell, 186 logs): 300855: 0 events; 803178: 113322 damage events in 95 logs (mean 259); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "300855": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "300855": {
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "Chance": 100,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "cast_self_buff": true,
+      "cast_self_buff_power": 1000
+    },
+    {
+      "aura": 503960,
+      "name": "Enduring Exoskeleton",
+      "tooltip": "Direct damage taken now has a $h% chance to generate $/10;503953s1 Rage and $503953s2% base mana.\n\nCan only occur once per sec.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Direct damage taken",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 503953,
+      "events_per_proc": 1,
+      "proc_spell_source": "503960 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL; the script casts 503953 (Rage and base mana energize) on the owner (AscensionVenomancerEvents.cpp:177, Cast(player,player,503953)); Spell.dbc.",
+      "handler": "rev_20260910_14_venomancer_completion.sql:5 (503960: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 set by rev_20261003_10_coa_script_rolled_proc_chance.sql so the script roll is the only one and aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:52: Check case 503960 passes a received non-periodic damage event and rolls Chance(player, 503960, 1000), the DBC ProcChance with a 1000 ms script timer). Trigger: a stationary striker (creature 36) casts Light of the Naaru 41394 at the caster, whose health is full before every strike; each damage event of it on the caster is one trial. Strikes are spaced past the 1000 ms timer (internal_cooldown_ms), so the timer never blocks a trial and the rate is the roll alone. Reference search 2026-11-30 (coa-history spell, 186 logs): 503960: 0 events (passive); 503953: 24272 energize events in 45 logs (mean 28); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "503960": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "503960": {
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "Chance": 100,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 1000
+    },
+    {
+      "aura": 504406,
+      "name": "Chitinous Spikes",
+      "tooltip": "Taking direct damage has a $h% chance to retaliate for $s1% of the damage taken.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Taking direct damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 503793,
+      "events_per_proc": 1,
+      "proc_spell_source": "504406 Effect[0] aura 354 with EffectTriggerSpell 503793 (Chitinous Spikes retaliation); the script copies 504406 percent of the damage taken onto the striker (AscensionVenomancerEvents.cpp:302, Copy(player,actor,503793,...)); Spell.dbc.",
+      "handler": "rev_20260910_14_venomancer_completion.sql:5 (504406: ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 32767, AttributesMask 2) with Chance 100 set by rev_20261003_10_coa_script_rolled_proc_chance.sql so the script roll is the only one and aura_ascension_venomancer_event (AscensionVenomancerEvents.cpp:55: Check case 504406 passes a received non-periodic damage event and rolls Chance(player, 504406), the DBC ProcChance). Trigger: a stationary striker (creature 36) casts Light of the Naaru 41394 at the caster, whose health is full before every strike; each damage event of it on the caster is one trial. Reference search 2026-11-30 (coa-history spell, 186 logs): 504406: 0 events (passive); 503793: 17146 damage events in 75 logs (mean 18); installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "dbc": {
+        "504406": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "504406": {
+          "ProcFlags": 1048575,
+          "SpellTypeMask": 7,
+          "SpellPhaseMask": 2,
+          "HitMask": 32767,
+          "AttributesMask": 2,
+          "Chance": 100,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 805731,
+      "name": "Debilitating Venom (activation lasts $d, 2 h: remaining duration read)",
+      "kind": "metric_delta",
+      "variant": "duration_remaining",
+      "label_suffix": "duration_remaining",
+      "quote": "Activate Debilitating Venom for $d,",
+      "trigger_spell": 805731,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 805731
+      },
+      "before_expected": 0,
+      "expected": 7200000,
+      "after_at_least": 7195000,
+      "after_at_most": 7200000,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805731 DurationIndex 367 = 7200000 ms ($d, SpellDuration.dbc), cast time index 4 = 1000 ms, Effect[0] aura 42 proc trigger on the caster. A real cast of 805731 at the caster: the aura is absent before it (0) and its remaining duration reads between 7195000 and 7200000 ms 1500 ms after it (R8: expected less the steps elapsed since the cast). This is a readback of the applied aura, not an expiry pair: the expiry scenario of a 7200000 ms aura exceeds hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms), and generation refuses it. AscensionVenomancerVenoms.cpp:IsVenomActivation requires GetDuration() == 7200000. Reference search 2026-11-30 (coa-history spell, 186 logs): 805731: 2 casts and 2 aura applications in 2 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805731,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805731,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805731
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Debilitating Venom (a third Venom is refused with two active)",
+      "variant": "cap_blocked",
+      "label_suffix": "cap_blocked",
+      "setup_casts": [
+        805775,
+        805776
+      ],
+      "expected": 0,
+      "observe_source": "AscensionVenomancerVenoms.cpp:CheckSelection refuses an activation with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW when the player already owns two other Venoms (MAX_UNIQUE_VENOMS 2). Arm: 805775 and 805776 are cast for real (1000 ms cast, 304 mana each), then 805731 is cast: its aura reads 0. Control entry cap_allowed: with one other Venom active the same cast gives the aura (1), so the refusal is the cap and not a failed cast. Reference search 2026-11-30 (coa-history spell, 186 logs): 805731: 2 casts and 2 aura applications in 2 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805731,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805731,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805731
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Debilitating Venom (a second Venom is accepted with one active)",
+      "variant": "cap_allowed",
+      "label_suffix": "cap_allowed",
+      "setup_casts": [
+        805775
+      ],
+      "expected": 1,
+      "observe_source": "Control of cap_blocked: 805775 is cast for real, then 805731: its aura reads 1 (two unique Venoms are allowed). Reference search 2026-11-30 (coa-history spell, 186 logs): 805731: 2 casts and 2 aura applications in 2 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805775,
+      "name": "Adrenal Venom (activation lasts $d, 2 h: remaining duration read)",
+      "kind": "metric_delta",
+      "variant": "duration_remaining",
+      "label_suffix": "duration_remaining",
+      "quote": "Activate Adrenal Venom for $d,",
+      "trigger_spell": 805775,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 805775
+      },
+      "before_expected": 0,
+      "expected": 7200000,
+      "after_at_least": 7195000,
+      "after_at_most": 7200000,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805775 DurationIndex 367 = 7200000 ms ($d, SpellDuration.dbc), cast time index 4 = 1000 ms, Effect[0] aura 42 proc trigger on the caster. A real cast of 805775 at the caster: the aura is absent before it (0) and its remaining duration reads between 7195000 and 7200000 ms 1500 ms after it (R8: expected less the steps elapsed since the cast). This is a readback of the applied aura, not an expiry pair: the expiry scenario of a 7200000 ms aura exceeds hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms), and generation refuses it. AscensionVenomancerVenoms.cpp:IsVenomActivation requires GetDuration() == 7200000. Reference search 2026-11-30 (coa-history spell, 186 logs): 805775: 13 applications and 16 removals in 10-11 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805775,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805775,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805775
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Adrenal Venom (a third Venom is refused with two active)",
+      "variant": "cap_blocked",
+      "label_suffix": "cap_blocked",
+      "setup_casts": [
+        805731,
+        805776
+      ],
+      "expected": 0,
+      "observe_source": "AscensionVenomancerVenoms.cpp:CheckSelection refuses an activation with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW when the player already owns two other Venoms (MAX_UNIQUE_VENOMS 2). Arm: 805731 and 805776 are cast for real (1000 ms cast, 304 mana each), then 805775 is cast: its aura reads 0. Control entry cap_allowed: with one other Venom active the same cast gives the aura (1), so the refusal is the cap and not a failed cast. Reference search 2026-11-30 (coa-history spell, 186 logs): 805775: 13 applications and 16 removals in 10-11 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805775,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805775,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805775
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Adrenal Venom (a second Venom is accepted with one active)",
+      "variant": "cap_allowed",
+      "label_suffix": "cap_allowed",
+      "setup_casts": [
+        805731
+      ],
+      "expected": 1,
+      "observe_source": "Control of cap_blocked: 805731 is cast for real, then 805775: its aura reads 1 (two unique Venoms are allowed). Reference search 2026-11-30 (coa-history spell, 186 logs): 805775: 13 applications and 16 removals in 10-11 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805776,
+      "name": "Blight Venom (activation lasts $d, 2 h: remaining duration read)",
+      "kind": "metric_delta",
+      "variant": "duration_remaining",
+      "label_suffix": "duration_remaining",
+      "quote": "Activate Blight Venom for $d,",
+      "trigger_spell": 805776,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 805776
+      },
+      "before_expected": 0,
+      "expected": 7200000,
+      "after_at_least": 7195000,
+      "after_at_most": 7200000,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805776 DurationIndex 367 = 7200000 ms ($d, SpellDuration.dbc), cast time index 4 = 1000 ms, Effect[0] aura 42 proc trigger on the caster. A real cast of 805776 at the caster: the aura is absent before it (0) and its remaining duration reads between 7195000 and 7200000 ms 1500 ms after it (R8: expected less the steps elapsed since the cast). This is a readback of the applied aura, not an expiry pair: the expiry scenario of a 7200000 ms aura exceeds hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms), and generation refuses it. AscensionVenomancerVenoms.cpp:IsVenomActivation requires GetDuration() == 7200000. Reference search 2026-11-30 (coa-history spell, 186 logs): 805776: 52 cast starts and 51 applications in 32 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805776,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805776,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805776
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Blight Venom (a third Venom is refused with two active)",
+      "variant": "cap_blocked",
+      "label_suffix": "cap_blocked",
+      "setup_casts": [
+        805731,
+        805775
+      ],
+      "expected": 0,
+      "observe_source": "AscensionVenomancerVenoms.cpp:CheckSelection refuses an activation with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW when the player already owns two other Venoms (MAX_UNIQUE_VENOMS 2). Arm: 805731 and 805775 are cast for real (1000 ms cast, 304 mana each), then 805776 is cast: its aura reads 0. Control entry cap_allowed: with one other Venom active the same cast gives the aura (1), so the refusal is the cap and not a failed cast. Reference search 2026-11-30 (coa-history spell, 186 logs): 805776: 52 cast starts and 51 applications in 32 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805776,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805776,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805776
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Blight Venom (a second Venom is accepted with one active)",
+      "variant": "cap_allowed",
+      "label_suffix": "cap_allowed",
+      "setup_casts": [
+        805731
+      ],
+      "expected": 1,
+      "observe_source": "Control of cap_blocked: 805731 is cast for real, then 805776: its aura reads 1 (two unique Venoms are allowed). Reference search 2026-11-30 (coa-history spell, 186 logs): 805776: 52 cast starts and 51 applications in 32 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805777,
+      "name": "Nullifying Venom (activation lasts $d, 2 h: remaining duration read)",
+      "kind": "metric_delta",
+      "variant": "duration_remaining",
+      "label_suffix": "duration_remaining",
+      "quote": "Activate Nullifying Venom for $d,",
+      "trigger_spell": 805777,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 805777
+      },
+      "before_expected": 0,
+      "expected": 7200000,
+      "after_at_least": 7195000,
+      "after_at_most": 7200000,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805777 DurationIndex 367 = 7200000 ms ($d, SpellDuration.dbc), cast time index 4 = 1000 ms, Effect[0] aura 42 proc trigger on the caster. A real cast of 805777 at the caster: the aura is absent before it (0) and its remaining duration reads between 7195000 and 7200000 ms 1500 ms after it (R8: expected less the steps elapsed since the cast). This is a readback of the applied aura, not an expiry pair: the expiry scenario of a 7200000 ms aura exceeds hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms), and generation refuses it. AscensionVenomancerVenoms.cpp:IsVenomActivation requires GetDuration() == 7200000. Reference search 2026-11-30 (coa-history spell, 186 logs): 805777: 4 removals and 3 failed casts in 3-4 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805777,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805777,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805777
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Nullifying Venom (a third Venom is refused with two active)",
+      "variant": "cap_blocked",
+      "label_suffix": "cap_blocked",
+      "setup_casts": [
+        805731,
+        805775
+      ],
+      "expected": 0,
+      "observe_source": "AscensionVenomancerVenoms.cpp:CheckSelection refuses an activation with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW when the player already owns two other Venoms (MAX_UNIQUE_VENOMS 2). Arm: 805731 and 805775 are cast for real (1000 ms cast, 304 mana each), then 805777 is cast: its aura reads 0. Control entry cap_allowed: with one other Venom active the same cast gives the aura (1), so the refusal is the cap and not a failed cast. Reference search 2026-11-30 (coa-history spell, 186 logs): 805777: 4 removals and 3 failed casts in 3-4 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805777,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805777,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805777
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Nullifying Venom (a second Venom is accepted with one active)",
+      "variant": "cap_allowed",
+      "label_suffix": "cap_allowed",
+      "setup_casts": [
+        805731
+      ],
+      "expected": 1,
+      "observe_source": "Control of cap_blocked: 805731 is cast for real, then 805777: its aura reads 1 (two unique Venoms are allowed). Reference search 2026-11-30 (coa-history spell, 186 logs): 805777: 4 removals and 3 failed casts in 3-4 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805778,
+      "name": "Weakening Venom (activation lasts $d, 2 h: remaining duration read)",
+      "kind": "metric_delta",
+      "variant": "duration_remaining",
+      "label_suffix": "duration_remaining",
+      "quote": "Activate Weakening Venom for $d,",
+      "trigger_spell": 805778,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 805778
+      },
+      "before_expected": 0,
+      "expected": 7200000,
+      "after_at_least": 7195000,
+      "after_at_most": 7200000,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805778 DurationIndex 367 = 7200000 ms ($d, SpellDuration.dbc), cast time index 4 = 1000 ms, Effect[0] aura 42 proc trigger on the caster. A real cast of 805778 at the caster: the aura is absent before it (0) and its remaining duration reads between 7195000 and 7200000 ms 1500 ms after it (R8: expected less the steps elapsed since the cast). This is a readback of the applied aura, not an expiry pair: the expiry scenario of a 7200000 ms aura exceeds hits.MAX_ACCELERATED_SCENARIO_MS (3600000 ms), and generation refuses it. AscensionVenomancerVenoms.cpp:IsVenomActivation requires GetDuration() == 7200000. Reference search 2026-11-30 (coa-history spell, 186 logs): 805778: 43 casts and 43 applications in 30 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805778,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805778,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805778
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Weakening Venom (a third Venom is refused with two active)",
+      "variant": "cap_blocked",
+      "label_suffix": "cap_blocked",
+      "setup_casts": [
+        805731,
+        805775
+      ],
+      "expected": 0,
+      "observe_source": "AscensionVenomancerVenoms.cpp:CheckSelection refuses an activation with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW when the player already owns two other Venoms (MAX_UNIQUE_VENOMS 2). Arm: 805731 and 805775 are cast for real (1000 ms cast, 304 mana each), then 805778 is cast: its aura reads 0. Control entry cap_allowed: with one other Venom active the same cast gives the aura (1), so the refusal is the cap and not a failed cast. Reference search 2026-11-30 (coa-history spell, 186 logs): 805778: 43 casts and 43 applications in 30 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805778,
+      "kind": "metric_delta",
+      "quote": "You can have a maximum of 2 unique Venoms active at a time.",
+      "trigger_spell": 805778,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805778
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "setup_wait_ms": 2600,
+      "name": "Weakening Venom (a second Venom is accepted with one active)",
+      "variant": "cap_allowed",
+      "label_suffix": "cap_allowed",
+      "setup_casts": [
+        805731
+      ],
+      "expected": 1,
+      "observe_source": "Control of cap_blocked: 805731 is cast for real, then 805778: its aura reads 1 (two unique Venoms are allowed). Reference search 2026-11-30 (coa-history spell, 186 logs): 805778: 43 casts and 43 applications in 30 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503907,
+      "kind": "metric_delta",
+      "trigger_spell": 800841,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "tolerance": 0,
+      "wait_ms": 300,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "quote": "Shapeshifting frees you from root and snare effects.",
+      "name": "Disciple of Shadra (shapeshifting frees you from a root)",
+      "variant": "frees_root",
+      "label_suffix": "frees_root",
+      "fields": {
+        "spell": 339
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "expire_ms": 25000,
+      "strike": {
+        "spell": 339,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1800,
+        "in_before": true
+      },
+      "observe_source": "Disciple of Shadra 503907 is a learned passive; AscensionVenomancerAbilities.cpp:241-243 runs RemoveMovementImpairingAuras(true) when a form spell (Spider Form 800841, Beetle 803183, Weaver 804980, Vizier 800912) is cast while the caster has 503907. A real cast of Entangling Roots 339 lands on the caster by a striker before the read in both phases; the first phase does not cast the form (the aura stays, read 1), the second casts Spider Form 800841 after the passive is learned (read 0). Reference search 2026-11-30 (coa-history spell, 186 logs): 503907: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503907,
+      "kind": "metric_delta",
+      "trigger_spell": 800841,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "tolerance": 0,
+      "wait_ms": 300,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "quote": "Shapeshifting frees you from root and snare effects.",
+      "name": "Disciple of Shadra (control: the root stays when the passive is not learned)",
+      "variant": "root_control",
+      "label_suffix": "root_control",
+      "fields": {
+        "spell": 339
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expire_ms": 25000,
+      "strike": {
+        "spell": 339,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 1800,
+        "in_before": true
+      },
+      "gate_spell": 630872,
+      "observe_source": "Disciple of Shadra 503907 is a learned passive; AscensionVenomancerAbilities.cpp:241-243 runs RemoveMovementImpairingAuras(true) when a form spell (Spider Form 800841, Beetle 803183, Weaver 804980, Vizier 800912) is cast while the caster has 503907. A real cast of Entangling Roots 339 lands on the caster by a striker before the read in both phases; the first phase does not cast the form (the aura stays, read 1), the second casts Spider Form 800841 without the passive (a no-effect spell, Remove Venoms 630872, is learned in its place: read 1). Reference search 2026-11-30 (coa-history spell, 186 logs): 503907: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503907,
+      "kind": "metric_delta",
+      "trigger_spell": 800841,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "tolerance": 0,
+      "wait_ms": 300,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "quote": "Shapeshifting frees you from root and snare effects.",
+      "name": "Disciple of Shadra (shapeshifting frees you from a snare)",
+      "variant": "frees_snare",
+      "label_suffix": "frees_snare",
+      "fields": {
+        "spell": 12323
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "expire_ms": 9000,
+      "strike": {
+        "spell": 12323,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "in_before": true
+      },
+      "observe_source": "Disciple of Shadra 503907 is a learned passive; AscensionVenomancerAbilities.cpp:241-243 runs RemoveMovementImpairingAuras(true) when a form spell (Spider Form 800841, Beetle 803183, Weaver 804980, Vizier 800912) is cast while the caster has 503907. A real cast of Piercing Howl 12323 lands on the caster by a striker before the read in both phases; the first phase does not cast the form (the aura stays, read 1), the second casts Spider Form 800841 after the passive is learned (read 0). Reference search 2026-11-30 (coa-history spell, 186 logs): 503907: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 503907,
+      "kind": "metric_delta",
+      "trigger_spell": 800841,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "tolerance": 0,
+      "wait_ms": 300,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "quote": "Shapeshifting frees you from root and snare effects.",
+      "name": "Disciple of Shadra (control: the snare stays when the passive is not learned)",
+      "variant": "snare_control",
+      "label_suffix": "snare_control",
+      "fields": {
+        "spell": 12323
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expire_ms": 9000,
+      "strike": {
+        "spell": 12323,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "in_before": true
+      },
+      "gate_spell": 630872,
+      "observe_source": "Disciple of Shadra 503907 is a learned passive; AscensionVenomancerAbilities.cpp:241-243 runs RemoveMovementImpairingAuras(true) when a form spell (Spider Form 800841, Beetle 803183, Weaver 804980, Vizier 800912) is cast while the caster has 503907. A real cast of Piercing Howl 12323 lands on the caster by a striker before the read in both phases; the first phase does not cast the form (the aura stays, read 1), the second casts Spider Form 800841 without the passive (a no-effect spell, Remove Venoms 630872, is learned in its place: read 1). Reference search 2026-11-30 (coa-history spell, 186 logs): 503907: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704235,
+      "kind": "metric_delta",
+      "trigger_spell": 704235,
+      "target": "dummy",
+      "target_entry": 38,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Pinch (disarm lasts $d)",
+      "variant": "disarm_duration",
+      "label_suffix": "disarm_duration",
+      "quote": "Disarm an enemy's melee weapons with your claws for $d",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 704235,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4600,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4550,
+          4800
+        ],
+        "expired": [
+          5200,
+          5450
+        ]
+      },
+      "observe_source": "Pinch 704235 Effect[0] aura 67 SPELL_AURA_MOD_DISARM and Effect[1] aura 254 SPELL_AURA_MOD_DISARM_OFFHAND, Mechanic 3, DurationIndex 28 = 5000 ms ($d). Creature 38 is the armed creature (item 1896; an unarmed dummy refuses the cast with SPELL_FAILED_TARGET_NO_WEAPONS 124, batch-0 verdict). The aura is read on the creature 4600 ms after the cast (held) and 800 ms later (gone), as Cultist Mass Nightmare 805114. Pinch needs Beetle Form 803183 (CasterAuraSpell, set by the harness) and 150 Rage: setting the form zeroes the Rage and the batch-0 scenarios set the Rage first, so the cast fails with SPELL_FAILED_NO_POWER (85). The metric_delta setup cast Remove Venoms 630872 (no cost, no effect here) runs after the form and re-pays the Rage 150 before the cast, a precondition fixture. Reference search 2026-11-30 (coa-history spell, 186 logs): 704235: 81 casts and 154 failed casts in 28-31 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704235,
+      "kind": "metric_delta",
+      "trigger_spell": 704235,
+      "target": "dummy",
+      "target_entry": 38,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Pinch (main-hand disarm flag)",
+      "variant": "flag_main",
+      "label_suffix": "flag_main",
+      "quote": "Disarm an enemy's melee weapons with your claws",
+      "metric": "unit_flag_set",
+      "fields": {
+        "target": "dummy",
+        "field": 1,
+        "mask": 2097152
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "observe_source": "Pinch 704235 Effect[0] aura 67 SPELL_AURA_MOD_DISARM: HandleAuraModDisarm sets UNIT_FLAG_DISARMED 0x00200000 in UNIT_FIELD_FLAGS (SpellAuraEffects.cpp:3290-3295). Read on the armed creature 38 before the cast (0) and 1000 ms after it (1). Pinch needs Beetle Form 803183 (CasterAuraSpell, set by the harness) and 150 Rage: setting the form zeroes the Rage and the batch-0 scenarios set the Rage first, so the cast fails with SPELL_FAILED_NO_POWER (85). The metric_delta setup cast Remove Venoms 630872 (no cost, no effect here) runs after the form and re-pays the Rage 150 before the cast, a precondition fixture. Reference search 2026-11-30 (coa-history spell, 186 logs): 704235: 81 casts and 154 failed casts in 28-31 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704235,
+      "kind": "metric_delta",
+      "trigger_spell": 704235,
+      "target": "dummy",
+      "target_entry": 38,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Pinch (off-hand disarm flag)",
+      "variant": "flag_offhand",
+      "label_suffix": "flag_offhand",
+      "quote": "Disarm an enemy's melee weapons with your claws",
+      "metric": "unit_flag_set",
+      "fields": {
+        "target": "dummy",
+        "field": 2,
+        "mask": 128
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "observe_source": "Pinch 704235 Effect[1] aura 254 SPELL_AURA_MOD_DISARM_OFFHAND sets the off-hand disarm flag 0x80 in UNIT_FIELD_FLAGS_2. Read on creature 38 before the cast (0) and 1000 ms after it (1). Pinch needs Beetle Form 803183 (CasterAuraSpell, set by the harness) and 150 Rage: setting the form zeroes the Rage and the batch-0 scenarios set the Rage first, so the cast fails with SPELL_FAILED_NO_POWER (85). The metric_delta setup cast Remove Venoms 630872 (no cost, no effect here) runs after the form and re-pays the Rage 150 before the cast, a precondition fixture. Reference search 2026-11-30 (coa-history spell, 186 logs): 704235: 81 casts and 154 failed casts in 28-31 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 704235,
+      "kind": "metric_delta",
+      "trigger_spell": 704235,
+      "target": "dummy",
+      "target_entry": 38,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Pinch (applies Weakening Venom for 10 s)",
+      "variant": "weakening",
+      "label_suffix": "weakening",
+      "quote": "and apply Weakening Venom to them for $/1000;s3 sec.",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 706000
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9300,
+      "expiry_wait_ms": 1300,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9100,
+          9600
+        ],
+        "expired": [
+          10400,
+          10900
+        ]
+      },
+      "observe_source": "Pinch 704235 Effect[2] 178 triggers Weakening Venom 706000 (EffectTriggerSpell[2], EffectBasePoints[2] 9999 + 1 = 10000 ms = $/1000;s3 sec). 706000 has DurationIndex 31 = 8000 ms in Spell.dbc, so the tooltip 10 s and the DBC duration of 706000 differ. The aura is read on creature 38 9300 ms after the cast (held) and 1300 ms later (gone). Pinch needs Beetle Form 803183 (CasterAuraSpell, set by the harness) and 150 Rage: setting the form zeroes the Rage and the batch-0 scenarios set the Rage first, so the cast fails with SPELL_FAILED_NO_POWER (85). The metric_delta setup cast Remove Venoms 630872 (no cost, no effect here) runs after the form and re-pays the Rage 150 before the cast, a precondition fixture. Reference search 2026-11-30 (coa-history spell, 186 logs): 704235: 81 casts and 154 failed casts in 28-31 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804970,
+      "name": "Arachnophobia (horrify lasts $d)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Emerge from the shadows and horrify all nearby enemies for $d.",
+      "expected_ms": 3500,
+      "applied_aura": 804970,
+      "target": "dummy",
+      "cast_spell": 804970,
+      "cast_target": "caster",
+      "caster_auras": [
+        800843
+      ],
+      "dummy_entry": 6,
+      "observe_source": "Arachnophobia 804970 Effect[0] aura 7 SPELL_AURA_MOD_FEAR (Mechanic 24 MECHANIC_HORROR), DurationIndex 551 = 3500 ms ($d), cast only while stealthed (SPELL_FAILED_ONLY_STEALTHED, batch-0 verdict): Skulk 800843 (aura 16 stealth) is set on the caster as a precondition fixture, the claim measured being the horrify. Creature 6 (Kobold Vermin, Humanoid) because stock dummy 36 is immune to horror (Cultist Mass Nightmare 805114). Reference search 2026-11-30 (coa-history spell, 186 logs): 804970: 1 application and 1 removal in 1 log; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 804970,
+      "name": "Arachnophobia (horrifies a nearby enemy)",
+      "kind": "metric_delta",
+      "variant": "horrify",
+      "label_suffix": "horrify",
+      "quote": "Emerge from the shadows and horrify all nearby enemies",
+      "trigger_spell": 804970,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "target_entry": 6,
+      "setup_actor_aura": 800843,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 804970,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Arachnophobia 804970 Effect[0] aura 7 MOD_FEAR, TARGET_SRC_CASTER area enemy. A real cast at the caster with Skulk set as the stealth fixture and the Kobold Vermin 6 within range: its horror aura from the caster is absent before the cast (0) and present 1000 ms after it (1). Reference search 2026-11-30 (coa-history spell, 186 logs): 804970: 1 application and 1 removal in 1 log; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705993,
+      "name": "Tome of Ahn'kahet (the next spell is free)",
+      "kind": "cost_gate",
+      "variant": "next_free",
+      "label_suffix": "next_free",
+      "quote": "chance to grant Tome of Ahn'kahet for $504341d.",
+      "gated_spell": 502903,
+      "resource": "power",
+      "reduction": 35,
+      "target": "dummy",
+      "talent_aura": 504341,
+      "next_arm": true,
+      "observe_source": "Tome of Ahn'kahet 504341 Effect[0] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127, BasePoints -101 + 1 = -100% ($504341s1), DurationIndex 8 = 15000 ms; AscensionVenomancerAbilities.cpp:Select case 504341 removes it when the next spell with a power cost is cast. Venom Fang 502903 costs 35 Energy. The aura is the precondition fixture (its chance grant is proved by the 705993 proc_rate entry): with 0 Energy the cast is refused without it and goes through with it, and the next attempt is refused. Reference search 2026-11-30 (coa-history spell, 186 logs): 705993: 0 events (passive); installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803644,
+      "kind": "metric_delta",
+      "trigger_spell": 803644,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "name": "Chitin Rush (damage at the reference stats)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Rush forward and strike enemies in your path, dealing ${$m1+0+$spn*.5+$AP*0.140625} Nature damage.",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803644,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 288.47,
+      "after_at_least": 287,
+      "after_at_most": 290,
+      "observe_source": "Chitin Rush 803644 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (Nature), $m1 rolls 254..256 (batch-0 verdict) plus attack power 238 x 0.140625 = 33.47 and spell power 0 x 0.5 at the reference stats: 287.47 to 289.47. One real cast at the dummy, one landed hit: Chitin Rush needs Beetle Form 803183 (CasterAuraSpell, set by the harness) and 150 Rage: setting the form zeroes the Rage, and the batch-0 value, hit and threat scenarios set the Rage first, so every cast failed with SPELL_FAILED_NO_POWER (85) (diagnostic run 20261130-130353: Rage read 0 right after the form, the same cast with the Rage set after it hit). The setup cast Remove Venoms 630872 (no cost, no effect here) runs after the form and re-pays the Rage 150 before the cast, a precondition fixture. 823764 prevents the full resist and 16255 at -100% removes critical strikes (harness preconditions, as Cultist Ancient Curse 500712). Reference search 2026-11-30 (coa-history spell, 186 logs): 803644: 990 casts and 1041 failed casts in 63-69 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 803644,
+      "kind": "metric_delta",
+      "trigger_spell": 803644,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 150,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "setup_casts": [
+        630872
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Chitin Rush (threat per damage at least the spell_threat multiplier)",
+      "variant": "threat",
+      "label_suffix": "threat",
+      "quote": "Damage dealt generates increased threat.",
+      "measure_actor": "dummy",
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2.5,
+      "after_at_least": 2.5,
+      "observe_source": "The tooltip gives no figure, so the claim is judged as a direction with a floor from the data: data/sql/updates/pending_db_world/rev_20261026_20_coa_tank_ability_threat.sql gives Chitin Rush 803644 a spell_threat pctMod 2.5 (\"effect 63 value 150%\", 1 + 150/100), and Spell.dbc Effect[2] is SPELL_EFFECT_THREAT 150. A single hit of Chitin Rush must read at least 2.5 threat per point of damage (an unmodified hit reads 1.0); Beetle Form Tank Stance Aura 807726 (aura 10 MOD_THREAT +140% and +200% on Nature) raises it further and its figure is observed, not asserted. Chitin Rush needs Beetle Form 803183 (CasterAuraSpell, set by the harness) and 150 Rage: setting the form zeroes the Rage, and the batch-0 value, hit and threat scenarios set the Rage first, so every cast failed with SPELL_FAILED_NO_POWER (85) (diagnostic run 20261130-130353: Rage read 0 right after the form, the same cast with the Rage set after it hit). The setup cast Remove Venoms 630872 (no cost, no effect here) runs after the form and re-pays the Rage 150 before the cast, a precondition fixture. 823764 prevents the full resist and 16255 at -100% removes critical strikes (harness preconditions, as Cultist Ancient Curse 500712). Reference search 2026-11-30 (coa-history spell, 186 logs): 803644: 990 casts and 1041 failed casts in 63-69 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (enters stealth)",
+      "kind": "metric_delta",
+      "variant": "stealth",
+      "label_suffix": "stealth",
+      "quote": "Skulk through the shadows, entering stealth.",
+      "trigger_spell": 800843,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Skulk 800843 Effect[1] aura 16 SPELL_AURA_MOD_STEALTH, DurationIndex 21 (no duration). A real cast at the caster: its aura is absent before the cast and present 1000 ms after. Reference search 2026-11-30 (coa-history spell, 186 logs): 800843: 44 casts and 45 removals in 25-29 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (lasts until cancelled)",
+      "kind": "metric_delta",
+      "variant": "until_cancelled",
+      "label_suffix": "until_cancelled",
+      "quote": "Lasts until cancelled.",
+      "trigger_spell": 800843,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1800000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Skulk 800843 DurationIndex 21 (no duration, Spell.dbc). A real cast at the caster: the aura is still present 1800000 ms (30 min, accelerated clock) after the cast, with no combat and no cancel in between; an aura with any stated duration up to 30 min would be gone. Reference search 2026-11-30 (coa-history spell, 186 logs): 800843: 44 casts and 45 removals in 25-29 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (next Venom Fang has no cost)",
+      "kind": "cost_gate",
+      "variant": "free_fang",
+      "label_suffix": "free_fang",
+      "quote": "has no cost",
+      "gated_spell": 502903,
+      "resource": "power",
+      "reduction": 35,
+      "target": "dummy",
+      "setup_casts": [
+        [
+          800843,
+          "caster"
+        ]
+      ],
+      "next_arm": true,
+      "observe_source": "Skulk 800843 casts Tunneling 800906 (AscensionVenomancerAuras.cpp:70-72), whose Effect[1] aura 108 SPELLMOD_COST (MiscValue 11) is -81+1 = -80 and is raised to the full cost by the class code; Venom Fang 502903 costs 35 Energy (PowerType 3, ManaCost 35). Arms: with 0 Energy and no Skulk the cast is refused (85), after a Skulk cast it goes through, and the next attempt is refused again (the buff is consumed). Reference search 2026-11-30 (coa-history spell, 186 logs): 800843: 44 casts and 45 removals in 25-29 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (the cast grants Tunneling)",
+      "kind": "metric_delta",
+      "variant": "tunneling",
+      "label_suffix": "tunneling",
+      "quote": "has no cost",
+      "trigger_spell": 800843,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 800906
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Skulk 800843 casts Tunneling 800906 on the caster (AscensionVenomancerAuras.cpp:70-72); 800906 carries the cost and damage modifiers of the tooltip sentence. A real cast of Skulk: 800906 is absent before it (0) and present 1000 ms after (1), the grant that the fang_damage entry takes as its precondition fixture. Reference search 2026-11-30 (coa-history spell, 186 logs): 800843: 44 casts and 45 removals in 25-29 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800843,
+      "name": "Skulk (next Venom Fang +300% damage)",
+      "kind": "hit_ratio",
+      "variant": "fang_damage",
+      "label_suffix": "fang_damage",
+      "quote": "deals ${$800906m1+$800906ppl1}% increased damage, scaling with your level.",
+      "metric": "spell_damage_total",
+      "expected": 4.0,
+      "observe_spell": 502903,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            800906,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 83,
+      "parts": 16,
+      "second_hit_expected": 1.0,
+      "void_on_cast_failure": true,
+      "expected_source": "$800906m1+$800906ppl1 = 300 at level 60 (800906 Effect[0] aura 108 ADD_PCT_MODIFIER, BasePoints 49 plus per-level points; CalcValue 300 in the batch-0 verdict). Non-critical Venom Fang 502903 hits at the dummy without the buff (control) and with Tunneling 800906 set on the caster before each trial (a precondition fixture: a Skulk cast in a trial is refused in combat with SPELL_FAILED_AFFECTING_COMBAT (1), batch run prove-b1; the real grant is proved by the tunneling entry): the expected mean ratio is 1 + 300/100 = 4.0 (band: the larger of 5% of the 300 point bonus and 2 points). Each trial then casts Venom Fang a second time without setting the buff again: \"your next\" Venom Fang means the second hit carries no bonus (ratio 1.0). Reference search 2026-11-30 (coa-history spell, 186 logs): 800843: 44 casts and 45 removals in 25-29 logs; installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "observe_source": ""
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
