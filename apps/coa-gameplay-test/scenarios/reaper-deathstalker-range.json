@@ -1,0 +1,529 @@
+{
+  "schema": 1,
+  "name": "Reaper Deathstalker speed only within range of the mark (804054)",
+  "contract": "Reaper ADR 0023 regression (Deathstalker 804054, claim 308): \"increase your speed by $807775s1% while within $807776a2 yds of them for $d\". 807775 Effect[0] aura 31 +40% (15 sec); $807776a2 = Anxiety 807776 EffectRadiusIndex[1] 9 = 20 yd. aura_ascension_reaper_deathstalker_speed checks every 500 ms (807776 Effect[1] amplitude) whether the Reaper is within 20 yd plus both combat reaches (WorldObject::IsWithinDistInMap, 2D) of the unit carrying its 804054, and sets the speed to 0 beyond it without removing 807775. Both Reapers wear the Soul set (dagger 2534 in both hands), cast Underwalk 800797 then Jailer's Bargain 805718, which ends Underwalk (-20% speed). Control (no Deathstalker): run speed 1.0. Stalker: Deathstalker at its dummy 3 yd away, then reads after Jailer's Bargain at 3 yd (1.4), 21 yd centre to centre (beyond 20 but inside 20 + both combat reaches, 1.4), 28 yd (1.0, 807775 kept) and back at 3 yd within the 15 sec (1.4 again). The combat reaches are read (stalker 1-3, dummy 0-3), so 28 yd is beyond 20 + both. Before the fix the speed stayed 1.4 at 23 yd (lot B prove-26, speed_beyond).",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "control",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "stalker",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "control_dummy",
+      "owner": "control",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": -1.5,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "stalker_dummy",
+      "owner": "stalker",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3.0,
+      "dy": 0.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "control",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "control",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "control",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 800797
+    },
+    {
+      "action": "learn",
+      "actor": "control",
+      "spell": 805718
+    },
+    {
+      "action": "add_item",
+      "actor": "stalker",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "stalker",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "stalker",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "stalker",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "set_skill",
+      "actor": "stalker",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "stalker",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "stalker",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "stalker",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "stalker",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "stalker",
+      "spell": 800797
+    },
+    {
+      "action": "learn",
+      "actor": "stalker",
+      "spell": 804054
+    },
+    {
+      "action": "learn",
+      "actor": "stalker",
+      "spell": 805718
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 800797
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 800797,
+      "target": "control"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "control",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "control",
+      "spell": 805718
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 805718,
+      "target": "control_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "control aura 800797 after bargain",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 800797,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "control run_speed_rate",
+      "actor": "control",
+      "metric": "run_speed_rate",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_aura",
+      "actor": "stalker",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "stalker",
+      "spell": 800797
+    },
+    {
+      "action": "cast",
+      "actor": "stalker",
+      "spell": 800797,
+      "target": "stalker"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "stalker",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "stalker",
+      "spell": 804054
+    },
+    {
+      "action": "cast",
+      "actor": "stalker",
+      "spell": 804054,
+      "target": "stalker_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "stalker aura 807775 in underwalk",
+      "actor": "stalker",
+      "metric": "aura",
+      "spell": 807775,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "stalker run_speed_rate in underwalk",
+      "actor": "stalker",
+      "metric": "run_speed_rate",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "stalker",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "stalker",
+      "spell": 805718
+    },
+    {
+      "action": "cast",
+      "actor": "stalker",
+      "spell": 805718,
+      "target": "stalker_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "stalker aura 800797 after bargain",
+      "actor": "stalker",
+      "metric": "aura",
+      "spell": 800797,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "stalker combat_reach",
+      "actor": "stalker",
+      "metric": "combat_reach",
+      "min": 1.0,
+      "max": 3.0
+    },
+    {
+      "action": "assert",
+      "label": "stalker_dummy combat_reach",
+      "actor": "stalker_dummy",
+      "metric": "combat_reach",
+      "min": 0.0,
+      "max": 3.0
+    },
+    {
+      "action": "assert",
+      "label": "stalker inside distance",
+      "actor": "stalker",
+      "metric": "distance",
+      "target": "stalker_dummy",
+      "min": 2.5,
+      "max": 3.5
+    },
+    {
+      "action": "assert",
+      "label": "stalker inside run_speed_rate",
+      "actor": "stalker",
+      "metric": "run_speed_rate",
+      "min": 1.399,
+      "max": 1.4009999999999998
+    },
+    {
+      "action": "assert",
+      "label": "stalker inside aura 807775",
+      "actor": "stalker",
+      "metric": "aura",
+      "spell": 807775,
+      "caster": "stalker",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "stalker_dummy inside aura 804054",
+      "actor": "stalker_dummy",
+      "metric": "aura",
+      "spell": 804054,
+      "caster": "stalker",
+      "equals": 1
+    },
+    {
+      "action": "relocate",
+      "actor": "stalker",
+      "dx": -18.0
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "label": "stalker edge inside distance",
+      "actor": "stalker",
+      "metric": "distance",
+      "target": "stalker_dummy",
+      "min": 20.5,
+      "max": 21.5
+    },
+    {
+      "action": "assert",
+      "label": "stalker edge inside run_speed_rate",
+      "actor": "stalker",
+      "metric": "run_speed_rate",
+      "min": 1.399,
+      "max": 1.4009999999999998
+    },
+    {
+      "action": "assert",
+      "label": "stalker edge inside aura 807775",
+      "actor": "stalker",
+      "metric": "aura",
+      "spell": 807775,
+      "caster": "stalker",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "stalker_dummy edge inside aura 804054",
+      "actor": "stalker_dummy",
+      "metric": "aura",
+      "spell": 804054,
+      "caster": "stalker",
+      "equals": 1
+    },
+    {
+      "action": "relocate",
+      "actor": "stalker",
+      "dx": -7.0
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "label": "stalker beyond distance",
+      "actor": "stalker",
+      "metric": "distance",
+      "target": "stalker_dummy",
+      "min": 27.5,
+      "max": 28.5
+    },
+    {
+      "action": "assert",
+      "label": "stalker beyond run_speed_rate",
+      "actor": "stalker",
+      "metric": "run_speed_rate",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "assert",
+      "label": "stalker beyond aura 807775",
+      "actor": "stalker",
+      "metric": "aura",
+      "spell": 807775,
+      "caster": "stalker",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "stalker_dummy beyond aura 804054",
+      "actor": "stalker_dummy",
+      "metric": "aura",
+      "spell": 804054,
+      "caster": "stalker",
+      "equals": 1
+    },
+    {
+      "action": "relocate",
+      "actor": "stalker",
+      "dx": 20.0
+    },
+    {
+      "action": "relocate",
+      "actor": "stalker",
+      "dx": 5.0
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "label": "stalker re-entry distance",
+      "actor": "stalker",
+      "metric": "distance",
+      "target": "stalker_dummy",
+      "min": 2.5,
+      "max": 3.5
+    },
+    {
+      "action": "assert",
+      "label": "stalker re-entry run_speed_rate",
+      "actor": "stalker",
+      "metric": "run_speed_rate",
+      "min": 1.399,
+      "max": 1.4009999999999998
+    },
+    {
+      "action": "assert",
+      "label": "stalker re-entry aura 807775",
+      "actor": "stalker",
+      "metric": "aura",
+      "spell": 807775,
+      "caster": "stalker",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "stalker_dummy re-entry aura 804054",
+      "actor": "stalker_dummy",
+      "metric": "aura",
+      "spell": 804054,
+      "caster": "stalker",
+      "equals": 1
+    }
+  ]
+}
