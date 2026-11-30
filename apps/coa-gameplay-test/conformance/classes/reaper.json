@@ -233,7 +233,287 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 573071,
+      "name": "Withering Touch (requires Soul Infusion)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Soul Infusion",
+      "observe_source": "Spell.dbc 573071 Withering Touch has CasterAuraSpell 803031 (Soul Infusion); caster_aura_gate attempts 573071 without Soul Infusion (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted). The cast result is judged, not the aura landing, so the 12% binary resist of the level-60 dummy does not touch it."
+    },
+    {
+      "spell": 573071,
+      "name": "Withering Touch (consumes 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "consumes",
+      "label_suffix": "consumes",
+      "quote": "Consumes 3 Reaped Souls",
+      "trigger_spell": 573071,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Withering Touch 573071 needs Soul Infusion 803031 (CasterAuraSpell) and is not in REAPER_ALL_SOUL_CONSUMERS; AscensionCompat.cpp ConsumeReaperSouls casts the remover 561290 (Effect 164 removes 500363, 803031, 805077) when the spell requires Soul Infusion and was not missed, dodged or parried by every target. A binary resist is none of those, so the 12% resist of the dummy does not stop the consumption. Reaped Soul 500363 x3 and Soul Infusion set as phase fixtures: the uncast before phase reads 3, 1000 ms after a real cast reads 0."
+    },
+    {
+      "spell": 572342,
+      "name": "Soulrend (requires Soul Infusion)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Soul Infusion",
+      "observe_source": "Spell.dbc 572342 Soulrend has CasterAuraSpell 803031 (Soul Infusion); caster_aura_gate attempts 572342 without Soul Infusion (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 572342,
+      "name": "Soulrend (consumes 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "consumes",
+      "label_suffix": "consumes",
+      "quote": "Consumes 3 Reaped Souls",
+      "trigger_spell": 572342,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Soulrend 572342 is in REAPER_ALL_SOUL_CONSUMERS (AscensionCompat.cpp); ConsumeReaperSouls removes Reaped Soul 500363 and Soul Infusion 803031 unless every target missed, dodged or parried (572342 has SPELL_ATTR7_NO_ATTACK_DODGE and NO_ATTACK_PARRY, hit rating 10000). Reaped Soul x3 and Soul Infusion set as phase fixtures: the uncast before phase reads 3, 1000 ms after a real cast reads 0."
+    },
+    {
+      "spell": 500646,
+      "name": "Soul Strike (generates 1 Reaped Soul)",
+      "kind": "metric_delta",
+      "variant": "reaped_soul",
+      "label_suffix": "reaped_soul",
+      "quote": "Generates 1 Reaped Soul",
+      "trigger_spell": 500646,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h gain rule {30, 500646, 500646, 500363, 1, AuraStacks, FirstSuccessfulHostileTarget}. Reaped Soul 500363 stacks on the caster read 0 in the uncast before phase and 1 1000 ms after one real Soul Strike at the dummy (40 Runic Power cost covered by cast_power)."
+    },
+    {
+      "spell": 573303,
+      "name": "Reap (generates 1 Soul Fragment)",
+      "kind": "metric_delta",
+      "variant": "soul_fragment",
+      "label_suffix": "soul_fragment",
+      "quote": "Generates 1 Soul Fragment",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h gain rule {30, 573302, 573303, 805077, 1, AuraStacks, FirstSuccessfulDamagingHit}. Soul Fragment 805077 stacks on the caster read 0 in the uncast before phase and 1 1000 ms after one real Reap at the dummy (3 fragments would become a Reaped Soul; one cast stays at 1)."
+    },
+    {
+      "spell": 805185,
+      "name": "Sinister Litany (generates 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "reaped_souls",
+      "label_suffix": "reaped_souls",
+      "quote": "instantly generating 3 Reaped Souls",
+      "trigger_spell": 805185,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          800797,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Sinister Litany 805185 needs form 30 (Stances 536870912), so Underwalk 800797 (aura 36 form 30) is set as a phase fixture. Its Effect[0] and Effect[1] trigger Reaped Soul 500363 and the gain rule {30, 805185, 805185, 500363, 1, AuraStacks} adds the third. Reaped Soul stacks read 0 in the uncast before phase and 3 (StackAmount 3) 500 ms after a real cast."
+    },
+    {
+      "spell": 806823,
+      "name": "Wraithblade (generates 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "reaped_souls",
+      "label_suffix": "reaped_souls",
+      "quote": "Generates 3 Reaped Souls",
+      "trigger_spell": 806823,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionCustomResourceData.h gain rule {30, 806818, 806824, 500363, 3, AuraStacks, FirstSuccessfulDamagingHit}; 806823 has SPELL_ATTR7_NO_ATTACK_MISS/DODGE/PARRY. Reaped Soul 500363 stacks read 0 in the uncast before phase and 3 1000 ms after one real Wraithblade at the dummy (40 Runic Power cost covered by cast_power)."
+    },
+    {
+      "spell": 803990,
+      "name": "Veilwalk (2 charges, 60 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 60 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 60000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 803990 -> SpellChargesCategory.dbc row 153 (MaxCharges 2, RecoveryTime 60000 ms). Spends both charges, the third cast is refused at 0 charges, and one charge returns between 57000 and 63000 ms."
+    },
+    {
+      "spell": 803990,
+      "name": "Veilwalk (removes snare and root)",
+      "kind": "metric_delta",
+      "variant": "removes_movement_impairing",
+      "label_suffix": "removes_movement_impairing",
+      "quote": "Removes all movement impairing effects.",
+      "trigger_spell": 803990,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          116,
+          1,
+          "caster",
+          "dummy"
+        ],
+        [
+          122,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 root (aura 26) present in control (1) and dispelled by 803990 Effect[1] (108, mechanic 7 root) in treatment (0)"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "rooted",
+            "fields": {},
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Caster rooted state is 1 in control and 0 after 803990"
+          }
+        ]
+      },
+      "observe_source": "Veilwalk 803990 Effect[1] and Effect[2] are SPELL_EFFECT_DISPEL_MECHANIC (108) with mechanics 7 (root) and 11 (snare). Frostbolt 116 (snare) and Frost Nova 122 (root) are applied to the caster by the dummy in each phase; the uncast before phase reads both auras and the rooted state 1, 300 ms after a real Veilwalk all read 0."
+    },
+    {
+      "spell": 803990,
+      "name": "Veilwalk (usable while stealthed)",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Usable while stealthed.",
+      "state_aura": 800797,
+      "control_spell": 805718,
+      "kept": true,
+      "observe_source": "Veilwalk 803990 has SPELL_ATTR1_ALLOW_WHILE_STEALTHED, so Spell::prepare does not remove the AURA_INTERRUPT_FLAG_CAST auras; Underwalk 800797 (aura 16 stealth, form 30) is the state. Control: Jailer's Bargain 805718 (self cast, no such attribute) ends Underwalk; Veilwalk is accepted and Underwalk is kept."
+    },
+    {
+      "spell": 807397,
+      "name": "Soul Tap (usable while stealthed)",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Usable while stealthed.",
+      "state_aura": 800797,
+      "control_spell": 805718,
+      "kept": true,
+      "observe_source": "Soul Tap 807397 has SPELL_ATTR1_ALLOW_WHILE_STEALTHED, so Spell::prepare does not remove the AURA_INTERRUPT_FLAG_CAST auras; Underwalk 800797 (aura 16 stealth, form 30) is the state. Control: Jailer's Bargain 805718 (self cast, no such attribute) ends Underwalk; Soul Tap is accepted and Underwalk is kept."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
