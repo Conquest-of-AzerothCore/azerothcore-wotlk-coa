@@ -41,6 +41,12 @@ ApplyHarvestedSoulTalents -> ApplyPainbringer, AscensionReaperTalents.cpp:113-13
 roll_chance_i(10): no extended trial in a run has probability 0.9^N, so a pair stays under 0.001 from 73 trials
 (2 x 0.9^73 = 9.2e-4).
 
+`caster_health_pct` (cast trigger only, opt-in, ADR 1431, provisional): a whole percentage in (0, 100]; each trial
+opens with the caster set to that share of the 10000 health fixture (`values.fixture_health_step`, `set_health` with
+`maximum` 10000) before `aura` is removed and cast again. An aura that damages its caster (Masochistic Rage 570097
+Effect[0] SCHOOL_DAMAGE on the caster) otherwise kills it after a few trials and every later cast fails with
+SPELL_FAILED_CASTER_DEAD (23). Without the key no health step is added.
+
 ## `block: 0` (zero arm, opt-in)
 
 `block: 0` forces the block chance to 0 and inverts the strike condition: a trial is void unless its strike is one

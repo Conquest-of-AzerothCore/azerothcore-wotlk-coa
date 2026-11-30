@@ -9,7 +9,7 @@ from hits import timed
 from procs import Z_99, wilson_interval
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
 from tooltip import Records
-from values import Expectation, dataset, facts_of
+from values import Expectation, dataset, facts_of, fixture_health_step, FIXTURE_MAX_HEALTH
 
 KIND = 'block_extension_trials'
 ORDER = 51
@@ -277,7 +277,9 @@ def scenario(class_file: dict, entry: dict) -> tuple[dict, list[Expectation]]:
 
 CAST_TRIGGER = 'cast_trigger'
 CAST_TRIGGER_KEYS = frozenset({'spell', 'power', 'auras', 'source'})
-CAST_TRIGGER_ENTRY_KEYS = (EXTENSION_KEYS - {'shield', 'strike_spell', 'block', 'mode'}) | {CAST_TRIGGER}
+CASTER_HEALTH_PCT = 'caster_health_pct'
+CAST_TRIGGER_ENTRY_KEYS = (EXTENSION_KEYS - {'shield', 'strike_spell', 'block', 'mode'}) | {CAST_TRIGGER,
+                                                                                         CASTER_HEALTH_PCT}
 
 
 @dataclass(frozen=True)
@@ -286,6 +288,7 @@ class CastTrigger:
     power: int | None
     auras: tuple[tuple[int, int], ...]
     source: str
+    caster_health_pct: int | None = None
 
 
 def cast_trigger_of(spell: int, raw) -> CastTrigger:
@@ -308,9 +311,13 @@ def cast_trigger_spec(entry: dict) -> tuple[BlockExtensionSpec, CastTrigger]:
     unknown = set(entry) - CAST_TRIGGER_ENTRY_KEYS
     if unknown:
         raise ValueError(f'{entry["spell"]} {KIND} with {CAST_TRIGGER} does not take {sorted(unknown)}')
-    spec = block_extension_spec({**{key: value for key, value in entry.items() if key != CAST_TRIGGER},
+    spec = block_extension_spec({**{key: value for key, value in entry.items()
+                                    if key not in (CAST_TRIGGER, CASTER_HEALTH_PCT)},
                                  'shield': 0, 'strike_spell': 0})
-    return spec, cast_trigger_of(spec.spell, entry[CAST_TRIGGER])
+    health = entry.get(CASTER_HEALTH_PCT)
+    if health is not None and (type(health) is not int or not 0 < health <= 100):
+        raise ValueError(f'{spec.spell} {KIND} {CASTER_HEALTH_PCT} is a whole percentage in (0, 100], not {health!r}')
+    return spec, replace(cast_trigger_of(spec.spell, entry[CAST_TRIGGER]), caster_health_pct=health)
 
 
 def cast_trigger_contract(spec: BlockExtensionSpec, trigger: CastTrigger, base: int, extension: int,
@@ -318,8 +325,10 @@ def cast_trigger_contract(spec: BlockExtensionSpec, trigger: CastTrigger, base: 
     refused = (' A refused cast voids the run: the verdict is unmeasured, never ok or alert.'
                if spec.void_on_cast_failure else '')
     auras = (f' sets {[list(aura) for aura in trigger.auras]} (spell, stacks) on the caster,' if trigger.auras else '')
-    return (f'{spec.spell} learned. Each of {spec.trials} trials removes {spec.aura}, casts it on the caster ({base} '
-            f'ms, DurationIndex),{auras} and {STRIKE_SETTLE_MS} ms later casts {trigger.spell} at the dummy once: '
+    health = ('' if trigger.caster_health_pct is None else
+              f' sets the caster to {trigger.caster_health_pct}% of a {FIXTURE_MAX_HEALTH} health fixture,')
+    return (f'{spec.spell} learned. Each of {spec.trials} trials{health} removes {spec.aura}, casts it on the caster '
+            f'({base} ms, DurationIndex),{auras} and {STRIKE_SETTLE_MS} ms later casts {trigger.spell} at the dummy once: '
             f'{trigger.source} One trigger per application: the number of extensions on an application hit several '
             f'times is unknown and its expiry could not be judged. The aura is read with game-time stamps at '
             f'{offsets} ms after the cast, which bracket its expiry. A trial whose trigger did not land exactly one '
@@ -343,9 +352,11 @@ def cast_trigger_scenario(class_file: dict, specs: tuple[BlockExtensionSpec, Cas
     facts, trigger_facts = facts_of(records, spec.aura), facts_of(records, trigger.spell)
 
     def trial(index: int) -> list[dict]:
-        steps = [{'action': 'cancel_aura', 'actor': CASTER, 'spell': spec.aura},
-                 {'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': spec.cast_power},
-                 {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.aura}]
+        steps = ([] if trigger.caster_health_pct is None
+                 else [fixture_health_step(CASTER, trigger.caster_health_pct)])
+        steps += [{'action': 'cancel_aura', 'actor': CASTER, 'spell': spec.aura},
+                  {'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': spec.cast_power},
+                  {'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.aura}]
         steps += [{**step, 'actor': CASTER} for step in required_aura_steps(facts)]
         steps += [{'action': 'cast', 'actor': CASTER, 'spell': spec.aura, 'target': CASTER},
                   measurement(mark(spec, f'{index} cast time'), CASTER, TIME_METRIC),
