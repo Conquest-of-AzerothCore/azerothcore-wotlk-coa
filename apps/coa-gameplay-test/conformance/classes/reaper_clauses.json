@@ -4710,7 +4710,8 @@
     "clause": "Dispelling this effect causes the dispeller to instantly take ${$805089m1+$AP*2} Shadow Damage.",
     "labels": [
       "805196 effect_value 805089e0 #2",
-      "805196 behaviour_metric_delta dispeller_damage"
+      "805196 behaviour_metric_delta dispeller_damage",
+      "805196 behaviour_metric_delta dispeller_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",

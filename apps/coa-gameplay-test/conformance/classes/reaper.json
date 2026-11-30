@@ -10246,6 +10246,67 @@
       "observe_source": "Soulrot 805196 Effect[0] aura 42 -> 804660 (DispelType 2 curse, StackAmount 20) on Deathchaser damage; aura_ascension_reaper_soulrot AfterDispel (AscensionReaperTalentProcs.cpp:221-241) casts 805089 from the Soulrot caster at any dispeller (805089 Effect[0] 2, EffectBasePoints 1199 + 1 = 1200, spell_bonus_data ap_bonus 2 in rev_20260925_01_reaper_soulrot.sql: 1200 + 2 x 394 = 1988 at the reference AP, data label 805196 effect_value 805089e0 #2). The dispeller is the dummy (target_casts, no option needed, tool lane B3-2): after each Deathchaser 573053 cast it casts Remove Lesser Curse 475 (Effect[0] 38, EffectMiscValue 2) at itself, triggered (CheckCast skips NOTHING_TO_DISPEL). Before (Soulrot not learned): no curse, 805089 count 0. After (805196 learned): the curse is dispelled and 805089 hits the dummy once (count 1); the count, not the amount, is judged (a crit would move the amount). Deathchaser fixtures: Soul Infusion 803031 and 3 Reaped Souls 500363. Precision 1209023 (Effect[0] aura 54 +8% melee hit, Effect[1] aura 55 +8% spell hit) on the caster in both phases lifts the 4% equal-level spell miss to a 100% hit chance (forced condition). Reference search 2026-11-30: coa-history Soulrot: 807085 SPELL_DAMAGE 26 in 1 log (no dispel event named)."
     },
     {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "name": "Soulrot (applied hit on the dispeller)",
+      "variant": "dispeller_hit",
+      "label_suffix": "dispeller_hit",
+      "quote": "@s:804660:0@",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1209023,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 805089,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1988,
+      "after_at_least": 1889,
+      "after_at_most": 2087,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "target_casts": [
+        475
+      ],
+      "enemy_cast_wait_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expected written before the run (ADR 0686, M-r12-5): the dispeller_damage entry counts the 805089 hits, this entry judges the amount. 805089 (Soulrot, Damage Dispel): Effect[0] SCHOOL_DAMAGE BasePoints 1199, DieSides 1 (1200), DmgClass 0, SchoolMask 96, SpellFamilyName 36; spell_bonus_data 805089 (rev_20260925_01_reaper_soulrot.sql): direct_bonus 0, ap_bonus 2. Unit::SpellDamageBonusDone adds int32(2 x AP 394) = 788 (a bonus row lifts the DmgClass NONE early return); no spell power term. aura_ascension_reaper_soulrot AfterDispel (AscensionReaperTalentProcs.cpp:221-241) casts 805089 once from the Soulrot caster at the dispeller. Same route as dispeller_damage: Deathchaser 573053 applies the Soulrot curse 804660, the dummy casts Remove Lesser Curse 475 at itself after the cast (target_casts) and takes one 805089 hit. Expected 1200 + 788 = 1988; window [1200 x 0.95 + 788 x 0.95, 1200 x 1.05 + 788 x 1.05] = [1889, 2087] (G-19 +-5%): the 1200 base alone or an AP coefficient of 1 (1594) falls outside. DmgClass NONE cannot crit (Unit::SpellDoneCritChance returns 0) and a SpellFamilyName spell of DmgClass NONE never misses (Unit::SpellHitResult); Blessed Resilience 33143 on the dummy stays as a crit guard, 823764 against Shadow/Arcane resists, Precision 1209023 and the Deathchaser fixtures (Soul Infusion 803031, 3 Reaped Souls 500363) as on dispeller_damage. Control: Soulrot not learned, no curse, 0. Reference search 2026-11-30: coa-history 805089 0 events in 186 logs; Soulrot 807085 26 SPELL_DAMAGE in 1 log (no dispel event); nothing found beyond the tooltip, the DBC and the bonus row."
+    },
+    {
       "spell": 705424,
       "kind": "cast_leech_ratio",
       "name": "Anima Ambusher (Spectre Stride extra damage over 5 sec)",
