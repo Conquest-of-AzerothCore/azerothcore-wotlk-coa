@@ -109,7 +109,7 @@ struct ResourceGainRule
     std::uint8_t ChancePercent = 100;
 };
 
-inline constexpr std::array<ResourceGainRule, 190> ResourceGainRules =
+inline constexpr std::array<ResourceGainRule, 188> ResourceGainRules =
 {{
     {14, 524706, 524706, 800058, 1, ResourceMutation::AuraStacks,
         ResourceGainEvent::FirstSuccessfulHostileTarget},
@@ -408,10 +408,6 @@ inline constexpr std::array<ResourceGainRule, 190> ResourceGainRules =
         ResourceGainEvent::FirstCriticalDamagingHit, 520056},
     {30, 504622, 504622, 500363, 1, ResourceMutation::AuraStacks,
         ResourceGainEvent::FirstCriticalDamagingHit, 520056},
-    {30, 801624, 801624, 500363, 1, ResourceMutation::AuraStacks,
-        ResourceGainEvent::Cast, 560412},
-    {30, 802422, 802428, 500363, 1, ResourceMutation::AuraStacks,
-        ResourceGainEvent::Cast, 560412},
     {30, 800172, 800172, 500363, 1, ResourceMutation::AuraStacks,
         ResourceGainEvent::FirstCriticalDamagingHit, 704552},
     {30, 502668, 502671, 500363, 1, ResourceMutation::AuraStacks,
@@ -468,7 +464,7 @@ struct NativePowerGainRule
     std::uint32_t AmountSpellId = 0;
 };
 
-inline constexpr std::array<NativePowerGainRule, 14> NativePowerGainRules =
+inline constexpr std::array<NativePowerGainRule, 15> NativePowerGainRules =
 {{
     {19, 0, 0, 3, 10, ResourceGainEvent::PeriodicDamageTick, 301253},
     {23, 704355, 704355, 6, 200,
@@ -496,7 +492,9 @@ inline constexpr std::array<NativePowerGainRule, 14> NativePowerGainRules =
     {30, 801624, 801624, 6, 200,
         ResourceGainEvent::FirstSuccessfulHostileTarget, 0, 0, 359504},
     {30, 802422, 802428, 6, 200,
-        ResourceGainEvent::FirstSuccessfulHostileTarget, 0, 0, 359504}
+        ResourceGainEvent::FirstSuccessfulHostileTarget, 0, 0, 359504},
+    {30, 504014, 504014, 6, 200,
+        ResourceGainEvent::FirstSuccessfulHostileTarget}
 }};
 
 struct ResourceCostRule
