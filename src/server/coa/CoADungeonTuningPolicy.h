@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <cstdint>
 #include <cstdlib>
 #include <limits>
@@ -23,6 +24,11 @@ constexpr float MaximumPercent = 1100.0f;
 inline float ClampPercent(float percent)
 {
     return std::clamp(percent, MinimumPercent, MaximumPercent);
+}
+
+inline bool IsFinitePercent(float percent)
+{
+    return std::isfinite(percent);
 }
 
 struct MapPercentages
@@ -42,23 +48,45 @@ inline bool IsPlainNumber(std::string const& text)
         || (!fraction.empty() && fraction.find_first_not_of("0123456789") == std::string::npos);
 }
 
+inline std::string NormalizeMapPercentages(std::string const& text)
+{
+    auto const space = [](char c) { return std::isspace(static_cast<unsigned char>(c)) != 0; };
+    std::string normalized;
+    for (std::size_t i = 0; i < text.size(); ++i)
+    {
+        char const c = text[i];
+        if (c == ';')
+        {
+            normalized += ' ';
+            continue;
+        }
+        if (space(c))
+        {
+            std::size_t next = i;
+            while (next < text.size() && space(text[next]))
+                ++next;
+            bool const joinsColon = (!normalized.empty() && normalized.back() == ':')
+                || (next < text.size() && text[next] == ':');
+            if (!joinsColon)
+                normalized += ' ';
+            i = next - 1;
+            continue;
+        }
+        normalized += c;
+    }
+    return normalized;
+}
+
 inline MapPercentages ParseMapPercentages(std::string const& text)
 {
     MapPercentages result;
-    char const separator = text.find(';') != std::string::npos ? ';' : ' ';
-    std::istringstream stream(text);
+    std::istringstream stream(NormalizeMapPercentages(text));
     std::string token;
-    while (separator == ';' ? bool(std::getline(stream, token, ';')) : bool(stream >> token))
+    while (stream >> token)
     {
-        std::string compact;
-        for (char c : token)
-            if (!std::isspace(static_cast<unsigned char>(c)))
-                compact += c;
-        if (compact.empty())
-            continue;
-        std::size_t const colon = compact.find(':');
-        std::string const mapText = compact.substr(0, colon);
-        std::string const valueText = colon == std::string::npos ? std::string() : compact.substr(colon + 1);
+        std::size_t const colon = token.find(':');
+        std::string const mapText = token.substr(0, colon);
+        std::string const valueText = colon == std::string::npos ? std::string() : token.substr(colon + 1);
         bool valid = colon != std::string::npos && !mapText.empty() && mapText.size() <= 10
             && mapText.find_first_not_of("0123456789") == std::string::npos && IsPlainNumber(valueText);
         unsigned long long const mapId = valid ? std::strtoull(mapText.c_str(), nullptr, 10) : 0;
@@ -67,9 +95,7 @@ inline MapPercentages ParseMapPercentages(std::string const& text)
             && value <= double(std::numeric_limits<float>::max());
         if (!valid)
         {
-            std::size_t const first = token.find_first_not_of(" \t\r\n");
-            std::size_t const last = token.find_last_not_of(" \t\r\n");
-            result.rejected.push_back(token.substr(first, last - first + 1));
+            result.rejected.push_back(token);
             continue;
         }
         result.entries[std::uint32_t(mapId)] = ClampPercent(float(value));

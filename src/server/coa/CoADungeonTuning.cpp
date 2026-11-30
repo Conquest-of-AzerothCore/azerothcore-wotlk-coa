@@ -119,6 +119,15 @@ namespace
         return HeroicGlobal[HeroicIndex(kind)].load();
     }
 
+    float ReadHeroicPercent(char const* key, float fallback)
+    {
+        float const value = sConfigMgr->GetOption<float>(key, fallback);
+        if (DungeonTuning::IsFinitePercent(value))
+            return value;
+        LOG_ERROR("server.loading", "{} is not a finite number; using {}", key, fallback);
+        return fallback;
+    }
+
     std::map<uint32, float> ReadMapPercentages(char const* key)
     {
         DungeonTuning::MapPercentages parsed =
@@ -228,10 +237,10 @@ public:
     {
         Enabled = sConfigMgr->GetOption<bool>("CoA.DungeonTuning.Enable", true);
         DungeonTuning::HeroicPercentages percentages;
-        percentages.health = sConfigMgr->GetOption<float>("CoA.DungeonDifficulty.Heroic.Health", percentages.health);
-        percentages.physicalDamage = sConfigMgr->GetOption<float>("CoA.DungeonDifficulty.Heroic.PhysicalDamage",
+        percentages.health = ReadHeroicPercent("CoA.DungeonDifficulty.Heroic.Health", percentages.health);
+        percentages.physicalDamage = ReadHeroicPercent("CoA.DungeonDifficulty.Heroic.PhysicalDamage",
             percentages.physicalDamage);
-        percentages.magicDamage = sConfigMgr->GetOption<float>("CoA.DungeonDifficulty.Heroic.MagicDamage",
+        percentages.magicDamage = ReadHeroicPercent("CoA.DungeonDifficulty.Heroic.MagicDamage",
             percentages.magicDamage);
         std::map<uint32, float> const health = ReadMapPercentages("CoA.DungeonDifficulty.Heroic.MapHealth");
         std::map<uint32, float> const physical =

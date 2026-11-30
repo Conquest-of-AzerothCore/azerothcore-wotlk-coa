@@ -134,8 +134,8 @@ raising them is a deliberate deviation for a realm that finds Heroic too easy. T
 scenarios check the default and a configured realm (`dungeon_difficulty` scenario key).
 
 `CoA.DungeonDifficulty.Heroic.MapHealth`, `.MapPhysicalDamage` and `.MapMagicDamage` set a value per dungeon, as
-`mapId:percent` entries in the notation of `CoA.CreatureScaling.MapHealth` (`"34:150 36:120"`, separated by spaces or
-`;`). An entry replaces the global value of that kind for that map, it does not multiply it; a kind without an entry
+`mapId:percent` entries in the notation of `CoA.CreatureScaling.MapHealth` (`"34:150 36:120"`, separated by
+spaces and/or `;`). An entry replaces the global value of that kind for that map, it does not multiply it; a kind without an entry
 keeps the global value. They default to empty and share the range 5-1100. Only plain numbers count: a malformed
 entry, or one that is not above 0, is logged as an error at load and ignored. A `.reload config` replaces the
 overrides like the global values: damage at once, health for creatures spawned afterwards. While no override is

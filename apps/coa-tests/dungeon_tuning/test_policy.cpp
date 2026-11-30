@@ -18,6 +18,11 @@ int main()
 
     assert(ClampPercent(4.0f) == 5.0f && ClampPercent(1101.0f) == 1100.0f && ClampPercent(150.0f) == 150.0f);
 
+    float const nan = std::numeric_limits<float>::quiet_NaN();
+    float const infinity = std::numeric_limits<float>::infinity();
+    assert(!IsFinitePercent(nan) && !IsFinitePercent(infinity) && !IsFinitePercent(-infinity));
+    assert(IsFinitePercent(0.0f) && IsFinitePercent(100.0f) && IsFinitePercent(-5.0f));
+
     MapPercentages parsed = ParseMapPercentages("34:150 36:120");
     assert(parsed.rejected.empty() && parsed.entries.size() == 2);
     assert(parsed.entries.at(34) == 150.0f && parsed.entries.at(36) == 120.0f);
@@ -57,6 +62,21 @@ int main()
 
     parsed = ParseMapPercentages("34:150; 36:abc ;37:200");
     assert(parsed.entries.size() == 2 && parsed.rejected.size() == 1 && parsed.rejected[0] == "36:abc");
+
+    for (char const* mixed : { "34:150 36:120;", "34:150;36:120", " 34:150 ; 36:120 ", "34 : 150\t36 : 120",
+        "34: 150; 36 : 120", "34:150;\n36:120" })
+    {
+        parsed = ParseMapPercentages(mixed);
+        assert(parsed.rejected.empty() && parsed.entries.size() == 2);
+        assert(parsed.entries.at(34) == 150.0f && parsed.entries.at(36) == 120.0f);
+    }
+
+    parsed = ParseMapPercentages("34:150; 36:120 33:110");
+    assert(parsed.rejected.empty() && parsed.entries.size() == 3);
+    assert(parsed.entries.at(34) == 150.0f && parsed.entries.at(36) == 120.0f && parsed.entries.at(33) == 110.0f);
+
+    parsed = ParseMapPercentages("34:;150 36 :; 120");
+    assert(parsed.entries.empty() && parsed.rejected.size() == 4);
 
     parsed = ParseMapPercentages("4294967295:100");
     assert(parsed.entries.size() == 1 && parsed.entries.count(std::numeric_limits<std::uint32_t>::max()) == 1);

@@ -1141,7 +1141,7 @@ CoA.DungeonDifficulty.Heroic.MagicDamage = 100
 #    CoA.DungeonDifficulty.Heroic.MapPhysicalDamage
 #    CoA.DungeonDifficulty.Heroic.MapMagicDamage
 #        Description: Per-dungeon values for the three settings above, as "mapId:percent" entries
-#                     separated by spaces or ';', for example "34:150 36:120". An entry replaces
+#                     separated by spaces and/or ';', for example "34:150 36:120". An entry replaces
 #                     the setting above for that map, it does not multiply it; a kind without an
 #                     entry for a map keeps the setting above. Same range 5-1100, plain numbers
 #                     only: an entry that is malformed or not above 0 is logged as an error at
