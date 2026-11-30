@@ -214,7 +214,8 @@ private:
     void ApplyCreatureHealthScaling(
         Creature* creature,
         ManastormRun& run,
-        double healthPct);
+        double healthPct,
+        uint32 playerDamageReqMaxHealth = 0);
 
     void ApplyChaoticLinkBossHealth(
         Creature* boss,

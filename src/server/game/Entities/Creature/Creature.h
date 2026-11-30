@@ -98,7 +98,7 @@ public:
     bool Create(ObjectGuid::LowType guidlow, Map* map, uint32 phaseMask, uint32 Entry, uint32 vehId, float x, float y, float z, float ang, CreatureData const* data = nullptr);
     bool LoadCreaturesAddon(bool reload = false);
     static void LoadDungeonHealthOverrides();
-    void SelectLevel(bool changelevel = true);
+    void SelectLevel(bool changelevel = true, bool resetPlayerDamageReq = true);
     void LoadEquipment(int8 id = 1, bool force = false);
 
     [[nodiscard]] ObjectGuid::LowType GetSpawnId() const { return m_spawnId; }
@@ -430,6 +430,8 @@ public:
     [[nodiscard]] bool IsDamageEnoughForLootingAndReward() const;
     void LowerPlayerDamageReq(uint32 unDamage, bool damagedByPlayer = true, uint8 attackerLevel = 0);
     void ResetPlayerDamageReq();
+    void RescalePlayerDamageReq(uint32 previousMaxHealth);
+    [[nodiscard]] bool HasTakenPlayerDamage() const { return _damagedByPlayer; }
     [[nodiscard]] uint32 GetPlayerDamageReq() const;
     [[nodiscard]] uint8 GetHighestPlayerAttackerLevel() const { return _highestPlayerAttackerLevel; }
     void AddDirectPlayerAttacker(ObjectGuid guid) { _directPlayerAttackers.insert(guid); }
