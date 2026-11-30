@@ -1,19 +1,20 @@
 -- Lord Kazzak (12397) in his boss map (882, Throne of the Doom Lord), the way Setis is fought: the Shrine of Lord
--- Kazzak in the Tainted Scar takes players in (Normal only), the portal he leaves where he falls and the shrine at
+-- Kazzak in the Tainted Scar takes players in (Normal only), the portal he leaves at its fixed spot and the shrine at
 -- the entrance take them back, and players who die in his map rise at its start.
 
 -- Ascension fights him in his map as his own entry, 64604 "Lord Kazzak" (kill credit 12397, HealthModifier 3200),
--- the way Setis is 64600; it shares 12397's loot. Of that loot only his ten world boss items change: one equal roll
+-- the way Setis is 64600; it shares 12397's loot. Like his, it leaves out INSTANCE_BIND (flags_extra 1): the kill
+-- binds the raid in kazzak_instance_death_coa, after it pays them. Of that loot only his ten world boss items change: one equal roll
 -- of them (the quick guide's list) in group 1, and kazzak_instance_death_coa rolls one more for every four players.
--- His other rows (runes, felcloth, references, recipes, Summoner's Stone) stay as they are, and every kill gives a
+-- His other rows (runes, felcloth, references, recipes, Summoner's Stone) stay as they are, and every kill gives
 -- the Treasures of Azeroth chest every world boss gives (1615011, by kazzak_instance_death_coa).
 DROP TEMPORARY TABLE IF EXISTS `coa_kazzak_tmp`;
 CREATE TEMPORARY TABLE `coa_kazzak_tmp` SELECT * FROM `creature_template` WHERE `entry` = 12397;
 UPDATE `coa_kazzak_tmp` SET `entry` = 64604, `lootid` = 12397, `KillCredit1` = 12397, `HealthModifier` = 3200,
-  `AIName` = '', `ScriptName` = 'boss_kazzak_coa';
+  `flags_extra` = `flags_extra` & ~1, `AIName` = '', `ScriptName` = 'boss_kazzak_coa';
 INSERT INTO `creature_template` SELECT * FROM `coa_kazzak_tmp`
 ON DUPLICATE KEY UPDATE `lootid` = 12397, `KillCredit1` = 12397, `HealthModifier` = 3200,
-  `ScriptName` = 'boss_kazzak_coa';
+  `flags_extra` = `creature_template`.`flags_extra` & ~1, `ScriptName` = 'boss_kazzak_coa';
 DROP TEMPORARY TABLE `coa_kazzak_tmp`;
 DELETE FROM `creature_template_model` WHERE `CreatureID` = 64604;
 INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`,
@@ -111,13 +112,3 @@ INSERT IGNORE INTO `reference_loot_template` (`Entry`, `Item`, `Reference`, `Cha
 SELECT 978060, l.`Item`, 0, 0, 0, 1, 1, 1, 1, CONCAT('Treasures of Azeroth - World Boss - ', i.`name`)
 FROM `creature_loot_template` l JOIN `item_template` i ON i.`entry` = l.`Item`
 WHERE l.`Entry` = 12397 AND l.`GroupId` = 1 AND l.`Reference` = 0 AND i.`Quality` = 4;
-
--- World bosses give Ascension's own Treasures of Azeroth chest (1615011), which holds what 978059 holds;
--- 978059 keeps its loot for the chests players still hold.
-DELETE FROM `item_loot_template` WHERE `Entry` = 1615011;
-INSERT INTO `item_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`,
-  `MinCount`, `MaxCount`, `Comment`) VALUES
-(1615011, 978059, 978059, 100, 0, 1, 0, 1, 1, 'Treasures of Azeroth - a Heroic Dungeon epic'),
-(1615011, 978060, 978060, 5, 0, 1, 0, 1, 1, 'Treasures of Azeroth - 5% a world boss item'),
-(1615011, 400750, 0, 100, 0, 1, 0, 15, 15, 'Treasures of Azeroth - 15 Raider''s Commendations'),
-(1615011, 978061, 978061, 100, 0, 1, 0, 4, 4, 'Treasures of Azeroth - 1000 Runes of Descension (250 x 4)');

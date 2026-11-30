@@ -5,7 +5,7 @@
     "The shrine of Lord Kazzak (280137) in the Tainted Scar refuses a heroic raid difficulty and on a Normal one",
     "takes the player to his map (882). His health is per player in his map, counted from 10 to 40,",
     "so 4760000 for one player. He drops one of his epic items (one for every four players, never none). Every player gets 250 Runes of Ascension (375250), 100 to 150 Bazaar Tokens (975001) and a",
-    "Treasures of Azeroth chest (978059). The portal out (978074) opens where he falls and takes the player back."
+    "Treasures of Azeroth chest (1615011). The portal out (978074) opens at its fixed spot behind the throne and takes the player back."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -255,8 +255,20 @@
       "equals": 1
     },
     {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 882,
+      "x": -12700.0,
+      "y": -2273.0,
+      "z": 54.9
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
       "action": "assert",
-      "label": "The portal out opens where he fell",
+      "label": "The portal out opens at its fixed spot",
       "actor": "raider",
       "metric": "nearby_gameobject_count",
       "entry": 978074,
