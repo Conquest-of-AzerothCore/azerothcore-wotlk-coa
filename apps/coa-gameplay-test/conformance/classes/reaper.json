@@ -797,6 +797,1402 @@
       "wait_ms": 12400,
       "expire_ms": 20500,
       "observe_source": "With 707634 learned the 3 guardians of one cast are gone 12400 ms after it (present at 11580 ms, warden_short_held): they live (11580, 12400] ms against 12000; without the talent the one guardian is still there at 12400 ms (20000 ms)."
+    },
+    {
+      "spell": 503531,
+      "name": "Dreadwake (generates 1 Reaped Soul)",
+      "kind": "metric_delta",
+      "variant": "reaped_soul",
+      "label_suffix": "reaped_soul",
+      "quote": "Generates 1 Reaped Soul",
+      "trigger_spell": 503531,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lot D Soul Strike reaped_soul shape. The Reaper resource contract gives one Reaped Soul 500363 stack on Dreadwake 503531's first successful damaging hit (AscensionCustomResourceData.h:391, AscensionClassContracts26To32Data.h:51). Before phase no cast (0 stacks); after phase one real Dreadwake at the dummy: 1 stack."
+    },
+    {
+      "spell": 500484,
+      "name": "Spectral Scythe (consumes Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "consumes_souls",
+      "label_suffix": "consumes_souls",
+      "quote": "Consumes Reaped Souls and Soul Infusion.",
+      "trigger_spell": 500484,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Lot D consumes shape. ConsumeReaperSouls removes Reaped Soul 500363 and Soul Infusion 803031 for the all-soul consumers (AscensionCompat.cpp:3976-3988). 3 Reaped Souls and Soul Infusion set on the caster in both phases (precondition fixtures); before phase no cast (3 stacks), after phase one real Spectral Scythe cast: 0."
+    },
+    {
+      "spell": 500484,
+      "name": "Spectral Scythe (consumes Soul Infusion)",
+      "kind": "metric_delta",
+      "variant": "consumes_infusion",
+      "label_suffix": "consumes_infusion",
+      "quote": "Consumes Reaped Souls and Soul Infusion.",
+      "trigger_spell": 500484,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803031
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "As consumes_souls, read on Soul Infusion 803031: present before (no cast), gone after one real Spectral Scythe cast."
+    },
+    {
+      "spell": 500484,
+      "name": "Spectral Scythe (3 Scythes for 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "three_scythes",
+      "label_suffix": "three_scythes",
+      "quote": "Summons 1 Spectral Scythe for each Reaped Soul active which attack a nearby enemy for $d.",
+      "trigger_spell": 500484,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 250305
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "500484 Effect[0] 28 SPELL_EFFECT_SUMMON entry 250305; the script sets the summon count to the Reaped Soul stacks (AscensionReaperSpectralScythe.cpp:19-24). 3 Reaped Souls set on the caster (precondition fixture); no cast before (0), one real cast after: 3 owned Scythes."
+    },
+    {
+      "spell": 500484,
+      "name": "Spectral Scythe (2 Scythes for 2 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "two_scythes",
+      "label_suffix": "two_scythes",
+      "quote": "Summons 1 Spectral Scythe for each Reaped Soul active which attack a nearby enemy for $d.",
+      "trigger_spell": 500484,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 250305
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "As three_scythes with 2 Reaped Souls: 2 owned Scythes, so the count follows the souls."
+    },
+    {
+      "spell": 500484,
+      "name": "Spectral Scythe (Scythes present at 19580 ms)",
+      "kind": "metric_delta",
+      "variant": "scythe_held",
+      "label_suffix": "scythe_held",
+      "quote": "Summons 1 Spectral Scythe for each Reaped Soul active which attack a nearby enemy for $d.",
+      "trigger_spell": 500484,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 250305
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 19580,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "500484 DurationIndex 18 = 20000 ms ($d): the 3 Scythes of one cast are still there 19580 ms after it (scythe_gone brackets the end)."
+    },
+    {
+      "spell": 500484,
+      "name": "Spectral Scythe (Scythes gone at 20400 ms)",
+      "kind": "metric_delta",
+      "variant": "scythe_gone",
+      "label_suffix": "scythe_gone",
+      "quote": "Summons 1 Spectral Scythe for each Reaped Soul active which attack a nearby enemy for $d.",
+      "trigger_spell": 500484,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 250305
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 20400,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "The Scythes of one cast are gone 20400 ms after it (present at 19580 ms): they live (19580, 20400] ms against 20000."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (consumes Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "consumes_souls",
+      "label_suffix": "consumes_souls",
+      "quote": "Consumes Reaped Souls and Soul Infusion.",
+      "trigger_spell": 500631,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Lot D consumes shape. ConsumeReaperSouls removes Reaped Soul 500363 and Soul Infusion 803031 for the all-soul consumers (AscensionCompat.cpp:3976-3988). 3 Reaped Souls and Soul Infusion set in both phases (precondition fixtures); no cast before (3), one real Reliquary of the Lost cast after: 0."
+    },
+    {
+      "spell": 500631,
+      "name": "Reliquary of the Lost (consumes Soul Infusion)",
+      "kind": "metric_delta",
+      "variant": "consumes_infusion",
+      "label_suffix": "consumes_infusion",
+      "quote": "Consumes Reaped Souls and Soul Infusion.",
+      "trigger_spell": 500631,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 803031
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "As consumes_souls, read on Soul Infusion 803031: present before, gone after one real Reliquary cast."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight 300560 (Brigandine Vest (mail) armor contribution +20%)",
+      "kind": "metric_delta",
+      "variant": "mail_armor",
+      "label_suffix": "mail_armor",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300560,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 2423,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 554,
+      "expected": 610,
+      "expected_gain": 56,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300560 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 19 + 1 = 20 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Brigandine Vest (mail) 2423 (item_template armor 280) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 280 reads 554 without the talent and int32(554 + 280 x 0.20) = 610 with it learned between the phases. Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight 300560 (Platemail Armor (plate) armor contribution +20%)",
+      "kind": "metric_delta",
+      "variant": "plate_armor",
+      "label_suffix": "plate_armor",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300560,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 8094,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 633,
+      "expected": 704,
+      "expected_gain": 71,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300560 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 19 + 1 = 20 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Platemail Armor (plate) 8094 (item_template armor 359) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 359 reads 633 without the talent and int32(633 + 359 x 0.20) = 704 with it learned between the phases. Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 300560,
+      "name": "Dreadknight 300560 (Cured Leather Armor (leather, control) armor contribution +20%)",
+      "kind": "metric_delta",
+      "variant": "leather_control",
+      "label_suffix": "leather_control",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 300560,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 424,
+      "expected": 424,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300560 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 19 + 1 = 20 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Cured Leather Armor (leather, control) 236 (item_template armor 150) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 150 reads 424 without the talent and int32(424 + 150 x 0.20) = 424 with it learned between the phases. Greatness 60235 is the timed self-cast. Control: leather (subclass 2) is outside the mask, so the armor does not move."
+    },
+    {
+      "spell": 301352,
+      "name": "Dreadknight 301352 (Brigandine Vest (mail) armor contribution +40%)",
+      "kind": "metric_delta",
+      "variant": "mail_armor",
+      "label_suffix": "mail_armor",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 301352,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 2423,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 554,
+      "expected": 666,
+      "expected_gain": 112,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301352 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 39 + 1 = 40 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Brigandine Vest (mail) 2423 (item_template armor 280) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 280 reads 554 without the talent and int32(554 + 280 x 0.40) = 666 with it learned between the phases. Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 301352,
+      "name": "Dreadknight 301352 (Platemail Armor (plate) armor contribution +40%)",
+      "kind": "metric_delta",
+      "variant": "plate_armor",
+      "label_suffix": "plate_armor",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 301352,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 8094,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 633,
+      "expected": 776,
+      "expected_gain": 143,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301352 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 39 + 1 = 40 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Platemail Armor (plate) 8094 (item_template armor 359) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 359 reads 633 without the talent and int32(633 + 359 x 0.40) = 776 with it learned between the phases. Greatness 60235 is the timed self-cast."
+    },
+    {
+      "spell": 301352,
+      "name": "Dreadknight 301352 (Cured Leather Armor (leather, control) armor contribution +40%)",
+      "kind": "metric_delta",
+      "variant": "leather_control",
+      "label_suffix": "leather_control",
+      "quote": "Increases your armor contribution from mail and plate items by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 301352,
+      "target": "caster",
+      "shield_after_learn": {
+        "item": 236,
+        "slot": 4,
+        "rejected_before": false
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 424,
+      "expected": 424,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301352 Effect[0] aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, MiscValue 1 (armor), MiscValueB 24 (item armor subclasses 3 mail and 4 plate), BasePoints 39 + 1 = 40 ($s1). Player::UpdateArmor adds GetItemArmorBySubclass(subclass) x (multiplier - 1) for the subclasses of the mask (StatSystem.cpp:379-392). Cured Leather Armor (leather, control) 236 (item_template armor 150) is equipped in the chest slot (Reaper proficiencies 8737 mail, 750 plate, playercreateinfo_spell_custom) in both phases; the reference armor 274 (prove-01 control) plus 150 reads 424 without the talent and int32(424 + 150 x 0.40) = 424 with it learned between the phases. Greatness 60235 is the timed self-cast. Control: leather (subclass 2) is outside the mask, so the armor does not move."
+    },
+    {
+      "spell": 560490,
+      "name": "Dark Soldier 560490 (melee hit chance +3)",
+      "kind": "metric_delta",
+      "variant": "melee_hit_chance",
+      "label_suffix": "melee_hit_chance",
+      "quote": "Increases your hit chance and reduces your Magic damage taken by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560490,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560490 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 2 + 1 = 3 (the tooltip prints $s1 = 3 for both parts); StatSystem.cpp:1032 and :1044 sum it into m_modMeleeHitChance and m_modSpellHitChance. The live value reads 0 before and 3 after the talent is learned between the phases."
+    },
+    {
+      "spell": 560490,
+      "name": "Dark Soldier 560490 (spell hit chance +3)",
+      "kind": "metric_delta",
+      "variant": "spell_hit_chance",
+      "label_suffix": "spell_hit_chance",
+      "quote": "Increases your hit chance and reduces your Magic damage taken by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560490,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560490 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 2 + 1 = 3 (the tooltip prints $s1 = 3 for both parts); StatSystem.cpp:1032 and :1044 sum it into m_modMeleeHitChance and m_modSpellHitChance. The live value reads 0 before and 3 after the talent is learned between the phases."
+    },
+    {
+      "spell": 560490,
+      "name": "Dark Soldier 560490 (Magic damage taken -3%)",
+      "kind": "metric_delta",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "quote": "Increases your hit chance and reduces your Magic damage taken by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560490,
+      "target": "dummy",
+      "metric": "spell_damage_taken",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "before_expected": 1000,
+      "expected": 970,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560490 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126 (magic schools), BasePoints -4 + 1 = -3 ($s1). The caster's SpellDamageBonusTaken of a 1000 Fireball 133 (Fire) from the dummy reads 1000 before and 970 after the talent is learned."
+    },
+    {
+      "spell": 561338,
+      "name": "Dark Soldier 561338 (melee hit chance +6)",
+      "kind": "metric_delta",
+      "variant": "melee_hit_chance",
+      "label_suffix": "melee_hit_chance",
+      "quote": "Increases your hit chance and reduces your Magic damage taken by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 561338,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561338 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 5 + 1 = 6 (the tooltip prints $s1 = 6 for both parts); StatSystem.cpp:1032 and :1044 sum it into m_modMeleeHitChance and m_modSpellHitChance. The live value reads 0 before and 6 after the talent is learned between the phases."
+    },
+    {
+      "spell": 561338,
+      "name": "Dark Soldier 561338 (spell hit chance +6)",
+      "kind": "metric_delta",
+      "variant": "spell_hit_chance",
+      "label_suffix": "spell_hit_chance",
+      "quote": "Increases your hit chance and reduces your Magic damage taken by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 561338,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561338 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 5 + 1 = 6 (the tooltip prints $s1 = 6 for both parts); StatSystem.cpp:1032 and :1044 sum it into m_modMeleeHitChance and m_modSpellHitChance. The live value reads 0 before and 6 after the talent is learned between the phases."
+    },
+    {
+      "spell": 561338,
+      "name": "Dark Soldier 561338 (Magic damage taken -6%)",
+      "kind": "metric_delta",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "quote": "Increases your hit chance and reduces your Magic damage taken by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 561338,
+      "target": "dummy",
+      "metric": "spell_damage_taken",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "before_expected": 1000,
+      "expected": 940,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561338 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 126 (magic schools), BasePoints -7 + 1 = -6 ($s1). The caster's SpellDamageBonusTaken of a 1000 Fireball 133 (Fire) from the dummy reads 1000 before and 940 after the talent is learned."
+    },
+    {
+      "spell": 575842,
+      "name": "Greater Rite of Perseverance (resistances +20 on the caster)",
+      "kind": "metric_delta",
+      "variant": "nature_resistance",
+      "label_suffix": "nature_resistance",
+      "quote": "All raid and party memebers pass through a rite, increasing their resistances by $s3 for $d.",
+      "trigger_spell": 575842,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.0001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "575842 Effect[2] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE, MiscValue 126 (Holy to Arcane), BasePoints 19 + 1 = 20 ($s3), TARGET_UNIT_CASTER_AREA_RAID (the caster is a member). The caster's Nature resistance reads 0 before (no cast) and 20 after one real cast."
+    },
+    {
+      "spell": 575842,
+      "name": "Greater Rite of Perseverance (Shadow resistance +20)",
+      "kind": "metric_delta",
+      "variant": "shadow_resistance",
+      "label_suffix": "shadow_resistance",
+      "quote": "All raid and party memebers pass through a rite, increasing their resistances by $s3 for $d.",
+      "trigger_spell": 575842,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.0001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "As nature_resistance, on Shadow (school 5)."
+    },
+    {
+      "spell": 807735,
+      "name": "Dominion (+170% non-Frost/Shadow threat multiplier)",
+      "kind": "metric_delta",
+      "variant": "threat_mult_physical",
+      "label_suffix": "threat_mult_physical",
+      "quote": "Your dominating presence unnerves your foes, increasing your threat generated by $s1%, doubled with Frost or Shadow spells and abilities.",
+      "trigger_spell": 807735,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 1
+      },
+      "before_expected": 1.0,
+      "expected": 2.7,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Cultist Twilight Domain 807725 shape. Spell.dbc 807735 Effect[0] aura 10 SPELL_AURA_MOD_THREAT, MiscValue 79 (Physical, Holy, Fire, Nature, Arcane), BasePoints 169 + 1 = +170% ($s1): the caster's threat_multiplier for Physical reads 1.0 before and 2.7 after one real Dominion cast (807735 is not passive: Attributes 545259776 has no SPELL_ATTR0_PASSIVE, so it is cast, as the other tank stances 807725-807736)."
+    },
+    {
+      "spell": 807735,
+      "name": "Dominion (+340% Shadow threat multiplier, doubled)",
+      "kind": "metric_delta",
+      "variant": "threat_mult_shadow",
+      "label_suffix": "threat_mult_shadow",
+      "quote": "Your dominating presence unnerves your foes, increasing your threat generated by $s1%, doubled with Frost or Shadow spells and abilities.",
+      "trigger_spell": 807735,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 32
+      },
+      "before_expected": 1.0,
+      "expected": 4.4,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 807735 Effect[2] aura 10 SPELL_AURA_MOD_THREAT, MiscValue 48 (Frost, Shadow), BasePoints 339 + 1 = +340% (2 x 170%): threat_multiplier for Shadow 1.0 before, 4.4 after one real Dominion cast."
+    },
+    {
+      "spell": 807735,
+      "name": "Dominion (+340% Frost threat multiplier, doubled)",
+      "kind": "metric_delta",
+      "variant": "threat_mult_frost",
+      "label_suffix": "threat_mult_frost",
+      "quote": "Your dominating presence unnerves your foes, increasing your threat generated by $s1%, doubled with Frost or Shadow spells and abilities.",
+      "trigger_spell": 807735,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "threat_multiplier",
+      "fields": {
+        "school_mask": 16
+      },
+      "before_expected": 1.0,
+      "expected": 4.4,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "As threat_mult_shadow for Frost (MiscValue 48 includes 16): threat_multiplier for Frost 1.0 before, 4.4 after one real Dominion cast."
+    },
+    {
+      "spell": 807735,
+      "name": "Dominion (control: Physical threat per damage without the stance is 1.0)",
+      "kind": "metric_delta",
+      "variant": "threat_physical_control",
+      "label_suffix": "threat_physical_control",
+      "quote": "Your dominating presence unnerves your foes, increasing your threat generated by $s1%, doubled with Frost or Shadow spells and abilities.",
+      "trigger_spell": 92559,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Cultist 807725 control shape: without Dominion, Void Zone 92559 (Physical) generates 1.0 threat per damage on the dummy (16255 is the Cultist precondition fixture with its amount set to -100)."
+    },
+    {
+      "spell": 807735,
+      "name": "Dominion (Physical threat per damage under the real stance is 5.40)",
+      "kind": "metric_delta",
+      "variant": "threat_physical_stance",
+      "label_suffix": "threat_physical_stance",
+      "quote": "Your dominating presence unnerves your foes, increasing your threat generated by $s1%, doubled with Frost or Shadow spells and abilities.",
+      "trigger_spell": 92559,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        807735
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5.4,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807735
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Dominion 807735 aura active from a real cast"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 92559,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 landed Void Zone 92559 hit drives dummy threat_per_damage"
+          }
+        ]
+      },
+      "observe_source": "Under a real Dominion 807735 cast (tank stance range 807725-807736, AscensionTankStances.h:10-16: Rate.Threat.TankStance 2.0, the Cultist 807725 precedent), Void Zone 92559 (Physical) generates 2.7 x 2.0 = 5.4 threat per damage (control 1.0)."
+    },
+    {
+      "spell": 807735,
+      "name": "Dominion (control: Frost threat per damage without the stance is 1.0)",
+      "kind": "metric_delta",
+      "variant": "threat_frost_control",
+      "label_suffix": "threat_frost_control",
+      "quote": "Your dominating presence unnerves your foes, increasing your threat generated by $s1%, doubled with Frost or Shadow spells and abilities.",
+      "trigger_spell": 503531,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control without Dominion: Dreadwake 503531 (Frost) generates 1.0 threat per damage on the dummy (prove-04 threat_slope control read slope 1.0 with flat 58 on both runs)."
+    },
+    {
+      "spell": 807735,
+      "name": "Dominion (Frost threat per damage under the real stance is 8.80)",
+      "kind": "metric_delta",
+      "variant": "threat_frost_stance",
+      "label_suffix": "threat_frost_stance",
+      "quote": "Your dominating presence unnerves your foes, increasing your threat generated by $s1%, doubled with Frost or Shadow spells and abilities.",
+      "trigger_spell": 503531,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_casts": [
+        807735
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "threat_per_damage",
+      "fields": {
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8.8,
+      "tolerance": 0.1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807735
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Dominion 807735 aura active from a real cast"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 503531,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Exactly 1 landed Dreadwake 503531 hit drives dummy threat_per_damage"
+          }
+        ]
+      },
+      "observe_source": "Under a real Dominion cast, Dreadwake 503531 (Frost, the level-60 rank) generates 4.4 x 2.0 = 8.8 threat per damage (Effect[2] MiscValue 48 includes Frost, +340% x Rate.Threat.TankStance 2.0, AscensionTankStances.h:10-16), against 1.0 in threat_frost_control and 5.4 Physical in threat_physical_stance. Horrorbolt (the Cultist Shadow spell) cannot be cast by the Reaper (12% base mana, prove-05 'Power fixture exceeds maximum'); the Shadow multiplier is read by threat_mult_shadow."
+    },
+    {
+      "spell": 806844,
+      "name": "Requiem (requires Soul Infusion)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Soul Infusion",
+      "observe_source": "Lot D shape. Spell.dbc 806844 Requiem has CasterAuraSpell 803031 (Soul Infusion); caster_aura_gate attempts 806844 without Soul Infusion (refused) and with it set (accepted). The cast result is judged."
+    },
+    {
+      "spell": 806844,
+      "name": "Requiem (consumes 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "consumes",
+      "label_suffix": "consumes",
+      "quote": "Consumes 3 Reaped Souls",
+      "trigger_spell": 806844,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500363
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Lot D Soulrend consumes shape. 3 Reaped Souls 500363 and Soul Infusion 803031 set on the caster in both phases (precondition fixtures); no cast before (3), one real Requiem 806844 at the dummy after: 0."
+    },
+    {
+      "spell": 806844,
+      "name": "Requiem (melee attack speed -20%: 2000 -> 2400 ms)",
+      "kind": "metric_delta",
+      "variant": "melee_slow",
+      "label_suffix": "melee_slow",
+      "quote": "reducing their melee and ranged attack speed by $572179s1% for $572179d, and generating Runic Power.",
+      "trigger_spell": 806844,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2400,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "806844 Effect[1] 64 TRIGGER_SPELL 572179 on the enemies hit; 572179 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE, BasePoints -21 + 1 = -20 ($572179s1). The dummy 36 (BaseAttackTime 2000) reads 2000 ms before (no cast) and 2400 ms after one real Requiem (x1.2, Ranger Quick-Witted 704311 precedent on the same entry). Soul Infusion and 3 Reaped Souls are precondition fixtures."
+    },
+    {
+      "spell": 806844,
+      "name": "Requiem (ranged attack speed -20%: 2000 -> 2400 ms)",
+      "kind": "metric_delta",
+      "variant": "ranged_slow",
+      "label_suffix": "ranged_slow",
+      "quote": "reducing their melee and ranged attack speed by $572179s1% for $572179d, and generating Runic Power.",
+      "trigger_spell": 806844,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 2
+      },
+      "before_expected": 2000,
+      "expected": 2400,
+      "expected_ratio": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "As melee_slow on the ranged attack time (RangeAttackTime 2000 of entry 36): aura 192 changes both."
+    },
+    {
+      "spell": 806844,
+      "name": "Requiem (slow present at 14580 ms)",
+      "kind": "metric_delta",
+      "variant": "slow_held",
+      "label_suffix": "slow_held",
+      "quote": "reducing their melee and ranged attack speed by $572179s1% for $572179d, and generating Runic Power.",
+      "trigger_spell": 806844,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572179
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14580,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "572179 DurationIndex 8 = 15000 ms ($572179d): on the dummy 14580 ms after one real Requiem, absent with no cast."
+    },
+    {
+      "spell": 806844,
+      "name": "Requiem (slow gone at 15400 ms)",
+      "kind": "metric_delta",
+      "variant": "slow_gone",
+      "label_suffix": "slow_gone",
+      "quote": "reducing their melee and ranged attack speed by $572179s1% for $572179d, and generating Runic Power.",
+      "trigger_spell": 806844,
+      "cast_in_before": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572179
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "572179 gone 15400 ms after one real Requiem (present at 14580 ms): it lasts (14580, 15400] ms against 15000."
+    },
+    {
+      "spell": 806844,
+      "name": "Requiem (generates Runic Power)",
+      "kind": "metric_delta",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "reducing their melee and ranged attack speed by $572179s1% for $572179d, and generating Runic Power.",
+      "trigger_spell": 806844,
+      "cast_in_before": false,
+      "target": "dummy",
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "The tooltip states Runic Power without an amount; Runic Power is set to 0 with regeneration off, before no cast (0), after one real Requiem at least 1."
+    },
+    {
+      "spell": 707909,
+      "name": "To The Shadowlands (Soulslam horror present at 3580 ms)",
+      "kind": "metric_delta",
+      "variant": "horror_held",
+      "label_suffix": "horror_held",
+      "quote": "Increases the duration of Soulslam by $/1000;s1 sec.",
+      "trigger_spell": 504014,
+      "gate_spell": 707909,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 504014
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3580,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Soulslam 504014 Effect[0] aura 12 (mechanic 24 horror), DurationIndex 27 = 3000 ms; 707909 Effect[0] aura 107 SPELLMOD_DURATION +1000 ($/1000;s1 = 1) on word 0 0x4000000 (504014 SpellFamilyFlags[0] 67108864). Target: creature entry 6 (no CreatureImmunitiesId; the default dummy 36 has -93 = FEAR | HORROR, triage H). Soul Infusion and 3 Reaped Souls are precondition fixtures of the Soulslam cast. 3580 ms after the cast: horror gone without the talent (3000 ms), present with it (4000 ms)."
+    },
+    {
+      "spell": 707909,
+      "name": "To The Shadowlands (Soulslam horror gone at 4400 ms)",
+      "kind": "metric_delta",
+      "variant": "horror_gone",
+      "label_suffix": "horror_gone",
+      "quote": "Increases the duration of Soulslam by $/1000;s1 sec.",
+      "trigger_spell": 504014,
+      "gate_spell": 707909,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 504014
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "With 707909 the horror of one Soulslam is gone 4400 ms after the cast (present at 3580 ms): (3580, 4400] ms against 3000 + 1000."
+    },
+    {
+      "spell": 705442,
+      "name": "Fatesealer (protection stack on a Reaped Soul generated)",
+      "kind": "metric_delta",
+      "variant": "stack",
+      "label_suffix": "stack",
+      "quote": "Generating a Reaped Soul now reduces damage taken by $705443s1% for $705443d,",
+      "trigger_spell": 500646,
+      "gate_spell": 705442,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705443
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "ApplyFatesealer casts 705443 once per Reaped Soul gained when the caster has 705442 (AscensionReaperTalents.cpp:155-162, from ApplyHarvestedSoulTalents). Soul Strike 500646 generates 1 Reaped Soul (lot D reaped_soul entry): 705443 stacks 0 without the talent, 1 with it learned between the phases."
+    },
+    {
+      "spell": 705442,
+      "name": "Fatesealer (damage taken -2%)",
+      "kind": "metric_delta",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "quote": "Generating a Reaped Soul now reduces damage taken by $705443s1% for $705443d,",
+      "trigger_spell": 500646,
+      "gate_spell": 705442,
+      "target": "dummy",
+      "metric": "spell_damage_taken",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "before_expected": 1000,
+      "expected": 980,
+      "tolerance": 0.5,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "705443 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (MiscValue 127), BasePoints -3 + 1 = -2 ($705443s1). After one Soul Strike the caster's SpellDamageBonusTaken of a 1000 Fireball 133 from the dummy reads 1000 without the talent and 980 with one stack."
+    },
+    {
+      "spell": 705442,
+      "name": "Fatesealer (stack present at 14580 ms)",
+      "kind": "metric_delta",
+      "variant": "held",
+      "label_suffix": "held",
+      "quote": "Generating a Reaped Soul now reduces damage taken by $705443s1% for $705443d,",
+      "trigger_spell": 500646,
+      "gate_spell": 705442,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 705443
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14580,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "705443 DurationIndex 8 = 15000 ms ($705443d): on the caster 14580 ms after the Soul Strike with the talent, absent without."
+    },
+    {
+      "spell": 705442,
+      "name": "Fatesealer (stack gone at 15400 ms)",
+      "kind": "metric_delta",
+      "variant": "gone",
+      "label_suffix": "gone",
+      "quote": "Generating a Reaped Soul now reduces damage taken by $705443s1% for $705443d,",
+      "trigger_spell": 500646,
+      "gate_spell": 705442,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 705443
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15400,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "705443 gone 15400 ms after the Soul Strike (present at 14580 ms): (14580, 15400] ms against 15000."
+    },
+    {
+      "spell": 705442,
+      "name": "Fatesealer (stacks cap at 3 after 4 souls)",
+      "kind": "metric_delta",
+      "variant": "max_stacks",
+      "label_suffix": "max_stacks",
+      "quote": "stacking $705443u times.",
+      "trigger_spell": 500646,
+      "gate_spell": 705442,
+      "setup_casts": [
+        500646,
+        500646,
+        500646,
+        572342
+      ],
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705443
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "705443 StackAmount 3 ($705443u). Each phase starts with no Reaped Soul (phase_auras 0 stacks removes the left-over souls of the other phase; prove-05 read 0 after because the souls of the before phase stayed at the cap 3) and with Soul Infusion set (precondition fixture of Soulrend). Three Soul Strikes generate 3 Reaped Souls, Soulrend 572342 consumes them (lot D shape), and the timed fourth Soul Strike generates a fourth soul: 705443 reads 0 stacks without the talent and 3, not 4, with it.",
+      "phase_auras": [
+        [
+          500363,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 805181,
+      "name": "Eater of Souls (protection at 3 Reaped Souls)",
+      "kind": "metric_delta",
+      "variant": "protection",
+      "label_suffix": "protection",
+      "quote": "Reaching 3 Reaped Souls now reduces your Physical damage taken by $805182s2%",
+      "trigger_spell": 500646,
+      "gate_spell": 805181,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 805182
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "ApplyEaterOfSouls casts 805182 when the Reaped Soul stacks reach 3 with 805181 known and 805182 absent (AscensionReaperTalents.cpp:164-169). 2 Reaped Souls set (precondition fixture), Soul Strike 500646 generates the third: 805182 absent without the talent, present with it."
+    },
+    {
+      "spell": 805181,
+      "name": "Eater of Souls (Physical damage taken -10%)",
+      "kind": "metric_delta",
+      "variant": "physical_taken",
+      "label_suffix": "physical_taken",
+      "quote": "Reaching 3 Reaped Souls now reduces your Physical damage taken by $805182s2%",
+      "trigger_spell": 500646,
+      "gate_spell": 805181,
+      "target": "dummy",
+      "metric": "melee_damage_taken",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 1000,
+      "expected": 900,
+      "tolerance": 0.5,
+      "wait_ms": 1000,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "805182 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 1 (Physical), BasePoints -11 + 1 = -10 ($805182s2). The caster's MeleeDamageBonusTaken of 1000 from the dummy reads 1000 without the talent and 900 with 805182 after the third soul."
     }
   ],
   "player_observations": [],
