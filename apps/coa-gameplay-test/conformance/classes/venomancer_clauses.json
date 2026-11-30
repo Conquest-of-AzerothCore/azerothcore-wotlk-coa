@@ -916,7 +916,10 @@
   {
     "spell": 504348,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
+    "labels": [
+      "504348 behaviour_hit_ratio no_stack",
+      "504348 behaviour_hit_ratio partner_alone"
+    ],
     "kind": "claim"
   },
   {
@@ -1127,7 +1130,9 @@
   {
     "spell": 504798,
     "clause": "Teaches you Vizier Form.",
-    "labels": [],
+    "labels": [
+      "504798 behaviour_metric_delta teaches_vizier"
+    ],
     "kind": "claim"
   },
   {
@@ -1137,12 +1142,14 @@
       {
         "claim": "causing your periodic healing to have a $560281h% chance to grant allies Replenishment.",
         "labels": [
-          "504798 effect_value #0"
+          "800912 behaviour_metric_delta replenish_rate"
         ]
       },
       {
         "claim": "Shapeshift into Vizier Form, allowing you to cast Shadra's Prayer while moving",
-        "labels": []
+        "labels": [
+          "800912 behaviour_metric_delta moving_prayer"
+        ]
       }
     ],
     "kind": "claim"
@@ -1153,11 +1160,15 @@
     "claims": [
       {
         "claim": "Allows your heal over time effects to critically strike",
-        "labels": []
+        "labels": [
+          "800912 behaviour_metric_delta hot_crit"
+        ]
       },
       {
         "claim": "and makes you immune to polymorph effects.",
-        "labels": []
+        "labels": [
+          "800912 behaviour_metric_delta immune_polymorph"
+        ]
       }
     ],
     "kind": "claim"
@@ -1180,7 +1191,9 @@
       },
       {
         "claim": "per 5 sec",
-        "labels": []
+        "labels": [
+          "1257670 behaviour_metric_delta period_5s"
+        ]
       }
     ],
     "kind": "claim"
@@ -1427,7 +1440,7 @@
       {
         "claim": "Effective periodic healing with Shadra's Balm now has a $h% chance",
         "labels": [
-          "560200 effect_value #0"
+          "560200 behaviour_metric_delta cycle_rate"
         ]
       },
       {
@@ -1438,7 +1451,9 @@
       },
       {
         "claim": "to make your next Alkahest instant",
-        "labels": []
+        "labels": [
+          "560200 behaviour_metric_delta instant_alkahest"
+        ]
       },
       {
         "claim": "and cost no mana.",
@@ -2022,7 +2037,9 @@
   {
     "spell": 680768,
     "clause": "Direct healing done by Alkahest now spreads an active Shadra's Balm from the primary target to a nearby ally.",
-    "labels": [],
+    "labels": [
+      "680768 behaviour_metric_delta spreads_balm"
+    ],
     "kind": "claim"
   },
   {
@@ -2036,7 +2053,9 @@
   {
     "spell": 680797,
     "clause": "Rejuvenating Venom will now affect 1 additional nearby ally.",
-    "labels": [],
+    "labels": [
+      "680797 behaviour_metric_delta extra_ally"
+    ],
     "kind": "claim"
   },
   {
@@ -2049,7 +2068,9 @@
   {
     "spell": 680800,
     "clause": "Healing done by Serpent's Fang now applies Shadra's Vigil to allies.",
-    "labels": [],
+    "labels": [
+      "680800 behaviour_metric_delta grants"
+    ],
     "kind": "claim"
   },
   {
@@ -2059,12 +2080,14 @@
       {
         "claim": "will heal them for an additional $s1% of the value.",
         "labels": [
-          "680800 effect_value 505203e0 #0"
+          "505203 behaviour_metric_delta tick_amount"
         ]
       },
       {
         "claim": "The next 5 instances of periodic healing by you on this target",
-        "labels": []
+        "labels": [
+          "505203 behaviour_metric_delta five_instances"
+        ]
       }
     ],
     "kind": "claim"
@@ -2178,7 +2201,9 @@
   {
     "spell": 681059,
     "clause": "Your Serpent's Fang now strikes 2 additional nearby enemies.",
-    "labels": [],
+    "labels": [
+      "681059 behaviour_metric_delta fang_area"
+    ],
     "kind": "claim"
   },
   {
@@ -2403,15 +2428,24 @@
     "claims": [
       {
         "claim": "Doubles the duration of Green Salve.",
-        "labels": []
+        "labels": [
+          "705957 behaviour_metric_delta duration_doubled"
+        ]
       },
       {
         "claim": "Doubles the cooldown of Green Salve.",
-        "labels": []
+        "labels": [
+          "705957 cost_gate 800902 cooldown_doubled without",
+          "705957 cost_gate 800902 cooldown_doubled base",
+          "705957 cost_gate 800902 cooldown_doubled with",
+          "705957 cost_gate 800902 cooldown_doubled beyond"
+        ]
       },
       {
         "claim": "Doubles the healing of Green Salve.",
-        "labels": []
+        "labels": [
+          "705957 behaviour_hit_ratio healing_doubled"
+        ]
       }
     ],
     "kind": "claim"
@@ -2419,7 +2453,10 @@
   {
     "spell": 705957,
     "clause": "In addition, it now seeks another nearby ally to heal every 6 sec, instead of at the end of the duration.",
-    "labels": [],
+    "labels": [
+      "705957 behaviour_metric_delta seek_every_6s",
+      "705957 behaviour_metric_delta seek_first"
+    ],
     "kind": "claim"
   },
   {
@@ -2919,11 +2956,15 @@
       },
       {
         "claim": "on allies below 35% health",
-        "labels": []
+        "labels": [
+          "706015 behaviour_hit_ratio healing_below35"
+        ]
       },
       {
         "claim": "or if they are Poisoned.",
-        "labels": []
+        "labels": [
+          "706015 behaviour_hit_ratio healing_poisoned"
+        ]
       }
     ],
     "kind": "claim"
@@ -2955,7 +2996,7 @@
       {
         "claim": "Direct healing done now has a $h% chance",
         "labels": [
-          "706018 effect_value #0"
+          "706018 behaviour_metric_delta rate_ritual_ally"
         ]
       },
       {
@@ -3339,7 +3380,9 @@
       },
       {
         "claim": "and Alkahest now heals an additional nearby target.",
-        "labels": []
+        "labels": [
+          "706477 behaviour_metric_delta alkahest_extra"
+        ]
       }
     ],
     "kind": "claim"
@@ -3363,7 +3406,9 @@
   {
     "spell": 706938,
     "clause": "Healing done by Alkahest now causes your next Emerald Veil to be instant cast.",
-    "labels": [],
+    "labels": [
+      "706938 behaviour_metric_delta instant_veil"
+    ],
     "kind": "claim"
   },
   {
@@ -6692,11 +6737,15 @@
       },
       {
         "claim": "your Intellect and Spirit are doubled: Intellect",
-        "labels": []
+        "labels": [
+          "805884 behaviour_metric_delta intellect"
+        ]
       },
       {
         "claim": "your Intellect and Spirit are doubled: Spirit",
-        "labels": []
+        "labels": [
+          "805884 behaviour_metric_delta spirit"
+        ]
       }
     ],
     "kind": "claim"
