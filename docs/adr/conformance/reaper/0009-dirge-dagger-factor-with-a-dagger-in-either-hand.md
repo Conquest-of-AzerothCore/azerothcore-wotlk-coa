@@ -30,3 +30,7 @@ gives 1.3645 (fix note `flow/lot-b/fix-note-dirge-mixed.md`).
   `dirge_rondel` (positive control, two Rondels `2534`), `dirge_mixed` (dagger main hand) and `dirge_mixed_reversed`
   (dagger off hand), each mixed and Rondel arm judged by `mean_ratio` over the Swords control arm. Weapon sets in
   Reaper ADR 0002.
+- Counted pair (fix lane 3 `prove-01`, build `1be3bb29`, runs `20261130-133544` / `20261130-133634`, all ok): mean
+  per hit over the Swords control, Mixed 1.784 / 1.788 and MixedReversed 1.779 / 1.791 against 1.7895 (pre-fix
+  1.373 / 1.369), Rondel 1.718 / 1.731 against 1.729; +1000 attack power ratios inside the band (Swords 2.887 /
+  2.891 against 2.8727).

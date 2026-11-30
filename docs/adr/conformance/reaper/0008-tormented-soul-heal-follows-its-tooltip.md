@@ -38,3 +38,6 @@ rounded, as `SPELLVALUE_BASE_POINT0`. The per-level term and the AP 0.058 row st
   heals in 3 logs, 85 to 376 (mean 236, 6 crits), from players of unknown level, AP and Stamina.
 - Regressions: class file entries `500481 behaviour_metric_delta heal_per_hit` (no-stack control 0, then 77.05) and
   `heal_per_hit_ap` (+1000 attack power, 135.05), and `scenarios/reaper-tormented-souls-heal-tooltip.json`.
+- Counted pair (fix lane 3 `prove-01`, build `1be3bb29`, runs `20261130-133544` / `20261130-133634`): `heal_per_hit`
+  76 / 76, `heal_per_hit_ap` 134 / 134, no-stack control 0; catalog pair `20261130-133741` / `20261130-133817`
+  PASSED (with `reaper-tormented-souls` and `reaper-harnessed-life`).

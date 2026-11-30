@@ -39,3 +39,6 @@ that is not a player and whose creature type is not `CREATURE_TYPE_HUMANOID`. It
 - Regressions: class file entries `804054 behaviour_metric_delta anxiety_<humanoid|mechanical|beast>_<1-5>`, and
   `scenarios/reaper-deathstalker-anxiety-{humanoid,mechanical,beast}.json` (beeg spellpen `823764` removes the binary
   resist so each read is deterministic).
+- Counted pair (fix lane 3 `prove-01`, build `1be3bb29`, runs `20261130-133544` / `20261130-133634`): Mechanical
+  0 in 5/5 and Beast 0 in 5/5 in both runs; Humanoid 5/5 and 4/5 (one binary resist without the spellpen fixture,
+  the flip of that label). Catalog pair `20261130-133741` / `20261130-133817` PASSED.
