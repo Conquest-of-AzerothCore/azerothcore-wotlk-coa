@@ -36,9 +36,13 @@ namespace AscensionBattlegroundCombat
     {
     public:
         StatTermScope(Unit const* caster, Unit const* target, SpellInfo const* spell, uint8 effIndex);
-        ~StatTermScope();
         StatTermScope(StatTermScope const&) = delete;
         StatTermScope& operator=(StatTermScope const&) = delete;
+        static void* operator new(std::size_t) = delete;
+        static void* operator new[](std::size_t) = delete;
+
+    private:
+        AscensionBattlegroundBracketsPolicy::StatTermContextStack<Unit, SpellInfo>::Scope _scope;
     };
 
     class StatTermReader

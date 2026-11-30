@@ -306,13 +306,8 @@ namespace AscensionBattlegroundCombat
     }
 
     StatTermScope::StatTermScope(Unit const* caster, Unit const* target, SpellInfo const* spell, uint8 effIndex)
+        : _scope(StatTermContexts, StatTermEntry(caster, target, spell, effIndex))
     {
-        StatTermContexts.Push(StatTermEntry(caster, target, spell, effIndex));
-    }
-
-    StatTermScope::~StatTermScope()
-    {
-        StatTermContexts.Pop();
     }
 
     StatTermReader::StatTermReader(Player* player, SpellInfo const* spell, uint8 effIndex)
@@ -372,6 +367,7 @@ namespace AscensionBattlegroundCombat
 
     int32 StatTermSpellPowerForSpell(Unit const* caster, SpellInfo const* spell, int32 value)
     {
-        return Policy::ApplyStatTerm(StatTermContexts.Match(caster, spell), Policy::StatTermKind::SpellPower, value);
+        return Policy::ApplyStatTerm(StatTermContexts.MatchWithoutEffectIndex(caster, spell),
+            Policy::StatTermKind::SpellPower, value);
     }
 }

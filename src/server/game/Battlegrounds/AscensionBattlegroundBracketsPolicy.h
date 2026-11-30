@@ -556,7 +556,7 @@ namespace AscensionBattlegroundBracketsPolicy
 
     inline float StatTermFactor(float growth, float appliedRatio)
     {
-        if (!std::isfinite(growth) || !std::isfinite(appliedRatio) || growth <= 0.0f || appliedRatio <= 0.0f)
+        if (!std::isfinite(growth) || !std::isfinite(appliedRatio) || growth <= 0.0f || appliedRatio < 1.0f)
             return 1.0f;
         float const factor = growth / appliedRatio;
         return std::isfinite(factor) ? factor : 1.0f;
@@ -582,7 +582,8 @@ namespace AscensionBattlegroundBracketsPolicy
         std::uint32_t ownLevel, std::uint32_t liftLevel, float appliedRatio)
     {
         StatTermFactors factors;
-        if (liftLevel <= ownLevel)
+        if (liftLevel <= ownLevel || ownLevel < StatTermAnchorLevels.front() ||
+            liftLevel > StatTermAnchorLevels.back())
             return factors;
 
         factors.attackPower = StatTermKindFactor(ownLevel, liftLevel, StatTermKind::AttackPower, appliedRatio);
@@ -644,23 +645,42 @@ namespace AscensionBattlegroundBracketsPolicy
             bool active = false;
         };
 
-        void Push(Entry const& entry)
+        class Scope
         {
-            _entries.push_back(entry);
+        public:
+            Scope(StatTermContextStack& stack, Entry const& entry) : _stack(stack)
+            {
+                _stack._entries.push_back(entry);
+            }
+
+            ~Scope()
+            {
+                _stack._entries.pop_back();
+            }
+
+            Scope(Scope const&) = delete;
+            Scope& operator=(Scope const&) = delete;
+            static void* operator new(std::size_t) = delete;
+            static void* operator new[](std::size_t) = delete;
+
+        private:
+            StatTermContextStack& _stack;
+        };
+
+        StatTermContextStack()
+        {
+            _entries.reserve(16);
         }
 
-        void Pop()
-        {
-            if (!_entries.empty())
-                _entries.pop_back();
-        }
+        StatTermContextStack(StatTermContextStack const&) = delete;
+        StatTermContextStack& operator=(StatTermContextStack const&) = delete;
 
         std::size_t Depth() const
         {
             return _entries.size();
         }
 
-        StatTermFactors const* Match(Caster const* caster, Spell const* spell) const
+        StatTermFactors const* MatchWithoutEffectIndex(Caster const* caster, Spell const* spell) const
         {
             if (_entries.empty())
                 return nullptr;
@@ -672,7 +692,7 @@ namespace AscensionBattlegroundBracketsPolicy
 
         StatTermFactors const* Match(Caster const* caster, Spell const* spell, std::uint8_t effIndex) const
         {
-            StatTermFactors const* factors = Match(caster, spell);
+            StatTermFactors const* factors = MatchWithoutEffectIndex(caster, spell);
             if (!factors || effIndex >= 8 || (_entries.back().effectMask & (1u << effIndex)) == 0)
                 return nullptr;
             return factors;
