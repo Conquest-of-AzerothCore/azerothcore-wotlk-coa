@@ -8707,6 +8707,990 @@
       "wait_ms": 4500,
       "expire_ms": 19000,
       "observe_source": "Venoxis Rage 707224 Effect[0] aura 42 (AscensionVenomancerEvents.cpp Check case 707224 passes a damage event of the owner from Mycosis 804986, Proc casts Venoxis Rage 805431 on every owned Fungarian 45896). 805431 Effect[1] is aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE; the Spell.dbc value is 49 + 1 = 50, but the tooltip of the learned spell 707224 states $805431s1 = 30 (805431 Effect[0] 29 + 1), the server sets 805431 Effect[1] to 30 (Contracts.cpp:236-241) and mentor ruling Q2 (guide G-1) takes the learned spell's tooltip: 30 percent. Fungarian 45896 is summoned by Fungal Assailant 504344 (cast at the dummy, 18000 ms) and has the default melee attack time of 2000 ms; its attack time reads 2000 before the learn (control) and 2000 / 1.30 = 1538.46 after a real Mycosis. expire_ms 19000 lets the first Fungarian despawn before the second phase. Reference search 2026-11-30 (coa-history spell, 186 logs): 707224: 0 events (passive); 805431: 8 applications in 3 logs; installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504798,
+      "name": "Vizier Form (the passive teaches Vizier Form 800912)",
+      "kind": "metric_delta",
+      "variant": "teaches_vizier",
+      "label_suffix": "teaches_vizier",
+      "quote": "Teaches you Vizier Form.",
+      "trigger_spell": 60235,
+      "gate_spell": 504798,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 800912
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "observe_source": "Vizier Form 504798 (level 30 passive, Effect[0] aura 4 dummy, Description '@s:800912:0@'); AscensionVenomancer.cpp:409 maps the learned talent 504798 to the active spell 800912 and learns it on the aura's refresh (every 500 ms, :469-473). The caster does not know 800912 before a real learn of 504798 (control reads 0, the weaver entry 706940 teaches_weaver shape) and knows it 1100 ms after. Reference search 2026-11-30 (coa-history spell 504798, 800912, 186 logs): 504798: 0 events (passive); 800912: 1 SPELL_AURA_APPLIED row; ~/CoaServer/reference snapshots (advancement.tsv, sidekick data.js) name Vizier Form without a value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800912,
+      "weapon_set": "Vizier",
+      "name": "Vizier Form (Shadra's Prayer can be cast while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_prayer",
+      "label_suffix": "moving_prayer",
+      "quote": "allowing you to cast Shadra's Prayer while moving",
+      "trigger_spell": 800870,
+      "gate_spell": 504798,
+      "setup_only_after": true,
+      "setup_casts": [
+        800912
+      ],
+      "setup_wait_ms": 1600,
+      "target": "caster",
+      "cast_power": 1500,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800870
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "observe_source": "Shadra's Prayer 800870 has CastingTimeIndex 5 = 2000 ms and InterruptFlags 11 (movement interrupts it); Vizier Form 800912 is the shapeshift of the passive 504798 (Effect[1] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 62). The caster is moved forward (set_moving) right before the cast and the cast is read 2600 ms later, past its cast time: without the form (504798 learned at the start, the form not cast: control) the cast is refused SPELL_FAILED_MOVING 51; after a real cast of 800912 it goes through (0), an interrupt would read SPELL_FAILED_INTERRUPTED 40. Reference search 2026-11-30 (coa-history spell 504798 and 800870, 186 logs): 0 events each; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800912,
+      "weapon_set": "Vizier",
+      "name": "Vizier Form (immune to polymorph)",
+      "kind": "metric_delta",
+      "variant": "immune_polymorph",
+      "label_suffix": "immune_polymorph",
+      "quote": "and makes you immune to polymorph effects.",
+      "trigger_spell": 800912,
+      "learn": [
+        504798
+      ],
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "select_dummy": true,
+      "dummy_casts_at_caster": {
+        "spell": 13323,
+        "casts": 3,
+        "gap_ms": 1500,
+        "lead_ms": 1700
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 13323
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 10000,
+      "observe_source": "Polymorph 13323 (Mechanic 17, Effect[0] aura 5 SPELL_AURA_MOD_CONFUSE and Effect[1] aura 56 SPELL_AURA_TRANSFORM, DurationIndex 31 = 8000 ms) is cast at the caster by the dummy, three casts 1500 ms apart, as ordinary casts. Without the form (the before phase does not cast 800912: control) the aura 13323 is on the caster (1); the caster then waits 10000 ms for it to end, casts Vizier Form 800912 for real (504798 learned at the start, the form's lifecycle script AscensionVenomancerAuras.cpp grants the immunity to 804980 and 800912) and the same three casts leave it absent (0). Reference search 2026-11-30 (coa-history spell 504798 and 13323, 186 logs): 504798 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800912,
+      "weapon_set": "Vizier",
+      "name": "Vizier Form (periodic healing can critically strike)",
+      "kind": "metric_delta",
+      "variant": "hot_crit",
+      "label_suffix": "hot_crit",
+      "quote": "Allows your heal over time effects to critically strike",
+      "trigger_spell": 800870,
+      "gate_spell": 504798,
+      "setup_only_after": true,
+      "setup_casts": [
+        800912
+      ],
+      "setup_wait_ms": 1600,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          2000000
+        ]
+      },
+      "force_crit": "spell",
+      "cast_power": 1500,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 800870,
+        "critical": true
+      },
+      "before_expected": 1,
+      "after_at_least": 2,
+      "expected": 2,
+      "wait_ms": 7600,
+      "expire_ms": 500,
+      "observe_source": "Vizier Form 800912 Effect[2] aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT; Shadra's Prayer 800870 heals directly (Effect[1]) and every 3000 ms for 24000 ms (Effect[0] aura 8, EffectAmplitude 3000, DurationIndex 106). The caster's spell crit chance is forced to 100% (force_crit spell), so the direct heal critically strikes in both phases: critical heal events of 800870 on the grouped ally (set to 1000 of 2000000 health, no overheal) read 1 in the control (no form: the periodic ticks never critically strike) and at least 3 in the treatment (after a real cast of 800912) read 7600 ms after the cast (the direct heal and the ticks at 3000 and 6000 ms). Reference search 2026-11-30 (coa-history spell 504798 and 800870, 186 logs): 0 events each; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705957,
+      "name": "Book of Shadra (Green Salve lasts 12000 ms: expiry pair)",
+      "kind": "metric_delta",
+      "variant": "duration_doubled",
+      "label_suffix": "duration_doubled",
+      "quote": "Doubles the duration, cooldown, and healing of Green Salve.",
+      "trigger_spell": 800902,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 800902
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 10900,
+      "expiry_wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          10800,
+          11500
+        ],
+        "expired": [
+          13200,
+          13800
+        ]
+      },
+      "observe_source": "Book of Shadra 705957 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 1 (SPELLMOD_DURATION), BasePoints 99 + 1 = +100%, class mask word 0 = 1 = SpellFamilyFlags[0] of Green Salve 800902 (DurationIndex 32 = 6000 ms, SpellDuration.dbc). With the passive learned at the start the aura 800902 on the caster is present when read 10800 to 11500 ms after the cast (game time, 10800 is 10% under the stated 12000 ms) and gone when read 13200 to 13800 ms after it (13200 is 10% over); the before phase withholds the cast (control: 0), and the unmodified 6000 ms would have ended long before the first read. Reference search 2026-11-30 (coa-history spell 705957 and 800902, 186 logs): 705957 0 events (passive), 800902 SPELL_PERIODIC_HEAL rows; ~/CoaServer/reference sidekick data.js (older state, lowest trust) quotes the same tooltip; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705957,
+      "kind": "cost_gate",
+      "variant": "cooldown_doubled",
+      "label_suffix": "cooldown_doubled",
+      "name": "Book of Shadra (Green Salve cooldown 20000 ms)",
+      "quote": "Doubles the duration, cooldown, and healing of Green Salve.",
+      "gated_spell": 800902,
+      "resource": "cooldown",
+      "reduction": -10000,
+      "target": "ally",
+      "observe_source": "Book of Shadra 705957 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints 99 + 1 = +100%, class mask word 0 = 1 matching Green Salve 800902 (CategoryRecoveryTime 10000 ms, Spell.dbc). Arms timed from a priming cast at the grouped ally: 10500 ms without the passive (through, control), 10500 ms with it (refused, SPELL_FAILED_NOT_READY 67), 20500 ms with it (through) and 19500 ms with it (refused), so a cooldown 10% off either way (18000 or 22000 ms) fails. Reference search 2026-11-30 (coa-history spell 705957 and 800902, 186 logs): 705957 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705957,
+      "name": "Book of Shadra (Green Salve ticks heal twice as much)",
+      "kind": "hit_ratio",
+      "variant": "healing_doubled",
+      "label_suffix": "healing_doubled",
+      "quote": "Doubles the duration, cooldown, and healing of Green Salve.",
+      "observe_spell": 800902,
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "ally_distance": 5,
+      "cast_power": 1500,
+      "cast_wait_ms": 12600,
+      "control": {},
+      "treatment": {
+        "learn": [
+          705957
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "target_health_pct": 5,
+      "expected": 2.0,
+      "trials": 12,
+      "observe_source": "Book of Shadra 705957 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 22 (SPELLMOD_DOT), BasePoints 99 + 1 = +100%, class mask word 0 = 1 matching Green Salve 800902 (Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL every 1000 ms). Each trial casts Green Salve at a grouped ally held at 5% health (no overheal) and reads the periodic heals of the cast after 12600 ms (the treatment's 12000 ms aura has run out): the mean tick heal of the treatment arm (passive learned) against the control arm, at spell power 20000, non-critical hits only. Reference search 2026-11-30 (coa-history spell 705957 and 800902, 186 logs): 705957 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680800,
+      "name": "Shadra's Vigil (a Serpent's Fang heal puts Shadra's Vigil on the ally)",
+      "kind": "metric_delta",
+      "variant": "grants",
+      "label_suffix": "grants",
+      "quote": "Healing done by Serpent's Fang now applies Shadra's Vigil to allies.",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 505203,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerEvents.cpp:87 and :206: with Shadra's Vigil 680800 held, a heal of Serpent's Fang's heal spell 560202 (SPELL_EFFECT_HEAL on the allies within 15 yd of the struck enemy, MaxAffectedTargets 5) casts 505203 at the healed ally. Serpent's Fang 800946 is cast for real at the dummy: the grouped ally at 1000 of 200000 health holds no 505203 from the caster before the learn (0, control) and one after it (1). Reference search 2026-11-30 (coa-history spell 680800 and 505203, 186 logs): 680800 0 events (passive), 505203 SPELL_AURA_APPLIED player rows; ~/CoaServer/reference snapshots name Shadra's Vigil without a value beyond the tooltip; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680768,
+      "name": "Sage (Alkahest spreads Shadra's Balm to a nearby ally)",
+      "kind": "metric_delta",
+      "variant": "spreads_balm",
+      "label_suffix": "spreads_balm",
+      "quote": "Direct healing done by Alkahest now spreads an active Shadra's Balm from the primary target to a nearby ally.",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "measure_actor": "ally2",
+      "setup_casts": [
+        800901
+      ],
+      "setup_wait_ms": 1600,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            1000,
+            200000
+          ],
+          "ally2": [
+            500,
+            200000
+          ]
+        }
+      },
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 800901,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancerEvents.cpp:85-86 and :198-205: a direct (not periodic) heal of Alkahest 504342 with Sage 680768 held calls Spread(player, target, ally, 800901) for the first ally of Allies(player, target, Radius(681417)) other than the target, the lowest health percent first (Radius(681417): radius index 13 = 10 yd); Spread copies the caster's active Shadra's Balm 800901 with its duration and amounts. Shadra's Balm is cast at the grouped ally, then Alkahest (1600 ms cast): the second grouped ally (ally2, 0.25% health, the lowest) holds no Balm from the caster before the learn (0, control) and one after it (1). Reference search 2026-11-30 (coa-history spell 680768 and 800901, 186 logs): 0 events each; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706938,
+      "name": "Viridian Renewal (the next Emerald Veil after an Alkahest heal is instant)",
+      "kind": "metric_delta",
+      "variant": "instant_veil",
+      "label_suffix": "instant_veil",
+      "quote": "Healing done by Alkahest now causes your next Emerald Veil to be instant cast.",
+      "trigger_spell": 800926,
+      "target": "ally",
+      "setup_casts": [
+        504342
+      ],
+      "setup_wait_ms": 2000,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 800926
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 300,
+      "expire_ms": 3000,
+      "observe_source": "Viridian Renewal 706938 (AscensionVenomancerEvents.cpp:101-102 and :267): a direct heal of Alkahest 504342 with the passive held casts 707097 on the caster; 707097 Effect[0] aura 108 SPELLMOD_CASTING_TIME, BasePoints -101 + 1 = -100%, class mask word 2 = 262144 = SpellFamilyFlags[2] of Emerald Veil 800926 (CastingTimeIndex 20 = 2500 ms, SpellCastTimes.dbc), DurationIndex 8 = 15000 ms; AscensionVenomancerAbilities.cpp:Select case 707097 removes it when Emerald Veil is cast. Each phase casts Alkahest at the grouped ally (1000 of 200000 health), then Emerald Veil at it; the spell_go_count of Emerald Veil is read 300 ms after the cast starts: 0 before the learn (the 2500 ms cast still runs, control; it completes during the 3000 ms between the phases), 2 after it (the control's completed cast and the instant one; a cast still running reads 1, the Bone King 707175 instant shape). Reference search 2026-11-30 (coa-history spell 706938, 707097 and 800926, 186 logs): 706938 and 707097 0 events; 800926 SPELL_CAST_START rows; ~/CoaServer/reference advancement.tsv names Viridian Renewal without a value; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805884,
+      "name": "Extraction (Intellect doubled)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "your Intellect and Spirit are doubled",
+      "trigger_spell": 805884,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 40.0,
+      "expected": 80.0,
+      "expected_ratio": 2.0,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Extraction 805884 Effect[2] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 3 (Intellect), BasePoints 99 + 1 = +100% (Spell.dbc), DurationIndex 8 = 15000 ms. The live unrounded Intellect (stat_exact, stat 3) is read before the cast (control: the spell is not yet learned) and 500 ms after a real cast of Extraction at the caster: the ratio is 2.0 within 0.003, which excludes 1.0 (no effect) and 3.0 (applies twice). Reference search 2026-11-30 (coa-history spell 805884, 186 logs): SPELL_AURA_APPLIED player rows; ~/CoaServer/reference snapshots (advancement.tsv, sidekick data.js) name Extraction without a value beyond the tooltip; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 805884,
+      "name": "Extraction (Spirit doubled)",
+      "kind": "metric_delta",
+      "variant": "spirit",
+      "label_suffix": "spirit",
+      "quote": "your Intellect and Spirit are doubled",
+      "trigger_spell": 805884,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 40.0,
+      "expected": 80.0,
+      "expected_ratio": 2.0,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Extraction 805884 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 4 (Spirit), BasePoints 99 + 1 = +100% (Spell.dbc), DurationIndex 8 = 15000 ms. The live unrounded Spirit (stat_exact, stat 4) is read before the cast (control: the spell is not yet learned) and 500 ms after a real cast of Extraction at the caster: the ratio is 2.0 within 0.003, which excludes 1.0 (no effect) and 3.0 (applies twice). Reference search 2026-11-30 (coa-history spell 805884, 186 logs): SPELL_AURA_APPLIED player rows; ~/CoaServer/reference snapshots (advancement.tsv, sidekick data.js) name Extraction without a value beyond the tooltip; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment (the mana comes every 5 sec)",
+      "kind": "metric_delta",
+      "variant": "period_5s",
+      "label_suffix": "period_5s",
+      "quote": "per 5 sec",
+      "trigger_spell": 1257670,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          1257670,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_energize",
+        "spell": 1257670,
+        "target": "caster",
+        "since_spell": 1257670
+      },
+      "before_expected": 5000,
+      "expected": 5000,
+      "tolerance": 250,
+      "wait_ms": 16500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Replenishment 1257670 Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE, EffectAmplitude 5000 ms (the 504798 row 'Replenishes $s1% of maximum mana per 5 sec'), DurationIndex 8 = 15000 ms. The aura is cleared before each phase's cast and the caster casts 1257670 at itself for real: 16500 ms later (ticks at 5000, 10000 and 15000 ms, two intervals) the median interval between the caster's own spell_energize events of 1257670 since that cast is 5000 +- 250 ms (5% excludes 4500 and 5500 ms, 10% off on both sides). The same figure is read before and after the learn: the claim concerns the effect, not a talent. Reference search 2026-11-30 (coa-history spell 1257670, 186 logs): SPELL_PERIODIC_ENERGIZE player rows; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 560200,
+      "name": "Cycle of Rebirth (the next Alkahest is instant after the proc aura)",
+      "kind": "metric_delta",
+      "variant": "instant_alkahest",
+      "label_suffix": "instant_alkahest",
+      "quote": "to make your next Alkahest within $560201d instant",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "after_auras": [
+        [
+          560201,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1500,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 504342
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 300,
+      "expire_ms": 3000,
+      "observe_source": "Cycle of Rebirth 560200 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers 560201 (AscensionVenomancerEvents.cpp:80 and :188: an effective periodic heal of Shadra's Balm rolls Chance(player, 560200), ProcChance 10, and casts 560201 on the caster; the roll is proved by the 560200 proc entry). 560201 Effect[1] aura 108 SPELLMOD_CASTING_TIME and Effect[2] SPELLMOD_COST, BasePoints -101 + 1 = -100% each, class mask word 0 = 67108864 = SpellFamilyFlags[0] of Alkahest 504342 (CastingTimeIndex 130 = 1600 ms), DurationIndex 31 = 8000 ms, consumed by the next Alkahest (AscensionVenomancerAbilities.cpp:Select case 560201). The aura is a precondition fixture set on the caster in the after phase only (the claim's subject is what the aura does to the next Alkahest, its grant is the proc entry's). The spell_go_count of Alkahest is read 300 ms after the cast starts: 0 in the control (the 1600 ms cast still runs, it completes during the 3000 ms between the phases), 2 after (the control's completed cast and the instant one). Reference search 2026-11-30 (coa-history spell 560200, 560201 and 504342, 186 logs): 0 events each; ~/CoaServer/reference bindmysoul snapshot (older state, lowest trust) 'Effective periodic healing with Shadra's Balm now has a 10% chance to make your next Alkahest within 8 seconds is free and instant.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 706015,
+      "name": "Venom Glands (healing on an ally below 35% health)",
+      "kind": "hit_ratio",
+      "variant": "healing_below35",
+      "label_suffix": "healing_below35",
+      "quote": "on allies below 35% health",
+      "observe_spell": 800926,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          706015
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 30,
+      "expected": 1.15,
+      "observe_source": "Venom Glands 706015 Effect[0] aura 4 dummy (AscensionVenomancerContracts.cpp:156), BasePoints 14 + 1 = 15 ($s1); AscensionVenomancer.cpp:173-183 HealingFactor multiplies the healing of every SpellFamilyName 35 spell of the caster by 1 + Amount(706015)/100 when the target is below 35% health or holds a Poison-dispel aura, applied in OnSpellCalculatedTarget (AscensionVenomancerAbilities.cpp:157-158) and to periodic ticks (Contracts.cpp:446). Emerald Veil 800926 (a direct heal, no charges) is cast 40 times per arm at a grouped ally held at 30% health with 20000 spell power fixed, non-critical heals only; the passive is learned in the treatment arm (control: not learned). Reference search 2026-11-30 (coa-history spell 706015, 186 logs): 0 events (passive); ~/CoaServer/reference sidekick data.js (older state, lowest trust) 'Increases your healing done by % on allies below 35% health or they are Poisoned.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504348,
+      "name": "Shadra's Presence (with a second +6% healing aura set: still +6%)",
+      "kind": "hit_ratio",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "observe_spell": 800926,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "learn": [
+        504348
+      ],
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            34123,
+            1
+          ]
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.0,
+      "observe_source": "Shadra's Presence 504348 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER, aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints 5 + 1 = +6% ($s1), radius index 12 = 100 yd; Tree of Life 34123 Effect[0] is the same effect and aura (BasePoints 5, +6%) and stands for the similar effect. Emerald Veil 800926 (a direct heal) is cast 40 times per arm at a grouped ally held at 5% health (no overheal), 20000 spell power fixed, non-critical heals: the control arm holds Shadra's Presence alone (+6%) and the treatment arm adds Tree of Life 34123 set on the caster (the same +6% aura 118): the heal is the same, +0%, not +6%. The caster aura 34123 is a precondition fixture set before each trial (the subject is the cap, not the aura). The stock capped aura type keeps the highest amount (Unit::GetMaxPositiveAuraModifier), so a combined +12% reads +6% over the control. Reference search 2026-11-30 (coa-history spell 504348, 186 logs): 0 events (passive); ~/CoaServer/reference sidekick data.js (older state, lowest trust) quotes 'Does not stack with similar effects.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 504348,
+      "name": "Shadra's Presence (the second +6% aura alone is +6%, the fixture applies)",
+      "kind": "hit_ratio",
+      "variant": "partner_alone",
+      "label_suffix": "partner_alone",
+      "quote": "Does not stack with similar effects.",
+      "observe_spell": 800926,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "learn": [],
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            34123,
+            1
+          ]
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 5,
+      "expected": 1.06,
+      "observe_source": "Shadra's Presence 504348 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID on TARGET_UNIT_CASTER, aura 118 SPELL_AURA_MOD_HEALING_PCT, MiscValue 127, BasePoints 5 + 1 = +6% ($s1), radius index 12 = 100 yd; Tree of Life 34123 Effect[0] is the same effect and aura (BasePoints 5, +6%) and stands for the similar effect. Emerald Veil 800926 (a direct heal) is cast 40 times per arm at a grouped ally held at 5% health (no overheal), 20000 spell power fixed, non-critical heals: no passive is learned: the treatment arm adds Tree of Life 34123 set on the caster to a control arm without it, and the heal of the grouped ally rises by +6%, so the aura of the no_stack entry does reach the ally. The caster aura 34123 is a precondition fixture set before each trial (the subject is the cap, not the aura). The stock capped aura type keeps the highest amount (Unit::GetMaxPositiveAuraModifier), so a combined +12% reads +6% over the control. Reference search 2026-11-30 (coa-history spell 504348, 186 logs): 0 events (passive); ~/CoaServer/reference sidekick data.js (older state, lowest trust) quotes 'Does not stack with similar effects.'; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 680797,
+      "name": "Good Venom (Rejuvenating Venom heals two allies instead of one)",
+      "kind": "metric_delta",
+      "variant": "extra_ally",
+      "label_suffix": "extra_ally",
+      "quote": "Rejuvenating Venom will now affect 1 additional nearby ally.",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "measure_actor": "caster",
+      "setup_casts": [
+        630868
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2000,
+      "ally_arm": {
+        "allies": 3,
+        "ally_health": [
+          1000,
+          200000
+        ],
+        "sum_all_players": true
+      },
+      "forced_roll": 630868,
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 630869,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "wait_ms": 2200,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Good Venom 680797 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 34 (SPELLMOD_MAX_TARGETS, SpellDefines.h:111), BasePoints 0 + 1 = +1, class mask word 2 = 524288 = SpellFamilyFlags[2] of Rejuvenating Venom's heal 630869 (MaxAffectedTargets 1, Effect[0] SPELL_AURA_PERIODIC_HEAL on TARGET_UNIT_DEST_AREA_ALLY, radius index 10 = 30 yd, 6000 ms; Spell.cpp:1318-1323 adds the modifier to the cap). The activation 630868 (Rejuvenating Venom, 20% proc on a non-triggered cast, AscensionVenomancerVenomProcs.cpp:111-125) is cast on the caster in both phases and its roll forced (SPELLMOD_CHANCE_OF_SUCCESS +1000%, removed at the end), then Alkahest 504342 is cast at the grouped ally: one proc heals the allies around that target. The units (caster and three grouped allies, all below full health) that carry the aura 630869 from the caster are counted 2200 ms after the cast: 1 before the learn (the cap of 1: control), 2 after it. Reference search 2026-11-30 (coa-history spell 680797 and 630869, 186 logs): 0 events (passive and helper); ~/CoaServer/reference bindmysoul snapshot (older state, lowest trust) 'Rejuvenating Venom will now affect 1 additional nearby ally.'; the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "phase_auras": [
+        [
+          630868,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 706477,
+      "name": "Lifemender (Alkahest heals an additional nearby target)",
+      "kind": "metric_delta",
+      "variant": "alkahest_extra",
+      "label_suffix": "alkahest_extra",
+      "quote": "and Alkahest now heals an additional nearby target.",
+      "trigger_spell": 504342,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 3,
+        "ally_health": [
+          1000,
+          200000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 504342,
+              "target": "ally3"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the third grouped ally stands 18 yd from the primary, beyond one 10 yd jump: no Alkahest heal reaches it with or without the passive"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 15,
+        "ally2": 19,
+        "ally3": 33
+      },
+      "cast_power": 1500,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 504342,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Lifemender 706477 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 1 + 1 = 2, class mask word 3 = 67108864 = SpellFamilyFlags[0] of Alkahest 504342 (Effect[0] SPELL_EFFECT_HEAL on TARGET_UNIT_TARGET_ALLY): Spell::SelectImplicitChainTargets (Spell.cpp:1930-1948) takes the flat modifier as the chain length, so the primary and one more ally are healed, searched within 10 yd per jump (Spell.cpp:2213-2232). Alkahest is cast at the grouped ally 15 yd from the caster (beyond one 10 yd jump, so the caster is no chain candidate); the heals of Alkahest on the second grouped ally, 4 yd from the first, read 0 before the learn (control) and 1 after it; the third grouped ally, 18 yd from the first (33 yd from the caster), is read by the arm below and takes none. Reference search 2026-11-30 (coa-history spell 706477, 186 logs): 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 705957,
+      "name": "Book of Shadra (Green Salve seeks another ally every 6 sec)",
+      "kind": "metric_delta",
+      "variant": "seek_first",
+      "label_suffix": "seek_first",
+      "quote": "In addition, it now seeks another nearby ally to heal every 6 sec, instead of at the end of the duration.",
+      "trigger_spell": 800902,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            1000,
+            2000000
+          ],
+          "ally2": [
+            1000,
+            2000000
+          ]
+        }
+      },
+      "cast_power": 1500,
+      "metric": "event_first_ms",
+      "fields": {
+        "stream": "spell_heal",
+        "spell": 803529,
+        "target": "ally2",
+        "since_spell": 800902
+      },
+      "before_expected": 5999,
+      "expected": 5999,
+      "wait_ms": 7500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Diagnostic: the first seeking heal 803529 on ally2 after the Green Salve cast, in the control and after the learn, expected at the 5999 ms tick (Effect[1] amplitude, $t2) in both. Green Salve 800902 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE every 5999 ms ($t2) triggers the seeking heal 803529 (radius index 13 = 10 yd, SPELLFAMILY_35). AscensionVenomancerAuras.cpp:311-325 lets the seek happen once per aura without the passive (at the end of the duration) and on every tick of it with Book of Shadra 705957 (Effect[0] SPELLMOD_DURATION +100%, so 12000 ms: ticks at 5999 and 11998 ms). The grouped ally at 1000 of 2000000 health is the primary target; ally2 at the same health is the other nearby ally (the seek takes the lowest health pct among Allies() less the target). Heals of 803529 on ally2 read 12700 ms after the cast: 1 before the learn (6000 ms aura, one seek at its end: the control), 2 after it. Reference search 2026-11-30 (coa-history spell 803529, 186 logs): SPELL_HEAL player rows; 705957 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs.",
+      "tolerance": 250
+    },
+    {
+      "spell": 706015,
+      "name": "Venom Glands (healing on a Poisoned ally above 35% health)",
+      "kind": "hit_ratio",
+      "variant": "healing_poisoned",
+      "label_suffix": "healing_poisoned",
+      "quote": "or if they are Poisoned.",
+      "observe_spell": 800926,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          706015
+        ]
+      },
+      "target_auras": [
+        [
+          3409,
+          1
+        ]
+      ],
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "target_health_pct": 60,
+      "expected": 1.15,
+      "observe_source": "Venom Glands 706015 (HealingFactor, AscensionVenomancer.cpp:173-183): +15% ($s1 = 14 + 1) healing on a target holding an aura whose Dispel is poison (HasDispel, :165-172). Crippling Poison 3409 (Dispel 4, SPELL_AURA_MOD_DECREASE_SPEED) is set on the grouped ally before every trial in both arms (a precondition fixture: the claim's subject is the healing, the poison its condition); the ally is held at 60% health, above 35%, so only the poison can raise the heal. Emerald Veil 800926, 40 casts per arm, 20000 spell power fixed, non-critical heals, the passive learned in the treatment arm only (control). Reference search 2026-11-30 (coa-history spell 706015 and 3409, 186 logs): 706015 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs. Pooled over 3 scenarios of 40 trials per arm.",
+      "parts": 3
+    },
+    {
+      "spell": 705957,
+      "name": "Book of Shadra (Green Salve seeks another ally every 6 sec)",
+      "kind": "metric_delta",
+      "variant": "seek_every_6s",
+      "label_suffix": "seek_every_6s",
+      "quote": "In addition, it now seeks another nearby ally to heal every 6 sec, instead of at the end of the duration.",
+      "trigger_spell": 800902,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": {
+          "ally": [
+            1000,
+            2000000
+          ],
+          "ally2": [
+            1000,
+            2000000
+          ]
+        }
+      },
+      "cast_power": 1500,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 803529,
+        "target": "ally2"
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "wait_ms": 12700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Green Salve 800902 Effect[1] aura 227 SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE every 5999 ms ($t2) triggers the seeking heal 803529 (radius index 13 = 10 yd, SPELLFAMILY_35). AscensionVenomancerAuras.cpp:311-325 lets the seek happen once per aura without the passive (at the end of the duration) and on every tick of it with Book of Shadra 705957 (Effect[0] SPELLMOD_DURATION +100%, so 12000 ms: ticks at 5999 and 11998 ms). The grouped ally at 1000 of 2000000 health is the primary target; ally2 at the same health is the other nearby ally (the seek takes the lowest health pct among Allies() less the target). Heals of 803529 on ally2 read 12700 ms after the cast: 1 before the learn (6000 ms aura, one seek at its end: the control) and, the count being cumulative over the scenario, 3 after it (the control's seek and the two of the 12000 ms aura at 6000 and 12000 ms; the first seek of the second phase is read at 6019 ms by the seek_first entry, and 2 heals are counted by 9000 and 11000 ms in total, so the second phase's second seek falls after 11000 ms). Reference search 2026-11-30 (coa-history spell 803529, 186 logs): SPELL_HEAL player rows; 705957 0 events (passive); the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 681059,
+      "name": "Venom Fanatic (Serpent's Fang strikes 2 additional nearby enemies)",
+      "kind": "metric_delta",
+      "variant": "fang_area",
+      "label_suffix": "fang_area",
+      "quote": "Your Serpent's Fang now strikes 2 additional nearby enemies.",
+      "trigger_spell": 800946,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "area_dummies": [
+        5,
+        7,
+        9,
+        11
+      ],
+      "area_sum": true,
+      "cast_power": 1500,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800946,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "wait_ms": 1800,
+      "expire_ms": 8500,
+      "void_on_cast_failure": true,
+      "observe_source": "Venom Fanatic 681059 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 2 + 1 = 3, class mask word 1 = 16777216 = SpellFamilyFlags[1] of Serpent's Fang 800946 (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE on TARGET_UNIT_TARGET_ENEMY, DmgClass 1 magic, Speed 30). Spell::SelectImplicitTargetObjectTargets (Spell.cpp:1893-1922) calls SelectImplicitChainTargets, which takes the flat modifier as the chain length (Spell.cpp:1930-1948): the primary and 2 additional enemies are struck, searched within 10 yd per jump (SearchChainTargets, Spell.cpp:2213-2232). Serpent's Fang is cast at the dummy 3 yd away with four more dummies at 5, 7, 9 and 11 yd from the caster (all within 10 yd of the primary): the Fang hits are summed over the five creatures 1800 ms after the cast and the counts are cumulative over the scenario: 1 before the learn (the primary only: control), 4 after it (that hit plus the primary and two more, and not the other two). Reference search 2026-11-30 (coa-history spell 681059, 186 logs): 0 events (passive); ~/CoaServer/reference snapshots name Venom Fanatic without a value beyond the tooltip; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 505203,
+      "weapon_set": "Vizier",
+      "gate_spell": 680800,
+      "name": "Shadra's Vigil (the periodic heal ticks of Shadra's Balm are 10% larger)",
+      "kind": "metric_delta",
+      "variant": "tick_amount",
+      "label_suffix": "tick_amount",
+      "quote": "will heal them for an additional $s1% of the value.",
+      "trigger_spell": 800901,
+      "target": "ally",
+      "select_dummy": true,
+      "setup_casts": [
+        800946
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1700,
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 800901,
+        "target": "ally"
+      },
+      "phase_since": true,
+      "player_spell_power": 20000,
+      "before_expected": 100,
+      "expected": 110,
+      "expected_ratio": 1.1,
+      "tolerance": 0.01,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shadra's Vigil 505203 Effect[0] BasePoints 9 + 1 = 10 ($s1, SPELL_AURA_DUMMY), ProcCharges 5 (AscensionVenomancerContracts.cpp:140, AscensionVenomancerAuras.cpp:36-39 SetCharges(5)); ModifyPeriodicDamageAurasTick (Contracts.cpp:449-457) raises every periodic heal tick of the caster on the target by Amount(505203) = 10% and takes one charge per tick, removing the aura on the last. The passive 680800 is the gate (the entry's own spell 505203 holds the quoted text, so gate_spell names 680800). Serpent's Fang 800946 is cast at the dummy as the setup cast 1700 ms before Shadra's Balm 800901 (Effect[0] aura 8, SPELL_AURA_PERIODIC_HEAL every 3000 ms, 21000 ms) at the grouped ally held at 1000 of 200000 health: Fang's heal puts the aura on the ally (the grants entry). The heals of Balm on the ally are summed over each phase alone (phase_since, 20000 spell power fixed so the rounding of the integer ticks is below the tolerance): the first three ticks (3000, 6000 and 9000 ms, read at 10000 ms) are inside the 5 charges, so the treatment phase (passive learned: the Fang puts the aura) heals 1.10 of the control phase (passive not learned: the same Fang, no aura), within 0.01, which excludes 1.0 (no effect) and 1.20 (applies twice). Reference search 2026-11-30 (coa-history spell 680800 and 505203, 186 logs): 680800 0 events (passive), 505203 SPELL_AURA_APPLIED player rows; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 505203,
+      "weapon_set": "Vizier",
+      "gate_spell": 680800,
+      "name": "Shadra's Vigil (the next 5 periodic heals: still on after the fourth, gone after the fifth)",
+      "kind": "metric_delta",
+      "variant": "five_instances",
+      "label_suffix": "five_instances",
+      "quote": "The next 5 instances of periodic healing by you on this target",
+      "trigger_spell": 800901,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "select_dummy": true,
+      "setup_casts": [
+        800946
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1700,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1000,
+          200000
+        ]
+      },
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 505203,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 13500,
+      "expiry_wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          13000,
+          14000
+        ],
+        "expired": [
+          16000,
+          17000
+        ]
+      },
+      "observe_source": "Shadra's Vigil 505203 Effect[0] BasePoints 9 + 1 = 10 ($s1, SPELL_AURA_DUMMY), ProcCharges 5 (AscensionVenomancerContracts.cpp:140, AscensionVenomancerAuras.cpp:36-39 SetCharges(5)); ModifyPeriodicDamageAurasTick (Contracts.cpp:449-457) raises every periodic heal tick of the caster on the target by Amount(505203) = 10% and takes one charge per tick, removing the aura on the last. The passive 680800 is the gate (the entry's own spell 505203 holds the quoted text, so gate_spell names 680800). Serpent's Fang 800946 is cast at the dummy as the setup cast 1700 ms before Shadra's Balm 800901 (Effect[0] aura 8, SPELL_AURA_PERIODIC_HEAL every 3000 ms, 21000 ms) at the grouped ally held at 1000 of 200000 health: Fang's heal puts the aura on the ally (the grants entry). The Balm ticks fall 3000, 6000, 9000, 12000 and 15000 ms after its cast, so the aura is on the ally 13000 to 14000 ms after the cast (game time, after four ticks: one charge is left) and gone 16000 to 17000 ms after it (after the fifth tick; the aura's own 20000 ms, started about 2000 ms before the cast, has not run out); four charges would end it before the first read and six after the second. The control phase (passive learned, trigger not cast) holds no aura. Reference search 2026-11-30 (coa-history spell 680800 and 505203, 186 logs): 680800 0 events (passive), 505203 SPELL_AURA_APPLIED player rows; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+    },
+    {
+      "spell": 800912,
+      "name": "Vizier Form (a periodic heal grants Replenishment 20% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "replenish_rate",
+      "label_suffix": "replenish_rate",
+      "quote": "causing your periodic healing to have a $560281h% chance to grant allies Replenishment.",
+      "chance_pct": 20,
+      "talents": [
+        504798
+      ],
+      "trigger_spell": 800902,
+      "trigger_target": "caster",
+      "cast_power": 1500,
+      "caster_health_pct": 10,
+      "setup": {
+        "spell": 800912,
+        "target": "caster",
+        "power": 1500,
+        "every": 1000
+      },
+      "unlearned": {
+        "setup": {
+          "spell": 60235,
+          "target": "caster"
+        }
+      },
+      "setup_wait_ms": 1700,
+      "cast_wait_ms": 6500,
+      "trial": {
+        "metric": "spell_heal_count",
+        "spell": 800902,
+        "target": "caster"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 1257670
+      },
+      "cycles": 42,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 6,
+      "parts": 10,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "each stream's caster heals only itself and holds its own state (nobody is grouped, so no raid area aura of another stream's caster reaches it); the trial and event reads are the caster's own events",
+        "wards": []
+      },
+      "observe_source": "Vizier Form 800912 Effect[0] aura 313, Effect[2] aura 286; the helper 560281 (Spell.dbc ProcChance 20 = $560281h) is set while the caster holds 800912 (AscensionVenomancer.cpp:383) and AscensionVenomancerEvents.cpp:82 and :190 accept an effective periodic heal of the caster through Chance(player, 560281): roll_chance_i(20), no cooldown (AscensionVenomancer.cpp:220-229), and cast Replenishment 1257670 on the caster. Chance rolls ignore spell mods (no forced roll), so the rate is counted. Each cycle casts Green Salve 800902 (Effect[0] aura 8, 6 ticks of 1000 ms) at the caster held at 10% health, so every tick is an effective heal, and waits 6500 ms; trials are the periodic heals of 800902 on the caster, events the casts of Replenishment 1257670. Vizier Form is cast once per part (the first cycle). The control arm (talent unlearned, Greatness 60235 in place of the form) must read 0 events. 8 streams, 10 parts, 42 cycles of 6 ticks. Reference search 2026-11-30 (coa-history spell 560281, 1257670 and 800912, 186 logs): 560281 0 events; 1257670 SPELL_PERIODIC_ENERGIZE player rows, 800912 SPELL_AURA_APPLIED; the installed /srv/coa/server-data/dbc Spell.dbc governs. Measured (counted pair of 2 runs, no flip): about twice the stated chance (see the verdict). The trigger heals the caster itself (flat_chance_rate casts at the caster or the dummy only); a possible cause, not proven here, is that the aura sees a self heal as done and as taken by the same unit and rolls Chance() in both phases. A heal of an ally is not measured by this entry."
+    },
+    {
+      "spell": 560200,
+      "name": "Cycle of Rebirth (a periodic Shadra's Balm heal grants the free Alkahest 10% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "cycle_rate",
+      "label_suffix": "cycle_rate",
+      "quote": "Effective periodic healing with Shadra's Balm now has a $h% chance",
+      "chance_pct": 10,
+      "trigger_spell": 800901,
+      "trigger_target": "caster",
+      "cast_power": 1500,
+      "caster_health_pct": 10,
+      "cast_wait_ms": 22000,
+      "trial": {
+        "metric": "spell_heal_count",
+        "spell": 800901,
+        "target": "caster"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 560201
+      },
+      "cycles": 20,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 7,
+      "parts": 10,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "each stream's caster heals only itself and holds its own state (nobody is grouped, so no raid area aura of another stream's caster reaches it); the trial and event reads are the caster's own events",
+        "wards": []
+      },
+      "observe_source": "Cycle of Rebirth 560200 ProcChance 10 = $h; AscensionVenomancerEvents.cpp:80 and :188 accept an effective periodic heal of Shadra's Balm 800901 through Chance(player, 560200): roll_chance_i(10), no cooldown, and cast 560201 on the caster. Chance rolls ignore spell mods (no forced roll), so the rate is counted. Each cycle casts Shadra's Balm (Effect[0] aura 8 every 3000 ms, DurationIndex 86 = 21000 ms: 7 ticks) at the caster held at 10% health, so every tick is an effective heal, and waits 22000 ms; trials are the periodic heals of 800901 on the caster, events the casts of 560201 (a recast of Balm refreshes the aura). 8 streams, 10 parts, 20 cycles of 7 ticks. Reference search 2026-11-30 (coa-history spell 560200, 560201 and 800901, 186 logs): 0 events each; the installed /srv/coa/server-data/dbc Spell.dbc governs; ~/CoaServer/reference bindmysoul snapshot (older state, lowest trust) agrees with 10%. Measured (counted pair of 2 runs, no flip): about twice the stated chance (see the verdict). The trigger heals the caster itself (flat_chance_rate casts at the caster or the dummy only); a possible cause, not proven here, is that the aura sees a self heal as done and as taken by the same unit and rolls Chance() in both phases. A heal of an ally is not measured by this entry."
+    },
+    {
+      "spell": 706018,
+      "name": "Serpent Lord's Ritual (a direct heal grants the Amulet 5% of the time)",
+      "kind": "flat_chance_rate",
+      "variant": "ritual_rate",
+      "label_suffix": "ritual_rate",
+      "quote": "Direct healing done now has a $h% chance to grant you 5 sec of Serpent Lord's Amulet.",
+      "chance_pct": 5,
+      "trigger_spell": 800926,
+      "trigger_target": "caster",
+      "cast_power": 1500,
+      "caster_health_pct": 10,
+      "attempt_auras": [
+        {
+          "spell": 800914,
+          "stacks": 0,
+          "source": "Serpent Lord's Amulet 800914 is removed before every cast so a grant is a cast of 800914 (an active Amulet is extended, not recast: Events.cpp:248-258); a precondition fixture, not the claim"
+        }
+      ],
+      "cast_wait_ms": 3000,
+      "trial": {
+        "metric": "spell_heal_count",
+        "spell": 800926,
+        "target": "caster"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 800914
+      },
+      "cycles": 73,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 10,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 0,
+        "source": "each stream's caster heals only itself and holds its own state (nobody is grouped, so no raid area aura of another stream's caster reaches it); the trial and event reads are the caster's own events",
+        "wards": []
+      },
+      "observe_source": "Serpent Lord's Ritual 706018 ProcChance 5 = $h; AscensionVenomancerEvents.cpp:97 and :246-260 accept an effective non-periodic heal of the caster through Chance(player, 706018): roll_chance_i(5), no cooldown, and cast Serpent Lord's Amulet 800914 on the caster when none is active. Chance rolls ignore spell mods (no forced roll), so the rate is counted. Each cycle removes any Amulet, casts Emerald Veil 800926 (Effect[0] SPELL_EFFECT_HEAL, CastingTimeIndex 20 = 2500 ms) at the caster held at 10% health and waits 3000 ms; trials are the heals of 800926 on the caster, events the casts of 800914. 8 streams, 10 parts, 73 cycles. Reference search 2026-11-30 (coa-history spell 706018 and 800914, 186 logs): 706018 0 events (passive), 800914 SPELL_AURA_APPLIED player rows; ~/CoaServer/reference sidekick data.js (older state, lowest trust) quotes the tooltip; the installed /srv/coa/server-data/dbc Spell.dbc governs. Measured (counted pair of 2 runs, no flip): about twice the stated chance (see the verdict). The trigger heals the caster itself (flat_chance_rate casts at the caster or the dummy only); a possible cause, not proven here, is that the aura sees a self heal as done and as taken by the same unit and rolls Chance() in both phases. A heal of an ally is not measured by this entry."
+    },
+    {
+      "spell": 706018,
+      "name": "Serpent Lord's Ritual (an effective direct heal of an ally grants the Amulet 5% of the time)",
+      "kind": "aura_fed_effect",
+      "variant": "heal_rate_ritual_ally",
+      "label_suffix": "rate_ritual_ally",
+      "quote": "Direct healing done now has a $h% chance to grant you 5 sec of Serpent Lord's Amulet.",
+      "feed_spell": 800926,
+      "aura": 800914,
+      "feed_target": "ally",
+      "feed_power": 1500,
+      "rolls": 1100,
+      "residual_target": 0.001,
+      "min_detectable": 4,
+      "parts": 8,
+      "spare_parts": 1,
+      "observe_source": "Serpent Lord's Ritual 706018 ProcChance 5 = $h; AscensionVenomancerEvents.cpp:97 and :246-260 accept an effective non-periodic heal of the caster through Chance(player, 706018): roll_chance_i(5), and cast Serpent Lord's Amulet 800914 on the caster when none is active. Chance rolls ignore spell mods (no forced roll), so the rate is counted. Each roll cancels the Amulet on the caster, casts Emerald Veil 800926 (Effect[0] SPELL_EFFECT_HEAL, CastingTimeIndex 20 = 2500 ms) once at the grouped ally held at 1 of 2000000000 health (an ally heal, so the caster is not both actor and target as in the flat_chance_rate self-heal entry) and reads the Amulet on the caster 500 ms after the cast time. Reference search 2026-11-30 (coa-history spell 706018 and 800914, 186 logs): 706018 0 events (passive), 800914 SPELL_AURA_APPLIED player rows; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     }
   ],
   "player_observations": [],
