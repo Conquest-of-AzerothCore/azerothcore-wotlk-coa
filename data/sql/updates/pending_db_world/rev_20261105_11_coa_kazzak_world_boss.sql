@@ -4,8 +4,9 @@
 
 -- Ascension fights him in his map as his own entry, 64604 "Lord Kazzak" (kill credit 12397, HealthModifier 3200),
 -- the way Setis is 64600; it shares 12397's loot. Like his, it leaves out INSTANCE_BIND (flags_extra 1): the kill
--- binds the raid in kazzak_instance_death_coa, after it pays them. Of that loot only his ten world boss items change: one equal roll
--- of them (the quick guide's list) in group 1, and kazzak_instance_death_coa rolls one more for every four players.
+-- binds the raid in kazzak_instance_death_coa, after it pays them. Of that loot only his ten world boss items
+-- change: one equal roll of them (the quick guide's list) in group 1, and kazzak_instance_death_coa rolls one more
+-- for every four players.
 -- His other rows (runes, felcloth, references, recipes, Summoner's Stone) stay as they are, and every kill gives
 -- the Treasures of Azeroth chest every world boss gives (1615011, by kazzak_instance_death_coa).
 DROP TEMPORARY TABLE IF EXISTS `coa_kazzak_tmp`;
