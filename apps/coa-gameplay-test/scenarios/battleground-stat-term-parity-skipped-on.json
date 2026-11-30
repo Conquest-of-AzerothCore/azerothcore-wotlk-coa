@@ -1,0 +1,1612 @@
+{
+  "schema": 1,
+  "name": "Battleground stat term parity lifts the stat term of percent-heal skipped spells to the bracket top",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is on (battleground_stat_term_parity true). Rule (AscensionBattlegroundCombat.cpp StatTermEntry, AscensionBattlegroundBracketsPolicy::StatTermAppliedRatio): while a lifted player resolves a SCHOOL_DAMAGE, HEAL or weapon effect against a player-controlled unit of the same non-arena battleground whose hostility matches the channel, the stat reads of the effect get F = G / R_applied, where R_applied is the output ratio R when R scales the effect and 1 when the output ratio skips the heal only because the spell also heals a percent of maximum health (a HEAL_PCT effect, CatchUpSkipReason PercentHealthHeal). Every other skip reason keeps neutral factors. The skip itself is unchanged (scaled_output asserted). G is the growth of the shared spell power table (StatTermBudget: 67.5 at level 20, 102.5 at level 29, G_sp = 1.51852; attack power 168.5 and 250, G_ap = 1.48368); an int32 spell or healing power read is rounded. Lever 1 is off (battleground_rank_catch_up with both members false). Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Windows: every truncation, rounding or ceiling of a chain also admits the neighbouring integer when its product is within 1e-4 + 1e-7 x |product| of an integer (float32 products of four-digit amounts). Four level-20 players: Alliance Human Sun Cleric s20 and Witch Hunter w20 (spell power fixture 10000 each), Horde Undead Necromancers n1 (no fixture, healing power read 0) and n2 (spell power fixture 10000). Every read is asserted outside the battleground, inside it and after the casts: s20 Holy spell and healing power 10000, w20 Shadow spell power 10000 and attack power 99, n1 and n2 Shadow healing power 0 and 10000. Healing done multipliers (spell_healing_done of a 1000 point effect-1 heal, asserted): s20 Solar Prayer on itself 768, w20 Desecrate on itself 800, n1 and n2 Transfer Life heal on n1 800. Solar Prayer 806479 (Sun Cleric 27): \"Recite a solar prayer, instantly healing you for $s1% of your maximum health plus an additional ${$m2+0+$SP*1}, scaling with spell power.\" Skipped on the heal channel by its HEAL_PCT effect 0 (scaled_output of 1000 is 1000), so R_applied = 1 and F_sp = G_sp. Sun Cleric hook row {806479, 1, sp 1.0}. Effect 1 = 100 (bp 99, die 1) + 10 (1 per level above 10) + spell power read: 10109-10110 off, 15294-15295 on (read 15185). s20 is set to 100 of 100000 health before each cast, so effect 0 heals 25 percent of 100000 (the percent part, untouched). Heal = trunc(25000 x 0.768) + trunc(effect 1 x 0.768), no R: off 26962-26964, on 30944-30946; factor inverted 24339-24341, applied twice 36992-36993, G / R (1.07159) 27512-27514. This state asserts 30944-30946. Desecrate 680519 (Witch Hunter 15): \"Heals for $s1% maximum health plus ${$m2+0+$AP*0.1+$SP*0.2} health.\" The DBC row has HEAL_PCT effect 0 and HEAL effect 1, but witch_hunter_completion clears effect 0 at load (AscensionWitchHunterCompletion.cpp, id 680519), so at runtime the spell has no HEAL_PCT effect, is not skipped and R scales it (scaled_output of 1000 is 1572, R = 1.5724): the factor stays G / R and the stat part lands at G after R. Witch Hunter hook row {680519, 1, ap 0.1, sp 0.2, school 32}; the per-level points of effect 1 are cancelled (WitchUnscaledByLevelEffects), so effect 1 = 10 + 0.1 x attack power + 0.2 x Shadow spell power: 2019-2019 off, 1950-1950 on. Heal = round(trunc(effect 1 x 0.8) x R): off 2539-2539, on 2451-2453; inverted 2629-2629, applied twice 2370-2370, F = G (the skipped rule applied to it) 3849-3849. This state asserts 2451-2453. Transfer Life (Necromancer 23): channel 801530 \"Channel life into your Raised minions within $a1 yds for $d, healing them for $801545s1% of their maximum health plus ${$801545m2+$801545ppl2+$SP*.25} every $t2 sec.\" Its periodic trigger casts the heal 801545 from the Necromancer every second (the trigger needs an explicit unit target, so the aura caster casts it), and each cast builds its amount inside its own effect frame: nothing is stored. 801545 is skipped on the heal channel by its HEAL_PCT effect 0 (scaled_output of 1000 on n2 is 1000), so F_hp = G_sp. Necromancer hook row {801545, 1, sp 0.25, school 32, healing}. Effect 1 = 14 (bp 4, die 1, 0.75 per level above 8) + 0.25 x healing power read: n1 13-14, n2 2513-2514 off and 3810-3810 on (read 15185). Each n1 and n2 raise one Lesser Skeletal Warrior 50065 (same class, race and level, so the same maximum health) and channel Transfer Life; the percent part (effect 0, 5 percent of the minion's maximum health, which no metric reads) is the same in every n1 and n2 heal and in both states, and no amount rolls (both effects have die 1). Each channel lasts 10 s with a tick every 1 s (801530 duration and amplitude), so each Necromancer heals exactly 10 times (asserted), and the scenario asserts the n2 healing total minus the n1 total: 10 x (trunc(n2 effect 1 x 0.8) - trunc(n1 effect 1 x 0.8)), per heal off 1999-2001, on 3036-3038; inverted 1316-1318, applied twice 4611-4612, G / R 2027-2029. This state asserts 3036-3038. Overcharge: Restorative Beacon 560710 (Tinker), the fourth spell of the owner decision, is not driven: its heal is cast by the beacon device (AscensionTinkerSummons.cpp Overcharge, Cast(device, ally, 560710)), a creature, so no active frame opens for it, and the Tinker hook is not converted yet. No probabilistic assertion: Solar Prayer 806479, Desecrate 680519 and the Transfer Life heal 801545 carry SPELL_ATTR2_CANT_CRIT (AttributesEx2 0x20000000), so no heal is critical (each count with the non-critical filter equals the count without it, asserted); every cast or tick is counted (ten Solar Prayer and ten Desecrate casts within 5000 ms, 10 Transfer Life ticks each within 3000 ms after the 11000 ms wait) before any amount is asserted.",
+  "timeout_ms": 400000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_rank_catch_up": {
+    "raise_below_top": false,
+    "lower_above_top": false
+  },
+  "battleground_stat_term_parity": true,
+  "players": [
+    {
+      "id": "s20",
+      "race": 1,
+      "class": 27,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "spell_power": 10000
+    },
+    {
+      "id": "w20",
+      "race": 1,
+      "class": 15,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "spell_power": 10000
+    },
+    {
+      "id": "n1",
+      "race": 5,
+      "class": 23,
+      "level": 20,
+      "allow_regeneration": false
+    },
+    {
+      "id": "n2",
+      "race": 5,
+      "class": 23,
+      "level": 20,
+      "allow_regeneration": false,
+      "spell_power": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s20 has output ratio 1",
+      "actor": "s20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 has output ratio 1",
+      "actor": "w20",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n1 has output ratio 1",
+      "actor": "n1",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n2 has output ratio 1",
+      "actor": "n2",
+      "metric": "battleground_output_ratio",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s20 spell_power read is 10000",
+      "actor": "s20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground s20 healing_power read is 10000",
+      "actor": "s20",
+      "metric": "healing_power",
+      "equals": 10000,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 spell_power read is 10000",
+      "actor": "w20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground w20 attack_power read is 99",
+      "actor": "w20",
+      "metric": "attack_power",
+      "equals": 99
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n1 healing_power read is 0",
+      "actor": "n1",
+      "metric": "healing_power",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "Outside the battleground n2 healing_power read is 10000",
+      "actor": "n2",
+      "metric": "healing_power",
+      "equals": 10000,
+      "school": 5
+    },
+    {
+      "action": "learn",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "learn",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "learn",
+      "actor": "n1",
+      "spell": 500970
+    },
+    {
+      "action": "learn",
+      "actor": "n1",
+      "spell": 801530
+    },
+    {
+      "action": "learn",
+      "actor": "n2",
+      "spell": 500970
+    },
+    {
+      "action": "learn",
+      "actor": "n2",
+      "spell": 801530
+    },
+    {
+      "action": "client_packet",
+      "actor": "s20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "n1",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "w20",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "n2",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s20 is invited to the 10-29 bracket",
+      "actor": "s20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n1 is invited to the 10-29 bracket",
+      "actor": "n1",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "w20 is invited to the 10-29 bracket",
+      "actor": "w20",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n2 is invited to the 10-29 bracket",
+      "actor": "n2",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "s20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s20 enters Warsong Gulch",
+      "actor": "s20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n1 enters Warsong Gulch",
+      "actor": "n1",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "w20",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "w20"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "w20 enters Warsong Gulch",
+      "actor": "w20",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "n2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n2 enters Warsong Gulch",
+      "actor": "n2",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "label": "s20 meets the others outdoors",
+      "actor": "s20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n1 meets the others outdoors",
+      "actor": "n1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "w20 meets the others outdoors",
+      "actor": "w20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n2 meets the others outdoors",
+      "actor": "n2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "s20 fights for the expected side",
+      "actor": "s20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "n1 fights for the expected side",
+      "actor": "n1",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "w20 fights for the expected side",
+      "actor": "w20",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "n2 fights for the expected side",
+      "actor": "n2",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "s20",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "label": "s20 meets the others again once the match starts",
+      "actor": "s20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n1 meets the others again once the match starts",
+      "actor": "n1",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "w20 meets the others again once the match starts",
+      "actor": "w20",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "n2 meets the others again once the match starts",
+      "actor": "n2",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "s20 loses the entry Honorless Target",
+      "actor": "s20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "n1 loses the entry Honorless Target",
+      "actor": "n1",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "w20 loses the entry Honorless Target",
+      "actor": "w20",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "n2 loses the entry Honorless Target",
+      "actor": "n2",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "s20 has the output ratio 1.4171",
+      "actor": "s20",
+      "metric": "battleground_output_ratio",
+      "min": 1.417,
+      "max": 1.4172
+    },
+    {
+      "action": "assert",
+      "label": "w20 has the output ratio 1.5724",
+      "actor": "w20",
+      "metric": "battleground_output_ratio",
+      "min": 1.5723,
+      "max": 1.5725
+    },
+    {
+      "action": "assert",
+      "label": "n1 has the output ratio 1.4976",
+      "actor": "n1",
+      "metric": "battleground_output_ratio",
+      "min": 1.4975,
+      "max": 1.4977
+    },
+    {
+      "action": "assert",
+      "label": "n2 has the output ratio 1.4976",
+      "actor": "n2",
+      "metric": "battleground_output_ratio",
+      "min": 1.4975,
+      "max": 1.4977
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground s20 spell_power read is 10000",
+      "actor": "s20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground s20 healing_power read is 10000",
+      "actor": "s20",
+      "metric": "healing_power",
+      "equals": 10000,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground w20 spell_power read is 10000",
+      "actor": "w20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground w20 attack_power read is 99",
+      "actor": "w20",
+      "metric": "attack_power",
+      "equals": 99
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground n1 healing_power read is 0",
+      "actor": "n1",
+      "metric": "healing_power",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "Inside the battleground n2 healing_power read is 10000",
+      "actor": "n2",
+      "metric": "healing_power",
+      "equals": 10000,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "s20 healing done of a 1000 point 806479 effect 1 heal on s20 is 768",
+      "actor": "s20",
+      "metric": "spell_healing_done",
+      "equals": 768,
+      "spell": 806479,
+      "target": "s20",
+      "effect": 1
+    },
+    {
+      "action": "assert",
+      "label": "w20 healing done of a 1000 point 680519 effect 1 heal on w20 is 800",
+      "actor": "w20",
+      "metric": "spell_healing_done",
+      "equals": 800,
+      "spell": 680519,
+      "target": "w20",
+      "effect": 1
+    },
+    {
+      "action": "assert",
+      "label": "n1 healing done of a 1000 point 801545 effect 1 heal on n1 is 800",
+      "actor": "n1",
+      "metric": "spell_healing_done",
+      "equals": 800,
+      "spell": 801545,
+      "target": "n1",
+      "effect": 1
+    },
+    {
+      "action": "assert",
+      "label": "n2 healing done of a 1000 point 801545 effect 1 heal on n1 is 800",
+      "actor": "n2",
+      "metric": "spell_healing_done",
+      "equals": 800,
+      "spell": 801545,
+      "target": "n1",
+      "effect": 1
+    },
+    {
+      "action": "assert",
+      "label": "s20 scaled_output of a 1000 point 806479 heal on s20 is 1000",
+      "actor": "s20",
+      "metric": "scaled_output",
+      "equals": 1000,
+      "target": "s20",
+      "amount": 1000,
+      "spell": 806479,
+      "healing": true
+    },
+    {
+      "action": "assert",
+      "label": "w20 scaled_output of a 1000 point 680519 heal on w20 is 1572",
+      "actor": "w20",
+      "metric": "scaled_output",
+      "equals": 1572,
+      "target": "w20",
+      "amount": 1000,
+      "spell": 680519,
+      "healing": true
+    },
+    {
+      "action": "assert",
+      "label": "n1 scaled_output of a 1000 point 801545 heal on n2 is 1000",
+      "actor": "n1",
+      "metric": "scaled_output",
+      "equals": 1000,
+      "target": "n2",
+      "amount": 1000,
+      "spell": 801545,
+      "healing": true
+    },
+    {
+      "action": "assert",
+      "label": "s20 806479 critical chance on s20 is at most 20 percent",
+      "actor": "s20",
+      "metric": "spell_taken_crit_chance",
+      "min": 0,
+      "max": 20,
+      "spell": 806479,
+      "target": "s20"
+    },
+    {
+      "action": "assert",
+      "label": "w20 680519 critical chance on w20 is at most 20 percent",
+      "actor": "w20",
+      "metric": "spell_taken_crit_chance",
+      "min": 0,
+      "max": 20,
+      "spell": 680519,
+      "target": "w20"
+    },
+    {
+      "action": "assert",
+      "label": "n1 801545 critical chance on n1 is at most 20 percent",
+      "actor": "n1",
+      "metric": "spell_taken_crit_chance",
+      "min": 0,
+      "max": 20,
+      "spell": 801545,
+      "target": "n1"
+    },
+    {
+      "action": "assert",
+      "label": "n2 801545 critical chance on n2 is at most 20 percent",
+      "actor": "n2",
+      "metric": "spell_taken_crit_chance",
+      "min": 0,
+      "max": 20,
+      "spell": 801545,
+      "target": "n2"
+    },
+    {
+      "action": "cast",
+      "label": "n1 raises a Lesser Skeletal Warrior",
+      "actor": "n1",
+      "spell": 500970,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "n1 owns one Lesser Skeletal Warrior",
+      "actor": "n1",
+      "metric": "owned_creature_count",
+      "entry": 50065,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "label": "n2 raises a Lesser Skeletal Warrior",
+      "actor": "n2",
+      "spell": 500970,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "n2 owns one Lesser Skeletal Warrior",
+      "actor": "n2",
+      "metric": "owned_creature_count",
+      "entry": 50065,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the minions take their places",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (1)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (2)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (3)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (4)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (5)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (6)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (7)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (8)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (9)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "s20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "s20",
+      "power": 0,
+      "value": 364
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s20",
+      "spell": 806479
+    },
+    {
+      "action": "cast",
+      "label": "s20 casts Solar Prayer 806479 on itself (10)",
+      "actor": "s20",
+      "spell": 806479,
+      "target": "s20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "All ten s20 Solar Prayer casts healed s20, critical or not",
+      "actor": "s20",
+      "metric": "spell_heal_count",
+      "spell": 806479,
+      "target": "s20",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "All ten s20 Solar Prayer heals are non-critical",
+      "actor": "s20",
+      "metric": "spell_heal_count",
+      "equals": 10,
+      "spell": 806479,
+      "target": "s20",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical s20 Solar Prayer heal is 30944-30946 (spell_heal_min)",
+      "actor": "s20",
+      "metric": "spell_heal_min",
+      "min": 30944,
+      "max": 30946,
+      "spell": 806479,
+      "target": "s20",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical s20 Solar Prayer heal is 30944-30946 (spell_heal_max)",
+      "actor": "s20",
+      "metric": "spell_heal_max",
+      "min": 30944,
+      "max": 30946,
+      "spell": 806479,
+      "target": "s20",
+      "critical": false
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (1)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (2)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (3)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (4)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (5)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (6)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (7)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (8)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (9)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "w20",
+      "value": 100,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "w20",
+      "power": 0,
+      "value": 451
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "w20",
+      "spell": 680519
+    },
+    {
+      "action": "cast",
+      "label": "w20 casts Desecrate 680519 on itself (10)",
+      "actor": "w20",
+      "spell": 680519,
+      "target": "w20",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "All ten w20 Desecrate casts healed w20, critical or not",
+      "actor": "w20",
+      "metric": "spell_heal_count",
+      "spell": 680519,
+      "target": "w20",
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "All ten w20 Desecrate heals are non-critical",
+      "actor": "w20",
+      "metric": "spell_heal_count",
+      "equals": 10,
+      "spell": 680519,
+      "target": "w20",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical w20 Desecrate heal is 2451-2453 (spell_heal_min)",
+      "actor": "w20",
+      "metric": "spell_heal_min",
+      "min": 2451,
+      "max": 2453,
+      "spell": 680519,
+      "target": "w20",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "Every non-critical w20 Desecrate heal is 2451-2453 (spell_heal_max)",
+      "actor": "w20",
+      "metric": "spell_heal_max",
+      "min": 2451,
+      "max": 2453,
+      "spell": 680519,
+      "target": "w20",
+      "critical": false
+    },
+    {
+      "action": "set_power",
+      "actor": "n1",
+      "power": 0,
+      "value": 383
+    },
+    {
+      "action": "cast",
+      "label": "n1 channels Transfer Life",
+      "actor": "n1",
+      "spell": 801530,
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "n2",
+      "power": 0,
+      "value": 383
+    },
+    {
+      "action": "cast",
+      "label": "n2 channels Transfer Life",
+      "actor": "n2",
+      "spell": 801530,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "n1 channels Transfer Life",
+      "actor": "n1",
+      "metric": "cast_remaining_ms",
+      "spell": 801530,
+      "min": 8000,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "n2 channels Transfer Life",
+      "actor": "n2",
+      "metric": "cast_remaining_ms",
+      "spell": 801530,
+      "min": 8000,
+      "within_ms": 500
+    },
+    {
+      "action": "wait",
+      "label": "Let both Transfer Life channels run out",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "label": "n1 Transfer Life healed its minion on all 10 ticks",
+      "actor": "n1",
+      "metric": "spell_heal_count",
+      "spell": 801545,
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "All 10 n1 Transfer Life heals are non-critical",
+      "actor": "n1",
+      "metric": "spell_heal_count",
+      "equals": 10,
+      "spell": 801545,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "n2 Transfer Life healed its minion on all 10 ticks",
+      "actor": "n2",
+      "metric": "spell_heal_count",
+      "spell": 801545,
+      "equals": 10,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "All 10 n2 Transfer Life heals are non-critical",
+      "actor": "n2",
+      "metric": "spell_heal_count",
+      "equals": 10,
+      "spell": 801545,
+      "critical": false
+    },
+    {
+      "action": "snapshot",
+      "label": "n1 Transfer Life healing total",
+      "actor": "n1",
+      "metric": "spell_heal_total",
+      "save_as": "n1_transfer_total",
+      "spell": 801545,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "The n2 Transfer Life healing total exceeds the n1 total by 10 x 3036-3038",
+      "actor": "n2",
+      "metric": "spell_heal_total",
+      "min": 30360,
+      "max": 30380,
+      "relative_to": "n1_transfer_total",
+      "spell": 801545,
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "After the casts s20 spell_power read is 10000",
+      "actor": "s20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "After the casts s20 healing_power read is 10000",
+      "actor": "s20",
+      "metric": "healing_power",
+      "equals": 10000,
+      "school": 1
+    },
+    {
+      "action": "assert",
+      "label": "After the casts w20 spell_power read is 10000",
+      "actor": "w20",
+      "metric": "spell_power",
+      "equals": 10000,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "After the casts w20 attack_power read is 99",
+      "actor": "w20",
+      "metric": "attack_power",
+      "equals": 99
+    },
+    {
+      "action": "assert",
+      "label": "After the casts n1 healing_power read is 0",
+      "actor": "n1",
+      "metric": "healing_power",
+      "equals": 0,
+      "school": 5
+    },
+    {
+      "action": "assert",
+      "label": "After the casts n2 healing_power read is 10000",
+      "actor": "n2",
+      "metric": "healing_power",
+      "equals": 10000,
+      "school": 5
+    }
+  ]
+}

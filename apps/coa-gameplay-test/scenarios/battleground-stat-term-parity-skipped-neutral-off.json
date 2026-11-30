@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Battleground stat term parity off leaves spells the output ratio skips at today's values",
-  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is off (battleground_stat_term_parity false), so every value is today's. Rule (decision 20 of the lever plan, until the skipped-spell rule is decided): a spell the output ratio skips gets neutral factors, so key on equals key off. It holds by construction: StatTermEntry opens an active entry only when ShouldScale passes, and ShouldScale returns false when SpellSkipsCatchUp is true (AscensionBattlegroundCombat.cpp), so StatTermReader in the class hook reads the live stats. Lever 1 is off (battleground_rank_catch_up with both members false). Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Windows: every truncation, rounding or ceiling of a chain also admits the neighbouring integer when its product is within 1e-4 + 1e-7 x |product| of an integer (float32 products of four-digit amounts). A level-20 Alliance Human Templar t20 (attack power and spell power fixtures 10000, sword 601001) and a level-20 Alliance Human Sun Cleric s20 (spell power fixture 10000) face a level-29 Orc Necromancer enemy with filler1. Divine Fury 500689: \"Unleash divine fury, dealing ${$m1+0+$sph*0.45+$AP*.25} Holy damage to all nearby enemies\"; on the explicit damage skip list (BattlegroundCatchUpSkipForSpell, one of the seven Templar spells left out of R in #13884); Templar hook row {500689, 0, ap 0.25, sp 0.45, school 2} converted in this task. Effect 0 = roll 391-398 (bp 390, die 8; level below BaseLevel 40, so no per-level points) + 0.25 x 10107 + 0.45 x 10000 = 7417-7424. Hit chain: trunc(x 0.83) (887107 effect 0, -17), trunc(x 1.10) (enemy 887111 effect 1), no R (scaled_output of 1000 is 1000, asserted), round(x 0.80) (CoA.Battleground.Templar.DamageScale), trunc(x 0.5) (552011): 2708-2711 in both states. Discrimination: with F = G / R applied (F_ap 0.98014, F_sp 1.00316) the window would be 2694-2698; with F = G (F_ap 1.48368, F_sp 1.51852) 4006-4009. Solar Prayer 806479: \"Recite a solar prayer, instantly healing you for $s1% of your maximum health plus an additional ${$m2+0+$SP*1}, scaling with spell power.\"; skipped on the heal channel because it has a HEAL_PCT effect; Sun Cleric hook row {806479, 1, sp 1.0} converted in this task. Effect 1 = 100 (bp 99, die 1) + 10 (1 per level above 10) + 1.0 x 10000 = 10109-10110; s20 is set to 100 of 100000 health before each cast, so effect 0 heals 25 percent of 100000. Heal = trunc(25000 x 0.768) + trunc(effect 1 x 0.768), where 0.768 is the healing done multiplier read (spell_healing_done of a 1000 point Solar Prayer on itself is 768, asserted before and after the casts; Sun Cleric class tuning 887015 effect 2 -4 percent and the battleground healing reduction), no R: 26962-26964 in both states. Discrimination: with F = G / R (1.07159) 27512-27514; with F = G (1.51852) 30944-30946. No probabilistic assertion: ten casts each, all ten counted (critical or not) before the per-hit minimum and maximum of the non-critical hits are asserted; the only failure is ten critical hits, at most (20 / 100)^10 = 1.0e-07 with the critical chance asserted at most 20 percent.",
+  "name": "Battleground stat term parity off leaves the explicitly skipped Templar spells at today's values",
+  "contract": "The key CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop is off (battleground_stat_term_parity false), so every value is today's. Rule (owner decision 23 of the lever plan): the seven Templar spells left out of the output ratio on purpose in #13884 (Divine Fury, Templar Rituals, Norgannon's Wrath, Eternal Blessing, Chakra of Light, Libram of Grace, Mending Ward) keep neutral factors, so key on equals key off. StatTermEntry (AscensionBattlegroundCombat.cpp) classifies why the output ratio skips the effect (CatchUpSkipReasonOf) and opens an active entry for a skipped effect only when the reason is a HEAL_PCT effect on the heal channel (StatTermAppliedRatio); the explicit skip list (BattlegroundCatchUpSkipForSpell) is the ExplicitChannel reason, which keeps the entry inactive, so StatTermReader in the class hook reads the live stats. Solar Prayer, which this scenario held before, moves with the key on and is covered by battleground-stat-term-parity-skipped-{off,on}. Lever 1 is off (battleground_rank_catch_up with both members false). Warsong Gulch of the 10-29 bracket (lift level 29), harness default configuration. Windows: every truncation, rounding or ceiling of a chain also admits the neighbouring integer when its product is within 1e-4 + 1e-7 x |product| of an integer (float32 products of four-digit amounts). A level-20 Alliance Human Templar t20 (attack power and spell power fixtures 10000, sword 601001), with a level-29 Alliance Human Necromancer filler0, faces a level-29 Orc Necromancer enemy with filler1. Divine Fury 500689: \"Unleash divine fury, dealing ${$m1+0+$sph*0.45+$AP*.25} Holy damage to all nearby enemies\"; on the explicit damage skip list (BattlegroundCatchUpSkipForSpell, one of the seven Templar spells left out of R in #13884); Templar hook row {500689, 0, ap 0.25, sp 0.45, school 2} converted in this task. Effect 0 = roll 391-398 (bp 390, die 8; level below BaseLevel 40, so no per-level points) + 0.25 x 10107 + 0.45 x 10000 = 7417-7424. Hit chain: trunc(x 0.83) (887107 effect 0, -17), trunc(x 1.10) (enemy 887111 effect 1), no R (scaled_output of 1000 is 1000, asserted), round(x 0.80) (CoA.Battleground.Templar.DamageScale), trunc(x 0.5) (552011): 2708-2711 in both states. Discrimination: with F = G / R applied (F_ap 0.98014, F_sp 1.00316) the window would be 2694-2698; with F = G (F_ap 1.48368, F_sp 1.51852) 4006-4009. No probabilistic assertion: ten casts, all ten counted (critical or not) before the per-hit minimum and maximum of the non-critical hits are asserted; the only failure is ten critical hits, at most (20 / 100)^10 = 1.0e-07 with the critical chance asserted at most 20 percent.",
   "timeout_ms": 400000,
   "location": {
     "map": 0,
@@ -28,13 +28,11 @@
       "spell_power": 10000
     },
     {
-      "id": "s20",
+      "id": "filler0",
       "race": 1,
-      "class": 27,
-      "level": 20,
-      "allow_regeneration": false,
-      "spell_hit_rating": 10000,
-      "spell_power": 10000
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
     },
     {
       "id": "enemy",
@@ -91,16 +89,6 @@
       "max": 7424
     },
     {
-      "action": "assert",
-      "label": "Outside the battleground s20 Solar Prayer 806479 effect 1 is 10109-10110",
-      "actor": "s20",
-      "metric": "spell_effect_value",
-      "spell": 806479,
-      "effect": 1,
-      "min": 10109,
-      "max": 10110
-    },
-    {
       "action": "client_packet",
       "actor": "t20",
       "opcode": 750,
@@ -142,7 +130,7 @@
     },
     {
       "action": "client_packet",
-      "actor": "s20",
+      "actor": "filler0",
       "opcode": 750,
       "consumed": false,
       "fields": [
@@ -198,8 +186,8 @@
     },
     {
       "action": "assert",
-      "label": "s20 is invited to the 10-29 bracket",
-      "actor": "s20",
+      "label": "filler0 is invited to the 10-29 bracket",
+      "actor": "filler0",
       "metric": "battleground_invited_max_level",
       "equals": 29,
       "within_ms": 30000
@@ -282,7 +270,7 @@
     },
     {
       "action": "client_packet",
-      "actor": "s20",
+      "actor": "filler0",
       "opcode": 725,
       "consumed": false,
       "fields": [
@@ -293,7 +281,7 @@
           "u8": 0
         },
         {
-          "invited_battleground_type": "s20"
+          "invited_battleground_type": "filler0"
         },
         {
           "u8": 144
@@ -308,8 +296,8 @@
     },
     {
       "action": "assert",
-      "label": "s20 enters Warsong Gulch",
-      "actor": "s20",
+      "label": "filler0 enters Warsong Gulch",
+      "actor": "filler0",
       "metric": "map_id",
       "equals": 489,
       "within_ms": 30000
@@ -370,8 +358,8 @@
     },
     {
       "action": "teleport",
-      "label": "s20 meets the others outdoors",
-      "actor": "s20",
+      "label": "filler0 meets the others outdoors",
+      "actor": "filler0",
       "map": 489,
       "x": 1304.63,
       "y": 1455.89,
@@ -410,8 +398,8 @@
     },
     {
       "action": "assert",
-      "label": "s20 fights for the expected side",
-      "actor": "s20",
+      "label": "filler0 fights for the expected side",
+      "actor": "filler0",
       "metric": "battleground_team",
       "equals": 0,
       "within_ms": 10000
@@ -454,8 +442,8 @@
     },
     {
       "action": "teleport",
-      "label": "s20 meets the others again once the match starts",
-      "actor": "s20",
+      "label": "filler0 meets the others again once the match starts",
+      "actor": "filler0",
       "map": 489,
       "x": 1304.63,
       "y": 1455.89,
@@ -492,8 +480,8 @@
     },
     {
       "action": "set_aura",
-      "label": "s20 loses the entry Honorless Target",
-      "actor": "s20",
+      "label": "filler0 loses the entry Honorless Target",
+      "actor": "filler0",
       "spell": 2479,
       "stacks": 0
     },
@@ -531,14 +519,6 @@
     },
     {
       "action": "assert",
-      "label": "s20 has the Sun Cleric output ratio 1.4171",
-      "actor": "s20",
-      "metric": "battleground_output_ratio",
-      "min": 1.417,
-      "max": 1.4172
-    },
-    {
-      "action": "assert",
       "label": "t20 PvP tuning aura 887107 effect 0 is -17 percent",
       "actor": "t20",
       "metric": "aura_amount",
@@ -563,14 +543,6 @@
     },
     {
       "action": "assert",
-      "label": "s20 Holy spell power read is 10000",
-      "actor": "s20",
-      "metric": "spell_power",
-      "school": 1,
-      "equals": 10000
-    },
-    {
-      "action": "assert",
       "label": "t20 scaled_output of 1000 from Divine Fury at enemy is 1000 (skipped)",
       "actor": "t20",
       "metric": "scaled_output",
@@ -582,31 +554,11 @@
     },
     {
       "action": "assert",
-      "label": "s20 scaled_output of a 1000 Solar Prayer heal on itself is 1000 (skipped)",
-      "actor": "s20",
-      "metric": "scaled_output",
-      "target": "s20",
-      "amount": 1000,
-      "spell": 806479,
-      "healing": true,
-      "equals": 1000
-    },
-    {
-      "action": "assert",
       "label": "t20 Divine Fury critical chance on enemy is at most 20 percent",
       "actor": "t20",
       "metric": "spell_taken_crit_chance",
       "spell": 500689,
       "target": "enemy",
-      "max": 20
-    },
-    {
-      "action": "assert",
-      "label": "s20 Solar Prayer critical chance on itself is at most 20 percent",
-      "actor": "s20",
-      "metric": "spell_taken_crit_chance",
-      "spell": 806479,
-      "target": "s20",
       "max": 20
     },
     {
@@ -625,11 +577,6 @@
       "spell": 500689
     },
     {
-      "action": "learn",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
       "action": "set_health",
       "label": "t20 is set to 1000000 health before the t20 burst",
       "actor": "t20",
@@ -645,8 +592,8 @@
     },
     {
       "action": "set_health",
-      "label": "s20 is set to 1000000 health before the t20 burst",
-      "actor": "s20",
+      "label": "filler0 is set to 1000000 health before the t20 burst",
+      "actor": "filler0",
       "value": 1000000,
       "maximum": 1000000
     },
@@ -991,356 +938,6 @@
       "target": "enemy",
       "critical": false,
       "resisted": false
-    },
-    {
-      "action": "assert",
-      "label": "s20 healing done of a 1000 point Solar Prayer on itself is 768 before the casts",
-      "actor": "s20",
-      "metric": "spell_healing_done",
-      "spell": 806479,
-      "target": "s20",
-      "equals": 768
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (1)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (2)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (3)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (4)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (5)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (6)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (7)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (8)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (9)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "set_health",
-      "actor": "s20",
-      "value": 100,
-      "maximum": 100000
-    },
-    {
-      "action": "set_power",
-      "actor": "s20",
-      "power": 0,
-      "value": 364
-    },
-    {
-      "action": "reset_cooldown",
-      "actor": "s20",
-      "spell": 806479
-    },
-    {
-      "action": "cast",
-      "label": "s20 casts Solar Prayer 806479 on itself (10)",
-      "actor": "s20",
-      "spell": 806479,
-      "target": "s20",
-      "ignore_gcd": true
-    },
-    {
-      "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "assert",
-      "label": "All ten s20 Solar Prayer casts healed s20, critical or not",
-      "actor": "s20",
-      "metric": "spell_heal_count",
-      "spell": 806479,
-      "target": "s20",
-      "equals": 10,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "At least one non-critical s20 Solar Prayer heal landed",
-      "actor": "s20",
-      "metric": "spell_heal_count",
-      "min": 1,
-      "spell": 806479,
-      "target": "s20",
-      "critical": false
-    },
-    {
-      "action": "assert",
-      "label": "Every non-critical s20 Solar Prayer heal is 26962-26964 (spell_heal_min)",
-      "actor": "s20",
-      "metric": "spell_heal_min",
-      "min": 26962,
-      "max": 26964,
-      "spell": 806479,
-      "target": "s20",
-      "critical": false
-    },
-    {
-      "action": "assert",
-      "label": "Every non-critical s20 Solar Prayer heal is 26962-26964 (spell_heal_max)",
-      "actor": "s20",
-      "metric": "spell_heal_max",
-      "min": 26962,
-      "max": 26964,
-      "spell": 806479,
-      "target": "s20",
-      "critical": false
-    },
-    {
-      "action": "assert",
-      "label": "s20 healing done of a 1000 point Solar Prayer on itself is 768 after the casts",
-      "actor": "s20",
-      "metric": "spell_healing_done",
-      "spell": 806479,
-      "target": "s20",
-      "equals": 768
     }
   ]
 }
