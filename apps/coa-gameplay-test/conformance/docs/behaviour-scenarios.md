@@ -1242,6 +1242,10 @@ caster target refuse them.
 With a player `target`, `target_health_pct` sets that player to the percent of the fixture maximum before every
 observed and warm-up heal instead of holding the dummy once, for a heal whose script only reacts to a healed amount
 (Light's Guidance 524765 casts nothing after a Benediction on a target at full health).
+`read_target: "caster"` (ADR 1397, `spell_heal_total` only, the caster casting at another target) reads the heals
+that land on the caster instead of on the cast target: the arms still cast at `target`, and only the `target` of the
+heal total and count reads changes. A leech heals its caster for a cast at the dummy: Harvester's Scythe 805188 reads
+Soul Strike 500646's heal 500522 on the caster. `crit_rate`, `rate`, `caster_entry` and a caster target refuse it.
 
 A `hit_ratio` entry may also set `fixture` (`attack_power`, `ranged_attack_power`, `spell_power`: flat fixture bonuses
 of the caster player, `README.md` player fixture fields) so the stat part of a formula dominates its die, and

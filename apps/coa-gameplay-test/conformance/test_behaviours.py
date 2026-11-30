@@ -4153,6 +4153,54 @@ class HitRatioScenarioTests(unittest.TestCase):
         self.assertEqual(sized_behaviour(justice_entry(), {label: 37}), justice_entry())
 
 
+HARVESTERS_SCYTHE = 805188
+SOUL_STRIKE = 500646
+SOUL_STRIKE_HEAL = 500522
+
+
+def harvesters_scythe_entry(**changes) -> dict:
+    return {'spell': HARVESTERS_SCYTHE, 'name': "Harvester's Scythe (Soul Strike heal x1.25)", 'kind': 'hit_ratio',
+            'label_suffix': 'leech', 'quote': 'Increases the amount leeched by Soul Strike by $s1%.',
+            'metric': 'spell_heal_total', 'expected': 1.25, 'observe_spell': SOUL_STRIKE_HEAL,
+            'cast_spell': SOUL_STRIKE, 'cast_power': 1000, 'cast_wait_ms': 1600, 'fixture': {'attack_power': 20000},
+            'control': {'auras': []}, 'treatment': {'auras': [], 'learn': [HARVESTERS_SCYTHE]}, 'critical': False,
+            'trials': 20, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class HitRatioReadTargetTests(unittest.TestCase):
+    def heal_reads(self, scenario: dict) -> list[dict]:
+        return [step for step in scenario['steps']
+                if step.get('metric') in ('spell_heal_total', 'spell_heal_count')]
+
+    def test_the_heal_reads_select_the_caster_while_the_casts_go_to_the_dummy(self):
+        scenario, _ = behaviour_scenario(load_class_file(30), harvesters_scythe_entry(read_target=CASTER))
+        run.validate(scenario)
+        reads = self.heal_reads(scenario)
+        self.assertEqual(len(reads), 2 * 2 * (20 + 1))
+        self.assertTrue(all(step['target'] == CASTER and step['spell'] == SOUL_STRIKE_HEAL for step in reads))
+        casts = [step for step in scenario['steps'] if step['action'] == 'cast' and step['spell'] == SOUL_STRIKE]
+        self.assertEqual(len(casts), 2 * 20)
+        self.assertTrue(all(step['target'] == TARGET for step in casts))
+        self.assertIn(f'{SOUL_STRIKE_HEAL} heals read are those landing on the caster', scenario['contract'])
+
+    def test_without_the_field_only_the_read_target_differs(self):
+        plain, plain_expectations = behaviour_scenario(load_class_file(30), harvesters_scythe_entry())
+        moved, moved_expectations = behaviour_scenario(load_class_file(30),
+                                                       harvesters_scythe_entry(read_target=CASTER))
+        self.assertTrue(all(step['target'] == TARGET for step in self.heal_reads(plain)))
+        self.assertNotIn('heals read are those landing on', plain['contract'])
+        self.assertEqual(plain_expectations, moved_expectations)
+        self.assertEqual([{**step, 'target': TARGET} if step in self.heal_reads(moved) else step
+                          for step in moved['steps']], plain['steps'])
+
+    def test_read_target_is_the_caster_on_a_heal_read_of_the_casters_own_casts(self):
+        for changes in ({'read_target': TARGET}, {'read_target': CASTER, 'metric': 'spell_damage_total'},
+                        {'read_target': CASTER, 'target': CASTER}, {'read_target': CASTER, 'caster': ALLY}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(30), harvesters_scythe_entry(**changes))
+
+
 def hit_ratio_run(expected, control_hits, treatment_hits, minimum=1, band_points=None):
     trials = len(control_hits)
     reads = {arm: [(f'{arm} {mark} total', f'{arm} {mark} count') for mark in ('start', *range(1, trials + 1))]

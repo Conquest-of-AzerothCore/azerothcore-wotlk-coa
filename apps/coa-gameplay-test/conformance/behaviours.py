@@ -7314,6 +7314,7 @@ class HitRatioSpec:
     treatment_amounts: tuple[tuple[int, int, int], ...] = ()
     mean_ratio: dict | None = None
     second_hit_expected: float | None = None
+    read_target: str | None = None
 
 
 ENGINE_AMOUNT_EPSILON = 1e-6
@@ -7464,7 +7465,7 @@ def hit_ratio_cast(records: Records, spell: int, actor: str = CASTER, target: st
 def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> list[dict]:
     fields = ({'hand': spec.swing_hand, 'glancing': False} if spec.swing_hand is not None
               else {'spell': spec.observe_spell} if spec.metric == ENERGIZE_METRIC
-              else {'spell': spec.observe_spell, 'target': spec.target})
+              else {'spell': spec.observe_spell, 'target': spec.read_target or spec.target})
     if spec.critical is not None:
         fields['critical'] = spec.critical
     if spec.caster_entry is not None:
@@ -7688,6 +7689,12 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                          f'cast_spell or clear_observed')
     if spec.cast_unit_auras and swinging:
         raise ValueError(f'{spec.spell} hit_ratio cast_unit_auras hold a fixture on a casting unit, not a swing')
+    if spec.read_target is not None and (spec.read_target != CASTER or spec.metric != 'spell_heal_total'
+                                         or spec.caster != CASTER or spec.target == CASTER or spec.rate
+                                         or spec.caster_entry is not None):
+        raise ValueError(f'{spec.spell} hit_ratio read_target {spec.read_target!r} reads the heals the caster\'s own '
+                         f'casts at another target give the caster, so it is "{CASTER}" with spell_heal_total, the '
+                         f'caster as reader and cast unit, no rate and no caster_entry')
     if hit_ratio_target_amounts(spec) and (swinging or spec.target == CASTER):
         raise ValueError(f'{spec.spell} hit_ratio target_aura_amounts set an arm fixture on the cast target, not on '
                          f'the caster or a swing')
@@ -7861,6 +7868,9 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                  f'before every read, so no periodic hit lands between a trial\'s total and count')
     if spec.caster_entry is not None:
         scenario['contract'] += f'; the hits read are those of the caster\'s owned creature of entry {spec.caster_entry}'
+    if spec.read_target is not None:
+        scenario['contract'] += (f'; the {spec.observe_spell} heals read are those landing on the {spec.read_target}, '
+                                 f'not on the {spec.target} the casts go to')
     if spec.owned_auras:
         fixtures = [list(aura) for aura in spec.owned_auras]
         scenario['contract'] += (f'; the precondition fixture auras [spell, stacks, entry] {fixtures} '
@@ -7998,7 +8008,8 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         entry.get('warmup_power'), hit_ratio_avoided.parse(entry.get(hit_ratio_avoided.NAME)),
                         hit_ratio_amounts.parse(entry.get(hit_ratio_amounts.NAME)),
                         hit_ratio_mean_ratio.parse(entry.get(hit_ratio_mean_ratio.NAME)),
-                        None if entry.get('second_hit_expected') is None else float(entry['second_hit_expected']))
+                        None if entry.get('second_hit_expected') is None else float(entry['second_hit_expected']),
+                        entry.get('read_target'))
 
 
 def hit_ratio_band_points(entry: dict) -> float | None:
@@ -8081,6 +8092,8 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
     if spec.target_auras:
         raise ValueError(f'{spec.spell} crit_rate sets no target_auras; the observed spell\'s own TargetAuraState '
                          f'fixture comes from the DBC')
+    if spec.read_target is not None:
+        raise ValueError(f'{spec.spell} crit_rate reads the hits of its casts on their own target, with no read_target')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'crit_rate', spec.quote, spec.expected)
     for name in HIT_RATIO_ARMS:
