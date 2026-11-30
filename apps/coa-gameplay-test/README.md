@@ -407,6 +407,8 @@ Optional `battleground_rank_catch_up: {"raise_below_top": true, "lower_above_top
 turns both off), restores both when the case ends, and is likewise run exclusively. Optional
 `battleground_class_tuning_follow_lift: true` (or `false`) sets
 `CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel` for that case, restores it when the case ends, and is
+likewise run exclusively. Optional `battleground_stat_term_parity: true` (or `false`) sets
+`CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop` for that case, restores it when the case ends, and is
 likewise run exclusively. Optional `max_player_level` (1-255) sets `MaxPlayerLevel` for that case and restores
 it when the case ends, and is likewise run exclusively. Optional `economy_log: true` turns on `CoA.EconomyLog.Enable`
 for that case and is likewise run exclusively. Optional

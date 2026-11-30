@@ -21,6 +21,7 @@ namespace
     constexpr uint8 LowerAboveTopBit = 0x2;
 
     std::atomic<uint8> RankCatchUpDirectionBits{ 0 };
+    std::atomic<bool> StatTermParity{ false };
     std::vector<std::vector<Policy::RankStep>> RankChains;
     std::unordered_map<uint32, std::size_t> RankChainBySpell;
     std::unordered_set<uint64> ExcludedRankEffects;
@@ -221,5 +222,15 @@ namespace AscensionBattlegroundCombat
             return basePoints;
 
         return Policy::ScaleAmount(basePoints, factor);
+    }
+
+    bool SetStatTermParity(bool enabled)
+    {
+        return StatTermParity.exchange(enabled, std::memory_order_relaxed);
+    }
+
+    bool StatTermParityEnabled()
+    {
+        return StatTermParity.load(std::memory_order_relaxed);
     }
 }

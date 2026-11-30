@@ -26,6 +26,8 @@ namespace AscensionBattlegroundCombat
     void SetRankChains(std::vector<std::vector<AscensionBattlegroundBracketsPolicy::RankStep>> chains,
         std::vector<std::pair<uint32, uint8>> const& excludedEffects);
     int32 RankCatchUpBasePoints(Unit const* caster, SpellInfo const* spell, uint8 effIndex, int32 basePoints);
+    bool SetStatTermParity(bool enabled);
+    bool StatTermParityEnabled();
 }
 
 #endif
