@@ -283,7 +283,1378 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 800848,
+      "name": "Skitter (charges forward)",
+      "kind": "metric_delta",
+      "variant": "distance",
+      "label_suffix": "distance",
+      "quote": "Skitter forward a long distance.",
+      "trigger_spell": 800848,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "position_x",
+      "fields": {},
+      "displacement": {
+        "bearing": 0
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "after_at_least": 13.5,
+      "after_at_most": 16.5,
+      "tolerance": 1.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Skitter 800848 Effect[1] 149 SPELL_EFFECT_CHARGE_DEST, TARGET_DEST_CASTER_FRONT, EffectRadiusIndex 18 = SpellRadius 15 yd (Spell.dbc); the tooltip gives no figure for \"a long distance\", so the DBC charge length is the expectation. The caster (Spider Form fixture set by the harness, 15 Energy) casts Skitter at nothing; position_x moves 15 yd forward (0 before, 15 after, band 13.5 to 16.5). Reference search 2026-11-30: coa-history spell 800848 Skitter: 374 SPELL_CAST_SUCCESS, 204 SPELL_AURA_APPLIED_DOSE in 59 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) has no Skitter entry; nothing found for a distance. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800848,
+      "quote": "Usable while Skulking.",
+      "kind": "metric_delta",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "name": "Skitter (cast keeps Skulk)",
+      "variant": "skulk_kept",
+      "label_suffix": "skulk_kept",
+      "trigger_spell": 800848,
+      "expected": 1,
+      "observe_source": "Skitter 800848 carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED (AttributesEx 32, Spell.dbc), so a cast does not end stealth; read as \"Usable while Skulking\" is \"the cast keeps Skulk\" as for Ranger Guise (ADR 1353, mentor rules on the reading). Skulk 800843 (Effect[1] aura 16 stealth, AuraInterruptFlags 146439 with the cast flag) and Spider Form 800841 are set by the harness as fixtures on the caster (the Skulk cast itself is not the subject), the cast of Skitter leaves 800843 on the caster (1 before, 1 after). Control skulk_control: Serpent Lord's Ring 503923 (no attribute) ends it (1, then 0). cast_state cannot set the CasterAuraSpell fixture of the spell (it reads 22 CASTER_AURASTATE), so the metric_delta form is used. Reference search 2026-11-30: coa-history spell 800848 Skitter: 374 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Skitter entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800848,
+      "quote": "Usable while Skulking.",
+      "kind": "metric_delta",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1500,
+      "name": "Skitter (a spell without the attribute ends Skulk)",
+      "variant": "skulk_control",
+      "label_suffix": "skulk_control",
+      "trigger_spell": 503923,
+      "expected": 0,
+      "observe_source": "Control of skulk_kept: Serpent Lord's Ring 503923 (instant self buff, AttributesEx without ALLOW_WHILE_STEALTHED) cast under the same Skulk 800843 + Spider Form 800841 fixtures ends Skulk (1 before, 0 after), so the attribute is what keeps it. Reference search 2026-11-30: coa-history spell 800848 Skitter: 374 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Skitter entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804968,
+      "name": "Hive Instinct (generates 100 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy",
+      "label_suffix": "energy",
+      "quote": "or Energy.",
+      "trigger_spell": 804968,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hive Instinct 804968 Effect[0] and Effect[1] 137 SPELL_EFFECT_ENERGIZE_PCT (Rage and Energy, 100% of the maximum, mentor ruling Q3 2026-11-30): with Energy set to 0 and regeneration off, a real cast reads 100 Energy (maximum 100, no maximum-power modifier). Live logs read 100 in May and 110 to 113 from July (a raised maximum, percent of maximum), recorded as an observation. Spider Form 800841 is a harness fixture (the script refuses without it, ONLY_SHAPESHIFT). Reference search 2026-11-30: coa-history spell 804968 Hive Instinct: 129 casts, 258 SPELL_ENERGIZE 100 to 113 in 56 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Hive Instinct 29-87-1-0 \"instantly generating 100 Rage or Energy\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804968,
+      "quote": "Usable while Skulking.",
+      "kind": "metric_delta",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Hive Instinct (cast keeps Skulk)",
+      "variant": "skulk_kept",
+      "label_suffix": "skulk_kept",
+      "trigger_spell": 804968,
+      "expected": 1,
+      "observe_source": "Hive Instinct 804968 carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED (AttributesEx 32): the cast keeps Skulk 800843 (set as a fixture with Spider Form 800841; 1 before, 1 after). Read as in Skitter skulk_kept (Ranger Guise precedent, ADR 1353). Reference search 2026-11-30: coa-history spell 804968 Hive Instinct: 129 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Hive Instinct 29-87-1-0 \"Usable while Skulking.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804968,
+      "quote": "Usable while Skulking.",
+      "kind": "metric_delta",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Hive Instinct (a spell without the attribute ends Skulk)",
+      "variant": "skulk_control",
+      "label_suffix": "skulk_control",
+      "trigger_spell": 503923,
+      "expected": 0,
+      "cast_power": 1500,
+      "observe_source": "Control: Serpent Lord's Ring 503923 ends Skulk under the same fixtures (1, then 0). Reference search 2026-11-30: coa-history spell 804968 Hive Instinct: 129 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Hive Instinct 29-87-1-0. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804962,
+      "name": "Celerity (movement speed +60%)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "Increases your movement speed by $s1% for $d.",
+      "trigger_spell": 804962,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.6,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Celerity 804962 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 59 + 1 = 60 ($s1); a DoEffectCalcAmount hook sets the aura amount after CalcValue (the effect_value verdict is not_measured), so the live run speed is read: 1 before, 1.6 after a real cast (Spider Form 800841 fixture; aura 31 takes the largest bonus, so Spider Form's 1.2 does not add). Reference search 2026-11-30: coa-history spell 804962: 0 events in 186 logs (never used or logged under another id); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Celerity 29-87-4-6b \"Increases your movement speed by 60% for 10 seconds. Leaving Spider Form will cancel this effect. Usable while Skulking.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804962,
+      "name": "Celerity (leaving Spider Form cancels it)",
+      "kind": "metric_delta",
+      "variant": "leave_spider",
+      "label_suffix": "leave_spider",
+      "quote": "Leaving Spider Form will cancel this effect.",
+      "trigger_spell": 804962,
+      "target": "caster",
+      "learn": [
+        803183
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 803183,
+          "delay_ms": 1700
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 804962
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancer.cpp:395-396 removes Celerity 804962 when Spider Form is not on the caster. Celerity cast under a Spider Form fixture (aura present, 1), then a real Beetle Form 803183 cast (a form without ATTR0_NOT_SHAPESHIFTED, learned) replaces Spider Form: 804962 is gone (0). The before phase makes the same cast without leaving the form (1). Reference search 2026-11-30: coa-history spell 804962: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Celerity 29-87-4-6b \"Leaving Spider Form will cancel this effect.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804962,
+      "quote": "Usable while Skulking.",
+      "kind": "metric_delta",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Celerity (cast keeps Skulk)",
+      "variant": "skulk_kept",
+      "label_suffix": "skulk_kept",
+      "trigger_spell": 804962,
+      "expected": 1,
+      "observe_source": "Celerity 804962 carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED (AttributesEx 32800): the cast keeps Skulk 800843 (fixture with Spider Form 800841; 1 before, 1 after). Reference search 2026-11-30: coa-history spell 804962: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Celerity 29-87-4-6b \"Usable while Skulking.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 804962,
+      "quote": "Usable while Skulking.",
+      "kind": "metric_delta",
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800843,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800843
+      },
+      "before_expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Celerity (a spell without the attribute ends Skulk)",
+      "variant": "skulk_control",
+      "label_suffix": "skulk_control",
+      "trigger_spell": 503923,
+      "expected": 0,
+      "cast_power": 1500,
+      "observe_source": "Control: Serpent Lord's Ring 503923 ends Skulk under the same fixtures (1, then 0). Reference search 2026-11-30: coa-history spell 804962: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Celerity 29-87-4-6b. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800841,
+      "name": "Spider Form (movement speed +20%)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "Shapeshift into Spider Form, allowing the use of abilities that require this form, increasing your movement speed by $s1%",
+      "trigger_spell": 800841,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spider Form 800841 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 19 + 1 = 20 ($s1); a hook sets the aura amount after CalcValue (effect_value not_measured), so the live run speed is read: 1 before and 1.2 after a real cast (mana set to 1500 for the 35% cost). Reference search 2026-11-30: coa-history spell 800841 Spider Form: 259 casts, 259 applications in 71 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Spider Form entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800841,
+      "name": "Spider Form (the cast shapeshifts the caster)",
+      "kind": "metric_delta",
+      "variant": "form",
+      "label_suffix": "form",
+      "quote": "Shapeshift into Spider Form",
+      "trigger_spell": 800841,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "metric": "aura",
+      "fields": {
+        "spell": 800841
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "A real Spider Form 800841 cast puts the form aura 800841 (Effect[2] aura 36 SPELL_AURA_MOD_SHAPESHIFT, MiscValue 52) on the caster: 0 before, 1 after. With 800848 caster_aura_gate (Skitter, CasterAuraSpell 800841, refused with 22 without the aura and cast with it) it shows the form allows the abilities that require it. Reference search 2026-11-30: coa-history spell 800841 Spider Form: 259 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Spider Form entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800841,
+      "name": "Spider Form (immune to polymorph)",
+      "kind": "immunity",
+      "variant": "polymorph",
+      "quote": "and making you immune to polymorph effects.",
+      "target": "caster",
+      "effects": [
+        {
+          "spell": 13323,
+          "words": "polymorph"
+        }
+      ],
+      "remove_control": true,
+      "observe_source": "Spider Form 800841 \"making you immune to polymorph effects\": Polymorph 13323 (Mechanic 17, aura 56 transform + aura 5; a creature cast) lands on the caster before the cast, is refused for three casts while Spider Form is on (permanent aura, removed with set_aura before the control) and lands again afterwards. The immunity is stock behaviour of the form; no class script in AscensionVenomancerAuras.cpp grants it for 800841 (the lifecycle script does so for 804980 and 800912). Reference search 2026-11-30: coa-history spell 800841 Spider Form: 259 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Spider Form entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 578320,
+      "name": "Relentless (mana regeneration +20%)",
+      "kind": "metric_delta",
+      "variant": "mana_regen",
+      "label_suffix": "mana_regen",
+      "quote": "Increases your Energy and mana regeneration rate by $s1%.",
+      "trigger_spell": 800843,
+      "target": "caster",
+      "phase_power": [
+        0,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1,
+      "expected": 1.2,
+      "expected_ratio": 1.2,
+      "tolerance": 0.03,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Relentless 578320 Effect[1] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT, MiscValue 0 (mana), BasePoints 19 + 1 = 20 ($s1); Skulk 800843 is the cast both phases make (no cost, no 5 s rule), mana set to 0, read after 8000 ms: 65 before and 79 after, a ratio of 1.2154 (stock regeneration ticks), band 1.17 to 1.23, so +0% (1.0) and +40% (1.4) are outside. The Energy half is labelled apart. Reference search 2026-11-30: coa-history spell 578320: 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Relentless appears only for classes 12 and 15 (12-31-10-2, 15-39-6-4b), none for class 29. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 504347,
+      "name": "Toxic Stride (a Silence does not land)",
+      "kind": "metric_delta",
+      "variant": "silence_immune",
+      "label_suffix": "silence_immune",
+      "quote": "granting you immunity to all silence and interrupt effects",
+      "trigger_spell": 504347,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1500,
+      "strike": {
+        "spell": 15487,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 600
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 15487
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "observe_source": "Toxic Stride 504347 Effect[0] casts 504346 (Effect[0] and Effect[2] aura 77 MECHANIC_IMMUNITY, MiscValue 9 silence and 26 interrupt; AURA_313 allows casting while moving). A striker casts Silence 15487 (Mechanic 9, DurationIndex 28 = 5000 ms) at the caster 600 ms after the cast: it lands without Toxic Stride (before phase, 1) and not with it (after, 0); expire_ms 6000 lets the first Silence end before the second phase. Reference search 2026-11-30: coa-history spell 504347 and 504346: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Toxic Stride 29-87-7-9 \"immunity to all silence and interrupt effects and allowing you to cast your spells while moving for 15 seconds.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 504347,
+      "name": "Toxic Stride (a Counterspell does not cut the cast)",
+      "kind": "metric_delta",
+      "variant": "interrupt_immune",
+      "label_suffix": "interrupt_immune",
+      "quote": "granting you immunity to all silence and interrupt effects",
+      "trigger_spell": 800869,
+      "target": "dummy",
+      "cast_power": 1500,
+      "setup_casts": [
+        504347
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 2139,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 1000
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800869,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "expire_ms": 1000,
+      "observe_source": "Toxic Stride 504347 gives MECHANIC_IMMUNITY 26 (interrupt) through 504346. The caster casts Venom Bolt 800869 (2000 ms) at the dummy; 1000 ms into the cast the striker casts Counterspell 2139 (SPELL_EFFECT_INTERRUPT_CAST) at the caster: without Toxic Stride the cast is cut (0 hits, interrupt_control reads 40 INTERRUPTED), with a real Toxic Stride cast first the cast goes through (1 hit, control reads 0). Same layout as Necromancer Icebound Champion 807813 no_interrupt. Reference search 2026-11-30: coa-history spell 504347 and 504346: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Toxic Stride 29-87-7-9. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 504347,
+      "name": "Toxic Stride (the control cast is cut, not refused)",
+      "kind": "metric_delta",
+      "variant": "interrupt_control",
+      "label_suffix": "interrupt_control",
+      "quote": "granting you immunity to all silence and interrupt effects",
+      "trigger_spell": 800869,
+      "target": "dummy",
+      "cast_power": 1500,
+      "setup_casts": [
+        504347
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "strike": {
+        "spell": 2139,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 1000
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800869
+      },
+      "before_expected": 40,
+      "expected": 0,
+      "wait_ms": 3000,
+      "expire_ms": 1000,
+      "observe_source": "Control of interrupt_immune: Venom Bolt 800869 cast failure 40 (SPELL_FAILED_INTERRUPTED, a started cast cut, not a refused one) without Toxic Stride, 0 with it. Reference search 2026-11-30: coa-history spell 504347: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Toxic Stride 29-87-7-9. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 504347,
+      "name": "Toxic Stride (casts while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "allowing you to cast your spells while moving",
+      "trigger_spell": 800869,
+      "target": "dummy",
+      "cast_power": 1500,
+      "setup_casts": [
+        504347
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800869
+      },
+      "before_expected": 51,
+      "expected": 0,
+      "wait_ms": 2600,
+      "expire_ms": 1000,
+      "observe_source": "Toxic Stride 504346 Effect[1] AURA_313 (cast while moving, EffectSpellClassMask 69732364/1224737448/1174683656). Venom Bolt 800869 (hard cast, 2000 ms) is cast while the harness moves the caster forward: refused with 51 SPELL_FAILED_MOVING without Toxic Stride, accepted (0) after a real Toxic Stride cast, read 2600 ms after the cast. Reference search 2026-11-30: coa-history spell 504347: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Toxic Stride 29-87-7-9 \"allowing you to cast your spells while moving\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 504335,
+      "name": "Web Wrap (the stun interrupts a channel)",
+      "kind": "metric_delta",
+      "variant": "stun_interrupt",
+      "label_suffix": "stun_interrupt",
+      "quote": "Wrap your target in a cocoon, stunning them",
+      "trigger_spell": 504335,
+      "cast_in_before": false,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "target_casts_before": [
+        12051
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Web Wrap 504335 Effect[0] aura 12 SPELL_AURA_MOD_STUN (EffectMechanic 12), DurationIndex 28 = 5000 ms, Effect[1] aura 56 transform. A humanoid Kobold Vermin 6 channels Evocation 12051 (casting 1 before the cast); a real Web Wrap (Spider Form 800841 fixture, 100 Energy) ends the channel (casting 0, 500 ms after). Same read as Primalist Mountain Hammer 681424 stun_interrupt. Reference search 2026-11-30: coa-history spell 504335 Web Wrap: 26 casts, 17 applications in 14 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Web Wrap entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 805097,
+      "name": "Vile Sting (single-target taunt)",
+      "kind": "aggro_redirect",
+      "quote": "Taunts an enemy target to attack you",
+      "self_cast": false,
+      "rooted": true,
+      "targets": [
+        {
+          "distance": 10.0,
+          "expected_redirect": true
+        },
+        {
+          "distance": 10.0,
+          "expected_redirect": false
+        }
+      ],
+      "observe_source": "Vile Sting 805097 Effect[0] 114 SPELL_EFFECT_ATTACK_ME + Effect[1] aura 11 SPELL_AURA_MOD_TAUNT (Spell.dbc), single target; two defensive dummies both engaged by the grouped ally 10 yd from the caster, the cast at the first moves only that dummy to the caster (victim 1) and leaves the second (0), as for Felsworn Betray 804220. Reference search 2026-11-30: coa-history spell 805097 Vile Sting: 126 casts, 123 applications in 6 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Vile Sting entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 805097,
+      "name": "Vile Sting (triggers the active Venom)",
+      "kind": "metric_delta",
+      "variant": "venoms",
+      "label_suffix": "venoms",
+      "quote": "If the target is tauntable and not currently targeting you, you trigger your current Venoms.",
+      "trigger_spell": 805097,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          805776,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805896,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Vile Sting 805097 script (AscensionVenomancerAbilities.cpp:125-128, 269-270): when the target is not already targeting the caster and is not immune to Effect 0 (taunt), ApplyVenoms (AscensionVenomancer.cpp:330-355) casts the payload of each active Venom activation aura. Blight Venom activation 805776 is set on the caster as a fixture (not the subject, the payload is); the dummy gets Blight Venom 805896 (Effect[0] aura 3 periodic damage) from the caster: 0 before, 1 after the cast. The \"already targeting you\" and \"immune\" conditions are not tested. Reference search 2026-11-30: coa-history spell 805097 Vile Sting: 126 casts; 805896 Blight Venom: 18832 applications; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Vile Sting entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 630872,
+      "name": "Remove Venoms (clears the active Venom)",
+      "kind": "metric_delta",
+      "variant": "clear",
+      "label_suffix": "clear",
+      "quote": "Clear your currently active Venoms.",
+      "trigger_spell": 630872,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          805776,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805776
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Remove Venoms 630872 Effect[0] and [1] 64 TRIGGER_SPELL 807260 (MiscValue 524287) clears the Venom activation auras. Blight Venom activation 805776 is on the caster (fixture, 1 before); a real cast leaves none (0, read 1500 ms later). Reference search 2026-11-30: coa-history spell 630872 Remove Venoms: 2 SPELL_CAST_START, 1 CAST_FAILED in 2 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Remove Venoms entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 630872,
+      "name": "Remove Venoms (usable in Spider Form)",
+      "kind": "metric_delta",
+      "variant": "spider",
+      "label_suffix": "spider",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 630872,
+      "target": "caster",
+      "phase_auras": [
+        [
+          800841,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 630872
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 800841
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Spider Form 800841 is on the caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "Remove Venoms 630872 has no Stances, no CasterAuraSpell and no ATTR0_NOT_SHAPESHIFTED (Spell.dbc Attributes 0): cast under a Spider Form 800841 fixture (read 1 by the ally_arm check in both phases) it goes through (cast_failure 0). Paired with beetle; the clear entry covers no form. Reference search 2026-11-30: coa-history spell 630872: 2 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Remove Venoms entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 630872,
+      "name": "Remove Venoms (usable in Beetle Form)",
+      "kind": "metric_delta",
+      "variant": "beetle",
+      "label_suffix": "beetle",
+      "quote": "Can be used in any form.",
+      "trigger_spell": 630872,
+      "target": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 630872
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803183
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Beetle Form 803183 is on the caster in both phases"
+          }
+        ]
+      },
+      "observe_source": "Same as spider under a Beetle Form 803183 fixture (cast_failure 0). Reference search 2026-11-30: coa-history spell 630872: 2 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Remove Venoms entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 705966,
+      "name": "Reinforced Shell (total armor +20%)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "Increases your total armor by $s1%.",
+      "trigger_spell": 800869,
+      "target": "dummy",
+      "cast_power": 1500,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1.2,
+      "expected_ratio": 1.2,
+      "tolerance": 0.01,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Reinforced Shell 705966 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT, BasePoints 19 + 1 = 20 ($s1); a hook sets the amount (effect_value not_measured). The caster's armor is read after a Venom Bolt cast before and after a real learn of 705966: 118 before, 141 after, a ratio of 1.1949 (engine rounding of 118 x 1.2 = 141.6, truncated), band 1.19 to 1.21. The parry and dodge sentence is a tool gap (outgoing_avoidance_elimination demands a control miss and the class file holds 10000 hit rating, and it sets no form). Reference search 2026-11-30: coa-history spell 705966: 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Reinforced Shell 29-87-0-2 \"Increases your total armor by 20%. In addition, while Spider or Beetle form is active your attacks are unable to be parried or dodged.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800892,
+      "name": "Harden (damage taken -45%)",
+      "kind": "metric_delta",
+      "variant": "reduction",
+      "label_suffix": "reduction",
+      "quote": "Harden your carapace, reducing damage taken by 45%,",
+      "trigger_spell": 800892,
+      "target": "caster",
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 100,
+        "after_trigger_ms": 100
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 990,
+      "expected": 1534.5,
+      "tolerance": 1.5,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Harden 800892 Effect[1] raises Harden 800960 to 15 stacks; 800960 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127, BasePoints -4 (-3 per stack) x 15 = -45%. A striker hits the caster with Light of the Naaru 41394 (1100 Holy) 100 ms after a real Harden cast (first decay tick 500 ms): 990 without Harden (the Beetle Form 803183 fixture takes 10%), cumulative 1534 with it, i.e. 544 = 0.55 x 990. The metric is cumulative over both phases. A first taken_hit design read 633 against 990 because that strike lands about 1500 ms after the cast, with 3 stacks gone; the clause states the fresh 45%. Reference search 2026-11-30: coa-history spell 800892 Harden: 340 casts; 800960: 340 applications, 4605 AURA_REMOVED_DOSE (13.5 per cast); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Harden entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800892,
+      "name": "Harden (a Physical hit decays it faster)",
+      "kind": "metric_delta",
+      "variant": "physical_decay",
+      "label_suffix": "physical_decay",
+      "quote": "Taking Physical Damage during this time will cause it to decay faster.",
+      "trigger_spell": 800892,
+      "target": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_strike": {
+        "spell": 92559,
+        "delay_ms": 100,
+        "count": 1,
+        "wait_ms": 100
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800960
+      },
+      "before_expected": 15,
+      "expected": 14,
+      "after_at_most": 14,
+      "after_at_least": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Harden 800960 loses a stack every 500 ms (800892 Effect[2] periodic 800961) and, per AscensionVenomancerEvents.cpp:56,284-290, one more on a Physical hit. The tooltip gives no figure for \"faster\": one Physical hit (Void Zone 92559, 1000 Physical, no miss) 100 ms after the cast leaves at most 14 stacks of 15 (read 13: two stacks, the periodic tick and the hit effect both remove one; recorded as an observation). Without the hit 15 at 300 ms. Reference search 2026-11-30: coa-history spell 800960 Harden: 4605 AURA_REMOVED_DOSE over 340 applications (13.5 per cast, 15 stacks); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Harden entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800892,
+      "name": "Harden (leaving Beetle Form cancels it)",
+      "kind": "metric_delta",
+      "variant": "leave_beetle",
+      "label_suffix": "leave_beetle",
+      "quote": "Leaving Beetle Form will cancel this effect.",
+      "trigger_spell": 800892,
+      "target": "caster",
+      "phase_auras": [
+        [
+          803183,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        803212
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 803212,
+          "delay_ms": 1700
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800960
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionVenomancer.cpp:397-401 removes Harden 800892/800960 when Beetle Form is not on the caster. Harden cast under a Beetle Form 803183 fixture (800960 present, 1), then a real Sea Serpent Form 803212 cast (no ATTR0_NOT_SHAPESHIFTED; Spider Form refuses with 68 from Beetle) replaces it: 800960 is gone (0). The before phase makes the same cast without leaving (1). Reference search 2026-11-30: coa-history spell 800892 Harden: 340 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Harden entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 503850,
+      "kind": "hit_ratio",
+      "quote": "Increases your damage and healing against targets below 35% health by $s1%.",
+      "observe_spell": 800870,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          503850
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "name": "Fury of Shadra (Shadra's Prayer on a target at 32% health)",
+      "variant": "healing_below35",
+      "label_suffix": "healing_below35",
+      "expected": 1.15,
+      "target_health_pct": 32,
+      "observe_source": "Fury of Shadra 503850 Effect[1] aura 360 SPELL_AURA_ASCENSION_MOD_HEALING_DONE_VERSUS_AURASTATE, MiscValue 13 (AURA_STATE_HEALTHLESS_35_PERCENT), BasePoints 14 + 1 = 15 ($s1); Unit::SpellPctHealingModsDone applies it when the target holds the aura state (Unit.cpp:10861-10866). Shadra's Prayer 800870 on a grouped ally held at 32% health, spell power 20000 fixture, 40 casts per arm, non-critical: the heal is 3949.61 with the passive and 3949.45 without, ratio 1.0000 (+0.004%, 99% interval -1.5% to +1.5%) where +15% is stated. ALERT, reported. The damage half works through the same passive (damage_below35: +14.99%) and the Sun Cleric Burn The Heretics 560857 healing entry (same aura 360) reads its 10%. Reference search 2026-11-30: coa-history spell 503850: 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Fury of Shadra 29-87-2-8 \"Increases your damage and healing against targets below 35% health by 15%.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 503850,
+      "kind": "hit_ratio",
+      "quote": "Increases your damage and healing against targets below 35% health by $s1%.",
+      "observe_spell": 800870,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "control": {},
+      "treatment": {
+        "learn": [
+          503850
+        ]
+      },
+      "fixture": {
+        "spell_power": 20000
+      },
+      "ally_distance": 5,
+      "name": "Fury of Shadra (Shadra's Prayer on a target at 38% health)",
+      "variant": "healing_above35",
+      "label_suffix": "healing_above35",
+      "expected": 1.0,
+      "target_health_pct": 38,
+      "parts": 5,
+      "observe_source": "Limit of the claim: the ally held at 38% health (above 35%), the same Shadra's Prayer heal reads unchanged (ratio 0.9963, pooled over 5 parts, 370 trials per arm). Reference search 2026-11-30: coa-history spell 503850: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Fury of Shadra 29-87-2-8. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 503850,
+      "name": "Fury of Shadra (Venom Bolt damage on a target at 30% health)",
+      "kind": "hit_ratio",
+      "variant": "damage_below35",
+      "label_suffix": "damage_below35",
+      "quote": "Increases your damage and healing against targets below 35% health by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 800869,
+      "critical": false,
+      "trials": 40,
+      "cast_power": 1500,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 30
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          503850
+        ],
+        "target_health_pct": 30
+      },
+      "fixture": {
+        "spell_power": 10000
+      },
+      "observe_source": "Damage half of the same passive: Venom Bolt 800869 on the dummy held at 30% health, spell power 10000, non-critical, 15% from Effect[0] aura 303 (MiscValue 13, BasePoints 14 + 1): 9393.45 with the passive against 8169.16 without, +14.99%. Reference search 2026-11-30: coa-history spell 503850: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Fury of Shadra 29-87-2-8. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800848,
+      "name": "Skitter (needs the Spider Form aura)",
+      "kind": "caster_aura_gate",
+      "quote": "Skitter forward a long distance.",
+      "observe_source": "Skitter 800848 CasterAuraSpell 800841 (Spell.dbc): attempted without the Spider Form aura it is refused with 22 SPELL_FAILED_CASTER_AURASTATE, with the aura set by the harness it is cast (0). With 800841 behaviour_metric_delta form it supports \"allowing the use of abilities that require this form\". Reference search 2026-11-30: coa-history spell 800848 Skitter: 374 casts; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Skitter entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 502895,
+      "name": "Spindlebind (roots an enemy behind the caster)",
+      "kind": "metric_delta",
+      "variant": "root_behind",
+      "label_suffix": "root_behind",
+      "quote": "Emit webs at all enemies behind you, rooting them",
+      "trigger_spell": 502895,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "relocate_before_trigger": {
+        "dx": 10
+      },
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 502895,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spindlebind 502895 Effect[0..1] TARGET_UNIT_CONE_ENEMY_54, radius index 13, Effect[1] aura 26 SPELL_AURA_MOD_ROOT (Mechanic 7). The dummy stands 5 yd ahead of the caster, which the harness moves 10 yd forward, so the dummy is 5 yd behind it: rooted (1) after a real cast (Spider Form 800841 fixture, 100 Energy). root_front (dummy 5 yd ahead, no relocation) reads 0. Reference search 2026-11-30: coa-history spell 502895: 0 events (800887 not checked); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Spindlebind 29-87-4-3 \"Emit webs at all enemies behind you, rooting them for 4 seconds and inflicting 61 + 40% nature SP Nature damage.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 502895,
+      "name": "Spindlebind (does not root an enemy in front)",
+      "kind": "metric_delta",
+      "variant": "root_front",
+      "label_suffix": "root_front",
+      "quote": "Emit webs at all enemies behind you, rooting them",
+      "trigger_spell": 502895,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 502895,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of root_behind: an enemy 5 yd in front of the caster is not rooted (0). Reference search 2026-11-30: coa-history spell 502895: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Spindlebind 29-87-4-3. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 502895,
+      "name": "Spindlebind (Nature damage, no spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp0",
+      "label_suffix": "damage_sp0",
+      "quote": "and inflicting ${$m1+0+$spn*0.4} Nature damage.",
+      "trigger_spell": 502895,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "relocate_before_trigger": {
+        "dx": 10
+      },
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502895,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 446,
+      "after_at_least": 392,
+      "after_at_most": 500,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spindlebind 502895 Effect[0] SCHOOL_DAMAGE, BasePoints 391 + die (roll 392 to 500, mean 446; RealPointsPerLevel 6.03 with BaseLevel 60). Non-critical (spell crit -1000% aura 984954, no partial resist aura 823764), zero spell power: 417 on the dummy behind the caster, in the roll range. Reference search 2026-11-30: coa-history spell 502895: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Spindlebind 29-87-4-3 \"61 + 40% nature SP\" (a level-1 figure). Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 502895,
+      "name": "Spindlebind (Nature damage at 5000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_sp",
+      "label_suffix": "damage_sp",
+      "quote": "and inflicting ${$m1+0+$spn*0.4} Nature damage.",
+      "trigger_spell": 502895,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "relocate_before_trigger": {
+        "dx": 10
+      },
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 5000,
+        "hit_arm": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502895,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2446,
+      "after_at_least": 2392,
+      "after_at_most": 2500,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The tooltip adds $spn*0.4: at 5000 spell power (recorded 5000 by hit_arm) the hit should be 392+2000 to 500+2000 = 2392 to 2500. Measured 448, in the zero spell power roll range: the coefficient is not applied. ALERT, reported; the DBC EffectBonusMultiplier of 502895 is 0.6457 (not 0.4) and the class table row for the spell is not read by this entry. Reference search 2026-11-30: coa-history spell 502895: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Spindlebind 29-87-4-3 \"40% nature SP\" matches the tooltip. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 705961,
+      "kind": "metric_delta",
+      "quote": "Can only occur once every 30 sec per school of magic.",
+      "trigger_spell": 60235,
+      "gate_spell": 705961,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "disable_regeneration": true,
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 503990
+      },
+      "before_expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Runed Carapace (30 s cooldown holds at 28.5 s)",
+      "variant": "icd_blocked",
+      "label_suffix": "icd_blocked",
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 100,
+        "count": 2,
+        "wait_ms": 28500
+      },
+      "expected": 1,
+      "game_time": {
+        "after": [
+          57200,
+          57800
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "health",
+            "before_expected": 100000,
+            "expected": 97800,
+            "tolerance": 25,
+            "source": "Both 1100 Holy Light of the Naaru 41394 strikes land in the treatment phase (100000 -> 98900 -> 97800), none in the control"
+          }
+        ]
+      },
+      "observe_source": "Runed Carapace 705961: AscensionVenomancerEvents.cpp:226-233 schedules a 30 s timer per school of the hit (Holy school helper 503990). Two Light of the Naaru 41394 (Holy) strikes 28.5 s apart (inside the 30 s, over its -10% bound of 27 s): the helper applies once (aura_apply_count 1); the ally_arm health read shows both strikes landed. The per-school half of the sentence is not tested. Reference search 2026-11-30: coa-history spell 705961 and 503989: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Runed Carapace 29-87-0-6 \"Can only occur once every 30 sec per school of magic.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 705961,
+      "kind": "metric_delta",
+      "quote": "Can only occur once every 30 sec per school of magic.",
+      "trigger_spell": 60235,
+      "gate_spell": 705961,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "disable_regeneration": true,
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 503990
+      },
+      "before_expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Runed Carapace (30 s cooldown reopens at 31.5 s)",
+      "variant": "icd_reopen",
+      "label_suffix": "icd_reopen",
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 100,
+        "count": 2,
+        "wait_ms": 31500
+      },
+      "expected": 2,
+      "game_time": {
+        "after": [
+          63200,
+          63800
+        ]
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "health",
+            "before_expected": 100000,
+            "expected": 97800,
+            "tolerance": 25,
+            "source": "Both 1100 Holy Light of the Naaru 41394 strikes land in the treatment phase (100000 -> 98900 -> 97800), none in the control"
+          }
+        ]
+      },
+      "observe_source": "Same with the strikes 31.5 s apart (past 30 s, inside +10%): the helper applies twice (2). Reference search 2026-11-30: coa-history spell 705961: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Runed Carapace 29-87-0-6. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800848,
+      "kind": "metric_delta",
+      "quote": "Can be used 3 times within $d before triggering a cooldown.",
+      "trigger_spell": 800848,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800848
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Skitter (the third use goes through)",
+      "variant": "third_use",
+      "label_suffix": "third_use",
+      "expected": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 800848,
+          "delay_ms": 1500,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 800848,
+          "delay_ms": 1500,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "Skitter 800848 StackAmount 3 and RecoveryTime/CategoryRecoveryTime 40000 ms (Spell.dbc); the class script (AscensionVenomancerAbilities.cpp:221-229) removes the stack window at the third stack and the cooldown starts there. Three real casts 1500 ms apart (past the 1000 ms global cooldown, cooldowns not reset between them, Energy set to 100 first, the before phase casts nothing): the third cast is accepted (cast_failure 0). Paired with fourth_use. Reference search 2026-11-30: coa-history spell 800848 Skitter: 374 SPELL_CAST_SUCCESS, 204 SPELL_AURA_APPLIED_DOSE in 59 logs (the window stacks in real play); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Skitter entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 800848,
+      "kind": "metric_delta",
+      "quote": "Can be used 3 times within $d before triggering a cooldown.",
+      "trigger_spell": 800848,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 800848
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "name": "Skitter (the fourth use is refused by the cooldown)",
+      "variant": "fourth_use",
+      "label_suffix": "fourth_use",
+      "expected": 67,
+      "after_trigger_casts": [
+        {
+          "spell": 800848,
+          "delay_ms": 1500,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 800848,
+          "delay_ms": 1500,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 800848,
+          "delay_ms": 1500,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "The fourth cast of Skitter 800848 right after three uses is refused with 67 SPELL_FAILED_NOT_READY: the third use started the 40000 ms cooldown (RecoveryTime 40000, Spell.dbc). Same casts as third_use plus one; the cooldown_ms read of the first design (39494 after three uses, 0 after two) agreed. Reference search 2026-11-30: coa-history spell 800848 Skitter: 374 casts, 204 AURA_APPLIED_DOSE; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Skitter entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 504335,
+      "name": "Web Wrap (the stun aura lands on a humanoid)",
+      "kind": "metric_delta",
+      "variant": "stun_aura",
+      "label_suffix": "stun_aura",
+      "quote": "Wrap your target in a cocoon, stunning them",
+      "trigger_spell": 504335,
+      "cast_in_before": false,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 504335,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Web Wrap 504335 Effect[0] aura 12 SPELL_AURA_MOD_STUN (EffectMechanic 12), DurationIndex 28 = 5000 ms. A real cast (Spider Form 800841 fixture, 100 Energy) at the humanoid Kobold Vermin 6 puts the stun aura 504335 from the caster on it, 800 ms after the cast (0 before, 1 after). Paired with stun_interrupt, which shows the stun ends a channel. Reference search 2026-11-30: coa-history spell 504335 Web Wrap: 26 casts, 17 applications in 14 logs; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) no Web Wrap entry. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 705961,
+      "name": "Runed Carapace (a Fire hit applies while the Holy school is on cooldown)",
+      "kind": "metric_delta",
+      "variant": "icd_school",
+      "label_suffix": "icd_school",
+      "quote": "Can only occur once every 30 sec per school of magic.",
+      "trigger_spell": 60235,
+      "gate_spell": 705961,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "select_dummy": true,
+      "disable_regeneration": true,
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "after_trigger_strike": {
+        "spell": 35916,
+        "delay_ms": 3000,
+        "count": 1,
+        "wait_ms": 100
+      },
+      "dummy_casts_at_caster": {
+        "spell": 41394,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 300
+      },
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 503989
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runed Carapace 705961 keeps a 30 s timer per school of the hit (AscensionVenomancerEvents.cpp:226-233; Holy helper 503990, Fire helper 503989). In both phases the dummy hits the caster with a Holy Light of the Naaru 41394 300 ms after the cast point, which starts the Holy timer (still running in the second phase); in the second phase only, the striker hits it with a Fire spell 35916 (Molten Armor, 75 Fire) 3 s after the cast: the Fire helper 503989 (Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN, MiscValue 4 fire) is applied (0 before, 1 after) while the Holy timer runs, so the cooldown is per school. Paired with icd_blocked and icd_reopen. Reference search 2026-11-30: coa-history spell 705961 and 503989: 0 events in 186 logs (a passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Runed Carapace 29-87-0-6 \"Can only occur once every 30 sec per school of magic.\"; expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
