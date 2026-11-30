@@ -9932,6 +9932,42 @@
       "expected_source": "Owner ruling Q-c1-3 revised (2026-11-30, owner rule: live logs, then DBC, then tooltip; P/flow/brief-common.md): Soul Harvest 573050 keeps the DBC per-level points. 573050 Effect[0] 9 SPELL_EFFECT_HEALTH_LEECH, EffectBasePoints 0, EffectDieSides 1, EffectRealPointsPerLevel 0.85, BaseLevel 2 / SpellLevel 2: SpellEffectInfo::CalcValue (SpellInfo.cpp:478-497) at level 60 gives 0 + int(58 x 0.85) = 49, + the 1-point roll = 50; spell_bonus_data {573050, direct 0.1, ap 0.05} (rev_20260914_14_mountain_and_reflexes.sql) adds 0.05 x AP (spell power 0 at the reference). Attack power 394: 50 + 19.7 = 69.7; with QA Test +1000 Melee and Ranged AP 10031 (Effect[0] aura 99 +1000) in the treatment arm only: 50 + 69.7 = 119.7; ratio 1.717360. The tooltip's $m1+0 alone (20.7 / 70.7, ratio 3.415) is excluded: text-align case. 573050 is cast directly at the dummy (the blast both parents name: Soul Harvest 504012 Effect[0] aura 42 EffectTriggerSpell 573050, claim 63, and Spiritual Reflexes 705436 'dodging an attack unleashes Soul Harvest', claim 209; both tooltips embed 573050's text with @s:573050:0@); 823764 removes resists; non-critical hits. Reference search 2026-11-30: coa-history 573050: 0 events in 186 logs ('Soul Harvest' matches only Soul Harvester 804312 auras): no live figure, so the DBC value is the expectation."
     },
     {
+      "spell": 573050,
+      "kind": "hit_ratio",
+      "name": "Soul Harvest blast (+1000 spell power, claims 63 and 209)",
+      "variant": "blast_sp",
+      "label_suffix": "blast_sp",
+      "quote": "Blasts your target for ${$m1+0+$AP*0.05+$sps*0.1} Shadow Damage,",
+      "expected": 2.44928,
+      "observe_spell": 573050,
+      "cast_wait_ms": 1600,
+      "weapon_set": "Soul",
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*0.1 term of ${$m1+0+$AP*0.05+$sps*0.1}. spell_bonus_data {573050, direct_bonus 0.1, ap_bonus 0.05} (rev_20260914_14_mountain_and_reflexes.sql:17): Unit::SpellDamageBonusDone (Unit.cpp:10014-10060) adds int32(0.05 x AP) and int32(SP x 0.1 x CalculateLevelPenalty); 573050 SpellLevel 2 >= MaxLevel 0, so the level penalty is 1.0 (Unit.cpp:3710-3711). Base 50 (EffectBasePoints 0 + DieSides 1, RealPointsPerLevel 0.85 from BaseLevel 2: +49 at level 60, owner ruling Q-c1-3 v2), AP 394: 50 + 19 = 69 (measured 69 by blast_ap); QA Test +1000 SP 10030 (aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, EffectMiscValue 127 covers Shadow) in the treatment arm only: 69 + 100 = 169, ratio 2.44928 (unrounded 169.7 / 69.7 = 2.43472, inside the same band). Readings that must alert: no SP term 1.0, a 0.05 SP term 1.72. 823764 removes resists in both arms; non-critical hits; 573050 cast directly at the dummy (blast_ap shape)."
+    },
+    {
       "spell": 804054,
       "kind": "metric_delta",
       "name": "Deathstalker (stealth detection while stalking)",
@@ -18040,6 +18076,57 @@
       "expected_source": "Soulrend 572342 Effect[0] SCHOOL_DAMAGE BasePoints 431, DieSides 33 (rolls 432..464, mean 448), plus $AP*.36 and $sps*.297 (spell power 0 at the reference). Attack power 394: 448 + 141.84 = 589.84; with QA Test +1000 AP 10031 in the treatment arm only: 448 + 501.84 = 949.84; ratio 1.610335. Soul Infusion 803031 and 3 Reaped Souls 500363 are set before every trial (the cast needs and consumes them); 823764 removes resists in both arms. Non-critical hits at the dummy in melee range."
     },
     {
+      "spell": 572342,
+      "name": "Soulrend (damage, +1000 spell power)",
+      "kind": "hit_ratio",
+      "variant": "sp",
+      "label_suffix": "sp",
+      "quote": "Rend an enemies soul, dealing ${$m1+0+$AP*.36+$sps*.297} Shadow damage,",
+      "expected": 1.504244,
+      "observe_spell": 572342,
+      "cast_wait_ms": 1600,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*.297 term of ${$m1+0+$AP*.36+$sps*.297}. Soulrend 572342 Effect[0] SCHOOL_DAMAGE BasePoints 431, DieSides 33 (432..464, mean 448), SchoolMask 32 Shadow; AP 394 adds int32(0.36 x 394) = 141 (control 589, measured 589.0 by the ap entry). 572342 SpellLevel 60, MaxLevel 67 at level 60: CalculateLevelPenalty 1.0 (Unit.cpp:3713-3723: no penalty below 20, factor (60 + 6) / 60 capped at 1). QA Test +1000 SP 10030 (aura 345, EffectMiscValue 127) in the treatment arm only: + int32(1000 x 0.297) = 297, 886 against 589, ratio 1.504244. Readings that must alert: no SP term 1.0. Soul Infusion 803031 and 3 Reaped Souls 500363 before every trial (the ap entry shape); 823764 removes resists in both arms; non-critical hits."
+    },
+    {
       "spell": 807721,
       "name": "Ghastly Screech (damage at the end, +1000 attack power)",
       "kind": "hit_ratio",
@@ -19103,6 +19190,43 @@
       "critical": false,
       "trials": 20,
       "expected_source": "Deathwind 502994 Effect[0] aura 53 PERIODIC_LEECH, BasePoints 74, DieSides 16 (ticks 75..90, mean 82.5), plus $sps*.04 (spell power 0) and $AP*.15. Attack power 394: 82.5 + 59.1 = 141.6 per tick; with 10 stacks of QA Test 10031 (+10000) in the treatment arm only: 82.5 + 1559.1 = 1641.6; ratio 11.593220. Non-critical ticks on the dummy over the 10000 ms area (amplitude 2000), 823764 against resists in both arms."
+    },
+    {
+      "spell": 502994,
+      "name": "Deathwind (tick damage, +10000 spell power)",
+      "kind": "hit_ratio",
+      "variant": "sp",
+      "label_suffix": "sp",
+      "quote": "enemies in the area take ${$m1+0+$sps*.04+$AP*.15} Frost damage,",
+      "expected": 3.826855,
+      "observe_spell": 502994,
+      "cast_power": 1000,
+      "cast_wait_ms": 10500,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            10
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "parts": 3,
+      "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*.04 term of ${$m1+0+$sps*.04+$AP*.15} per tick. Deathwind 502994 Effect[0] aura 53 PERIODIC_LEECH every 2000 ms, BasePoints 74, DieSides 16 (75..90, mean 82.5), SchoolMask 16 Frost; AP 394 adds int32(0.15 x 394) = 59 per tick (control 141.5; the ap entry measured 140.7). AscensionReaperDeathwind.cpp:47-49 sets IgnoreSpellLevelPenalty for the level-59 rank, so the spell power term has no level penalty (Unit.cpp:3707). 10 stacks of QA Test +1000 SP 10030 (aura 345, EffectMiscValue 127 covers Frost; StackAmount 50) in the treatment arm only: + int32(0.04 x 10000) = 400 per tick, 541.5 against 141.5, ratio 3.826855. Readings that must alert: no SP term 1.0, a 0.03 term 3.12, a 0.05 term 4.53. Non-critical ticks on the dummy over the 10000 ms area, 823764 against resists in both arms (the ap entry shape). Sizing: the lot-ready prove-01 pilot sized 35 trials per arm and run 1 needed 30 (insufficient_trials, half-width 8.17 above 7.07), while one scenario holds 22, so 3 pooled parts (ADR 0195)."
     },
     {
       "spell": 803030,

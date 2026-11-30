@@ -827,7 +827,8 @@
     "spell": 504012,
     "clause": "Blasts your target for ${$m1+0+$AP*0.05+$sps*0.1} Shadow Damage,",
     "labels": [
-      "573050 behaviour_hit_ratio blast_ap"
+      "573050 behaviour_hit_ratio blast_ap",
+      "573050 behaviour_hit_ratio blast_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -2189,7 +2190,8 @@
     "clause": "Rend an enemies soul, dealing ${$m1+0+$AP*.36+$sps*.297} Shadow damage,",
     "labels": [
       "572342 behaviour_hit_ratio ap",
-      "572342 effect_value e0 #0"
+      "572342 effect_value e0 #0",
+      "572342 behaviour_hit_ratio sp"
     ],
     "kind": "claim",
     "text_source": {
@@ -2932,7 +2934,8 @@
     "spell": 705436,
     "clause": "Blasts your target for ${$m1+0+$AP*0.05+$sps*0.1} Shadow Damage,",
     "labels": [
-      "573050 behaviour_hit_ratio blast_ap"
+      "573050 behaviour_hit_ratio blast_ap",
+      "573050 behaviour_hit_ratio blast_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -3554,7 +3557,8 @@
     "spell": 502994,
     "clause": "enemies in the area take ${$m1+0+$sps*.04+$AP*.15} Frost damage,",
     "labels": [
-      "502994 behaviour_hit_ratio ap"
+      "502994 behaviour_hit_ratio ap",
+      "502994 behaviour_hit_ratio sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
