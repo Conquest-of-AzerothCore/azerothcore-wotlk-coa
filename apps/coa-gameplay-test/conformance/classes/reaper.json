@@ -3438,6 +3438,58 @@
         ]
       },
       "observe_source": "Shape copied from lot A Ghost Claw 803985 slow_lasts (feat/reaper-conformance-lot-a 5482649fb6, proven there) onto the Spectre 561170 clause @s:803986:0@. Ghost Claw 803985 DurationIndex 31 = 8000 ms ($d), timed from the landing: the claw is a missile (Spell.dbc Speed 20 yd/s), so at the melee placement it lands about 250 ms after the cast (prove-05 diagnostic: 7732 and 7729 ms remaining 500 ms after the cast; Wraith Claw 807234 at Speed 40 lands about 120 ms after it and its bracket from the cast passed). Read present 7850 ms after the cast (about 7600 ms after landing) and gone at about 8500 ms (about 8250 ms after landing); the game-time windows are the G-19 band (400 ms) shifted by the 250 ms flight. 0 uncast."
+    },
+    {
+      "spell": 573053,
+      "kind": "hit_ratio",
+      "name": "Deathchaser (tick, +1000 attack power)",
+      "variant": "ap",
+      "label_suffix": "ap",
+      "quote": "Force death upon an enemy, dealing ${$m1+0+$AP*.08} Shadowfrost Damage,",
+      "expected": 1.366099,
+      "observe_spell": 573053,
+      "cast_wait_ms": 1600,
+      "weapon_set": "Soul",
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "M-r1-16 (c) group C AP-contrast hit (triage C, claim 326): Deathchaser 573053 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 175, DieSides 22 (176..198, mean 187), plus $AP*.08 per tick. Attack power 394: 187 + 31.52 = 218.52; with QA Test +1000 Melee and Ranged AP 10031 (Effect[0] aura 99 +1000) in the treatment arm only: 187 + 111.52 = 298.52; ratio 1.366099. Soul Infusion 803031 and 3 Reaped Souls set before every trial (lot D Soulrend shape), 823764 removes resists, non-critical ticks at the dummy. A ratio near 1.00 is the missing AP term (prove-05 lead: ticks 186-216 with a 20000 AP fixture) and goes to the fix lane as a note, not a test change."
     }
   ],
   "player_observations": [],
