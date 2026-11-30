@@ -3185,6 +3185,347 @@
       "expire_ms": 30000,
       "void_on_cast_failure": true,
       "observe_source": "As strength: 800436 present on the caster after one Soul Strike with the talent, absent without."
+    },
+    {
+      "spell": 704193,
+      "name": "Decimation (6th Reap: Reap becomes Decimate)",
+      "kind": "metric_delta",
+      "variant": "sixth_reap",
+      "label_suffix": "sixth_reap",
+      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
+      "trigger_spell": 573303,
+      "gate_spell": 704193,
+      "target": "dummy",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 573303
+      },
+      "before_expected": 573303,
+      "expected": 500523,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        573303,
+        573303,
+        573303,
+        573303,
+        573303
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          573289,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. Five setup Reaps 1600 ms apart and the timed sixth: Reap 573303's replacement reads 573303 (no replacement: Player::GetTemporarySpellReplacement returns the spell itself, prove-20) without the talent and 500523 with it."
+    },
+    {
+      "spell": 704193,
+      "name": "Decimation (5th Reap: no Decimate yet)",
+      "kind": "metric_delta",
+      "variant": "fifth_reap_control",
+      "label_suffix": "fifth_reap_control",
+      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
+      "trigger_spell": 573303,
+      "gate_spell": 704193,
+      "target": "dummy",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 573303
+      },
+      "before_expected": 573303,
+      "expected": 573303,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        573303,
+        573303,
+        573303,
+        573303
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          573289,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. Control: four setup Reaps and the timed fifth leave the replacement at 573303 (none) with the talent."
+    },
+    {
+      "spell": 704193,
+      "name": "Decimation (counter 6 stacks after 6 Reaps)",
+      "kind": "metric_delta",
+      "variant": "counter_stacks",
+      "label_suffix": "counter_stacks",
+      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
+      "trigger_spell": 573303,
+      "gate_spell": 704193,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 573289
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        573303,
+        573303,
+        573303,
+        573303,
+        573303
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          573289,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. The counter 573289 reads 0 without the talent and 6 after six Reaps with it."
+    },
+    {
+      "spell": 704193,
+      "name": "Decimation (Decimate still offered at 14580 ms)",
+      "kind": "metric_delta",
+      "variant": "window_held",
+      "label_suffix": "window_held",
+      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
+      "trigger_spell": 573303,
+      "gate_spell": 704193,
+      "target": "dummy",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 573303
+      },
+      "before_expected": 573303,
+      "expected": 500523,
+      "tolerance": 0,
+      "wait_ms": 14580,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        573303,
+        573303,
+        573303,
+        573303,
+        573303
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          573289,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. 14580 ms after the sixth Reap the replacement is still 500523 ('for 15 sec')."
+    },
+    {
+      "spell": 704193,
+      "name": "Decimation (Decimate gone at 15400 ms)",
+      "kind": "metric_delta",
+      "variant": "window_gone",
+      "label_suffix": "window_gone",
+      "quote": "Every 6th cast of Reap transforms your next Reap into Decimate for 15 sec.",
+      "trigger_spell": 573303,
+      "gate_spell": 704193,
+      "target": "dummy",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 573303
+      },
+      "before_expected": 573303,
+      "expected": 573303,
+      "tolerance": 0,
+      "wait_ms": 15400,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "setup_casts": [
+        573303,
+        573303,
+        573303,
+        573303,
+        573303
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          573289,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "704193 Effect[0] aura 42 PROC_TRIGGER_SPELL 573289 on a Reap cast (AscensionReaperTalentProcs.h:33 limits it to the Reap ranks, 573303 among them); 573289 StackAmount 6, DurationIndex 8 = 15000 ms. aura_ascension_reaper_decimation_counter::Apply (AscensionReaperRedshade.cpp) at 6 stacks teaches Decimate 500523 and sets it as the temporary replacement of every known Reap rank; Remove clears it. 15400 ms after the sixth Reap the counter has expired and the replacement is 573303 (none) again: the window lasts (14580, 15400] ms against 15000."
+    },
+    {
+      "spell": 500523,
+      "name": "Decimate (generates 1 Soul Fragment)",
+      "kind": "metric_delta",
+      "variant": "decimate_fragment",
+      "label_suffix": "decimate_fragment",
+      "quote": "Generates 1 Soul Fragment",
+      "trigger_spell": 500523,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          573289,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          805077,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Decimate 500523 (taught by the Decimation counter); the Reaper resource contract gives 805077 Soul Fragment 1 stack and triggers 359019 per hit (AscensionCustomResourceData.h:377-379); 359019 ENERGIZE Runic Power 50 raw = 5 ($/10;359019s1). The counter 573289 is set at 6 stacks (precondition fixture: reaper_decimation_casts::OnSpellCheckCast refuses Decimate below CalcMaxAuraStacks). cast_in_before false: no Decimate in the before phase. One Decimate at one dummy: Soul Fragment 805077 0 -> 1."
+    },
+    {
+      "spell": 500523,
+      "name": "Decimate (5 Runic Power for one enemy hit)",
+      "kind": "metric_delta",
+      "variant": "decimate_rp_one",
+      "label_suffix": "decimate_rp_one",
+      "quote": "and $/10;359019s1 Runic Power per enemy hit.",
+      "trigger_spell": 500523,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 359019
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          573289,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          805077,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Decimate 500523 (taught by the Decimation counter); the Reaper resource contract gives 805077 Soul Fragment 1 stack and triggers 359019 per hit (AscensionCustomResourceData.h:377-379); 359019 ENERGIZE Runic Power 50 raw = 5 ($/10;359019s1). The counter 573289 is set at 6 stacks (precondition fixture: reaper_decimation_casts::OnSpellCheckCast refuses Decimate below CalcMaxAuraStacks). cast_in_before false: no Decimate in the before phase. One enemy hit: one 359019 energize of 50 (5 RP)."
+    },
+    {
+      "spell": 500523,
+      "name": "Decimate (15 Runic Power for three enemies hit)",
+      "kind": "metric_delta",
+      "variant": "decimate_rp_three",
+      "label_suffix": "decimate_rp_three",
+      "quote": "and $/10;359019s1 Runic Power per enemy hit.",
+      "trigger_spell": 500523,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 359019
+      },
+      "before_expected": 0,
+      "expected": 150,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          573289,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          805077,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        3,
+        4
+      ],
+      "observe_source": "Decimate 500523 (taught by the Decimation counter); the Reaper resource contract gives 805077 Soul Fragment 1 stack and triggers 359019 per hit (AscensionCustomResourceData.h:377-379); 359019 ENERGIZE Runic Power 50 raw = 5 ($/10;359019s1). The counter 573289 is set at 6 stacks (precondition fixture: reaper_decimation_casts::OnSpellCheckCast refuses Decimate below CalcMaxAuraStacks). cast_in_before false: no Decimate in the before phase. Two more dummies at 3 and 4 yd on the dummy's line inside the cone (area_dummies): three hits, three 359019 energizes = 150 (15 RP)."
+    },
+    {
+      "spell": 500523,
+      "name": "Decimate (one Soul Fragment for three enemies hit)",
+      "kind": "metric_delta",
+      "variant": "decimate_fragment_three",
+      "label_suffix": "decimate_fragment_three",
+      "quote": "Generates 1 Soul Fragment",
+      "trigger_spell": 500523,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          573289,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          805077,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": [
+        3,
+        4
+      ],
+      "observe_source": "Decimate 500523 (taught by the Decimation counter); the Reaper resource contract gives 805077 Soul Fragment 1 stack and triggers 359019 per hit (AscensionCustomResourceData.h:377-379); 359019 ENERGIZE Runic Power 50 raw = 5 ($/10;359019s1). The counter 573289 is set at 6 stacks (precondition fixture: reaper_decimation_casts::OnSpellCheckCast refuses Decimate below CalcMaxAuraStacks). cast_in_before false: no Decimate in the before phase. Three enemies hit: the tooltip states 1 Soul Fragment (per cast) against Runic Power 'per enemy hit': 805077 reads 1."
     }
   ],
   "player_observations": [],
