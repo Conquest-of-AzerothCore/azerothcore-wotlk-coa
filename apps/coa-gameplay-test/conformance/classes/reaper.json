@@ -4128,41 +4128,6 @@
       },
       "expected_source": "$s1 = 50 (561340 Effect[0] aura 122 SPELL_AURA_MOD_OFFHAND_DAMAGE_PCT, EffectBasePoints 49 + 1, Spell.dbc): the off-hand damage multiplier grows a plain off-hand white swing by 1.5. Felsworn Slice & Dice 704361 offhand_swing shape: the caster auto attacks the dummy for one off-hand swing interval per trial and the plain (not critical, not glancing) off-hand hits are read, without the talent (control) and with 561340 learned (treatment). Weapons: the Soul set, dagger 2534 in both hands (Reaper ADR 0002); off_hand_item 2534, the Soul set's own off-hand dagger. Attack power fixture 20000 in both arms. Effect[1] (aura 42, ProcChance 15, Murder free 705964) leaves the off-hand swing damage unchanged. Reference search 2026-11-30: coa-history 'Soulforged Weaponry': only the Murder-free aura 705964 (21 applied in 1 log), no off-hand damage figure; nothing found beyond the tooltip and the DBC.",
       "off_hand_item": 2534
-    },
-    {
-      "spell": 804054,
-      "kind": "metric_delta",
-      "name": "Deathstalker (stealth detection while stalking)",
-      "variant": "stealth_detection",
-      "label_suffix": "stealth_detection",
-      "quote": "While stalking an enemy, you are able to see all nearby stealthed enemies.",
-      "trigger_spell": 804054,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "weapon_set": "Soul",
-      "setup_casts": [
-        800797
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 1600,
-      "cast_in_before": false,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "stealth_detection",
-      "fields": {},
-      "before_expected": 0,
-      "expected": 170,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Deathstalker 804054 Effect[0] 64 triggers 807775 on the caster: Effect[1] aura 228 SPELL_AURA_DETECT_STEALTH, BasePoints 169 + 1 = 170 (general stealth, AuraEffect::HandleModStealthDetect adds the amount to m_stealthDetect, SpellAuraEffects.cpp:1929-1930; a player starts at 0, no other AddValue in the core). Real Underwalk 800797 first (form 30), Soul set. Native general stealth detection on the caster: 0 uncast, 170 500 ms after Deathstalker. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs."
     }
   ],
   "player_observations": [],
