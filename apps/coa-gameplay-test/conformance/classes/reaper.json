@@ -6019,6 +6019,130 @@
         705413
       ],
       "setup_wait_ms": 1600
+    },
+    {
+      "spell": 805708,
+      "name": "Shudder Scythe (Murder per-hit damage, partner of the per-cast ratio)",
+      "kind": "hit_ratio",
+      "variant": "murder_per_cast",
+      "label_suffix": "murder_per_cast",
+      "quote": "but deals increased damage",
+      "expected": 1.2876,
+      "observe_spell": 504622,
+      "cast_power": 300,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "Murder 504622 (BaseLevel 60) Effect[0] SCHOOL_DAMAGE BasePoints 495, DieSides 94 (496-589, mean 542.5), tooltip ${$m1+0+$AP*0.18} Shadow. Control AP 394 (reference), treatment +980 (Attack Power 980 35785, aura 99 BasePoints 979): (542.5 + 0.18 x 1374) / (542.5 + 0.18 x 394) = 789.82 / 613.42 = 1.2876. 823764 (MOD_TARGET_RESISTANCE -9999, magic schools) in both arms removes the dummy's partial Shadow resists. Non-critical hits. Partner of shudder_per_cast mean_ratio (claim 349 part 4, design-349-part4.md)."
+    },
+    {
+      "spell": 805708,
+      "name": "Shudder Scythe (per-cast damage above Murder at 1374 attack power)",
+      "kind": "hit_ratio",
+      "variant": "shudder_per_cast",
+      "label_suffix": "shudder_per_cast",
+      "quote": "but deals increased damage",
+      "expected": 2.3322,
+      "observe_spell": 801322,
+      "cast_spell": 572382,
+      "cast_power": 400,
+      "cast_wait_ms": 1500,
+      "control": {
+        "learn": [
+          805708
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            805077,
+            0
+          ],
+          [
+            500363,
+            0
+          ],
+          [
+            504034,
+            0
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          805708
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ],
+          [
+            805077,
+            0
+          ],
+          [
+            500363,
+            0
+          ],
+          [
+            504034,
+            0
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "mean_ratio": {
+        "of": "805708 behaviour_hit_ratio murder_per_cast",
+        "arm": "treatment",
+        "expected": 1.0759,
+        "per_cast": {
+          "hits": 5,
+          "of_hits": 1,
+          "source": "Shudder Scythe 572382 Effect[0] aura 23 every 100 ms of 801322, five strikes per cast (five_strikes, prove-11); Murder 504622 one SCHOOL_DAMAGE effect, one hit per cast",
+          "shared_auras": [
+            [
+              823764,
+              1
+            ],
+            [
+              35785,
+              1
+            ]
+          ]
+        }
+      },
+      "expected_source": "Shudder Scythe 572382 (learned 805708, 400 Runic Power) strikes five times with 801322 Effect[0] WEAPON_PERCENT_DAMAGE 40% (BasePoints 39), non-normalized polearm 15811 (77.24-108.2, mean 92.72, 3.8 s). Own ratio: (92.72 + 1374 x 3.8 / 14) / (92.72 + 394 x 3.8 / 14) = 465.663 / 199.663 = 2.3322 (armor cancels). Per-cast mean_ratio against Murder (treatment arms, AP 1374): 5 x 0.4 x 465.663 x (1 - 528 / (528 + 5500)) = 849.75 over 542.5 + 0.18 x 1374 = 789.82: 1.0759 (G-19 band 1.022-1.130, above 1.0). Soul Fragment 805077, Reaped Soul 500363 and Spectral Affinity 504034 (+1% damage done per stack, 500363 Effect[0] trigger) set to 0 before every trial so no trial starts raised. 823764 in both entries (magic schools only, no effect on the physical strikes). Claim 349 part 4, design-349-part4.md."
     }
   ],
   "player_observations": [],
