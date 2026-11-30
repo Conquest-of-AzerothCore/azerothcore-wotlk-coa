@@ -1181,6 +1181,8 @@ class ExcludedTriggerCastOtherEventSpellTest(unittest.TestCase):
         self.workspace.close()
 
     def verdict(self, excluded: bool = True, trigger_failures: int = 0, event_failures: int = 0):
+        self.workspace.close()
+        self.workspace = Workspace()
         model = proc_model(trigger={'action': 'cast', 'spell': RELIQUARY_OF_THE_LOST})
         model.update({'proc_spell': RELIQUARY_FIRST_BOLT, 'part_attempts': self.TRIALS,
                       'exclude_trigger_casts': excluded})
