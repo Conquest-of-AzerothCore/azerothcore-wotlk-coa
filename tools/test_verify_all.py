@@ -833,6 +833,21 @@ class GameplayTests(WorkspaceTest):
         args = verify_all.parser().parse_args(['--scenario', str(SCENARIO)])
         self.assertEqual(verify_all.resolve_scenarios(args), ['frostbolt'])
 
+    def test_scenario_files_resolve_each_catalog_path_once(self):
+        workspace = self.workspace()
+        text = SCENARIO.read_text(encoding='utf-8')
+        files = [write(workspace.base / f'probe-{index}.json', text) for index in range(30)]
+        original, calls = Path.resolve, []
+
+        def counting(path, *args, **kwargs):
+            calls.append(path)
+            return original(path, *args, **kwargs)
+        with patch.object(verify_all, 'load_catalog', return_value=fake_catalog()), \
+                patch.object(Path, 'resolve', counting):
+            selected = verify_all.resolve_scenarios(verify_all.parser().parse_args(['--scenario', *map(str, files)]))
+        self.assertEqual(selected, [str(path.resolve()) for path in files])
+        self.assertLessEqual(len(calls), 2 + 2 * len(files))
+
     def test_exploratory_files_beyond_the_real_clock_cap_need_the_simulated_clock(self):
         workspace = self.workspace()
         long = json.loads(SCENARIO.read_text(encoding='utf-8')) | {'contract': 'Long probe', 'timeout_ms': 1900000}
