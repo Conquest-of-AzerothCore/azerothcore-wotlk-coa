@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "name": "Reaper Reliquary of the Lost launches one Soul Bolt per stored Reaped Soul",
+  "contract": "Reliquary of the Lost 500631: 'Store Reaped Souls in your weapon and transform their energy into Soul Bolts.' Live Ascension logs launch one Soul Bolt per stored soul (1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203), and the owner rule of 2026-11-30 puts live first. One Reaper casts Reliquary three times at a level-60 dummy with 1, 2 and 3 Reaped Souls 500363 (precondition fixture, CasterAuraSpell) and Soul Infusion 803031, the cooldown reset between casts, and waits 8000 ms after each: the Soul Bolt 500627 damage count reads 1, then 3, then 6. Before the fix every cast launched three bolts (3, 6, 9). Reaper ADR 0013.",
+  "players": [
+    {
+      "id": "reaper",
+      "race": 2,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "distance": 6,
+      "health": 1000000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 500631
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 500631
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 500363,
+      "equals": 1,
+      "label": "1 Reaped Soul stored before the cast"
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500631,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500363,
+      "equals": 0,
+      "within_ms": 800,
+      "label": "The 1 Reaped Soul is consumed"
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "enemy",
+      "min": 1,
+      "max": 1,
+      "label": "1 Reaped Soul launches 1 Soul Bolt (1 in total)"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 500631
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 2
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 500363,
+      "equals": 2,
+      "label": "2 Reaped Souls stored before the cast"
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500631,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500363,
+      "equals": 0,
+      "within_ms": 800,
+      "label": "The 2 Reaped Souls are consumed"
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "enemy",
+      "min": 3,
+      "max": 3,
+      "label": "2 Reaped Souls launch 2 Soul Bolts (3 in total)"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 500631
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 500363,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 500363,
+      "equals": 3,
+      "label": "3 Reaped Souls stored before the cast"
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 500631,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 500363,
+      "equals": 0,
+      "within_ms": 800,
+      "label": "The 3 Reaped Souls are consumed"
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 500627,
+      "target": "enemy",
+      "min": 6,
+      "max": 6,
+      "label": "3 Reaped Souls launch 3 Soul Bolts (6 in total)"
+    }
+  ]
+}

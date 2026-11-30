@@ -15,6 +15,17 @@ that costs more than one stack (a consumer's `CasterAuraSpell` is already set by
 Doom 804219 "Ruin now has a $s1% chance not to consume Felfury" (Felfury 800058 at 2 stacks before every Ruin 501298,
 control Twin Slice 801901).
 
+`treatment_setup_casts` (distinct spell ids, ADR 1412, provisional) is a condition the treatment needs on the caster,
+cast for real and never set by a fixture. The spells are learned; the treatment arm casts them at the caster (cooldown
+reset by the harness first, then the global cooldown waited) before its first trial and again before any trial that
+would end later than 500 ms before the shortest of their DBC durations. Each treatment trial reads them on the caster
+right before its own `aura` fixture (`<prefix> treatment <n> setup <spell>`); a trial without one is no trial (counted
+as `setup_absent`). The control is then the consumer itself without them (`control_spell` must equal `consumer`) and
+must keep the aura in no cast (any kept control cast alerts); without the field the control rule above is unchanged.
+Reaper: Harvest Time 803995 "gives your spells that require Soul Infusion a $s2% to not consume the effect" (claim
+299, mentor M-r6-9 b): Soul Infusion 803031 is the fixture aura, Doomrend 567532 (`CasterAuraSpell` 803031) the
+consumer, the roll `abs(803995 Effect[1])` = 50% (`HarvestTimePreserves`, AscensionCompat.cpp:3920-3931).
+
 No server mutant reaches the rate: the roll is a script constant (`roll_chance_i`), which no spell modifier changes;
 the seeded tests alert on a consumed control and on a rate far off the band.
 

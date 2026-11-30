@@ -3,7 +3,7 @@ import unittest
 from behaviours import behaviour_scenario
 from compare import judge_behaviour
 from kinds.aura_keep_rate import keep_rate_verdict, residual_failure
-from profile import DBC_DIR, load_fixture_class_file
+from profile import DBC_DIR, load_class_file, load_fixture_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
 
@@ -123,3 +123,67 @@ class AuraKeepRateTests(unittest.TestCase):
     def test_the_control_spell_must_differ_from_the_consumer(self):
         with self.assertRaises(ValueError):
             self.generated({**ENTRY, 'control_spell': 802434})
+
+
+HARVEST_TIME, SOUL_INFUSION, DOOMREND = 803995, 803031, 567532
+HARVEST_ENTRY = {'spell': HARVEST_TIME, 'name': 'Harvest Time (Soul Infusion kept)', 'kind': 'aura_keep_rate',
+                 'label_suffix': 'keep_rate', 'quote': 'to not consume the effect', 'aura': SOUL_INFUSION,
+                 'consumer': DOOMREND, 'control_spell': DOOMREND, 'chance_pct': 50, 'trials': 20,
+                 'control_trials': 3, 'treatment_setup_casts': [HARVEST_TIME]}
+HARVEST_PREFIX = f'{HARVEST_TIME} behaviour_metric_delta keep_rate'
+
+
+def harvest_readings(kept: int, control_kept: int = 0, absent: int = 0) -> dict:
+    values = {}
+    for trial in range(1, 4):
+        values[f'{HARVEST_PREFIX} control {trial} aura'] = 1.0 if trial <= control_kept else 0.0
+        values[f'{HARVEST_PREFIX} control {trial} cast'] = 0.0
+    for trial in range(1, 21):
+        values[f'{HARVEST_PREFIX} treatment {trial} setup {HARVEST_TIME}'] = 0.0 if trial > 20 - absent else 1.0
+        values[f'{HARVEST_PREFIX} treatment {trial} aura'] = 1.0 if trial <= kept else 0.0
+        values[f'{HARVEST_PREFIX} treatment {trial} cast'] = 0.0
+    return values
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AuraKeepRateTreatmentSetupTests(unittest.TestCase):
+    def generated(self, **changes):
+        return behaviour_scenario(load_class_file(30), {**HARVEST_ENTRY, **changes})
+
+    def test_the_setup_is_cast_for_real_before_the_treatment_and_read_in_every_trial(self):
+        scenario, _ = self.generated()
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        casts = [(index, step['spell']) for index, step in enumerate(steps) if step['action'] == 'cast']
+        consumers = [index for index, spell in casts if spell == DOOMREND]
+        setups = [index for index, spell in casts if spell == HARVEST_TIME]
+        self.assertEqual(len(consumers), 23)
+        self.assertGreaterEqual(len(setups), 2)
+        self.assertTrue(all(consumers[2] < index < consumers[3] or index > consumers[3] for index in setups))
+        self.assertLess(setups[0], consumers[3])
+        self.assertTrue(all(steps[index]['target'] == 'caster' for index in setups))
+        self.assertFalse([step for step in steps if step['action'] == 'set_aura' and step['spell'] == HARVEST_TIME])
+        for trial, index in enumerate(consumers[3:], start=1):
+            read = next(position for position, step in enumerate(steps)
+                        if step.get('label') == f'{HARVEST_PREFIX} treatment {trial} setup {HARVEST_TIME}')
+            self.assertLess(read, index)
+            self.assertGreater(read, consumers[2 + trial - 1])
+        self.assertIn('they are never set by a fixture', scenario['contract'])
+
+    def test_the_control_keeps_nothing_and_absent_setups_are_no_trials(self):
+        _, [expectation] = self.generated()
+        base = base_verdict(expectation)
+        model = expectation.model
+        self.assertEqual(model['setup_casts'], [HARVEST_TIME])
+        sized = model['minimum_trials'] // 20 + 1
+        self.assertEqual(keep_rate_verdict(base, [FakeRun(harvest_readings(10))] * sized, model).status, 'ok')
+        self.assertEqual(keep_rate_verdict(base, [FakeRun(harvest_readings(10, control_kept=1))] * sized,
+                                           model).status, 'alert')
+        verdict = keep_rate_verdict(base, [FakeRun(harvest_readings(10, absent=4))], model)
+        self.assertEqual((verdict.detail['setup_absent'], verdict.detail['trials']), (4, 16))
+
+    def test_the_control_is_the_consumer_and_the_list_is_well_formed(self):
+        for changes in ({'control_spell': 803369}, {'treatment_setup_casts': [HARVEST_TIME, HARVEST_TIME]},
+                        {'treatment_setup_casts': [str(HARVEST_TIME)]}, {'treatment_setup_casts': [SOUL_INFUSION]}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.generated(**changes)

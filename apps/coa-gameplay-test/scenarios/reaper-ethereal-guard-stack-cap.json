@@ -1,0 +1,488 @@
+{
+ "schema": 1,
+ "name": "Ethereal Guard does not stack with Voidwarding",
+ "contract": "Ethereal Guard 300969 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_RAID with SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN (87) MiscValue 127 at -3% and its tooltip says \"Does not stack with similar effects.\" Voidwarding 560002 carries the same -3% area aura and belongs to spell_group 2000185 (stack rule 3, SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT). A stationary dummy strikes the Reaper with Void Zone 92559 (999+1 Physical, direct) three times per arm. Against the unbuffed control, Voidwarding alone, Ethereal Guard alone and both together must each give a 0.97 damage ratio (0.96-0.98); a summed 6% reduction (0.94) is the defect.",
+ "timeout_ms": 90000,
+ "players": [
+  {
+   "id": "caster",
+   "race": 1,
+   "class": 30,
+   "level": 60,
+   "spell_hit_rating": 10000,
+   "melee_hit_rating": 10000,
+   "expertise_rating": 10000
+  }
+ ],
+ "creatures": [
+  {
+   "id": "striker",
+   "owner": "caster",
+   "entry": 36,
+   "level": 60,
+   "health": 1000000,
+   "distance": 3,
+   "stationary": true,
+   "min_level_armor": true
+  }
+ ],
+ "steps": [
+  {
+   "action": "wait",
+   "label": "Let the world settle",
+   "ms": 5000
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_total",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "save_as": "control_total"
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "save_as": "control_count"
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "control strike 1",
+   "ms": 800
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "control strike 2",
+   "ms": 800
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "control strike 3",
+   "ms": 800
+  },
+  {
+   "action": "assert",
+   "label": "control: three Void Zone strikes landed",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "relative_to": "control_count",
+   "equals": 3
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_total",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "relative_to": "control_total",
+   "save_as": "control_damage"
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 560002
+  },
+  {
+   "action": "wait",
+   "ms": 1000
+  },
+  {
+   "action": "assert",
+   "label": "Voidwarding is on the Reaper",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 560002,
+   "equals": 1
+  },
+  {
+   "action": "assert",
+   "label": "Ethereal Guard is not yet on the Reaper",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 300969,
+   "equals": 0
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_total",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "save_as": "voidwarding_total"
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "save_as": "voidwarding_count"
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "voidwarding strike 1",
+   "ms": 800
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "voidwarding strike 2",
+   "ms": 800
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "voidwarding strike 3",
+   "ms": 800
+  },
+  {
+   "action": "assert",
+   "label": "voidwarding: three Void Zone strikes landed",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "relative_to": "voidwarding_count",
+   "equals": 3
+  },
+  {
+   "action": "assert",
+   "label": "Voidwarding alone: 3% less damage taken",
+   "actor": "caster",
+   "metric": "spell_damage_total",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "relative_to": "voidwarding_total",
+   "ratio_to": "control_damage",
+   "min": 0.96,
+   "max": 0.98
+  },
+  {
+   "action": "learn",
+   "actor": "caster",
+   "spell": 300969
+  },
+  {
+   "action": "wait",
+   "ms": 1000
+  },
+  {
+   "action": "assert",
+   "label": "Ethereal Guard is on the Reaper",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 300969,
+   "equals": 1
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_total",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "save_as": "both_total"
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "save_as": "both_count"
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "both strike 1",
+   "ms": 800
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "both strike 2",
+   "ms": 800
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "both strike 3",
+   "ms": 800
+  },
+  {
+   "action": "assert",
+   "label": "both: three Void Zone strikes landed",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "relative_to": "both_count",
+   "equals": 3
+  },
+  {
+   "action": "assert",
+   "label": "Both passives: one 3% reduction, not 6%",
+   "actor": "caster",
+   "metric": "spell_damage_total",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "relative_to": "both_total",
+   "ratio_to": "control_damage",
+   "min": 0.96,
+   "max": 0.98
+  },
+  {
+   "action": "unlearn",
+   "actor": "caster",
+   "spell": 560002
+  },
+  {
+   "action": "wait",
+   "ms": 1000
+  },
+  {
+   "action": "assert",
+   "label": "Voidwarding is gone",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 560002,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "Ethereal Guard stays",
+   "actor": "caster",
+   "metric": "aura",
+   "spell": 300969,
+   "equals": 1
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_total",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "save_as": "ethereal_guard_total"
+  },
+  {
+   "action": "snapshot",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "save_as": "ethereal_guard_count"
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "ethereal_guard strike 1",
+   "ms": 800
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "ethereal_guard strike 2",
+   "ms": 800
+  },
+  {
+   "action": "set_health",
+   "actor": "caster",
+   "value": 50000,
+   "maximum": 100000
+  },
+  {
+   "action": "cast",
+   "actor": "striker",
+   "spell": 92559,
+   "target": "caster"
+  },
+  {
+   "action": "wait",
+   "label": "ethereal_guard strike 3",
+   "ms": 800
+  },
+  {
+   "action": "assert",
+   "label": "ethereal_guard: three Void Zone strikes landed",
+   "actor": "caster",
+   "metric": "spell_damage_count",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "relative_to": "ethereal_guard_count",
+   "equals": 3
+  },
+  {
+   "action": "assert",
+   "label": "Ethereal Guard alone: 3% less damage taken",
+   "actor": "caster",
+   "metric": "spell_damage_total",
+   "spell": 92559,
+   "caster": "striker",
+   "target": "caster",
+   "critical": false,
+   "relative_to": "ethereal_guard_total",
+   "ratio_to": "control_damage",
+   "min": 0.96,
+   "max": 0.98
+  }
+ ]
+}

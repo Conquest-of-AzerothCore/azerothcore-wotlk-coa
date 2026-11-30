@@ -72,6 +72,17 @@ class PooledPilotSizeTests(unittest.TestCase):
         self.assertIsInstance(sizes[label], dict)
 
 
+    def test_generated_trials_beyond_one_scenario_get_the_scenario_limit_as_their_ceiling(self):
+        from conformance import generated_trial_ceilings
+        limit = trial_limit(ENTRY)
+        over, fits = {**ENTRY, 'trials': limit + 1}, {**ENTRY, 'trials': limit}
+        with self.assertRaises(NotModelled):
+            behaviour_scenario(class_file(), over)
+        self.assertEqual(generated_trial_ceilings(class_file(), [over]), {hit_ratio_entry_label(over): limit})
+        self.assertEqual(generated_trial_ceilings(class_file(), [fits]), {})
+        behaviour_scenario(class_file(), sized_behaviour(over, {hit_ratio_entry_label(over): limit}))
+
+
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class TreatmentAmountReadTests(unittest.TestCase):
     def test_the_amount_is_read_before_every_treatment_observed_cast_and_never_in_the_control_arm(self):
