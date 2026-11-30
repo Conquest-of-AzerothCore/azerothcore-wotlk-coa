@@ -344,6 +344,53 @@ static void ComputesRankCatchUpFactor()
     }
 }
 
+static void ChoosesRankCatchUpDirectionsPerEffect()
+{
+    for (RankCatchUpDirections const spellParity : { RankCatchUpDirections{ false, false },
+             RankCatchUpDirections{ true, false }, RankCatchUpDirections{ false, true },
+             RankCatchUpDirections{ true, true } })
+        for (bool const statTermParity : { false, true })
+        {
+            RankCatchUpDirections const school =
+                RankCatchUpEffectDirections(RankCatchUpEffect::SchoolDamageOrHeal, spellParity, statTermParity);
+            CHECK(school.raiseBelowTop == spellParity.raiseBelowTop);
+            CHECK(school.lowerAboveTop == spellParity.lowerAboveTop);
+            RankCatchUpDirections const weapon =
+                RankCatchUpEffectDirections(RankCatchUpEffect::FlatWeapon, spellParity, statTermParity);
+            CHECK(weapon.raiseBelowTop == statTermParity && weapon.lowerAboveTop == statTermParity);
+            RankCatchUpDirections const other =
+                RankCatchUpEffectDirections(RankCatchUpEffect::Other, spellParity, statTermParity);
+            CHECK(!other.raiseBelowTop && !other.lowerAboveTop);
+        }
+}
+
+static void RebasesFlatWeaponPointsInBothDirections()
+{
+    RankCatchUpDirections const weapon =
+        RankCatchUpEffectDirections(RankCatchUpEffect::FlatWeapon, RankCatchUpDirections{}, true);
+    CHECK(Near(RankCatchUpFactor(49.0f, 25.0f, 717.0f / 456.0f, weapon), 1.2465f, 0.0005f));
+    CHECK(ScaleAmount(std::int32_t(25), RankCatchUpFactor(49.0f, 25.0f, 717.0f / 456.0f, weapon)) == 31);
+    CHECK(Near(RankCatchUpFactor(52.5f, 31.5f, 717.0f / 456.0f, weapon), 1.0600f, 0.0005f));
+    CHECK(Near(RankCatchUpFactor(52.5f, 52.5f, 717.0f / 684.0f, weapon), 0.9540f, 0.0005f));
+    RankCatchUpDirections const keyOff =
+        RankCatchUpEffectDirections(RankCatchUpEffect::FlatWeapon, RankCatchUpDirections{ true, true }, false);
+    CHECK(RankCatchUpFactor(49.0f, 25.0f, 717.0f / 456.0f, keyOff) == 1.0f);
+    CHECK(RankCatchUpFactor(52.5f, 52.5f, 717.0f / 684.0f, keyOff) == 1.0f);
+}
+
+static void NeutralStatTermFactorsLeaveWeaponTermsExact()
+{
+    StatTermFactors const neutral;
+    for (float const value : { 0.0f, 17.25f, 28.75f, 100.0f, 4271.4287f, 1.0e9f, -3.5f,
+             std::numeric_limits<float>::denorm_min(), std::numeric_limits<float>::max() })
+    {
+        CHECK(value * neutral.weapon == value);
+        CHECK(value * neutral.attackPower / 14.0f * 2.4f == value / 14.0f * 2.4f);
+        CHECK(value * neutral.rangedAttackPower / 14.0f * 2.8f == value / 14.0f * 2.8f);
+        CHECK(value * neutral.spellPower * .2f == value * .2f);
+    }
+}
+
 static void RebasesWithExistingScaleAmount()
 {
     CHECK(ScaleAmount(std::int32_t(68), 1.3981f) == 95);
@@ -406,6 +453,21 @@ static void BuildsChainsFromRankData()
     CHECK(dawnsear && (*dawnsear)[0].requiredLevel == 0 && (*dawnsear)[2].spellId == 502367);
     auto const* horusathBlast = ChainStartingWith(chains, 500154);
     CHECK(horusathBlast && (*horusathBlast)[0].requiredLevel == 0 && (*horusathBlast)[2].spellId == 502381);
+}
+
+static void ResolvesWeaponStrikeChainRanks()
+{
+    std::vector<std::vector<RankStep>> const chains = ChainsFromRankData();
+    auto const* smiteEvil = ChainStartingWith(chains, 802004);
+    CHECK(smiteEvil);
+    auto const smiteRanks = ResolveCatchUpRanks(*smiteEvil, 802004, 20, 29, 17);
+    CHECK(smiteRanks && (*smiteEvil)[smiteRanks->top].spellId == 803359 &&
+        (*smiteEvil)[smiteRanks->denominator].spellId == 802004);
+    auto const* darkslayer = ChainStartingWith(chains, 804179);
+    CHECK(darkslayer);
+    auto const darkslayerRanks = ResolveCatchUpRanks(*darkslayer, 680257, 20, 29, 1);
+    CHECK(darkslayerRanks && (*darkslayer)[darkslayerRanks->top].spellId == 680258 &&
+        (*darkslayer)[darkslayerRanks->denominator].spellId == 680257);
 }
 
 static bool IsChainMember(std::vector<std::vector<RankStep>> const& chains, std::uint32_t spellId)
@@ -786,8 +848,12 @@ int main()
     ResolvesDenominatorToHigherOfOwnBestAndCastRank();
     RejectsUnresolvableRanks();
     ComputesRankCatchUpFactor();
+    ChoosesRankCatchUpDirectionsPerEffect();
+    RebasesFlatWeaponPointsInBothDirections();
+    NeutralStatTermFactorsLeaveWeaponTermsExact();
     RebasesWithExistingScaleAmount();
     BuildsChainsFromRankData();
+    ResolvesWeaponStrikeChainRanks();
     ExcludesTemplarPerLevelCancellation();
     FindsTuningEntriesAndTwins();
     SelectsOnlyPlayerFacingLevelScaledEffects();

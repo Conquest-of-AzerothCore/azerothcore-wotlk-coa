@@ -68,6 +68,8 @@ namespace AscensionBattlegroundCombat
     float StatTermAttackPower(Unit const* caster, SpellInfo const* spell, uint8 effIndex, WeaponAttackType attType,
         float value);
     int32 StatTermSpellPowerForSpell(Unit const* caster, SpellInfo const* spell, int32 value);
+    AscensionBattlegroundBracketsPolicy::StatTermFactors const* ActiveStatTerms(Unit const* caster,
+        SpellInfo const* spell, uint8 effIndex);
 }
 
 #endif

@@ -432,6 +432,28 @@ namespace AscensionBattlegroundBracketsPolicy
         bool lowerAboveTop = false;
     };
 
+    enum class RankCatchUpEffect : std::uint8_t
+    {
+        Other,
+        SchoolDamageOrHeal,
+        FlatWeapon
+    };
+
+    inline RankCatchUpDirections RankCatchUpEffectDirections(RankCatchUpEffect effect,
+        RankCatchUpDirections spellParity, bool statTermParity)
+    {
+        switch (effect)
+        {
+            case RankCatchUpEffect::SchoolDamageOrHeal:
+                return spellParity;
+            case RankCatchUpEffect::FlatWeapon:
+                return statTermParity ? RankCatchUpDirections{ true, true } : RankCatchUpDirections{};
+            case RankCatchUpEffect::Other:
+                break;
+        }
+        return RankCatchUpDirections{};
+    }
+
     inline float RankCatchUpFactor(float topMean, float ownMean, float ratio, RankCatchUpDirections directions)
     {
         if (!std::isfinite(ratio) || ratio <= 1.0f || !(topMean > 0.0f) || !(ownMean > 0.0f))

@@ -70,13 +70,33 @@ Second round, keeping scaled values out of stored state:
   exactly 1). Outside the measured levels (own level below 10 or lift level above 59) every factor is 1; neither occurs
   today, as every `PvpDifficulty.dbc` row of the server set starts at level 10 or above and a widened range ends at 59
   at most (`HighestWidenableLevel`).
+- Weapon strikes: `Spell::EffectWeaponDmg` passes the frame's factors (`ActiveStatTerms`, matched with the effect index
+  of the last weapon effect, null when nothing matches) to `Unit::CalculateDamage`. With factors, `CalculateDamage`
+  takes its live branch (the one normalized strikes already take) and, for a player, calls the non-virtual
+  `Player::CalculateMinMaxDamageWithStatTerms`, which holds the former body of `Player::CalculateMinMaxDamage` with
+  three multiplications: the weapon damage range of both item damage indices times `F_w`, the attack power (melee) or
+  ranged attack power (ranged) times `F_ap` or `F_rap`, and the Starcaller arcane spell power term times `F_sp`. The
+  virtual `Player::CalculateMinMaxDamage` forwards with default-constructed (all 1) factors. Weapon damage that a
+  shapeshift form replaces with a level-based value, and the base damage of a disarmed main hand, are not multiplied.
+  The flat spell power read of `MeleeDamageBonusDone` (an `ASCENSION_SPELL_POWER_COEFFICIENT_FLAT` aura, such as Cinder
+  and Ashes on Purifier's Edge) carries `F_sp` through the frame of the weapon effect.
+- Flat points of ranked weapon effects (`WEAPON_DAMAGE`, `WEAPON_DAMAGE_NOSCHOOL`, `NORMALIZED_WEAPON_DMG`): with the key
+  on, `RankCatchUpBasePoints` rebases them like lever 1 rebases `SCHOOL_DAMAGE` and `HEAL` (same chains, `K`, gates and
+  exclusions), in both directions whatever the lever-1 keys say (`RankCatchUpEffectDirections`). As for lever 1 the
+  rebase does not depend on the target. A flat value another spell passes as custom base points (Purifier's Edge's
+  trigger effects) is never rebased, as for lever 1; `WEAPON_PERCENT_DAMAGE` is a percentage and is not rebased.
 - Spells that R does not scale keep their own-level terms (this revision applies the rule only where R applies).
 
 Inherited lines added: `Spell.cpp` (the include and the scope line in `HandleEffects`, above the inherited comment of
 `CalculateSpellDamage`), `Unit.cpp`
 `SpellDamageBonusDone` (the spell power part saved before the school selection and replaced by the accessor's value
 after the 84867 case; the attack power read wrapped), `SpellHealingBonusDone` (the healing power read and the attack
-power read wrapped), `MeleeDamageBonusDone` (the flat spell power read wrapped). No getter body changes.
+power read wrapped), `MeleeDamageBonusDone` (the flat spell power read wrapped), `Unit::CalculateDamage` (the trailing
+parameter, the branch condition and the player call of the explicit overload), `Unit.h` (a forward declaration of
+`StatTermFactors` and the parameter), `Player.h` (the overload's declaration), `StatSystem.cpp` (the policy include, the
+forwarding body of `Player::CalculateMinMaxDamage`, the overload's signature on the former body, the attack power
+factor selection and the three multiplications), `SpellEffects.cpp` (the factors passed in `EffectWeaponDmg`). No
+getter body changes.
 
 ### Table provenance
 
@@ -100,10 +120,16 @@ checked on, and their accuracy for other classes and specializations is unknown.
 ## Consequences
 
 - With the key off every entry is inactive and every accessor returns its input, so the arithmetic is today's.
+  `EffectWeaponDmg` then passes no factors, so `CalculateDamage` takes the same branch as before, and every weapon
+  damage computation multiplies by factors of exactly 1, which leaves each value bit for bit unchanged (each factor
+  multiplies a getter result before any other operation, so a fused multiply-add sees the same exact product).
 - Nothing a unit stores reads a scaled value, by construction: the getters are unchanged, so stat updates, maximum
   health and mana, stored attack power and weapon damage, aura amounts, pet stats and script snapshots read live
   values whatever runs inside a handler. A factor reaches a number only through an accessor, and accessors are called
-  only where an amount is built. Aura effects never match given the aura's own effect index (an aura effect index is
+  only where an amount is built. Weapon damage: `UpdateDamagePhysical` and every other storer call the virtual
+  `CalculateMinMaxDamage`, whose player override passes constant neutral factors and never reads the context; only
+  `CalculateDamage` with explicit factors reaches the overload, and `CalculateDamage` returns a rolled amount without
+  storing anything; only `EffectWeaponDmg` passes factors. Auto-attacks call `CalculateDamage` without factors. Aura effects never match given the aura's own effect index (an aura effect index is
   never one of the qualifying effect types), a nested cast pushes its own entry and a different spell never matches, so
   nested and triggered casts, periodic ticks, auto-attacks and pets read live terms.
 - Known exception: stock `SpellAuraEffects.cpp` computes a `SPELL_AURA_DAMAGE_SHIELD` amount with effect index 0
@@ -118,13 +144,18 @@ checked on, and their accuracy for other classes and specializations is unknown.
 - Reach at this revision: the spell power, healing power and attack power bonuses of the server's damage and heal
   bonus calculation (`SpellDamageBonusDone`, `SpellHealingBonusDone`, the flat spell power of `MeleeDamageBonusDone`)
   and the coefficient table bonuses of the Necromancer and the Witch Hunter (their `ModifySpellEffectBaseValue` rows).
+  The weapon damage of weapon strikes with its attack power part, and the flat points of ranked weapon effects.
   Other class bonuses, including the Witch Hunter bonuses computed outside that table (Heartseeking bounty, Shadow
-  Rage, the tonic heal), stat terms computed by individual spell handlers or scripts, the weapon damage of weapon
-  strikes, the flat points of ranked weapon effects and spells cast on behalf of another unit keep the own-level terms.
+  Rage, the tonic heal), stat terms computed by individual spell handlers or scripts (`spell_bonus` terms of stock
+  family handlers in `EffectWeaponDmg`, the weapon-based amount of the Ascension health percent damage effect with
+  misc value 1), a flat value passed as custom base points and spells cast on behalf of another unit keep the
+  own-level terms.
   The target may be a player or a unit a player controls (pet, guardian, totem) of the same battleground, as for R.
 - The Witch Hunter hook's Stamina reads for Noctis Protection 681099 and Gaze of the Black Knight 802138 effect 2 feed
   absorb auras and stay live; Noctis Blade's parry rating term stays live (combat ratings are out of scope).
 - The int32 rounding of a scaled spell power read moves a term by at most half a point of spell power.
+- With factors, a physical strike that is neither normalized nor item-masked computes its weapon damage live instead of
+  reading the stored fields; both are the same computation with current stats.
 - Later levers: single-rank spells with per-level points (Burrow Bolt's base) and the flat per-level points of skipped
   spells; auto-attacks; spells that R skips (owner decision pending).
 - Covered by `battleground-stat-term-parity-{spell-power,attack-power}-{off,on}` (class coefficient hooks: Necromancer
@@ -135,7 +166,12 @@ checked on, and their accuracy for other classes and specializations is unknown.
   healing power and attack power in `SpellHealingBonusDone` on a teammate, Barbarian Guts Spilled ranged attack power),
   each with the top player unchanged, stored stats equal before and after the casts and windows that exclude a missing,
   inverted or doubled factor, and by the `battleground_brackets` harness checks of the tables, factors, neutral edges
-  and context stack. No scenario reaches the flat spell power of `MeleeDamageBonusDone`: it needs an
-  `ASCENSION_SPELL_POWER_COEFFICIENT_FLAT` aura on a weapon strike, and weapon strikes are a later task; the harness
-  pins `MatchWithoutEffectIndex`, which that site uses. Primary stat reads (`StatTermReader::Stat`) exist only in the
-  Necromancer hook's Intellect rows; no scenario drives one.
+  and context stack, by `battleground-stat-term-parity-weapon-{melee,spell-power,ranged}-{off,on}` (Witch Hunter weapon
+  strikes: Smite Evil with a fixed-damage weapon for the weapon factor, the flat rebase and the attack power of the
+  normalized weapon damage, with the auto-attacks of the same lifted player equal in both states; Purifier's Edge with
+  Cinder and Ashes for the flat spell power of `MeleeDamageBonusDone`; Darkslayer, a ranged normalized weapon percent
+  strike, for the ranged attack power), each with the top player unchanged, the stored weapon damage, attack power and
+  stats equal before and after the casts and equal to the unscaled character-sheet value, and windows that exclude a
+  missing, inverted or doubled factor, and by the harness checks of the per-effect rebase directions and the neutral
+  factors. Primary stat reads (`StatTermReader::Stat`) exist only in the Necromancer hook's Intellect rows; no scenario
+  drives one.

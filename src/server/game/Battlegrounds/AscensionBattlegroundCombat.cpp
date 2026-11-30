@@ -94,6 +94,28 @@ namespace
             effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG || effect == SPELL_EFFECT_WEAPON_PERCENT_DAMAGE;
     }
 
+    bool IsFlatWeaponEffect(uint32 effect)
+    {
+        return effect == SPELL_EFFECT_WEAPON_DAMAGE || effect == SPELL_EFFECT_WEAPON_DAMAGE_NOSCHOOL ||
+            effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG;
+    }
+
+    Policy::RankCatchUpEffect RankCatchUpEffectOf(uint32 effect)
+    {
+        if (effect == SPELL_EFFECT_SCHOOL_DAMAGE || effect == SPELL_EFFECT_HEAL)
+            return Policy::RankCatchUpEffect::SchoolDamageOrHeal;
+        if (IsFlatWeaponEffect(effect))
+            return Policy::RankCatchUpEffect::FlatWeapon;
+        return Policy::RankCatchUpEffect::Other;
+    }
+
+    uint8 RankCatchUpEffectBits(uint32 effect)
+    {
+        return DirectionBits(Policy::RankCatchUpEffectDirections(RankCatchUpEffectOf(effect),
+            DirectionsFromBits(RankCatchUpDirectionBits.load(std::memory_order_relaxed)),
+            StatTermParity.load(std::memory_order_relaxed)));
+    }
+
     uint8 StatTermEffectMask(SpellInfo const* spell, uint8 effIndex)
     {
         uint8 mask = uint8(1u << effIndex);
@@ -249,16 +271,16 @@ namespace AscensionBattlegroundCombat
         if (!caster || caster->GetBattlegroundLiftLevel() <= caster->GetLevel())
             return basePoints;
 
-        uint8 const bits = RankCatchUpDirectionBits.load(std::memory_order_relaxed);
-        if (bits == 0 || !caster->IsPlayer() || !spell || effIndex >= MAX_SPELL_EFFECTS || basePoints <= 0)
+        if (!caster->IsPlayer() || !spell || effIndex >= MAX_SPELL_EFFECTS || basePoints <= 0)
+            return basePoints;
+
+        uint32 const effect = spell->Effects[effIndex].Effect;
+        uint8 const bits = RankCatchUpEffectBits(effect);
+        if (bits == 0)
             return basePoints;
 
         float const ratio = caster->GetBattlegroundOutputRatio();
         if (!(ratio > 1.0f))
-            return basePoints;
-
-        uint32 const effect = spell->Effects[effIndex].Effect;
-        if (effect != SPELL_EFFECT_SCHOOL_DAMAGE && effect != SPELL_EFFECT_HEAL)
             return basePoints;
 
         if (SpellSkipsCatchUp(spell, effect == SPELL_EFFECT_HEAL, false))
@@ -371,5 +393,10 @@ namespace AscensionBattlegroundCombat
     {
         return Policy::ApplyStatTerm(StatTermContexts.MatchWithoutEffectIndex(caster, spell),
             Policy::StatTermKind::SpellPower, value);
+    }
+
+    Policy::StatTermFactors const* ActiveStatTerms(Unit const* caster, SpellInfo const* spell, uint8 effIndex)
+    {
+        return StatTermContexts.Match(caster, spell, effIndex);
     }
 }
