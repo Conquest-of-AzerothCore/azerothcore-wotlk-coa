@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Hakkar drops no Dungeon Spoils",
+  "contract": [
+    "Round 12 (tester, 2026-11-27): Hakkar (14834) dropped Dungeon Spoils, a five-player dungeon reward, at the",
+    "end of a raid. His four loot ids each carried one Spoils bag at chance 100 in group 0 (read 2026-11-28):",
+    "14834 and 314834 Dungeon Spoils (2021814), 114834 Heroic (1202039), 214834 Mythic (1027965). Filling each",
+    "loot id for a level 60 hero now never yields its bag. His other chance-100 loot, Massive Mojo, still",
+    "drops."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the hero settle",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hakkar's Normal loot (14834) holds no Dungeon Spoils (2021814)",
+      "actor": "hero",
+      "metric": "creature_loot_item_rate",
+      "entry": 14834,
+      "item": 2021814,
+      "rolls": 2000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hakkar's Heroic loot (114834) holds no Dungeon Spoils (Heroic) (1202039)",
+      "actor": "hero",
+      "metric": "creature_loot_item_rate",
+      "entry": 114834,
+      "item": 1202039,
+      "rolls": 2000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hakkar's Mythic loot (214834) holds no Dungeon Spoils (Mythic) (1027965)",
+      "actor": "hero",
+      "metric": "creature_loot_item_rate",
+      "entry": 214834,
+      "item": 1027965,
+      "rolls": 2000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hakkar's Ascended loot (314834) holds no Dungeon Spoils (2021814)",
+      "actor": "hero",
+      "metric": "creature_loot_item_rate",
+      "entry": 314834,
+      "item": 2021814,
+      "rolls": 2000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hakkar's Normal loot still drops his Massive Mojo (19943, chance 100)",
+      "actor": "hero",
+      "metric": "creature_loot_item_rate",
+      "entry": 14834,
+      "item": 19943,
+      "rolls": 2000,
+      "min": 90
+    }
+  ]
+}

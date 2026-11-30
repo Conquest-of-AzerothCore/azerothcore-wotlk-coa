@@ -3,7 +3,6 @@ CLI_DESCRIPTION = """Verify both Volcanic Blast ranks copy resolved damage onto 
 
 import argparse
 import json
-import math
 from pathlib import Path
 
 
@@ -35,12 +34,9 @@ def check(directory):
             if values[phase + '_' + target] != expected:
                 raise ValueError(f'{phase}, {target}: expected {expected} copied damage')
         successes += count
-    probabilities = [math.comb(160, k) * 0.9**k * 0.1**(160-k) for k in range(161)]
-    observed = probabilities[successes]
-    probability = sum(p for p in probabilities if p <= observed * (1 + 1e-12))
-    if probability < 1e-6:
-        raise ValueError(f'{successes}/160 procs contradict the authored 90 percent chance: p={probability:g}')
-    print(f'rank2: {successes}/160 procs; exact binomial p={probability:g}; 40% copied to each nearby target')
+    if successes != 160:
+        raise ValueError(f'{successes}/160 procs contradict the 100 percent chance of both ranks')
+    print(f'rank2: {successes}/160 procs; 40% copied to each nearby target')
 
 
 if __name__ == '__main__':

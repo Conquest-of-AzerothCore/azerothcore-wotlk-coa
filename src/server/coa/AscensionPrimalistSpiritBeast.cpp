@@ -4,6 +4,7 @@
 #include "Creature.h"
 #include "PetDefines.h"
 #include "Player.h"
+#include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
@@ -19,6 +20,41 @@ constexpr uint32 SPELL_ANIMAL_SPIRIT_VISUAL = 574306;
 constexpr uint32 PRIMALIST_SPELL_FAMILY = 37;
 constexpr uint32 HARNESS_DURATION = 20000;
 constexpr uint32 HARNESS_OLD_PERIOD = 19000;
+constexpr uint32 SPELL_SPIRIT_BEAST_COMMUNION = 573365;
+constexpr uint32 SPELL_BEASTMASTERS_RECALL = 573364;
+
+bool IsBeastmastersRecallModifierLayout(SpellInfo const* info)
+{
+    return info->SpellFamilyName == PRIMALIST_SPELL_FAMILY &&
+        info->Effects[EFFECT_0].IsAura(SPELL_AURA_ADD_PCT_MODIFIER) &&
+        info->Effects[EFFECT_0].MiscValue == SPELLMOD_CASTING_TIME &&
+        info->Effects[EFFECT_1].IsAura(SPELL_AURA_ADD_PCT_MODIFIER) &&
+        info->Effects[EFFECT_1].MiscValue == SPELLMOD_COST;
+}
+
+class primalist_spirit_beast_metadata : public GlobalScript
+{
+public:
+    primalist_spirit_beast_metadata() : GlobalScript("primalist_spirit_beast_metadata",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if ((info->Id != SPELL_SPIRIT_BEAST_COMMUNION && info->Id != SPELL_BEASTMASTERS_RECALL) ||
+            !IsBeastmastersRecallModifierLayout(info))
+            return;
+
+        if (info->Id == SPELL_SPIRIT_BEAST_COMMUNION)
+        {
+            info->Effects[EFFECT_0].Effect = 0;
+            info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_NONE;
+            info->Effects[EFFECT_1].Effect = 0;
+            info->Effects[EFFECT_1].ApplyAuraName = SPELL_AURA_NONE;
+        }
+        else if (!info->ProcCharges)
+            info->ProcCharges = 1;
+    }
+};
 
 bool IsHarnessLayout(SpellInfo const* info)
 {
@@ -211,6 +247,7 @@ void ApplyAscensionPrimalistSpiritBeastContract(SpellInfo* spellInfo)
 
 void AddSC_AscensionPrimalistSpiritBeast()
 {
+    new primalist_spirit_beast_metadata();
     RegisterSpellScript(spell_ascension_primalist_harness);
     RegisterSpellScript(spell_ascension_primalist_harness_tame);
     RegisterSpellScript(aura_ascension_primalist_animal_spirit_visual);

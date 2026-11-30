@@ -3,19 +3,18 @@
 
 using namespace Ascension::BattleResurrection;
 
-TEST(BattleResurrectionCharges, RaidsUpToFifteenPlayersGetTwo)
+TEST(BattleResurrectionCharges, RaidsBelowTwentyPlayersGetOne)
 {
-    EXPECT_EQ(RaidCharges(1), 2u);
-    EXPECT_EQ(RaidCharges(10), 2u);
-    EXPECT_EQ(RaidCharges(15), 2u);
+    EXPECT_EQ(RaidCharges(1), 1u);
+    EXPECT_EQ(RaidCharges(10), 1u);
+    EXPECT_EQ(RaidCharges(19), 1u);
 }
 
-TEST(BattleResurrectionCharges, RaidsAboveFifteenPlayersGetThree)
+TEST(BattleResurrectionCharges, RaidsOfTwentyOrMorePlayersGetTwo)
 {
-    EXPECT_EQ(RaidCharges(16), 3u);
-    EXPECT_EQ(RaidCharges(20), 3u);
-    EXPECT_EQ(RaidCharges(25), 3u);
-    EXPECT_EQ(RaidCharges(40), 3u);
+    EXPECT_EQ(RaidCharges(20), 2u);
+    EXPECT_EQ(RaidCharges(25), 2u);
+    EXPECT_EQ(RaidCharges(40), 2u);
 }
 
 TEST(BattleResurrectionCharges, MythicPlusRunGetsOne)

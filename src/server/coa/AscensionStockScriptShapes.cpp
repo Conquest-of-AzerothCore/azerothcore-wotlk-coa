@@ -29,10 +29,16 @@ static_assert(TARGET_UNIT_CASTER == ::TARGET_UNIT_CASTER && TARGET_UNIT_TARGET_E
     TARGET_UNIT_SRC_AREA_ENEMY == ::TARGET_UNIT_SRC_AREA_ENEMY &&
     TARGET_UNIT_DEST_AREA_ENEMY == ::TARGET_UNIT_DEST_AREA_ENEMY && TARGET_DEST_CASTER == ::TARGET_DEST_CASTER &&
     TARGET_UNIT_CASTER_AREA_PARTY == ::TARGET_UNIT_CASTER_AREA_PARTY && TARGET_SRC_CASTER == ::TARGET_SRC_CASTER &&
-    TARGET_UNIT_TARGET_ANY == ::TARGET_UNIT_TARGET_ANY);
+    TARGET_UNIT_TARGET_ANY == ::TARGET_UNIT_TARGET_ANY && TARGET_DEST_CASTER_SUMMON == ::TARGET_DEST_CASTER_SUMMON);
 
 namespace
 {
+constexpr uint32 SPELL_SUPPRESSION_AURA = 22247;
+constexpr uint32 SPELL_SUMMON_LORD_VALTHALAK = 27202;
+constexpr uint32 DURATION_TEN_MINUTES = 6;
+constexpr uint32 DURATION_PERMANENT = 21;
+constexpr uint32 DURATION_SIX_SECONDS = 32;
+
 std::unordered_map<uint32, std::vector<Restore const*>> const& RestoresBySpell()
 {
     static std::unordered_map<uint32, std::vector<Restore const*>> const bySpell = []
@@ -90,4 +96,12 @@ void ApplyAscensionStockScriptShapes(SpellInfo* spellInfo)
             int32(effect.TargetA.GetTarget())))
             Apply(effect, restore->Stock);
     }
+    if (spellInfo->Id == SPELL_SUPPRESSION_AURA)
+    {
+        if (spellInfo->DurationEntry && spellInfo->DurationEntry->ID == DURATION_PERMANENT)
+            spellInfo->DurationEntry = sSpellDurationStore.LookupEntry(DURATION_SIX_SECONDS);
+        spellInfo->AttributesEx3 &= ~SPELL_ATTR3_DOT_STACKING_RULE;
+    }
+    if (spellInfo->Id == SPELL_SUMMON_LORD_VALTHALAK && !spellInfo->DurationEntry)
+        spellInfo->DurationEntry = sSpellDurationStore.LookupEntry(DURATION_TEN_MINUTES);
 }

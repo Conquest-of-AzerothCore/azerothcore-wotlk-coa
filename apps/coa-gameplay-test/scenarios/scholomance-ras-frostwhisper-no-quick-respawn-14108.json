@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "Scholomance: Ras Frostwhisper does not respawn five minutes after his death (#14108)",
+  "contract": "Ras Frostwhisper (10508, guid 9780163) is a CoA-placed Scholomance boss. His spawn kept a 300 s respawn, because the vanilla respawn pass skipped CoA spawns, so he came back during the same run with his loot and tokens. The stock spawn he replaced and the other Scholomance bosses use 86400 s. Killed, he must still be dead 5 min 15 s later.",
+  "timeout_ms": 420000,
+  "location": { "map": 289, "x": -14.0, "y": 141.4, "z": 83.96, "o": 3.14 },
+  "players": [ { "id": "p", "race": 1, "class": 1, "level": 60 } ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "label": "Let the instance load", "ms": 4000 },
+    { "action": "assert", "label": "SETUP: Ras Frostwhisper is here", "actor": "p", "metric": "nearby_creature_count", "entry": 10508, "equals": 1 },
+    { "action": "attack_nearby", "label": "Kill Ras Frostwhisper", "actor": "p", "entry": 10508, "kill": true },
+    { "action": "assert", "label": "He is dead", "actor": "p", "metric": "nearby_creature_count", "entry": 10508, "equals": 0, "within_ms": 2000 },
+    { "action": "wait", "label": "Wait past the old 300 s respawn", "ms": 315000 },
+    { "action": "assert", "label": "DISCRIMINATING: he has not respawned", "actor": "p", "metric": "nearby_creature_count", "entry": 10508, "equals": 0 }
+  ]
+}

@@ -24,8 +24,11 @@
  *                                                Serpents break out
  *     Venom Spit          first 5s,  every 10s   everyone in front, stacks
  *                                                Virulent Poison
- *     Corpse Explosion    first 17s, every 40s   every snake corpse nearby
- *                                                bursts and leaves acid
+ *     Corpse Explosion    first 20s, every 40s   every snake corpse nearby
+ *                                                bursts and leaves acid; Mythic
+ *                                                and Ascended only (tester, round
+ *                                                5; live logs: 19.9-21.4s after
+ *                                                Poisonous Fangs)
  *     Poisonous Fangs     passive, his hits apply Virulent Poison
  *
  *   Both forms
@@ -41,11 +44,13 @@
 
 #include "CreatureScript.h"
 #include "ScriptedCreature.h"
+#include "SmartAI.h"
 #include "SpellAuraEffects.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 #include "../../../src/server/scripts/EasternKingdoms/ZulGurub/zulgurub.h"
 #include "zg_coa_common.h"
+#include "zg_coa_leash.h"
 
 #include <list>
 
@@ -128,10 +133,16 @@ namespace
     constexpr float SPIT_ARC         = float(M_PI) / 2;
     constexpr float CORPSE_RANGE     = 80.0f;
     constexpr float VENOXIS_RANGE    = 200.0f;
+    constexpr uint8 CORPSE_EXPLOSION_MIN_SPAWN_MODE = 2;
+    // His four arena cobras stand 6.6 to 15.8 yards from his spawn; no other cobra is this close.
+    constexpr float COBRA_POST_RANGE = 30.0f;
 
     struct boss_venoxis_coa : public BossAI
     {
-        boss_venoxis_coa(Creature* creature) : BossAI(creature, DATA_VENOXIS) { }
+        boss_venoxis_coa(Creature* creature) : BossAI(creature, DATA_VENOXIS)
+        {
+            SetBoundary(coa_zg::LeashFor(DATA_VENOXIS));
+        }
 
         void Reset() override
         {
@@ -148,6 +159,7 @@ namespace
         {
             BossAI::JustEngagedWith(who);
             _avatar.Restore(me);
+            _companions = Companions(me, NPC_RAZZASHI_COBRA, COBRA_POST_RANGE);
 
             events.SetPhase(PHASE_TROLL);
             events.ScheduleEvent(EVENT_THRASH, 8s);
@@ -165,6 +177,12 @@ namespace
             _avatar.Release(me);
             me->RemoveAllAuras();
             me->RemoveAllDynObjects();
+        }
+
+        void EnterEvadeMode(EvadeReason why) override
+        {
+            ResetEncounter(me, why, _companions);
+            BossAI::EnterEvadeMode(why);
         }
 
         void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
@@ -198,7 +216,8 @@ namespace
             events.ScheduleEvent(EVENT_TOXIC_BOMBARDEMENT, 1s, 0, PHASE_SNAKE);
             events.ScheduleEvent(EVENT_PARASITIC_POISON, 3s, 0, PHASE_SNAKE);
             events.ScheduleEvent(EVENT_VENOM_SPIT, 5s, 0, PHASE_SNAKE);
-            events.ScheduleEvent(EVENT_CORPSE_EXPLOSION, 17s, 0, PHASE_SNAKE);
+            if (me->GetMap()->GetSpawnMode() >= CORPSE_EXPLOSION_MIN_SPAWN_MODE)
+                events.ScheduleEvent(EVENT_CORPSE_EXPLOSION, 20s, 0, PHASE_SNAKE);
         }
 
         // The casts are dummies; what they do happens when they finish.
@@ -388,12 +407,71 @@ namespace
         LoaAvatar _avatar{ NPC_AVATAR_OF_HETHISS, SPELL_DRAIN_POWER };
         ObjectGuid _target;
         GuidSet _burst;
+        SpawnIds _companions;
+    };
+
+    // A cobra that cannot reach its target drops it for another one, or goes
+    // back to its post when no other target is left (tester, round 12). Its
+    // path to a player on the Coil stairs or wall ends below the ledge, out of
+    // melee range: the chase stops there without marking the target
+    // unreachable, and in a raid the core only regenerates a creature that is
+    // marked, so the cobra stood there for the rest of the fight. The cobra
+    // keeps its own timer for standing still out of reach, the core's 10 s; a
+    // rooted or stunned cobra is held, not stuck, and keeps its target.
+    struct npc_razzashi_cobra_coa : public SmartAI
+    {
+        npc_razzashi_cobra_coa(Creature* creature) : SmartAI(creature) { }
+
+        void UpdateAI(uint32 diff) override
+        {
+            SmartAI::UpdateAI(diff);
+
+            Unit* victim = me->GetVictim();
+            if (!victim || me->IsWithinMeleeRange(victim) || me->HasUnitState(UNIT_STATE_NOT_MOVE)
+                || me->GetExactDist(&_standingAt) > 1.0f)
+            {
+                _standingAt.Relocate(me);
+                _outOfReachFor = 0;
+                return;
+            }
+
+            _outOfReachFor += diff;
+            if (_outOfReachFor >= CombatManager::EVADE_TIMER_DURATION)
+            {
+                _outOfReachFor = 0;
+                GiveUp(victim);
+            }
+        }
+
+        void EvadeTimerExpired() override
+        {
+            GiveUp(ObjectAccessor::GetUnit(*me, me->GetCannotReachTarget()));
+        }
+
+    private:
+        void GiveUp(Unit* unreachable)
+        {
+            ThreatManager& threat = me->GetThreatMgr();
+            if (unreachable && threat.GetThreatListSize() > 1 && threat.IsThreatenedBy(unreachable))
+            {
+                _outOfReachFor = 0;
+                threat.ClearThreat(unreachable);
+                me->SetCannotReachTarget();
+                return;
+            }
+
+            EnterEvadeMode(EVADE_REASON_NO_PATH);
+        }
+
+        Position _standingAt;
+        uint32 _outOfReachFor = 0;
     };
 
     // Parasitic Poison: when it ends, run out or removed, three Parasitic
     // Serpents break out of the target (live log: three per poison). Each one
     // hunts its own random player from Venoxis's threat list (live: six groups,
-    // every serpent on a different player).
+    // every serpent on a different player). A serpent stays until killed and
+    // turns on the rest of the raid when its prey dies.
     class spell_venoxis_coa_parasitic_poison : public AuraScript
     {
         PrepareAuraScript(spell_venoxis_coa_parasitic_poison);
@@ -426,6 +504,7 @@ namespace
                 Position const spot = target->GetNearPosition(2.0f, float(2 * M_PI) * i / PARASITIC_SERPENTS);
                 if (Creature* serpent = boss->SummonCreature(NPC_PARASITIC_SERPENT, spot, TEMPSUMMON_CORPSE_TIMED_DESPAWN, 120000))
                 {
+                    serpent->AI()->DoZoneInCombat();
                     serpent->GetThreatMgr().AddThreat(victim, SERPENT_PREY_THREAT);
                     serpent->AI()->AttackStart(victim);
                 }
@@ -469,6 +548,7 @@ namespace
 void AddCoaVenoxisScripts()
 {
     RegisterZulGurubCreatureAI(boss_venoxis_coa);
+    RegisterZulGurubCreatureAI(npc_razzashi_cobra_coa);
     RegisterSpellScript(spell_venoxis_coa_parasitic_poison);
     RegisterSpellScript(spell_venoxis_coa_snake_fangs);
 }

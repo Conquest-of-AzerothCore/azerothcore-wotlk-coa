@@ -12,6 +12,7 @@
 #include "Formulas.h"
 #include "Chat.h"
 #include "ChatCommand.h"
+#include "CoAEconomyLog.h"
 #include "CommandScript.h"
 #include "DBCStores.h"
 #include "MapMgr.h"
@@ -97,6 +98,7 @@ struct Options
     unsigned extraBluePercent = DefaultExtraBluePercent;
     unsigned extraBlueRaidItemPercent = DefaultExtraBlueRaidItemPercent;
     unsigned endgameRareMinRequiredLevel = DefaultEndgameRareMinRequiredLevel;
+    unsigned hiddenCacheBlueMinRequiredLevel = DefaultHiddenCacheBlueMinRequiredLevel;
     HiddenCacheChances rareHiddenCache = DefaultRareHiddenCache;
     HiddenCacheChances epicHiddenCache = DefaultEpicHiddenCache;
     std::array<float, 4> ephemeralKeyPercent = DefaultEphemeralKeyPercent;
@@ -496,6 +498,8 @@ private:
             DefaultEliteEpicPercent);
         options.endgameRareMinRequiredLevel = std::min<uint32>(60, sConfigMgr->GetOption<uint32>(
             "Bloodforged.EndgameRareMinRequiredLevel", DefaultEndgameRareMinRequiredLevel));
+        options.hiddenCacheBlueMinRequiredLevel = std::min<uint32>(60, sConfigMgr->GetOption<uint32>(
+            "Bloodforged.HiddenCacheBlueMinRequiredLevel", DefaultHiddenCacheBlueMinRequiredLevel));
         options.eliteHeroicUpgradePercent = sConfigMgr->GetOption<float>("Bloodforged.EliteHeroicUpgradePercent",
             DefaultEliteHeroicUpgradePercent);
         options.highRiskEliteExtraKeyPercent = sConfigMgr->GetOption<float>(
@@ -669,13 +673,14 @@ int HiddenCacheTier(LootTemplate const* loot)
 
 void FillHiddenCache(Settings const& current, Loot& loot, int tier, Player* opener)
 {
-    AscensionBazaarTokenCap::Give(opener, current.options.hiddenCacheTokens[tier]);
+    CoAEconomyLog::AddTokensEarned(opener, int32(AscensionBazaarTokenCap::Give(opener,
+        current.options.hiddenCacheTokens[tier])), CoATokenSource::Cache);
     AddMarks(loot, current.options.hiddenCacheMarks[tier], current.options);
     LevelPools const& pools = current.pools[60][1];
     unsigned const level = 60;
     if (tier == 0)
     {
-        AddRareMobItem(loot, PickFrom(pools.normal[1], level));
+        AddRareMobItem(loot, PickFrom(pools.normal[1], current.options.hiddenCacheBlueMinRequiredLevel));
         return;
     }
     uint32 const epic = PickFrom(pools.normal[2], level);
@@ -754,10 +759,12 @@ public:
             {
                 for (auto* reference = group->GetFirstMember(); reference; reference = reference->next())
                     if (EligiblePlayer(reference->GetSource(), creature))
-                        AscensionBazaarTokenCap::Give(reference->GetSource(), tokens);
+                        CoAEconomyLog::AddTokensEarned(reference->GetSource(),
+                            int32(AscensionBazaarTokenCap::Give(reference->GetSource(), tokens)), CoATokenSource::Kill);
             }
             else
-                AscensionBazaarTokenCap::Give(eligibleOwner, tokens);
+                CoAEconomyLog::AddTokensEarned(eligibleOwner, int32(AscensionBazaarTokenCap::Give(eligibleOwner, tokens)),
+                    CoATokenSource::Kill);
         }
         if (highRiskElite && !IsRare(rank))
         {

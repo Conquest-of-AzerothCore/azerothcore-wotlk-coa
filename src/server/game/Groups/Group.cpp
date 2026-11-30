@@ -19,6 +19,7 @@
 #include "AreaDefines.h"
 #include "Battleground.h"
 #include "BattlegroundMgr.h"
+#include "ConditionMgr.h"
 #include "Config.h"
 #include "DatabaseEnv.h"
 #include "GameTime.h"
@@ -1166,6 +1167,9 @@ void Group::GroupLoot(Loot* loot, WorldObject* pLootedObject)
 
                 if (canLoot)
                 {
+                    if (!i->conditions.empty() && !sConditionMgr->IsObjectMeetToConditions(member, i->conditions))
+                        continue;
+
                     r->totalPlayersRolling++;
 
                     RollVote vote = member->GetPassOnGroupLoot() ? PASS : NOT_EMITED_YET;
@@ -1259,6 +1263,9 @@ void Group::GroupLoot(Loot* loot, WorldObject* pLootedObject)
 
             if (canLoot)
             {
+                if (!i->conditions.empty() && !sConditionMgr->IsObjectMeetToConditions(member, i->conditions))
+                    continue;
+
                 r->totalPlayersRolling++;
 
                 RollVote vote = NOT_EMITED_YET;
@@ -1329,6 +1336,9 @@ void Group::NeedBeforeGreed(Loot* loot, WorldObject* lootedObject)
 
                 if (canLoot)
                 {
+                    if (!i->conditions.empty() && !sConditionMgr->IsObjectMeetToConditions(playerToRoll, i->conditions))
+                        continue;
+
                     r->totalPlayersRolling++;
 
                     RollVote vote = playerToRoll->GetPassOnGroupLoot() ? PASS : NOT_EMITED_YET;
@@ -1406,6 +1416,9 @@ void Group::NeedBeforeGreed(Loot* loot, WorldObject* lootedObject)
 
             if (playerToRoll->IsAtGroupRewardDistance(lootedObject))
             {
+                if (!i->conditions.empty() && !sConditionMgr->IsObjectMeetToConditions(playerToRoll, i->conditions))
+                    continue;
+
                 r->totalPlayersRolling++;
 
                 RollVote vote = playerToRoll->GetPassOnGroupLoot() ? PASS : NOT_EMITED_YET;
@@ -1558,6 +1571,7 @@ bool Group::CountRollVote(ObjectGuid playerGUID, ObjectGuid Guid, uint8 Choice)
     if (roll->totalPass + roll->totalNeed + roll->totalGreed >= roll->totalPlayersRolling)
     {
         CountTheRoll(rollI);
+        sLFGMgr->TeleportLastMemberOutOfFinishedDungeon(this);
         return true;
     }
     return false;
@@ -1576,6 +1590,8 @@ void Group::EndRoll(Loot* pLoot)
         else
             ++itr;
     }
+
+    sLFGMgr->TeleportLastMemberOutOfFinishedDungeon(this);
 }
 
 void Group::RemovePlayerFromRolls(ObjectGuid guid)
@@ -1689,6 +1705,9 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                         {
                             item->is_blocked = false;
                             item->rollWinnerGUID = player->GetGUID();
+                            ObjectGuid const source = roll->getLoot()->sourceWorldObjectGUID;
+                            if (isLFGGroup() && source.IsCreatureOrVehicle())
+                                _creaturesWithUnclaimedRollLoot.insert(source);
                             player->SendEquipError(msg, nullptr, nullptr, roll->itemid);
                         }
                     }
@@ -1773,6 +1792,9 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                             {
                                 item->is_blocked = false;
                                 item->rollWinnerGUID = player->GetGUID();
+                                ObjectGuid const source = roll->getLoot()->sourceWorldObjectGUID;
+                                if (isLFGGroup() && source.IsCreatureOrVehicle())
+                                    _creaturesWithUnclaimedRollLoot.insert(source);
                                 player->SendEquipError(msg, nullptr, nullptr, roll->itemid);
                             }
                         }
@@ -2690,6 +2712,22 @@ Difficulty Group::GetDungeonDifficulty() const
 Difficulty Group::GetRaidDifficulty() const
 {
     return m_raidDifficulty;
+}
+
+bool Group::HasUnclaimedCreatureRollLoot(Player const& player)
+{
+    auto const isReservedForPlayer = [&player](LootItem const& item)
+    {
+        return !item.is_looted && item.rollWinnerGUID == player.GetGUID();
+    };
+
+    std::erase_if(_creaturesWithUnclaimedRollLoot, [&](ObjectGuid const& guid)
+    {
+        Creature const* creature = player.GetMap()->GetCreature(guid);
+        return !creature || (!std::ranges::any_of(creature->loot.items, isReservedForPlayer) &&
+            !std::ranges::any_of(creature->loot.quest_items, isReservedForPlayer));
+    });
+    return !_creaturesWithUnclaimedRollLoot.empty();
 }
 
 bool Group::isRollLootActive() const

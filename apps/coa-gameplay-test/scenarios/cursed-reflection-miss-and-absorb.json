@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "name": "Cursed!: Reflection ignores dodged and fully absorbed hits",
+  "contract": [
+    "Issue #10788. Reflection reads the final damage after the hit roll and absorbs. With Major",
+    "Reflection 901852 on the player, each of three single swings against the dodge fixture (100%, set again",
+    "before every swing because the fixture writes m_realDodge and does not survive a dodge recalculation) is",
+    "dodged and reflects nothing; then swings a Power Word: Shield 48066 absorbs completely (its remaining absorb",
+    "goes down) deal no damage and reflect nothing. Positions and facing are recorded around the dodge swings."
+  ],
+  "timeout_ms": 400000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 1,
+      "allow_regeneration": false,
+      "melee_hit_rating": 10000
+    },
+    {
+      "id": "foe",
+      "race": 2,
+      "class": 1,
+      "level": 79,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "start_challenge",
+      "actor": "hero",
+      "challenge": 617,
+      "level": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "challenge_start_code",
+      "equals": 0,
+      "within_ms": 3000,
+      "label": "the Cursed! trial activates"
+    },
+    {
+      "action": "set_level",
+      "actor": "hero",
+      "value": 79
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": "coa cursed presence Harnessa present"
+    },
+    {
+      "action": "pvp",
+      "actor": "hero",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "foe",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "hero",
+      "spell": 901852,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "position_x",
+      "save_as": "hero_x_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "position_y",
+      "save_as": "hero_y_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "position_o",
+      "save_as": "hero_o_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "foe",
+      "metric": "position_x",
+      "save_as": "foe_x_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "foe",
+      "metric": "position_y",
+      "save_as": "foe_y_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "foe",
+      "metric": "position_o",
+      "save_as": "foe_o_before"
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "foe",
+      "dodge": 100,
+      "parry": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "melee_dodges_dealt",
+      "save_as": "dodges_1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 901856,
+      "target": "hero",
+      "save_as": "reflections_1"
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "hero",
+      "target": "foe",
+      "swings": 1,
+      "timeout_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "melee_dodges_dealt",
+      "relative_to": "dodges_1",
+      "min": 1,
+      "label": "swing 1 is dodged"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 901856,
+      "target": "hero",
+      "relative_to": "reflections_1",
+      "equals": 0,
+      "label": "dodged swing 1 reflects nothing"
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "foe",
+      "dodge": 100,
+      "parry": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "melee_dodges_dealt",
+      "save_as": "dodges_2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 901856,
+      "target": "hero",
+      "save_as": "reflections_2"
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "hero",
+      "target": "foe",
+      "swings": 1,
+      "timeout_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "melee_dodges_dealt",
+      "relative_to": "dodges_2",
+      "min": 1,
+      "label": "swing 2 is dodged"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 901856,
+      "target": "hero",
+      "relative_to": "reflections_2",
+      "equals": 0,
+      "label": "dodged swing 2 reflects nothing"
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "foe",
+      "dodge": 100,
+      "parry": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "melee_dodges_dealt",
+      "save_as": "dodges_3"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 901856,
+      "target": "hero",
+      "save_as": "reflections_3"
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "hero",
+      "target": "foe",
+      "swings": 1,
+      "timeout_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "melee_dodges_dealt",
+      "relative_to": "dodges_3",
+      "min": 1,
+      "label": "swing 3 is dodged"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 901856,
+      "target": "hero",
+      "relative_to": "reflections_3",
+      "equals": 0,
+      "label": "dodged swing 3 reflects nothing"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "position_x",
+      "save_as": "hero_x_after"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "position_y",
+      "save_as": "hero_y_after"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "position_o",
+      "save_as": "hero_o_after"
+    },
+    {
+      "action": "snapshot",
+      "actor": "foe",
+      "metric": "position_x",
+      "save_as": "foe_x_after"
+    },
+    {
+      "action": "snapshot",
+      "actor": "foe",
+      "metric": "position_y",
+      "save_as": "foe_y_after"
+    },
+    {
+      "action": "snapshot",
+      "actor": "foe",
+      "metric": "position_o",
+      "save_as": "foe_o_after"
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "foe",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 48066,
+      "stacks": 1,
+      "caster": "foe"
+    },
+    {
+      "action": "snapshot",
+      "actor": "foe",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "caster": "foe",
+      "save_as": "shield_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "melee_damage_count",
+      "save_as": "hits_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "melee_attack_count",
+      "save_as": "swings_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 901856,
+      "target": "hero",
+      "save_as": "absorb_0"
+    },
+    {
+      "action": "attack_until_swings",
+      "actor": "hero",
+      "target": "foe",
+      "swings": 2,
+      "timeout_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "melee_attack_count",
+      "relative_to": "swings_0",
+      "min": 2,
+      "label": "the swings happen"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "melee_damage_count",
+      "relative_to": "hits_0",
+      "equals": 0,
+      "label": "the shield absorbs every swing"
+    },
+    {
+      "action": "assert",
+      "actor": "foe",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "caster": "foe",
+      "relative_to": "shield_0",
+      "max": -1,
+      "label": "the shield's remaining absorb went down"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 901856,
+      "target": "hero",
+      "relative_to": "absorb_0",
+      "equals": 0,
+      "label": "a fully absorbed hit reflects nothing"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "AscensionDungeonRelease.h"
 #include "CoAOtherSideDamage.h"
 #include "Creature.h"
 #include "GameObject.h"
@@ -222,6 +223,11 @@ struct boss_coa_chimeric_embryo : public ScriptedAI
 
     void DamageTaken(Unit* , uint32& damage, DamageEffectType , SpellSchoolMask ) override
     {
+        if (_phase == Phase::Eggs)
+        {
+            damage = 0;
+            return;
+        }
         if (_phase == Phase::Ground && !_intermissions && !_eggPhasePending && me->HealthBelowPctDamaged(50, damage))
             _eggPhasePending = true;
     }
@@ -239,6 +245,8 @@ struct boss_coa_chimeric_embryo : public ScriptedAI
         ShowBridge(true);
         _summons.DespawnAll();
         LiftFromPit();
+        CoASetDungeonReleaseStart(me->GetMap(), { ArenaMiddle.GetPositionX(), ArenaMiddle.GetPositionY(),
+            ArenaMiddle.GetPositionZ(), FacingPlatform });
     }
 
     void JustSummoned(Creature* summon) override
@@ -400,7 +408,7 @@ private:
 
     Position WallFrom(Position const& from, float angle, float reach = 60.0f, float lift = 2.0f) const
     {
-        Position const wall = me->GetFirstCollisionPosition(from.GetPositionX(), from.GetPositionY(), from.GetPositionZ() + lift,
+        Position const wall = CoAOtherSide::FirstCollision(me, from.GetPositionX(), from.GetPositionY(), from.GetPositionZ() + lift,
             from.GetPositionX() + reach * std::cos(angle), from.GetPositionY() + reach * std::sin(angle));
         float const limit = from.GetExactDist2d(&wall);
         float last = 0.0f;

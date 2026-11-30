@@ -384,13 +384,14 @@ void WorldSession::HandleSendMail(WorldPacket& recvData)
         COD = 0;
 
     // will delete item or place to receiver mail list
-    draft
+    uint32 const mailId = draft
     .AddMoney(money)
     .AddCOD(COD)
     .SendMailTo(trans, MailReceiver(receive, receiverGuid.GetCounter()), MailSender(player), body.empty() ? MAIL_CHECK_MASK_COPIED : MAIL_CHECK_MASK_HAS_BODY, deliver_delay);
 
     player->SaveInventoryAndGoldToDB(trans);
     CharacterDatabase.CommitTransaction(trans);
+    sScriptMgr->OnPlayerAfterSendMail(player, receiverGuid, rc_account, receiver, mailId, subject, body);
 
     LOG_INFO("entities.player.mail", "Mail: Account: {} (IP: {}), Player [{}] ({}) sent mail to Player [{}] ({}): subject='{}', body='{}', {} copper, {} COD copper, sent item(s) [{}]",
         GetAccountId(), GetRemoteAddress(), player->GetName(), player->GetGUID().GetCounter(),
@@ -637,6 +638,7 @@ void WorldSession::HandleMailTakeItem(WorldPacket& recvData)
                 player->GetName(), GetAccountId(), it->GetTemplate()->Name1, it->GetEntry(), count);
         }
 
+        sScriptMgr->OnPlayerAfterTakeMailItem(player, m, itemEntry, itemLowGuid, count, trans);
         player->SaveInventoryAndGoldToDB(trans);
         player->_SaveMail(trans);
         CharacterDatabase.CommitTransaction(trans);
@@ -679,6 +681,7 @@ void WorldSession::HandleMailTakeMoney(WorldPacket& recvData)
             player->GetName(), GetAccountId(), m->money);
     }
 
+    uint32 const takenMoney = m->money;
     m->money = 0;
     m->state = MAIL_STATE_CHANGED;
     player->m_mailsUpdated = true;
@@ -689,6 +692,7 @@ void WorldSession::HandleMailTakeMoney(WorldPacket& recvData)
     CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
     player->SaveGoldToDB(trans);
     player->_SaveMail(trans);
+    sScriptMgr->OnPlayerAfterTakeMailMoney(player, m, takenMoney, trans);
     CharacterDatabase.CommitTransaction(trans);
 }
 

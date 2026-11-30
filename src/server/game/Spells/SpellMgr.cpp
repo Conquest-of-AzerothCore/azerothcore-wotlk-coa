@@ -360,6 +360,25 @@ int32 GetDiminishingReturnsLimitDuration(DiminishingGroup group, SpellInfo const
     if (spellproto->SpellFamilyName == 19 && spellproto->Id == 500952)
         return 8 * IN_MILLISECONDS;
 
+    // Hir'eek's Jinx's tooltip specifies eight seconds against players, before diminishing returns.
+    if (spellproto->SpellFamilyName == 19 && spellproto->Id == 803325)
+        return 8 * IN_MILLISECONDS;
+
+    // Scarlet Delirium's tooltip specifies eight seconds against players, before diminishing returns.
+    if (spellproto->SpellFamilyName == 26 && (spellproto->SpellFamilyFlags[2] & 0x100) &&
+        spellproto->Effects[EFFECT_0].IsAura(SPELL_AURA_MOD_FEAR))
+        return 8 * IN_MILLISECONDS;
+
+    if (spellproto->SpellFamilyName == 25 && spellproto->Id == 560963)
+        return 6 * IN_MILLISECONDS;
+
+    // Enslave Elemental's tooltip specifies eight seconds against players, before diminishing returns.
+    if (spellproto->SpellFamilyName == 20 && spellproto->Id == 954534)
+        return 8 * IN_MILLISECONDS;
+
+    if (spellproto->SpellFamilyName == 33 && spellproto->Id == 570125)
+        return 8 * IN_MILLISECONDS;
+
     // Explicit diminishing duration
     switch (spellproto->SpellFamilyName)
     {
@@ -4058,6 +4077,51 @@ void SpellMgr::LoadSpellInfoCustomAttributes()
 
         // Module hooks can change effect targets after the initial mask was cached.
         spellInfo->_InitializeExplicitTargetMask();
+    }
+
+    // Propagate battleground catch-up skip masks from base spells to Warcraft Reborn twins and matching namesakes.
+    for (SpellInfo* info : mSpellInfoMap)
+    {
+        if (!info)
+            continue;
+
+        uint32 source = info->Id;
+        bool isNamesake = false;
+        uint8 propagated = BG_CATCH_UP_SKIP_NONE;
+        for (uint8 hop = 0; hop < 2; ++hop)
+        {
+            if (auto const itr = _spellTwinSources.find(source); itr != _spellTwinSources.end())
+                source = itr->second;
+            else if (auto const itr = _spellNamesakeSources.find(source); itr != _spellNamesakeSources.end())
+            {
+                source = itr->second;
+                isNamesake = true;
+            }
+            else
+                break;
+
+            SpellInfo const* base = GetSpellInfo(source);
+            if (!base || base->AscensionBattlegroundCatchUpSkip == BG_CATCH_UP_SKIP_NONE)
+                continue;
+
+            uint8 skip = base->AscensionBattlegroundCatchUpSkip;
+            if (isNamesake)
+            {
+                uint8 allowed = BG_CATCH_UP_SKIP_NONE;
+                if (info->HasEffect(SPELL_EFFECT_SCHOOL_DAMAGE) || info->HasEffect(SPELL_EFFECT_HEALTH_LEECH) ||
+                    info->HasAura(SPELL_AURA_PERIODIC_DAMAGE) || info->HasAura(SPELL_AURA_PERIODIC_LEECH))
+                    allowed |= BG_CATCH_UP_SKIP_DAMAGE;
+                if (info->HasEffect(SPELL_EFFECT_HEAL) || info->HasAura(SPELL_AURA_PERIODIC_HEAL))
+                    allowed |= BG_CATCH_UP_SKIP_HEAL;
+                if (info->HasAura(SPELL_AURA_SCHOOL_ABSORB) || info->HasAura(SPELL_AURA_MANA_SHIELD))
+                    allowed |= BG_CATCH_UP_SKIP_ABSORB;
+                skip &= allowed;
+            }
+
+            propagated |= skip;
+        }
+
+        info->AscensionBattlegroundCatchUpSkip |= propagated;
     }
 
     // Xinef: addition for binary spells, ommit spells triggering other spells

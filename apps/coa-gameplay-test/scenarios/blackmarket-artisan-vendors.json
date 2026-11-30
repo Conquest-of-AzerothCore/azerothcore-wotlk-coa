@@ -4,7 +4,7 @@
   "contract": [
     "Each pooled Black Market vendor spawn (guids 9700000-9700042) stands on the ground, except Crewman Sevly 9700032, whose position no source records.",
     "Each of them shows a display the client carries.",
-    "Krenic 970040 opens a shop with his one recipe, Fused Clear-Cut Chops 967336, at 10 gold."
+    "Krenic 970040 opens a shop with his two recipes, Fused Clear-Cut Chops 967336 and Fused Vibrant Chops 967405, at 10 gold each."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -59,10 +59,10 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: he sells one recipe",
+      "label": "DISCRIMINATING: he sells two recipes",
       "actor": "p",
       "metric": "vendor_items",
-      "equals": 1
+      "equals": 2
     },
     {
       "action": "assert",
@@ -70,6 +70,14 @@
       "actor": "p",
       "metric": "vendor_price",
       "item": 967336,
+      "equals": 100000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Recipe: Fused Vibrant Chops is back, for 10 gold",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 967405,
       "equals": 100000
     },
     {
