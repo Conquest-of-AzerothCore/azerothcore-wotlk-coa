@@ -22,6 +22,7 @@ SPELLS = {
     704299: {'coefficient': 0.18, 'minimum': 15},
     803742: {'coefficient': 0.5, 'minimum': 12},
     806147: {'coefficient': 0.25, 'minimum': 12},
+    806823: {'coefficient': 0.18, 'minimum': 15, 'weapon_ap_slope': 1.5 * 3.3 / 14},
     806844: {'coefficient': 0.4, 'minimum': 20},
     807740: {'coefficient': 0.310294, 'minimum': 20},
 }
@@ -128,7 +129,12 @@ def check(directory, spell):
     probe = reads[f'base probe spell_damage_done {spell}']
     multiplier = probe / (PROBE_BASE + config['coefficient'] * stats['base', 'attack_power'])
     armor = armor_factor(reads, config)
-    expected = config['coefficient'] * multiplier * armor
+    weapon = 0.0
+    if 'weapon_ap_slope' in config:
+        weapon_multiplier = reads[f'base probe melee_spell_damage_done {spell}'] / PROBE_BASE
+        weapon = config['weapon_ap_slope'] * weapon_multiplier
+        print(f'weapon attack power slope {weapon:.5f} (w={weapon_multiplier:.5f})')
+    expected = config['coefficient'] * multiplier * armor + weapon
     low_band, high_band = expected * (1 - BAND), expected * (1 + BAND)
     change = stats['ap', 'attack_power'] - stats['base', 'attack_power']
     value, low, high = slope(arms['ap'], arms['base'], change)
