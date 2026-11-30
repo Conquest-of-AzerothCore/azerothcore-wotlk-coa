@@ -35,5 +35,6 @@ field the scenario, the control rule and the verdict are unchanged.
   trials, a read before every consumer cast, no fixture of 803995; control kept 0 passes and 1 alerts; absent setups
   are no trials; malformed lists and a control spell other than the consumer refused.
 - Finished-class entries do not set the field; their generation and snapshot digests do not move.
-- Sizing: at 50% the band needs about 4,150 trials per arm (mentor figure), so the entry pools parts (G-20 otherwise).
+- Sizing: at 50% `procs.band_trials_needed` asks 10,618 counted treatment trials (the mentor brief said about 4,150 per
+  arm), so the entry pools parts; below that the verdict is G-20 step 1 (`insufficient_trials`).
 - Documented in `apps/coa-gameplay-test/conformance/docs/kinds/aura_keep_rate.md`.

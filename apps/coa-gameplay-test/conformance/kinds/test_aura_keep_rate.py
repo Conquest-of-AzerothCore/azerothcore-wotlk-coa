@@ -175,8 +175,9 @@ class AuraKeepRateTreatmentSetupTests(unittest.TestCase):
         base = base_verdict(expectation)
         model = expectation.model
         self.assertEqual(model['setup_casts'], [HARVEST_TIME])
-        self.assertEqual(keep_rate_verdict(base, [FakeRun(harvest_readings(10))] * 500, model).status, 'ok')
-        self.assertEqual(keep_rate_verdict(base, [FakeRun(harvest_readings(10, control_kept=1))] * 500,
+        sized = model['minimum_trials'] // 20 + 1
+        self.assertEqual(keep_rate_verdict(base, [FakeRun(harvest_readings(10))] * sized, model).status, 'ok')
+        self.assertEqual(keep_rate_verdict(base, [FakeRun(harvest_readings(10, control_kept=1))] * sized,
                                            model).status, 'alert')
         verdict = keep_rate_verdict(base, [FakeRun(harvest_readings(10, absent=4))], model)
         self.assertEqual((verdict.detail['setup_absent'], verdict.detail['trials']), (4, 16))
