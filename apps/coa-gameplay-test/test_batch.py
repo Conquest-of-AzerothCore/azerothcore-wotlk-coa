@@ -403,6 +403,8 @@ SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns'
                      'battleground-stat-term-parity-skipped-neutral-on',
                      'battleground-stat-term-parity-skipped-off',
                      'battleground-stat-term-parity-skipped-on',
+                     'battleground-stat-term-parity-persistence-off',
+                     'battleground-stat-term-parity-persistence-on',
                      'battleground-stat-term-parity-terms-off',
                      'battleground-stat-term-parity-terms-on',
                      'battleground-stat-term-parity-unfinished-classes-a-off',
