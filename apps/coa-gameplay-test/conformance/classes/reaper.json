@@ -18127,6 +18127,61 @@
       "expected_source": "SP audit M-r11-7, expected written before the run: the $sps*.297 term of ${$m1+0+$AP*.36+$sps*.297}. Soulrend 572342 Effect[0] SCHOOL_DAMAGE BasePoints 431, DieSides 33 (432..464, mean 448), SchoolMask 32 Shadow; AP 394 adds int32(0.36 x 394) = 141 (control 589, measured 589.0 by the ap entry). 572342 SpellLevel 60, MaxLevel 67 at level 60: CalculateLevelPenalty 1.0 (Unit.cpp:3713-3723: no penalty below 20, factor (60 + 6) / 60 capped at 1). QA Test +1000 SP 10030 (aura 345, EffectMiscValue 127) in the treatment arm only: + int32(1000 x 0.297) = 297, 886 against 589, ratio 1.504244. Readings that must alert: no SP term 1.0. Soul Infusion 803031 and 3 Reaped Souls 500363 before every trial (the ap entry shape); 823764 removes resists in both arms; non-critical hits."
     },
     {
+      "spell": 572342,
+      "kind": "metric_delta",
+      "name": "Soulrend (applied hit at 4000 spell power)",
+      "variant": "applied_hit",
+      "label_suffix": "applied_hit",
+      "quote": "Rend an enemies soul, dealing ${$m1+0+$AP*.36+$sps*.297} Shadow damage,",
+      "trigger_spell": 572342,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "player_spell_power": {
+        "amount": 4000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572342,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1777,
+      "after_at_least": 1673,
+      "after_at_most": 1882,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expected written before the run from the tooltip, the DBC and the bonus row (M-r12-3, ADR 0686/0734; Wraithblade 806823 applied_hit shape). Soulrend 572342 (SpellLevel 60, MaxLevel 67, DmgClass 2, SchoolMask 32 Shadow): Effect[0] SCHOOL_DAMAGE BasePoints 431, DieSides 33 (432..464, mean 448); Effect[2] WEAPON_PERCENT_DAMAGE BasePoints -1 (0%); spell_bonus_data 573316 (first rank, rev_20260930_70_reaper_soulrend_coefficients.sql): direct_bonus 0.297, ap_bonus 0.36. Unit::SpellDamageBonusDone adds int32(0.36 x AP 394) = 141 and int32(4000 x 0.297 x CalculateLevelPenalty 1.0) = 1188 (SpellLevel 60 + 6 >= level 60, Unit.cpp:3705-3724). player_spell_power {4000, hit_arm} sets the spell power fixture and records the Shadow spell power read before the judged reading. Expected 448 + 141 + 1188 = 1777 (range 1761..1793); window [573 x 0.95 + 0.297 x 0.95 x 4000, 605 x 1.05 + 0.297 x 1.05 x 4000] = [1673, 1882] (base +-5%, spell power term +-5%, G-19): a hit without the spell power term (573..605) or without the attack power term (1620..1652) falls below it. Soul Infusion 803031 and 3 Reaped Souls 500363 (the cast needs and consumes them), 823764 against Shadow resists, Blessed Resilience 33143 on the dummy (aura 197, -1001 attacker crit chance) removes crits, so one non-critical hit is summed; 572342 has SPELL_ATTR7_NO_ATTACK_DODGE/PARRY and the reference hit rating 10000. Control: no cast before the learn, 0. The sp hit_ratio entry stays as slope evidence (1.5008 / 1.5032 vs 1.504244). Reference search 2026-11-30: coa-history Soulrend 572342 510 SPELL_DAMAGE in 14 logs, 886..18747 (gear and spell power unknown, no per-hit power read); nothing found beyond the tooltip, the DBC and the bonus row."
+    },
+    {
       "spell": 807721,
       "name": "Ghastly Screech (damage at the end, +1000 attack power)",
       "kind": "hit_ratio",

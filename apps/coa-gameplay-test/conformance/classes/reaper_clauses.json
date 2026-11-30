@@ -2191,7 +2191,8 @@
     "labels": [
       "572342 behaviour_hit_ratio ap",
       "572342 effect_value e0 #0",
-      "572342 behaviour_hit_ratio sp"
+      "572342 behaviour_hit_ratio sp",
+      "572342 behaviour_metric_delta applied_hit"
     ],
     "kind": "claim",
     "text_source": {
