@@ -235,9 +235,10 @@
     "spell": 300855,
     "clause": "giving them a $h% chance to launch a jet of poison at their target whenever they deal damage,",
     "labels": [
-      "300855 effect_value #1"
+      "300855 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 300855 effect_value #1 (a chance_pct token) has no no-combat metric; the proc_rate entry measures it."
   },
   {
     "spell": 300855,
@@ -497,7 +498,7 @@
       {
         "claim": "Damage and healing done now has a $h% chance to apply Curse of Shadra",
         "labels": [
-          "503856 effect_value #0"
+          "503856 proc_rate"
         ]
       },
       {
@@ -507,7 +508,8 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: proc_rate reads the damage trigger (Venom Fang hits); the healing trigger is not read."
   },
   {
     "spell": 503856,
@@ -540,11 +542,17 @@
     "claims": [
       {
         "claim": "Shapeshifting frees you from root effects",
-        "labels": []
+        "labels": [
+          "503907 behaviour_metric_delta frees_root",
+          "503907 behaviour_metric_delta root_control"
+        ]
       },
       {
         "claim": "Shapeshifting frees you from snare effects",
-        "labels": []
+        "labels": [
+          "503907 behaviour_metric_delta frees_snare",
+          "503907 behaviour_metric_delta snare_control"
+        ]
       }
     ],
     "kind": "claim"
@@ -628,7 +636,7 @@
       {
         "claim": "Direct damage taken now has a $h% chance",
         "labels": [
-          "503960 effect_value #0"
+          "503960 proc_rate"
         ]
       },
       {
@@ -1021,7 +1029,7 @@
       {
         "claim": "Taking direct damage has a $h% chance",
         "labels": [
-          "504406 effect_value #0"
+          "504406 proc_rate"
         ]
       },
       {
@@ -2147,15 +2155,19 @@
       {
         "claim": "for $d",
         "labels": [
-          "704235 aura_duration_ms #0"
+          "704235 behaviour_metric_delta disarm_duration"
         ]
       },
       {
         "claim": "Disarm an enemy's melee weapons with your claws",
-        "labels": []
+        "labels": [
+          "704235 behaviour_metric_delta flag_main",
+          "704235 behaviour_metric_delta flag_offhand"
+        ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 704235 aura_duration_ms #0 was unmeasured (the cast needs Beetle Form and Rage, SPELL_FAILED_NO_POWER once the form zeroed the Rage); the disarm aura is read on the armed creature 4600 ms after the cast and gone 800 ms later."
   },
   {
     "spell": 704235,
@@ -2164,12 +2176,15 @@
       {
         "claim": "for $/1000;s3 sec.",
         "labels": [
-          "704235 effect_value e2 #1"
+          "704235 effect_value e2 #1",
+          "704235 behaviour_metric_delta weakening"
         ]
       },
       {
         "claim": "and apply Weakening Venom to them",
-        "labels": []
+        "labels": [
+          "704235 behaviour_metric_delta weakening"
+        ]
       }
     ],
     "kind": "claim"
@@ -2531,7 +2546,7 @@
       {
         "claim": "Damage and effective healing done now has an $h% chance to grant Tome of Ahn'kahet",
         "labels": [
-          "705993 effect_value #0"
+          "705993 proc_rate"
         ]
       },
       {
@@ -2541,15 +2556,21 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: proc_rate reads the damage trigger (Venom Fang hits); the effective-healing trigger is not read."
   },
   {
     "spell": 705993,
     "clause": "The next spell has its costs reduced by $s1%.",
     "labels": [
-      "705993 effect_value 504341e0 #2"
+      "705993 cost_gate 502903 next_free without",
+      "705993 cost_gate 502903 next_free with aura",
+      "705993 cost_gate 502903 next_free with",
+      "705993 cost_gate 502903 next_free next aura",
+      "705993 cost_gate 502903 next_free next"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 705993 effect_value 504341e0 #2 is not_measured (a DoEffectCalcAmount hook is bound to 504341); the cost_gate arms read the cost that the aura actually applies."
   },
   {
     "spell": 705996,
@@ -3787,13 +3808,17 @@
   {
     "spell": 800843,
     "clause": "Skulk through the shadows, entering stealth.",
-    "labels": [],
+    "labels": [
+      "800843 behaviour_metric_delta stealth"
+    ],
     "kind": "claim"
   },
   {
     "spell": 800843,
     "clause": "Lasts until cancelled.",
-    "labels": [],
+    "labels": [
+      "800843 behaviour_metric_delta until_cancelled"
+    ],
     "kind": "claim"
   },
   {
@@ -3803,19 +3828,26 @@
       {
         "claim": "While Skulking, your next Venom Fang deals ${$800906m1+$800906ppl1}% increased damage, scaling with your level.",
         "labels": [
-          "800843 effect_value 800906e0 #0"
+          "800843 behaviour_metric_delta tunneling",
+          "800843 behaviour_hit_ratio fang_damage"
         ]
       },
       {
         "claim": "While Skulking, your next Venom Fang has no cost",
-        "labels": []
+        "labels": [
+          "800843 behaviour_metric_delta tunneling",
+          "800843 cost_gate 502903 free_fang without",
+          "800843 cost_gate 502903 free_fang with",
+          "800843 cost_gate 502903 free_fang next"
+        ]
       },
       {
         "claim": "$?s807600[ or Widow's Kiss][]",
         "labels": []
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 800843 effect_value 800906e0 #0 is not_measured (a DoEffectCalcAmount hook is bound to 800906); the applied bonus is read by the hit_ratio entry, with Tunneling set as a precondition fixture and its grant by a real Skulk cast read by the tunneling entry."
   },
   {
     "spell": 800848,
@@ -4927,14 +4959,17 @@
     "clause": "Rush forward and strike enemies in your path, dealing ${$m1+0+$spn*.5+$AP*0.140625} Nature damage.",
     "labels": [
       "803644 effect_value e0 #0",
-      "803644 aura_amount e0 #0"
+      "803644 behaviour_metric_delta damage_base"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 803644 aura_amount e0 #0 is dropped: Effect[0] is SPELL_EFFECT_SCHOOL_DAMAGE, its aura slot carries no amount, and the clause states no aura value; the damage is read from one real cast."
   },
   {
     "spell": 803644,
     "clause": "Damage dealt generates increased threat.",
-    "labels": [],
+    "labels": [
+      "803644 behaviour_metric_delta threat"
+    ],
     "kind": "claim"
   },
   {
@@ -5338,15 +5373,19 @@
       {
         "claim": "for $d.",
         "labels": [
-          "804970 aura_duration_ms #0"
+          "804970 behaviour_cast_applies_aura duration",
+          "804970 behaviour_expiry duration"
         ]
       },
       {
         "claim": "Emerge from the shadows and horrify all nearby enemies",
-        "labels": []
+        "labels": [
+          "804970 behaviour_metric_delta horrify"
+        ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 804970 aura_duration_ms #0 was unmeasured (SPELL_FAILED_ONLY_STEALTHED); the aura is read on creature 6 after a real cast from stealth (Skulk set as the stealth fixture)."
   },
   {
     "spell": 804975,
@@ -6101,17 +6140,19 @@
     "spell": 805731,
     "clause": "Activate Debilitating Venom for $d,",
     "labels": [
-      "805731 aura_duration_ms #0"
+      "805731 behaviour_metric_delta duration_remaining"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
   },
   {
     "spell": 805731,
     "clause": "giving your casts a $h% chance to inject a target",
     "labels": [
-      "805731 effect_value #1"
+      "805731 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 805731 effect_value #1 (a chance_pct token) has no no-combat metric; the proc_rate entry measures it."
   },
   {
     "spell": 805731,
@@ -6135,16 +6176,20 @@
   {
     "spell": 805731,
     "clause": "You can have a maximum of 2 unique Venoms active at a time.",
-    "labels": [],
+    "labels": [
+      "805731 behaviour_metric_delta cap_blocked",
+      "805731 behaviour_metric_delta cap_allowed"
+    ],
     "kind": "claim"
   },
   {
     "spell": 805775,
     "clause": "Activate Adrenal Venom for $d,",
     "labels": [
-      "805775 aura_duration_ms #0"
+      "805775 behaviour_metric_delta duration_remaining"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
   },
   {
     "spell": 805775,
@@ -6153,7 +6198,7 @@
       {
         "claim": "giving your casts a $h% chance",
         "labels": [
-          "805775 effect_value #1"
+          "805775 proc_rate"
         ]
       },
       {
@@ -6169,7 +6214,8 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 805775 effect_value #1 (a chance_pct token) has no no-combat metric; the proc_rate entry measures it."
   },
   {
     "spell": 805775,
@@ -6182,16 +6228,20 @@
   {
     "spell": 805775,
     "clause": "You can have a maximum of 2 unique Venoms active at a time.",
-    "labels": [],
+    "labels": [
+      "805775 behaviour_metric_delta cap_blocked",
+      "805775 behaviour_metric_delta cap_allowed"
+    ],
     "kind": "claim"
   },
   {
     "spell": 805776,
     "clause": "Activate Blight Venom for $d,",
     "labels": [
-      "805776 aura_duration_ms #0"
+      "805776 behaviour_metric_delta duration_remaining"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
   },
   {
     "spell": 805776,
@@ -6200,7 +6250,7 @@
       {
         "claim": "giving your harmful spells and abilities a $h% chance to poison an enemy",
         "labels": [
-          "805776 effect_value #1"
+          "805776 proc_rate"
         ]
       },
       {
@@ -6216,21 +6266,26 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 805776 effect_value #1 (a chance_pct token) has no no-combat metric; the proc_rate entry measures it."
   },
   {
     "spell": 805776,
     "clause": "You can have a maximum of 2 unique Venoms active at a time.",
-    "labels": [],
+    "labels": [
+      "805776 behaviour_metric_delta cap_blocked",
+      "805776 behaviour_metric_delta cap_allowed"
+    ],
     "kind": "claim"
   },
   {
     "spell": 805777,
     "clause": "Activate Nullifying Venom for $d,",
     "labels": [
-      "805777 aura_duration_ms #0"
+      "805777 behaviour_metric_delta duration_remaining"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
   },
   {
     "spell": 805777,
@@ -6239,7 +6294,7 @@
       {
         "claim": "giving your casts a $h% chance",
         "labels": [
-          "805777 effect_value #1"
+          "805777 proc_rate"
         ]
       },
       {
@@ -6255,21 +6310,26 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 805777 effect_value #1 (a chance_pct token) has no no-combat metric; the proc_rate entry measures it."
   },
   {
     "spell": 805777,
     "clause": "You can have a maximum of 2 unique Venoms active at a time.",
-    "labels": [],
+    "labels": [
+      "805777 behaviour_metric_delta cap_blocked",
+      "805777 behaviour_metric_delta cap_allowed"
+    ],
     "kind": "claim"
   },
   {
     "spell": 805778,
     "clause": "Activate Weakening Venom for $d,",
     "labels": [
-      "805778 aura_duration_ms #0"
+      "805778 behaviour_metric_delta duration_remaining"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: the activation has a 1000 ms cast time, so the aura_duration_ms check is unmodelled; the remaining duration of the applied aura is read after a real cast (data class: its 7200000 ms expiry pair exceeds the 3600000 ms accelerated scenario cap, hits.MAX_ACCELERATED_SCENARIO_MS)."
   },
   {
     "spell": 805778,
@@ -6278,7 +6338,7 @@
       {
         "claim": "giving your casts a $h% chance",
         "labels": [
-          "805778 effect_value #1"
+          "805778 proc_rate"
         ]
       },
       {
@@ -6288,7 +6348,8 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "B1: 805778 effect_value #1 (a chance_pct token) has no no-combat metric; the proc_rate entry measures it."
   },
   {
     "spell": 805778,
@@ -6312,7 +6373,10 @@
   {
     "spell": 805778,
     "clause": "You can have a maximum of 2 unique Venoms active at a time.",
-    "labels": [],
+    "labels": [
+      "805778 behaviour_metric_delta cap_blocked",
+      "805778 behaviour_metric_delta cap_allowed"
+    ],
     "kind": "claim"
   },
   {
