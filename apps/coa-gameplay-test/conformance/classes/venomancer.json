@@ -277,7 +277,25 @@
   "unmodelled_effects": [],
   "literal_tokens": [],
   "effect_notes": [],
-  "passive_targets": [],
+  "passive_targets": [
+    {
+      "spell": 706033,
+      "effect": 0,
+      "targets": [
+        502903,
+        502911
+      ],
+      "tooltip_words": "Venom Fang"
+    },
+    {
+      "spell": 805093,
+      "effect": 0,
+      "targets": [
+        803644
+      ],
+      "tooltip_words": "Chitin Rush"
+    }
+  ],
   "procs": [
     {
       "aura": 805731,
@@ -2777,7 +2795,8 @@
       "label_suffix": "healing_below35",
       "expected": 1.15,
       "target_health_pct": 32,
-      "observe_source": "Fury of Shadra 503850 Effect[1] aura 360 SPELL_AURA_ASCENSION_MOD_HEALING_DONE_VERSUS_AURASTATE, MiscValue 13 (AURA_STATE_HEALTHLESS_35_PERCENT), BasePoints 14 + 1 = 15 ($s1); Unit::SpellPctHealingModsDone applies it when the target holds the aura state (Unit.cpp:10861-10866). Shadra's Prayer 800870 on a grouped ally held at 32% health, spell power 20000 fixture, 40 casts per arm, non-critical: the heal is 3949.61 with the passive and 3949.45 without, ratio 1.0000 (+0.004%, 99% interval -1.5% to +1.5%) where +15% is stated. ALERT, reported. The damage half works through the same passive (damage_below35: +14.99%) and the Sun Cleric Burn The Heretics 560857 healing entry (same aura 360) reads its 10%. Reference search 2026-11-30: coa-history spell 503850: 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Fury of Shadra 29-87-2-8 \"Increases your damage and healing against targets below 35% health by 15%.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+      "observe_source": "Fury of Shadra 503850 Effect[1] aura 360 SPELL_AURA_ASCENSION_MOD_HEALING_DONE_VERSUS_AURASTATE, MiscValue 13 (AURA_STATE_HEALTHLESS_35_PERCENT), BasePoints 14 + 1 = 15 ($s1); Unit::SpellPctHealingModsDone applies it when the target holds the aura state (Unit.cpp:10859-10866). Shadra's Prayer 800870 (2 s cast, Effect[1] SPELL_EFFECT_HEAL, Effect[0] aura 8 periodic heal every 3000 ms) on a grouped ally set to 32% of a 10000 fixture maximum before each cast, spell power 20000, non-critical. clear_observed removes the caster's 800870 heal over time from the ally after each read: without it, the previous trial's periodic tick healed the ally above 35% during the next cast, so the aura state was off when the heal landed (ratio 0.992 and 1.003 in TF1 prove-beh1). Measured (TF1 prove-t1b, build 2017bcce): 6103.2 with the passive against 5307.42 without, ratio 1.1499 (+14.99%) in both runs. Reference search 2026-11-30: coa-history spell 503850: 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Fury of Shadra 29-87-2-8 \"Increases your damage and healing against targets below 35% health by 15%.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "clear_observed": true
     },
     {
       "spell": 503850,
@@ -2806,7 +2825,8 @@
       "expected": 1.0,
       "target_health_pct": 38,
       "parts": 5,
-      "observe_source": "Limit of the claim: the ally held at 38% health (above 35%), the same Shadra's Prayer heal reads unchanged (ratio 0.9963, pooled over 5 parts, 370 trials per arm). Reference search 2026-11-30: coa-history spell 503850: 0 events; bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Fury of Shadra 29-87-2-8. Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+      "observe_source": "Limit of the claim: the ally held at 38% health (above 35%), the same Shadra's Prayer heal, its heal over time cleared after each read as in healing_below35, reads unchanged: ratio 0.99999 and 1.00002, pooled over 5 parts, 375 trials per arm (TF1 prove-t1b). Reference search 2026-11-30: coa-history spell 503850: 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Fury of Shadra 29-87-2-8 \"Increases your damage and healing against targets below 35% health by 15%.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "clear_observed": true
     },
     {
       "spell": 503850,
@@ -2880,6 +2900,47 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Spindlebind 502895 Effect[0..1] TARGET_UNIT_CONE_ENEMY_54, radius index 13, Effect[1] aura 26 SPELL_AURA_MOD_ROOT (Mechanic 7). The dummy stands 5 yd ahead of the caster, which the harness moves 10 yd forward, so the dummy is 5 yd behind it: rooted (1) after a real cast (Spider Form 800841 fixture, 100 Energy). root_front (dummy 5 yd ahead, no relocation) reads 0. Reference search 2026-11-30: coa-history spell 502895: 0 events (800887 not checked); bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Spindlebind 29-87-4-3 \"Emit webs at all enemies behind you, rooting them for 4 seconds and inflicting 61 + 40% nature SP Nature damage.\". Expected values come from the tooltip and /srv/coa/server-data/dbc only."
+    },
+    {
+      "spell": 502895,
+      "name": "Spindlebind (the root on an enemy behind lasts 4 s: held at 3.7 s and gone by 4.3 s)",
+      "kind": "metric_delta",
+      "variant": "root_duration",
+      "label_suffix": "root_duration",
+      "quote": "rooting them for $d",
+      "trigger_spell": 502895,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "relocate_before_trigger": {
+        "dx": 10
+      },
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 502895,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spindlebind 502895 Effect[1] aura 26 SPELL_AURA_MOD_ROOT, TARGET_UNIT_CONE_ENEMY_54, DurationIndex 35 = 4000 ms ($d). The dummy stands 5 yd behind the caster (moved 10 yd forward) and is rooted by a real cast (Spider Form 800841 fixture, 100 Energy): the root is held 3700 ms after the cast (game time window 3600-3950) and gone 4300 ms after it (window 4050-4400), so a root 10% shorter (3600) or longer (4400) fails; absent before the cast. Reference search 2026-11-30: bindmysoul talents.normalized.json (fetched 2026-09-18, older state) Spindlebind 29-87-4-3 \"rooting them for 4 seconds\". Expected values come from the tooltip and /srv/coa/server-data/dbc only.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 600,
+      "game_time": {
+        "after": [
+          3600,
+          3950
+        ],
+        "expired": [
+          4050,
+          4400
+        ]
+      }
     },
     {
       "spell": 502895,
@@ -4268,14 +4329,13 @@
     },
     {
       "spell": 807598,
-      "name": "Expulsion (five ticks deal 5 x 85.9 Nature damage)",
+      "name": "Expulsion (each non-critical tick deals 74 + 0.05 x AP Nature damage)",
       "kind": "metric_delta",
       "variant": "damage",
       "label_suffix": "damage",
       "quote": "every $t1 sec.",
       "trigger_spell": 807598,
       "gate_timing": "start",
-      "trigger_only_after": true,
       "target": "caster",
       "cast_power": 1000,
       "setup_casts": [
@@ -4288,15 +4348,62 @@
       "metric": "spell_damage_total",
       "fields": {
         "spell": 807598,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
-      "before_expected": 0,
-      "expected": 429.5,
-      "tolerance": 21.5,
+      "before_expected": 85.5,
+      "expected": 85.5,
+      "tolerance": 0.6,
       "wait_ms": 5600,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 73, DieSides 2 ($m1 = 74 to 75, the token reads 74), EffectAmplitude 1000 ms, DurationIndex 28 = 5000 ms: five ticks; ${$m1+0+$spn*0.1+$AP*0.05} = 74 + 0.05 x 238 (reference attack power) + 0.1 x 0 (Nature spell power) = 85.9 per tick (AscensionVenomancerData.h:237 holds the coefficients 0.10 and 0.05). The caster's spell_damage_total of 807598 on the dummy 3 yd away, read 5600 ms after one real cast (before phase: no cast, 0), is 5 x 85.9 = 429.5 within 5% (21.5); one tick fewer reads about 344, a doubled value about 860. Beetle Form 803183 is cast for real before the treatment cast and the rage refilled after it (the harness's own Beetle fixture set after the power resets the rage to 0, SPELL_FAILED_NO_POWER 85). Reference search 2026-11-30: ~/CoaServer/reference snapshots and coa-history grep for the spell id and name (see the B3 report); the installed Spell.dbc governs."
+      "observe_source": "807598 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 73, DieSides 2 (74 to 75), EffectAmplitude 1000 ms, SchoolMask 8, DmgClass 2 (melee, so its ticks can crit); ${$m1+0+$spn*0.1+$AP*0.05} = 74 to 75 + 0.05 x 238 + 0.1 x 0 = 85.9 to 86.9 per tick (AscensionVenomancerData.h:237 holds the coefficients 0.10 and 0.05); the amount is truncated once when the aura is applied (SpellDamageBonusDone), so a tick reads 85 or 86. The judged value is the mean non-critical tick (spell_damage_total over spell_damage_count, both critical false) of one real cast in each phase, with 823764 (target resistance -9999) set so the dummy cannot partially resist the Nature ticks; band 85.5 +- 0.6 holds 85 and 86 and excludes the base roll alone (74.5) and a doubled attack power term (97.4). The attack power in Beetle Form is read by the damage_ap entry (238). Measured (TF1 prove-beh1): 85 in both phases of both runs. Beetle Form 803183 is cast for real before each Expulsion cast and the rage refilled after it. Reference search 2026-11-30: coa-history spell 807598: live ticks crit 37,984 of 112,286 times (rootcause c2); the installed Spell.dbc governs.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 807598,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true
+      }
+    },
+    {
+      "spell": 807598,
+      "name": "Expulsion (attack power in Beetle Form while the poison ticks)",
+      "kind": "metric_delta",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "every $t1 sec.",
+      "trigger_spell": 807598,
+      "gate_timing": "start",
+      "target": "caster",
+      "cast_power": 1000,
+      "setup_casts": [
+        803183
+      ],
+      "setup_wait_ms": 1600,
+      "refill_power_after_setup_casts": {
+        "power": 1
+      },
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 238,
+      "expected": 238,
+      "tolerance": 0.5,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Input of the damage entry's $AP term: the caster's attack power read 5600 ms after the Expulsion cast, in Beetle Form 803183 cast for real, against the same read with no form and no cast: 238 and 238 (TF1 prove-beh1, both runs), so the form does not change the attack power the ticks use. Expected values come from the reference stats (attack_power 238).",
+      "trigger_only_after": true
     },
     {
       "spell": 803655,
@@ -9092,5 +9199,6 @@
     "807610": "Stalking",
     "807920": "Stalking",
     "808082": "Vizier"
-  }
+  },
+  "missile_wait_at_dummy": true
 }

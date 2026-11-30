@@ -3129,7 +3129,9 @@
     "spell": 706033,
     "clause": "Increases the critical strike chance of Venom Fang and Nerubian Sting by $s1%.",
     "labels": [
-      "706033 effect_value e0 #0"
+      "706033 effect_value e0 #0",
+      "706033 e0 spell_done_crit_chance 502903",
+      "706033 e0 spell_done_crit_chance 502911"
     ],
     "kind": "claim"
   },
@@ -4041,7 +4043,11 @@
     "labels": [
       "800848 behaviour_metric_delta distance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "800848 hit_mean gap_closer_distance"
+    ],
+    "reason": "The generic gap_closer_distance check requires the caster to end within 5 yd of a unit target; Skitter Effect[1] is SPELL_EFFECT_CHARGE_DEST to TARGET_DEST_CASTER_FRONT (a forward leap with no unit target, Spell.dbc), so the check does not apply. The distance entry reads how far the leap moves the caster forward instead."
   },
   {
     "spell": 800848,
@@ -4061,7 +4067,11 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "800848 cooldown_ms"
+    ],
+    "reason": "The generic cooldown_ms read follows one use, where 0 is the correct value: AscensionVenomancerAbilities.cpp clears the cooldown (Reduce by INT32_MAX) while the Skitter window aura holds fewer than 3 stacks and removes the window at the third (StackAmount 3 set in AscensionVenomancerContracts.cpp). The third_use and fourth_use entries read the cooldown after the third and fourth uses instead."
   },
   {
     "spell": 800848,
@@ -4286,7 +4296,7 @@
       {
         "claim": "for $d",
         "labels": [
-          "502895 aura_duration_ms #0"
+          "502895 behaviour_metric_delta root_duration"
         ]
       },
       {
@@ -4297,7 +4307,11 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "502895 aura_duration_ms #0"
+    ],
+    "reason": "Spindlebind targets TARGET_UNIT_CONE_ENEMY_54 (enemies behind the caster); the generic value scenario has no enemy and reads the root on the caster (0). The root_duration entry roots a dummy 5 yd behind the caster with a real cast: held 3712 ms and gone 4321 ms after it in game time, bracketing the 4000 ms $d (DurationIndex 35) inside +-10%."
   },
   {
     "spell": 502895,
@@ -5987,7 +6001,8 @@
     "spell": 805093,
     "clause": "Increases the critical strike chance of Chitin Rush by $s1%",
     "labels": [
-      "805093 effect_value e0 #0"
+      "805093 effect_value e0 #0",
+      "805093 e0 spell_done_crit_chance 803644"
     ],
     "kind": "claim"
   },
@@ -5995,7 +6010,8 @@
     "spell": 805093,
     "clause": "and its critical damage by $s2%.",
     "labels": [
-      "805093 effect_value e1 #1"
+      "805093 effect_value e1 #1",
+      "805093 e1 spell_critical_damage 803644"
     ],
     "kind": "claim"
   },
@@ -6041,7 +6057,8 @@
         "claim": "dealing ${$m1+0+$spn*0.1+$AP*0.05} Nature damage",
         "labels": [
           "807598 effect_value e0 #2",
-          "807598 behaviour_metric_delta damage"
+          "807598 behaviour_metric_delta damage",
+          "807598 behaviour_metric_delta damage_ap"
         ]
       },
       {
