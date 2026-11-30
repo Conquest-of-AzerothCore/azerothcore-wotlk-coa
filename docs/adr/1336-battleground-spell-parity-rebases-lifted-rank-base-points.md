@@ -82,11 +82,20 @@ excludes; the remaining hooks add coefficient terms, multiply by level-independe
   `scaled_output` read are not rebased. Warcraft Reborn twins of chain spells are not in the rank data and are not
   covered.
 - Amounts that a script derives from a rebased hit or heal follow it: damage copies, procs and inherited shields (the
-  Life For Power shield stores a share of each heal taken). This is intended: they land as the top player's would. The
+  Life For Power shield stores a share of each heal taken). This is intended: their base part lands as the top player's would. It does not
+  make the whole amount equal to the top's: while the ADR 1337 key
+  `CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel` is off, a Sun Cleric direct heal keeps the class healing
+  aura 887015 at the caster's own level, so with the base part at the top's mean the lifted heal is the top heal times
+  `(1 + own amount / 100) / (1 + top amount / 100)` (1.054 at level 15 against 29), and amounts derived from it carry
+  that factor. The
   two Necromancer sites that read a chain member's value, Corpse Explosion 533236 effect 0 and Blight 500217 effect 1,
   read a `SPELL_EFFECT_DUMMY` and a `SPELL_EFFECT_APPLY_AURA` effect in the server's DBC set, so the
   effect-type gate leaves them unchanged and the copies 533240 and 500267 are not moved by the rebase itself.
 - Known limit: a script that casts a chain spell with an explicit base value equal to the spell's own data (its base
   points, or the base points plus one for a spell with a die) is taken for spell data and rebased. No such case was
   found.
-- Switching either key on in production waits for the production-configuration and geared measurements.
+- Measured before any production activation, under the production configuration with gear: the lifted / top ratio of
+  82 rows (52 damage, 25 heal, 5 absorb) of six classes (Cultist, Necromancer, Sun Cleric, Templar, Witch Doctor,
+  Witch Hunter) at levels 10 to 45, on characters without a specialization. Rows below 0.90 / inside 0.90 to 1.10 /
+  above 1.10 are 8 / 33 / 41 with both keys off, 4 / 52 / 26 with both on and 9 / 51 / 22 with the ADR 1337 key also
+  on. Not measured: a real in-game test, the other CoA classes and specialization tuning auras.
