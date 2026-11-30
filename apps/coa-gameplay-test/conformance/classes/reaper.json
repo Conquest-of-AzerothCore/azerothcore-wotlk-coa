@@ -649,6 +649,226 @@
       "trigger_only_after": true
     },
     {
+      "spell": 573040,
+      "name": "Deathbringer (Harvest Time lasts 30 sec)",
+      "kind": "metric_delta",
+      "variant": "harvest_time",
+      "label_suffix": "harvest_time",
+      "quote": "Doubles the duration of Blood Frenzy, Harvest Time, and Harvesting Grounds.",
+      "trigger_spell": 803995,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 803995
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 29000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          28500,
+          30000
+        ]
+      },
+      "observe_source": "573040 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 1 SPELLMOD_DURATION, BasePoints 99 + 1 = +100%, EffectSpellClassMask (installed DBC) [0] 0x01000000 (Blood Frenzy 803039), [1] 0x20001000 (Harvesting Grounds 705413 and its slow 707591), [2] 0x24000000 (Harvest Time 803995 0x04000000); AscensionReaperSpellContracts.cpp:88-92 widens a narrower mask only, so the DBC mask stands. Harvest Time 803995 (DurationIndex 8 = 15000 ms) on the caster: gone 29000 ms after the cast without the talent, present with it (30000 ms, G-19 band 1500 ms), gone at the expiry read about 30500 ms. This entry is the learned contrast at the held read; its _ends twin (talent known in both phases, uncast before phase) brackets the end."
+    },
+    {
+      "spell": 573040,
+      "name": "Deathbringer (Harvest Time lasts 30 sec), end bracket",
+      "kind": "metric_delta",
+      "variant": "harvest_time_ends",
+      "label_suffix": "harvest_time_ends",
+      "quote": "Doubles the duration of Blood Frenzy, Harvest Time, and Harvesting Grounds.",
+      "trigger_spell": 803995,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 803995
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 29000,
+      "expiry_wait_ms": 1500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          28500,
+          30000
+        ],
+        "expired": [
+          30000,
+          31500
+        ]
+      },
+      "observe_source": "End bracket with the talent known from the start: the uncast before phase reads 0, the after phase reads the aura present at the held read and gone at the expiry read, in the game-time windows. 573040 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 1 SPELLMOD_DURATION, BasePoints 99 + 1 = +100%, EffectSpellClassMask (installed DBC) [0] 0x01000000 (Blood Frenzy 803039), [1] 0x20001000 (Harvesting Grounds 705413 and its slow 707591), [2] 0x24000000 (Harvest Time 803995 0x04000000); AscensionReaperSpellContracts.cpp:88-92 widens a narrower mask only, so the DBC mask stands. Harvest Time 803995 (DurationIndex 8 = 15000 ms) on the caster: gone 29000 ms after the cast without the talent, present with it (30000 ms, G-19 band 1500 ms), gone at the expiry read about 30500 ms.",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 573040,
+      "name": "Deathbringer (Blood Frenzy lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "blood_frenzy",
+      "label_suffix": "blood_frenzy",
+      "quote": "Doubles the duration of Blood Frenzy, Harvest Time, and Harvesting Grounds.",
+      "trigger_spell": 803995,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 803039
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          14250,
+          15000
+        ]
+      },
+      "learn": [
+        707899
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Blood Frenzy talent 707899 (aura 42, EffectTriggerSpell 803039) is learned at the start: casting Harvest Time 803995 with the dummy targeted unleashes Blood Frenzy 803039 (DurationIndex 792 = 7500 ms) on it. 573040 SPELLMOD_DURATION +100% on mask word 0 0x01000000 (803039 SpellFamilyFlags[0] 16777216): gone 14500 ms after the cast without Deathbringer, present with it (15000 ms, G-19 band 750 ms), gone at the expiry read about 15300 ms. 823764 on the caster prevents the binary resist of 803039 (no damage effect) on the level-60 dummy. This entry is the learned contrast at the held read; its _ends twin (talent known in both phases, uncast before phase) brackets the end. select_dummy: aura_ascension_reaper_blood_frenzy (AscensionReaperTalents.cpp:412-443) finds its target through HostileTargetInRange (:85-96), the player's selected unit or victim, so the dummy is selected before the cast (prove-02 read 0 without the selection: incorrect test).",
+      "select_dummy": true
+    },
+    {
+      "spell": 573040,
+      "name": "Deathbringer (Blood Frenzy lasts 15 sec), end bracket",
+      "kind": "metric_delta",
+      "variant": "blood_frenzy_ends",
+      "label_suffix": "blood_frenzy_ends",
+      "quote": "Doubles the duration of Blood Frenzy, Harvest Time, and Harvesting Grounds.",
+      "trigger_spell": 803995,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 803039
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 14500,
+      "expiry_wait_ms": 800,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          14250,
+          15000
+        ],
+        "expired": [
+          15000,
+          15750
+        ]
+      },
+      "learn": [
+        707899
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "End bracket with the talent known from the start: the uncast before phase reads 0, the after phase reads the aura present at the held read and gone at the expiry read, in the game-time windows. Blood Frenzy talent 707899 (aura 42, EffectTriggerSpell 803039) is learned at the start: casting Harvest Time 803995 with the dummy targeted unleashes Blood Frenzy 803039 (DurationIndex 792 = 7500 ms) on it. 573040 SPELLMOD_DURATION +100% on mask word 0 0x01000000 (803039 SpellFamilyFlags[0] 16777216): gone 14500 ms after the cast without Deathbringer, present with it (15000 ms, G-19 band 750 ms), gone at the expiry read about 15300 ms. 823764 on the caster prevents the binary resist of 803039 (no damage effect) on the level-60 dummy. select_dummy: aura_ascension_reaper_blood_frenzy (AscensionReaperTalents.cpp:412-443) finds its target through HostileTargetInRange (:85-96), the player's selected unit or victim, so the dummy is selected before the cast (prove-02 read 0 without the selection: incorrect test).",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "select_dummy": true
+    },
+    {
+      "spell": 573040,
+      "name": "Deathbringer (Harvesting Grounds lasts 30 sec)",
+      "kind": "metric_delta",
+      "variant": "harvesting_grounds",
+      "label_suffix": "harvesting_grounds",
+      "quote": "Doubles the duration of Blood Frenzy, Harvest Time, and Harvesting Grounds.",
+      "trigger_spell": 705413,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 705413
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 29000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          28500,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "573040 SPELLMOD_DURATION +100% on mask word 1 0x20000000 (705413 SpellFamilyFlags[1] 536870912). Harvesting Grounds 705413 (DurationIndex 8 = 15000 ms; Effect[0] persistent area aura 192 at TARGET_DEST_DYNOBJ_ENEMY, radius index 18) is read on the dummy inside the ground: gone 29000 ms after the cast without the talent, present with it (30000 ms, G-19 band 1500 ms), gone at the expiry read about 30500 ms. This entry is the learned contrast at the held read; its _ends twin (talent known in both phases, uncast before phase) brackets the end."
+    },
+    {
+      "spell": 573040,
+      "name": "Deathbringer (Harvesting Grounds lasts 30 sec), end bracket",
+      "kind": "metric_delta",
+      "variant": "harvesting_grounds_ends",
+      "label_suffix": "harvesting_grounds_ends",
+      "quote": "Doubles the duration of Blood Frenzy, Harvest Time, and Harvesting Grounds.",
+      "trigger_spell": 705413,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 705413
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 29000,
+      "expiry_wait_ms": 1500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          28500,
+          30000
+        ],
+        "expired": [
+          30000,
+          31500
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "End bracket with the talent known from the start: the uncast before phase reads 0, the after phase reads the aura present at the held read and gone at the expiry read, in the game-time windows. 573040 SPELLMOD_DURATION +100% on mask word 1 0x20000000 (705413 SpellFamilyFlags[1] 536870912). Harvesting Grounds 705413 (DurationIndex 8 = 15000 ms; Effect[0] persistent area aura 192 at TARGET_DEST_DYNOBJ_ENEMY, radius index 18) is read on the dummy inside the ground: gone 29000 ms after the cast without the talent, present with it (30000 ms, G-19 band 1500 ms), gone at the expiry read about 30500 ms.",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
       "spell": 705413,
       "name": "Harvesting Grounds (the ground lasts 15 sec)",
       "kind": "metric_delta",
@@ -780,6 +1000,131 @@
       "expected": 2400,
       "tolerance": 1,
       "observe_source": "As melee_haste for the ranged attack: aura 192 also applies to RANGED_ATTACK; the dummy's RangeAttackTime 2000 reads 2000 uncast and 2400 inside the ground."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 524735,
+      "name": "Redshade (Thresh generates 1 Soul Fragment)",
+      "variant": "thresh_fragment",
+      "label_suffix": "thresh_fragment",
+      "quote": "@s:505170:0@",
+      "trigger_spell": 505170,
+      "phase_auras": [
+        [
+          525058,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The clause is in Thresh 505170's text embedded in 524735 (@s:505170:0@). Lot D shape (Reap 573303 soul_fragment, M-r1-5), starting at 0 Fragments. AscensionCustomResourceData.h:369-370 {30, 505170, 505170, 805077, 1, AuraStacks, FirstSuccessfulDamagingHit}. Thresh 505170 has CasterAuraSpell 525058 (AscensionReaperSpellContracts.cpp, SPELL_THRESH), set on the caster at each phase start as the precondition the Redshade-transformed Reap grants. Soul Fragment 805077 reads 0 uncast and 1 1000 ms after one real Thresh."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "cast_in_before": false,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 524735,
+      "name": "Redshade (Bloodshatter generates 1 Soul Fragment)",
+      "variant": "bloodshatter_fragment",
+      "label_suffix": "bloodshatter_fragment",
+      "quote": "@s:505170:0@",
+      "trigger_spell": 505326,
+      "phase_auras": [
+        [
+          525299,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805077
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "The clause is in Thresh 505170's text embedded in 524735 (@s:505170:0@). Lot D shape, starting at 0 Fragments. AscensionCustomResourceData.h:373-374 {30, 505326, 505326, 805077, 1, AuraStacks, FirstSuccessfulDamagingHit}. Bloodshatter 505326 has CasterAuraSpell 525299 (contracts), set at each phase start; 823764 removes the dummy's Shadow resistance so the hit always deals damage. Soul Fragment 805077 reads 0 uncast and 1 1000 ms after one real Bloodshatter."
+    },
+    {
+      "spell": 805205,
+      "name": "Darkrend Scythe (bleed stacks 5 times)",
+      "kind": "metric_delta",
+      "variant": "bleed_stacks",
+      "label_suffix": "bleed_stacks",
+      "quote": "stacking $704256u times.",
+      "trigger_spell": 504537,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 300,
+      "setup_casts": [
+        504537,
+        504537,
+        504537,
+        504537,
+        504537
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704256
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "observe_source": "Darkrend Scythe 805205 Effect[0] aura 42 (ProcChance 100) triggers the bleed 704256 (StackAmount 5 = $704256u, DurationIndex 1 = 10000 ms, Physical) from Crow's Harvest and Doomrend damage. Six real Crow's Harvest 504537 casts at the dummy, 1600 ms apart (300 Runic Power each), the last at 8000 ms, read 500 ms later inside the first application's 10000 ms (additional applications do not refresh): 0 stacks without the talent, 5 with it (six applications capped at 5)."
+    },
+    {
+      "spell": 807415,
+      "name": "Crimson Thirst (stacks 5 times)",
+      "kind": "metric_delta",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "stacking $807416u times.",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        573303,
+        573303,
+        573303,
+        573303,
+        573303
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807416
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 16000,
+      "observe_source": "Crimson Thirst 807415 Effect[0] aura 42 (ProcChance 100) triggers 807416 (StackAmount 5 = $807416u, DurationIndex 8 = 15000 ms) on Physical damage dealt. Six real Reap 573303 hits (Physical, no cost) 1600 ms apart: 807416 on the caster reads 0 without the talent and 5 with it (six procs capped at 5). The same read gives the count of 'At $u stacks' (807416 $u = 5)."
     }
   ],
   "player_observations": [],
