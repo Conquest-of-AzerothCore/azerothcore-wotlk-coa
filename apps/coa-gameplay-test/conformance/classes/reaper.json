@@ -4826,15 +4826,16 @@
       "expected": 25,
       "attackers": 1,
       "attacker_entry": 6,
-      "arm_ms": 600000,
-      "cycle_ms": 8000,
+      "arm_ms": 1750000,
+      "cycle_ms": 7000,
       "settle_ms": 3000,
-      "parts": 1,
+      "parts": 27,
       "caster_auras": [
         800797,
         823764
       ],
-      "observe_source": "Anxiety 807776 Effect[0] aura 54 SPELL_AURA_MOD_HIT_CHANCE BasePoints -26 + 1 = -25 ($s1 = 25), DurationIndex 8 = 15000 ms, applied by Deathstalker 804054 Effect[1] to a Humanoid only (spell_ascension_reaper_deathstalker, AscensionReaperSecondary.cpp:349-370; claim 311). One aggressive Kobold Vermin 6 (Humanoid, class level) melees the caster (Deathstalker marks one target, so one attacker carries Anxiety); every 8000 ms cycle the treatment arm sets Underwalk 800797 (Deathstalker's form 30 Stances) and 823764 (no resist of Anxiety) on the caster right before the Deathstalker cast at the attacker and cancels them after (caster_auras, ADR 1386). Sun Cleric Sun Down 572752 shape (attacker_miss_share, ADR 1189). G-20 step 1 (M-r7-8): 600000 ms per arm at the Kobold's 2000 ms swing, about 300 swings per arm, interval stated; the 2-point band needs a 99% half-width of 1 point, about 17,000 swings per arm at a 5% control and 30% treatment share (2.576^2 x (0.0475 + 0.21) / 0.01^2), so the full count is sized from this step's wall time. Reference search 2026-11-30: coa-history Anxiety: 0 events in 186 logs."
+      "observe_source": "Anxiety 807776 Effect[0] aura 54 SPELL_AURA_MOD_HIT_CHANCE BasePoints -26 + 1 = -25 ($s1 = 25), DurationIndex 8 = 15000 ms, applied by Deathstalker 804054 Effect[1] to every creature type (Reaper ADR 0020, owner Q-r7-2, claim 311). One aggressive Kobold Vermin 6 (Humanoid, class level) melees the caster (Deathstalker marks one target, so one attacker carries Anxiety); every 8000 ms cycle the treatment arm sets Underwalk 800797 (Deathstalker's form 30 Stances) and 823764 (no resist of Anxiety) on the caster right before the Deathstalker cast at the attacker and cancels them after (caster_auras, ADR 1386). Sun Cleric Sun Down 572752 shape (attacker_miss_share, ADR 1189). G-20 step 1 (M-r7-8): 600000 ms per arm at the Kobold's 2000 ms swing, about 300 swings per arm, interval stated; the 2-point band needs a 99% half-width of 1 point, about 17,000 swings per arm at a 5% control and 30% treatment share (2.576^2 x (0.0475 + 0.21) / 0.01^2), so the full count is sized from this step's wall time. Reference search 2026-11-30: coa-history Anxiety: 0 events in 186 logs. one_sided_clamp (ADR 1419, mentor M-r10-5): a rise of 25 points from a ~5% control is judged against the 60% end only (prove-29 was unmeasured under the two-sided rule). G-20 full count (closing author, prove-32 pilot both runs: control 227 swings / 8 misses, treatment aura read 0 once at cycle 38 of 75 in both runs: one Deathstalker refresh did not land and the 8000 ms cycle let the earlier 15000 ms Anxiety lapse before the read -> unmeasured): cycle 7000 ms, so two cycles (14000 ms) stay inside one Anxiety, 250 cycles per arm (1750000 ms, under the 3600000 ms accelerated scenario cap), 27 parts pooled: about 660 swings per arm per part at the pilot's 0.378 swings/s, about 17,900 per arm, the 99% half-width of 1 point at a 3.5% control and ~28.5% treatment share (2.576^2 x (0.034 + 0.204) / 0.01^2 = 15,800).",
+      "one_sided_clamp": true
     },
     {
       "spell": 712484,
@@ -5817,49 +5818,6 @@
       "observe_source": "Deathstalker 804054 Effect[0] 64 -> 807775 on the caster (Effect[0] aura 31 MOD_INCREASE_SPEED 39 + 1 = +40, DurationIndex 8 = 15000 ms) and Effect[1] 64 -> Anxiety 807776 on the target (Effect[1] aura 226 PERIODIC_DUMMY every 500 ms, EffectRadiusIndex 9 = 20 yd: the $807776a2). No Reaper code reads the distance to the marked target (grep of 807775 / 807776 / 804054 in src/server/coa: only the damage break, AscensionReaperSecondary.cpp:128-166, and the Humanoid-only Anxiety, :349-370; no handler for 807776's aura 226), so the read decides. Setup in the before phase only (setup_only_before): real Underwalk 800797, Deathstalker at the dummy (3 yd, RangeIndex 3 = 20 yd); before read 0.8 x 1.4 = 1.12 (Underwalk's -20% slow and +40%). After phase: Jailer's Bargain 805718 (no damage, no speed effect: auras 69, 77, 77) ends Underwalk, so the after read is 1.4 with 807775, 1.0 without. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Inside: the caster stays 3 yd from the marked dummy: 1.4."
     },
     {
-      "spell": 804054,
-      "kind": "metric_delta",
-      "quote": "Mark an enemy target and increase your speed by $807775s1% while within $807776a2 yds of them for $d.",
-      "weapon_set": "Soul",
-      "setup_casts": [
-        800797,
-        804054
-      ],
-      "setup_cast_targets": [
-        "caster",
-        "dummy"
-      ],
-      "setup_wait_ms": 1600,
-      "setup_in_before": true,
-      "cast_in_before": false,
-      "setup_only_before": true,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "run_speed_rate",
-      "fields": {},
-      "before_expected": 1.12,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "trigger_spell": 805718,
-      "target": "dummy",
-      "name": "Deathstalker (no speed beyond 20 yd of the mark)",
-      "variant": "speed_beyond",
-      "label_suffix": "speed_beyond",
-      "expected": 1.0,
-      "relocate_before_trigger": {
-        "dx": -20
-      },
-      "observe_source": "Deathstalker 804054 Effect[0] 64 -> 807775 on the caster (Effect[0] aura 31 MOD_INCREASE_SPEED 39 + 1 = +40, DurationIndex 8 = 15000 ms) and Effect[1] 64 -> Anxiety 807776 on the target (Effect[1] aura 226 PERIODIC_DUMMY every 500 ms, EffectRadiusIndex 9 = 20 yd: the $807776a2). No Reaper code reads the distance to the marked target (grep of 807775 / 807776 / 804054 in src/server/coa: only the damage break, AscensionReaperSecondary.cpp:128-166, and the Humanoid-only Anxiety, :349-370; no handler for 807776's aura 226), so the read decides. Setup in the before phase only (setup_only_before): real Underwalk 800797, Deathstalker at the dummy (3 yd, RangeIndex 3 = 20 yd); before read 0.8 x 1.4 = 1.12 (Underwalk's -20% slow and +40%). After phase: Jailer's Bargain 805718 (no damage, no speed effect: auras 69, 77, 77) ends Underwalk, so the after read is 1.4 with 807775, 1.0 without. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Beyond: relocate_before_trigger moves the caster 20 yd away along x before the Jailer's Bargain cast (dummy at +3 yd, so 23 yd between centres, beyond 20 yd plus both combat reaches of 1.5): the tooltip's 'while within 20 yds' gives 1.0. A 1.4 here is the 'condition never built' lead (M-r7-3 shape), for a fix note, not a test change."
-    },
-    {
       "spell": 504012,
       "kind": "metric_delta",
       "name": "Soul Harvest (a generated Reaped Soul blasts the target)",
@@ -6270,13 +6228,13 @@
       "metric": "owned_creature_total_cast_count",
       "fields": {
         "entry": 850000,
-        "spell": 504622,
+        "spell": 500376,
         "cumulative": true
       },
       "expected": 1,
       "after_at_least": 1,
       "wait_ms": 5000,
-      "observe_source": "The End Is Near 680996 Effect[0] aura 42 -> 707100 (Effect[0] 28 SUMMON MiscValue 850000 Spectral Reaper, DurationIndex 29 = 12000 ms, $707100d); spell_ascension_reaper_talent_proc rule {680996: Wraithblade ranks 805258, 806818-806824, 807166} (AscensionReaperTalentProcs.h:32). npc_ascension_reaper_spectral_reaper (AscensionReaperTalents.cpp:495-562) attacks the owner's victim or selected unit and every 1250 ms casts, alternately starting with Dirge, the highest rank the owner knows of Dirge (801328 chain: 803839) or Murder (500376 chain: 504622) at it. Wraithblade 806823 at the selected dummy (Soul set, cast_power 1000 Runic Power for its 400 cost); 680996 learned between the phases. Reference search 2026-11-30: coa-history The End Is Near: 707100 SPELL_SUMMON 7 events in 1 log (no lifetime figure). Murder 504622 hits of the Spectral Reaper on the dummy within 5000 ms: 0 without the talent, at least 1 with it. Design 2 (prove-27 design 1 read 0 damage events with caster_entry 850000 in both runs): the copy's casts counted with owned_creature_total_cast_count cumulative (ProcCounter::OwnedEntryCastCount, CoAGameplayTest.cpp:6567-6577, readable with no creature present), summed over the two ids HighestRank can pick (the owner's known rank 504622 or the fallback 573030, AscensionReaperTalents.cpp:554-561) with fields_sum: 0 without the talent, at least 1 with it within 5000 ms.",
+      "observe_source": "The End Is Near 680996 Effect[0] aura 42 -> 707100 (Effect[0] 28 SUMMON MiscValue 850000 Spectral Reaper, DurationIndex 29 = 12000 ms, $707100d); spell_ascension_reaper_talent_proc rule {680996: Wraithblade ranks 805258, 806818-806824, 807166} (AscensionReaperTalentProcs.h:32). npc_ascension_reaper_spectral_reaper (AscensionReaperTalents.cpp:495-562) attacks the owner's victim or selected unit and every 1250 ms casts, alternately starting with Dirge, the highest rank the owner knows of Dirge (801328 chain: 803839) or Murder (500376 chain) at it. Wraithblade 806823 at the selected dummy (Soul set, cast_power 1000 Runic Power for its 400 cost); 680996 learned between the phases. Reference search 2026-11-30: coa-history The End Is Near: 707100 SPELL_SUMMON 7 events in 1 log (no lifetime figure). Murder 504622 hits of the Spectral Reaper on the dummy within 5000 ms: 0 without the talent, at least 1 with it. Design 3 (fix lane M-r10-3 diagnostic, P/flow/fix11/note-175-end-is-near.md: the copy cast 500376 Murder rank 1 x2 and 573029 x2, all SPELL_CAST_OK; the level-60 fixture knows Murder rank 1 only, so HighestRank returns 500376, not 504622; designs 1 and 2 counted the wrong ids, incorrect test): owned_creature_total_cast_count cumulative of 500376 plus the fallback 573030 (fields_sum): 0 without the talent, at least 1 with it within 5000 ms. Live (coa-history 2026-07-12) the copy cast 504622 while its owner knew rank 502682: observation only.",
       "fields_sum": {
         "entry": 850000,
         "spell": 573030,
@@ -6476,7 +6434,7 @@
       },
       "critical": false,
       "trials": 20,
-      "expected_source": "M-r1-16 (c) group C AP-contrast hit (Deathchaser 326 shape). The Jailer's Call 805195 (spell_proc ProcFlags 20 melee auto attacks and melee-class spells, rev_20260917_72; aura_ascension_jailers_call CheckProc: victim below 20% health, AscensionReaperTalents.cpp:397-411) triggers 704299 (Effect[0] 2 SCHOOL_DAMAGE BasePoints 139 + 1 = 140, DieSides 1, TargetAuraState 13; $<scalingbp>: AscensionScalingBaseData.h 704299 effect mask 1, ScalingBase(60) = 0.987431 (AscensionScalingBase.cpp:13-15) -> 140 x 0.987431 = 138.24). The tooltip's $AP*0.18 at 394 AP: 138.24 + 70.92 = 209.16; with QA Test +1000 AP 10031 in the treatment arm: 138.24 + 250.92 = 389.16; ratio 1.860584. Reap 573303 at the dummy held at 15% health (target_health_pct), non-critical 704299 hits, 823764 against resists. spell_bonus_data has no row for 704299 (SELECT 2026-11-30) and rev_20261130_10 adds AP rows for four other Reaper spells only: a ratio near 1.00 is the missing AP term (fix note), not a test change. Reference search 2026-11-30: coa-history The Jailer's Call: 704299 events in the index (amounts not paired with AP)."
+      "expected_source": "M-r1-16 (c) group C AP-contrast hit (Deathchaser 326 shape). The Jailer's Call 805195 (spell_proc ProcFlags 20 melee auto attacks and melee-class spells, rev_20260917_72; aura_ascension_jailers_call CheckProc: victim below 20% health, AscensionReaperTalents.cpp:397-411) triggers 704299 (Effect[0] 2 SCHOOL_DAMAGE BasePoints 139 + 1 = 140, DieSides 1, TargetAuraState 13; $<scalingbp>: AscensionScalingBaseData.h 704299 effect mask 1, ScalingBase(60) = 0.987431 (AscensionScalingBase.cpp:13-15) -> 140 x 0.987431 = 138.24). The tooltip's $AP*0.18 at 394 AP: 138.24 + 70.92 = 209.16; with QA Test +1000 AP 10031 in the treatment arm: 138.24 + 250.92 = 389.16; ratio 1.860584. Reap 573303 at the dummy held at 15% health (target_health_pct), non-critical 704299 hits, 823764 against resists. Reaper ADR 0022 (mentor M-r10-2, live coa-history 704299 non-critical hits 425-430 and up, far above the 138 base): rev_20261130_41_reaper_jailers_call_power.sql adds spell_bonus_data (704299, ap_bonus 0.18); pre-fix prove-28 read 1.000. Reference search 2026-11-30: coa-history The Jailer's Call 704299: 35 hits in log 62 (AP not recorded)."
     },
     {
       "spell": 560927,
@@ -6582,7 +6540,7 @@
       "expected": 25,
       "tolerance": 0.01,
       "wait_ms": 500,
-      "observe_source": "Spiritual Reflexes 705436 (Effect[0] aura 4 dummy) carries aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp:11-38): CheckProc needs the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it and a dodge (PROC_HIT_DODGE); the proc casts Soul Harvest 573050 at the attacker. spell_proc 705436: ProcFlags 40 (taken melee auto attack and taken melee-class spell), HitMask 16 dodge, Chance 100. 707454 ($707454s1: Effect[0] aura 49 MOD_DODGE_PERCENT BasePoints 24 + 1 = +25; Effect[1] aura 42 -> 573050) is named by no code or SQL row (grep src/server/coa, spell_script_names / spell_proc SELECT 2026-11-30), so whether the +25% dodge is applied below 35% is what the dodge reads decide. Reference search 2026-11-30: coa-history Spiritual Reflexes: 0 events in 186 logs. Dodge read: PLAYER_DODGE_PERCENTAGE (dodge_chance) with the caster held at 30% of 10000 health (caster_health_pct) before the trigger: the gain over the before phase (705436 not learned) is +25. Design 1 run (prove-29) was void in all four entries: the trigger Ghostly Weapon 803997 was refused with SPELL_FAILED_CASTER_AURASTATE (22) in the treatment phase (its ExcludeCasterAuraSpell 803997: the before phase's Ghostly Weapon was still up); the trigger is now Jailer's Bargain 805718 (self cast; auras 69 absorb and 77 mechanic immunities, no dodge or damage effect), the same design otherwise."
+      "observe_source": "Spiritual Reflexes 705436 (Effect[0] aura 4 dummy) carries aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp:11-38): CheckProc needs the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it and a dodge (PROC_HIT_DODGE); the proc casts Soul Harvest 573050 at the attacker. spell_proc 705436: ProcFlags 40 (taken melee auto attack and taken melee-class spell), HitMask 16 dodge, Chance 100. Reaper ADR 0024 (mentor M-r10-4): aura_ascension_spiritual_reflexes applies 707454 to the Reaper below 35% health and removes it at or above 35% (reaper_spiritual_reflexes_threshold on every health change, SyncReflexesDodge, AscensionReaperReflexes.cpp); the roll-time +25 in Unit::GetUnitDodgeChance is gone (one dodge path). Pre-fix prove-30 read a dodge gain of 0 at 30%. Dodge read: PLAYER_DODGE_PERCENTAGE (dodge_chance) with the caster held at 30% of 10000 health (caster_health_pct) before the trigger Jailer's Bargain 805718 (self cast; auras 69 absorb and 77 mechanic immunities, no dodge or damage effect): gain over the before phase (705436 not learned) +25."
     },
     {
       "spell": 705436,
@@ -6604,83 +6562,7 @@
       "expected": 0,
       "tolerance": 0.01,
       "wait_ms": 500,
-      "observe_source": "Spiritual Reflexes 705436 (Effect[0] aura 4 dummy) carries aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp:11-38): CheckProc needs the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it and a dodge (PROC_HIT_DODGE); the proc casts Soul Harvest 573050 at the attacker. spell_proc 705436: ProcFlags 40 (taken melee auto attack and taken melee-class spell), HitMask 16 dodge, Chance 100. 707454 ($707454s1: Effect[0] aura 49 MOD_DODGE_PERCENT BasePoints 24 + 1 = +25; Effect[1] aura 42 -> 573050) is named by no code or SQL row (grep src/server/coa, spell_script_names / spell_proc SELECT 2026-11-30), so whether the +25% dodge is applied below 35% is what the dodge reads decide. Reference search 2026-11-30: coa-history Spiritual Reflexes: 0 events in 186 logs. Control: the same read at 50% health: no gain. Design 1 run (prove-29) was void in all four entries: the trigger Ghostly Weapon 803997 was refused with SPELL_FAILED_CASTER_AURASTATE (22) in the treatment phase (its ExcludeCasterAuraSpell 803997: the before phase's Ghostly Weapon was still up); the trigger is now Jailer's Bargain 805718 (self cast; auras 69 absorb and 77 mechanic immunities, no dodge or damage effect), the same design otherwise."
-    },
-    {
-      "spell": 705436,
-      "kind": "metric_delta",
-      "quote": "your chance to dodge attacks is increased by $707454s1% and dodging an attack unleashes Soul Harvest on the target.",
-      "trigger_spell": 805718,
-      "target": "caster",
-      "weapon_set": "Soul",
-      "expire_ms": 1500,
-      "void_on_cast_failure": true,
-      "name": "Spiritual Reflexes (a dodge below 35% unleashes Soul Harvest)",
-      "variant": "harvest_on_dodge",
-      "label_suffix": "harvest_on_dodge",
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 573050
-      },
-      "phase_auras": [
-        [
-          10020,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "strike": {
-        "spell": 11976,
-        "health": 3000,
-        "max_health": 10000,
-        "count": 3,
-        "wait_ms": 1600
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "after_at_least": 1,
-      "after_at_most": 3,
-      "tolerance": 0,
-      "wait_ms": 1000,
-      "observe_source": "Spiritual Reflexes 705436 (Effect[0] aura 4 dummy) carries aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp:11-38): CheckProc needs the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it and a dodge (PROC_HIT_DODGE); the proc casts Soul Harvest 573050 at the attacker. spell_proc 705436: ProcFlags 40 (taken melee auto attack and taken melee-class spell), HitMask 16 dodge, Chance 100. 707454 ($707454s1: Effect[0] aura 49 MOD_DODGE_PERCENT BasePoints 24 + 1 = +25; Effect[1] aura 42 -> 573050) is named by no code or SQL row (grep src/server/coa, spell_script_names / spell_proc SELECT 2026-11-30), so whether the +25% dodge is applied below 35% is what the dodge reads decide. Reference search 2026-11-30: coa-history Spiritual Reflexes: 0 events in 186 logs. Dodge part: QA Test 100% Dodge 10020 on the caster in both phases (precondition fixture), the passive striker hits the caster 3 times with Strike 11976 (DmgClass 2, dodgeable; metric_delta strike, ADR 0361) with the caster at 3000 of 10000 health (30%); Soul Harvest 573050 hits: 0 without 705436, 1 to 3 with it (one per dodged strike; a striker miss is not a dodge). Design 1 run (prove-29) was void in all four entries: the trigger Ghostly Weapon 803997 was refused with SPELL_FAILED_CASTER_AURASTATE (22) in the treatment phase (its ExcludeCasterAuraSpell 803997: the before phase's Ghostly Weapon was still up); the trigger is now Jailer's Bargain 805718 (self cast; auras 69 absorb and 77 mechanic immunities, no dodge or damage effect), the same design otherwise."
-    },
-    {
-      "spell": 705436,
-      "kind": "metric_delta",
-      "quote": "your chance to dodge attacks is increased by $707454s1% and dodging an attack unleashes Soul Harvest on the target.",
-      "trigger_spell": 805718,
-      "target": "caster",
-      "weapon_set": "Soul",
-      "expire_ms": 1500,
-      "void_on_cast_failure": true,
-      "name": "Spiritual Reflexes (no Soul Harvest on a dodge at 50% health)",
-      "variant": "harvest_on_dodge_above_35",
-      "label_suffix": "harvest_on_dodge_above_35",
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 573050
-      },
-      "phase_auras": [
-        [
-          10020,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "strike": {
-        "spell": 11976,
-        "health": 5000,
-        "max_health": 10000,
-        "count": 3,
-        "wait_ms": 1600
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 1000,
-      "observe_source": "Spiritual Reflexes 705436 (Effect[0] aura 4 dummy) carries aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp:11-38): CheckProc needs the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it and a dodge (PROC_HIT_DODGE); the proc casts Soul Harvest 573050 at the attacker. spell_proc 705436: ProcFlags 40 (taken melee auto attack and taken melee-class spell), HitMask 16 dodge, Chance 100. 707454 ($707454s1: Effect[0] aura 49 MOD_DODGE_PERCENT BasePoints 24 + 1 = +25; Effect[1] aura 42 -> 573050) is named by no code or SQL row (grep src/server/coa, spell_script_names / spell_proc SELECT 2026-11-30), so whether the +25% dodge is applied below 35% is what the dodge reads decide. Reference search 2026-11-30: coa-history Spiritual Reflexes: 0 events in 186 logs. Control: the same three dodged strikes with the caster at 5000 of 10000 health (50%): no Soul Harvest. Design 1 run (prove-29) was void in all four entries: the trigger Ghostly Weapon 803997 was refused with SPELL_FAILED_CASTER_AURASTATE (22) in the treatment phase (its ExcludeCasterAuraSpell 803997: the before phase's Ghostly Weapon was still up); the trigger is now Jailer's Bargain 805718 (self cast; auras 69 absorb and 77 mechanic immunities, no dodge or damage effect), the same design otherwise."
+      "observe_source": "Spiritual Reflexes 705436 (Effect[0] aura 4 dummy) carries aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp:11-38): CheckProc needs the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it and a dodge (PROC_HIT_DODGE); the proc casts Soul Harvest 573050 at the attacker. spell_proc 705436: ProcFlags 40 (taken melee auto attack and taken melee-class spell), HitMask 16 dodge, Chance 100. Reaper ADR 0024 (mentor M-r10-4): aura_ascension_spiritual_reflexes applies 707454 to the Reaper below 35% health and removes it at or above 35% (reaper_spiritual_reflexes_threshold on every health change, SyncReflexesDodge, AscensionReaperReflexes.cpp); the roll-time +25 in Unit::GetUnitDodgeChance is gone (one dodge path). Pre-fix prove-30 read a dodge gain of 0 at 30%. Dodge read: PLAYER_DODGE_PERCENTAGE (dodge_chance) with the caster held at 50% of 10000 health (caster_health_pct) before the trigger Jailer's Bargain 805718 (self cast; auras 69 absorb and 77 mechanic immunities, no dodge or damage effect): gain over the before phase (705436 not learned) 0 (control)."
     },
     {
       "spell": 805194,
@@ -6807,6 +6689,350 @@
       },
       "expected": 1.5625,
       "observe_source": "Lord of Death 805194 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2) +25 on class mask word 2 0x40000000 (Ghostly Weapon 803997): Ghostly Weapon's Effect[1] aura 108 MiscValue 20 (SPELLMOD_DAMAGE_MULTIPLIER, base 0) on the melee ability masks becomes +25%, so each further chain target of a melee ability takes x1.25 of the previous one (primary x1.0, second x1.25, third x1.5625). Expected per the 2026-11-30 trust order (live empty: coa-history Lord of Death 0 events; DBC before text): the engine chain multiplier (Q-a7-1 in progress.md records the other readings of the text). No code names 805194. Fixtures in both phases: Ghostly Weapon 803997 and Ghastly Hilt 560927 (the 2 extra targets, claim 112) set on the caster, 823764 (no resist), Wilting Touch 34640 (no crits), +20000 attack power (player_attack_power) so the per-target weapon roll of Reap 573303 stays under the tolerance; 805194 learned between the phases. Reap at the dummy (3 yd) with dummies at 4 and 5 yd (area_dummies): Reap damage on the extra target over Reap damage on the primary, increments of the same cast (ratio_to_metric, ADR 1101): 1.0 without the talent. area2 (the second extra target): 1.5625; which extra dummy the chain reaches first is not fixed by the code read, so a 1.25 / 1.5625 swap between the two entries is the same server behaviour. Fixture order (prove-30 read 0 in the before phase: Ghostly Weapon was set before Ghastly Hilt, so its jump-target amount was computed without the +3 and the before Reap hit one target): Ghastly Hilt 560927 is set before Ghostly Weapon 803997."
+    },
+    {
+      "spell": 804054,
+      "kind": "metric_delta",
+      "quote": "Mark an enemy target and increase your speed by $807775s1% while within $807776a2 yds of them for $d.",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        804054
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "setup_only_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.12,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 805718,
+      "target": "dummy",
+      "name": "Deathstalker (no speed beyond 20 yd of the mark)",
+      "variant": "speed_beyond",
+      "label_suffix": "speed_beyond",
+      "expected": 1.0,
+      "observe_source": "Deathstalker 804054 Effect[0] 64 -> 807775 on the caster (Effect[0] aura 31 MOD_INCREASE_SPEED 39 + 1 = +40, DurationIndex 8 = 15000 ms) and Effect[1] 64 -> Anxiety 807776 on the target (Effect[1] aura 226 PERIODIC_DUMMY every 500 ms, EffectRadiusIndex 9 = 20 yd: the $807776a2). No Reaper code reads the distance to the marked target (grep of 807775 / 807776 / 804054 in src/server/coa: only the damage break, AscensionReaperSecondary.cpp:128-166, and the Humanoid-only Anxiety, :349-370; no handler for 807776's aura 226), so the read decides. Setup in the before phase only (setup_only_before): real Underwalk 800797, Deathstalker at the dummy (3 yd, RangeIndex 3 = 20 yd); before read 0.8 x 1.4 = 1.12 (Underwalk's -20% slow and +40%). After phase: Jailer's Bargain 805718 (no damage, no speed effect: auras 69, 77, 77) ends Underwalk, so the after read is 1.4 with 807775, 1.0 without. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Reaper ADR 0023 (mentor M-r10-1): aura_ascension_reaper_deathstalker_speed sets 807775's amount to 0 while the caster is beyond 807776 Effect[1]'s 20 yd radius of its mark (IsWithinDistInMap, 2D, both combat reaches) on each 500 ms tick, and back to +40 within it. Beyond: the dummy stands 8 yd away (inside Deathstalker's 20 yd range for the setup cast; before read 1.12), the caster moves 20 yd back before the trigger (28 yd centre to centre, the catalog scenario's beyond point); step_out moves it 1 yd closer 200 ms later, reads the 2D/3D distance and both reaches right after and after 600 ms (27 yd: at least 0.25 yd beyond 20 + both reaches, else unmeasured) and moves it back to 28 yd; the speed is read 1100 ms after the trigger (two 500 ms ticks after the return): 1.0, the control read without Deathstalker after Jailer's Bargain (catalog reaper-deathstalker-range, control 1.0). prove-26 design 1 (23 yd, no distance read, pre-fix server) read 1.4.",
+      "dummy_distance": 8,
+      "relocate_before_trigger": {
+        "dx": -20
+      },
+      "step_out": {
+        "dx": 1,
+        "after_ms": 200,
+        "hold_ms": 600,
+        "radius": 20,
+        "side": "beyond"
+      }
+    },
+    {
+      "spell": 804054,
+      "kind": "metric_delta",
+      "quote": "Mark an enemy target and increase your speed by $807775s1% while within $807776a2 yds of them for $d.",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797,
+        804054
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "setup_only_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.12,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 805718,
+      "target": "dummy",
+      "name": "Deathstalker (speed back on re-entering 20 yd of the mark)",
+      "variant": "speed_reentry",
+      "label_suffix": "speed_reentry",
+      "expected": 1.4,
+      "observe_source": "Deathstalker 804054 Effect[0] 64 -> 807775 on the caster (Effect[0] aura 31 MOD_INCREASE_SPEED 39 + 1 = +40, DurationIndex 8 = 15000 ms) and Effect[1] 64 -> Anxiety 807776 on the target (Effect[1] aura 226 PERIODIC_DUMMY every 500 ms, EffectRadiusIndex 9 = 20 yd: the $807776a2). No Reaper code reads the distance to the marked target (grep of 807775 / 807776 / 804054 in src/server/coa: only the damage break, AscensionReaperSecondary.cpp:128-166, and the Humanoid-only Anxiety, :349-370; no handler for 807776's aura 226), so the read decides. Setup in the before phase only (setup_only_before): real Underwalk 800797, Deathstalker at the dummy (3 yd, RangeIndex 3 = 20 yd); before read 0.8 x 1.4 = 1.12 (Underwalk's -20% slow and +40%). After phase: Jailer's Bargain 805718 (no damage, no speed effect: auras 69, 77, 77) ends Underwalk, so the after read is 1.4 with 807775, 1.0 without. Reference search 2026-11-30: coa-history Deathstalker: 0 events in 186 logs. Reaper ADR 0023 (mentor M-r10-1): the speed is suspended beyond the range, not removed, so re-entry within the 15 s restores it. Re-entry: the dummy stands 8 yd away (before read 1.12); 200 ms after Jailer's Bargain step_out moves the caster 20 yd back (28 yd centre to centre), reads the distance and both reaches right after the move and after 1100 ms (at least 0.25 yd beyond 20 + both reaches, else unmeasured) and moves it back to 8 yd; the speed read 1100 ms later is 1.4 again (catalog reaper-deathstalker-range re-entry arm 1.4).",
+      "dummy_distance": 8,
+      "step_out": {
+        "dx": -20,
+        "after_ms": 200,
+        "hold_ms": 1100,
+        "radius": 20,
+        "side": "beyond"
+      }
+    },
+    {
+      "spell": 705436,
+      "kind": "metric_delta",
+      "quote": "your chance to dodge attacks is increased by $707454s1% and dodging an attack unleashes Soul Harvest on the target.",
+      "trigger_spell": 805718,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "name": "Spiritual Reflexes (707454 on the Reaper below 35% health)",
+      "variant": "aura_below_35",
+      "label_suffix": "aura_below_35",
+      "metric": "aura",
+      "fields": {
+        "spell": 707454
+      },
+      "caster_health_pct": 30,
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 500,
+      "observe_source": "Spiritual Reflexes 705436: 'While below 35% maximum health, your chance to dodge attacks is increased by $707454s1%'. 707454 Effect[0] aura 49 MOD_DODGE_PERCENT 24 + 1 = +25. Reaper ADR 0024 (mentor M-r10-4): aura_ascension_spiritual_reflexes applies 707454 to the Reaper below 35% health and removes it at or above 35% (reaper_spiritual_reflexes_threshold on every health change, SyncReflexesDodge, AscensionReaperReflexes.cpp); the roll-time +25 in Unit::GetUnitDodgeChance is gone (one dodge path). Pre-fix prove-30 read a dodge gain of 0 at 30%. Aura read: 707454 on the caster held at 30% of 10000 health (caster_health_pct, regeneration off) 500 ms after Jailer's Bargain 805718: absent without 705436 (before phase), present with it.",
+      "disable_regeneration": true
+    },
+    {
+      "spell": 705436,
+      "kind": "metric_delta",
+      "quote": "your chance to dodge attacks is increased by $707454s1% and dodging an attack unleashes Soul Harvest on the target.",
+      "trigger_spell": 805718,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "name": "Spiritual Reflexes (707454 gone once health rises above 35%)",
+      "variant": "aura_gone_above_35",
+      "label_suffix": "aura_gone_above_35",
+      "metric": "aura",
+      "fields": {
+        "spell": 707454
+      },
+      "caster_health_pct": 50,
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "observe_source": "Spiritual Reflexes 705436: 'While below 35% maximum health, ...'. Reaper ADR 0024 (mentor M-r10-4): aura_ascension_spiritual_reflexes applies 707454 to the Reaper below 35% health and removes it at or above 35% (reaper_spiritual_reflexes_threshold on every health change, SyncReflexesDodge, AscensionReaperReflexes.cpp); the roll-time +25 in Unit::GetUnitDodgeChance is gone (one dodge path). Pre-fix prove-30 read a dodge gain of 0 at 30%. Removal read: each phase enters at 30% of 10000 health for 1000 ms (caster_health_from 30: 707454 applied with the talent, the aura_below_35 entry's state), then the caster is set to 50% (caster_health_pct, regeneration off) before Jailer's Bargain 805718; 707454 read 500 ms later: absent in both phases (removed above 35%).",
+      "disable_regeneration": true,
+      "caster_health_from": 30
+    },
+    {
+      "spell": 705436,
+      "kind": "metric_delta",
+      "quote": "your chance to dodge attacks is increased by $707454s1% and dodging an attack unleashes Soul Harvest on the target.",
+      "trigger_spell": 805718,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "name": "Spiritual Reflexes (dodge bonus gone once health rises above 35%)",
+      "variant": "dodge_gone_above_35",
+      "label_suffix": "dodge_gone_above_35",
+      "metric": "dodge_chance",
+      "fields": {},
+      "caster_health_pct": 50,
+      "before_expected": 0,
+      "expected_gain": 0,
+      "expected": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "observe_source": "Spiritual Reflexes 705436: 'While below 35% maximum health, ...'. Reaper ADR 0024 (mentor M-r10-4): aura_ascension_spiritual_reflexes applies 707454 to the Reaper below 35% health and removes it at or above 35% (reaper_spiritual_reflexes_threshold on every health change, SyncReflexesDodge, AscensionReaperReflexes.cpp); the roll-time +25 in Unit::GetUnitDodgeChance is gone (one dodge path). Pre-fix prove-30 read a dodge gain of 0 at 30%. Removal read: each phase enters at 30% of 10000 health for 1000 ms (caster_health_from 30: 707454 applied with the talent, the aura_below_35 entry's state), then the caster is set to 50% (caster_health_pct, regeneration off) before Jailer's Bargain 805718; dodge_chance read 500 ms later: gain 0 over the before phase (the +25 left with 707454).",
+      "caster_health_from": 30,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 705436,
+      "kind": "metric_delta",
+      "quote": "your chance to dodge attacks is increased by $707454s1% and dodging an attack unleashes Soul Harvest on the target.",
+      "trigger_spell": 805718,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "name": "Spiritual Reflexes (one Soul Harvest per dodge below 35% health)",
+      "variant": "harvest_on_dodge",
+      "label_suffix": "harvest_on_dodge",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573050
+      },
+      "phase_auras": [
+        [
+          10020,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 300000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "reaction": 2
+      },
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "melee_attacks_taken",
+        "fields": {
+          "target": "striker",
+          "victim_state": 2
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "tolerance": 0.1,
+      "wait_ms": 20000,
+      "observe_source": "Spiritual Reflexes 705436: 'dodging an attack unleashes Soul Harvest on the target'. aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp) CheckProc: the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it, PROC_HIT_DODGE and a valid attacker; the proc casts Soul Harvest 573050 at the attacker (spell_proc 705436 ProcFlags 40 taken melee auto attack and taken melee-class spell, HitMask 16 dodge, Chance 100). 707454's own aura 42 has ProcFlags 0 and no spell_proc row, so it never procs (ADR 0024, one path). Design 2 (design 1 counted Soul Harvest after three Strike 11976 spell strikes and read 0 in prove-30 with no read of whether they were dodged): the striker (creature 36, reaction 2 aggressive) opens with one Light of the Naaru 41394 at the caster (Holy, magic: no melee proc, sets the combat) and then melees it; QA Test 100% Dodge 10020 and spellpen 823764 on the caster in both phases (precondition fixtures), caster held at 30% of 1,000,000 health with regeneration off (Soul Harvest heals 100% of its damage, so a 10000 health pool would cross 35% after a few procs). Reading: Soul Harvest 573050 damage hits divided by the dodged swings of the striker at the caster (melee_attacks_taken victim_state 2, SMSG_ATTACKERSTATEUPDATE) over the after phase (ratio_to_metric increments), 20000 ms per phase at its 2000 ms swing (about 10 dodges): 1.0 with the talent (one Soul Harvest per dodge; tolerance 0.1 covers one Soul Harvest still in flight at the read, Speed 10 over 3 yd), 0 without it (before phase)."
+    },
+    {
+      "spell": 705436,
+      "kind": "metric_delta",
+      "quote": "your chance to dodge attacks is increased by $707454s1% and dodging an attack unleashes Soul Harvest on the target.",
+      "trigger_spell": 805718,
+      "target": "caster",
+      "weapon_set": "Soul",
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "name": "Spiritual Reflexes (no Soul Harvest on a dodge at 50% health)",
+      "variant": "harvest_on_dodge_above_35",
+      "label_suffix": "harvest_on_dodge_above_35",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573050
+      },
+      "phase_auras": [
+        [
+          10020,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 500000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "reaction": 2
+      },
+      "disable_regeneration": true,
+      "ratio_to_metric": {
+        "metric": "melee_attacks_taken",
+        "fields": {
+          "target": "striker",
+          "victim_state": 2
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 20000,
+      "observe_source": "Spiritual Reflexes 705436: 'dodging an attack unleashes Soul Harvest on the target'. aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp) CheckProc: the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it, PROC_HIT_DODGE and a valid attacker; the proc casts Soul Harvest 573050 at the attacker (spell_proc 705436 ProcFlags 40 taken melee auto attack and taken melee-class spell, HitMask 16 dodge, Chance 100). 707454's own aura 42 has ProcFlags 0 and no spell_proc row, so it never procs (ADR 0024, one path). Design 2 (design 1 counted Soul Harvest after three Strike 11976 spell strikes and read 0 in prove-30 with no read of whether they were dodged): the striker (creature 36, reaction 2 aggressive) opens with one Light of the Naaru 41394 at the caster (Holy, magic: no melee proc, sets the combat) and then melees it; QA Test 100% Dodge 10020 and spellpen 823764 on the caster in both phases (precondition fixtures), caster held at 50% of 1,000,000 health with regeneration off (Soul Harvest heals 100% of its damage, so a 10000 health pool would cross 35% after a few procs). Reading: Soul Harvest 573050 damage hits divided by the dodged swings of the striker at the caster (melee_attacks_taken victim_state 2, SMSG_ATTACKERSTATEUPDATE) over the after phase (ratio_to_metric increments), 20000 ms per phase at its 2000 ms swing (about 10 dodges): 0 with and without the talent (control: no Soul Harvest above 35%)."
+    },
+    {
+      "spell": 520047,
+      "kind": "metric_delta",
+      "trigger_spell": 520047,
+      "target": "dummy",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "measure_actor": "bystander",
+      "metric": "distracted",
+      "fields": {},
+      "bystander": {
+        "entry": 6,
+        "faction": 14,
+        "distance": 5,
+        "stationary": false,
+        "reaction": 0
+      },
+      "before_expected": 0,
+      "quote": "Distract enemies in target area with a faint whisper, attracting the attention of all nearby enemies for $s1 seconds.",
+      "name": "Whisper of the Lost (a nearby enemy is distracted at 9.5 sec)",
+      "variant": "distract_held",
+      "label_suffix": "distract_held",
+      "expected": 1,
+      "wait_ms": 9500,
+      "observe_source": "Whisper of the Lost 520047: 'Distract enemies in target area with a faint whisper, attracting the attention of all nearby enemies for $s1 seconds.' Effect[0] 69 DISTRACT, BasePoints 9 + 1 = 10 ($s1 = 10 s), EffectImplicitTargetA 16 (enemies in a 10 yd area, EffectRadiusIndex 13) around the destination, Targets 64 (destination; a unit target gives its position, Spell::InitExplicitTargets), Stances 536870912 (Underwalk form 30), AttributesEx3 0x20000 (no initial aggro), RecoveryTime 8000. Spell::EffectDistract skips an engaged, confused, stunned or fleeing target and calls MotionMaster::MoveDistract(10 x 1000 ms) (SpellEffects.cpp EffectDistract), which returns under UNIT_FLAG_DISABLE_MOVE (a stationary fixture) or a controlled slot (MotionMaster.cpp:904-910); DistractMovementGenerator adds UNIT_STATE_DISTRACTED and clears it at the end (IdleMovementGenerator.cpp:79-90). Read: harness metric distracted (ADR 1421, read-only HasUnitState(UNIT_STATE_DISTRACTED), G-39 note P/flow/tool1/g39-83.md) on a movable passive bystander (Kobold Vermin 6, faction 14 hostile, not stationary, 5 yd from the caster: 2 yd from the dummy the trigger is cast at, inside the 10 yd area), never attacked before the cast. Underwalk 800797 is cast first (setup). Control: the before phase casts nothing, so the bystander reads 0. Reference search 2026-11-30: coa-history Whisper of the Lost: nothing found beyond the tooltip and the DBC (G-10). Held: distracted 1 at 9500 ms after the cast (inside the 10 s)."
+    },
+    {
+      "spell": 520047,
+      "kind": "metric_delta",
+      "trigger_spell": 520047,
+      "target": "dummy",
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "measure_actor": "bystander",
+      "metric": "distracted",
+      "fields": {},
+      "bystander": {
+        "entry": 6,
+        "faction": 14,
+        "distance": 5,
+        "stationary": false,
+        "reaction": 0
+      },
+      "before_expected": 0,
+      "quote": "Distract enemies in target area with a faint whisper, attracting the attention of all nearby enemies for $s1 seconds.",
+      "name": "Whisper of the Lost (the distraction ends after 10 sec)",
+      "variant": "distract_ends",
+      "label_suffix": "distract_ends",
+      "expected": 0,
+      "wait_ms": 10500,
+      "observe_source": "Whisper of the Lost 520047: 'Distract enemies in target area with a faint whisper, attracting the attention of all nearby enemies for $s1 seconds.' Effect[0] 69 DISTRACT, BasePoints 9 + 1 = 10 ($s1 = 10 s), EffectImplicitTargetA 16 (enemies in a 10 yd area, EffectRadiusIndex 13) around the destination, Targets 64 (destination; a unit target gives its position, Spell::InitExplicitTargets), Stances 536870912 (Underwalk form 30), AttributesEx3 0x20000 (no initial aggro), RecoveryTime 8000. Spell::EffectDistract skips an engaged, confused, stunned or fleeing target and calls MotionMaster::MoveDistract(10 x 1000 ms) (SpellEffects.cpp EffectDistract), which returns under UNIT_FLAG_DISABLE_MOVE (a stationary fixture) or a controlled slot (MotionMaster.cpp:904-910); DistractMovementGenerator adds UNIT_STATE_DISTRACTED and clears it at the end (IdleMovementGenerator.cpp:79-90). Read: harness metric distracted (ADR 1421, read-only HasUnitState(UNIT_STATE_DISTRACTED), G-39 note P/flow/tool1/g39-83.md) on a movable passive bystander (Kobold Vermin 6, faction 14 hostile, not stationary, 5 yd from the caster: 2 yd from the dummy the trigger is cast at, inside the 10 yd area), never attacked before the cast. Underwalk 800797 is cast first (setup). Control: the before phase casts nothing, so the bystander reads 0. Reference search 2026-11-30: coa-history Whisper of the Lost: nothing found beyond the tooltip and the DBC (G-10). Ends: distracted 0 at 10500 ms after the cast (the 10000 ms MoveDistract timer has run out); the distract_held entry shows the same layout reads 1 before the end."
     }
   ],
   "player_observations": [],
