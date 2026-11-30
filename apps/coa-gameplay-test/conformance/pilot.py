@@ -29,16 +29,24 @@ def trial_floors(entries: Sequence[dict]) -> dict[str, int]:
     return floors
 
 
+def kept_sizing(record: dict, ceiling: int | None) -> tuple[int | None, dict]:
+    if ceiling is None:
+        return None, {**record, 'trials': None, 'reason': f'{record["reason"]}; generated sizing kept'}
+    return ceiling, {**record, 'trial_limit': ceiling, 'capped': True, 'trials': ceiling,
+                     'reason': f'{record["reason"]}; the generated trials exceed the {ceiling} one scenario holds, '
+                               f'capped there'}
+
+
 def pilot_record(label: str, verdict: Verdict | None, pilot_trials: int,
-                 floor: int | None = None) -> tuple[int | None, dict]:
+                 floor: int | None = None, ceiling: int | None = None) -> tuple[int | None, dict]:
     if verdict is None:
-        return None, {'label': label, 'pilot_status': None, 'trials': None,
-                      'reason': 'the pilot run holds no verdict for this label; generated sizing kept'}
+        return kept_sizing({'label': label, 'pilot_status': None,
+                            'reason': 'the pilot run holds no verdict for this label'}, ceiling)
     detail = verdict.detail or {}
     sized, limit = detail.get('sized_trials'), detail.get('trial_limit')
     if sized is None:
-        return None, {'label': label, 'pilot_status': verdict.status, 'trials': None,
-                      'reason': f'the pilot reads no interval ({verdict.explanation}); generated sizing kept'}
+        return kept_sizing({'label': label, 'pilot_status': verdict.status,
+                            'reason': f'the pilot reads no interval ({verdict.explanation})'}, ceiling)
     trials = max(pilot_trials, int(sized), floor or 0)
     capped = limit is not None and trials > int(limit)
     trials = int(limit) if capped else trials
@@ -48,7 +56,8 @@ def pilot_record(label: str, verdict: Verdict | None, pilot_trials: int,
 
 def hit_ratio_pilot(labels: Sequence[str], pilot_make: MakeSized, sized_make: MakeSized,
                     pilot_trials: int = HIT_RATIO_PILOT_TRIALS,
-                    floors: Mapping[str, int] | None = None) -> Pilot | None:
+                    floors: Mapping[str, int] | None = None,
+                    ceilings: Mapping[str, int] | None = None) -> Pilot | None:
     if not labels:
         return None
 
@@ -59,7 +68,8 @@ def hit_ratio_pilot(labels: Sequence[str], pilot_make: MakeSized, sized_make: Ma
         by_label = {verdict.label: verdict for verdict in verdicts if verdict.check == BEHAVIOUR_HIT_RATIO}
         trials, records = {}, []
         for label in labels:
-            sized, record = pilot_record(label, by_label.get(label), pilot_trials, (floors or {}).get(label))
+            sized, record = pilot_record(label, by_label.get(label), pilot_trials, (floors or {}).get(label),
+                                         (ceilings or {}).get(label))
             records.append(record)
             if sized is not None:
                 trials[label] = sized

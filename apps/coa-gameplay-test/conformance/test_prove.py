@@ -684,6 +684,20 @@ class HitRatioPilotTest(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 trial_floors([{**entry, **changes}])
 
+    def test_a_kept_generated_sizing_beyond_one_scenario_is_capped_at_its_ceiling(self):
+        calls, make = self.made()
+        pilot = hit_ratio_pilot(['a', 'b', 'c', 'd'], make, make, pilot_trials=20, ceilings={'a': 37, 'b': 37, 'd': 50})
+        trials, records = pilot.size([self.verdict('a', status='alert'),
+                                      self.verdict('c', status='unmeasured'),
+                                      self.verdict('d', status='ok', sized_trials=80, trial_limit=50)])
+        self.assertEqual(trials, {'a': 37, 'b': 37, 'd': 50})
+        self.assertEqual([(record['trials'], record.get('capped')) for record in records],
+                         [(37, True), (37, True), (None, None), (50, True)])
+        self.assertIn('reads no interval', records[0]['reason'])
+        self.assertIn('exceed the 37 one scenario holds', records[0]['reason'])
+        self.assertIn('holds no verdict', records[1]['reason'])
+        self.assertIn('generated sizing kept', records[2]['reason'])
+
     def test_a_sized_count_below_the_pilot_keeps_the_pilot_trials(self):
         calls, make = self.made()
         pilot = hit_ratio_pilot(['a'], make, make, pilot_trials=20)

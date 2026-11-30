@@ -9788,9 +9788,18 @@ def sized_behaviour(entry: dict, trials: dict[str, int | dict] | None) -> dict:
     return {**entry, **size} if isinstance(size, dict) else {**entry, 'trials': size}
 
 
-def pooled_pilot_size(class_file: dict, entry: dict, trials: int) -> int | dict:
+def hit_ratio_entry_trial_limit(class_file: dict, entry: dict) -> int:
     _, (expectation, *_) = behaviour_scenario(class_file, {**entry, 'trials': 1, 'parts': 1})
-    limit = int(expectation.model['trial_limit'])
+    return int(expectation.model['trial_limit'])
+
+
+def generated_trial_ceiling(class_file: dict, entry: dict) -> int | None:
+    limit = hit_ratio_entry_trial_limit(class_file, entry)
+    return limit if entry.get('trials', HIT_RATIO_TRIALS) > limit else None
+
+
+def pooled_pilot_size(class_file: dict, entry: dict, trials: int) -> int | dict:
+    limit = hit_ratio_entry_trial_limit(class_file, entry)
     if trials <= limit:
         return trials
     parts = math.ceil(trials / limit)
