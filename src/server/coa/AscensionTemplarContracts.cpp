@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionBattlegroundCombat.h"
 #include "AscensionTemplar.h"
 #include "AscensionTemplarData.h"
 #include "DBCStores.h"
@@ -382,10 +383,11 @@ class templar_scaling : public UnitScript
         for (auto const& row : TemplarCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
-                float power = float(row.heal ? player->SpellBaseHealingBonusDone(SpellSchoolMask(row.school))
-                                             : player->SpellBaseDamageBonusDone(SpellSchoolMask(row.school)));
-                value += row.ap * player->GetTotalAttackPowerValue(BASE_ATTACK) + row.sp * std::max(0.0f, power) +
-                         row.stamina * player->GetStat(STAT_STAMINA) + row.agility * player->GetStat(STAT_AGILITY);
+                AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+                float power = float(row.heal ? terms.HealingPower(SpellSchoolMask(row.school))
+                                             : terms.SpellPower(SpellSchoolMask(row.school)));
+                value += row.ap * terms.AttackPower(BASE_ATTACK) + row.sp * std::max(0.0f, power) +
+                         row.stamina * terms.Stat(STAT_STAMINA) + row.agility * terms.Stat(STAT_AGILITY);
                 value = std::clamp(value, 0.0f, float(INT32_MAX / 2));
             }
         if (info->Id == 806352 && index == 0)
