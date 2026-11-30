@@ -6317,35 +6317,6 @@
       "expected_source": "Shudder Scythe 572382 (learned 805708, 400 Runic Power) strikes five times with 801322 Effect[0] WEAPON_PERCENT_DAMAGE 40% (BasePoints 39), non-normalized polearm 15811 (77.24-108.2, mean 92.72, 3.8 s). Own ratio: (92.72 + 1374 x 3.8 / 14) / (92.72 + 394 x 3.8 / 14) = 465.663 / 199.663 = 2.3322 (armor cancels). Per-cast mean_ratio against Murder (treatment arms, AP 1374): 5 x 0.4 x 465.663 x (1 - 528 / (528 + 5500)) = 849.75 over 542.5 + 0.18 x 1374 = 789.82: 1.0759 (G-19 band 1.022-1.130, above 1.0). Soul Fragment 805077, Reaped Soul 500363 and Spectral Affinity 504034 (+1% damage done per stack, 500363 Effect[0] trigger) set to 0 before every trial so no trial starts raised. 823764 in both entries (magic schools only, no effect on the physical strikes). Claim 349 part 4, design-349-part4.md."
     },
     {
-      "spell": 707908,
-      "kind": "cast_leech_ratio",
-      "name": "Essence Harvest (Ghostly Weapon Frost share 35%)",
-      "label_suffix": "essence_frost_share",
-      "quote": "Increases the additional Frost damage dealt by Ghostly Weapon by $s1%.",
-      "cast_spell": 803839,
-      "damage_spell": 801311,
-      "heal_spell": 804474,
-      "periodic_damage": true,
-      "auras": [
-        [
-          707908,
-          1
-        ],
-        [
-          803997,
-          1
-        ],
-        [
-          823764,
-          1
-        ]
-      ],
-      "wait_ms": 1000,
-      "expected": 0.35,
-      "weapon_set": "Soul",
-      "observe_source": "Ghostly Weapon 803997 Effect[0] aura 354 (EffectTriggerSpell 804474), BasePoints 24 + 1 = 25; aura_ascension_ghostly_weapon (AscensionReaperSecondary.cpp:307-347) casts the Frost hit 804474 for damage x amount / 100 on every non-periodic melee auto attack or melee-class spell hit of the caster (PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS). Trigger: Dirge 803839 (its two strikes 801311, DmgClass 2, Soul set daggers); the damage read is 801311's total, the 'heal' read is 804474's damage total on the dummy (periodic_damage form: 803997 Effect[0] triggers 804474). Control: Dirge without Ghostly Weapon, 804474 deals nothing. 823764 against Frost resists. Reference search 2026-11-30: coa-history Ghostly Weapon: 804474 319 SPELL_DAMAGE events (64..1316, mean 189) in 1 log; no per-swing pairing in the index. Essence Harvest 707908 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 9 + 1 = +10 on class mask word 2 0x40000000 (Ghostly Weapon SpellFamilyFlags[2]): Ghostly Weapon's Effect[0] amount 25 + 10 = 35 when the aura is set after 707908. Owner trust order (DBC > tooltip): the DBC flat +10 points gives 0.35; the tooltip's 'by 10%' read as a relative +10% (27.5%) is not the server value (text-align if the client means that)."
-    },
-    {
       "spell": 300791,
       "name": "Deathwail (Wraithblade Runic Power cost -50%)",
       "kind": "cost_gate",
@@ -17059,6 +17030,45 @@
       "observe_source": "AscensionCustomResourceData.h gain rule {30, 806818, 806824, 500363, 3, AuraStacks, FirstSuccessfulDamagingHit}; 806823 has SPELL_ATTR7_NO_ATTACK_MISS/DODGE/PARRY. Reaped Soul 500363 stacks read 0 in the uncast before phase and 3 1000 ms after one real Wraithblade at the dummy (40 Runic Power cost covered by cast_power)."
     },
     {
+      "spell": 806823,
+      "kind": "metric_delta",
+      "name": "Wraithblade (applied hit at +20000 attack power and 4000 spell power)",
+      "variant": "applied_hit",
+      "label_suffix": "applied_hit",
+      "quote": "Strike for $s3% Weapon Damage plus ${$m2+0+$sp*0.625+$ap*0.18} Shadow damage",
+      "trigger_spell": 806823,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "player_attack_power": 20000,
+      "player_spell_power": {
+        "amount": 4000,
+        "hit_arm": true
+      },
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806823,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 13792,
+      "after_at_least": 13058,
+      "after_at_most": 14531,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expected written before the run from the tooltip, the DBC and the bonus row. Wraithblade 806823 (rank 7, SpellLevel 58, the level-60 rank of the 805258 chain): Effect[2] WEAPON_PERCENT_DAMAGE 150 with Effect[0] NORMALIZED_WEAPON_DMG, plus Effect[1] SCHOOL_DAMAGE 258..300 + 4.283 per level (266..308 at level 60), school Shadow; spell_bonus_data on the first rank 805258: ap_bonus 0.18 (Reaper ADR 0025) and direct_bonus 0.625 (ADR 0025 addendum, rev_20261130_121). Harvest set: Heavy Spear 15811 (68..102, two-handed, normalized speed 3.3). At the reference attack power 394 and spell power 0 one hit is 1.5 x (68..102 + 394 x 3.3 / 14) = 241.3..292.3 plus 266..308 + int(0.18 x 394) = 336..378: 577.3..670.3, mean 623.8 (the ADR 0025 arms read 633 to 640). Attack power contrast: player_attack_power adds 20000; the hit's attack power slope is 1.5 x 3.3 / 14 + 0.18 x m = 0.35357 + 0.17985 = 0.53342 (m = 0.99914 from the spell_damage_done probe 1070 at 394), G-19 band 0.50675-0.56009: +10135 to +11202 (the ADR 0025 arms read 0.53326 to 0.53497). Spell power arm (player_spell_power 4000, hit_arm, ADR 0686): 0.625 x 4000 = 2500, band 2375-2625 (the addendum arms read 0.62187 per spell power). Expected 623.8 + 10668.4 + 2500 = 13792; window [577.3 x 0.95 + 10135 + 2375, 670.3 x 1.05 + 11202 + 2625] = [13058, 14531]: an attack power slope without the 0.18 term (0.35357, +7071) or a missing spell power term (-2500) falls below it. One real cast at the dummy (cast_power 1000 Runic Power for the 400 cost); every damage event of 806823 on the dummy is summed with no critical filter, so a crit exceeds the window. Blessed Resilience 33143 on the dummy (aura 197, -1001 attacker crit chance) removes crits; no target resistance fixture, since Wraithblade ignores resistances (Reaper ADR 0026). Control: no cast before the learn, 0. Reference search 2026-11-30: coa-history Wraithblade 578 hits (806821-806823), gear unknown, no per-hit power read; nothing found beyond the tooltip, the DBC and the live estimate of ADR 0025."
+    },
+    {
       "spell": 803990,
       "name": "Veilwalk (2 charges, 60 sec recharge)",
       "kind": "charge_recharge",
@@ -19446,6 +19456,33 @@
       "source": "$h = 10 (Spell.dbc 680995 ProcChance 10). HandleAscensionReaperResource (AscensionReaperTalents.cpp:646-663) calls ApplyHarvestedSoulTalents on every Reaped Soul gain; ApplyPainbringer (:110-136) rolls RollTalent roll_chance_i(10) and casts 570097 when it is absent. Soul Strike 500646 generates 1 Reaped Soul on a landed hit (claim 48). Trials are landed Soul Strike hits, events 570097 casts. 6 parts x 8 streams x 190 = 9120 trials >= 8917 flip-proof minimum at 10% (Primalist 680444 shape)."
     },
     {
+      "spell": 680995,
+      "kind": "block_extension_trials",
+      "name": "Painbringer (a Reaped Soul gain extends an active Masochistic Rage by 3 sec)",
+      "variant": "rage_extension",
+      "label_suffix": "rage_extension",
+      "quote": "If Masochistic Rage is already active, it will instead extend the duration by $/1000;520877s1 sec.",
+      "aura": 570097,
+      "extension_spell": 520877,
+      "extension_effect": 0,
+      "cast_power": 0,
+      "trials": 90,
+      "void_on_cast_failure": true,
+      "cast_trigger": {
+        "spell": 500646,
+        "power": 1000,
+        "auras": [
+          [
+            500363,
+            0
+          ]
+        ],
+        "source": "Soul Strike 500646 gains 1 Reaped Soul 500363 on its first successful hostile target (AscensionCustomResourceData.h:346-347); Reaped Soul is cleared first so the hit raises the stacks, and HandleAscensionReaperResource (AscensionReaperTalents.cpp:686-704) then calls ApplyHarvestedSoulTalents -> ApplyPainbringer once (:113-136): one RollTalent roll_chance_i(680995 ProcChance 10) per landed hit."
+      },
+      "observe_source": "Expected before the run (DBC set 4e4ed9): Masochistic Rage 570097 DurationIndex 8 = 15000 ms, plain band 13500..16500 ms; Painbringer extension 520877 Effect[0] 177 BasePoints 2999 + 1 = 3000 ms, extended 15000 + 3000 = 18000 ms, band 17700..18300 ms (base + extension x 0.9..1.1, bands() of the kind). ApplyPainbringer (AscensionReaperTalents.cpp:113-136): when RollTalent passes and 570097 is on, SetMaxDuration and SetDuration each grow by 520877 Effect[0]; RollTalent is a raw roll_chance_i(ProcChance 10) (:101-105) with no spell modifier, so the extension is random and the extended share (about 10%) is reported, not judged (ADR 1216, ADR 1430). 90 trials: no extended trial in a run has probability 0.9^90 = 7.6e-5 (1.5e-4 per pair; with 8% void trials 0.908^90 = 1.7e-4 per run), under the 0.001 pair residual. Third design for claim 174 (mentor M-r11-2). Fourth run of the third design: caster_health_pct 100 (ADR 1431) resets the caster to the 10000 health fixture before every trial; prove-19 voided trials 5-89 with SPELL_FAILED_CASTER_DEAD (23) after the 570097 Effect[0] self damage.",
+      "caster_health_pct": 100
+    },
+    {
       "spell": 300553,
       "name": "Soul Protector (armor with and without, no chest item)",
       "kind": "metric_delta",
@@ -20160,6 +20197,63 @@
       "tolerance": 0,
       "wait_ms": 30000,
       "observe_source": "Spiritual Reflexes 705436: 'dodging an attack unleashes Soul Harvest on the target'. aura_ascension_spiritual_reflexes (spell_script_names; AscensionReaperReflexes.cpp) CheckProc: the Reaper below 35% health (HealthBelowPct(35)), the attack aimed at it, PROC_HIT_DODGE and a valid attacker; the proc casts Soul Harvest 573050 at the attacker (spell_proc 705436 ProcFlags 40 taken melee auto attack and taken melee-class spell, HitMask 16 dodge, Chance 100). 707454's own aura 42 has ProcFlags 0 and no spell_proc row, so it never procs (ADR 0024, one path). Design 3 (design 2 was void in prove-32: the aggressive striker engaged at spawn and the weapon equip was refused in combat; now the striker is defensive and melees the caster only after its strike in each phase, strike.attack_after, ADR 1426, mentor/tool lane G-13; reading window 30000 ms, about 15 dodges, so one Soul Harvest still in flight at the read stays inside the 0.1 tolerance). Design 2 (design 1 counted Soul Harvest after three Strike 11976 spell strikes and read 0 in prove-30 with no read of whether they were dodged): the striker (creature 36, defensive) opens with one Light of the Naaru 41394 at the caster (Holy, magic: no melee proc, sets the combat) and then melees it; QA Test 100% Dodge 10020 and spellpen 823764 on the caster in both phases (precondition fixtures), caster held at 50% of 1,000,000 health with regeneration off (Soul Harvest heals 100% of its damage, so a 10000 health pool would cross 35% after a few procs). Reading: Soul Harvest 573050 damage hits divided by the dodged swings of the striker at the caster (melee_attacks_taken victim_state 2, SMSG_ATTACKERSTATEUPDATE) over the after phase (ratio_to_metric increments), 30000 ms per phase at its 2000 ms swing (about 15 dodges): 0 with and without the talent (control: no Soul Harvest above 35%)."
+    },
+    {
+      "spell": 500484,
+      "kind": "metric_delta",
+      "name": "Spectral Scythe (the Scythes sweep the Soul Strike target)",
+      "variant": "follows_strike",
+      "label_suffix": "follows_strike",
+      "quote": "Striking enemies with Soul Strike causes the Spectral Scythe to attack that enemy",
+      "trigger_spell": 500646,
+      "target": "dummy",
+      "setup_casts": [
+        500484
+      ],
+      "setup_wait_ms": 4000,
+      "setup_in_before": true,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500489,
+        "caster_entry": 250305,
+        "target": "far"
+      },
+      "phase_auras": [
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "required_aura_stacks": {
+        "spell": 500363,
+        "stacks": 3
+      },
+      "after_setup_reads": [
+        {
+          "spell": 500363,
+          "expected": 0
+        }
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 10000,
+      "expire_ms": 21000,
+      "void_on_cast_failure": true,
+      "far_target": {
+        "dx": -45,
+        "moves": [
+          -20,
+          -20,
+          -2
+        ]
+      },
+      "observe_source": "Reaper ADR 0019 (SendAscensionReaperScythesToSoulStrikeTarget, AscensionReaperSpectralScythe.cpp:98-114, called from AscensionReaperSoulStrike.cpp: every living Scythe 250305 of a 500484 cast AttackStart()s the Soul Strike target). Layout ADR 1428 far_target (catalog pair reaper-spectral-scythe-follows-soul-strike[-control]): dummy A at 3 yd, far creature B at dx -45 on ground (at 22 yd a Scythe aggroes B on sight, lot C diag-01). Both phases cast 500484 at A with 3 Reaped Souls (required_aura_stacks; Effect[0] 28 SUMMON 250305, one per soul, DurationIndex 18 = 20000 ms), Reaped Soul read consumed after the setup cast, then wait 4000 ms (Scythes on A). Control (before phase, no Soul Strike): Scythe Sweep 500489 hits on B = 0. Treatment: the caster relocates -20, -20, -2 and Soul Strikes B (500646 RangeIndex 2 melee, 400 Runic Power, Effect[0] 31 + Effect[1] 121 at TARGET_UNIT_TARGET_ENEMY); within 10000 ms at least 1 Sweep (500489 Effect[0] 2 SCHOOL_DAMAGE, ON_NEXT_SWING, RangeIndex 2) from caster_entry 250305 lands on B. Expected time: 42 yd at Scythe speed_run 1.14286 x 7 = 8.0 yd/s about 5.3 s, BaseAttackTime 2000 ms: first Sweep near 7.3 s < 10 s. expire_ms 21000 > 20000 so the control Scythes are gone before the treatment. References: coa-history log 86 (lot C M-r9-3) 161 Soul Strike hits, 4 on a unit other than the last swing target, one with Scythes out (already sweeping it): live silent; owner trust order then DBC/tooltip."
     }
   ],
   "player_observations": [],

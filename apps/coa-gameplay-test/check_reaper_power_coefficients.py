@@ -1,4 +1,4 @@
-CLI_DESCRIPTION = """Judge a Reaper power-coefficient arm scenario: attack power slope inside its band."""
+CLI_DESCRIPTION = """Judge a Reaper power-coefficient arm scenario: attack or spell power slope inside its band."""
 
 import argparse
 import json
@@ -26,7 +26,11 @@ SPELLS = {
     806844: {'coefficient': 0.4, 'minimum': 20},
     807740: {'coefficient': 0.310294, 'minimum': 20},
 }
+SPELL_POWER_SPELLS = {
+    806823: {'coefficient': 0.625, 'ap_coefficient': 0.18, 'minimum': 15},
+}
 ARMS = ('base', 'ap')
+SPELL_POWER_ARMS = ('base', 'sp')
 
 
 def student_t_quantile(probability, dof):
@@ -166,12 +170,62 @@ def check(directory, spell):
                                  f'{landed * (1 - BAND):.2f}-{landed * (1 + BAND):.2f}')
 
 
+def fixed_stat(reads, arm, metric):
+    start, end = reads[f'{arm} {metric}'], reads[f'{arm} {metric} end']
+    if start != end:
+        raise ValueError(f'{arm}: {metric} moved during the run ({start:g} -> {end:g})')
+    return start
+
+
+def check_spell_power(directory, spell):
+    config = SPELL_POWER_SPELLS[spell]
+    reads = load(directory)
+    arms = {arm: samples(reads, arm, spell) for arm in SPELL_POWER_ARMS}
+    for arm, found in arms.items():
+        if len(found) < config['minimum']:
+            raise ValueError(f'{arm}: {len(found)} samples, fewer than {config["minimum"]}')
+    stats = {(arm, metric): fixed_stat(reads, arm, metric) for arm in SPELL_POWER_ARMS
+             for metric in ('attack_power', 'ranged_attack_power', 'spell_power')}
+    if stats['sp', 'spell_power'] <= stats['base', 'spell_power'] or any(
+            stats['sp', metric] != stats['base', metric] for metric in ('attack_power', 'ranged_attack_power')):
+        raise ValueError('sp: the fixture must move only spell_power')
+    probe = reads[f'base probe spell_damage_done {spell}']
+    multiplier = probe / (PROBE_BASE + config['ap_coefficient'] * stats['base', 'attack_power']
+                          + config['coefficient'] * stats['base', 'spell_power'])
+    expected = config['coefficient'] * multiplier
+    low_band, high_band = expected * (1 - BAND), expected * (1 + BAND)
+    change = stats['sp', 'spell_power'] - stats['base', 'spell_power']
+    value, low, high = slope(arms['sp'], arms['base'], change)
+    counts = ', '.join(f'{arm} n={len(found)} mean={fmean(found):.2f}' for arm, found in arms.items())
+    sp_probe = reads[f'sp probe spell_damage_done {spell}']
+    print(f'{spell}: {counts}; m={multiplier:.5f}; spell_power base {stats["base", "spell_power"]:g}, '
+          f'sp {stats["sp", "spell_power"]:g}; probe base {probe:g}, sp {sp_probe:g}')
+    absorbed = {arm: reads[f'{arm} {spell} absorb total'] for arm in SPELL_POWER_ARMS}
+    if any(absorbed.values()):
+        raise ValueError(f'{spell}: absorbed damage is outside the landed plus resisted read')
+    print(f'spell_power slope {value:.5f} [{low:.5f}, {high:.5f}] '
+          f'against {expected:.5f} (band {low_band:.5f}-{high_band:.5f})')
+    if not low_band <= value <= high_band:
+        raise ValueError(f'{spell}: spell_power slope {value:.5f} outside {low_band:.5f}-{high_band:.5f}')
+    if (high - low) / 2 > PRECISION_SHARE * (high_band - low_band) / 2:
+        raise ValueError(f'{spell}: 99% half-width {(high - low) / 2:.5f} exceeds '
+                         f'{PRECISION_SHARE * (high_band - low_band) / 2:.5f}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=CLI_DESCRIPTION)
     parser.add_argument('result', type=Path)
-    parser.add_argument('spell', type=int, choices=sorted(SPELLS))
+    parser.add_argument('spell', type=int, choices=sorted(set(SPELLS) | set(SPELL_POWER_SPELLS)))
+    parser.add_argument('--power', choices=('attack_power', 'spell_power'), default='attack_power')
     arguments = parser.parse_args()
-    check(arguments.result, arguments.spell)
+    if arguments.power == 'spell_power':
+        if arguments.spell not in SPELL_POWER_SPELLS:
+            parser.error(f'no spell power arms for {arguments.spell}')
+        check_spell_power(arguments.result, arguments.spell)
+    else:
+        if arguments.spell not in SPELLS:
+            parser.error(f'no attack power arms for {arguments.spell}')
+        check(arguments.result, arguments.spell)
 
 
 if __name__ == '__main__':
