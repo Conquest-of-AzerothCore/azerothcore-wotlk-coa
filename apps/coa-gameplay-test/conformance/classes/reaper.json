@@ -6971,6 +6971,7 @@
         ]
       },
       "critical": false,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "Spectre's Call 705386 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 14 + 1 = +15% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, DurationIndex 1 = 10000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 10500 ms, so its five ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.15 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 705386: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Attack power is held at 20000 by the harness fixture in both arms (prove-02: at the reference 394 AP the die and roll spread left Murder and Deathwind at insufficient_trials), so the AP term dominates the roll; the percent modifier scales the whole hit, so the ratio is unchanged.",
       "fixture": {
@@ -7009,6 +7010,7 @@
         ]
       },
       "critical": false,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "Spectre's Call 707802 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 22 SPELLMOD_DOT, EffectBasePoints[0] 29 + 1 = +30% ($s1 is Effect[0]), EffectSpellClassMask word 1 536872960 holds Deathwind (SpellFamilyFlags[1] 536870912). Deathwind Rank 7 502994 (SpellLevel 59, the level-60 rank) is a persistent area (Effect[0] 27, aura 53 PERIODIC_LEECH every 2000 ms, DurationIndex 1 = 10000 ms, 300 Runic Power). Each trial casts it at the dummy (10 yd) and waits 10500 ms, so its five ticks land and no cloud of one trial ticks in the next. Non-critical ticks without the talent (control) and with it: expected mean ratio 1.3 (band 5% of the value). beeg spellpen 823764 on the caster in both arms. Reference search 2026-11-30: coa-history 707802: 0 events in 186 logs; nothing found beyond the tooltip and the DBC. Attack power is held at 20000 by the harness fixture in both arms (prove-02: at the reference 394 AP the die and roll spread left Murder and Deathwind at insufficient_trials), so the AP term dominates the roll; the percent modifier scales the whole hit, so the ratio is unchanged.",
       "fixture": {
@@ -9743,6 +9745,7 @@
         ]
       },
       "critical": false,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "Ghostly Magic 807889 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 0 SPELLMOD_DAMAGE, EffectBasePoints[1] 19 + 1 = +20% on word 0 8388608 = SpellFamilyFlags[0] of Soul Bolt Damage 500627, the hit of Reliquary of the Lost 500631 (Effect[1] aura 23 periodic trigger 500629 every 50 ms, bolts launched over 5 sec). Reliquary needs Reaped Soul 500363 (CasterAuraSpell): 3 stacks set before every trial in both arms (precondition fixture). Each trial casts Reliquary with the dummy 8 yd ahead and waits 5500 ms. Non-critical 500627 hits without and with 807889: mean ratio 1.2, band 5%. Attack power fixture 20000 ($AP*.4 term) and 823764 in both arms. Reference search 2026-11-30: coa-history 500631: 2199 SPELL_ENERGIZE in 20 logs; nothing found beyond the tooltip and the DBC. Gap G-3 closed: the prove pilot caps the kept trials at the one-scenario limit (ADR 1393)."
     },
@@ -9791,6 +9794,7 @@
         ]
       },
       "critical": false,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "Purgatory 504047 Effect[0] aura 108 SPELLMOD_DAMAGE, EffectBasePoints[0] 19 + 1 = +20% on EffectSpellClassMask word 0 8388608 = SpellFamilyFlags[0] of Soul Bolt Damage 500627 (the hit of Reliquary of the Lost 500631) and word 1 8192 (Soulrend, the soulrend entry). Ghostly Magic Reliquary shape (prove-14, ok both runs): Reliquary cast at an 8 yd dummy, 5500 ms per trial, 3 Reaped Souls 500363 before every trial (Reliquary CasterAuraSpell), 823764 removes resists, attack power fixture 20000; one 504047 stack set in the treatment arm only (the gain itself is the gain entry, claim 73). Non-critical Soul Bolt hits: ratio 1.2. Kept trials capped at the one-scenario limit (ADR 1393). Reference search 2026-11-30: coa-history Purgatory 504047 applied 28 and 13 doses in 1 log, 'Soul Bolt Damage' 0 events: no damage figure."
     },
