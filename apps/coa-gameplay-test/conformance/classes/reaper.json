@@ -1697,15 +1697,80 @@
       "radius_reason": "520371 Death's Presence Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, EffectMiscValue[0] 127 (all schools), EffectBasePoints[0] 2 + 1 = 3 ($s1), EffectRadiusIndex[0] 287 (100 yd), the same shape as Sun Cleric March of the Valkyr 560534 (precedent entry copied). spell_damage_done with reference spell Murder 504622 is read on a grouped, non-caster ally before and after the learn (the reading before is the control): 1.03. Reference search 2026-11-30: coa-history 520371: 0 events in 186 logs (a passive); nothing found beyond the tooltip and the DBC."
     },
     {
-      "spell": 561102,
-      "name": "Sepulchral Renewal (usable while stealthed)",
-      "kind": "cast_state",
-      "variant": "kept",
+      "kind": "metric_delta",
       "quote": "Usable while stealthed.",
-      "state_aura": 800797,
-      "control_spell": 805718,
-      "kept": true,
-      "observe_source": "Shape copied from lot D Veilwalk 803990 (feat/reaper-conformance-lot-d 888955710f, M-r1-5). Spell::prepare removes the AURA_INTERRUPT_FLAG_CAST auras of a spell without SPELL_ATTR1_ALLOW_WHILE_STEALTHED (0x20). Underwalk 800797 (aura 16 stealth, AuraInterruptFlags 0x1023a07 holds the cast flag 0x4) is the state; Sepulchral Renewal 561102 carries the attribute (AttributesEx 0x420), the control 805718 (lot D's control) does not. The caster sets Underwalk, casts the control (Underwalk gone), sets it again after the global cooldown and casts 561102 on itself: through, Underwalk kept (ADR 1353 reading). Reference search 2026-11-30: coa-history 561102: 0 events in 186 logs; nothing found beyond the tooltip and the DBC."
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          800797,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800797
+      },
+      "before_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 561102,
+      "name": "Sepulchral Renewal (usable while stealthed, real Underwalk)",
+      "variant": "stealth_kept",
+      "label_suffix": "stealth_kept",
+      "trigger_spell": 561102,
+      "expected": 1,
+      "observe_source": "M-r3-16: real Underwalk cast in place of the set_aura state (lot D 888955710f shape cast_state kept, which can only set_aura the state: CastStateSpec has no state cast). Underwalk 800797 (Effect[0] aura 36 form 30, Effect[1] aura 16 stealth, AuraInterruptFlags 0x1023a07 with the cast flag 0x4, no GCD, COOLDOWN_ON_EVENT) is cast for real on the caster in each phase (Soul set worn: EquippedItemSubClassMask 41105 holds the dagger); each phase first removes any Underwalk left from the previous phase (set_aura 0, a removal, not a state fixture) so the cast lands fresh. Spell::prepare removes the AURA_INTERRUPT_FLAG_CAST auras of a spell without SPELL_ATTR1_ALLOW_WHILE_STEALTHED (0x20). Sepulchral Renewal 561102 carries it (AttributesEx 0x420); the control Jailer's Bargain 805718 (AttributesEx 0, self cast, no GCD) does not. Before phase: Underwalk present after the real cast (1). After phase: Sepulchral Renewal cast on the caster 500 ms after the real Underwalk, Underwalk still present 500 ms later (1). Reference search 2026-11-30: coa-history 561102: 0 events in 186 logs; 800797: 20 SPELL_CAST_SUCCESS in 9 logs; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "kind": "metric_delta",
+      "quote": "Usable while stealthed.",
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "weapon_set": "Soul",
+      "setup_casts": [
+        800797
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 500,
+      "phase_auras": [
+        [
+          800797,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 800797
+      },
+      "before_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 561102,
+      "name": "Sepulchral Renewal (usable while stealthed), control: Jailer's Bargain breaks the real Underwalk",
+      "variant": "stealth_control",
+      "label_suffix": "stealth_control",
+      "trigger_spell": 805718,
+      "expected": 0,
+      "observe_source": "M-r3-16: real Underwalk cast in place of the set_aura state (lot D 888955710f shape cast_state kept, which can only set_aura the state: CastStateSpec has no state cast). Underwalk 800797 (Effect[0] aura 36 form 30, Effect[1] aura 16 stealth, AuraInterruptFlags 0x1023a07 with the cast flag 0x4, no GCD, COOLDOWN_ON_EVENT) is cast for real on the caster in each phase (Soul set worn: EquippedItemSubClassMask 41105 holds the dagger); each phase first removes any Underwalk left from the previous phase (set_aura 0, a removal, not a state fixture) so the cast lands fresh. Spell::prepare removes the AURA_INTERRUPT_FLAG_CAST auras of a spell without SPELL_ATTR1_ALLOW_WHILE_STEALTHED (0x20). Sepulchral Renewal 561102 carries it (AttributesEx 0x420); the control Jailer's Bargain 805718 (AttributesEx 0, self cast, no GCD) does not. Before phase: Underwalk present after the real cast (1). After phase: the control Jailer's Bargain 805718 cast on the caster 500 ms after the real Underwalk, Underwalk gone 500 ms later (0): the same stealth is broken by a cast without the attribute. Reference search 2026-11-30: coa-history 561102: 0 events in 186 logs; 800797: 20 SPELL_CAST_SUCCESS in 9 logs; nothing found beyond the tooltip and the DBC."
     },
     {
       "spell": 573038,
@@ -2758,6 +2823,621 @@
         "spell": 504622
       },
       "observe_source": "spell_group 2000184 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, test world DB 2026-11-30) lists Death's Presence 520371 with 300929, 300944, 300961, 300963, 503738, 560528, 560534, 560545. 520371 and Runic Power 300944 are both Effect[0] 65 APPLY_AREA_AURA_RAID, aura 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 (+3%). Shape of Sun Cleric March of the Valkyr 560534 group stack cap (partner 300944) and lot C Soulsight 300565 (M-r1-5); Murder 504622 damage done at the dummy: baseline, x1.03 with 520371 alone, still x1.03, not x1.0609, with 300944 learned too (fixture only)."
+    },
+    {
+      "spell": 504046,
+      "kind": "metric_delta",
+      "quote": "When you gain Soul Infusion, the damage of your Soulrend and Reliquary of the Lost is increased by $504047s1% for $504047d,",
+      "trigger_spell": 500646,
+      "gate_spell": 504046,
+      "target": "dummy",
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504047
+      },
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Purgatory (gaining Soul Infusion grants Purgatory)",
+      "variant": "gain",
+      "label_suffix": "gain",
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          504047,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Purgatory 504046 (aura 42, the trigger is scripted): ApplyAscensionReaperSoulInfusionGained (AscensionReaperTalents.cpp:668-676, called from AscensionCompat.cpp:4100) casts Purgatory 504047 when 504046 is known. 504047: Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 + 1 = +20% ($504047s1) on word 0 8388608 (Soul Bolt 500627, the Reliquary hit) and word 1 8192 (Soulrend 572342), DurationIndex 32 = 6000 ms ($504047d), StackAmount 2 ($504047u). Gain fixture copied from lot D Damned 706786 (888955710f): Soul Infusion 803031 removed and 2 Reaped Souls 500363 set at each phase start, Soul Strike 500646 (cast_power 1000) adds the third soul and AscensionCompat casts Soul Infusion. Reference search 2026-11-30: coa-history Purgatory: see refs-coa-history.txt (searched by name); nothing found beyond the tooltip and the DBC. Stacks of 504047 1000 ms after the Soul Strike: 0 without the talent, 1 with it. Phase fixture order (prove-10 cause): the souls are set to 2 before Soul Infusion is removed, then Purgatory is set; removing Soul Infusion while 3 souls remain lets AscensionCompat.cpp:4094-4100 recast Soul Infusion at once (>= 3 souls, no Soul Infusion) and fire the gain at the phase start, before the Soul Strike, which then gains nothing (prove-10 read 0 and 1 in both runs)."
+    },
+    {
+      "spell": 504046,
+      "kind": "metric_delta",
+      "quote": "stacking $504047u times.",
+      "trigger_spell": 500646,
+      "gate_spell": 504046,
+      "target": "dummy",
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504047
+      },
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Purgatory (a second gain adds a stack)",
+      "variant": "second_stack",
+      "label_suffix": "second_stack",
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          504047,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "Purgatory 504046 (aura 42, the trigger is scripted): ApplyAscensionReaperSoulInfusionGained (AscensionReaperTalents.cpp:668-676, called from AscensionCompat.cpp:4100) casts Purgatory 504047 when 504046 is known. 504047: Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 + 1 = +20% ($504047s1) on word 0 8388608 (Soul Bolt 500627, the Reliquary hit) and word 1 8192 (Soulrend 572342), DurationIndex 32 = 6000 ms ($504047d), StackAmount 2 ($504047u). Gain fixture copied from lot D Damned 706786 (888955710f): Soul Infusion 803031 removed and 2 Reaped Souls 500363 set at each phase start, Soul Strike 500646 (cast_power 1000) adds the third soul and AscensionCompat casts Soul Infusion. Reference search 2026-11-30: coa-history Purgatory: see refs-coa-history.txt (searched by name); nothing found beyond the tooltip and the DBC. One stack of 504047 set at each phase start: 1 after the gain without the talent, 2 with it (a gain stacks). Phase fixture order (prove-10 cause): the souls are set to 2 before Soul Infusion is removed, then Purgatory is set; removing Soul Infusion while 3 souls remain lets AscensionCompat.cpp:4094-4100 recast Soul Infusion at once (>= 3 souls, no Soul Infusion) and fire the gain at the phase start, before the Soul Strike, which then gains nothing (prove-10 read 0 and 1 in both runs)."
+    },
+    {
+      "spell": 504046,
+      "kind": "metric_delta",
+      "quote": "stacking $504047u times.",
+      "trigger_spell": 500646,
+      "gate_spell": 504046,
+      "target": "dummy",
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504047
+      },
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Purgatory (stacks cap at 2)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          504047,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2,
+      "expected": 2,
+      "observe_source": "Purgatory 504046 (aura 42, the trigger is scripted): ApplyAscensionReaperSoulInfusionGained (AscensionReaperTalents.cpp:668-676, called from AscensionCompat.cpp:4100) casts Purgatory 504047 when 504046 is known. 504047: Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 + 1 = +20% ($504047s1) on word 0 8388608 (Soul Bolt 500627, the Reliquary hit) and word 1 8192 (Soulrend 572342), DurationIndex 32 = 6000 ms ($504047d), StackAmount 2 ($504047u). Gain fixture copied from lot D Damned 706786 (888955710f): Soul Infusion 803031 removed and 2 Reaped Souls 500363 set at each phase start, Soul Strike 500646 (cast_power 1000) adds the third soul and AscensionCompat casts Soul Infusion. Reference search 2026-11-30: coa-history Purgatory: see refs-coa-history.txt (searched by name); nothing found beyond the tooltip and the DBC. Two stacks of 504047 set at each phase start: still 2 after a gain with the talent (no third stack; the second_stack entry shows a gain adds one below the cap). Phase fixture order (prove-10 cause): the souls are set to 2 before Soul Infusion is removed, then Purgatory is set; removing Soul Infusion while 3 souls remain lets AscensionCompat.cpp:4094-4100 recast Soul Infusion at once (>= 3 souls, no Soul Infusion) and fire the gain at the phase start, before the Soul Strike, which then gains nothing (prove-10 read 0 and 1 in both runs)."
+    },
+    {
+      "spell": 504046,
+      "kind": "metric_delta",
+      "quote": "When you gain Soul Infusion, the damage of your Soulrend and Reliquary of the Lost is increased by $504047s1% for $504047d,",
+      "trigger_spell": 500646,
+      "gate_spell": 504046,
+      "target": "dummy",
+      "cast_power": 1000,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 504047
+      },
+      "tolerance": 0,
+      "wait_ms": 5700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Purgatory (lasts 6 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "phase_auras": [
+        [
+          500363,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          803031,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          504047,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 600,
+      "game_time": {
+        "after": [
+          5400,
+          6000
+        ],
+        "expired": [
+          6000,
+          6600
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "observe_source": "Purgatory 504046 (aura 42, the trigger is scripted): ApplyAscensionReaperSoulInfusionGained (AscensionReaperTalents.cpp:668-676, called from AscensionCompat.cpp:4100) casts Purgatory 504047 when 504046 is known. 504047: Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 + 1 = +20% ($504047s1) on word 0 8388608 (Soul Bolt 500627, the Reliquary hit) and word 1 8192 (Soulrend 572342), DurationIndex 32 = 6000 ms ($504047d), StackAmount 2 ($504047u). Gain fixture copied from lot D Damned 706786 (888955710f): Soul Infusion 803031 removed and 2 Reaped Souls 500363 set at each phase start, Soul Strike 500646 (cast_power 1000) adds the third soul and AscensionCompat casts Soul Infusion. Reference search 2026-11-30: coa-history Purgatory: see refs-coa-history.txt (searched by name); nothing found beyond the tooltip and the DBC. Talent known in both phases, uncast before phase 0; present 5700 ms after the gain and gone 600 ms later (game time brackets 5400-6000 and 6000-6600 exclude 10% off). Phase fixture order (prove-10 cause): the souls are set to 2 before Soul Infusion is removed, then Purgatory is set; removing Soul Infusion while 3 souls remain lets AscensionCompat.cpp:4094-4100 recast Soul Infusion at once (>= 3 souls, no Soul Infusion) and fire the gain at the phase start, before the Soul Strike, which then gains nothing (prove-10 read 0 and 1 in both runs)."
+    },
+    {
+      "spell": 504046,
+      "kind": "hit_ratio",
+      "name": "Purgatory (Soulrend damage +20%)",
+      "variant": "soulrend",
+      "label_suffix": "soulrend",
+      "quote": "When you gain Soul Infusion, the damage of your Soulrend and Reliquary of the Lost is increased by $504047s1% for $504047d,",
+      "expected": 1.2,
+      "observe_spell": 572342,
+      "cast_wait_ms": 1600,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            500363,
+            3
+          ],
+          [
+            803031,
+            1
+          ],
+          [
+            504047,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "expected_source": "Purgatory 504047 Effect[0] aura 108 SPELLMOD_DAMAGE +20% on word 1 8192 = SpellFamilyFlags[1] of Soulrend 572342. Lot D Soulrend hit shape (888955710f): Soul Infusion 803031 and 3 Reaped Souls set before every trial, 823764 removes resists; one 504047 stack set in the treatment arm only (the gain itself is the gain entry). Non-critical Soulrend hits: ratio 1.2. The Reliquary part (Soul Bolt 500627, word 0) waits on gap G-3 (cast_wait_ms 5500 trial limit)."
+    },
+    {
+      "spell": 805196,
+      "kind": "metric_delta",
+      "name": "Soulrot (up to 20 stacks)",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "@s:804660:0@",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804660,
+          19,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804660,
+        "caster": "caster"
+      },
+      "before_expected": 19,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Soulrot talent 805196 (StackSoulrotWithoutRefresh, AscensionReaperTalentProcs.cpp:152-165) casts Soulrot 804660 on the victim per Deathchaser damage; 804660 StackAmount 20 ($u). Lot B Soulrot shape (prove-08: 4 stacks per Deathchaser, 4 ticks of 250 ms). 19 stacks of 804660 cast by the caster are set on the dummy at each phase start: without the talent 19 after one Deathchaser, with it 20 (one tick fills the cap; uncapped would read 23). Reference search 2026-11-30: coa-history Soulrot: 109 APPLIED_DOSE in 1 log (no stack count above 20 read); nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 573053,
+      "kind": "hit_period",
+      "name": "Deathchaser (repeats every 0.25 sec)",
+      "variant": "period",
+      "label_suffix": "period",
+      "quote": "repeating every $t1 sec for $d, and generates Runic Power.",
+      "trigger_spell": 573053,
+      "hit_spell": 573053,
+      "expected_ms": 250,
+      "window": [
+        0,
+        1200
+      ],
+      "poll_ms": 10,
+      "fixtures": [
+        [
+          803031,
+          "caster"
+        ],
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "observe_source": "Deathchaser 573053: Effect[0] aura 3 PERIODIC_DAMAGE EffectAmplitude 250 ($t1 = 0.25 sec), DurationIndex 36 = 1000 ms ($d), Effect[1] 64 TRIGGER_SPELL 359009 (Energize Runic Power, Effect[0] 30 MiscValue 6, BasePoints 139 + 1 = 140 raw = 14 Runic Power), CasterAuraSpell 803031 (Soul Infusion set with 3 Reaped Souls, lot D shape) and 823764 against the dummy's resists. Reference search 2026-11-30: coa-history Deathchaser by name: see refs-coa-history.txt; nothing found beyond the tooltip and the DBC. Ticks of 573053 on the dummy polled every 10 ms over 1200 ms after the cast; mean period 250 ms +- 5%."
+    },
+    {
+      "spell": 573053,
+      "kind": "metric_delta",
+      "name": "Deathchaser (lasts 1 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "repeating every $t1 sec for $d, and generates Runic Power.",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 573053,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 920,
+      "expiry_wait_ms": 140,
+      "game_time": {
+        "after": [
+          900,
+          1000
+        ],
+        "expired": [
+          1000,
+          1100
+        ]
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Deathchaser 573053: Effect[0] aura 3 PERIODIC_DAMAGE EffectAmplitude 250 ($t1 = 0.25 sec), DurationIndex 36 = 1000 ms ($d), Effect[1] 64 TRIGGER_SPELL 359009 (Energize Runic Power, Effect[0] 30 MiscValue 6, BasePoints 139 + 1 = 140 raw = 14 Runic Power), CasterAuraSpell 803031 (Soul Infusion set with 3 Reaped Souls, lot D shape) and 823764 against the dummy's resists. Reference search 2026-11-30: coa-history Deathchaser by name: see refs-coa-history.txt; nothing found beyond the tooltip and the DBC. Uncast before phase 0; present 920 ms after the cast, gone 140 ms later (game time brackets 900-1000 and 1000-1100 exclude 10% off)."
+    },
+    {
+      "spell": 573053,
+      "kind": "metric_delta",
+      "name": "Deathchaser (generates Runic Power)",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "repeating every $t1 sec for $d, and generates Runic Power.",
+      "trigger_spell": 573053,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Soul",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 359009,
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 195,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Deathchaser 573053: Effect[0] aura 3 PERIODIC_DAMAGE EffectAmplitude 250 ($t1 = 0.25 sec), DurationIndex 36 = 1000 ms ($d), Effect[1] 64 TRIGGER_SPELL 359009 (Energize Runic Power, Effect[0] 30 MiscValue 6, BasePoints 139 + 1 = 140 raw = 14 Runic Power), CasterAuraSpell 803031 (Soul Infusion set with 3 Reaped Souls, lot D shape) and 823764 against the dummy's resists. Reference search 2026-11-30: coa-history Deathchaser by name: see refs-coa-history.txt; nothing found beyond the tooltip and the DBC. 359009 EffectDieSides[0] 111: the energize rolls 140..250 raw (its name 'Energize Runic Power +14-25'); prove-10 read the power bar at 249 and 176 (inside the roll range), so the energize log of 359009 on the caster is read instead: 0 uncast, a total between 140 and 250 after one cast (expected 195 = mean roll).",
+      "after_at_least": 140,
+      "after_at_most": 250
+    },
+    {
+      "spell": 804004,
+      "kind": "metric_delta",
+      "name": "Soulbender (more Runic Power from Deathchaser)",
+      "variant": "runic_power",
+      "label_suffix": "runic_power",
+      "quote": "Significantly increases the Runic Power generated by Deathchaser.",
+      "trigger_spell": 573053,
+      "gate_spell": 804004,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 355463,
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "M-r1-15 direction with a control arm: Soulbender 804004 Effect[0] aura 42 PROC_TRIGGER_SPELL 355463 (Energize Runic Power +10, BasePoints 99 + 1 = 100 raw, no die roll); reaper_spell_contracts (AscensionReaperSpellContracts.cpp:45-50) sets ProcFlags DONE_SPELL_MELEE_DMG_CLASS and the class mask word 0 4 (Deathchaser 573053 SpellFamilyFlags[0] 4). Deathchaser cast in both phases; the energize log of 355463 on the caster reads 0 without the talent and 100 with it. The base energize 359009 rolls 140..250 (DieSides 111), so the bar read of prove-10 (control 223 and 140, treatment 333 and 283) cannot separate the two arms per cast; the extra 100 per cast is the recorded factor (+100 raw = +10 Runic Power over the base 14-25, about +51% at the mean roll 195). 'Significantly' has no number. Reference search 2026-11-30: coa-history Soulbender and 355463: 0 events in 186 logs."
+    },
+    {
+      "spell": 561170,
+      "kind": "metric_delta",
+      "name": "Spectre (Ghost Claw slows the dummy by 40%)",
+      "variant": "ghost_claw_slow",
+      "label_suffix": "ghost_claw_slow",
+      "quote": "@s:803986:0@",
+      "trigger_spell": 803985,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.685716,
+      "tolerance": 0.0001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shape copied from lot A Ghost Claw 803985 slow (feat/reaper-conformance-lot-a, proven there): Ghost Claw 803985 Effect[0] aura 33, BasePoints -41 + 1 = -40 ($803985s1), DurationIndex 31 = 8000 ms. Dummy 36 run speed 1.14286 uncast, 1.14286 x 0.6 = 0.685716 1000 ms after a real cast; 823764 removes the dummy's resists. The steal part (803986 +40% on the caster) and the 8 sec bracket are lot A's 803985 rows. Reference search 2026-11-30: coa-history 803985: see lot A; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561170,
+      "kind": "metric_delta",
+      "name": "Spectre (Withering Touch always applies Ghost Claw)",
+      "variant": "withering_ghost_claw",
+      "label_suffix": "withering_ghost_claw",
+      "quote": "In addition, Withering Touch will now always apply Ghost Claw to the target.",
+      "trigger_spell": 573071,
+      "gate_spell": 561170,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "weapon_set": "Soul",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500363,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803985,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spectre 561170 Effect[1] aura 42 PROC_TRIGGER_SPELL 803985 (Ghost Claw), proc filter AscensionReaperTalentProcs.h:30 {561170, {{573071}}} (Withering Touch only). Withering Touch 573071 has no Ghost Claw effect of its own. Withering Touch needs Soul Infusion 803031 (set with 3 Reaped Souls each phase, lot D shape); 823764 removes the 12% binary resist of the dummy (lot D armor entry). Ghost Claw 803985 by the caster on the dummy 1000 ms after the cast: 0 without the talent, 1 with it. 'Always' is one cast per phase here; the resist is removed, so a single miss would be a defect read. Reference search 2026-11-30: coa-history Spectre/Ghost Claw: see refs-coa-history.txt; nothing found beyond the tooltip and the DBC."
+    },
+    {
+      "spell": 561170,
+      "name": "Spectre (Ghost Claw (steals 40% movement speed))",
+      "kind": "metric_delta",
+      "variant": "ghost_claw_steal",
+      "label_suffix": "ghost_claw_steal",
+      "quote": "@s:803986:0@",
+      "trigger_spell": 803985,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.4,
+      "tolerance": 0.0001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Shape copied from lot A Ghost Claw 803985 steal (feat/reaper-conformance-lot-a 5482649fb6, proven there) onto the Spectre 561170 clause @s:803986:0@. Ghost Claw 803985 Effect[1] 64 triggers 803986 on the caster (Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 39 + 1 = +40%, the stolen $s1%). Caster run_speed_rate 1.0 uncast, 1.4 1000 ms after a real cast (tolerance 0.0001)."
+    },
+    {
+      "spell": 561170,
+      "name": "Spectre (Ghost Claw (slow lasts 8 sec))",
+      "kind": "metric_delta",
+      "variant": "ghost_claw_slow_lasts",
+      "label_suffix": "ghost_claw_slow_lasts",
+      "quote": "@s:803986:0@",
+      "trigger_spell": 803985,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803985
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7850,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 650,
+      "game_time": {
+        "after": [
+          7850,
+          8250
+        ],
+        "expired": [
+          8250,
+          8650
+        ]
+      },
+      "observe_source": "Shape copied from lot A Ghost Claw 803985 slow_lasts (feat/reaper-conformance-lot-a 5482649fb6, proven there) onto the Spectre 561170 clause @s:803986:0@. Ghost Claw 803985 DurationIndex 31 = 8000 ms ($d), timed from the landing: the claw is a missile (Spell.dbc Speed 20 yd/s), so at the melee placement it lands about 250 ms after the cast (prove-05 diagnostic: 7732 and 7729 ms remaining 500 ms after the cast; Wraith Claw 807234 at Speed 40 lands about 120 ms after it and its bracket from the cast passed). Read present 7850 ms after the cast (about 7600 ms after landing) and gone at about 8500 ms (about 8250 ms after landing); the game-time windows are the G-19 band (400 ms) shifted by the 250 ms flight. 0 uncast."
     }
   ],
   "player_observations": [],
