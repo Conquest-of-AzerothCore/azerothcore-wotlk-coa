@@ -5489,6 +5489,176 @@
       "expire_ms": 16000,
       "void_on_cast_failure": true,
       "observe_source": "Owner rule 2026-11-30 (trust order live > DBC > text) and Q-r5-3: the server keeps the DBC duration of the granted stack 807416, DurationIndex 8 = 15000 ms (SpellDuration.dbc); the tooltip token $805709d (805709 DurationIndex 18 = 20000 ms) is text to align later. Remaining duration of 807416 500 ms after one Reap 573303: 0 without the talent, 15000 - 500 = 14500 with it."
+    },
+    {
+      "spell": 504269,
+      "kind": "metric_delta",
+      "name": "The Grim Reaper (a kill refunds a Wraith Claw charge)",
+      "variant": "kill_refund",
+      "label_suffix": "kill_refund",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 60235,
+      "gate_timing": "start",
+      "learn": [
+        807234
+      ],
+      "target": "caster",
+      "setup_casts": [
+        807234,
+        92559
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 807234
+      },
+      "before_expected": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Wraith Claw 807234 (embedded @s:807234:0@; 2 charges, SpellCharges 807234 -> category 151): reaper_ghost_claw_kill_reset (AscensionReaperGhostClaw.cpp:28-38) calls RestoreSpellCharge on a kill for a known charged Ghost Claw spell. After phase: one Wraith Claw at the Kobold (no damage effect), then Void Zone 92559 kills a 100-health Kobold Vermin 6 at the class level (corpse fixture): charges read 2 (spent 1, refunded 1). Control kill_refund_control reads 1.",
+      "setup_target": "corpse"
+    },
+    {
+      "spell": 504269,
+      "kind": "metric_delta",
+      "name": "The Grim Reaper (control: no refund without a kill)",
+      "variant": "kill_refund_control",
+      "label_suffix": "kill_refund_control",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 60235,
+      "gate_timing": "start",
+      "learn": [
+        807234
+      ],
+      "target": "caster",
+      "setup_casts": [
+        807234
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 807234
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Contrast of kill_refund: one Wraith Claw at the dummy and no kill; charges read 1 about 2000 ms later (recharge 15000 ms).",
+      "select_dummy": true
+    },
+    {
+      "spell": 504269,
+      "kind": "metric_delta",
+      "name": "The Grim Reaper (the refunded charge is spent by a follow-up Wraith Claw)",
+      "variant": "kill_refund_spend",
+      "label_suffix": "kill_refund_spend",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 807234,
+      "gate_timing": "start",
+      "learn": [
+        807234
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        807234,
+        92559
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807234
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "M-r6-9 (a), ADR 1411/1399: a refund counts as behaviour only through a cast that spends it. Wraith Claw 807234 has 2 charges (SpellCharges category 151, 15000 ms recharge). With setup_only_after the before phase casts the timed Wraith Claw once at the dummy (1 completed cast, 1 charge left). After phase: one Wraith Claw at a 100-health Kobold Vermin 6 (no damage effect) spends the last charge, Void Zone 92559 kills the Kobold, reaper_ghost_claw_kill_reset (AscensionReaperGhostClaw.cpp:28-38) restores one charge, and the timed Wraith Claw at the dummy spends it: completed casts read 3 (1 before). Control kill_refund_spend_control: no kill, no charge left, the timed cast is refused: 2. All casts fall inside the first 15000 ms recharge.",
+      "setup_target": "corpse",
+      "select_dummy": true
+    },
+    {
+      "spell": 504269,
+      "kind": "metric_delta",
+      "name": "The Grim Reaper (control: without a kill no charge is left to spend)",
+      "variant": "kill_refund_spend_control",
+      "label_suffix": "kill_refund_spend_control",
+      "quote": "@s:807234:0@",
+      "trigger_spell": 807234,
+      "gate_timing": "start",
+      "learn": [
+        807234
+      ],
+      "target": "dummy",
+      "setup_casts": [
+        807234
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807234
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Contrast of kill_refund_spend: before cast (1 charge left), one Wraith Claw at the dummy spends the last charge, no kill; the timed Wraith Claw is refused (no charge, recharge 15000 ms): completed casts 1 before, 2 after.",
+      "setup_target": "dummy",
+      "select_dummy": true
     }
   ],
   "player_observations": [],
