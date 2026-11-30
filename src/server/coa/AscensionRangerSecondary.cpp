@@ -1,16 +1,62 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "CellImpl.h"
+#include "GridNotifiers.h"
+#include "GridNotifiersImpl.h"
 #include "Item.h"
 #include "Player.h"
+#include "SpellAuraEffects.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellAuras.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
+#include <map>
+#include <mutex>
 
 namespace
 {
 constexpr uint32 AdvantageCompanions[] = {520614, 704337, 801429, 801700, 802612};
+constexpr uint32 NeurotoxinSilence = 500616;
+constexpr uint32 AdvantageSilenceDuration = 704337;
+constexpr uint32 Skydiver = 800684;
+constexpr uint32 Backstep = 800685;
+constexpr uint32 WoodlandStalker = 705034;
+constexpr uint32 SkullpiercerChain = 802036;
+constexpr uint32 DustToss = 807820;
+constexpr int32 GuaranteedMeleeMiss = 10001;
+
+std::mutex neurotoxinSilenceLock;
+std::map<std::pair<ObjectGuid, ObjectGuid>, int32> neurotoxinSilenceBonus;
+
+int32 AdvantageSilenceBonus(Unit const* caster)
+{
+    AuraEffect const* effect = caster->GetAuraEffect(AdvantageSilenceDuration, EFFECT_0, caster->GetGUID());
+    SpellInfo const* silence = sSpellMgr->GetSpellInfo(NeurotoxinSilence);
+    if (!effect || !silence || effect->GetMiscValue() != SPELLMOD_DURATION || !effect->IsAffectedOnSpell(silence))
+        return 0;
+    return std::max(0, effect->GetAmount());
+}
+
+void CaptureNeurotoxinSilence(Unit const* caster, Unit const* target)
+{
+    std::lock_guard<std::mutex> lock(neurotoxinSilenceLock);
+    if (neurotoxinSilenceBonus.size() > 4096)
+        neurotoxinSilenceBonus.clear();
+    neurotoxinSilenceBonus[{caster->GetGUID(), target->GetGUID()}] = AdvantageSilenceBonus(caster);
+}
+
+int32 TakeNeurotoxinSilence(ObjectGuid caster, ObjectGuid target)
+{
+    std::lock_guard<std::mutex> lock(neurotoxinSilenceLock);
+    auto itr = neurotoxinSilenceBonus.find({caster, target});
+    if (itr == neurotoxinSilenceBonus.end())
+        return 0;
+    int32 bonus = itr->second;
+    neurotoxinSilenceBonus.erase(itr);
+    return bonus;
+}
 
 class aura_ascension_ranger_advantage : public AuraScript
 {
@@ -57,19 +103,54 @@ class ranger_secondary_hits : public AllSpellScript
 {
 public:
     ranger_secondary_hits() : AllSpellScript("ranger_secondary_hits",
-        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_HIT_RESULT}) { }
+        {ALLSPELLHOOK_ON_BEFORE_EFFECTS, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CALC_MAX_DURATION}) { }
+
+    void OnCalcMaxDuration(Aura const* aura, int32& duration) override
+    {
+        if (aura->GetId() == Skydiver)
+        {
+            GiveSkydiverBackstepLifetime(aura, duration);
+            return;
+        }
+        if (aura->GetId() != NeurotoxinSilence || duration <= 0 || aura->GetType() != UNIT_AURA_TYPE)
+            return;
+        int32 const captured = TakeNeurotoxinSilence(aura->GetCasterGUID(), aura->GetOwner()->GetGUID());
+        Unit const* caster = aura->GetCaster();
+        int32 const remaining = caster ? AdvantageSilenceBonus(caster) : 0;
+        if (captured > remaining)
+            duration += captured - remaining;
+    }
+
+    static void GiveSkydiverBackstepLifetime(Aura const* aura, int32& duration)
+    {
+        if (duration != 0)
+            return;
+        Unit const* caster = aura->GetCaster();
+        SpellInfo const* backstep = sSpellMgr->GetSpellInfo(Backstep);
+        if (caster && backstep && caster->HasAura(WoodlandStalker))
+            duration = backstep->GetMaxDuration();
+    }
 
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
     {
+        if (info->Id == NeurotoxinSilence && caster->IsPlayer() && caster->getClass() == CLASS_RANGER)
+            if (Unit* target = spell->m_targets.GetUnitTarget())
+                CaptureNeurotoxinSilence(caster, target);
         if (caster->IsPlayer() && caster->getClass() == CLASS_RANGER && info->SpellFamilyName == 27 &&
             !spell->IsTriggered() && sSpellMgr->GetFirstSpellInChain(info->Id) == 804712)
             if (Aura const* advantage = caster->GetAura(804329, caster->GetGUID()))
                 spell->SetScriptValue(801935, 2000 * advantage->GetStackAmount());
+        if (caster->IsPlayer() && caster->getClass() == CLASS_RANGER && info->SpellFamilyName == 27 &&
+            !spell->IsTriggered() && sSpellMgr->GetFirstSpellInChain(info->Id) == SkullpiercerChain)
+            if (Aura const* skydiver = caster->GetAura(Skydiver, caster->GetGUID()))
+                spell->SetScriptValue(Skydiver, skydiver->GetStackAmount());
     }
 
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32, uint32, bool) override
     {
         Player* player = spell->GetCaster()->ToPlayer();
+        if (player && target && spell->GetSpellInfo()->Id == NeurotoxinSilence)
+            TakeNeurotoxinSilence(player->GetGUID(), target->GetGUID());
         if (!player || player->getClass() != CLASS_RANGER || spell->GetSpellInfo()->SpellFamilyName != 27 ||
             miss != SPELL_MISS_NONE || !target || target == player || player->IsFriendlyTo(target))
             return;
@@ -119,7 +200,7 @@ public:
             info->ProcFlags |= PROC_FLAG_DONE_MELEE_AUTO_ATTACK | PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS;
         if (info->Id == 560805)
             info->ExcludeTargetAuraSpell = 570167;
-        if (info->Id == 801935)
+        if (info->Id == 801935 || info->Id == 586212 || info->Id == 500104 || info->Id == 801472)
             info->UseRangedAttackPowerForDamage = true;
         if (info->Id == 705039 && info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_MOD_INCREASE_ENERGY_PERCENT &&
             info->Effects[EFFECT_0].MiscValue == POWER_FOCUS)
@@ -175,6 +256,77 @@ class spell_ascension_ranger_whipvine_targets : public SpellScript
     }
 };
 
+class spell_ascension_ranger_area_extra_targets : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_ranger_area_extra_targets);
+
+    void ExcludePrimary(std::list<WorldObject*>& targets)
+    {
+        if (Unit* primary = GetExplTargetUnit())
+            targets.remove(primary);
+    }
+
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(
+            spell_ascension_ranger_area_extra_targets::ExcludePrimary, EFFECT_0, TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
+
+class aura_ascension_ranger_freedom_recipients : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_ranger_freedom_recipients);
+
+    bool IsAmongNearest(Unit* target)
+    {
+        Unit* owner = GetUnitOwner();
+        uint32 const cap = GetSpellInfo()->MaxAffectedTargets;
+        if (target == owner || !cap)
+            return true;
+
+        float const radius = GetSpellInfo()->Effects[EFFECT_0].CalcRadius(GetCaster());
+        std::list<Unit*> allies;
+        Acore::AnyGroupedUnitInObjectRangeCheck check(owner, owner, radius, true);
+        Acore::UnitListSearcher<Acore::AnyGroupedUnitInObjectRangeCheck> searcher(owner, allies, check);
+        Cell::VisitObjects(owner, searcher, radius);
+        allies.remove(owner);
+        allies.remove_if([this, owner](Unit* ally)
+        {
+            return !sScriptMgr->CanUnitAssist(owner, ally, GetSpellInfo());
+        });
+        if (allies.size() < cap)
+            return true;
+
+        allies.sort([owner](Unit const* left, Unit const* right)
+        {
+            float const leftDistance = owner->GetExactDistSq(left);
+            float const rightDistance = owner->GetExactDistSq(right);
+            return leftDistance != rightDistance ? leftDistance < rightDistance : left->GetGUID() < right->GetGUID();
+        });
+        allies.resize(cap - 1);
+        return std::find(allies.begin(), allies.end(), target) != allies.end();
+    }
+
+    void Register() override
+    {
+        DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_ranger_freedom_recipients::IsAmongNearest);
+    }
+};
+
+class ranger_dust_toss_miss : public UnitScript
+{
+public:
+    ranger_dust_toss_miss() : UnitScript("ranger_dust_toss_miss", true,
+        {UNITHOOK_ON_BEFORE_ROLL_MELEE_OUTCOME_AGAINST}) { }
+
+    void OnBeforeRollMeleeOutcomeAgainst(Unit const* attacker, Unit const*, WeaponAttackType, int32&, int32&, int32&,
+        int32&, int32&, int32& miss, int32&, int32&, int32&) override
+    {
+        if (attacker && attacker->HasAura(DustToss))
+            miss = GuaranteedMeleeMiss;
+    }
+};
+
 class spell_ascension_ranger_polearm_gate : public SpellScript
 {
     PrepareSpellScript(spell_ascension_ranger_polearm_gate);
@@ -199,6 +351,9 @@ void AddSC_AscensionRangerSecondary()
     RegisterSpellScript(aura_ascension_ranger_advantage);
     new ranger_secondary_hits();
     new ranger_secondary_contracts();
+    new ranger_dust_toss_miss();
+    RegisterSpellScript(spell_ascension_ranger_area_extra_targets);
+    RegisterSpellScript(aura_ascension_ranger_freedom_recipients);
     RegisterSpellScript(spell_ascension_ranger_polearm_gate);
     RegisterSpellScript(spell_ascension_ranger_whipvine_targets);
 }

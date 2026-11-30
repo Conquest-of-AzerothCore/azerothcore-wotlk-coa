@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "name": "The Wondrous Wisdomball lists only quests of its own dungeon that take place inside it (#14274)",
+  "contract": "#14274: the ball offered every quest with a dungeon's QuestSortID inside that dungeon. 167 Oh Brother. . . and 168 Collecting Memories carry The Deadmines' sort (1581), but their items (1875 Thistlenettle's Badge, 1894 Miners' Union Card) drop only from Foreman Thistlenettle 626 and the undead miners 623-625 in the outdoor mine on map 0. Rule (maintainer decision): the ball lists only quests of the dungeon it is in, and only when they take place there. A quest whose item or kill objectives have known sources (creature or chest loot, also through references, creature and gameobject spawns, kill credits) and none of them on the dungeon's map is neither offered nor listed as carried; a quest whose objectives have no known source keeps its old treatment. Inside a dungeon a carried quest of another dungeon (1221 Blueleaf Tubers, Razorfen Kraul) is not listed. 166, 214 and 2040 are still offered and a carried 166 is listed.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "seeker",
+      "race": 1,
+      "class": 1,
+      "level": 20
+    }
+  ],
+  "location": {
+    "map": 36,
+    "x": -16.4,
+    "y": -383.07,
+    "z": 61.78,
+    "o": 1.86,
+    "ignore_access": true
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the Deadmines settle",
+      "ms": 8000
+    },
+    {
+      "action": "add_item",
+      "label": "Obtain the companion, as a purchase would",
+      "actor": "seeker",
+      "item": 101169,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "label": "Using the item teaches its summon",
+      "actor": "seeker",
+      "item": 101169,
+      "spell": 55884
+    },
+    {
+      "action": "assert",
+      "label": "The summon is learned",
+      "actor": "seeker",
+      "metric": "knows_spell",
+      "spell": 83050,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "Summon the ball in the Deadmines",
+      "actor": "seeker",
+      "spell": 83050
+    },
+    {
+      "action": "wait",
+      "label": "Let the summon land",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The cast produced a creature this character owns",
+      "actor": "seeker",
+      "metric": "owned_creature_count",
+      "entry": 79025,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: The Defias Brotherhood is offered",
+      "actor": "seeker",
+      "metric": "ball_offers_quest",
+      "quest": 166,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Red Silk Bandanas is offered",
+      "actor": "seeker",
+      "metric": "ball_offers_quest",
+      "quest": 214,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Underground Assault is offered",
+      "actor": "seeker",
+      "metric": "ball_offers_quest",
+      "quest": 2040,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Oh Brother. . . (Thistlenettle outside the dungeon) is not offered",
+      "actor": "seeker",
+      "metric": "ball_offers_quest",
+      "quest": 167,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Collecting Memories (miners outside the dungeon) is not offered",
+      "actor": "seeker",
+      "metric": "ball_offers_quest",
+      "quest": 168,
+      "equals": 0
+    },
+    {
+      "action": "quest_accept",
+      "label": "Try to take Collecting Memories anyway, as a hostile client would",
+      "actor": "seeker",
+      "quest": 168,
+      "entry": 79025
+    },
+    {
+      "action": "assert",
+      "label": "The ball refuses it",
+      "actor": "seeker",
+      "metric": "quest_status",
+      "quest": 168,
+      "equals": 0
+    },
+    {
+      "action": "prepare_quest",
+      "label": "Carry Oh Brother. . ., as Wilder Thistlenettle gives it in Stormwind",
+      "actor": "seeker",
+      "quest": 167
+    },
+    {
+      "action": "assert",
+      "label": "It is in the log",
+      "actor": "seeker",
+      "metric": "quest_status",
+      "quest": 167,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The ball does not list it as carried",
+      "actor": "seeker",
+      "metric": "ball_carried_quest",
+      "quest": 167,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "prepare_quest",
+      "label": "Carry The Defias Brotherhood",
+      "actor": "seeker",
+      "quest": 166
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Deadmines quest is listed as carried",
+      "actor": "seeker",
+      "metric": "ball_carried_quest",
+      "quest": 166,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "prepare_quest",
+      "label": "Carry Blueleaf Tubers, a Razorfen Kraul quest",
+      "actor": "seeker",
+      "quest": 1221
+    },
+    {
+      "action": "assert",
+      "label": "It is in the log",
+      "actor": "seeker",
+      "metric": "quest_status",
+      "quest": 1221,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: inside the Deadmines the Razorfen Kraul quest is not listed",
+      "actor": "seeker",
+      "metric": "ball_carried_quest",
+      "quest": 1221,
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

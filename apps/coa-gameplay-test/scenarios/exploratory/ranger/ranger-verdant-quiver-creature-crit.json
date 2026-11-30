@@ -1,0 +1,8363 @@
+{
+  "schema": 1,
+  "name": "Ranger Verdant Quiver critical strike chance against Beasts and Dragonkin (803747)",
+  "contract": "Exploratory reproduction for the fix lane (Verdant Quiver 803747, lead from Ranger ADR 0005). Verdant Quiver \"Increases your damage against Beasts and Dragonkin by $s1% and your critical strike chance against them by $s2%.\" Effect[1] aura 169 SPELL_AURA_MOD_CRIT_PERCENT_VERSUS MiscValue 3 BasePoints 4 ($s2 = 5), the shape Hunting Quiver 800262 had before ADR 0005. Two level-60 Rangers with the Daggers set and bow 3027: verdant (Verdant Quiver learned and cast) and hunting (Hunting Quiver learned and cast, the positive control of the ADR 0005 path). Reads spell_taken_crit_chance and spell_critical_damage of Quick Shot 572732 against a Beast 17525, a Dragonkin 149 and a Humanoid 6 before and after the cast, then 200 Quick Shots per arm at its Beast and their critical hits. No judgement.",
+  "timeout_ms": 600000,
+  "players": [
+    {
+      "id": "verdant",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "hunting",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "verdant_beast",
+      "owner": "verdant",
+      "entry": 17525,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 15.0,
+      "dy": 4.0
+    },
+    {
+      "id": "verdant_dragonkin",
+      "owner": "verdant",
+      "entry": 149,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 0.0,
+      "dy": 15.0
+    },
+    {
+      "id": "verdant_humanoid",
+      "owner": "verdant",
+      "entry": 6,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": -15.0,
+      "dy": 4.0
+    },
+    {
+      "id": "hunting_beast",
+      "owner": "hunting",
+      "entry": 17525,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 15.0,
+      "dy": -4.0
+    },
+    {
+      "id": "hunting_dragonkin",
+      "owner": "hunting",
+      "entry": 149,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 0.0,
+      "dy": -15.0
+    },
+    {
+      "id": "hunting_humanoid",
+      "owner": "hunting",
+      "entry": 6,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": -15.0,
+      "dy": -4.0
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "settle"
+    },
+    {
+      "action": "add_item",
+      "actor": "verdant",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "verdant",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "verdant",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "verdant",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "verdant",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "verdant",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "verdant",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "verdant",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "verdant",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "verdant",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "verdant",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "verdant",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "verdant",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "add_item",
+      "actor": "hunting",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "hunting",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "hunting",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "hunting",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "hunting",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "hunting",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "hunting",
+      "skill": 76,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "hunting",
+      "skill": 77,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "hunting",
+      "skill": 78,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "hunting",
+      "skill": 173,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "hunting",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "hunting",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "hunting",
+      "skill": 43,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "verdant before spell_taken_crit_chance beast",
+      "actor": "verdant",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "verdant_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant before spell_critical_damage beast",
+      "actor": "verdant",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "verdant_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant before spell_taken_crit_chance dragonkin",
+      "actor": "verdant",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "verdant_dragonkin",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant before spell_critical_damage dragonkin",
+      "actor": "verdant",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "verdant_dragonkin",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant before spell_taken_crit_chance humanoid",
+      "actor": "verdant",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "verdant_humanoid",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant before spell_critical_damage humanoid",
+      "actor": "verdant",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "verdant_humanoid",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant before aura 803747",
+      "actor": "verdant",
+      "metric": "aura",
+      "spell": 803747,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant before aura 800262",
+      "actor": "verdant",
+      "metric": "aura",
+      "spell": 800262,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting before spell_taken_crit_chance beast",
+      "actor": "hunting",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "hunting_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting before spell_critical_damage beast",
+      "actor": "hunting",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "hunting_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting before spell_taken_crit_chance dragonkin",
+      "actor": "hunting",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "hunting_dragonkin",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting before spell_critical_damage dragonkin",
+      "actor": "hunting",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "hunting_dragonkin",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting before spell_taken_crit_chance humanoid",
+      "actor": "hunting",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "hunting_humanoid",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting before spell_critical_damage humanoid",
+      "actor": "hunting",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "hunting_humanoid",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting before aura 803747",
+      "actor": "hunting",
+      "metric": "aura",
+      "spell": 803747,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting before aura 800262",
+      "actor": "hunting",
+      "metric": "aura",
+      "spell": 800262,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "learn",
+      "actor": "verdant",
+      "spell": 803747
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 803747
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 803747,
+      "target": "verdant"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "verdant cast_failure 803747",
+      "actor": "verdant",
+      "metric": "cast_failure",
+      "spell": 803747,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant knows_spell 803747",
+      "actor": "verdant",
+      "metric": "knows_spell",
+      "spell": 803747,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "learn",
+      "actor": "hunting",
+      "spell": 800262
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 800262
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 800262,
+      "target": "hunting"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "hunting cast_failure 800262",
+      "actor": "hunting",
+      "metric": "cast_failure",
+      "spell": 800262,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting knows_spell 800262",
+      "actor": "hunting",
+      "metric": "knows_spell",
+      "spell": 800262,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant after spell_taken_crit_chance beast",
+      "actor": "verdant",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "verdant_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant after spell_critical_damage beast",
+      "actor": "verdant",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "verdant_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant after spell_taken_crit_chance dragonkin",
+      "actor": "verdant",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "verdant_dragonkin",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant after spell_critical_damage dragonkin",
+      "actor": "verdant",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "verdant_dragonkin",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant after spell_taken_crit_chance humanoid",
+      "actor": "verdant",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "verdant_humanoid",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant after spell_critical_damage humanoid",
+      "actor": "verdant",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "verdant_humanoid",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant after aura 803747",
+      "actor": "verdant",
+      "metric": "aura",
+      "spell": 803747,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant after aura 800262",
+      "actor": "verdant",
+      "metric": "aura",
+      "spell": 800262,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting after spell_taken_crit_chance beast",
+      "actor": "hunting",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "hunting_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting after spell_critical_damage beast",
+      "actor": "hunting",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "hunting_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting after spell_taken_crit_chance dragonkin",
+      "actor": "hunting",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "hunting_dragonkin",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting after spell_critical_damage dragonkin",
+      "actor": "hunting",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "hunting_dragonkin",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting after spell_taken_crit_chance humanoid",
+      "actor": "hunting",
+      "metric": "spell_taken_crit_chance",
+      "spell": 572732,
+      "target": "hunting_humanoid",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting after spell_critical_damage humanoid",
+      "actor": "hunting",
+      "metric": "spell_critical_damage",
+      "spell": 572732,
+      "target": "hunting_humanoid",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting after aura 803747",
+      "actor": "hunting",
+      "metric": "aura",
+      "spell": 803747,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting after aura 800262",
+      "actor": "hunting",
+      "metric": "aura",
+      "spell": 800262,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant beast crits start",
+      "actor": "verdant",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "verdant_beast",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting beast crits start",
+      "actor": "hunting",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "hunting_beast",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "verdant",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "verdant",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "verdant",
+      "spell": 572732,
+      "target": "verdant_beast"
+    },
+    {
+      "action": "set_power",
+      "actor": "hunting",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "hunting",
+      "spell": 572732
+    },
+    {
+      "action": "cast",
+      "actor": "hunting",
+      "spell": 572732,
+      "target": "hunting_beast"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "verdant beast hits end",
+      "actor": "verdant",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "verdant_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant beast crits end",
+      "actor": "verdant",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "verdant_beast",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "verdant cast_failure 572732",
+      "actor": "verdant",
+      "metric": "cast_failure",
+      "spell": 572732,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting beast hits end",
+      "actor": "hunting",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "hunting_beast",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting beast crits end",
+      "actor": "hunting",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "hunting_beast",
+      "critical": true,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "hunting cast_failure 572732",
+      "actor": "hunting",
+      "metric": "cast_failure",
+      "spell": 572732,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    }
+  ]
+}

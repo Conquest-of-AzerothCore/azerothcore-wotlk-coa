@@ -793,6 +793,47 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'creature_scaling must be boolean'):
                 run.validate(scenario)
 
+    def test_dungeon_difficulty_accepts_heroic_percentages_in_range(self):
+        for value in ({'heroic': {}}, {'heroic': {'health': 150}},
+                      {'heroic': {'health': 5, 'physical_damage': 1100, 'magic_damage': 50.5}}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['dungeon_difficulty'] = value
+            self.assertIs(run.validate(scenario), scenario)
+        for value, error in (({}, 'dungeon_difficulty'), ({'heroic': 150}, 'dungeon_difficulty.heroic'),
+                             ({'mythic': {}}, 'dungeon_difficulty'),
+                             ({'heroic': {'armor': 100}}, 'dungeon_difficulty.heroic'),
+                             ({'heroic': {'health': 4}}, 'dungeon_difficulty.heroic.health: value is too small'),
+                             ({'heroic': {'magic_damage': 1101}}, 'heroic.magic_damage: value is too large'),
+                             ({'heroic': {'physical_damage': '200'}}, 'physical_damage: expected a finite number'),
+                             ({'heroic': {'health': True}}, 'health: expected a finite number')):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['dungeon_difficulty'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, error):
+                run.validate(scenario)
+
+    def test_dungeon_difficulty_accepts_per_map_overrides(self):
+        for value in ({'heroic': {'maps': {}}}, {'heroic': {'maps': {'34': {}}}},
+                      {'heroic': {'health': 120, 'maps': {'34': {'health': 150, 'physical_damage': 200,
+                                                                  'magic_damage': 50.5},
+                                                          '4294967295': {'health': 5}}}}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['dungeon_difficulty'] = value
+            self.assertIs(run.validate(scenario), scenario)
+        for value, error in (({'heroic': {'maps': []}}, 'heroic.maps: expected an object'),
+                             ({'heroic': {'maps': {'Stockade': {}}}}, 'heroic.maps.Stockade: the key must be a map id'),
+                             ({'heroic': {'maps': {'0': {}}}}, 'heroic.maps.0: the key must be a map id'),
+                             ({'heroic': {'maps': {'-34': {}}}}, 'heroic.maps.-34: the key must be a map id'),
+                             ({'heroic': {'maps': {'4294967296': {}}}}, 'the key must be a map id'),
+                             ({'heroic': {'maps': {'34': 150}}}, 'heroic.maps.34: expected an object'),
+                             ({'heroic': {'maps': {'34': {'armor': 100}}}}, 'heroic.maps.34: unknown fields'),
+                             ({'heroic': {'maps': {'34': {'health': 4}}}}, 'maps.34.health: value is too small'),
+                             ({'heroic': {'maps': {'34': {'magic_damage': 1101}}}}, 'maps.34.magic_damage: value is'),
+                             ({'heroic': {'maps': {'34': {'health': '150'}}}}, 'maps.34.health: expected a finite')):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['dungeon_difficulty'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, error):
+                run.validate(scenario)
+
     def test_vanity_ownership_needs_unlock_all_and_accepts_starter_item_ids(self):
         for value in ({'unlock_all': False}, {'unlock_all': True, 'starter_items': []},
                       {'unlock_all': False, 'starter_items': [98457, 134987]}):
@@ -1780,7 +1821,7 @@ class RunnerTests(unittest.TestCase):
             scenario['steps'].append({'action': 'snapshot', 'actor': 'caster', 'metric': metric,
                                       'spell': 116, 'target': 'target', 'periodic': True, 'save_as': 'tick'})
             self.assertIs(run.validate(scenario), scenario)
-            for change in ({'periodic': 1}, {'metric': 'spell_log_count'}):
+            for change in ({'periodic': 1}, {'metric': 'spell_heal_absorb_total'}):
                 invalid = copy.deepcopy(scenario)
                 invalid['steps'][-1].update(change)
                 with self.assertRaises(ValueError):
@@ -1994,6 +2035,28 @@ class RunnerTests(unittest.TestCase):
             del invalid['steps'][-1]['spell']
             with self.subTest(metric=metric, spell=None), self.assertRaises(ValueError):
                 run.validate(invalid)
+
+    def test_spell_log_metrics_take_a_boolean_periodic_filter(self):
+        for metric in ('spell_log_count', 'spell_absorb_total', 'spell_resist_total', 'spell_damage_with_resist_total'):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': metric, 'spell': 116,
+                                      'target': 'target', 'critical': False, 'periodic': True, 'min': 0})
+            with self.subTest(metric=metric):
+                self.assertIs(run.validate(scenario), scenario)
+            invalid = copy.deepcopy(scenario)
+            invalid['steps'][-1]['periodic'] = 'yes'
+            with self.subTest(metric=metric, periodic='yes'), self.assertRaises(ValueError):
+                run.validate(invalid)
+
+    def test_weapon_damage_max_takes_a_hand_up_to_ranged(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'weapon_damage_max', 'hand': 2,
+                                  'min': 0})
+        self.assertIs(run.validate(scenario), scenario)
+        invalid = copy.deepcopy(scenario)
+        invalid['steps'][-1]['hand'] = 3
+        with self.assertRaises(ValueError):
+            run.validate(invalid)
 
     def test_spell_heal_absorb_total_needs_a_spell_and_takes_the_caster_target_and_critical_filters(self):
         scenario = copy.deepcopy(self.scenario)

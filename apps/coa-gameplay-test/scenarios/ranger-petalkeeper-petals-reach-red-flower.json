@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "name": "Ranger Petalkeeper Petals reach the red flower",
+  "contract": [
+    "Petalkeeper 520925 tooltip: Woodland Arrow spawns a red Dream Flower; critical strikes apply a stack of Petals",
+    "521220 to red Dream Flowers. The flower 454240 is NON_ATTACKABLE and NOT_SELECTABLE (#6177) and Petals",
+    "targets an ally (TargetA 21), so every Petals cast was refused (code 27) and no stack ever appeared. The",
+    "Ranger contract gives Petals SPELL_ATTR6_CAN_TARGET_UNTARGETABLE and SPELL_ATTR6_CAN_ASSIST_IMMUNE_PC",
+    "(Ranger ADR 0023). Petals Effect 1 is aura 61 MOD_SCALE, BasePoints 9: +10% object scale per stack.",
+    "Expected: the critter (ranged crit rating 100000) lands a critical Woodland Arrow and its flower holds its",
+    "Petals at scale 1.1, then 1.2 after a critical Quick Shot. Control: the plain Ranger lands a non-critical",
+    "Woodland Arrow on a dummy carrying Blessed Resilience 33143 (aura 197, -1000% critical chance taken), and",
+    "its flower holds no Petals at scale 1.0."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "critter",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "ranged_crit_rating": 100000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "critter",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true
+    },
+    {
+      "id": "dummy2",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "critter",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "critter",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "critter",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "critter",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "critter",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "critter",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "add_item",
+      "actor": "plain",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "plain",
+      "item": 2534,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "plain",
+      "item": 2534
+    },
+    {
+      "action": "equip",
+      "actor": "plain",
+      "item": 2534,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "plain",
+      "item": 3027
+    },
+    {
+      "action": "equip",
+      "actor": "plain",
+      "item": 3027,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "critter",
+      "spell": 520925
+    },
+    {
+      "action": "learn",
+      "actor": "critter",
+      "spell": 806448
+    },
+    {
+      "action": "learn",
+      "actor": "critter",
+      "spell": 572732
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 520925
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 806448
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 572732
+    },
+    {
+      "action": "set_power",
+      "actor": "critter",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "critter",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "critter: Woodland Arrow (critical) at its dummy spawns the red flower",
+      "actor": "critter",
+      "spell": 806448,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let the 2 sec cast and the 10 yd flight land",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: critter owns one red Dream Flower",
+      "actor": "critter",
+      "metric": "owned_creature_count",
+      "entry": 454240,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: critter's Woodland Arrow landed one critical hit",
+      "actor": "critter",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: critter's Woodland Arrow landed no non-critical hit",
+      "actor": "critter",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy",
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the critical hit puts the critter's Petals on its red flower",
+      "actor": "critter",
+      "metric": "owned_creature_count",
+      "entry": 454240,
+      "spell": 521220,
+      "caster": "critter",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one Petals stack scales the flower by 10%",
+      "actor": "critter",
+      "metric": "owned_creature_scale",
+      "entry": 454240,
+      "min": 1.099,
+      "max": 1.101
+    },
+    {
+      "action": "set_power",
+      "actor": "critter",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "critter: a critical Quick Shot at its dummy",
+      "actor": "critter",
+      "spell": 572732,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let the Quick Shot cast and flight land",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Quick Shot landed one critical hit",
+      "actor": "critter",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "target": "dummy",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "A second critical hit adds a second Petals stack",
+      "actor": "critter",
+      "metric": "owned_creature_scale",
+      "entry": 454240,
+      "min": 1.199,
+      "max": 1.201
+    },
+    {
+      "action": "set_power",
+      "actor": "plain",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804329,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL fixture: Blessed Resilience 33143 (aura 197, -1000% critical chance taken) on the plain Ranger's dummy",
+      "actor": "plain",
+      "target": "dummy2",
+      "spell": 33143,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "plain: Woodland Arrow (non-critical) at its dummy spawns the red flower",
+      "actor": "plain",
+      "spell": 806448,
+      "target": "dummy2"
+    },
+    {
+      "action": "wait",
+      "label": "Let the 2 sec cast and the 10 yd flight land",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain owns one red Dream Flower",
+      "actor": "plain",
+      "metric": "owned_creature_count",
+      "entry": 454240,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain's Woodland Arrow landed one non-critical hit",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy2",
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain's Woodland Arrow landed no critical hit",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "target": "dummy2",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a non-critical hit puts no Petals on the plain Ranger's flower",
+      "actor": "plain",
+      "metric": "owned_creature_count",
+      "entry": 454240,
+      "spell": 521220,
+      "caster": "plain",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the plain Ranger's flower keeps its native scale",
+      "actor": "plain",
+      "metric": "owned_creature_scale",
+      "entry": 454240,
+      "min": 0.999,
+      "max": 1.001
+    }
+  ]
+}

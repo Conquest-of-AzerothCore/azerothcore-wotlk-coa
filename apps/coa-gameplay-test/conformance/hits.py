@@ -1017,18 +1017,23 @@ def stated_hand_requirement(requirement: Mapping[str, int], hand: str | None) ->
     return {**requirement, 'AttributesEx3': requirement.get('AttributesEx3', 0) | REQUIRES_OFF_HAND_ATTRIBUTE_EX3}
 
 
-def flat_effect_points(records: Records, hit_spell: int, effect: int) -> int:
-    if records.field('Spell', hit_spell, f'EffectDieSides[{effect}]') != 1 \
-            or records.field('Spell', hit_spell, f'EffectRealPointsPerLevel[{effect}]') != 0:
-        raise Unmodelled(f'{hit_spell} normalized weapon damage effect {effect} needs one die side and no points per '
-                         f'level')
-    return records.field('Spell', hit_spell, f'EffectBasePoints[{effect}]') + 1
+def flat_effect_points(records: Records, hit_spell: int, effect: int, level: int) -> tuple[int, int]:
+    if records.field('Spell', hit_spell, f'EffectDieSides[{effect}]') != 1:
+        raise Unmodelled(f'{hit_spell} normalized weapon damage effect {effect} needs one die side')
+    term = int(calc_value_term(records, hit_spell, effect, level))
+    return records.field('Spell', hit_spell, f'EffectBasePoints[{effect}]') + 1 + term, term
+
+
+def flat_effect_text(effect: int, flat: int, term: int, level: int) -> str:
+    return f'effect {effect} flat {flat}' + (f' (per-level term {term} at level {level})' if term else '')
 
 
 def script_flat_then_percent_model(class_file: dict, records: Records, facts: RankFacts, hit_spell: int,
                                    readout: Readout, caster: CasterStats, target: TargetProfile,
                                    auras: Sequence[int], hand: str | None) -> HitModel:
-    flat_effect, percent_effect = [index for index, effect in enumerate(facts.effects) if effect in WEAPON_EFFECTS]
+    weapon_effects = {facts.effects[index]: index for index, effect in enumerate(facts.effects)
+                      if effect in WEAPON_EFFECTS}
+    flat_effect, percent_effect = weapon_effects[NORMALIZED_WEAPON_DMG], weapon_effects[WEAPON_PERCENT_DAMAGE]
     school_mask = records.field('Spell', hit_spell, 'SchoolMask')
     if not school_mask & PHYSICAL_SCHOOL_MASK or school_mask & ~PHYSICAL_SCHOOL_MASK:
         raise Unmodelled(f'{hit_spell} normalized weapon damage then weapon percent hit is read for a physical school '
@@ -1038,7 +1043,7 @@ def script_flat_then_percent_model(class_file: dict, records: Records, facts: Ra
     weapon = weapon_profile(armed(class_file, requirement, hit_spell))
     if weapon is None:
         raise Unmodelled(f'{hit_spell} needs the weapon stats of its hand')
-    flat = flat_effect_points(records, hit_spell, flat_effect)
+    flat, term = flat_effect_points(records, hit_spell, flat_effect, caster.level)
     percent, texts = fixed_value(readout, percent_effect, 'percent')
     factor = OFF_HAND_DAMAGE_FACTOR if off_hand else 1.0
     bonus = weapon_attacker(records, hit_spell, caster).ap / ATTACK_POWER_PER_DPS * weapon.normalized_speed
@@ -1046,16 +1051,22 @@ def script_flat_then_percent_model(class_file: dict, records: Records, facts: Ra
     roll = uniform(int(float32((weapon.min_damage + bonus) * factor)),
                    int(float32((weapon.max_damage + bonus) * factor)))
     used = applicable(for_school(aura_modifiers(records, auras, class_file['level']), school_mask), 'weapon')
-    hit = done(mapped(roll, lambda damage: int(float32((damage + passed) * percent / 100.0))), used)
+    average = factor * ((weapon.min_damage + weapon.max_damage) / 2 + bonus)
+    if percent_effect < flat_effect:
+        hit = done(mapped(roll, lambda damage: int(float32(damage * percent / 100.0)) + passed), used)
+        tooltip_mean = average * percent / 100.0 + passed
+        order = ('the percent before the flat (effect order, SpellEffects.cpp "Sequence is important")',)
+    else:
+        hit = done(mapped(roll, lambda damage: int(float32((damage + passed) * percent / 100.0))), used)
+        tooltip_mean = (average + passed) * percent / 100.0
+        order = ()
     landed = mitigated(hit, spell_mitigation(records, hit_spell, percent_effect, 'weapon', target, caster.level))
     mean, sigma = moments(landed)
     side = 'off-hand' if off_hand else 'main-hand'
     stated = (f'{side} stated by the tooltip',) if hand is not None else ()
-    return HitModel(kind='weapon', mean=mean, sigma=sigma,
-                    tooltip_mean=(factor * ((weapon.min_damage + weapon.max_damage) / 2 + bonus) + passed)
-                    * percent / 100.0,
-                    modifiers=used, displayed=(*ordered(readout, texts), f'effect {flat_effect} flat {flat}',
-                                                f'{side} weapon {weapon.item}', *stated))
+    return HitModel(kind='weapon', mean=mean, sigma=sigma, tooltip_mean=tooltip_mean, modifiers=used,
+                    displayed=(*ordered(readout, texts), flat_effect_text(flat_effect, flat, term, caster.level),
+                               *order, f'{side} weapon {weapon.item}', *stated))
 
 
 def script_normalized_percent_model(class_file: dict, records: Records, facts: RankFacts, hit_spell: int,
@@ -1073,8 +1084,10 @@ def script_normalized_percent_model(class_file: dict, records: Records, facts: R
         raise Unmodelled(f'a normalized weapon percent hit needs a weapon percent effect then a normalized weapon '
                          f'damage effect and no school damage effect, not effects {list(facts.effects)}')
     percent_effect, flat_effect = weapon_effects
-    if records.field('Spell', hit_spell, f'EffectBasePoints[{flat_effect}]') + 1 != 0:
-        raise Unmodelled(f'{hit_spell} normalized weapon damage effect {flat_effect} adds a flat value')
+    if records.field('Spell', hit_spell, f'EffectBasePoints[{flat_effect}]') + 1 != 0 \
+            or records.field('Spell', hit_spell, f'EffectRealPointsPerLevel[{flat_effect}]'):
+        return script_flat_then_percent_model(class_file, records, facts, hit_spell, readout, caster, target, auras,
+                                              hand)
     school_mask = records.field('Spell', hit_spell, 'SchoolMask')
     if not school_mask & PHYSICAL_SCHOOL_MASK or school_mask & ~PHYSICAL_SCHOOL_MASK:
         raise Unmodelled(f'{hit_spell} normalized weapon percent hit is read for a physical school only, not mask '

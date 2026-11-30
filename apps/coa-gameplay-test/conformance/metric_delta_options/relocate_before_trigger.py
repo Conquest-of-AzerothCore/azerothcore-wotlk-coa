@@ -1,6 +1,6 @@
 NAME = 'relocate_before_trigger'
 ORDER = 12
-MAX_SHIFT_YD = 40
+MAX_SHIFT_YD = 20
 
 
 def parse(raw) -> float:
