@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tooltip import (MAX_EXPANSION_DEPTH, PER_TICK, TOKEN_READS, CasterStats, DataSet, Displayed, ForcedPoints,
+from tooltip import (MAX_EXPANSION_DEPTH, PER_LEVEL_MAX_LEVEL, PER_TICK, TOKEN_READS, CasterStats, DataSet, Displayed, ForcedPoints,
                      Readout, Records, Tooltip, Unreadable, client_spell_level, period_reading, read_tooltip,
                      weapon_skill_spells)
 from compare import banded_status, margin_of
@@ -90,6 +90,10 @@ CHAKRA_OF_LIGHT_BASE_POINTS = 49
 ARMOR_OF_FAITH = 804930
 ARMOR_OF_FAITH_FORMULA = 801546
 ARMOR_OF_FAITH_BASE_POINTS, ARMOR_OF_FAITH_PER_LEVEL, ARMOR_OF_FAITH_BASE_LEVEL = 165, 1.4, 31
+SERPENTS_FANG = 552783
+SERPENTS_FANG_HEAL_TEXT = '${$560202m1+$560202ppl1}'
+SERPENTS_FANG_HEAL_BASE_POINTS, SERPENTS_FANG_HEAL_PER_LEVEL = 44, 1.89
+SERPENTS_FANG_HEAL_BASE_LEVEL, SERPENTS_FANG_HEAL_MAX_LEVEL = 4, 10
 RIGHTEOUS_TEMPEST = 807274
 RIGHTEOUS_TEMPEST_PERIOD_MS = 1000
 BLADE_OF_FAITH = 803880
@@ -333,6 +337,27 @@ class ClientDbcTooltipTest(unittest.TestCase):
         self.assertNotEqual(scaled, flat + 0.2 * SKILLED_TEMPLAR.ap)
         self.assertAlmostEqual(reading.value, scaled, places=4)
         self.assertEqual(readout.unreadable, [])
+
+    def test_ppl_runs_to_the_caster_level_without_the_class_switch(self):
+        reading = Tooltip(Records(self.dbc), SERPENTS_FANG, LEVEL_60_TEMPLAR).read(SERPENTS_FANG_HEAL_TEXT)
+        expected = (SERPENTS_FANG_HEAL_BASE_POINTS + 1
+                    + SERPENTS_FANG_HEAL_PER_LEVEL * (60 - SERPENTS_FANG_HEAL_BASE_LEVEL))
+        self.assertAlmostEqual(reading.values[0].value, expected, places=3)
+
+    def test_ppl_stops_at_the_max_level_with_the_class_switch(self):
+        capped = replace(LEVEL_60_TEMPLAR, token_reads=frozenset({PER_LEVEL_MAX_LEVEL}))
+        reading = Tooltip(Records(self.dbc), SERPENTS_FANG, capped).read(SERPENTS_FANG_HEAL_TEXT)
+        expected = (SERPENTS_FANG_HEAL_BASE_POINTS + 1
+                    + SERPENTS_FANG_HEAL_PER_LEVEL * (SERPENTS_FANG_HEAL_MAX_LEVEL - SERPENTS_FANG_HEAL_BASE_LEVEL))
+        self.assertAlmostEqual(reading.values[0].value, expected, places=3)
+        self.assertEqual(reading.unreadable, [])
+
+    def test_ppl_below_the_max_level_keeps_the_caster_level_with_the_class_switch(self):
+        low = replace(LEVEL_60_TEMPLAR, level=8, token_reads=frozenset({PER_LEVEL_MAX_LEVEL}))
+        reading = Tooltip(Records(self.dbc), SERPENTS_FANG, low).read(SERPENTS_FANG_HEAL_TEXT)
+        expected = (SERPENTS_FANG_HEAL_BASE_POINTS + 1
+                    + SERPENTS_FANG_HEAL_PER_LEVEL * (8 - SERPENTS_FANG_HEAL_BASE_LEVEL))
+        self.assertAlmostEqual(reading.values[0].value, expected, places=3)
 
     def test_amplitude_tokens(self):
         tempest = self.read(RIGHTEOUS_TEMPEST, SKILLED_TEMPLAR)

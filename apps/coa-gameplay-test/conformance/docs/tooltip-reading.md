@@ -117,6 +117,7 @@ default, so finished classes keep their scenarios. `profile.character_of` copies
 | `proc_charges` | `$n`, `$<id>n`, and `$n` inside `${...}` | `ProcCharges` | `count` |
 | `numberless_conditionals` | `$?...[A][B]` whose branches read no value and no unreadable entry | nothing | none |
 | `bonus_healing` | `$bh`, `$BH` | `healing_power` read for schools 1 to 6, used when all six are equal | as `$SP` |
+| `per_level_max_level` | `$pplN`, `$<id>pplN` | the level stops at the spell's `MaxLevel` when it is above 0 and below the caster level, as the server (ADR 1408) | as `$mN` |
 
 A `misc_value` token is never compared with `CalcValue` (a resurrection's `$q1` mana is not its health effect): the
 value scenario reports it `unmodelled`, and a behaviour label (`peaceful_resurrect`, `cast_combat` with
@@ -171,6 +172,8 @@ no `$AP`/`$sph` term, so their reported number is a direct check of `$pplN` alon
 Libram's reported 188 matches `EffectRealPointsPerLevel × (60 − BaseLevel)` exactly (`4.0 × (60 − 18) = 168`, `+20
 = 188`) and would not match a skill-rank reading (which gives 0). `player_tooltip_readings` (below) carries this
 citation.
+A class whose `token_reads` lists `per_level_max_level` stops that level at the spell's `MaxLevel` when it is above
+0, as `SpellEffectInfo::CalcValue` does (ADR 1408); the Libram and Eternal Blessing formula spells have `MaxLevel` 0.
 
 ### `$<name>` resolved against the spell it names
 
