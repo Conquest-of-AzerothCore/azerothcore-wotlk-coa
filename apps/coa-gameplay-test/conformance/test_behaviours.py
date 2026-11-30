@@ -468,6 +468,7 @@ def testament_of_strength_entry() -> dict:
 
 
 OFF_HAND_STRIKE = 803502
+ARGENT_BLADE_TRIGGERED = 801832
 
 
 def argent_blade_entry() -> dict:
@@ -3017,17 +3018,36 @@ class CastLeechRatioScenarioTests(unittest.TestCase):
                                    'prelude_casts': [802276]})
 
     def test_damage_spell_reads_another_spell_than_the_cast_in_both_arms_of_a_prelude(self):
-        entry = {**argent_blade_entry(), 'expected': 0.4, 'prelude_casts': [802276], 'damage_spell': OFF_HAND_STRIKE}
+        entry = {**argent_blade_entry(), 'expected': 0.4, 'prelude_casts': [802276],
+                 'damage_spell': ARGENT_BLADE_TRIGGERED}
         scenario, expectations = cast_leech_ratio_scenario(CLASS_FILE, cast_leech_ratio_spec(entry))
         run.validate(scenario)
         steps = scenario['steps']
         damage = [step for step in steps if step.get('metric') == 'spell_damage_total']
-        self.assertEqual([step['spell'] for step in damage], [OFF_HAND_STRIKE, OFF_HAND_STRIKE])
+        self.assertEqual([step['spell'] for step in damage], [ARGENT_BLADE_TRIGGERED, ARGENT_BLADE_TRIGGERED])
         self.assertEqual([step['label'] for step in damage],
                          [expectations[0].model['damage_baseline_label'], expectations[0].model['damage_label']])
         self.assertEqual([step['spell'] for step in steps if step.get('action') == 'cast'],
                          [ARGENT_BLADE_CAST, 802276, ARGENT_BLADE_CAST])
-        self.assertIn(f'spell_damage_total of {OFF_HAND_STRIKE}', scenario['contract'])
+        self.assertIn(f'spell_damage_total of {ARGENT_BLADE_TRIGGERED}', scenario['contract'])
+        self.assertIn(f'(Spell.dbc {ARGENT_BLADE_CAST} Effect[2] 64 -> {ARGENT_BLADE_TRIGGERED})', scenario['contract'])
+
+    def test_a_damage_spell_the_cast_spell_does_not_trigger_in_the_dbc_is_refused(self):
+        entry = {**argent_blade_entry(), 'expected': 0.4, 'prelude_casts': [802276], 'damage_spell': OFF_HAND_STRIKE}
+        with self.assertRaises(ValueError) as raised:
+            cast_leech_ratio_scenario(CLASS_FILE, cast_leech_ratio_spec(entry))
+        self.assertIn('EffectTriggerSpell', str(raised.exception))
+
+    def test_a_zero_damage_read_in_either_arm_is_unmeasured(self):
+        entry = {**argent_blade_entry(), 'expected': 0.4, 'prelude_casts': [802276],
+                 'damage_spell': ARGENT_BLADE_TRIGGERED}
+        _, [expectation] = cast_leech_ratio_scenario(CLASS_FILE, cast_leech_ratio_spec(entry))
+        model = expectation.model
+        judge = lambda control, total: judge_behaviour(base_verdict(expectation), FakeRun({
+            model['damage_baseline_label']: control, model['heal_baseline_label']: 0.0,
+            model['damage_label']: total, model['heal_label']: 0.0}), expectation).status
+        self.assertEqual(judge(0.0, 500.0), 'unmeasured')
+        self.assertEqual(judge(500.0, 500.0), 'unmeasured')
 
     def test_without_damage_spell_or_wait_the_scenario_is_unchanged(self):
         plain, plain_expectations = cast_leech_ratio_scenario(CLASS_FILE, cast_leech_ratio_spec(argent_blade_entry()))

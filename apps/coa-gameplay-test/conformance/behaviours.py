@@ -1086,9 +1086,19 @@ class CastLeechRatioSpec:
             raise ValueError(f'{self.spell} cast_leech_ratio: wait_ms {self.wait_ms!r} is a whole number of ms from 0')
 
 
+def damage_spell_links(records: Records, spec: CastLeechRatioSpec) -> list[tuple[int, int]]:
+    links = [(effect, int(records.field('Spell', spec.cast_spell, f'Effect[{effect}]'))) for effect in range(3)
+             if int(records.field('Spell', spec.cast_spell, f'EffectTriggerSpell[{effect}]')) == spec.damage_spell]
+    if not links:
+        raise ValueError(f'{spec.spell} cast_leech_ratio damage_spell {spec.damage_spell} is not triggered by any '
+                         f'Spell.dbc effect of the cast spell {spec.cast_spell} (EffectTriggerSpell)')
+    return links
+
+
 def cast_leech_ratio_scenario(class_file: dict, spec: CastLeechRatioSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'ratio', spec.quote, spec.expected)
+    links = damage_spell_links(records, spec) if spec.damage_spell != spec.cast_spell else []
     facts = facts_of(records, spec.cast_spell)
     dummy = creature_fixture(class_file)
     if spec.dummy_distance is not None:
@@ -1160,7 +1170,9 @@ def cast_leech_ratio_scenario(class_file: dict, spec: CastLeechRatioSpec) -> tup
                     f'modifiers are folded in.')
     if spec.damage_spell != spec.cast_spell:
         contract += (f' The damage read is the spell_damage_total of {spec.damage_spell}, the strike each cast of '
-                     f'{spec.cast_spell} lands, not of {spec.cast_spell} itself.')
+                     f'{spec.cast_spell} lands, not of {spec.cast_spell} itself (Spell.dbc {spec.cast_spell} '
+                     + ', '.join(f'Effect[{effect}] {kind}' for effect, kind in links)
+                     + f' -> {spec.damage_spell}).')
     if spec.wait_ms:
         contract += (f' Every cast is followed by {spec.wait_ms} ms over its periodic ticks before the damage and '
                      f'heal totals are read.')

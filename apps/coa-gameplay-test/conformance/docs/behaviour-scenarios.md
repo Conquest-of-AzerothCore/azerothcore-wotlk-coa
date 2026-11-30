@@ -1848,6 +1848,11 @@ Endbringer 800922's Dirge 803839 deals no damage: Effect 142 triggers the strike
 heals through Endbringing 520419. `wait_ms` (ADR 1394, default 0) adds a wait after every cast, before its reads, for
 a heal that comes with periodic ticks: Deathwind 502994's leech (aura 53, amplitude 2000, 10 s) heals 25% of each
 tick. Without either field the scenario is unchanged.
+Under mentor ruling M-r4-5, a `damage_spell` other than the cast spell must be triggered by a Spell.dbc effect of the
+cast spell (`EffectTriggerSpell`; Dirge 803839 Effect[0] and Effect[1] 142 -> 801311): generation refuses it otherwise
+and the contract cites the link. A zero damage read in either arm leaves the entry `unmeasured` (the control's damage,
+or the judged cast's damage beyond it). The first run of an entry with `wait_ms` counts only when its damage read
+shows nonzero periodic (aura 53) tick damage.
 
 ### Templar entries
 
