@@ -112,6 +112,22 @@ At this tree `snapshots.py` lists 9 finished classes (Ranger included) and 10 ge
     `--cpu-spread` is still to come. Tests: `CpuTopologyTests` and the `cpu_spread` tests in `test_batch.py`,
     `test_cpu_spread_reaches_the_simulated_runner_only` in `tools/test_verify_all.py`, and the `--gameplay-cpu-spread`
     assertions in `test_rerun.py`.
+- Each selected scenario file is validated once before the servers start: `verify_all.py` validates the files in
+  `--jobs` worker processes (sequentially below 64 files) and writes `validated-scenarios.json`, the SHA-256 of each
+  validated file; `batch.py --validated` skips `run.validate` only for a file whose current bytes match its entry, and
+  keeps one running set of exploratory keys instead of a union per file. On the 29,113 files of the first
+  one-invocation rerun (`.agents/plans/faster-test-execution/measurements/baseline-anomalies.md`, anomaly 1):
+  - before, measured in that run (container, Python 3.12): 231.6 s of verify_all preparation and 285.1 s of
+    `batch.py` case selection, 516.7 s in all;
+  - after, measured by calling `resolve_scenarios` and `select_cases` directly on the same files (host Python 3.14,
+    32 workers, no gameplay run, load average 0.38 at the start and 8.32 after the parallel phase): 23.2 s and
+    68.1 s, 91.3 s in all; derived: 425 s (82%) less before the first case;
+  - measured on a 1,000-file sample, the remaining selection cost is reading the files: JSON decoding 0.99 ms and the
+    catalog-duplicate fingerprint 0.55 ms per file; it is left for a later change.
+  Tests: `test_parallel_validation_reports_the_first_invalid_file_like_the_sequential_path`,
+  `test_receipt_lists_each_selected_file_with_the_hash_of_its_validated_bytes` and their neighbours in
+  `tools/test_verify_all.py`; `test_a_receipt_entry_matching_the_current_bytes_skips_only_that_validation` and its
+  neighbours in `test_batch.py`.
 - Phase 3 of the design reuses `rerun_entries`, `RerunOptions` and `rerun_invocation` to narrow the selection.
 - The `docs/coa/class-conformance.md` 14.5 rule, `docs/coa/verification.md` and the conformance README name the one
   command.
