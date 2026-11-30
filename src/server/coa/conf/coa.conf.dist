@@ -490,13 +490,17 @@ CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel = 0
 #                     multiplies the part of a spell that comes from them, so that part can land above or
 #                     below what the same class deals at the level they are lifted to. When enabled, while
 #                     the amount of a lifted player's direct damage, direct heal or weapon strike effect
-#                     against a player of the same battleground is calculated, each of these values counts
-#                     as the class has it at the level they are lifted to, up or down, from shared level
-#                     tables. This covers the spell power and attack power bonuses the server adds itself
-#                     and the class bonuses of the Necromancer and the Witch Hunter. The class bonuses of the
-#                     other classes, the weapon damage of weapon strikes and the spells the output ratio
-#                     does not scale keep their own-level values. The player's stats, health,
-#                     auto-attacks, absorbs, periodic effects, pets, tooltips and the character sheet are
+#                     on a player, or a unit a player controls (pet, guardian, totem), of the same
+#                     battleground is calculated, and only where the output ratio scales that effect, each
+#                     of these values counts as the class has it at the level they are lifted to, up or
+#                     down, from shared level tables. This covers the spell power, healing power and attack
+#                     power bonuses of the server's damage and heal bonus calculation, and the coefficient
+#                     table bonuses of the Necromancer and the Witch Hunter. Other class bonuses (including
+#                     the Witch Hunter bonuses computed outside that table), stat terms computed by
+#                     individual spell handlers, the weapon damage of weapon strikes, the spells the output
+#                     ratio does not scale and spells cast on behalf of another unit keep their own-level
+#                     values. The player's stats, health, auto-attacks, absorbs, periodic effects, the
+#                     damage and heals of pets, guardians and totems, tooltips and the character sheet are
 #                     not changed. The level they are lifted to is the bracket top, or at most
 #                     MaxLiftLevels above their own level when that key is set. Applies on startup and
 #                     .reload config, from the next spell on.
