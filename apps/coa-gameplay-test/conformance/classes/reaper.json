@@ -3495,6 +3495,1058 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 573039,
+      "kind": "metric_delta",
+      "name": "Extinction (next Slaughter usable at full health for 10 Runic Power)",
+      "variant": "extinction_gate",
+      "label_suffix": "extinction_gate",
+      "quote": "@s:560414:0@",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        100,
+        100
+      ],
+      "after_auras": [
+        [
+          560414,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500434
+      },
+      "before_expected": 111,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Extinction 560414 (embedded @s:560414:0@): Effect[0] aura 262 SPELL_AURA_ABILITY_IGNORE_AURASTATE and Effect[1] aura 107 SPELLMOD_COST (MiscValue 14) BasePoints -101 + 1 = -100 ($/10;s2 = 10), both masked word 1 0x02000000 = Slaughter 500434 (TargetAuraState 13, ManaCost 200). The dummy stays at full health with 100 Runic Power in both phases: Slaughter refused SPELL_FAILED_TARGET_AURASTATE 111 without Extinction, accepted (0) with one stack of 560414 set at the after phase start (a precondition fixture: the grant route is the 573039 proc, proven by its own entries)."
+    },
+    {
+      "spell": 573039,
+      "kind": "metric_delta",
+      "name": "Extinction (Slaughter still refused 1 Runic Power below the reduced cost)",
+      "variant": "extinction_beyond",
+      "label_suffix": "extinction_beyond",
+      "quote": "@s:560414:0@",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        99,
+        99
+      ],
+      "after_auras": [
+        [
+          560414,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500434
+      },
+      "before_expected": 111,
+      "expected": 85,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Beyond arm of extinction_gate: with Extinction 560414 set and 99 Runic Power, Slaughter at a full-health dummy passes the health check and is refused SPELL_FAILED_NO_POWER 85: the reduction is 100 internal points (10 shown), not more."
+    },
+    {
+      "spell": 705437,
+      "kind": "metric_delta",
+      "name": "Mortal's End (Extinction: next Slaughter usable at full health for 10 Runic Power)",
+      "variant": "extinction_gate",
+      "label_suffix": "extinction_gate",
+      "quote": "@s:560414:0@",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        100,
+        100
+      ],
+      "after_auras": [
+        [
+          560414,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500434
+      },
+      "before_expected": 111,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Same Extinction 560414 text embedded in Mortal's End 705437 (@s:560414:0@): aura 262 IGNORE_AURASTATE and SPELLMOD_COST -100 on Slaughter 500434 (word 1 0x02000000). Full-health dummy, 100 Runic Power both phases: 111 without Extinction, 0 with one stack set at the after phase start."
+    },
+    {
+      "spell": 705437,
+      "kind": "metric_delta",
+      "name": "Mortal's End (Slaughter refused at 99 Runic Power under Extinction)",
+      "variant": "extinction_beyond",
+      "label_suffix": "extinction_beyond",
+      "quote": "@s:560414:0@",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        99,
+        99
+      ],
+      "after_auras": [
+        [
+          560414,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500434
+      },
+      "before_expected": 111,
+      "expected": 85,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Beyond arm of 705437 extinction_gate: 99 Runic Power with Extinction set, refused SPELL_FAILED_NO_POWER 85."
+    },
+    {
+      "spell": 705437,
+      "kind": "metric_delta",
+      "name": "Mortal's End (Wraithblade grants Extinction up to 2 stacks)",
+      "variant": "wraithblade_stack",
+      "label_suffix": "wraithblade_stack",
+      "quote": "Allows Extinction to stack an additional time and allows Wraithblade to grant you Extinction.",
+      "trigger_spell": 806823,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          560414,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560414
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705437 Effect[0] aura 107 SPELLMOD_MAX_AURA_STACKS (MiscValue 31, SpellDefines.h:107, applied by SpellInfo::CalcMaxAuraStacks, SpellInfo.cpp:1478-1491) BasePoints 0 + 1 = +1 on Extinction 560414 (StackAmount 1, mask word 2 0x02000000); Effect[1] aura 42 PROC_TRIGGER_SPELL 560414, bound to the Wraithblade ranks (AscensionReaperTalentProcs.h:42, spell_proc rev_20260921_20 ProcFlags 87060). Extinction set at one stack at each phase start; one real Wraithblade 806823 (400 Runic Power, cast_power 1000): 1 stack without the talent (no grant), 2 with it (grant plus the raised cap)."
+    },
+    {
+      "spell": 705428,
+      "kind": "metric_delta",
+      "name": "Souls for the Slaughter (a Slaughter crit grants 504304)",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Critical strikes with Slaughter now cause your auto attacks to deal an additional $504304s1% Shadow damage for $504304d.",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "phase_target_health_pct": [
+        25,
+        20
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 504304
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705428 Effect[0] aura 42 PROC_TRIGGER_SPELL 504304, spell_proc rev_20260920_17 (ProcFlags 69652, HitMask 2 critical), bound to the seven Slaughter ranks (AscensionReaperTalentProcs.h:41). A forced melee crit of Slaughter 500434 at the dummy held at 25% then 20% health (TargetAuraState 13): 504304 absent without the talent, present 500 ms after with it."
+    },
+    {
+      "spell": 705428,
+      "kind": "metric_delta",
+      "name": "Souls for the Slaughter (control: no grant on a non-critical Slaughter)",
+      "variant": "grant_no_crit",
+      "label_suffix": "grant_no_crit",
+      "quote": "Critical strikes with Slaughter now cause your auto attacks to deal an additional $504304s1% Shadow damage for $504304d.",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_target_health_pct": [
+        20,
+        15
+      ],
+      "phase_auras": [
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 504304
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Qualifier contrast of grant: Reduce Critical Strike Chance -100% 64481 (aura 52 -1000) on the caster in both phases, so Slaughter cannot crit; 504304 stays absent with 705428 learned. Dummy at 20% then 15% (prove-14 run 1 voided one Slaughter refused 111 at 25%)."
+    },
+    {
+      "spell": 705428,
+      "kind": "metric_delta",
+      "name": "Souls for the Slaughter (504304 lasts 5 sec: held at 4.6 s, gone by 5.3 s)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Critical strikes with Slaughter now cause your auto attacks to deal an additional $504304s1% Shadow damage for $504304d.",
+      "trigger_spell": 500434,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "force_crit": "melee",
+      "phase_target_health_pct": [
+        25,
+        20
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 504304
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504304 DurationIndex 28 = 5000 ms (SpellDuration.dbc, $504304d = 5 sec). Bracket (Cultist 572064 duration_bracket shape): 705428 learned at the start, one forced-crit Slaughter at the dummy held below 35% health in the after phase only; 504304 absent uncast, present at 4600 ms (game time 4400-4950) and gone 700 ms later (5100-5450): the duration lies in (4400, 5450], inside 5000 +-10%. prove-14 read aura_duration_ms 4709/4720 at the 500 ms read, the grant lands with the hit about 290 ms after the cast step.",
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 700,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          4400,
+          4950
+        ],
+        "expired": [
+          5100,
+          5450
+        ]
+      },
+      "tolerance": 0
+    },
+    {
+      "spell": 705428,
+      "kind": "metric_delta",
+      "name": "Souls for the Slaughter (auto attacks add 85% as Shadow damage)",
+      "variant": "swing_share",
+      "label_suffix": "swing_share",
+      "quote": "Critical strikes with Slaughter now cause your auto attacks to deal an additional $504304s1% Shadow damage for $504304d.",
+      "trigger_spell": 705428,
+      "target": "dummy",
+      "attack_swings": 1,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 575847,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_total",
+        "fields": {},
+        "increments": true
+      },
+      "phase_auras": [
+        [
+          504304,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          504304,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0.85,
+      "expected": 0.85,
+      "tolerance": 0.01,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "504304 Effect[0] aura 354 BasePoints 84 + 1 = 85 ($504304s1); aura_ascension_reaper_souls_for_slaughter (AscensionReaperTalentProcs.cpp:55-73, spell_proc rev_20260930_102 ProcFlags 4 auto attack) casts 575847 (Shadow, AscensionInheritsResolvedAmount, AscensionReaperSpellContracts.cpp:62-67) for damage x 85 / 100 of each landed auto attack. 504304 set at each phase start (fixture; the grant is the grant entry), one 3800 ms swing interval inside its 5000 ms: the 575847 total over the melee total reads 0.85 (tolerance 0.01 for the int truncation). 504304 removed then set afresh at each phase start (prove-14: the before phase's aura, set_aura without refresh, ran out before the after phase's first swing, which read 0)."
+    },
+    {
+      "spell": 705428,
+      "kind": "metric_delta",
+      "name": "Souls for the Slaughter (control: no Shadow share without 504304)",
+      "variant": "swing_share_control",
+      "label_suffix": "swing_share_control",
+      "quote": "Critical strikes with Slaughter now cause your auto attacks to deal an additional $504304s1% Shadow damage for $504304d.",
+      "trigger_spell": 705428,
+      "target": "dummy",
+      "attack_swings": 1,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 575847,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "melee_damage_total",
+        "fields": {},
+        "increments": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0.001,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "observe_source": "Contrast of swing_share: the same swings with 705428 learned and no 504304 on the caster: no 575847 damage."
+    },
+    {
+      "spell": 504014,
+      "kind": "metric_delta",
+      "name": "Soulslam (damage at the reference attack power)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Shatter the souls of nearby enemies, dealing ${$AP*0.342} Shadowfrost Damage",
+      "trigger_spell": 504014,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504014,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 136,
+      "after_at_least": 134,
+      "after_at_most": 138,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip ${$AP*0.342}; Spell.dbc 504014 Effect[1] SCHOOL_DAMAGE BasePoints 1 + DieSides 1 = 2, SchoolMask 48 Shadowfrost, DmgClass 2 melee; spell_bonus_data 504014 ap_bonus 0.342 (rev_20261008_10). At the reference attack power 394: 2 + int(0.342 x 394 = 134.7) = 136 (134..138 for the int steps). Soul Infusion 803031 (CasterAuraSpell) set at each phase start, 823764 removes the dummy's resistances, 64481 removes the melee crit chance (DmgClass melee). One cast in the after phase only."
+    },
+    {
+      "spell": 504014,
+      "kind": "metric_delta",
+      "name": "Soulslam (damage at +10000 attack power)",
+      "variant": "damage_ap",
+      "label_suffix": "damage_ap",
+      "quote": "Shatter the souls of nearby enemies, dealing ${$AP*0.342} Shadowfrost Damage",
+      "trigger_spell": 504014,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "player_attack_power": 10000,
+      "phase_auras": [
+        [
+          803031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504014,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3556,
+      "after_at_least": 3552,
+      "after_at_most": 3560,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AP arm of damage_base (Bloodmage blood_burst_damage_ap shape): attack power 394 + 10000 = 10394, 2 + int(0.342 x 10394 = 3554.7) = 3556 (3552..3560). A coefficient applied twice reads about 7110, none reads 2: the arm proves the 0.342 coefficient."
+    },
+    {
+      "spell": 706785,
+      "kind": "metric_delta",
+      "name": "Unbound (Soul Bolt guaranteed crit below 20% health)",
+      "variant": "crit_below_20",
+      "label_suffix": "crit_below_20",
+      "quote": "Your Reliquary of the Lost is now guaranteed to critically strike for $s2% increased damage on enemies below 20% health.",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_target_health_pct": [
+        15,
+        10
+      ],
+      "observe_source": "706785 Effect[0] aura 112 MiscValue 20000 MiscValueB 2 becomes ASCENSION_STATE_MASKED_GUARANTEED_CRIT 21004 on AURA_STATE_HEALTHLESS_20_PERCENT (AscensionConditionalCombatData.h:78), mask word 0 0x00800000 = Soul Bolt 500627, the Reliquary of the Lost 500631 hits; Unit::SpellTakenCritChance raises the chance to 100 (Unit.cpp:10740-10742). Read spell_taken_crit_chance of 500627 against the dummy at 15% then 10% health, before and after learning 706785 (a Reap cast keeps the dummy a cast target, Hemorrhage 705432 shape): gain 100. Plain reading, not a gain: before the learn the spell_taken_crit_chance of Soul Bolt is the ordinary chance (prove-14: 1.7552, within 2 of 0), after it at least 100 (Unit.cpp:10741-10742 raises it to max(chance, 100)); a gain judge cannot express a cap (prove-14 gain 98.2448).",
+      "after_at_least": 100
+    },
+    {
+      "spell": 706785,
+      "kind": "metric_delta",
+      "name": "Unbound (control: no guaranteed crit above 20% health)",
+      "variant": "crit_above_20",
+      "label_suffix": "crit_above_20",
+      "quote": "Your Reliquary of the Lost is now guaranteed to critically strike for $s2% increased damage on enemies below 20% health.",
+      "trigger_spell": 573303,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "spell_taken_crit_chance",
+      "fields": {
+        "spell": 500627,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_target_health_pct": [
+        30,
+        25
+      ],
+      "observe_source": "Condition contrast of crit_below_20: the dummy at 30% then 25% health (above 20%): no guaranteed crit with 706785 learned."
+    },
+    {
+      "spell": 706785,
+      "name": "Unbound (Soul Bolt crit damage +25% below 20% health)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Your Reliquary of the Lost is now guaranteed to critically strike for $s2% increased damage on enemies below 20% health.",
+      "expected": 1.25,
+      "observe_spell": 500627,
+      "cast_spell": 500631,
+      "cast_wait_ms": 5600,
+      "critical": true,
+      "force_crit": "spell",
+      "control": {
+        "auras": [
+          [
+            500363,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "auras": [
+          [
+            500363,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          706785
+        ],
+        "target_health_pct": 15
+      },
+      "trials": 12,
+      "void_on_cast_failure": true,
+      "expected_source": "706785 Effect[1] aura 112 MiscValue 20001 MiscValueB 2 becomes ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 (AscensionConditionalCombatData.h:80), BasePoints 24 + 1 = 25 ($s2), Soul Bolt 500627 mask; Unit::SpellCriticalDamageBonus adds it to crit_mod and applies AddPct to the whole crit total (Unit.cpp:10764-10776): a magic crit of 1.5x becomes 1.875x, whole-hit ratio 1.25. Reliquary of the Lost 500631 (CasterAuraSpell Reaped Soul 500363, set before every cast) launches its bolts over 5000 ms (AscensionReaperReliquary.cpp:12-35); critical Soul Bolt hits at the dummy held at 15% health, spell crits forced in both arms, 823764 against partial resists."
+    },
+    {
+      "spell": 803995,
+      "name": "Harvest Time (damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "Increases your damage and critical strike chance by $s1%",
+      "expected": 1.15,
+      "observe_spell": 573303,
+      "critical": false,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            803995,
+            1
+          ]
+        ]
+      },
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "803995 Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), BasePoints 14 + 1 = 15 ($s1 shown from Effect[0] 14 + 1); non-critical Reap 573303 hits at the dummy without and with the Harvest Time aura set before every trial (fixture; the cast route is the crit entry): ratio 1.15.",
+      "parts": 2
+    },
+    {
+      "spell": 803995,
+      "kind": "metric_delta",
+      "name": "Harvest Time (critical strike chance +15%)",
+      "variant": "crit_gain",
+      "label_suffix": "crit_gain",
+      "quote": "Increases your damage and critical strike chance by $s1%",
+      "trigger_spell": 803995,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 573303,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "expected_gain": 15,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803995 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, MiscValue 127, BasePoints 14 + 1 = 15. spell_done_crit_chance of Reap 573303 against the dummy, uncast before and 500 ms after a real Harvest Time cast at the caster: gain 15."
+    },
+    {
+      "spell": 500542,
+      "name": "Executioner (armor penetration 30% below 35% health)",
+      "kind": "hit_ratio",
+      "variant": "armor_below_35",
+      "label_suffix": "armor_below_35",
+      "quote": "In addition, increases your Armor penetration by $s1% against enemies below 35% health.",
+      "expected": 1.177073,
+      "observe_spell": 573303,
+      "critical": false,
+      "trials": 40,
+      "control": {
+        "auras": [
+          [
+            37643,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "aura_amounts": [
+          [
+            37643,
+            0,
+            19900
+          ]
+        ],
+        "target_health_pct": 20
+      },
+      "treatment": {
+        "auras": [
+          [
+            37643,
+            1
+          ]
+        ],
+        "learn": [
+          500542
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "aura_amounts": [
+          [
+            37643,
+            0,
+            19900
+          ]
+        ],
+        "target_health_pct": 20
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "500542 Effect[0] aura 112 MiscValue 20002 MiscValueB 13 BasePoints 29 + 1 = 30 ($s1) becomes ASCENSION_STATE_GLOBAL_IGNORE_ARMOR 21008 on AURA_STATE_HEALTHLESS_35_PERCENT (AscensionConditionalCombatData.h:74); Unit::CalcArmorReducedDamage adds it to ignoreArmorPct and floors armor x (1 - 0.30) (Unit.cpp:2551-2567), before the stock armor penetration cap. Fixtures of Felsworn 804611 armor_penetration: dummy armor 528 + Lesser Armor 673 at 5000 = 5528, Increase Damage 37643 at 19900 on the caster; C = 85 x 60 + 400 = 5500. Control kept 5500 / 11028; treatment armor floor(0.7 x 5528) = 3869, kept 5500 / 9369; ratio 11028 / 9369 = 1.177073. Dummy at 20% health in both arms; non-critical Reap 573303 hits. Reading 30% as 'ignore 30% of the armor' follows the CoA mapping of 20002; the stock aura-280 reading (30% of the cap) would give 1.1111 (owner-question candidate).",
+      "parts": 2
+    },
+    {
+      "spell": 500542,
+      "name": "Executioner (control: no armor penetration above 35% health)",
+      "kind": "hit_ratio",
+      "variant": "armor_above_35",
+      "label_suffix": "armor_above_35",
+      "quote": "In addition, increases your Armor penetration by $s1% against enemies below 35% health.",
+      "expected": 1.0,
+      "observe_spell": 573303,
+      "critical": false,
+      "trials": 40,
+      "control": {
+        "auras": [
+          [
+            37643,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "aura_amounts": [
+          [
+            37643,
+            0,
+            19900
+          ]
+        ],
+        "target_health_pct": 90
+      },
+      "treatment": {
+        "auras": [
+          [
+            37643,
+            1
+          ]
+        ],
+        "learn": [
+          500542
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "aura_amounts": [
+          [
+            37643,
+            0,
+            19900
+          ]
+        ],
+        "target_health_pct": 90
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Condition contrast of armor_below_35: the same arms with the dummy at 90% health (no AURA_STATE_HEALTHLESS_35_PERCENT): ratio 1.0."
+    },
+    {
+      "spell": 803985,
+      "kind": "metric_delta",
+      "name": "Ghost Claw (a kill resets its cooldown)",
+      "variant": "kill_reset",
+      "label_suffix": "kill_reset",
+      "quote": "Whenever you kill an enemy, the cooldown of this ability is reset.",
+      "trigger_spell": 60235,
+      "gate_timing": "start",
+      "target": "caster",
+      "setup_casts": [
+        803985,
+        92559
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "corpse": {
+        "entry": 6,
+        "health": 100,
+        "distance": 5
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 803985
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "reaper_ghost_claw_kill_reset (AscensionReaperGhostClaw.cpp:10-41, PLAYERHOOK_ON_CREATURE_KILL) removes the cooldown of a known Ghost Claw 803985 on a kill. After phase: Ghost Claw at the Kobold (RecoveryTime 15000; no damage effect), then Void Zone 92559 (1000 Physical) kills a 100-health Kobold Vermin 6 at the class level (corpse fixture, Cultist 572064 kill_removes shape); Ghost Claw cooldown read 0. The control entry kill_reset_control leaves the cooldown running.",
+      "setup_target": "corpse"
+    },
+    {
+      "spell": 803985,
+      "kind": "metric_delta",
+      "name": "Ghost Claw (control: the cooldown runs without a kill)",
+      "variant": "kill_reset_control",
+      "label_suffix": "kill_reset_control",
+      "quote": "Whenever you kill an enemy, the cooldown of this ability is reset.",
+      "trigger_spell": 60235,
+      "gate_timing": "start",
+      "target": "caster",
+      "setup_casts": [
+        803985
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 803985
+      },
+      "before_expected": 0,
+      "expected": 12950,
+      "tolerance": 400,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Contrast of kill_reset: Ghost Claw 803985 at the dummy and no kill; its 15000 ms cooldown read about 2000 ms later (setup wait 1500 + wait 500 + step overhead): 12950 (tolerance 400).",
+      "select_dummy": true
+    },
+    {
+      "spell": 567532,
+      "name": "Doomrend (attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "ap_term",
+      "label_suffix": "ap_term",
+      "quote": "Rend an enemy dealing $s2% Weapon Damage plus ${$m1+0+$AP*.35},",
+      "expected": 1.84771,
+      "observe_spell": 567532,
+      "control": {
+        "auras": [
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803031,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "Doomrend 567532 (Physical, DmgClass melee): Effect[0] SCHOOL_DAMAGE BasePoints 407 + DieSides 38 = 408..445 (mean 426.5) plus 0.35 x attack power (tooltip ${$m1+0+$AP*.35}); Effect[1] WEAPON_PERCENT_DAMAGE 140% ($s2) of the non-normalized main hand (no NORMALIZED_WEAPON_DMG effect): polearm 15811 77.24-108.2 (mean 92.72) + AP x 3.8 / 14. Reference AP 394: 564.4 + 1.4 x 199.663 = 843.93. Treatment adds Attack Power 980 35785 (fixture, aura 99): AP 1374, 907.4 + 1.4 x 465.663 = 1559.33. Expected non-critical ratio 1559.33 / 843.93 = 1.84771; armor and other multipliers are common to both arms. Without the 0.35 AP term the ratio is 1078.43 / 706.03 = 1.5275. Soul Infusion 803031 (CasterAuraSpell) set before every trial. Group C AP contrast of triage alert 248 (M-r1-16 c, Doomrend first)."
+    },
+    {
+      "spell": 805205,
+      "name": "Darkrend Scythe (bleed attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "bleed_ap",
+      "label_suffix": "bleed_ap",
+      "quote": "Damage dealt by Doomrend and Crow's Harvest now applies a bleed, dealing ${$704256m1*$<scalingbp>+$AP*0.085} Physical damage every $704256t1 sec for $704256d,",
+      "expected": 1.933,
+      "observe_spell": 704256,
+      "cast_spell": 567532,
+      "cast_wait_ms": 10500,
+      "learn": [
+        805205
+      ],
+      "control": {
+        "auras": [
+          [
+            803031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            803031,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Darkrend Scythe bleed 704256 (aura 3 PERIODIC_DAMAGE, Amplitude 2000, DurationIndex 1 = 10000 ms, mechanic 15 bleed): per tick ${$704256m1*$<scalingbp>+$AP*0.085}, the c0 model's tick at AP 394 is 89.28 (roll 56..57 x scalingbp 0.9875 = 55.79, plus 0.085 x 394 = 33.49). Treatment adds Attack Power 980 35785 (fixture): 55.79 + 0.085 x 1374 = 172.58. Expected tick ratio 172.58 / 89.28 = 1.933; a tick without the AP term reads 1.0. 805205 learned in both arms; each trial casts Doomrend 567532 (Soul Infusion 803031 set before it) at the dummy, whose hit applies one stack (spell_proc rev_20260917_70), and waits 10500 ms so the stack expires before the next trial. Group C AP contrast of triage alert 344 (M-r1-16 c)."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (tick attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "tick_ap",
+      "label_suffix": "tick_ap",
+      "quote": "@s:803039:0@",
+      "expected": 3.4699,
+      "observe_spell": 530295,
+      "cast_spell": 803039,
+      "cast_wait_ms": 8000,
+      "learn": [
+        803039
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Blood Frenzy 803039 (embedded via 707899): tooltip per tick ${$m1+0+$AP*.36}, $m1 of 803039 Effect[0] = BasePoints 0 + DieSides 1 = 1: 1 + 0.36 x 394 = 142.84 at the reference attack power, 1 + 0.36 x 1374 = 495.64 with Attack Power 980 35785 (fixture). Expected tick ratio 3.4699. The server's tick spell 530295 (Effect[0] SCHOOL_DAMAGE BasePoints 164 + 1 = 165, RealPointsPerLevel 4, BaseLevel 59) has no spell_bonus_data row: a tick without an AP term reads 1.0; with a 169 base and the 0.36 term it would read 2.135. 803039 is cast directly at the dummy (fixture: the Harvest Time proc route is proven by claim 151); its ticks every 999 ms over 7500 ms are the hits; 823764 against Shadow partial resists. Group C AP contrast of triage alert 240."
+    },
+    {
+      "spell": 707899,
+      "name": "Blood Frenzy (end hit attack power term: +980 attack power)",
+      "kind": "hit_ratio",
+      "variant": "end_ap",
+      "label_suffix": "end_ap",
+      "quote": "@s:803039:0@",
+      "expected": 1.6953,
+      "observe_spell": 530296,
+      "cast_spell": 803039,
+      "cast_wait_ms": 8000,
+      "learn": [
+        803039
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            35785,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "Blood Frenzy end hit 530296: tooltip ${$530296m1+$530296ppl1+$AP*.45}, Effect[0] BasePoints 456 + 1 = 457, RealPointsPerLevel 0: 457 + 0.45 x 394 = 634.3 at the reference attack power, 457 + 0.45 x 1374 = 1075.3 with Attack Power 980 35785 (fixture). Expected ratio 1.6953; a hit without the AP term reads 1.0. 803039 Effect[1] PERIODIC_TRIGGER_SPELL 530296 with Amplitude 7499 inside DurationIndex 792 = 7500 ms; 803039 cast directly at the dummy (fixture, see tick_ap), 823764 against partial resists. Group C AP contrast of triage alert 241."
+    },
+    {
+      "spell": 807415,
+      "kind": "metric_delta",
+      "name": "Crimson Thirst (one stack: Murder castable at 270 Runic Power)",
+      "variant": "murder_cost_gate",
+      "label_suffix": "murder_cost_gate",
+      "quote": "@s:807416:0@",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        270,
+        270
+      ],
+      "after_auras": [
+        [
+          807416,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504622
+      },
+      "before_expected": 85,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "807416 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 14 SPELLMOD_COST, EffectBasePoints[1] -11 + DieSides 1 = -10% per stack ($s2), EffectSpellClassMask[4] 0x40 (effect 1 word 1) = Murder 504622 (SpellFamilyFlags[1] 64). Murder costs 300 Runic Power (ManaCost 300): 270 at one stack. 270 Runic Power in both phases: Murder refused SPELL_FAILED_NO_POWER 85 without the stack, accepted (0) with one stack of 807416 set at the after phase start (fixture; the stack route is proven by the stacks/grant entries). A metric_delta pair replaces the cost_gate of prove-14, whose with arm consumed the stack before its beyond arm (only_arm is refused with a talent aura)."
+    },
+    {
+      "spell": 807415,
+      "kind": "metric_delta",
+      "name": "Crimson Thirst (one stack: Murder still refused at 269 Runic Power)",
+      "variant": "murder_cost_beyond",
+      "label_suffix": "murder_cost_beyond",
+      "quote": "@s:807416:0@",
+      "trigger_spell": 504622,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "disable_regeneration": true,
+      "phase_power": [
+        6,
+        269,
+        269
+      ],
+      "after_auras": [
+        [
+          807416,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504622
+      },
+      "before_expected": 85,
+      "expected": 85,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "807416 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 14 SPELLMOD_COST, EffectBasePoints[1] -11 + DieSides 1 = -10% per stack ($s2), EffectSpellClassMask[4] 0x40 (effect 1 word 1) = Murder 504622 (SpellFamilyFlags[1] 64). Murder costs 300 Runic Power (ManaCost 300): 270 at one stack. Beyond arm of murder_cost_gate: 269 Runic Power with one stack set, refused 85: the reduction is 30, not more."
     }
   ],
   "player_observations": [],
